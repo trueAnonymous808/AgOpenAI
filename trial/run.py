@@ -32,6 +32,18 @@ def write(path, samples):
         w.writeframes(samples.tobytes())
 
 
+# The Ukrainian voice knows small Cyrillic letters only and leaves out all else: said as people say it there.
+SPELT = {"uk": {"gps": "джі пі ес", "rtk": "ер ті кей", "ntrip": "ен тріп", "wifi": "вай фай", "usb": "ю ес бі"}}
+
+
+def said_as(lang, text):
+    if lang in SPELT:
+        text = text.lower()
+        for word, spelt in SPELT[lang].items():
+            text = text.replace(word, spelt)
+    return text
+
+
 def speak(lang, questions, folder):
     """{(id, way): samples at 16 kHz}, kept on the disk."""
     from piper_tts import PiperVoice, SynthesisConfig
@@ -45,7 +57,7 @@ def speak(lang, questions, folder):
                 people = v.config.num_speakers
                 conf = SynthesisConfig(speaker_id=(way * 7 + 3) % people if people > 1 else None, length_scale=SPEED[way])
                 with wave.open(str(path) + ".part", "wb") as w:
-                    v.synthesize_wav(text, w, syn_config=conf)
+                    v.synthesize_wav(said_as(lang, text), w, syn_config=conf)
                 pathlib.Path(str(path) + ".part").replace(path)
             with wave.open(str(path)) as w:
                 out[i, way] = noise.to_rate(np.frombuffer(w.readframes(w.getnframes()), np.int16), w.getframerate())
