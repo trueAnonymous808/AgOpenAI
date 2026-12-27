@@ -115,7 +115,7 @@ The program goes on being drawn beside the panel: opening it must **not** count 
 | `steer` | `tick.op.autoSteer` |
 | `idle` | `tick.op.autoSteer && tick.op.moduleNotSteering` |
 | `line` | `tick.op.autoSteerAvail` |
-| `said`, `ago` | the last message of the host (`hostText`) that `/^(AutoSteer (off:|disengaged -|not available -|is off)|Guidance stopped|Steer module stopped)/` fits; seconds since then. Any other message must not take its place, and both are forgotten when AutoSteer comes on |
+| `said`, `ago` | the last message of the host (`hostText`) that `/^(AutoSteer (off:|disengaged (-|for)|not available -|is off)|Guidance stopped|Steer module stopped)/` fits; seconds since then. Any other message must not take its place, and both are forgotten when AutoSteer comes on |
 
 `msg` is the English text, before `hostText()` puts it into the driver's language. It stays inside the terminal: page, server, service, and is not kept. Messages can name
 a field or a line; the filter lets only those about steering through, and the service looks for fixed parts of them and never gives them back.

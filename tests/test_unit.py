@@ -266,6 +266,7 @@ class Rules(unittest.TestCase):
                 (off | {"said": "AutoSteer disengaged - the wheels do not follow: check the steering motor", "ago": 3000}, "wheels"),
                 (off | {"said": "AutoSteer disengaged - the tractor turns otherwise than the wheel angle sensor says: check the sensor", "ago": 5}, "wheels"),
                 (off | {"said": "AutoSteer off: pressure sensor 85% reached the trip point (70%)", "ago": 5}, "module-off"),
+                (off | {"said": "AutoSteer disengaged for the steer wizard", "ago": 5}, "wizard"),
                 # A reason that is not known here: no guess. A message that is not about AutoSteer going off is no reason.
                 (off | {"said": "AutoSteer disengaged - too far from the route", "ago": 5}, "unknown"), (off | {"said": "AutoSteer off: the tool width changed", "ago": 5}, "unknown"),
                 (off | {"said": "RTK fix lost: the RTK bridge carries the position on", "ago": 5, "fix": 5}, "press"),

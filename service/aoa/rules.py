@@ -34,7 +34,7 @@ SAID = (
     ("module-off", ("steer module stopped steering", "reached the trip point")),
 )
 # Only a message that begins so tells why it went off or could not go on. "RTK fix lost: the RTK bridge carries on" does not.
-OFF = ("autosteer off:", "autosteer disengaged -", "autosteer not available -", "autosteer is off", "guidance stopped", "steer module stopped")
+OFF = ("autosteer off:", "autosteer disengaged -", "autosteer disengaged for", "autosteer not available -", "autosteer is off", "guidance stopped", "steer module stopped")
 RECENT = 600        # a reason older than ten minutes says nothing about now; only wheels that did not obey stay a reason
 
 
