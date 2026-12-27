@@ -6,7 +6,7 @@ import secrets
 import threading
 import time
 
-from . import cloud, local, rules, search, texts
+from . import cloud, findings, local, rules, search, texts
 
 PAGES = {"program", "ready", "wifi", "mobile", "wired", "screen", "region", "fields", "worklog", "usb", "together", "update", "service", "test", "power"}
 TOPICS = ("steering", "gps", "work", "fields", "vehicle", "networks", "machine", "help")
@@ -103,7 +103,7 @@ class Helper:
             if filled := texts.parts(text["answer"], own, app):
                 shown[e["id"]] = e | {"ask": text["ask"], "parts": filled, "en": fell and lang != "en"}
         why = self._read("why", lang)
-        kept = {"stamp": stamp, "shown": shown, "why": {c: p for c, x in why.items() if (p := texts.parts(x, own, app))},
+        kept = {"stamp": stamp, "shown": shown, "why": {c: p for c, x in why.items() if (p := texts.parts(x, own, app))}, "app": app,
                 "panel": self._read("panel", "en") | self._read("panel", lang), "index": search.Index({i: e["ask"] for i, e in shown.items()})}
         # One language in memory: a machine speaks one, and a change is rare.
         self.kept = {lang: kept}
@@ -169,6 +169,10 @@ class Helper:
             code = rules.steering(state)
             filled = k["why"].get(code) or k["why"].get("unknown") or filled
             out["code"] = code
+        # What the program found out comes first, then where it stands in the program.
+        elif found := findings.tell(i, state, {c: "".join(t for t, _ in p) for c, p in k["why"].items()}, k["app"]):
+            code, lines = found
+            out |= {"code": code, "lead": k["why"].get(code, []), "list": lines}
         return out | {"parts": filled, "page": e["page"] if e["page"] in PAGES else "program"}
 
     @staticmethod
@@ -187,4 +191,7 @@ class Helper:
             out.insert(0, "grey-buttons")
         if s.get("steer") is False or s.get("idle"):
             out.append("no-steer")
+        # What the dot on the "?" stands for must be in sight.
+        if not s.get("sim"):
+            out = ["tractor-check"] * bool(findings.bad(s)) + ["what-to-set"] * bool(findings.held(s)) + out
         return list(dict.fromkeys(out + ["no-steer", "line", "open-field", "all-ready"]))

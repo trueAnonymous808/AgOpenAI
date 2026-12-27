@@ -62,8 +62,11 @@ async function browser(folder, sound) {
       await to('Page.enable');
       await to('Page.navigate', { url });
       await until('page', () => js(`() => document.readyState === 'complete' && location.href !== 'about:blank'`));
+      // A page without its panel is told as what it is, with the files that came.
+      await until('panel', () => js(`() => !!document.querySelector('#aoa-panel')`), 10000).catch(async e => { throw Error(e.message + ' ' + await js(`() => JSON.stringify({ at: location.href, ready: document.readyState,
+        got: performance.getEntriesByType('resource').map(r => [r.name.split('/').pop(), r.responseStatus, r.decodedBodySize]), names: [typeof LANGS, typeof AgOpenAI, typeof ask] })`)); });
       const mouse = async (type, [x, y]) => to('Input.dispatchMouseEvent', { type, x, y, button: 'left', buttons: type === 'mouseReleased' ? 0 : 1, clickCount: 1 });
-      const at = selector => until(selector, () => js(`s => { const e = document.querySelector(s); if (!e) return null; e.scrollIntoView({block: 'nearest'}); const r = e.getBoundingClientRect(); return r.width ? [r.x + r.width / 2, r.y + r.height / 2] : null; }`, selector));
+      const at = selector => until(selector, () => js(`s => { const e = document.querySelector(s); if (!e) return null; e.scrollIntoView({block: 'nearest'}); const r = e.getBoundingClientRect(); return r.width ? [r.x + r.width / 2, r.y + r.height / 2] : null; }`, selector)).catch(async e => { throw Error(e.message + ' ' + await js(`async () => JSON.stringify({ panel: !document.querySelector('#aoa-panel')?.hidden, says: document.querySelector('.aoa-body')?.innerText.slice(0, 90), devices: (await navigator.mediaDevices.enumerateDevices()).map(d => d.kind) })`)); });
       const down = async s => mouse('mousePressed', await at(s)), up = async s => mouse('mouseReleased', await at(s));
       return { js, to, at, down, up, async click(s) { await down(s); await up(s); }, text: () => js(`() => document.querySelector('.aoa-body').innerText`),
         async picture(name) { const { data } = await to('Page.captureScreenshot', {}); mkdirSync(join(WORK, 'pictures'), { recursive: true }); writeFileSync(join(WORK, 'pictures', name + '.png'), Buffer.from(data, 'base64')); } };
@@ -136,6 +139,20 @@ const CASES = {
       await p.down(MIC); await p.up(MIC);
       await until('asked again', async () => (await p.text()).includes(HU.consent));
       assert.equal(far.got.length, 1);
+    });
+  },
+  async 'a microphone that comes later'() {
+    await stage({ sound: TONE, model: async () => ({ text: '' }) }, async ({ open }) => {
+      const p = await open('hu'), shown = () => p.js(`() => !document.querySelector('.aoa-mic').hidden`);
+      await p.js(`() => { const real = navigator.mediaDevices.enumerateDevices.bind(navigator.mediaDevices); window.none = true; navigator.mediaDevices.enumerateDevices = async () => window.none ? [] : real(); }`);
+      await p.click('#st-ask');
+      await until('list', async () => (await p.text()).includes(HU.often));
+      await sleep(300);
+      assert.equal(await shown(), false);
+      await p.js(`() => { window.none = false; navigator.mediaDevices.dispatchEvent(new Event('devicechange')); }`);
+      await until('the button', shown);
+      await p.js(`() => { window.none = true; navigator.mediaDevices.dispatchEvent(new Event('devicechange')); }`);
+      await until('no button', async () => !await shown());
     });
   },
   async 'touches, closing, a forbidden microphone, no internet'() {
@@ -228,6 +245,40 @@ const CASES = {
       await q.click('#st-ask');
       await q.down(MIC); await q.up(MIC);
       await until('consent', async () => (await q.text()).includes('Cloudflare'));
+    });
+  },
+  async 'the dot on the "?", and what was found'() {
+    await stage({ sound: TONE, model: async () => ({ text: '' }) }, async ({ open }) => {
+      const p = await open('hu'), dot = () => p.js(`() => document.querySelector('#st-ask').classList.contains('aoa-news')`), set = code => p.js(`() => { ${code} }`);
+      await sleep(3500);
+      assert.equal(await dot(), false);
+      await set('m.found = m.changed = m.suggests = true');
+      await until('dot', dot);
+      await p.picture('dot-hu');
+      await p.click('#st-ask');
+      await until('list', async () => (await p.text()).includes(HU.often));
+      assert.equal(await dot(), false);                            // seen
+      assert.equal(await p.js(`() => document.querySelector('.aoa-q').innerText`), 'Rendben van a traktor kormányzása?');
+      await p.click('.aoa-q');
+      await until('what was found', async () => (await p.text()).includes('Nagy holtjáték'));
+      assert.deepEqual(await p.js(`() => [...document.querySelectorAll('.aoa-a li')].map(e => e.className)`), ['aoa-look', 'aoa-good', 'aoa-wait']);
+      await p.picture('found-hu');
+      await p.js(`() => { document.querySelector('.aoa-x').click(); }`);
+      await sleep(3500);
+      assert.equal(await dot(), false);                            // the same again makes no dot
+      await set('m.found = false'); await sleep(3500);          // repaired, and wrong again
+      await set('m.found = true');
+      await until('dot again', dot);
+      await set('m.sim = true');
+      await until('no dot in the simulator', async () => !await dot());
+      const q = await open('ur');
+      await q.js('() => { m.changed = true; }');
+      await q.click('#st-ask'); await q.at('.aoa-q');
+      const learnt = JSON.parse(readFileSync(join(TOP, 'knowledge/lang/ur.json'), 'utf-8'))['what-learnt'].ask[0];
+      await q.js(`t => [...document.querySelectorAll('.aoa-q')].find(e => e.textContent === t).click()`, learnt);
+      await until('changes', () => q.js(`() => document.querySelectorAll('.aoa-a li').length === 2`));
+      await q.picture('learnt-ur');
+      assert.equal(await q.js(`() => { const b = document.querySelector('.aoa-body'); return b.scrollWidth <= b.clientWidth; }`), true);
     });
   },
   async 'every language, 1280 x 800 and 800 x 1280'() {

@@ -22,7 +22,7 @@ import unittest
 TOP = pathlib.Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(TOP / "service"), str(TOP / "trial")]
 import score  # noqa: E402
-from aoa import cloud, helper, local, rules, search, serve, texts  # noqa: E402
+from aoa import cloud, findings, helper, local, rules, search, serve, texts  # noqa: E402
 try:
     import noise  # the trial needs numpy, the product does not
 except ImportError:
@@ -517,6 +517,86 @@ class Rules(unittest.TestCase):
         for code, parts in rules.SAID:
             for part in parts:
                 self.assertIn(part, source, code)
+
+
+@unittest.skipUnless(OS_UI.exists() and APP_UI.exists(), "AgOpenOS and AgOpenWeb are not beside this folder")
+class Findings(unittest.TestCase):
+    V, S = findings.VALUE, findings.SENTENCE
+    GOOD = f"1\tTurning speed\tleft {{left}}, right {{right}}{V}left=21°/s{V}right=22°/s\t"
+    WAITS = "0\tRange of the sensor\tLearning...\t"
+    PLAY = f"2\tPlay\t{{value}}{V}value=2.4°\tMuch play: check the steering joints and the steer angle sensor's mounting"
+    SIDE = (f"2\tAntenna to the side\t{{off}} left of where it is set, give or take {{within}}{V}off:cm=12{V}within:cm=3\t"
+            f"The antenna seems to stand elsewhere than set. Measure it, or set the antenna offset to {{offset}}{V}offset:cm=-7")
+    MOTOR = f"3\tMotor did not follow\t{{value}}{V}value=9 ×\tThe motor does not turn the wheels: check its coupling, its power and the steering oil"
+    HELD = f"Roll zero{S}Starting value {{start}}, suggested {{new}}{V}start=0.10°{V}new=1.90°"
+    LOG = (f"14:05\tRoll zero{S}({{old}} → {{new}}){V}old=0.10°{V}new=0.35°{S}Passes both ways disagree: the zero is off\n"
+           f"13:40\tImplement: {{name}}, with its own steering values{V}name=Kovacs plough\n13:20\tNew starting values")
+
+    @classmethod
+    def setUpClass(cls):
+        cls.h = helper.Helper(str(KNOW), str(OS_UI), str(APP_UI))
+
+    def ask(self, i, lang="en", **state):
+        a = serve.answer(self.h, json.dumps({"do": "answer", "id": i, "lang": lang, "state": {"app": True} | state}).encode())["answer"]
+        self.assertTrue(a["parts"])                 # where it stands in the program is always told
+        return a.get("code"), a.get("list")
+
+    def test_the_tractor_check(self):
+        code, rows = self.ask("tractor-check", checks="\n".join((self.GOOD, self.WAITS, self.PLAY, self.MOTOR)))
+        self.assertEqual((code, [mark for mark, _ in rows]), ("find-bad", ["bad", "look", "good", "wait"]))
+        self.assertEqual(rows[0][1], "The motor does not turn the wheels: check its coupling, its power and the steering oil (Motor did not follow: 9 ×)")
+        self.assertIn("(Play in the steering: 2.4°)", rows[1][1])
+        self.assertEqual([r[1] for r in rows[2:]], ["Good: Turning speed", "Still being measured: Range of the sensor"])
+        self.assertEqual(self.ask("tractor-check", checks=self.GOOD)[0], "find-good")
+        self.assertEqual(self.ask("tractor-check", checks=self.WAITS)[0], "find-learns")
+        self.assertEqual(self.ask("tractor-check", checks=self.PLAY, sim=True), ("find-sim", []))
+
+    def test_what_it_changed_by_itself(self):
+        self.assertEqual(self.ask("what-learnt", tune=True, tuned=self.LOG), ("tune-did", [
+            ["", "14:05  Roll zero \u2066(0.10° → 0.35°)\u2069 Passes both ways disagree: the zero is off"], ["", "13:20  New starting values"]]))      # no name of an implement
+        self.assertEqual(self.ask("what-learnt", tune=True, tuned="")[0], "tune-none")
+        self.assertEqual(self.ask("what-learnt", tune=False)[0], "tune-off")
+        self.assertEqual(len(self.ask("what-learnt", tune=True, tuned="\n".join(["14:05\tNew starting values"] * 30))[1]), findings.MOST)
+
+    def test_what_is_left_to_the_driver(self):
+        tried = f"Look-ahead{self.S}Undone recently, tried again later"
+        code, rows = self.ask("what-to-set", tune=True, checks="\n".join((self.PLAY, self.SIDE)), held=self.HELD + "\n" + tried)
+        self.assertEqual((code, rows[1:]), ("set-some", [["look", "Roll zero Starting value 0.10°, suggested 1.90°"]]))
+        self.assertTrue(rows[0][1].endswith("set the antenna offset to -7 cm"))
+        self.assertTrue(self.ask("what-to-set", checks=self.SIDE, inches=True)[1][0][1].endswith("set the antenna offset to -3 in"))
+        self.assertEqual(self.ask("what-to-set", tune=True, held=tried), ("set-none", []))
+
+    def test_a_program_that_does_not_tell(self):
+        for i in ("tractor-check", "what-learnt", "what-to-set"):
+            for state in ({}, {"checks": "", "tuned": ""}, {"checks": 5, "tune": "x", "held": None}, {"checks": "x\ty\n9\t\t\t\n\t\t\t"}, {"checks": self.PLAY + "x" * findings.LONGEST}):
+                self.assertEqual(self.ask(i, **state), (None, None), (i, state))
+
+    def test_every_language_has_the_words(self):
+        for lang in LANGS:
+            code, rows = self.ask("tractor-check", lang, checks="\n".join((self.GOOD, self.WAITS, self.PLAY, self.SIDE, self.MOTOR)))
+            text = " ".join(line for _, line in rows + self.ask("what-learnt", lang, tune=True, tuned=self.LOG)[1] + self.ask("what-to-set", lang, held=self.HELD)[1])
+            self.assertNotRegex(text, "[{}\x1e\x1f]", lang)
+            for part in ("2.4°", "12 cm", "0.35°", "1.90°", "14:05"):
+                self.assertIn(part, text, lang)
+            if lang != "en":
+                self.assertNotRegex(text, "Much play|The motor does|Passes both|suggested|Still being", lang)
+
+    def test_what_was_found_comes_first(self):
+        first = lambda **state: [q["id"] for q in serve.answer(self.h, json.dumps({"do": "open", "lang": "en", "state": state}).encode())["now"]]
+        self.assertEqual(first(checks=self.PLAY, held=self.HELD), ["tractor-check", "what-to-set", "no-steer"])
+        self.assertNotIn("tractor-check", first(checks=self.GOOD))
+        self.assertNotIn("tractor-check", first(checks=self.PLAY, sim=True))
+
+    def test_the_program_still_says_so(self):
+        shared = TOP.parent / "AgOpenWeb/Shared"
+        read = lambda *names: "".join((shared / name).read_text(encoding="utf-8-sig") for name in names)
+        self.assertIn(r'$"{c.State}\t{c.Name}\t{c.Detail}\t{c.Advice}"', read("AgOpenWeb.RemoteServer/SceneProjector.cs"))
+        watch, tuner = read("AgOpenWeb.Services/SmartSteering/WorkWatchService.cs"), read("AgOpenWeb.Services/SmartSteering/AutoTune/SteerAutoTuner.cs")
+        for text in (*findings.SETTINGS, "Play"):
+            self.assertIn(f'Say("{text}")', watch)
+        self.assertIn('"Starting value {start}, suggested {new}"', tuner)
+        self.assertIn('Say("Implement: {name}', tuner)
+        self.assertIn(r'ToString("HH:mm", CultureInfo.InvariantCulture) + "\t"', tuner)
 
 
 class Search(unittest.TestCase):

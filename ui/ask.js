@@ -6,7 +6,7 @@
      button,                   // the "?"
      call: async request => answer,    // to the service; throws when there is no answer
      lang: () => 'hu', rtl: () => false,
-     state: () => ({...}),     // see service/aoa/rules.py
+     state: () => ({...}),     // see service/aoa/rules.py and findings.py; also looked at every few seconds, for the dot on the "?"
      page: name => {},         // opens a page: 'program', 'wifi', ...
      may: () => true, allow: yes => {},   // whether speech may go over the internet (null: not asked yet), and to keep the answer.
                                // Without them the browser keeps it.
@@ -74,6 +74,8 @@ const AgOpenAI = (() => {
     async function hasMic() {
       try { return MediaRecorder.isTypeSupported(KIND) && (await navigator.mediaDevices.enumerateDevices()).some(d => d.kind === 'audioinput'); } catch { return false; }
     }
+    // Plugged in or pulled out while the panel is open, or found only now by a browser that has just started.
+    navigator.mediaDevices?.addEventListener('devicechange', async () => { const a = first, is = await hasMic(); if (first && first === a && !talk) mic.hidden = !(ears && is); });
     function light(on) { mic.classList.toggle('on', on); label.textContent = text[on ? 'listen' : 'say']; }
     function consent() {
       tell('consent', h('button.aoa-main', { onclick: () => { allow(true); tell('hold'); } }, text.yes), h('button.aoa-main.aoa-no', { onclick: () => { allow(false); start(); } }, text.no));
@@ -150,7 +152,8 @@ const AgOpenAI = (() => {
         }).flat(), ...(!mic.hidden && ears === 'far' && may() ? [h('button.aoa-q.aoa-stop', { onclick: () => { allow(false); start(); } }, text.stop)] : []));
     }
     function answer(a, others) {
-      body.replaceChildren(h('div.aoa-a', { role: 'status' }, h('b', way(a), a.ask), h('p', way(a), words(a.parts)),
+      const lead = a.lead?.length ? [h('p', null, words(a.lead)), h('ul', null, a.list.map(([mark, line]) => h('li' + (mark ? '.aoa-' + mark : ''), { dir: 'auto' }, line)))] : [];
+      body.replaceChildren(h('div.aoa-a', { role: 'status' }, h('b', way(a), a.ask), lead, h('p' + (lead.length ? '.aoa-where' : ''), way(a), words(a.parts)),
         h('button.aoa-main', { onclick: () => follow(a) }, text.show)),
         ...(others.length ? [h('h2', null, text.other), ...others.map(question)] : []), back());
     }
@@ -193,7 +196,7 @@ const AgOpenAI = (() => {
     input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) find(); });
 
     function open() {
-      note.hidden = true; panel.hidden = false; button.setAttribute('aria-expanded', 'true');
+      note.hidden = true; panel.hidden = false; button.setAttribute('aria-expanded', 'true'); dot();
       panel.dir = note.dir = rtl() ? 'rtl' : 'ltr';
       input.value = ''; row.hidden = NO_KEYS.includes(lang()); mic.hidden = true;
       first = null; body.replaceChildren(); load();
@@ -209,6 +212,26 @@ const AgOpenAI = (() => {
       });
     }
     function shut() { turn++; release(false); input.blur(); keys.hidden = true; panel.hidden = true; button.setAttribute('aria-expanded', 'false'); }
+    /* The dot on the "?": the program found something on the tractor, or leaves something to be set, and the panel was not opened since.
+       No sound and nothing over the map. What was measured good in between makes a dot again. */
+    const seen = new Set();
+    function news() {
+      const s = state() || {}, now = [];
+      if (s.sim) return [];
+      for (const line of String(s.checks || '').split('\n')) {
+        const [is, name] = line.split('\t');
+        if (is === '2' || is === '3') now.push(name);
+        else if (is === '1') seen.delete(name);
+      }
+      for (const line of String(s.held || '').split('\n')) if (line.includes('\x1fnew=')) now.push('set ' + line.split('\x1e')[0]);
+      return now;
+    }
+    function dot() {
+      const now = news();
+      if (!panel.hidden) now.forEach(n => seen.add(n));
+      button.classList.toggle('aoa-news', now.some(n => !seen.has(n)));
+    }
+    setInterval(dot, 3000);
     button.classList.add('aoa-button');
     button.addEventListener('click', () => panel.hidden ? open() : shut());
     return { open, close() { shut(); note.hidden = true; } };

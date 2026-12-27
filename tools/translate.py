@@ -2,6 +2,7 @@
 
     python tools/translate.py out en en.txt      writes the texts of a language
     python tools/translate.py in de de.txt       checks de.txt and writes knowledge/*/de.json when it is whole
+    python tools/translate.py add de new.txt     the same with only the new texts; the others stay as they are
     python tools/translate.py show de            every answer as the driver sees it, with the names from the programs
 
 In the file: a line "# id", then for an entry a line of ways to ask with " | " between them, then the answer. For the reasons
@@ -30,12 +31,15 @@ def out(lang, path):
     pathlib.Path(path).write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
 
-def put(lang, path):
+def put(lang, path, more=False):
     english = texts.load(KNOW, "en")
     want = {i: None for i in english} | {f"{kind}:{k}": v for kind in ("why", "panel") for k, v in texts.read(KNOW / kind / "en.json").items()}
     own, app = texts.os_names(NAMES[0], lang), texts.app_names(NAMES[1], lang)
     trial = {plain(q) for q in texts.read(TOP / "trial/questions.json").get(lang, {}).values()}
     know, rest, wrong, owner = {}, {"why": {}, "panel": {}}, [], {}
+    if more:
+        know, rest = texts.load(KNOW, lang), {kind: texts.read(KNOW / kind / f"{lang}.json") for kind in rest}
+        owner = {plain(a): i for i, e in know.items() for a in e["ask"]}
     for block in ("\n" + pathlib.Path(path).read_text(encoding="utf-8-sig")).split("\n# ")[1:]:
         i, *lines = [line.strip() for line in block.split("\n") if line.strip()]
         say = lambda what: wrong.append(f"{i}: {what}")
@@ -72,7 +76,8 @@ def put(lang, path):
             if plain(a) not in trial:
                 kept.setdefault(plain(a), a)
         know[i] = {"ask": list(kept.values()), "answer": text}
-    wrong += [f"{i}: is missing" for i in want]
+    rest = {kind: {key: rest[kind][key] for key in texts.read(KNOW / kind / "en.json") if key in rest[kind]} for kind in rest}
+    wrong += [f"{i}: is missing" for i in want if i not in know and i.partition(":")[2] not in rest.get(i.partition(":")[0], {})]
     if wrong:
         sys.exit("\n".join(wrong) + f"\n{len(wrong)} to put right, nothing written")
     for folder, data in (("lang", {i: know[i] for i in english}), *rest.items()):
@@ -90,4 +95,4 @@ def show(lang):
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    {"out": out, "in": put, "show": show}[sys.argv[1]](*sys.argv[2:])
+    {"out": out, "in": put, "add": lambda lang, path: put(lang, path, True), "show": show}[sys.argv[1]](*sys.argv[2:])

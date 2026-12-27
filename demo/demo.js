@@ -5,11 +5,16 @@ let lang = LANGS[params.get('lang')] ? params.get('lang') : 'en', page = 'progra
 const SAID = { '': '', 'RTK lost': 'AutoSteer disengaged - RTK fix lost', 'Too fast': 'AutoSteer disengaged - above maximum steering speed (25.0 km/h)',
   'Wheels the wrong way': 'AutoSteer off: steering runaway: the wheels turned away from the steer angle (at 12.1°, asked for -3.0°).',
   'Switch at the steering': 'AutoSteer off: steer module stopped steering (switch, button or kickout)' };
-const m = { app: true, operator: true, steer: false, line: true, lost: false, rtk: true, sim: false, ntrip: true, data: true, steerModule: true, idle: false, said: '' };
+const m = { app: true, operator: true, steer: false, line: true, lost: false, rtk: true, sim: false, ntrip: true, data: true, steerModule: true, idle: false, said: '', tune: true, found: false, changed: false, suggests: false };
+// As AgOpenWeb writes them: sentences joined by \x1e, their values after \x1f.
+const FOUND = "2\tPlay\t{value}\x1fvalue=2.4°\tMuch play: check the steering joints and the steer angle sensor's mounting\n", CHECKS = '1\tSteer angle sensor zero\t{value}\x1fvalue=0.2°\t\n1\tTurning speed\tleft {left}, right {right}\x1fleft=21°/s\x1fright=22°/s\t\n0\tRange of the sensor\tLearning...\t';
+const TUNED = '14:05\tRoll zero\x1e({old} → {new})\x1fold=0.10°\x1fnew=0.35°\x1ePasses both ways disagree: the zero is off\n13:20\tLook-ahead\x1e({old} → {new})\x1fold=2.4\x1fnew=2.6\x1eWeaves across the line: longer look-ahead';
 const state = () => ({ app: m.app, operator: m.operator, steer: m.steer, idle: m.idle, line: m.line, lost: m.lost, fix: m.rtk ? 4 : 1, sim: m.sim,
-  ntrip: m.ntrip, data: m.data, modules: { steer: m.steerModule }, ...(m.said ? { said: SAID[m.said], ago: 5 } : {}) });
+  ntrip: m.ntrip, data: m.data, modules: { steer: m.steerModule }, tune: m.tune, checks: (m.found ? FOUND : '1\tPlay\t{value}\x1fvalue=0.6°\t\n') + CHECKS, tuned: m.changed ? TUNED : '',
+  held: m.suggests ? 'Roll zero\x1eStarting value {start}, suggested {new}\x1fstart=0.10°\x1fnew=1.90°' : '', ...(m.said ? { said: SAID[m.said], ago: 5 } : {}) });
 const LABELS = { app: 'Guidance program answers', operator: 'This screen has the control', steer: 'AutoSteer is on', idle: 'Module says: not steering', line: 'A line is chosen',
-  lost: 'No position', rtk: 'RTK fix', sim: 'Simulator', ntrip: 'NTRIP switched on', data: 'Correction arrives', steerModule: 'Steering module heard' };
+  lost: 'No position', rtk: 'RTK fix', sim: 'Simulator', ntrip: 'NTRIP switched on', data: 'Correction arrives', steerModule: 'Steering module heard',
+  tune: 'Automatic tuning is on', found: 'The tractor check found play', changed: 'The tuning changed something', suggests: 'The tuning suggests something' };
 
 function el(tag, props, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
 const ask = AgOpenAI.mount({

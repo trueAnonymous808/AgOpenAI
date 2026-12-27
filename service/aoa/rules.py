@@ -9,13 +9,16 @@ state (what is not known is left out, or None):
   said      the program's last message about AutoSteer going off, in English as the program has it; none once it is on again
   ago       seconds since then
   ntrip     the correction is switched on          data      it arrives
+and what the program found out about the tractor: findings.py.
 """
-KINDS = {"said": str, "ago": (int, float), "fix": int, "modules": dict}        # the others are true or false
+from . import findings
+
+KINDS = {"said": str, "ago": (int, float), "fix": int, "modules": dict} | findings.KINDS        # the others are true or false
 
 
 def clean(state):
     """What came from the page, without what has the wrong kind: that counts as not known."""
-    return {k: v for k, v in state.items() if isinstance(v, KINDS.get(k, bool))} if isinstance(state, dict) else {}
+    return {k: v for k, v in state.items() if isinstance(v, KINDS.get(k, bool)) and not (k in findings.KINDS and len(v) > findings.LONGEST)} if isinstance(state, dict) else {}
 
 
 # The beginning, or a part, of the program's messages (MainViewModel, GpsPipelineService, AutoSteerRules in AgOpenWeb).
@@ -73,4 +76,4 @@ def steering(state):
     return "press" if s.get("line") else "unknown"
 
 
-CODES = {c for c, _ in SAID} | {"program", "not-operator", "simulator", "module-silent", "module-idle", "steers", "rtk-back", "press", "unknown"}
+CODES = {c for c, _ in SAID} | {"program", "not-operator", "simulator", "module-silent", "module-idle", "steers", "rtk-back", "press", "unknown"} | findings.CODES

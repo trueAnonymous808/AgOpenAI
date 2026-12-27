@@ -3,6 +3,8 @@
   background:var(--panel,#161b24); color:var(--text,#e7eef9); border-right:1px solid var(--line,#2a3550); box-shadow:0 0 24px rgba(0,0,0,.5); }
 #aoa-panel,#aoa-note { color-scheme:dark; }
 .aoa-button { width:44px !important; height:44px; min-height:44px !important; margin:6px auto; border:2px solid var(--accent,#2f7fd1) !important; border-radius:50%; color:var(--text,#e7eef9) !important; font-size:24px !important; font-weight:700; line-height:1; }
+.aoa-button { position:relative; }
+.aoa-button.aoa-news::after { content:""; position:absolute; top:-5px; inset-inline-end:-5px; width:14px; height:14px; border-radius:50%; background:#f2a33a; border:2px solid var(--panel,#161b24); }
 .aoa-button[aria-expanded=true] { background:var(--accent,#2f7fd1) !important; }
 #aoa-panel[hidden],#aoa-note[hidden],#aoa-keys[hidden],.aoa-ask[hidden],.aoa-mic[hidden] { display:none; }
 .aoa-head { display:flex; align-items:center; gap:8px; padding:8px 8px 8px 18px; border-bottom:1px solid var(--line,#2a3550); }
@@ -28,6 +30,10 @@
 .aoa-a { margin:12px 0; padding:16px; border-inline-start:4px solid var(--accent,#2f7fd1); background:var(--bg,#0f1115); border-radius:4px; }
 .aoa-a b { display:block; margin-bottom:8px; } .aoa-a p,#aoa-note p { margin:0 0 14px; font-size:19px; line-height:1.45; }
 .aoa-a em,#aoa-note em { font-style:normal; font-weight:600; color:#8fc3ff; }
+.aoa-a ul { margin:0 0 14px; padding:0; list-style:none; } .aoa-a li { margin:0 0 8px; padding-inline-start:28px; position:relative; font-size:18px; line-height:1.4; text-align:start; overflow-wrap:anywhere; }
+.aoa-a li:not([class]) { padding-inline-start:0; }
+.aoa-a li[class]::before { position:absolute; inset-inline-start:2px; font-weight:700; } .aoa-bad::before { content:"✕"; color:#ff8a80; } .aoa-look::before { content:"!"; color:#f2a33a; } .aoa-good::before { content:"✓"; color:#7bd88f; } .aoa-wait::before { content:"…"; }
+.aoa-where { color:var(--muted,#9fb3cc); }
 .aoa-main { min-height:56px; padding:6px 24px; color:#fff; border:0; border-radius:8px; background:var(--accent,#2f7fd1); }
 .aoa-main.aoa-no { margin-inline-start:10px; background:var(--raised,#1b2333); border:1px solid var(--line,#2a3550); }
 .aoa-main + .aoa-q { margin-top:16px; }

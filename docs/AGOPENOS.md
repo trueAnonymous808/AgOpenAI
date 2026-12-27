@@ -121,13 +121,38 @@ The program goes on being drawn beside the panel: opening it must **not** count 
 a field or a line; the filter lets only those about steering through, and the service looks for fixed parts of them and never gives them back.
 `publish-app.sh` should check that these names are still there, as it does for the others.
 
+### What it found out about the tractor (not in a release yet)
+
+The program checks the tractor and tunes its own steering while one works, but tells it only in a tab of the steering settings. Three questions tell it here
+("Is the tractor's steering in order?", "What did the steering learn today?", "What should I set?"), and a dot on the "?" shows that there is something new. No sound,
+nothing over the map, and nothing is set: the helper only reads. Six more values, added to what `ready()` gives back:
+
+```js
+...(typeof config !== 'undefined' && config && config.autosteer ? {
+  tune: !!config.autosteer.autoTune, checks: config.autosteer.tractorChecks || '', held: config.autosteer.tuneHeld || '',
+  tuned: (config.autosteer.tuneLog || '').split('\n').filter(l => !l.includes('\tImplement:')).join('\n'),     // no names of implements
+  inches: !isMetric() } : {}),
+```
+
+| Name | What it is |
+|---|---|
+| `checks` | the tractor check: a line each of state (0 measured, 1 good, 2 look, 3 wrong), name, detail, advice, with tabs |
+| `tuned` | the changes of the automatic tuning, the newest first: `HH:mm`, tab, text |
+| `held` | what the tuning would set, but its limits leave to the driver |
+| `tune`, `inches` | automatic tuning is on; lengths in inches |
+
+`sim` is there already: in the simulator nothing is told and there is no dot. The texts go as the program has them (`OperatorText`: English templates with values); the
+service puts them into the driver's language with the program's own translations. Without these values the three answers only say where it stands in the program.
+The page asks `state()` every three seconds for the dot; that costs no request.
+
 ## To try before it is given to anyone
 
 1. The page of a terminal in a virtual machine: open, type, touch, "Show me", all with the simulator on, 1280 × 800 and 800 × 1280, Hungarian, Urdu, Chinese.
 2. Each reason once: no line, another screen in control, module pulled out, too fast, RTK lost.
 3. `systemctl stop aow-ask.socket aow-ask.service`: the panel says that it does not answer, everything else goes on.
 4. The load of the processor with the panel open, and the guidance loop's worst gap, with and without.
-5. An update of the program and going back: the names in the answers follow.
+5. The dot: comes with something new in the tractor check, goes when the panel is opened, stays away in the simulator.
+6. An update of the program and going back: the names in the answers follow.
 
 ## Asking by voice
 

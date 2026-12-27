@@ -51,6 +51,13 @@ the wrong ones in the 31 languages, none in English and Hungarian. Below it the 
 languages, and held in the other half. One way to ask ("I hung on another implement") stood in the wrong entry in all languages; the questions showed it, and it was moved.
 It cost Hungarian one of the 20 spoken questions.
 
+**Three more entries** (28 December: the tractor check, what the steering learnt, what to set), so 126. The old questions find their entry as before: Hungarian 117 and
+English 113 of 123, the 31 languages 89 of 100 (90 before). The new ones, asked by somebody who had not seen them: Hungarian three of three, English two of three, and
+"what has it changed by itself lately?" in only 16 of the 31 languages. That one is said in too many ways for a search that compares pieces of words. Ways to ask that
+took the direct answer from an old question were taken out again.
+The spoken questions in cab noise, looked up again: the same in most languages, English 90 (94 before; one question that stood third by a hair and is fourth now),
+Romanian 84 (85 before; one recording), which is just under the bar.
+
 ## As the browser sends it
 
 The recordings above were WAV files. The panel sends compressed sound (Opus in WebM). The same cab recordings, after Chrome's own compression at 32,000 bits a second:
@@ -113,7 +120,7 @@ measured. So: only on a processor with AVX2, and not where memory is short. What
 - **Made voices speak more clearly than people**, and the noise is worked out, not recorded. A real cab, a dialect, a child's or an old voice, a poor microphone at
   arm's length: all untried.
 - 20 questions are few. With them, 95 of 100 can be anything from 76 to 99, and 88 from 67 to 96.
-- The recordings cover 20 of the 123 entries, the questions in 31 languages 41 of them.
+- The recordings cover 20 of the 126 entries, the questions in 31 languages 42 of them.
 - Some of the new questions fit two entries ("how many hectares did I do"); only one was counted as right.
 - 24 more languages are not measured.
 - Cloudflare's own copy of the model was not tried.

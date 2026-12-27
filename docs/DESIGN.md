@@ -216,6 +216,13 @@ machine for strong tablets.
 - The program's page tells role, line, AutoSteer and the last reason why it went off or did not switch on.
 - The address of the Worker in a file, as for fault data. Without it everything that needs internet stays hidden.
 
+## What the program found out by itself
+
+Added on 28 December, as the owner wished: the helper is not only for questions. The guidance program already measures the tractor and tunes its steering; the helper
+tells it in plain words and shows by a silent dot that there is something to look at (`service/aoa/findings.py`). What it does **not** do: speak without being asked, work
+out a diagnosis of its own, or change a setting. Learning stays with the program's tuning, which goes in small steps and takes back what was worse.
+Later, perhaps: a button that sets what is suggested. That needs a change in AgOpenWeb.
+
 ## Tests
 
 - **Knowledge:** every language has every entry; the marks for names fit both programs; pages exist; no answer is too long.
