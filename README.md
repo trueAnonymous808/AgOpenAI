@@ -1,19 +1,19 @@
 # AgOpenAI
 
-A helper for the farmer on the terminal of [AgOpenOS](https://github.com/trueAnonymous808/AgOpenOS): ask it aloud, type, or touch a ready question,
+A helper for the farmer on the terminal of [AgOpenOS](https://github.com/trueAnonymous808/AgOpenOS): touch a ready question or type your own,
 in your own language. It explains and shows. It never steers, switches or changes a setting.
 
-**It is being built and can not be used yet.** What it will be: [DESIGN.md](docs/DESIGN.md).
+**It is in AgOpenOS since [26.12.27.1](https://github.com/trueAnonymous808/AgOpenOS/releases/tag/v26.12.27.1), behind the "?" at the left.** It works without internet. Asking aloud is planned, not made yet: [DESIGN.md](docs/DESIGN.md).
 
 | Part | State |
 |---|---|
 | Ready questions | 123, in all 33 languages of AgOpenOS. The English answers are checked against the source of both programs; every name of a button comes from them |
 | Finding the answer without internet | Works. In nine of ten questions the right one is among the three it offers; Tamil and Brazilian Portuguese are weaker: [TRIAL.md](docs/TRIAL.md) |
-| "Why does it not steer?" | The rules are written and tested with made-up states; not yet joined to the program's page |
-| Understanding speech | Measured with made voices and made noise: [TRIAL.md](docs/TRIAL.md) |
-| The "?" and its panel | Work in the browser with a made-up machine; not yet in AgOpenOS |
+| "Why does it not steer?" | Looks at what the program says at that moment. Tested with made-up states and in a virtual machine |
+| Understanding speech | Not made yet. Measured with made voices and made noise: [TRIAL.md](docs/TRIAL.md) |
+| The "?" and its panel | Work in the browser with a made-up machine, and in AgOpenOS |
 | The part on the internet, reading aloud | Not begun |
-| Built into AgOpenOS | On a trial branch, in no release. In a virtual machine every check of it passes (2026-12-27, `.github/workflows/trial.yml`); not yet tried on a real terminal. How it is done: [AGOPENOS.md](docs/AGOPENOS.md) |
+| Built into AgOpenOS | Released in 26.12.27.1. In a virtual machine every check of it passes; not yet tried on a real terminal. How it is done: [AGOPENOS.md](docs/AGOPENOS.md) |
 
 No native speaker has checked the texts. Nothing has been tried in a real cab.
 
