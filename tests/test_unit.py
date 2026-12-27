@@ -63,6 +63,17 @@ class Knowledge(unittest.TestCase):
                     self.assertIsNotNone(texts.fill(e["answer"], own, app), (lang, i, texts.marks(e["answer"])))
 
 
+class Questions(unittest.TestCase):
+    def test_all_are_there(self):
+        for lang, asked in texts.read(TOP / "trial/questions.json").items():
+            self.assertEqual(sorted(asked), sorted(IDS), lang)
+            know = {a.casefold() for e in texts.load(KNOW, lang).values() for a in e["ask"]}
+            self.assertFalse(know & {q.casefold() for q in asked.values()}, lang)     # else the trial proves nothing
+
+    def test_every_language_of_the_trial_has_a_voice(self):
+        self.assertEqual(set(texts.read(TOP / "trial/questions.json")), set(texts.read(TOP / "trial/downloads.json")["voices"]))
+
+
 class Texts(unittest.TestCase):
     def test_fill(self):
         self.assertEqual(texts.fill("Open {os:a}, then {app:Go on…}.", {"a": "Fields"}, {"Go on…": "Weiter…"}), "Open Fields, then Weiter.")
