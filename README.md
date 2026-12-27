@@ -3,16 +3,16 @@
 A helper for the farmer on the terminal of [AgOpenOS](https://github.com/trueAnonymous808/AgOpenOS): touch a ready question or type your own,
 in your own language. It explains and shows. It never steers, switches or changes a setting.
 
-**It is in AgOpenOS since [26.12.27.1](https://github.com/trueAnonymous808/AgOpenOS/releases/tag/v26.12.27.1), behind the "?" at the left.** It works without internet. Asking aloud is planned, not made yet: [DESIGN.md](docs/DESIGN.md).
+**It is in AgOpenOS since [26.12.27.1](https://github.com/trueAnonymous808/AgOpenOS/releases/tag/v26.12.27.1), behind the "?" at the left.** It works without internet. Asking aloud is written, but not in AgOpenOS yet: [DESIGN.md](docs/DESIGN.md).
 
 | Part | State |
 |---|---|
 | Ready questions | 123, in all 33 languages of AgOpenOS. The English answers are checked against the source of both programs; every name of a button comes from them |
 | Finding the answer without internet | Works. In nine of ten questions the right one is among the three it offers; Tamil and Brazilian Portuguese are weaker: [TRIAL.md](docs/TRIAL.md) |
 | "Why does it not steer?" | Looks at what the program says at that moment. Tested with made-up states and in a virtual machine |
-| Understanding speech | Not made yet. Measured with made voices and made noise: [TRIAL.md](docs/TRIAL.md) |
+| Asking by voice | Written, in no release: hold a button and speak, in 7 languages so far. Works on a computer with a stand-in for Cloudflare; the real one, a real microphone and a real cab are untried: [CLOUD.md](docs/CLOUD.md), [TRIAL.md](docs/TRIAL.md) |
 | The "?" and its panel | Work in the browser with a made-up machine, and in AgOpenOS |
-| The part on the internet, reading aloud | Not begun |
+| Free answers from the internet, reading aloud | Not begun |
 | Built into AgOpenOS | Released in 26.12.27.1. In a virtual machine every check of it passes; not yet tried on a real terminal. How it is done: [AGOPENOS.md](docs/AGOPENOS.md) |
 
 No native speaker has checked the texts. Nothing has been tried in a real cab.
@@ -29,7 +29,7 @@ anything is written. `show hu` prints every answer with the real names in it.
 
 ## Tests
 
-`python -m unittest discover -s tests` (Python 3, nothing else needed; those of the made noise need `numpy`). With AgOpenOS and AgOpenWeb beside this folder
+`python -m unittest discover -s tests` (Python 3, nothing else needed; those of the made noise need `numpy`), `node --test tests/cloud.test.mjs` and `node tests/panel.mjs` (Node 24, Chrome). With AgOpenOS and AgOpenWeb beside this folder
 the names of buttons and the program's messages are checked against them, too.
 
 Licence: Apache 2.0.

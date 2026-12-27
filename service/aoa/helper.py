@@ -1,7 +1,11 @@
-"""Answers from the machine itself: no internet, no model. The page asks, this looks up."""
+"""Answers from the machine itself: no internet, no model. The page asks, this looks up. Only what is spoken goes out, to become text (cloud.py)."""
+import base64
 import os
+import secrets
+import threading
+import time
 
-from . import rules, search, texts
+from . import cloud, rules, search, texts
 
 PAGES = {"program", "ready", "wifi", "mobile", "wired", "screen", "region", "fields", "worklog", "usb", "together", "update", "service", "test", "power"}
 TOPICS = ("steering", "gps", "work", "fields", "vehicle", "networks", "machine", "help")
@@ -15,12 +19,47 @@ class Refused(Exception):
 
 
 class Helper:
-    """knowledge: this repository's folder; os_ui: AgOpenOS's pages; app_i18n: the guidance program's languages."""
+    """knowledge: this repository's folder; os_ui: AgOpenOS's pages; app_i18n: the guidance program's languages;
+    address: a file {"address": "https://..."} of what turns speech into text. Without one nothing can be spoken."""
 
-    def __init__(self, knowledge, os_ui, app_i18n):
+    def __init__(self, knowledge, os_ui, app_i18n, address=None):
         self.folder, self.os_ui, self.app_i18n = knowledge, os_ui, app_i18n
         self.entries = texts.read(os.path.join(knowledge, "entries.json"))
         self.kept = {}
+        self.spoken = set(texts.read(os.path.join(knowledge, "speech.json")))       # heard well enough in the trial
+        self.address, self.day = address, (None, "")
+        self.lock, self.hearing = threading.Lock(), threading.Lock()
+
+    def _where(self, lang):
+        """Where to send what is said in this language, or None."""
+        try:
+            to = texts.read(self.address)["address"] if self.address and isinstance(lang, str) and lang in self.spoken else None
+        except (OSError, ValueError, KeyError, TypeError):
+            return None
+        return to if cloud.usable(to) else None
+
+    def _hear(self, req):
+        lang, sound = req.get("lang"), req.get("sound")
+        to = self._where(lang)
+        if not to:
+            raise Refused("unknown")
+        try:
+            sound = base64.b64decode(sound, validate=True)
+        except (ValueError, TypeError):
+            raise Refused("bad-request") from None
+        if not sound.startswith(cloud.WEBM) or len(sound) > cloud.MOST:
+            raise Refused("bad-request")
+        # A number of chance, another one every day: it only counts the questions of a machine.
+        today = time.strftime("%Y-%m-%d", time.gmtime())
+        if self.day[0] != today:
+            self.day = (today, secrets.token_hex(8))
+        # One at a time: there is one driver, and a slow connection should not carry two.
+        if not self.hearing.acquire(blocking=False):
+            raise cloud.Away("failed")
+        try:
+            return cloud.hear(to, sound, lang, self.day[1])
+        finally:
+            self.hearing.release()
 
     def _stamp(self, lang):
         # The guidance program can be updated while this runs: then its names are read again.
@@ -67,14 +106,27 @@ class Helper:
         return {}
 
     def ask(self, req):
-        """One request of the page, one answer. {"do": "open" | "find" | "answer", "lang": ..., "state": {...}, "text" | "id": ...}"""
+        """One request of the page, one answer. {"do": "open" | "find" | "hear" | "answer", "lang": ..., "state": {...}, "text" | "sound" | "id": ...}"""
+        if req.get("do") != "hear":
+            with self.lock:
+                return self._answered(req)
+        try:
+            heard = self._hear(req)         # seconds, so the others are not kept waiting
+        except cloud.Away as e:
+            return {"sorry": str(e)}
+        if not heard:
+            return {"sorry": "nothing"}
+        with self.lock:
+            return {"heard": heard[:LONGEST]} | self._answered(req | {"do": "find", "text": heard})
+
+    def _answered(self, req):
         do, k = req.get("do"), self._language(req.get("lang"))
         state = rules.clean(req.get("state"))
         if do == "open":
             topics = {t: [] for t in TOPICS}
             for e in k["shown"].values():
                 topics[e["topic"]].append(self._title(e))
-            return {"panel": k["panel"], "now": [self._title(k["shown"][i]) for i in self.now(state) if i in k["shown"]][:3],
+            return {"panel": k["panel"], "speak": bool(self._where(req.get("lang"))), "now": [self._title(k["shown"][i]) for i in self.now(state) if i in k["shown"]][:3],
                     "topics": [{"topic": t, "all": all_} for t, all_ in topics.items() if all_]}
         if do == "answer":
             if not isinstance(req.get("id"), str) or req["id"] not in k["shown"]:

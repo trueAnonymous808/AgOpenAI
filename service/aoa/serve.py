@@ -1,4 +1,4 @@
-"""The service on the terminal: python3 -m aoa.serve <socket> <knowledge> <AgOpenOS ui> <AgOpenWeb i18n>
+"""The service on the terminal: python3 -m aoa.serve <socket> <knowledge> <AgOpenOS ui> <AgOpenWeb i18n> [<file with the address for speech>]
 
 AgOpenOS's server passes a request on as one line of JSON and gets one line back, as it does for "Work together".
 What was asked is written down nowhere."""
@@ -11,7 +11,7 @@ import time
 
 from .helper import Helper, Refused
 
-MOST = 64 * 1024
+MOST = 144 * 1024       # a recording of 96 KB in base64, and a little more
 
 
 def answer(helper, line):
@@ -67,8 +67,11 @@ def main(path, *folders):
     given = os.environ.get("LISTEN_PID") == str(os.getpid()) and os.environ.get("LISTEN_FDS") == "1"
     if not given and os.path.exists(path):
         os.unlink(path)
-    # One after the other: an answer takes milliseconds, and the steering needs the processor more.
-    with socketserver.UnixStreamServer(path, Request, bind_and_activate=not given) as server:
+    class Server(socketserver.ThreadingMixIn, socketserver.UnixStreamServer):
+        # Answers come one after the other (Helper.lock); only a recording on a slow connection waits beside them.
+        daemon_threads = True
+
+    with Server(path, Request, bind_and_activate=not given) as server:
         if given:
             server.socket.close()
             server.socket = socket.socket(fileno=3)

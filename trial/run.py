@@ -124,11 +124,17 @@ def main():
     p.add_argument("--prompt", help="JSON {language: words of the subject}, given to the recogniser")
     p.add_argument("--noise", help="a WAV of a real cab, 16 kHz mono 16 bit")
     p.add_argument("--levels", help="only these noises, such as cab,loud")
+    p.add_argument("--sent", action="store_true", help="the cab recordings after the browser's compression, made by: node tests/panel.mjs --sent hu ...")
     p.add_argument("--name", default="result")
     a = p.parse_args()
     cab, mark = cab_noise(a.noise), "." + a.name if a.noise else ""
     asked, prompts, rows = texts.read(HERE / "questions.json"), texts.read(a.prompt) if a.prompt else {}, []
     langs = a.langs or list(asked)
+    if a.sent:
+        for l in langs:
+            todo = [(p.name.split(".")[0], GATE, p) for p in sorted((WORK / "sound" / l).glob("*.sent.wav"))]
+            rows += judge(l, todo, hear(l, [t[2] for t in todo], ""), asked[l])
+        return show(rows, langs)
     # The speaking and mixing uses the processor, the recognising the graphics card: both at the same time.
     with concurrent.futures.ProcessPoolExecutor(6) as makers, concurrent.futures.ThreadPoolExecutor(2) as hearers:
         made = {makers.submit(prepare, l, asked[l], cab, mark, a.fewer): l for l in langs}

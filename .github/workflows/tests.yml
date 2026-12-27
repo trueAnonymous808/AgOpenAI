@@ -16,4 +16,11 @@ jobs:
           git clone -q --depth 1 https://github.com/trueAnonymous808/AgOpenWeb.git
       - run: python3 -m unittest discover -s tests -v
         working-directory: AgOpenAI
-      - run: node --check AgOpenAI/ui/ask.js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test tests/cloud.test.mjs
+        working-directory: AgOpenAI
+      # In a real browser, with a file as its microphone.
+      - run: node tests/panel.mjs
+        working-directory: AgOpenAI

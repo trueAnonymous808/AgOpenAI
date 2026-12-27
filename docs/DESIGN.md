@@ -1,6 +1,7 @@
 # AgOpenAI design
 
-> Status, 27 December 2026: approved by the owner. Built in the order below; what is ready stands in the README.
+> Status, 27 December 2026: approved by the owner. Built in the order below; what is ready stands in the README. Step 3 was made smaller: the Worker only turns
+> speech into text, and the machine looks the answer up itself ([PLAN-SPEECH.md](PLAN-SPEECH.md)).
 
 ## What it is for
 

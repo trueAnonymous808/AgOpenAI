@@ -1,4 +1,6 @@
-"""The panel with a made-up machine: python demo/demo.py [port]    then open http://localhost:5190
+"""The panel with a made-up machine: python demo/demo.py [port] [address.json]    then open http://localhost:5190
+
+address.json, {"address": "http://127.0.0.1:5191"}, names what turns speech into text; without it there is no button for speaking.
 
 It starts no guidance program and talks to no module. The names of the buttons come from AgOpenOS and AgOpenWeb beside this folder."""
 import json
@@ -50,6 +52,7 @@ if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 5190
     if not (OS_UI.exists() and APP_I18N.exists()):
         sys.exit("AgOpenOS and AgOpenWeb must lie beside this folder: the names of the buttons are read from them.")
-    Handler.helper = Helper(str(TOP / "knowledge"), str(OS_UI), str(APP_I18N))
-    print(f"http://localhost:{port}", flush=True)
-    ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()
+    Handler.helper = Helper(str(TOP / "knowledge"), str(OS_UI), str(APP_I18N), *sys.argv[2:3])
+    with ThreadingHTTPServer(("127.0.0.1", port), Handler) as server:
+        print(f"http://localhost:{server.server_port}", flush=True)
+        server.serve_forever()

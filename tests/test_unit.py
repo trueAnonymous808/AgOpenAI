@@ -2,6 +2,8 @@
 
 With the other two programs beside this folder, the names in the answers are checked against their texts too."""
 import array
+import base64
+import http.server
 import io
 import json
 import math
@@ -20,7 +22,7 @@ import unittest
 TOP = pathlib.Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(TOP / "service"), str(TOP / "trial")]
 import score  # noqa: E402
-from aoa import helper, rules, search, serve, texts  # noqa: E402
+from aoa import cloud, helper, rules, search, serve, texts  # noqa: E402
 try:
     import noise  # the trial needs numpy, the product does not
 except ImportError:
@@ -52,6 +54,12 @@ class Knowledge(unittest.TestCase):
             self.assertEqual(list(know), IDS, lang)
             for folder in ("why", "panel"):
                 self.assertEqual(list(texts.read(KNOW / folder / f"{lang}.json")), list(texts.read(KNOW / folder / "en.json")), (lang, folder))
+            panel = texts.read(KNOW / "panel" / f"{lang}.json")
+            self.assertTrue(all(t.strip() == t and t for t in panel.values()), lang)
+            self.assertLess(len(panel["say"]), 32, lang)        # it stands on a button
+            self.assertIn("Cloudflare", panel["consent"], lang)
+            # Serbian is written in Latin letters here, as in both programs.
+            self.assertEqual(bool(re.search("[\u0400-\u04ff]", " ".join(panel.values()))), lang in ("bg", "ru", "uk"), lang)
             for i, e in know.items():
                 self.assertGreaterEqual(len(e["ask"]), 3, (lang, i))
                 self.assertTrue(all(a.strip() == a and 2 < len(a) < 90 for a in e["ask"]), (lang, i))
@@ -234,6 +242,125 @@ class Service(unittest.TestCase):
             self.assertNotIn("secret", sys.stderr.getvalue())
         finally:
             sys.stderr = old
+
+
+@unittest.skipUnless(OS_UI.exists() and APP_UI.exists(), "AgOpenOS and AgOpenWeb are not beside this folder")
+class Spoken(unittest.TestCase):
+    SOUND = cloud.WEBM + b"sound" * 100
+
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory()
+        self.addCleanup(self.folder.cleanup)
+        self.where, self.got, self.gives = pathlib.Path(self.folder.name) / "address.json", [], (200, b'{"text": " Mi\xc3\xa9rt nem korm\xc3\xa1nyoz a traktor? "}')
+        self.wait = threading.Event()
+        self.wait.set()
+        test = self
+
+        class Far(http.server.BaseHTTPRequestHandler):
+            def log_message(self, *_):
+                pass
+
+            def do_POST(self):
+                test.got.append((self.path, dict(self.headers), self.rfile.read(int(self.headers["Content-Length"]))))
+                test.wait.wait(10)
+                status, body = test.gives
+                self.send_response(status)
+                self.send_header("Content-Length", str(len(body)))
+                if status == 302:
+                    self.send_header("Location", "/elsewhere")
+                self.end_headers()
+                self.wfile.write(body)
+            do_GET = do_POST
+        self.far = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Far)
+        self.far.handle_error = lambda *_: None       # who hung up in time
+        threading.Thread(target=self.far.serve_forever, daemon=True).start()
+        self.addCleanup(self.far.server_close)
+        self.addCleanup(self.far.shutdown)
+        self.address(f"http://127.0.0.1:{self.far.server_port}/")
+        self.h = helper.Helper(str(KNOW), str(OS_UI), str(APP_UI), str(self.where))
+
+    def address(self, to):
+        self.where.write_text(json.dumps({"address": to}))
+
+    def ask(self, **req):
+        return serve.answer(self.h, json.dumps({"lang": "hu", "do": "hear", "sound": base64.b64encode(self.SOUND).decode()} | req).encode())
+
+    def test_what_was_said_gets_its_answer(self):
+        a = self.ask(state={"app": True, "line": False})
+        self.assertEqual((a["heard"], a["answer"]["id"], a["answer"]["code"]), ("Miért nem kormányoz a traktor?", "no-steer", "no-line"))
+
+    def test_only_the_sound_the_language_and_a_number_go_out(self):
+        secret = {"app": True, "said": "AutoSteer off: Kovacs field 47.1234 19.5678", "ago": 1, "modules": {"steer": True, "Kovacs": True}, "password": "Kovacs"}
+        for _ in range(2):
+            self.ask(state=secret, name="Kovacs", text="Kovacs")
+        (path, head, body), (_, again, _) = self.got
+        self.assertEqual((path, body), ("/v1/hear", self.SOUND))
+        self.assertEqual({k.lower() for k in head}, {"accept-encoding", "connection", "content-length", "content-type", "host", "user-agent", "x-day", "x-lang"})
+        self.assertRegex(head["X-Day"], "^[0-9a-f]{16}$")
+        self.assertEqual((head["X-Lang"], head["User-Agent"], head["X-Day"]), ("hu", "AgOpenAI", again["X-Day"]))
+        self.assertNotIn("Kovacs", str(self.got))
+        self.h.day = ("2026-01-01", self.h.day[1])      # the next day it is another number
+        self.ask()
+        self.assertNotEqual(self.got[2][1]["X-Day"], head["X-Day"])
+
+    def test_without_an_address_nothing_goes_out(self):
+        self.assertTrue(self.ask(do="open")["speak"])
+        for to in ("", None, 5, ["https://x"], "ftp://x", "http://example.com", "https://", "x", "http://localhost.example.com", "http://[::1"):
+            self.address(to)
+            self.assertFalse(self.ask(do="open")["speak"], to)
+            self.assertEqual(self.ask(), {"error": "unknown"}, to)
+        self.where.write_text("{")
+        self.assertEqual(self.ask(), {"error": "unknown"})
+        self.where.unlink()
+        self.assertFalse(self.ask(do="open")["speak"])
+        self.assertFalse(helper.Helper(str(KNOW), str(OS_UI), str(APP_UI)).ask({"do": "open", "lang": "hu"})["speak"])
+        self.assertEqual(self.got, [])
+
+    def test_languages(self):
+        self.assertLessEqual(self.h.spoken, set(LANGS))
+        for lang in ("ta", "xx", None, 5, ["hu"], "../hu"):
+            self.assertFalse(self.ask(do="open", lang=lang)["speak"], lang)
+            self.assertEqual(self.ask(lang=lang), {"error": "unknown"}, lang)
+        self.assertEqual(self.got, [])
+
+    def test_what_is_not_a_recording(self):
+        for sound in (None, 5, "", "%%%", "\u00e9", base64.b64encode(b"RIFF1234").decode(), base64.b64encode(cloud.WEBM + bytes(cloud.MOST)).decode()):
+            self.assertEqual(self.ask(sound=sound), {"error": "bad-request"}, str(sound)[:20])
+        self.assertEqual(self.got, [])
+        most = base64.b64encode(cloud.WEBM + bytes(cloud.MOST - 4)).decode()
+        self.assertIn("heard", self.ask(sound=most))
+        self.assertLess(len(json.dumps({"do": "hear", "lang": "zh-Hans", "sound": most, "state": {"said": "x" * 900}})), serve.MOST)
+
+    def test_why_there_is_no_text(self):
+        for gives, why in (((429, b'{"error":"used-up"}'), "used-up"), ((503, b""), "failed"), ((400, b"{}"), "failed"), ((302, b""), "failed"), ((200, b"<html>Sign in</html>"), "failed"),
+                           ((200, b"[]"), "failed"), ((200, b"{}"), "failed"), ((200, b"\xff\xfe"), "failed"), ((200, b'{"text": 5}'), "nothing"), ((200, b'{"text": "  "}'), "nothing"),
+                           ((200, b'{"text": "' + b"x" * 9000 + b'"}'), "failed")):
+            self.gives = gives
+            self.assertEqual(self.ask(), {"sorry": why}, gives)
+        self.assertNotIn("/elsewhere", [p for p, _, _ in self.got])
+        self.gives = (200, b'{"text": "zzzz qqqq"}')
+        self.assertEqual(self.ask(), {"heard": "zzzz qqqq", "hits": []})
+        self.address("http://127.0.0.1:9")
+        self.assertEqual(self.ask(), {"sorry": "offline"})
+
+    def test_a_slow_connection_keeps_nobody_waiting(self):
+        self.wait.clear()
+        out = []
+        slow = threading.Thread(target=lambda: out.append(self.ask()))
+        slow.start()
+        while not self.got:
+            time.sleep(0.01)
+        start = time.perf_counter()
+        self.assertIn("answer", self.ask(do="answer", id="wifi"))
+        self.assertEqual(self.ask(), {"sorry": "failed"})           # one recording at a time
+        self.assertLess(time.perf_counter() - start, 1)
+        self.wait.set()
+        slow.join()
+        self.assertIn("heard", out[0])
+        self.wait.clear()
+        with self.assertRaisesRegex(cloud.Away, "offline"):
+            cloud.hear(f"http://127.0.0.1:{self.far.server_port}", self.SOUND, "hu", "0" * 16, wait=0.3)
+        self.wait.set()
 
 
 class Rules(unittest.TestCase):

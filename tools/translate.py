@@ -16,7 +16,7 @@ from aoa import texts  # noqa: E402
 
 KNOW = TOP / "knowledge"
 NAMES = (str(TOP.parent / "AgOpenOS/rootfs/usr/share/aow/ui"), str(TOP.parent / "AgOpenWeb/Shared/AgOpenWeb.RemoteServer/wwwroot/i18n"))
-LONGEST = {"why": 330, "panel": 110}
+LONGEST = {"why": 330, "panel": 110, "panel:consent": 200}
 
 
 def plain(ask):
@@ -53,7 +53,7 @@ def put(lang, path):
             say(f"the names in braces are not those of the English text: {sorted(set(texts.marks(source)) ^ set(texts.marks(text)))}")
         elif (shown := texts.fill(text, own, app)) is None or "{" in shown or "}" in shown:
             say("a brace is wrong, or a name is not in the programs")
-        if len(texts.MARK.sub("x" * 12, text)) >= (330 if entry else LONGEST[kind]):
+        if len(texts.MARK.sub("x" * 12, text)) >= (330 if entry else LONGEST.get(i, LONGEST[kind])):
             say(f"too long, {len(texts.MARK.sub('x' * 12, text))} letters with 12 for each name")
         if not entry:
             rest[kind][key] = text
