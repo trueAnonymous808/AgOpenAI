@@ -22,7 +22,7 @@ import unittest
 TOP = pathlib.Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(TOP / "service"), str(TOP / "trial")]
 import score  # noqa: E402
-from aoa import cloud, findings, helper, local, rules, search, serve, texts  # noqa: E402
+from aoa import cloud, findings, helper, local, name, rules, search, serve, texts  # noqa: E402
 try:
     import noise  # the trial needs numpy, the product does not
 except ImportError:
@@ -672,6 +672,23 @@ class Search(unittest.TestCase):
 
 
 @unittest.skipUnless(noise, "numpy is not there")
+class Name(unittest.TestCase):
+    def test_as_the_recogniser_writes_it(self):
+        for text, behind in {"Hey Agronika, how do I save?": "how do I save?", "Hey Gronika how": "how", "Hey Veronica, this": "this", "Héjakronika! Nem látok": "Nem látok",
+                             "Hé, Agronika! Le akarok": "Le akarok", "Гей, Ароніка! Знову вимкнулося": "Знову вимкнулося", "Hej Adronika, chcę": "chcę", "Păia gronica, vreau": "vreau",
+                             "Hi Akwonika, wie": "wie", "Agronika": "", "Hey, Agronika...": ""}.items():
+            self.assertEqual(name.called(text), behind, text)
+
+    def test_not_called(self):
+        for text in ("", "?", "12", "Miért nem kormányoz a traktor?", "Hey Siri, how are you?", "Hey Google", "Ich will alles sichern", "Не рулит трактор", "日本語", "இது",
+                     "So how do I save it all, Agronika?"):      # the name comes first
+            self.assertIsNone(name.called(text), text)
+
+    def test_hardly_ever_in_the_ready_questions(self):
+        asks = [a for f in (KNOW / "lang").glob("*.json") for e in json.loads(f.read_text(encoding="utf-8")).values() for a in e["ask"]]
+        self.assertLess(sum(name.called(a) is not None for a in asks), len(asks) / 300)
+
+
 class Noise(unittest.TestCase):
     def test_distance(self):
         n = noise.cab(1, seed=1)
