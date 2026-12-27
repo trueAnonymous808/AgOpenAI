@@ -74,6 +74,8 @@ const AgOpenAI = (() => {
     function find() {
       const asked = input.value.trim();
       input.blur(); keys.hidden = true;
+      // Not opened yet, or that failed: first its texts and lists, then the question.
+      if (!first) return load(asked ? find : null);
       if (!asked) return start();
       get({ do: 'find', text: asked }, a => {
         if (a.answer) return answer(a.answer, a.hits);
@@ -110,11 +112,13 @@ const AgOpenAI = (() => {
       note.hidden = true; panel.hidden = false; button.setAttribute('aria-expanded', 'true');
       panel.dir = note.dir = rtl() ? 'rtl' : 'ltr';
       input.value = ''; row.hidden = NO_KEYS.includes(lang());
-      first = null; body.replaceChildren();
+      first = null; body.replaceChildren(); load();
+    }
+    function load(then) {
       get({ do: 'open' }, a => {
         first = a; text = a.panel; title.textContent = text.title; input.placeholder = text.type;
         go.setAttribute('aria-label', text.go); close.setAttribute('aria-label', text.close); button.setAttribute('aria-label', text.title);
-        draw();
+        then ? then() : draw();
       });
     }
     function shut() { turn++; input.blur(); keys.hidden = true; panel.hidden = true; button.setAttribute('aria-expanded', 'false'); }

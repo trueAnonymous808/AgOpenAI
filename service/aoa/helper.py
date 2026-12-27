@@ -22,12 +22,14 @@ class Helper:
         self.entries = texts.read(os.path.join(knowledge, "entries.json"))
         self.kept = {}
 
-    def _stamp(self):
+    def _stamp(self, lang):
         # The guidance program can be updated while this runs: then its names are read again.
         out = []
-        for folder in (self.os_ui, self.app_i18n):
+        for path in (os.path.join(self.os_ui, "i18n.js"), os.path.join(self.os_ui, f"lang-{lang.lower()}.json"),
+                     *(os.path.join(self.app_i18n, code + ".json") for code in ("en", lang.split("-")[0], lang))):
             try:
-                out.append((os.stat(folder).st_mtime_ns, os.stat(os.path.join(folder, "en.json" if folder == self.app_i18n else "i18n.js")).st_mtime_ns))
+                file = os.stat(path)
+                out.append((file.st_mtime_ns, file.st_size, file.st_ino))
             except OSError:
                 out.append(None)
         return out
@@ -35,7 +37,7 @@ class Helper:
     def _language(self, lang):
         if not isinstance(lang, str) or not lang.replace("-", "").isalnum() or len(lang) > 8:
             lang = "en"
-        stamp = self._stamp()
+        stamp = self._stamp(lang)
         if (kept := self.kept.get(lang)) and kept["stamp"] == stamp:
             return kept
         know, english = texts.load(self.folder, lang), texts.load(self.folder, "en")

@@ -46,22 +46,23 @@ def steering(state):
         return "program"
     if s.get("operator") is False:
         return "not-operator"
-    silent = (s.get("modules") or {}).get("steer") is False
+    # What is wrong now goes first; what was said before comes after it. The simulator needs neither receiver nor module.
+    lost, silent = (not s.get("sim") and x for x in (s.get("lost"), (s.get("modules") or {}).get("steer") is False))
+    if lost:
+        return "gps-lost"
     if s.get("steer"):
         if s.get("sim"):
             return "simulator"
         return "module-silent" if silent else "module-idle" if s.get("idle") else "steers"
+    if silent:
+        return "module-silent"
     if s.get("line") is False:
         return "no-line"
     ago = s.get("ago")
     code = code_of(s.get("said")) if ago is not None and 0 <= ago <= RECENT else None
-    # What it said about the line is over when there is a line now.
-    if code and not (code in ("no-line", "line-end") and s.get("line")):
+    # "No line" is over when there is a line now. The end of a line is not: a curve stays chosen there.
+    if code and not (code == "no-line" and s.get("line")):
         return "rtk-back" if code == "rtk-lost" and s.get("fix") == 4 else code
-    if s.get("lost"):
-        return "gps-lost"
-    if silent:
-        return "module-silent"
     return "press" if s.get("line") else "unknown"
 
 

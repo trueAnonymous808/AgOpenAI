@@ -40,7 +40,7 @@ def pieces(text):
             continue
         w = "^" + w + "$"
         for n in (3, 4, 5):
-            for i in range(max(1, len(w) - n + 1)):
+            for i in range(len(w) - n + 1):
                 # The beginning of a word says most about it.
                 out[w[i:i + n]] += 1.5 if i == 0 else 1
     return out

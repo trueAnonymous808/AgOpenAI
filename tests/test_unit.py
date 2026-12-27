@@ -5,9 +5,15 @@ import array
 import io
 import json
 import math
+import os
 import pathlib
 import re
+import shutil
+import socket
+import subprocess
 import sys
+import tempfile
+import threading
 import time
 import unittest
 
@@ -137,6 +143,72 @@ class Service(unittest.TestCase):
         finally:
             texts.app_names = names
 
+    def test_names_changed_in_place_are_read_again(self):
+        with tempfile.TemporaryDirectory() as t:
+            for name, folder in (("os", OS_UI), ("app", APP_UI)):
+                shutil.copytree(folder, f"{t}/{name}", ignore=lambda d, names: [n for n in names if not n.endswith((".json", "i18n.js"))])
+            h = helper.Helper(str(KNOW), f"{t}/os", f"{t}/app")
+            for path, key, i in ((f"{t}/app/hu.json", "Field Tools", "boundary"), (f"{t}/os/lang-hu.json", "m-wired", "modules")):
+                self.assertNotIn("NEW NAME", str(h.ask({"do": "answer", "lang": "hu", "id": i})))
+                pathlib.Path(path).write_text(json.dumps(texts.read(path) | {key: "NEW NAME"}), encoding="utf-8")
+                self.assertIn("NEW NAME", str(h.ask({"do": "answer", "lang": "hu", "id": i})), path)
+
+    def test_nobody_can_hold_the_line(self):
+        def sent(*parts, wait=0.0):
+            a, b = socket.socketpair()
+            def send():
+                try:
+                    for p in parts:
+                        a.sendall(p)
+                        time.sleep(wait)
+                except OSError:
+                    pass
+            t = threading.Thread(target=send)
+            t.start()
+            start = time.monotonic()
+            try:
+                return serve.receive(b, 0.5), time.monotonic() - start
+            finally:
+                b.close(); t.join(); a.close()
+        self.assertEqual(sent(b'{"do":', b'"open"}\n')[0], b'{"do":"open"}\n')
+        line, took = sent(*[b"x"] * 12, wait=0.1)
+        self.assertIsNone(line)
+        self.assertLess(took, 0.9)
+        self.assertIsNone(sent(b"x" * (serve.MOST + 10) + b"\n")[0])
+
+    @unittest.skipUnless(hasattr(socket, "AF_UNIX") and os.name == "posix", "needs unix sockets")
+    def test_the_service_itself(self):
+        def ask(path, tries=100):
+            for _ in range(tries):
+                try:
+                    with socket.socket(socket.AF_UNIX) as s:
+                        s.settimeout(20)
+                        s.connect(path)
+                        s.sendall(b'{"do":"answer","lang":"hu","id":"wifi"}\n')
+                        with s.makefile("rb") as f:
+                            return json.loads(f.readline())
+                except (FileNotFoundError, ConnectionRefusedError):
+                    time.sleep(0.1)
+        run = [sys.executable, "-m", "aoa.serve"]
+        for given in (False, True):
+            with tempfile.TemporaryDirectory() as t, socket.socket(socket.AF_UNIX) as held:
+                path, rest = f"{t}/ask.sock", [str(KNOW), str(OS_UI), str(APP_UI)]
+                if given:
+                    # As systemd does it: the socket is number 3, and LISTEN_PID names the process.
+                    held.bind(path)
+                    held.listen()
+                    os.chmod(path, 0o600)
+                    run = ["sh", "-c", f'exec 3<&{held.fileno()}; LISTEN_FDS=1 LISTEN_PID=$$ exec "$@"', "sh", *run]
+                p = subprocess.Popen([*run, path, *rest], cwd=TOP / "service", pass_fds=[held.fileno()])
+                try:
+                    for _ in range(2):
+                        self.assertEqual(ask(path)["answer"]["id"], "wifi", given)
+                    self.assertEqual(os.stat(path).st_mode & 0o777, 0o600 if given else 0o660)
+                finally:
+                    p.terminate()
+                    p.wait(10)
+                self.assertTrue(os.path.exists(path))
+
     def test_broken_requests(self):
         for line, error in ((b"", "bad-request"), (b"[]", "bad-request"), (b"{", "bad-request"), (b"\xff", "bad-request"), (b"[" * 60000, "bad-request"), (b"{}", "unknown"),
                             (b'{"do":"find"}', "empty"), (b'{"do":"find","text":5}', "empty"), (b'{"do":"answer","id":["a"]}', "unknown"), (b'{"do":"answer","id":"none"}', "unknown")):
@@ -176,6 +248,14 @@ class Rules(unittest.TestCase):
                 (off | {"said": "AutoSteer off: steer module stopped steering (switch, button or kickout), pressure sensor 80% (trip point 70%)", "ago": 1}, "module-off"),
                 (off | {"said": "AutoSteer disengaged - above maximum steering speed (25.0 km/h)", "ago": 1}, "too-fast"),
                 (off | {"said": "something new", "ago": 1, "lost": True}, "gps-lost"), (off | {"modules": {"steer": False}}, "module-silent"), (off | {"modules": None}, "press"),
+                # What is wrong now goes before what was said, and AutoSteer that is on proves nothing without a position.
+                (on | {"lost": True}, "gps-lost"), (off | {"line": False, "lost": True}, "gps-lost"),
+                (off | {"said": "AutoSteer disengaged - RTK fix lost", "ago": 599, "modules": {"steer": False}}, "module-silent"),
+                (off | {"said": "AutoSteer disengaged - RTK fix lost", "ago": 5, "lost": True}, "gps-lost"),
+                # The curve stays chosen at its end.
+                (off | {"said": "AutoSteer disengaged - past end of curve", "ago": 1}, "line-end"),
+                # The simulator needs neither a receiver nor a module.
+                (off | {"sim": True, "lost": True, "modules": {"steer": False}}, "press"), (on | {"sim": True, "lost": True}, "simulator"),
                 ({"app": True}, "unknown")):
             self.assertEqual(rules.steering(state), code, state)
 
@@ -235,6 +315,10 @@ class Search(unittest.TestCase):
             found[lang] = sum(i in [a for a, _ in ix.find(q)] for i, q in asked.items()) / len(asked)
         self.assertGreaterEqual(min(found.values()), 0.7, found)
         self.assertGreaterEqual(sum(found.values()) / len(found), 0.85, found)
+
+    def test_a_short_word_counts_once(self):
+        self.assertEqual(dict(search.pieces("a")), {"^a$": 1.5})
+        self.assertEqual(dict(search.pieces("ab")), {"^ab": 1.5, "ab$": 1, "^ab$": 1.5})
 
     def test_long_questions_are_quick(self):
         ix = index("en")

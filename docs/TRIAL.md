@@ -27,12 +27,12 @@ The table above had 20 entries to choose from. Now there are 123, with nine ways
 | | Quiet | **Cab at work** | Loud old cab | |
 |---|---|---|---|---|
 | Polish | 100 | **98** | 99 | good |
-| English | 95 | **95** | 94 | good |
+| English | 95 | **94** | 91 | good |
 | Turkish | 95 | **95** | 81 | good |
 | German | 95 | **90** | 61 | good |
-| Ukrainian | 90 | **90** | 90 | good |
+| Ukrainian | 90 | **90** | 89 | good |
 | Hungarian | 86 | **85** | 63 | good, barely |
-| Romanian | 92 | **85** | 67 | good, barely |
+| Romanian | 92 | **85** | 66 | good, barely |
 | Chinese | 77 | **79** | 70 | not good enough any more |
 | Tamil | 72 | **61** | 20 | not good enough |
 

@@ -21,12 +21,26 @@ The names of buttons come from the installed programs, so an answer never names 
 
 ## The service
 
+systemd holds the socket and starts the service at the first question, so the start of the machine costs nothing. `aow-ask.socket`:
+
+```ini
+[Unit]
+Description=AgOpenAI, the helper: its socket
+
+[Socket]
+ListenStream=/run/aow-ask/ask.sock
+SocketGroup=aowsys
+SocketMode=0660
+
+[Install]
+WantedBy=sockets.target
+```
+
 `aow-ask.service`, with a user of its own that may do nothing else:
 
 ```ini
 [Unit]
 Description=AgOpenAI, the helper
-After=agopenweb.service
 PartOf=agopenweb.service
 StartLimitIntervalSec=0
 
@@ -34,12 +48,6 @@ StartLimitIntervalSec=0
 ExecStart=/bin/sh -c 'dir=$(cat /run/aow/app-dir 2>/dev/null); [ -d "$dir/i18n" ] || dir=/opt/agopenweb; exec /usr/bin/python3 -m aoa.serve /run/aow-ask/ask.sock /usr/share/aow/aoa /usr/share/aow/ui "$dir/i18n"'
 WorkingDirectory=/usr/lib/aow
 DynamicUser=true
-Group=aowsys
-UMask=0007
-RuntimeDirectory=aow-ask
-RuntimeDirectoryMode=0750
-Restart=always
-RestartSec=5
 CPUWeight=20
 Nice=10
 MemoryMax=128M
@@ -51,12 +59,9 @@ ProtectHome=true
 PrivateTmp=true
 NoNewPrivileges=true
 InaccessiblePaths=-/data
-
-[Install]
-WantedBy=multi-user.target
 ```
 
-`PartOf`: another version of the program means other names, so it starts again with it. It has no network and does not see `/data`: it can send nothing and read no field.
+`PartOf`: another version of the program means other names, so it ends with the old one, and the next question starts it again. It has no network and does not see `/data`: it can send nothing and read no field.
 It writes no question down. When it stops, only the "?" stops; the guidance does not need it, and it has the smallest share of the processor.
 
 ## The server
@@ -119,6 +124,6 @@ a field or a line; the filter lets only those about steering through, and the se
 
 1. The page of a terminal in a virtual machine: open, type, touch, "Show me", all with the simulator on, 1280 × 800 and 800 × 1280, Hungarian, Urdu, Chinese.
 2. Each reason once: no line, another screen in control, module pulled out, too fast, RTK lost.
-3. `systemctl stop aow-ask`: the panel says that it does not answer, everything else goes on.
+3. `systemctl stop aow-ask.socket aow-ask.service`: the panel says that it does not answer, everything else goes on.
 4. The load of the processor with the panel open, and the guidance loop's worst gap, with and without.
 5. An update of the program and going back: the names in the answers follow.

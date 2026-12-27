@@ -1,0 +1,19 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: AgOpenAI
+      # The names of the buttons are checked against the programs they come from.
+      - run: |
+          git clone -q --depth 1 https://github.com/trueAnonymous808/AgOpenOS.git
+          git clone -q --depth 1 https://github.com/trueAnonymous808/AgOpenWeb.git
+      - run: python3 -m unittest discover -s tests -v
+        working-directory: AgOpenAI
+      - run: node --check AgOpenAI/ui/ask.js
