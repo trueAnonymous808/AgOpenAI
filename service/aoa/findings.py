@@ -7,12 +7,15 @@ state, as the program's page has it (OperatorText in AgOpenWeb; what is not know
   held      what it would set, but its limits leave to the driver, a line each
   inches    lengths are shown in inches
 """
+import re
+
 SENTENCE, VALUE = "\x1e", "\x1f"
 KINDS = {"checks": str, "tuned": str, "held": str}
 LONGEST = 20000             # signs of one of them; the program keeps 30 changes
 MOST = 12                   # changes that are shown
 UNITS = {"m": ("m", "ft", 3.28084), "cm": ("cm", "in", 1 / 2.54), "kmh": ("km/h", "mph", 0.621371)}
 SETTINGS = ("Steer angle sensor zero", "Antenna to the side")      # of the tractor check, what is put right in the settings and not on the tractor
+MEASURE = re.compile(r"[-+]?\d")
 CODES = {"find-sim", "find-good", "find-learns", "find-bad", "tune-off", "tune-none", "tune-did", "set-none", "set-some", "good", "measured", "play"}
 
 
@@ -31,7 +34,8 @@ def say(wire, app, inches=False):
                     is_ = f"{float(is_) * times:.0f} {other}" if inches else f"{float(is_):.0f} {metric}"
                 except (ValueError, OverflowError):
                     pass
-            text = text.replace("{" + name + "}", is_)
+            # A measure runs from left to right in every language: the minus stays before it and the unit behind it.
+            text = text.replace("{" + name + "}", f"\u2066{is_}\u2069" if MEASURE.match(is_) else is_)
         # "0.10° → 0.35°" runs from left to right in every language: turned round, it would say the opposite.
         out.append(f"\u2066{text}\u2069" if "→" in text else text)
     return " ".join(out)
@@ -54,7 +58,7 @@ def held(state):
 def tell(question, state, why, app):
     """(code of the first sentence, [[mark, text], ...]), None when the program does not tell. mark: "bad", "look", "good", "wait" or "" ."""
     word = lambda wire: say(wire, app, state.get("inches"))
-    name = lambda r: why.get("play", word(r[1])) if r[1] == "Play" else word(r[1])         # "Play" alone is also the word on a button
+    name = lambda r: why.get("play", word(r[1])) if r[1] == "Play" else word(r[1])         # AgOpenWeb up to 26.12.27.1 says "Play", which is also the word on a button
     if state.get("sim"):
         return "find-sim", []
     if question == "tractor-check":

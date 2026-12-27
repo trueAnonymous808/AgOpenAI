@@ -536,10 +536,10 @@ class Findings(unittest.TestCase):
     def setUpClass(cls):
         cls.h = helper.Helper(str(KNOW), str(OS_UI), str(APP_UI))
 
-    def ask(self, i, lang="en", **state):
+    def ask(self, i, lang="en", marks=False, **state):
         a = serve.answer(self.h, json.dumps({"do": "answer", "id": i, "lang": lang, "state": {"app": True} | state}).encode())["answer"]
         self.assertTrue(a["parts"])                 # where it stands in the program is always told
-        return a.get("code"), a.get("list")
+        return a.get("code"), a.get("list") if marks or "list" not in a else [[m, re.sub("[\u2066\u2069]", "", t)] for m, t in a["list"]]
 
     def test_the_tractor_check(self):
         code, rows = self.ask("tractor-check", checks="\n".join((self.GOOD, self.WAITS, self.PLAY, self.MOTOR)))
@@ -553,7 +553,7 @@ class Findings(unittest.TestCase):
 
     def test_what_it_changed_by_itself(self):
         self.assertEqual(self.ask("what-learnt", tune=True, tuned=self.LOG), ("tune-did", [
-            ["", "14:05  Roll zero \u2066(0.10° → 0.35°)\u2069 Passes both ways disagree: the zero is off"], ["", "13:20  New starting values"]]))      # no name of an implement
+            ["", "14:05  Roll zero (0.10° → 0.35°) Passes both ways disagree: the zero is off"], ["", "13:20  New starting values"]]))      # no name of an implement
         self.assertEqual(self.ask("what-learnt", tune=True, tuned="")[0], "tune-none")
         self.assertEqual(self.ask("what-learnt", tune=False)[0], "tune-off")
         self.assertEqual(len(self.ask("what-learnt", tune=True, tuned="\n".join(["14:05\tNew starting values"] * 30))[1]), findings.MOST)
@@ -565,6 +565,20 @@ class Findings(unittest.TestCase):
         self.assertTrue(rows[0][1].endswith("set the antenna offset to -7 cm"))
         self.assertTrue(self.ask("what-to-set", checks=self.SIDE, inches=True)[1][0][1].endswith("set the antenna offset to -3 in"))
         self.assertEqual(self.ask("what-to-set", tune=True, held=tried), ("set-none", []))
+
+    def test_measures_run_from_left_to_right(self):
+        side, learnt = self.ask("what-to-set", "ur", True, checks=self.SIDE)[1][0][1], self.ask("what-learnt", "ur", True, tune=True, tuned=self.LOG)[1][0][1]
+        self.assertIn("\u2066-7 cm\u2069", side)
+        self.assertRegex(learnt, "\u2066\\([^)]*→[^)]*\\)\u2069")
+        for text in (side, learnt):
+            self.assertEqual(text.count("\u2066"), text.count("\u2069"))
+
+    def test_the_name_of_play(self):
+        # Changed in AgOpenWeb after 26.12.27.1; both are told in the driver's language.
+        for name in ("Play", "Play in the steering"):
+            text = self.ask("tractor-check", "hu", checks=self.PLAY.replace("\tPlay\t", f"\t{name}\t"))[1][0][1]
+            self.assertNotIn("Lejátszás", text)
+            self.assertNotIn("Play", text)
 
     def test_a_program_that_does_not_tell(self):
         for i in ("tractor-check", "what-learnt", "what-to-set"):
@@ -592,8 +606,9 @@ class Findings(unittest.TestCase):
         read = lambda *names: "".join((shared / name).read_text(encoding="utf-8-sig") for name in names)
         self.assertIn(r'$"{c.State}\t{c.Name}\t{c.Detail}\t{c.Advice}"', read("AgOpenWeb.RemoteServer/SceneProjector.cs"))
         watch, tuner = read("AgOpenWeb.Services/SmartSteering/WorkWatchService.cs"), read("AgOpenWeb.Services/SmartSteering/AutoTune/SteerAutoTuner.cs")
-        for text in (*findings.SETTINGS, "Play"):
+        for text in findings.SETTINGS:
             self.assertIn(f'Say("{text}")', watch)
+        self.assertRegex(watch, r'Say\("Play( in the steering)?"\)')
         self.assertIn('"Starting value {start}, suggested {new}"', tuner)
         self.assertIn('Say("Implement: {name}', tuner)
         self.assertIn(r'ToString("HH:mm", CultureInfo.InvariantCulture) + "\t"', tuner)
