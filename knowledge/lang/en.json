@@ -3,7 +3,13 @@
   "ask": [
    "Why does it not steer?",
    "AutoSteer does not come on",
-   "The automatic steering switched itself off"
+   "The automatic steering switched itself off",
+   "The wheel does nothing when I press the steering button",
+   "Autopilot won't engage",
+   "Autosteer is dead, I have to hold the wheel myself",
+   "Why won't it take over the steering wheel?",
+   "The self-steering keeps dropping out",
+   "It refuses to grab the wheel"
   ],
   "answer": "I look at what the machine measures now."
  },
@@ -11,7 +17,13 @@
   "ask": [
    "There is no GPS",
    "It does not find the position",
-   "Where is the GPS signal?"
+   "Where is the GPS signal?",
+   "It has no idea where I am",
+   "No satellite reception at all",
+   "The receiver is getting nothing",
+   "It says no fix, the tractor is nowhere",
+   "We lost the sky, no signal",
+   "Is the GPS receiver dead?"
   ],
   "answer": "Look whether the antenna sees the sky and its cable is plugged in. The cable check on the page {os:m-wired} tells which modules are heard."
  },
@@ -19,23 +31,41 @@
   "ask": [
    "There is no RTK correction",
    "NTRIP does not connect",
-   "Why is there only float and no RTK fix?"
+   "Why is there only float and no RTK fix?",
+   "The correction signal is not coming in",
+   "It stays on float for ages",
+   "I get no corrections from the base station",
+   "Can't reach the caster",
+   "RTK won't come up this morning",
+   "NTRIP is red, nothing arrives"
   ],
-  "answer": "The correction needs internet: first look at {os:m-ready}. Then open {app:Network IO} on the left of the map and there {app:NTRIP Settings}: a headline says what is wrong."
+  "answer": "The correction needs internet: first look at {os:m-ready}. Then open {app:Network IO} on the left of the map and touch {app:NTRIP}: a headline there says what is wrong."
  },
  "modules": {
   "ask": [
    "A module does not answer",
    "The modules are not green",
-   "The steering module is not connected"
+   "The steering module is not connected",
+   "The steering box is not talking to the tablet",
+   "The board in the cab is dead",
+   "It can't see the electronics",
+   "The machine board shows red",
+   "No answer from the control unit",
+   "The Teensy is not found"
   ],
-  "answer": "Look at the module's power and network cable. The page {os:m-wired} has the button {os:cc-title}: it shows who is on the cable, and puts a wrong address right."
+  "answer": "Look at the module's power and network cable. On the page {os:m-wired}, under {os:cc-title}, press {os:cc-go}: it shows who is on the cable, and offers to put a wrong address right."
  },
  "old-fields": {
   "ask": [
    "How do I load my old fields?",
    "Copy fields from a USB stick",
-   "Bring my fields over from AgOpenGPS"
+   "Bring my fields over from AgOpenGPS",
+   "I have fields from last year on a pen drive, get them in",
+   "Import my previous fields",
+   "Move the fields from my old tablet to this one",
+   "All my plots are on a memory stick, how do I read them in?",
+   "Can it read the Fields folder of the Windows program?",
+   "I don't want to survey every field again, I have them already"
   ],
   "answer": "Plug in the stick with the Fields folder. On the page {os:m-fields} choose {os:fi-stick}, mark the fields and press {os:fi-in}."
  },
@@ -43,7 +73,13 @@
   "ask": [
    "How do I connect to WiFi?",
    "There is no internet",
-   "Use the hotspot of my phone"
+   "Use the hotspot of my phone",
+   "Put this thing on my home network",
+   "Join a wireless network",
+   "How do I get online?",
+   "Hook the box up to the farm router",
+   "Where do I type the WiFi password?",
+   "Tether it to my mobile phone"
   ],
   "answer": "On the page {os:m-wifi} touch your network and type its password. The hotspot of a phone works the same way."
  },
@@ -51,7 +87,13 @@
   "ask": [
    "How do I make an AB line?",
    "New guidance line",
-   "Set point A and point B"
+   "Set point A and point B",
+   "I need a straight line to drive by",
+   "Lay down a fresh track",
+   "Where is the button for A and B?",
+   "How do I start my first pass straight?",
+   "Create guidance for this field",
+   "Draw me a line from here to the other end"
   ],
   "answer": "Open a field first. Then touch the AB button at the bottom and choose {app:Quick AB Line}: drive from A to B, or take the direction you stand in."
  },
@@ -59,7 +101,13 @@
   "ask": [
    "How do I record the field boundary?",
    "Drive around the edge of the field",
-   "Load the boundary from a KML file"
+   "Load the boundary from a KML file",
+   "Survey the outline of my land",
+   "Mark the border of the plot",
+   "Measure the field by driving round it",
+   "I want to draw the perimeter",
+   "How do I tell it where my field ends?",
+   "Record the outer edge"
   ],
   "answer": "With the field open, touch {app:Field Tools} on the left and choose {app:Boundary}. You can drive around, draw it on the map or bring in a KML file."
  },
@@ -67,7 +115,13 @@
   "ask": [
    "The sections do not switch",
    "The section control does not work",
-   "It sprays twice on the same place"
+   "It sprays twice on the same place",
+   "The nozzles don't shut off where I have already been",
+   "The boom stays open all the time",
+   "Double dosing on worked ground",
+   "The sprayer does not cut off by itself",
+   "The drill keeps sowing over the finished part",
+   "The automatic shut-off does nothing"
   ],
   "answer": "Look at the right edge of the map: {app:Auto sections} must be on, not {app:Manual sections}. The machine module must be heard too: see {os:m-ready}."
  },
@@ -75,7 +129,13 @@
   "ask": [
    "How do I switch on the automatic U-turn?",
    "It does not turn at the headland",
-   "Turn around by itself at the end of the field"
+   "Turn around by itself at the end of the field",
+   "I want it to swing round alone at the end of the row",
+   "Activate headland turning",
+   "Let it do the turning for me",
+   "The tractor drives straight on instead of coming about",
+   "Auto turn on",
+   "Get it to come back into the next pass on its own"
   ],
   "answer": "The turn needs a boundary and a chosen line. Then touch {app:U-Turn} at the right edge of the map while AutoSteer is on."
  },
@@ -83,7 +143,13 @@
   "ask": [
    "The screen is too dark",
    "Change the brightness",
-   "The display is too bright at night"
+   "The display is too bright at night",
+   "I can hardly see the display in the sun",
+   "Turn the backlight down",
+   "It blinds me in the cab, dim it",
+   "Make the screen lighter",
+   "The monitor is so dim",
+   "Where is the slider for the light?"
   ],
   "answer": "Touch the clock at the bottom left: the slider for the brightness is there. By itself by day and night: page {os:m-screen}."
  },
@@ -91,7 +157,13 @@
   "ask": [
    "Change the language",
    "How do I set another language?",
-   "The time zone is wrong"
+   "The time zone is wrong",
+   "I want the menus in Hungarian",
+   "It talks to me in English, I don't understand it",
+   "Switch to German",
+   "The texts are in a foreign tongue",
+   "We are in another country, set the time zone",
+   "Can it speak my language?"
   ],
   "answer": "On the page {os:m-region} you choose the language and the time zone. The guidance program takes the same language."
  },
@@ -99,7 +171,13 @@
   "ask": [
    "How do I update the program?",
    "Is there a new version?",
-   "Install the newest software"
+   "Install the newest software",
+   "Is my software out of date?",
+   "Get the latest release",
+   "Upgrade the system",
+   "Which version am I running?",
+   "Are there any fresh improvements to download?",
+   "Bring the box up to date"
   ],
   "answer": "On the page {os:m-update} press {os:up-check}. Do it in the evening in the yard, not before work; the version before stays on the machine."
  },
@@ -107,7 +185,13 @@
   "ask": [
    "How do I switch the machine off?",
    "Shut down the tablet",
-   "Restart the terminal"
+   "Restart the terminal",
+   "Turn this thing off",
+   "How do I power it down in the evening?",
+   "Reboot",
+   "Can I just pull the plug?",
+   "Where is the off button?",
+   "Done for today, close it all down"
   ],
   "answer": "Open {os:m-power}, or press the power button of the machine for a moment. A sudden loss of power does the system no harm either."
  },
@@ -115,15 +199,27 @@
   "ask": [
    "Show the map on my phone",
    "Watch the guidance on a second tablet",
-   "Connect a phone to the terminal"
+   "Connect a phone to the terminal",
+   "Can I see this screen on my mobile?",
+   "Mirror the display on an iPad",
+   "Where is the QR code?",
+   "Follow the tractor from my smartphone",
+   "Open the guidance in the browser of another device",
+   "A second display for the passenger"
   ],
-  "answer": "Touch the clock at the bottom left, then the button for the phone: the QR codes are there. Read them with the camera of the phone."
+  "answer": "Touch the clock at the bottom left, then {os:ph-title}: read the QR codes with the camera of the phone. If there is no code, switch on {os:share} there, but only on your own WiFi."
  },
  "backup": {
   "ask": [
    "How do I save everything to a USB stick?",
    "Make a backup",
-   "Take my settings to a new machine"
+   "Take my settings to a new machine",
+   "I want a full copy of everything in case it breaks",
+   "Save the whole system",
+   "Restore my data from the stick",
+   "What if the tablet dies, is my data safe?",
+   "Moving to a new terminal, how do I bring it all along?",
+   "Archive all the settings"
   ],
   "answer": "Plug in a stick and open {os:m-usb}. The full backup takes along the fields and all settings, but not the WiFi passwords."
  },
@@ -131,7 +227,13 @@
   "ask": [
    "I deleted a field by mistake",
    "Get a deleted field back",
-   "My field has disappeared"
+   "My field has disappeared",
+   "Oh no, I erased the wrong plot",
+   "Undelete a field",
+   "One of my fields is missing from the list",
+   "Is there a recycle bin?",
+   "I threw away a field, can it be saved?",
+   "Recover a lost field"
   ],
   "answer": "On the page {os:m-fields} open {os:fi-kept}, choose the field and press {os:fi-back}."
  },
@@ -139,7 +241,13 @@
   "ask": [
    "Two tractors on one field",
    "See the other machine on my map",
-   "Work together with my neighbour's tractor"
+   "Work together with my neighbour's tractor",
+   "My son is drilling in the same field, show me where he is",
+   "Share the covered area between tractors",
+   "Several machines working at once",
+   "We are two drivers here, don't let us overlap each other",
+   "Link up with the other tractor",
+   "See what my colleague has already sprayed"
   ],
   "answer": "Both machines need internet. On the page {os:m-together} switch on {os:to-on}; one shows a code, the other types it. That is needed only once."
  },
@@ -147,7 +255,13 @@
   "ask": [
    "Can someone help me from far away?",
    "Remote help",
-   "Let a friend look at my screen"
+   "Let a friend look at my screen",
+   "Can the dealer log in and have a look?",
+   "Someone should take over my display from the office",
+   "TeamViewer or something like it",
+   "I need support, connect to my terminal",
+   "Get my mate to fix it over the internet",
+   "Give an expert access to my tablet"
   ],
   "answer": "Stop the machine first. On the page {os:m-service} switch on the remote help: a number and a password appear, tell them to your helper."
  },
@@ -155,7 +269,13 @@
   "ask": [
    "Set the working width",
    "I hung on another implement",
-   "How do I set up a new tool?"
+   "How do I set up a new tool?",
+   "My cultivator is six metres wide, where do I enter that?",
+   "Add an implement",
+   "I bought a new drill, tell the program",
+   "The rows are spaced wrong, the machine is wider than that",
+   "Enter the size of the seeder",
+   "Different harrow on the back today"
   ],
   "answer": "Touch {app:Vehicle & Tool} on the left of the map, then {app:Configure Tool…}. Set the width and the sections there. Each implement keeps its own values."
  },
@@ -163,39 +283,69 @@
   "ask": [
    "It weaves along the line",
    "The tractor snakes left and right",
-   "AutoSteer is too nervous"
+   "AutoSteer is too nervous",
+   "It zigzags all the way down the field",
+   "The wheel shakes and jerks all the time",
+   "It wobbles, my rows look like waves",
+   "Overcorrecting, back and forth",
+   "The steering is too aggressive",
+   "It swings from one side to the other like a drunk"
   ],
-  "answer": "Open {app:Auto Steer Configuration} on the left of the map and make {app:Proportional Gain} smaller, a little at a time. Or switch on {app:Automatic tuning} there: it puts the steering right by itself while you work."
+  "answer": "In {app:Auto Steer Configuration} on the left of the map, tab {app:Gain / PWM}, make {app:Proportional Gain} smaller, a little at a time. Or switch on {app:Automatic tuning} on the tab {app:Smart features}: it does that while you work."
  },
  "slow-steer": {
   "ask": [
    "It comes back to the line too slowly",
    "The steering is weak and late",
-   "It drifts off and hardly corrects"
+   "It drifts off and hardly corrects",
+   "It takes forever to get back on track",
+   "The steering is lazy",
+   "It reacts too late when it wanders away",
+   "Too soft, it needs more punch",
+   "It does not pull back hard enough",
+   "Sluggish correction"
   ],
-  "answer": "Open {app:Auto Steer Configuration} on the left of the map and make {app:Proportional Gain} bigger, a little at a time. Or switch on {app:Automatic tuning} there: it does that by itself while you work."
+  "answer": "In {app:Auto Steer Configuration} on the left of the map, tab {app:Gain / PWM}, make {app:Proportional Gain} bigger, a little at a time. Or switch on {app:Automatic tuning} on the tab {app:Smart features}: it does that while you work."
  },
  "beside-line": {
   "ask": [
    "It always drives beside the line",
    "It keeps a constant distance from the line",
-   "It runs ten centimetres to the side"
+   "It runs ten centimetres to the side",
+   "It is always off by the same amount",
+   "It runs parallel but not on top of the line",
+   "Steers steady, only a hand's width over",
+   "Permanently ten centimetres left of the track",
+   "It never sits right on the line",
+   "Constant offset to one side while steering"
   ],
-  "answer": "Mostly the zero of the roll or of the steering angle sensor is wrong. On the left of the map open {app:Tools}, then {app:Roll Correction}. The sensor is zeroed in {app:Auto Steer Configuration} with {app:Zero WAS}, the wheels straight."
+  "answer": "Mostly the zero of the roll or of the steering sensor is wrong. Roll: {app:Tools}, {app:Roll Correction}. Sensor, with the wheels straight: {app:Auto Steer Configuration}, {app:Steering Sensor}, {app:Zero WAS}."
  },
  "auto-tune": {
   "ask": [
    "Set the steering by itself",
    "Automatic tuning of the steering",
-   "Can it learn how to steer my tractor?"
+   "Can it learn how to steer my tractor?",
+   "Can it adjust the gain on its own?",
+   "I don't understand these numbers, let it find them",
+   "Self-learning steering",
+   "Find the best values for my tractor",
+   "Autotune",
+   "It should get better the more I drive"
   ],
-  "answer": "Open {app:Auto Steer Configuration} on the left of the map and switch on {app:Automatic tuning}. It learns while you work, in small steps, and takes back what steers worse."
+  "answer": "In {app:Auto Steer Configuration} on the left of the map open the tab {app:Smart features} and switch on {app:Automatic tuning}. It learns while you work, in small steps, and takes back what steers worse."
  },
  "steer-wizard": {
   "ask": [
    "Set up AutoSteer for the first time",
    "Steering wizard",
-   "Calibrate the steering"
+   "Calibrate the steering",
+   "I just fitted the steering kit, what now?",
+   "Guide me through calibrating the wheel",
+   "Brand new installation of the autopilot",
+   "Commission the steering step by step",
+   "How do I teach it the lock-to-lock angle?",
+   "Initial steering setup"
   ],
   "answer": "On the left of the map open {app:Tools}, then {app:Steer Wizard}. It leads you step by step, from the measures to the steering angle sensor. Do it on open, empty ground."
  },
@@ -203,15 +353,27 @@
   "ask": [
    "Does the steering motor turn?",
    "Test the steering motor",
-   "Move the wheels from the screen"
+   "Move the wheels from the screen",
+   "Is the motor on the wheel alive?",
+   "Turn the wheel left and right as a trial",
+   "Free drive",
+   "Try the valve while standing",
+   "I hear no motor, check it",
+   "Can I make the steering move with the arrows?"
   ],
-  "answer": "In {app:Auto Steer Configuration} on the left of the map press {app:Free Drive}, then the arrows left and right. The wheels turn at once: stand still, and keep people away from them."
+  "answer": "In {app:Auto Steer Configuration} on the left of the map open {app:▶ Full} and press {app:Free Drive}: the wheels move at once! Stand still, and nobody may be near them. The arrows turn them. Press {app:Free Drive} again to end it; closing the window does not."
  },
  "roll-zero": {
   "ask": [
    "Zero the roll",
    "It thinks the tractor leans although it stands level",
-   "It runs to the side on a slope"
+   "It runs to the side on a slope",
+   "The tilt is wrong",
+   "It shows two degrees of lean on flat concrete",
+   "Level the IMU",
+   "Calibrate the inclination",
+   "On the hillside it drives lower than it should",
+   "Set the tilt sensor to zero"
   ],
   "answer": "On the left of the map open {app:Tools}, then {app:Roll Correction}. On level ground press {app:Zero Roll}. It is more exact with {app:Zero by turning round}: you measure on the same spot in both directions."
  },
@@ -219,23 +381,41 @@
   "ask": [
    "Zero the steering angle sensor",
    "The wheels are straight but it shows an angle",
-   "The WAS is off"
+   "The WAS is off",
+   "The angle sensor reads wrong",
+   "Centre the wheel sensor",
+   "It shows five degrees though I drive dead straight",
+   "WAS calibration, middle position",
+   "The potentiometer on the axle has moved",
+   "Tell it that this is straight ahead"
   ],
-  "answer": "Drive straight ahead and stop. Then in {app:Auto Steer Configuration} on the left of the map press {app:Zero WAS}. {app:Smart WAS} there finds the zero by itself while you work."
+  "answer": "Drive straight ahead and stop. In {app:Auto Steer Configuration}, tab {app:Steering Sensor}, press {app:Zero WAS}. {app:Smart WAS}, under {app:▶ Full}, measures the zero while you work: start it there, and at the end press {app:Apply}."
  },
  "steer-method": {
   "ask": [
    "What is Stanley and Pure Pursuit?",
    "Which way of steering should I choose?",
-   "What is MPC?"
+   "What is MPC?",
+   "Difference between Stanley and MPC",
+   "Which steering algorithm is best?",
+   "Explain the hybrid method",
+   "What does Pure Pursuit do?",
+   "Change the way it follows the track",
+   "Should I leave the method on Automatic?"
   ],
-  "answer": "These are ways to follow the line. {app:Automatic} chooses by itself. You find them in {app:Auto Steer Configuration} on the left of the map, under {app:Steering method}. After a change drive slowly at first."
+  "answer": "These are ways to follow the line. {app:Automatic} chooses by itself. You find them in {app:Auto Steer Configuration} on the left of the map, tab {app:Smart features}, under {app:Steering method}. After a change drive slowly at first."
  },
  "steer-off": {
   "ask": [
    "How do I switch AutoSteer off?",
    "Stop the steering",
-   "I want to steer by hand"
+   "I want to steer by hand",
+   "Let go of the wheel",
+   "I want to take over",
+   "Disengage the autopilot",
+   "Give me back control of the tractor",
+   "How do I get out of autosteer in an emergency?",
+   "Release the steering"
   ],
   "answer": "Touch {app:AutoSteer} at the right edge of the map, or use the switch at the steering. With a sensor set up it also lets go when you turn the wheel. Try this out before the first work."
  },
@@ -243,63 +423,111 @@
   "ask": [
    "Steer while reversing",
    "AutoSteer backwards",
-   "It lets go when I go back"
+   "It lets go when I go back",
+   "Guidance in reverse gear",
+   "Hold the line when backing up",
+   "It drops out as soon as I shift into reverse",
+   "Can it steer going backwards?",
+   "I back into the corner and it stops steering",
+   "Autopilot when backing"
   ],
-  "answer": "In {app:Auto Steer Configuration} on the left of the map there is the switch {app:Steer in reverse}. Try it slowly, on open and empty ground."
+  "answer": "In {app:Auto Steer Configuration} on the left of the map press {app:▶ Full}, open the tab {app:Algorithm} and switch on {app:Steer in reverse}. Try it slowly, on open and empty ground."
  },
  "steer-speed": {
   "ask": [
    "From what speed does it steer?",
    "Highest speed for AutoSteer",
-   "It switches off when I drive faster"
+   "It switches off when I drive faster",
+   "I creep along and it won't engage",
+   "Minimum speed for the autopilot",
+   "At twenty km/h it cuts out",
+   "Too slow for it to steer",
+   "Raise the upper speed limit",
+   "How fast may I go with autosteer?"
   ],
-  "answer": "Two limits are set in {app:Auto Steer Configuration} on the left of the map: {app:Min steer speed} and {app:Max steer speed}. Outside of them it lets go. Do not set the upper one higher than your work needs."
+  "answer": "In {app:Auto Steer Configuration} on the left of the map press {app:▶ Full} and open {app:Speed Limits}: the lowest and the highest speed stand there. Outside of them it lets go. Do not set the upper one higher than your work needs."
  },
  "rtk-bridge": {
   "ask": [
    "Bridge a short loss of RTK",
    "It should go on when RTK is gone for a moment",
-   "RTK is lost beside the trees"
+   "RTK is lost beside the trees",
+   "Keep steering under the tree line",
+   "The correction drops for a few seconds, it should carry on",
+   "Survive short dropouts of the signal",
+   "Next to the forest the fix disappears",
+   "Hold the accuracy when the signal blinks out",
+   "Dead spot by the wood, can it get past it?"
   ],
-  "answer": "In {app:Auto Steer Configuration} on the left of the map there is {app:RTK bridge}: for a short time it carries the position on by itself. How long and how exact, you set there. It is off as it comes."
+  "answer": "In {app:Auto Steer Configuration} on the left of the map, tab {app:Smart features}, there is {app:RTK bridge}: for a short time it carries the position on by itself. How long and how exact, you set there. It is off as it comes."
  },
  "pass-gap": {
   "ask": [
    "There is a gap between two passes",
    "The passes overlap although the width is right",
-   "One side is wider than the other"
+   "One side is wider than the other",
+   "Stripes are left standing between my rows",
+   "Up and down the field the spacing is different",
+   "Every second join is bad",
+   "My passes don't match up",
+   "Narrow on one side, wide on the other",
+   "Measure the joint between neighbouring runs"
   ],
-  "answer": "Use {app:Track gap wizard}, under {app:Tools} on the left of the map. You measure the gap on both sides, and it works out which offset is wrong."
+  "answer": "Use {app:Track gap wizard}, under {app:Tools} on the left of the map. You drive the same line there and back with AutoSteer and measure how far you are from your mark. It then corrects the side offset of the antenna."
  },
  "implement-line": {
   "ask": [
    "The trailed implement cuts the curve",
    "The implement does not follow the line",
-   "The implement slides down on the slope"
+   "The implement slides down on the slope",
+   "The trailer takes the inside of the bend",
+   "The tractor is fine but the drill behind runs off",
+   "On the hill the planter drifts downwards",
+   "Keep the towed machine on the track",
+   "The plough pulls off the row",
+   "Steer for the implement, not for the tractor"
   ],
-  "answer": "In {app:Auto Steer Configuration} on the left of the map switch on {app:Trailed implement on the line}. Then the tractor drives so that the implement stays on the line. Below it you set how far it slides on a slope."
+  "answer": "For a trailed implement: {app:Auto Steer Configuration}, tab {app:Smart features}, switch on {app:Trailed implement on the line}. The tractor then drives so that the implement stays on the line. Below it you set how far it slides on a slope."
  },
  "learn-field": {
   "ask": [
    "It runs off at the same place every time",
    "Remember the slope of the field",
-   "Learn the bad places of the field"
+   "Learn the bad places of the field",
+   "Same spot again, it always slips there",
+   "It should know by now where the ground pulls",
+   "Memorise the soft patches",
+   "Get better with every pass over this land",
+   "There is a dip where it wanders every round",
+   "Let it remember where it went wrong"
   ],
-  "answer": "In {app:Auto Steer Configuration} on the left of the map switch on {app:Learn the field}. It remembers where the tractor ran off the line, and steers against it in time the next pass. It learns only with RTK."
+  "answer": "In {app:Auto Steer Configuration} on the left of the map, tab {app:Smart features}, switch on {app:Learn the field}. It remembers where the tractor ran off the line, and steers against it in time the next pass. It learns only with RTK."
  },
  "grey-buttons": {
   "ask": [
    "The buttons are grey",
    "I can not press anything on the map",
-   "This screen is only watching"
+   "This screen is only watching",
+   "The menu is faded, I can't tap it",
+   "Someone else has the control",
+   "I want to operate it from this display",
+   "View only mode",
+   "It won't let me touch any icon",
+   "Take over command from the other screen"
   ],
-  "answer": "Another screen has the control: only one can command the machine. Touch the first sign at the top of the map, it shows who has it, and take the control over there."
+  "answer": "Another screen has the control: only one can command the machine. Touch the first sign at the top of the map and choose {app:Full access}. Then touch {app:Allow} on the screen that has the control."
  },
  "fix-kinds": {
   "ask": [
    "What do RTK fix and float mean?",
    "How exact is the position?",
-   "What does single mean?"
+   "What does single mean?",
+   "Fixed, float, DGPS, what are all these?",
+   "Is float good enough for drilling?",
+   "How many centimetres off am I?",
+   "Explain the accuracy levels",
+   "What is the difference between fix and float?",
+   "What precision do I have now?"
   ],
   "answer": "RTK fix is exact to about two centimetres. Float is still settling: some decimetres. Without a correction it is off by a metre or more. The sign at the top of the map shows which one you have."
  },
@@ -307,23 +535,41 @@
   "ask": [
    "Enter the NTRIP data",
    "Set up the correction service",
-   "Where do I type the caster and the mount point?"
+   "Where do I type the caster and the mount point?",
+   "I bought an RTK subscription, where do I put it in?",
+   "Add a base station",
+   "Create an NTRIP profile",
+   "Which mountpoint is right for me?",
+   "Server address and port for the corrections",
+   "My neighbour gave me his base data, where does it go?"
   ],
-  "answer": "On the left of the map open {app:Network IO}, then {app:NTRIP Settings} and {app:NTRIP Profiles}. Make a new one with the address, name and password from your service. {app:Find mount points} shows what you can choose."
+  "answer": "On the left of the map open {app:Network IO}, then {app:NTRIP} and {app:NTRIP Profiles}. Make a new one with the address, name and password from your service. {app:Find mount points} shows what you can choose."
  },
  "ntrip-login": {
   "ask": [
    "NTRIP says wrong password",
    "The correction service refuses the login",
-   "Login refused"
+   "Login refused",
+   "User name or password rejected by the caster",
+   "401 unauthorized",
+   "It won't accept my RTK account",
+   "The mount point is not known",
+   "My subscription is paid but it keeps me out",
+   "Check my correction login"
   ],
-  "answer": "The name, the password or the mount point is not right. Correct it in the profile: {app:Network IO} on the left of the map, {app:NTRIP Settings}, {app:NTRIP Profiles}. {app:Test Connection} tells at once whether it is good."
+  "answer": "The name, the password or the mount point is not right. Correct it in the profile: {app:Network IO} on the left of the map, {app:NTRIP}, {app:NTRIP Profiles}. {app:Test Connection} tells at once whether it is good."
  },
  "ntrip-second": {
   "ask": [
    "A second correction service",
    "What if my NTRIP service fails?",
-   "Fallback for the correction"
+   "Fallback for the correction",
+   "Switch to a different base when this one goes down",
+   "Backup caster",
+   "I have two RTK subscriptions, can I use both?",
+   "The provider had an outage, I want a spare",
+   "Change over to the reserve base",
+   "If the first one dies, take the other"
   ],
   "answer": "In the profile under {app:NTRIP Profiles} you can enter a second service. The change can be made by hand, or by itself when the first one fails. It goes back only when you want it."
  },
@@ -331,7 +577,13 @@
   "ask": [
    "The old lines are shifted",
    "The map is off by some centimetres",
-   "The boundary is not where it was yesterday"
+   "The boundary is not where it was yesterday",
+   "Everything sits a bit further over than last year",
+   "Yesterday's tracks do not match today",
+   "My coverage and border have moved",
+   "The whole field has jumped sideways",
+   "Drift, I need to correct the position",
+   "Realign the field with the real edge"
   ],
   "answer": "On the left of the map open {app:Field Tools}, then {app:Offset Fix}: you move everything one centimetre at a time. Look first whether you use the same correction service as when you made the field."
  },
@@ -339,7 +591,13 @@
   "ask": [
    "The tractor on the map looks the wrong way",
    "The arrow turns round while standing",
-   "The heading is wrong"
+   "The heading is wrong",
+   "The little tractor is pointing backwards",
+   "It spins on the map when I stop",
+   "It thinks I'm driving in reverse",
+   "North is south, the direction is upside down",
+   "The compass direction jumps around",
+   "The symbol faces sideways though I go straight"
   ],
   "answer": "With one antenna the direction is only known after a few metres of driving. With two antennas look at the heading offset: {app:Vehicle & Tool} on the left, {app:Configure Vehicle…}, page GPS."
  },
@@ -347,7 +605,13 @@
   "ask": [
    "AutoSteer goes off when RTK is lost",
    "How long does it steer without RTK?",
-   "Alarm when RTK is gone"
+   "Alarm when RTK is gone",
+   "Seconds until it lets go without a fix",
+   "No fix, no steering, can I change that?",
+   "Warn me when the fix drops",
+   "Kill the autopilot when accuracy is gone",
+   "It should not steer on float",
+   "A beep when the correction is lost"
   ],
   "answer": "That is set in {app:Vehicle & Tool} on the left of the map, {app:Configure Vehicle…}, page GPS: after how many seconds without RTK AutoSteer goes off, and whether an alarm sounds."
  },
@@ -355,15 +619,27 @@
   "ask": [
    "Switch the simulator off",
    "The tractor drives by itself on the map",
-   "Practise without a tractor"
+   "Practise without a tractor",
+   "It moves though I am parked",
+   "Demo mode",
+   "I am in the kitchen and want to try it out",
+   "Play with the program at home",
+   "Fake tractor driving around on the display",
+   "Turn on the sim"
   ],
-  "answer": "Open the menu at the top left of the map and touch {app:Simulator}: that switches it on and off. While it is on, the map does not show the real tractor."
+  "answer": "Touch {app:SIM} on the bar of the simulator: that switches it on and off. The bar itself is shown and hidden with {app:Simulator} in the menu at the top left of the map. While it is on, the map does not show the real tractor."
  },
  "satellites": {
   "ask": [
    "How many satellites are there?",
    "Where do I see the GPS data?",
-   "Age of the correction"
+   "Age of the correction",
+   "Show me the HDOP",
+   "Number of sats in view",
+   "How fresh is the correction data?",
+   "Details of the reception",
+   "Signal quality of the receiver",
+   "Altitude and coordinates here"
   ],
   "answer": "Touch the sign of the GPS at the top of the map: satellites, accuracy and the age of the correction are there. An age above some ten seconds means that the correction does not arrive."
  },
@@ -371,15 +647,27 @@
   "ask": [
    "Set the position of the antenna",
    "Antenna height",
-   "I moved the GPS antenna"
+   "I moved the GPS antenna",
+   "The mushroom on the roof was moved",
+   "How high is the receiver above the ground?",
+   "The aerial is not in the centre of the cab",
+   "Distance from the antenna to the rear axle",
+   "I put the dome on the bonnet now",
+   "Enter antenna offset"
   ],
-  "answer": "On the left of the map open {app:Vehicle & Tool}, then {app:Configure Vehicle…}. Measure the height above the ground, the distance from the rear axle and from the middle. A wrong height makes errors on slopes."
+  "answer": "On the left of the map: {app:Vehicle & Tool}, {app:Configure Vehicle…}, page {app:Antenna}. Measure the height above the ground, the distance from the rear axle and from the middle. A wrong height makes errors on slopes."
  },
  "curve": {
   "ask": [
    "Record a curved line",
    "Guidance along a bend",
-   "Follow a curve instead of a straight line"
+   "Follow a curve instead of a straight line",
+   "My field is banana shaped",
+   "Crooked rows, not straight ones",
+   "Drive along the winding stream",
+   "Save a bent track",
+   "The road side is not straight, I want to copy its shape",
+   "How do I record a curve?"
   ],
   "answer": "Touch the AB button at the bottom of the map and choose {app:Quick AB Line}, there {app:Curve}. Drive the bend from the beginning to the end and finish it."
  },
@@ -387,7 +675,13 @@
   "ask": [
    "Choose another line",
    "Use a saved line again",
-   "Which AB line is active?"
+   "Which AB line is active?",
+   "I have three lines here, take the second",
+   "Pick last year's track from the list",
+   "Next track please",
+   "It follows the wrong line",
+   "Where are my stored tracks?",
+   "Swap to the line for the other direction"
   ],
   "answer": "Touch the AB button at the bottom of the map and open the list of tracks: touch the one you want. {app:Next track} at the right edge changes to the next one."
  },
@@ -395,7 +689,13 @@
   "ask": [
    "Delete an AB line",
    "Rename a guidance line",
-   "Remove old lines"
+   "Remove old lines",
+   "Too many tracks, get rid of some",
+   "Give the line a name",
+   "Throw out a guidance track",
+   "Erase this curve",
+   "Tidy up the track list",
+   "The line is called something silly, change that"
   ],
   "answer": "Touch the AB button at the bottom of the map and open the list of tracks. Choose the line: there you can rename or delete it. A deleted line does not come back."
  },
@@ -403,7 +703,13 @@
   "ask": [
    "Move the line a little",
    "Shift the AB line sideways",
-   "The line should go through the tractor"
+   "The line should go through the tractor",
+   "Push the track five centimetres to the right",
+   "The line is slightly beside my old wheel marks",
+   "Bring the line to me",
+   "Snap to the tractor",
+   "Correct the track with the arrows",
+   "Slide it over by a hand"
   ],
   "answer": "Touch the AB button at the bottom of the map: with the arrows there you move the line sideways. {app:Snap line to pivot} brings it to where the tractor stands."
  },
@@ -411,15 +717,27 @@
   "ask": [
    "Choose the nearest line by itself",
    "Change lines automatically",
-   "It should find the line I stand at"
+   "It should find the line I stand at",
+   "Pick whichever track is closest",
+   "I don't want to select the line each time",
+   "Jump to the right track when I turn in",
+   "Auto track",
+   "Detect which row I'm on",
+   "Smart switching among my tracks"
   ],
-  "answer": "Touch {app:Auto track} at the right edge of the map. It then takes the line nearest to the tractor by itself. If the button is not there, it can be switched on in {app:Screen & Alerts}."
+  "answer": "Touch {app:Auto track} at the right edge of the map: it takes the nearest line by itself. The button only shows with two or more lines, one of them chosen, and {app:Contour} off."
  },
  "contour": {
   "ask": [
    "Follow the edge of what is already done",
    "Drive along my last pass",
-   "Contour guidance"
+   "Contour guidance",
+   "No line, just go next to the worked ground",
+   "Copy the shape of the previous round",
+   "Hug the ploughed edge",
+   "Work round and round, following myself",
+   "The field is all crooked, run by my own trace",
+   "Stay alongside the drilled strip"
   ],
   "answer": "Touch {app:Contour} at the right edge of the map. It then follows the edge of what you have worked, without an AB line. Good for fields with crooked edges."
  },
@@ -427,7 +745,13 @@
   "ask": [
    "Make a headland",
    "Set the width of the headland",
-   "Leave room for turning at the ends"
+   "Leave room for turning at the ends",
+   "Mark the turning area",
+   "Two sprayer widths at each end",
+   "Where do I create the end strips?",
+   "I want an outer round of 24 metres",
+   "Headland on the short sides only",
+   "Define the zone where I turn"
   ],
   "answer": "The field needs a boundary first. On the left of the map open {app:Field Tools}, {app:Field Builder}, page {app:Headland}, and add one: around the whole field or only at the ends."
  },
@@ -435,7 +759,13 @@
   "ask": [
    "Sections off in the headland",
    "It sprays while turning",
-   "Work the headland at the end"
+   "Work the headland at the end",
+   "Shut the boom off at the ends",
+   "Don't seed in the turning strip yet",
+   "Keep it closed until I am out of the headland",
+   "The nozzles stay open in the end zone",
+   "I'll do the outer rounds last, keep them unsprayed",
+   "Allow or forbid sections in the headland"
   ],
   "answer": "{app:Section control in headland} at the bottom of the map decides whether the sections may work there. The headland itself must be made and switched on."
  },
@@ -443,7 +773,13 @@
   "ask": [
    "Mark a stone on the map",
    "Place a flag",
-   "Remember a bad spot in the field"
+   "Remember a bad spot in the field",
+   "There is a big rock here, note it down",
+   "Put a pin on this place",
+   "Wet spot, I want to find it again",
+   "Mark the thistles",
+   "Drop a marker",
+   "Save this position as a point"
   ],
   "answer": "Touch the flag at the bottom of the map and choose {app:Place Flag Here}, or {app:Place Flag on Map} for another spot. {app:Flag List} shows them all, and there you delete them."
  },
@@ -451,7 +787,13 @@
   "ask": [
    "Make tramlines",
    "Set up tracks for the sprayer",
-   "Leave wheel tracks when seeding"
+   "Leave wheel tracks when seeding",
+   "Lanes for the spraying later on",
+   "Shut off two rows for the tyres",
+   "Every fourth pass a tram",
+   "Where will the sprayer wheels run?",
+   "Plan the lanes in the wheat",
+   "Tramline spacing 24 metres"
   ],
   "answer": "You need a line first. On the left of the map open {app:Field Tools}, {app:Field Builder}, page {app:Tram}. There you set the width of the sprayer and how many passes."
  },
@@ -459,7 +801,13 @@
   "ask": [
    "It makes no U-turn",
    "It says there is no room for the turn",
-   "The U-turn is refused"
+   "The U-turn is refused",
+   "Not enough space, it complains at the end of the row",
+   "Why does it reject turning here?",
+   "The turn arrow stays red",
+   "The automatic turn is not drawn at this end",
+   "It won't turn in the corner of the field",
+   "Turn impossible, what now?"
   ],
   "answer": "The next pass must have enough room at this end, and the turn too. In {app:Vehicle & Tool}, {app:Configure Tool…}, page {app:U-Turn}, a smaller radius or a smaller distance from the boundary gives more room. Where none fits, turn by hand."
  },
@@ -467,7 +815,13 @@
   "ask": [
    "Make the turn wider",
    "Set the turning radius",
-   "The U-turn is too tight for my implement"
+   "The U-turn is too tight for my implement",
+   "The drawbar hits the tyre when it swings round",
+   "Bigger circle at the end of the row",
+   "It turns too sharply",
+   "How far from the edge does it start turning?",
+   "My tractor can't turn that tight",
+   "Gentler loop please"
   ],
   "answer": "On the left of the map open {app:Vehicle & Tool}, {app:Configure Tool…}, page {app:U-Turn}. There are the radius, the distance from the boundary and the straight run after the turn."
  },
@@ -475,31 +829,55 @@
   "ask": [
    "Skip rows when turning",
    "Turn into every second pass",
-   "Leave out one pass"
+   "Leave out one pass",
+   "Miss two rows so I have more room to come round",
+   "Jump over the neighbouring pass",
+   "Every other track, then fill in later",
+   "Skip counter",
+   "Can't get into the next row directly, go one further",
+   "Alternate passes"
   ],
-  "answer": "At the bottom of the map there are two buttons for that: one switches the skipping of rows on, the other one counts how many. Rows left out are worked on the way back."
+  "answer": "With a line chosen, one button at the bottom of the map sets how many rows it leaves out. The one beside it changes the order: plain, alternating, or skipping what is worked already. Plain does not come back for the rows left out."
  },
  "turn-by-hand": {
   "ask": [
    "Turn now to the left",
    "U-turn at the press of a button",
-   "Start the turn myself"
+   "Start the turn myself",
+   "Swing round to the right here",
+   "I want to say when it turns",
+   "Turn before the end, there is a wet hole",
+   "Yellow arrow for turning",
+   "Do a manual turn",
+   "Come about at once"
   ],
-  "answer": "With AutoSteer on, touch the yellow arrow for left or right on the map. If the arrows are not there, switch them on in {app:Screen & Alerts}."
+  "answer": "With AutoSteer on, touch the yellow arrow for left or right on the map: the tractor turns at once, so look round first. If the arrows are not there, switch on {app:U-Turn} in {app:Screen & Alerts}, under {app:Buttons & Sounds}."
  },
  "recorded-path": {
   "ask": [
    "Record my way and drive it again",
    "Repeat the same path",
-   "Record a path"
+   "Record a path",
+   "Teach it a route and let it replay it",
+   "Drive the same lane to the silo each time",
+   "Playback of my drive",
+   "Save the track I took through the orchard",
+   "Memorise this trip",
+   "Go exactly where I went before"
   ],
-  "answer": "With the field open, on the left of the map open {app:Field Tools}, then {app:Recorded Path}. Record it by driving, save it, and later start it from the list."
+  "answer": "With the field open: {app:Field Tools}, {app:Recorded Path}, drive while it records, then save. Later choose it under {app:Playback}, start it and switch AutoSteer on. The tractor then steers to the path by itself: watch the way."
  },
  "obstacle": {
   "ask": [
    "There is a pole in the field",
    "Draw an island in the field",
-   "Keep the sections off around a pond"
+   "Keep the sections off around a pond",
+   "Electricity mast in the middle",
+   "There is a group of trees inside the plot",
+   "Cut a hole out of the field",
+   "A well that I must drive around",
+   "Inner boundary",
+   "Do not spray over the swamp in the centre"
   ],
   "answer": "With a boundary there, open {app:Field Tools} on the left of the map, then {app:Boundary}. Drive around the obstacle or draw it. The sections go off inside it. Steer around it yourself."
  },
@@ -507,7 +885,13 @@
   "ask": [
    "Guidance in a circle",
    "Field with a centre pivot irrigation",
-   "Lines around the middle of a circle"
+   "Lines around the middle of a circle",
+   "Round field with a sprinkler",
+   "Circular tracks",
+   "We irrigate with a pivot",
+   "Go round and round a centre point",
+   "Rings instead of straight rows",
+   "The irrigation arm leaves wheel ruts, follow them"
   ],
   "answer": "Touch the AB button at the bottom of the map, then {app:Quick AB Line}. Under {app:Water Pivot} you drive a part of the circle, or type the position of its centre."
  },
@@ -515,15 +899,27 @@
   "ask": [
    "Drive straight without making a field",
    "Quick guidance only for today",
-   "Start at once, without saving"
+   "Start at once, without saving",
+   "Just want a line, nothing else",
+   "I'm helping a neighbour out, no need to store anything",
+   "Skip all the setup and go",
+   "Only a light bar for half an hour",
+   "Temporary job without a name",
+   "Simple mode, type the width and off we go"
   ],
-  "answer": "On the left of the map open {app:Field Operations}, then {app:Easy Drive}. Type the working width and go. Nothing of it is kept when you close it."
+  "answer": "Close the open field first. On the left of the map open {app:Field Operations}, then {app:Easy Drive}. Type the working width and go. Nothing of it is kept when you close it."
  },
  "line-from-edge": {
   "ask": [
    "A line along the edge of the field",
    "Make the AB line from the boundary",
-   "Parallel to the longest side"
+   "Parallel to the longest side",
+   "Rows running with the long hedge",
+   "Use the border as guidance",
+   "Take the direction from the side of the plot",
+   "Track beside the fence, made from the outline",
+   "Guidance line for every side",
+   "Follow the shape of the perimeter"
   ],
   "answer": "Touch the AB button at the bottom of the map, then {app:Quick AB Line}. Under {app:From Field Boundary} it makes a line from the longest edge, from all edges, or a curve along the boundary."
  },
@@ -531,7 +927,13 @@
   "ask": [
    "Clear the painted area",
    "Start the field again from the beginning",
-   "Delete the coverage"
+   "Delete the coverage",
+   "Wipe off the green colour",
+   "It shows everything as done but I want to do it again",
+   "Second spraying, the map must be blank",
+   "Reset the worked area",
+   "Remove the paint from the field",
+   "Forget what I drove here"
   ],
   "answer": "On the left of the map open {app:Field Tools}, then {app:Delete Applied Area}. It can not be undone. For a new work it is better to start a new job: then the old one stays."
  },
@@ -539,7 +941,13 @@
   "ask": [
    "Set the overlap",
    "The passes should overlap by ten centimetres",
-   "Leave a gap between passes on purpose"
+   "Leave a gap between passes on purpose",
+   "I want the runs to lap over a bit",
+   "Go five centimetres into the last pass",
+   "Safety margin so nothing is missed",
+   "Rows a little tighter together",
+   "How much do I drive over the neighbouring strip?",
+   "Narrower spacing than the machine width"
   ],
   "answer": "On the left of the map open {app:Vehicle & Tool}, {app:Configure Tool…}, page {app:Tool}, there {app:Offset}. Below {app:Overlap / gap} you type how much, and whether it is an overlap or a gap."
  },
@@ -547,7 +955,13 @@
   "ask": [
    "The sections switch too late",
    "It opens the nozzles too early",
-   "Unworked strip at the headland"
+   "Unworked strip at the headland",
+   "The boom shuts only after I am past the edge",
+   "Seed starts a metre behind the line",
+   "Delay of the valves",
+   "Set the look ahead",
+   "It opens when I am already in the crop",
+   "Turn-on and turn-off times of the drill"
   ],
   "answer": "On the left of the map open {app:Vehicle & Tool}, {app:Configure Tool…}, page {app:Tool}, there {app:Timing}. A bigger {app:Look ahead on (s)} opens earlier, a bigger {app:Look ahead off (s)} closes earlier."
  },
@@ -555,7 +969,13 @@
   "ask": [
    "How many sections does my sprayer have?",
    "Set the width of each section",
-   "Divide the boom into sections"
+   "Divide the boom into sections",
+   "My boom has seven parts of three metres",
+   "Number of sections",
+   "Split up the sprayer",
+   "The outer parts are narrower than the middle ones",
+   "Eight-row planter, each row by itself",
+   "How do I add more sections?"
   ],
   "answer": "On the left of the map open {app:Vehicle & Tool}, {app:Configure Tool…}, page {app:Tool}, there {app:Sections}. Type how many there are and the width of each. The total is the working width."
  },
@@ -563,7 +983,13 @@
   "ask": [
    "Switch one section off by hand",
    "Close only the left side of the boom",
-   "Sections by hand"
+   "Sections by hand",
+   "Shut the last nozzle group along the ditch",
+   "Leave the right wing off",
+   "I want to click the parts on and off",
+   "Manual mode for the boom",
+   "Turn off half of the sprayer",
+   "One part must stay closed"
   ],
   "answer": "Touch the button of the section in the row at the bottom of the map: it changes between off, automatic and on. {app:Manual sections} at the right edge switches all of them by hand."
  },
@@ -571,7 +997,13 @@
   "ask": [
    "How many hectares have I done?",
    "How much is left of the field?",
-   "When will I be finished?"
+   "When will I be finished?",
+   "What is the acreage so far?",
+   "How big is the part still to do?",
+   "Time left on this field",
+   "Is it worth starting the rest today?",
+   "Percentage finished",
+   "Show the worked area"
   ],
   "answer": "Touch the line with the numbers at the top of the map: worked and remaining area, overlap and time left stand there. For past days there is the page {os:m-worklog}."
  },
@@ -579,15 +1011,27 @@
   "ask": [
    "Lift the implement at the headland",
    "Automatic hydraulic lift",
-   "The implement does not lift by itself"
+   "The implement does not lift by itself",
+   "Raise the plough at the end of the row on its own",
+   "Three-point linkage up and down automatically",
+   "Lower it again when I come back in",
+   "The lift does not react",
+   "It should pick up the cultivator before turning",
+   "Set the lifting times"
   ],
-  "answer": "It needs the machine module and a headland. Switch it on in {app:Vehicle & Tool} on the left of the map, {app:Configure Tool…}, page {app:Machine}, with the times for lifting and lowering. Try it with nobody near the implement."
+  "answer": "It needs the machine module and a headland that is switched on. The lift is in {app:Vehicle & Tool}, {app:Configure Tool…}, page {app:Machine}, with its times. Then the implement moves by itself while you drive: try it with nobody near."
  },
  "isobus": {
   "ask": [
    "Connect an ISOBUS implement",
    "Task controller over ISOBUS",
-   "The implement is not seen on the CAN bus"
+   "The implement is not seen on the CAN bus",
+   "Control the sprayer through the green round plug",
+   "The baler has ISOBUS, will it work here?",
+   "Hook up the CAN adapter",
+   "Universal terminal, TC, section control via CAN",
+   "The spreader is plugged in but does not show up",
+   "Start ISOBUS"
   ],
   "answer": "Plug in the CAN adapter. Then on the left of the map open {app:Network IO}, {app:ISOBUS}, choose the adapter and press start. The page {os:m-test} shows whether the adapter was found and whether anybody answers."
  },
@@ -595,7 +1039,13 @@
   "ask": [
    "The implement swings over the fence when turning",
    "Keep the implement inside the field",
-   "There is a ditch at the edge"
+   "There is a ditch at the edge",
+   "The boom hits the trees when it comes round",
+   "Don't let the drill stick out over the border",
+   "There's a wall, stay clear with the back end",
+   "The rear swings into the neighbour's crop",
+   "Hard boundary",
+   "Nothing may reach beyond the edge"
   ],
   "answer": "On the left of the map open {app:Field Tools}, {app:Boundary}, and mark the boundary as hard: then the implement stays inside in a turn. With a wide implement there are fewer automatic turns then."
  },
@@ -603,15 +1053,27 @@
   "ask": [
    "Show the satellite picture",
    "There is no aerial image on the map",
-   "Photo from above under the field"
+   "Photo from above under the field",
+   "I'd like to see trees and roads like on Google Maps",
+   "Background photo",
+   "Bing pictures under my lines",
+   "The map is only a grid, show real land",
+   "Turn on imagery",
+   "Orthophoto of my plot"
   ],
-  "answer": "On the left of the map open {app:Screen & Alerts} and switch on {app:Aerial Imagery}. The first time it needs internet and a field with a boundary. Then it is kept on the machine."
+  "answer": "Touch the screen picture on the left of the map, then {app:Screen & Alerts}, and switch on {app:Aerial Imagery}. The first time it needs internet and a field with a boundary. Then it is kept on the machine."
  },
  "new-field": {
   "ask": [
    "Make a new field",
    "Start on a field for the first time",
-   "Create a field here"
+   "Create a field here",
+   "I rented some land, put it in the program",
+   "Add a plot",
+   "This land is not in the list yet",
+   "First time here, how do I begin?",
+   "Give this land a name and start",
+   "Register another parcel"
   ],
   "answer": "Stand on the field. On the left of the map open {app:Field Operations}, then {app:New Field}, and type a name. After that record the boundary and make a line."
  },
@@ -619,7 +1081,13 @@
   "ask": [
    "Open a field",
    "Start working on a saved field",
-   "Where are my fields?"
+   "Where are my fields?",
+   "Load the big plot by the river",
+   "Pick a field from the list",
+   "I am back on land that I surveyed before",
+   "Begin a job",
+   "Show the list of my plots",
+   "Which one of the fields am I on? Open it"
   ],
   "answer": "On the left of the map open {app:Field Operations}, then {app:Fields}. Touch the field and press {app:Start a job on this field}: then what you work is kept."
  },
@@ -627,7 +1095,13 @@
   "ask": [
    "Go on where I stopped yesterday",
    "Continue the last work",
-   "Carry on with the same field"
+   "Carry on with the same field",
+   "Pick up from last night",
+   "It rained, now I want to finish the rest",
+   "Resume",
+   "Bring back the job I left half done",
+   "Same work as before lunch",
+   "Reload yesterday's coverage"
   ],
   "answer": "On the left of the map open {app:Field Operations}, then {app:Resume Last Job}. An older work is under {app:Jobs}: touch it and it goes on."
  },
@@ -635,7 +1109,13 @@
   "ask": [
    "Close the field",
    "I have finished the field",
-   "Save the work"
+   "Save the work",
+   "Done here, off to the next one",
+   "Leave this field",
+   "Does it store what I did?",
+   "End the job",
+   "Exit the plot properly",
+   "How do I finish up in the field?"
   ],
   "answer": "On the left of the map open {app:Field Operations} and press {app:Close}. The work is saved by itself while you drive. If it asks about coverage that is not saved, choose {app:Save to Job}."
  },
@@ -643,7 +1123,13 @@
   "ask": [
    "Delete a field",
    "Remove old fields",
-   "Too many fields in the list"
+   "Too many fields in the list",
+   "I don't farm that land any more, take it out",
+   "Clean up my list of plots",
+   "Get rid of the test field",
+   "Erase a parcel",
+   "Throw away the fields of last season",
+   "Drop a field from the terminal"
   ],
   "answer": "On the page {os:m-fields} mark the fields and press {os:fi-del}. Close the field first if it is open. Under {os:fi-kept} you can bring it back for some time."
  },
@@ -651,7 +1137,13 @@
   "ask": [
    "Load a KML file",
    "Make a field from Google Earth",
-   "Field from an ISO-XML file"
+   "Field from an ISO-XML file",
+   "I drew my plot on the computer, how does it get in?",
+   "The farm office gave me a shape of the land as a file",
+   "Import from the subsidy map",
+   "Turn a KML into a field",
+   "Import the ISOXML from my farm software",
+   "TASKDATA folder"
   ],
   "answer": "Copy the file to a stick and plug it in. On the page {os:m-fields} choose {os:fi-stick} and copy it. Then on the left of the map: {app:Field Operations}, {app:From KML} or {app:From ISO-XML}."
  },
@@ -659,7 +1151,13 @@
   "ask": [
    "Copy my fields to a USB stick",
    "Take the fields to my computer",
-   "Save only the fields"
+   "Save only the fields",
+   "Export the plots",
+   "I need my field files on the PC",
+   "Get the fields out of this tablet",
+   "Put a few fields on a pen drive",
+   "Give my contractor the plots on a memory stick",
+   "Write the fields out"
   ],
   "answer": "Plug in a stick. On the page {os:m-fields} mark the fields and press {os:fi-out}. Wait until it says that you can pull the stick out."
  },
@@ -667,7 +1165,13 @@
   "ask": [
    "Send a field to another tractor",
    "Copy a field without a stick",
-   "Get a field from the other terminal"
+   "Get a field from the other terminal",
+   "Pass this plot on to my brother's terminal",
+   "Transfer between two terminals over WiFi",
+   "The other driver needs this field too",
+   "Receive a plot from the second box",
+   "Share a field with a code",
+   "Beam the field across to the sprayer tractor"
   ],
   "answer": "Both must be on the same WiFi. On the one that gets it open {os:m-fields} and press {os:sh-get}: it shows a code. On the other one mark the field, press {os:sh-send} and type the code."
  },
@@ -675,15 +1179,27 @@
   "ask": [
    "Upload a field to AgShare",
    "Download fields from the internet",
-   "What is AgShare?"
+   "What is AgShare?",
+   "Put my field in the cloud",
+   "Fields online, where do I log in?",
+   "Enter the AgShare key",
+   "Share fields with other farmers on the web",
+   "Fetch a plot from the cloud",
+   "API key for the field website"
   ],
-  "answer": "AgShare is a free place on the internet for fields. On the left of the map open {app:Field Operations}: upload, download and the key are there. The key comes from your account at AgShare."
+  "answer": "AgShare is a place on the internet for fields. In this version of the program it is switched off, so there are no buttons for it. Take fields to another machine with a stick or over the WiFi: page {os:m-fields}."
  },
  "work-log": {
   "ask": [
    "Where do I see what I worked on each day?",
    "Hours and hectares of last week",
-   "Make an Excel table of my work"
+   "Make an Excel table of my work",
+   "What did I do on Tuesday?",
+   "Diary of my jobs",
+   "I need a list for the invoice",
+   "Record for the authorities, when did I spray which field?",
+   "Total for the month",
+   "Export the hours to a spreadsheet"
   ],
   "answer": "The page {os:m-worklog} shows it day by day: field, machine, hours and hectares. It writes itself while a job is open. {os:wl-save} makes a table for Excel."
  },
@@ -691,7 +1207,13 @@
   "ask": [
    "Copy the fields by itself",
    "Automatic backup to a stick",
-   "Leave a stick in for saving"
+   "Leave a stick in for saving",
+   "I always forget to save, do it for me",
+   "Hourly copy onto the pen drive",
+   "Keep a stick plugged in all season",
+   "Scheduled saving of my plots",
+   "Is the stick written on its own?",
+   "Regular copies without me doing anything"
   ],
   "answer": "On the page {os:m-usb} switch on {os:us-auto}. A stick that stays in gets a new copy every hour. Do not pull it out while the small stick on the left blinks."
  },
@@ -699,7 +1221,13 @@
   "ask": [
    "Set up a new tractor",
    "Enter the wheelbase",
-   "Measures of my tractor"
+   "Measures of my tractor",
+   "I bought a bigger tractor, where do I enter it?",
+   "Distance between front and rear axle",
+   "Track width of the wheels",
+   "Add a vehicle",
+   "Articulated tractor or combine, where do I choose?",
+   "The dimensions of my Fendt"
   ],
   "answer": "On the left of the map open {app:Vehicle & Tool}, then {app:Configure Vehicle…}. Type the wheelbase, the track width and where the antenna is. Measure them, do not guess: the steering counts on them."
  },
@@ -707,7 +1235,13 @@
   "ask": [
    "Change to another saved implement",
    "Load the settings of the sprayer",
-   "Switch between two tractors"
+   "Switch between two tractors",
+   "Today I spray, yesterday I drilled, swap the profile",
+   "Pick the harrow from the list",
+   "I put the old seeder back on, call up its values",
+   "Use the profile of the other tractor",
+   "Load Selected",
+   "It still thinks the mower is on"
   ],
   "answer": "On the left of the map open {app:Vehicle & Tool}. Touch the tractor and the implement you want in the lists, then press {app:Load Selected}."
  },
@@ -715,7 +1249,13 @@
   "ask": [
    "Copy the settings of my implements to a stick",
    "Take the tractor settings to another terminal",
-   "Vehicles and tools on a USB stick"
+   "Vehicles and tools on a USB stick",
+   "Export my machine profiles",
+   "Same drill on two tractors, how do I bring its values across?",
+   "Put the steering values on a pen drive",
+   "Import a vehicle profile",
+   "Give my tool file to a friend",
+   "Carry the profiles from one box to the next"
   ],
   "answer": "Plug in a stick and open {os:m-usb}: there is {os:vt-title}. After loading the settings of another tractor check the measures and the steering before you drive."
  },
@@ -723,7 +1263,13 @@
   "ask": [
    "The implement is not in the middle",
    "Offset of the mower to the right",
-   "My implement works to one side"
+   "My implement works to one side",
+   "The mulcher hangs out on the right",
+   "Shifted sideways behind the tractor",
+   "Side mower, how do I tell it?",
+   "The plough sits off centre",
+   "Half a metre further left than the tractor",
+   "Asymmetric implement"
   ],
   "answer": "On the left of the map open {app:Vehicle & Tool}, {app:Configure Tool…}, page {app:Tool}, there {app:Offset}. Type how far its middle is from the middle of the tractor, and to which side."
  },
@@ -731,15 +1277,27 @@
   "ask": [
    "The painted area is behind or ahead of the implement",
    "Trailed implement setup",
-   "Length of the drawbar"
+   "Length of the drawbar",
+   "The colour appears too far in front",
+   "Mounted or towed, where do I choose?",
+   "Distance from the hitch to the tines",
+   "The coverage lags behind my drill",
+   "Front mounted tool",
+   "Tow-between, air cart behind the drill"
   ],
-  "answer": "On the left of the map open {app:Vehicle & Tool}, {app:Configure Tool…}, page {app:Tool}. Choose under {app:Type} how it is hung on, and type the lengths under {app:Hitch}. Measure from the hitch to where it works."
+  "answer": "In {app:Vehicle & Tool}, {app:Configure Tool…} choose the {app:Type}, then {app:Hitch}. Trailed: type the length from the drawbar pin to the wheels, and on {app:Pivot} from the wheels to where it works. Mounted: to where it works."
  },
  "wifi-fails": {
   "ask": [
    "The WiFi does not connect",
    "Wrong WiFi password",
-   "My network is not in the list"
+   "My network is not in the list",
+   "It keeps saying the key is wrong for my router",
+   "Can't find my router",
+   "It tries to join and gives up",
+   "The wireless keeps falling off",
+   "My hotspot does not show up",
+   "Hidden network name"
   ],
   "answer": "Look at the password: small and capital letters count. Go nearer to the router or the phone and press {os:wifi-scan}. A network that does not show its name is under {os:wifi-other}."
  },
@@ -747,7 +1305,13 @@
   "ask": [
    "Internet with a SIM card",
    "The mobile internet does not work",
-   "Enter the PIN of the SIM card"
+   "Enter the PIN of the SIM card",
+   "I put a data card in, nothing happens",
+   "4G modem",
+   "LTE stick in the tablet",
+   "Data plan, where do I set the APN?",
+   "Get online over the cell network",
+   "Where does the SIM go?"
   ],
   "answer": "With a modem in the machine there is the page {os:m-mobile}: switch it on, and type the PIN of the card if it asks. If the page is not in the menu, the system has found no modem."
  },
@@ -755,7 +1319,13 @@
   "ask": [
    "The terminal should make its own WiFi",
    "Use a phone without a router",
-   "WiFi in the field for the tablet"
+   "WiFi in the field for the tablet",
+   "Be the hotspot yourself",
+   "Create an access point",
+   "No router in the cab, how does my tablet get in?",
+   "Let the phone join this box directly",
+   "Give out a wireless network from the terminal",
+   "Access point on, please"
   ],
   "answer": "On the page {os:m-wifi} switch on {os:hs-title}. The QR codes there bring the phone in. Meanwhile the machine has no internet over WiFi."
  },
@@ -763,15 +1333,27 @@
   "ask": [
    "Which address does the terminal need?",
    "Set the IP address",
-   "The modules are in another range"
+   "The modules are in another range",
+   "What is 192.168.5?",
+   "Wrong subnet",
+   "Ethernet settings",
+   "Fix the network number of the box",
+   "LAN configuration for the boards",
+   "Static IP for the wired port"
   ],
-  "answer": "The modules mostly use 192.168.5.x, the machine then 192.168.5.10. On the page {os:m-wired} the button {os:cc-title} tells whether it fits, and puts it right with one press."
+  "answer": "The modules mostly use 192.168.5.x, the machine then 192.168.5.10. On the page {os:m-wired}, under {os:cc-title}, press {os:cc-go}: it says whether the address fits, and offers to change it."
  },
  "loose-contact": {
   "ask": [
    "A module drops out now and then",
    "Loose contact in the cable",
-   "The connection comes and goes"
+   "The connection comes and goes",
+   "When I hit a bump the steering box vanishes",
+   "Wiggle the plug to find the fault",
+   "It loses the board for a second and comes back",
+   "A bad connector somewhere",
+   "Broken wire, how do I find it?",
+   "Intermittent fault in the wiring"
   ],
   "answer": "On the page {os:m-wired} open {os:cw-title}. Stand still, press {os:cw-go} and move the cables one after the other: where the contact is lost, the line turns red and a tone sounds."
  },
@@ -779,15 +1361,27 @@
   "ask": [
    "Make it louder",
    "There is no sound",
-   "The beeping is too loud"
+   "The beeping is too loud",
+   "I can't hear the alarm over the engine",
+   "Mute that noise",
+   "The speaker is silent",
+   "Stop the beeping",
+   "Turn the sound down",
+   "Which warnings make a noise?"
   ],
-  "answer": "Touch the clock at the bottom left: the slider for the volume is there. The page {os:m-test} plays three tones to try. Which alarms sound is chosen in {app:Screen & Alerts} on the left of the map."
+  "answer": "Touch the clock at the bottom left: the slider for the volume is there. The page {os:m-test} plays three tones to try. Which alarms sound is chosen under the screen picture on the left of the map: {app:Screen & Alerts}, {app:Buttons & Sounds}."
  },
  "size": {
   "ask": [
    "Everything is too small",
    "Bigger letters and buttons",
-   "The writing is too large"
+   "The writing is too large",
+   "I need my glasses to read this",
+   "My fingers are too thick for these icons",
+   "Enlarge the text",
+   "Scale of the display",
+   "The font is tiny",
+   "The menus don't fit on the screen, shrink them"
   ],
   "answer": "On the page {os:m-screen} change {os:scale}. If the picture is not good, wait: without an answer it goes back by itself."
  },
@@ -795,7 +1389,13 @@
   "ask": [
    "Turn the picture",
    "The screen is upside down",
-   "Use the tablet upright"
+   "Use the tablet upright",
+   "Portrait instead of landscape",
+   "I mounted the tablet the wrong way round",
+   "The image is on its side",
+   "Flip the display",
+   "Change the orientation",
+   "Everything stands on its head"
   ],
   "answer": "On the page {os:m-screen} choose under {os:rotate}. The screen goes dark for a moment. If the picture is not good, wait: it goes back by itself."
  },
@@ -803,15 +1403,27 @@
   "ask": [
    "Dark map at night",
    "Change between day and night",
-   "The map dazzles in the dark"
+   "The map dazzles in the dark",
+   "Black background when the sun goes down",
+   "Working late, the white map hurts my eyes",
+   "Dark mode",
+   "Day colours please",
+   "Switch the theme at dusk",
+   "Night theme"
   ],
-  "answer": "On the left of the map open {app:Screen & Alerts}: {app:Day/Night Theme} changes at once, {app:Auto Day/Night} does it by itself. For the brightness touch the clock at the bottom left."
+  "answer": "Touch the screen picture on the left of the map, then {app:Screen & Alerts}: {app:Day/Night Theme} changes at once, {app:Auto Day/Night} does it by itself. For the brightness touch the clock at the bottom left."
  },
  "clock": {
   "ask": [
    "The clock is wrong",
    "Set the time",
-   "The date is not right"
+   "The date is not right",
+   "It is an hour ahead",
+   "What time is it on this thing?",
+   "Daylight saving, it did not change over",
+   "It thinks it is last year",
+   "Adjust hours and minutes",
+   "The time runs slow"
   ],
   "answer": "With internet it sets itself; look only whether the time zone is right on the page {os:m-region}. Without internet use {os:ck-title} there. Do it standing still."
  },
@@ -819,7 +1431,13 @@
   "ask": [
    "The screen is frozen",
    "The program hangs",
-   "Nothing happens when I touch it"
+   "Nothing happens when I touch it",
+   "It is stuck, the picture does not move",
+   "The app crashed on me",
+   "It does not respond any more",
+   "The display stands still while I drive",
+   "Force restart, it won't react",
+   "Locked up completely"
   ],
   "answer": "Steer by hand. A frozen screen starts again by itself after about half a minute, with AutoSteer off. If not, stop, open {os:m-power} and press {os:pw-app}, or hold the power button until the machine goes off."
  },
@@ -827,7 +1445,13 @@
   "ask": [
    "Shut down when the ignition is off",
    "The battery is empty in the morning",
-   "Switch off by itself"
+   "Switch off by itself",
+   "When I take the key out it should go to sleep",
+   "It stays on all night in the shed",
+   "It drains my tractor battery overnight",
+   "Automatic power off after parking",
+   "Turn off a few minutes after the engine stops",
+   "I forget to switch it off"
   ],
   "answer": "A machine with a battery can shut down by itself some minutes after the power is gone: page {os:m-power}, {os:po-set}. It counts down on the screen, and you can stop it."
  },
@@ -835,7 +1459,13 @@
   "ask": [
    "Keep the battery healthy",
    "Charge only to 80 percent",
-   "The battery does not last long"
+   "The battery does not last long",
+   "It is always plugged in, is that bad for it?",
+   "Limit the charging",
+   "The accu is worn out",
+   "How healthy is the cell?",
+   "It runs only half an hour off the charger",
+   "Protect the tablet's battery from overcharging"
   ],
   "answer": "On the page {os:m-power} switch on {os:bc-set}, if your machine can do that. The page {os:m-test} shows how good the battery still is."
  },
@@ -843,7 +1473,13 @@
   "ask": [
    "The touch screen does not answer in one place",
    "Test the machine",
-   "Does everything work on this tablet?"
+   "Does everything work on this tablet?",
+   "A corner of the glass is dead",
+   "Check the hardware",
+   "I just bought this tablet, is it any good?",
+   "My finger is not recognised down there",
+   "Try out speaker, buttons and touch",
+   "Diagnostics of the device"
   ],
   "answer": "The page {os:m-test} tries touch, sound, buttons, battery and what is plugged in. For the touch screen paint it green with your finger: what stays dark does not answer."
  },
@@ -851,7 +1487,13 @@
   "ask": [
    "The storage is full",
    "Not enough space",
-   "Free up space on the machine"
+   "Free up space on the machine",
+   "Disk full",
+   "No room for new fields",
+   "How many gigabytes are free?",
+   "It says memory low",
+   "What can I throw out to make room?",
+   "The drive is running out"
   ],
   "answer": "Copy fields that you do not need to a stick, then delete them on the page {os:m-fields}. How much is free stands on the page {os:m-service}."
  },
@@ -859,7 +1501,13 @@
   "ask": [
    "The machine is very hot",
    "It gets slow in the sun",
-   "The tablet switches off in the heat"
+   "The tablet switches off in the heat",
+   "You could fry an egg on it",
+   "Overheating",
+   "It cooks behind the windscreen",
+   "It is sluggish at midday",
+   "What is its temperature?",
+   "In summer it shuts itself off in the cab"
   ],
   "answer": "Keep it out of the sun and its air openings free. When it is hot it gets slow and may switch itself off. The temperature stands on the page {os:m-service}."
  },
@@ -867,15 +1515,27 @@
   "ask": [
    "Go back to the old version",
    "The new version is worse",
-   "Undo the update"
+   "Undo the update",
+   "Since the update nothing works right",
+   "I liked the previous one better",
+   "Downgrade",
+   "Put last week's software on again",
+   "Roll back",
+   "The update broke it"
   ],
-  "answer": "On the page {os:m-update} press {os:up-back}. The fields and settings stay. Do it standing still."
+  "answer": "On the page {os:m-update}, under {os:up-back}, choose {os:up-back-app} or {os:up-back-system}. The fields and settings stay. Do it standing still."
  },
  "update-stick": {
   "ask": [
    "Update without internet",
    "Install the new version from a stick",
-   "Update file on USB"
+   "Update file on USB",
+   "There is no network in my yard, how do I upgrade?",
+   "I downloaded the file at home on the PC",
+   "Offline update",
+   "Bring the software on a pen drive",
+   "Upgrade by memory stick",
+   "Which file do I put on the stick for updating?"
   ],
   "answer": "Copy the downloaded update file to a stick on a computer and plug it in here. On the page {os:m-update} press {os:up-usb}. Do it in the yard, not before work."
  },
@@ -883,7 +1543,13 @@
   "ask": [
    "Lock the settings with a PIN",
    "I forgot the PIN",
-   "Nobody else should change things"
+   "Nobody else should change things",
+   "My worker keeps fiddling with the settings",
+   "Password protect the menus",
+   "Child lock",
+   "I don't remember the code",
+   "Keep strangers out of the configuration",
+   "Block changes by the driver"
   ],
   "answer": "On the page {os:m-service} there is {os:pi-set}. The settings of tractor and steering are not locked by it. A forgotten PIN goes away with {os:in-repair} from the installer stick; the fields stay."
  },
@@ -891,7 +1557,13 @@
   "ask": [
    "What went wrong yesterday?",
    "Why did it restart?",
-   "Show the faults of the last days"
+   "Show the faults of the last days",
+   "List of errors",
+   "It went off in the middle of the job, how come?",
+   "History of problems",
+   "Was there a power cut?",
+   "Look back at the alarms",
+   "Something failed the day before, tell me"
   ],
   "answer": "On the page {os:m-service} the list {os:fr-title} shows the last 14 days: loss of power, a program that stopped, GPS, correction or a module that went silent."
  },
@@ -899,7 +1571,13 @@
   "ask": [
    "Save the data for someone who helps me",
    "Something is wrong right now",
-   "Make a file about the fault"
+   "Make a file about the fault",
+   "Send a log to the developer",
+   "Bug report",
+   "It is acting up this very minute, note it",
+   "The mechanic wants the log files",
+   "Collect diagnostics on a stick",
+   "Report a problem"
   ],
   "answer": "Touch the clock at the bottom left, then {os:rc-mark}: it notes the time. Later, on the page {os:m-service} under {os:rc-title}, save the file to a stick. It holds the places where you drove."
  },
@@ -907,7 +1585,13 @@
   "ask": [
    "Show the map in 3D",
    "Look at the field from above",
-   "Tilt the map"
+   "Tilt the map",
+   "I want a bird's eye view",
+   "Flat map please",
+   "Perspective like in a car navigation",
+   "See further ahead",
+   "2D view",
+   "The horizon is too low"
   ],
   "answer": "Touch the screen picture on the left of the map, then 3D. The arrows there tilt the map more or less, 2D brings back the view from above."
  },
@@ -915,15 +1599,27 @@
   "ask": [
    "Make the map bigger",
    "Zoom in and out",
-   "North should be at the top"
+   "North should be at the top",
+   "I see too little of the field, go further out",
+   "Get closer to the tractor",
+   "The map keeps spinning with me, keep it still",
+   "Pinch with two fingers",
+   "Show the whole plot at once",
+   "Compass up or driving direction up"
   ],
-  "answer": "The buttons at the bottom right of the map make it bigger and smaller; two fingers do it too. The middle one changes the view: direction of travel at the top, or north at the top."
+  "answer": "The plus and minus at the top right of the map make it bigger and smaller; two fingers do it too. At the bottom right the middle button, the one with a letter, changes the view: H is the way you drive at the top, N is north at the top."
  },
  "units": {
   "ask": [
    "Change to miles and acres",
    "Metric or imperial",
-   "Show metres and hectares"
+   "Show metres and hectares",
+   "It shows feet, I want centimetres",
+   "Kilometres per hour, not mph",
+   "Inches",
+   "We count in acres here",
+   "Change the measuring system",
+   "Wrong unit for the speed"
   ],
   "answer": "Open the menu at the top left of the map, then {app:App Settings}. Under {app:Units} choose {app:Metric} or the other one."
  },
@@ -931,15 +1627,27 @@
   "ask": [
    "It looks different from AgOpenGPS",
    "Change the layout of the buttons",
-   "Put the buttons where they were"
+   "Put the buttons where they were",
+   "I was used to the old screen",
+   "Where did all my icons go?",
+   "Classic layout",
+   "I can't find anything in this arrangement",
+   "Make it like the Windows program",
+   "Switch to the AgOpenWeb design"
   ],
-  "answer": "On the left of the map open {app:Screen & Alerts}: under {app:Look} you choose the layout of AgOpenGPS or the one of AgOpenWeb. The buttons do the same in both."
+  "answer": "Touch the screen picture on the left of the map, then {app:Screen & Alerts}: under {app:Look} you choose the layout of AgOpenGPS or the one of AgOpenWeb. The buttons do the same in both."
  },
  "first-steps": {
   "ask": [
    "What do I do first?",
    "Set up the terminal step by step",
-   "I am new to this"
+   "I am new to this",
+   "Just unpacked it, how do I begin?",
+   "Beginner's guide",
+   "Never used guidance before, help me",
+   "Walk me through the whole setup",
+   "Where do I start with this box?",
+   "Getting started"
   ],
   "answer": "Open {os:m-ready} and press {os:gu-again}. It leads you through language, WiFi, cable and modules, GPS and correction, and shows whether each of them works."
  },
@@ -947,7 +1655,13 @@
   "ask": [
    "Is everything ready for work?",
    "Check the machine before I start",
-   "Which light must be green?"
+   "Which light must be green?",
+   "Can I set off?",
+   "Quick check in the morning",
+   "Are GPS, RTK and boards all fine?",
+   "Status of everything",
+   "What is still missing before I can go?",
+   "Pre-start check"
   ],
   "answer": "Open {os:m-ready}: GPS, correction, modules, internet and power are on one page. Touch a line that is not green, it opens the page that helps."
  },
@@ -955,7 +1669,13 @@
   "ask": [
    "Show me the way to the field",
    "Navigation on the road",
-   "Drive to an address"
+   "Drive to an address",
+   "How do I get to the plot in the next village?",
+   "Satnav",
+   "Guide me home",
+   "Route planning to the farm",
+   "I don't know where that land is, lead me",
+   "Turn by turn directions"
   ],
   "answer": "Close the field first. On the left of the map open {app:Field Operations}, then {app:Road navigation}: choose a saved field, an address or a point on the map. Speed, brakes and the traffic stay with you."
  },
@@ -963,23 +1683,41 @@
   "ask": [
    "Write new firmware to a module",
    "Update the steering board",
-   "Flash the Teensy"
+   "Flash the Teensy",
+   "Reprogram the board",
+   "The electronics need newer code",
+   "Can I upload a hex file here?",
+   "Upgrade the AiO board",
+   "Load software into the steering box",
+   "Burn the Arduino"
   ],
-  "answer": "AgOpenOS itself can not do that; it needs a Windows PC. Do not do it before work: a module whose update breaks off does not steer."
+  "answer": "On the left of the map: {app:Network IO}, {app:Module configurator}. {app:Write over the network} works when the module already has such firmware; over USB it needs a Windows PC. Stand still, AutoSteer off, and never switch the module off meanwhile."
  },
  "white-map": {
   "ask": [
    "The map is white or empty",
    "I see no map",
-   "The picture is black after the start"
+   "The picture is black after the start",
+   "Only a blank page where the field should be",
+   "Graphics are broken",
+   "Nothing is drawn",
+   "After booting it stays black",
+   "The view is garbage, stripes and flicker",
+   "Safe graphics"
   ],
-  "answer": "Restart the machine first. If it stays like that, choose the safe graphics in the menu at the start: slower, but it draws. That menu shows by itself after three starts that failed."
+  "answer": "Restart the machine first. If the start fails three times, a menu comes by itself: choose the safe graphics there, slower, but it draws. If only the map stays white, save {os:rc-title} on the page {os:m-service} for whoever helps you."
  },
  "what-can-you": {
   "ask": [
    "What can you do?",
    "What may I ask you?",
-   "Who are you?"
+   "Who are you?",
+   "Hello",
+   "Help me",
+   "Are you a robot or a person?",
+   "What are you good for?",
+   "Give me an example question",
+   "Can you drive for me or just talk?"
   ],
   "answer": "I know this terminal: steering, GPS, lines, fields, networks and settings. I explain and show where to touch. I never steer, switch or change anything."
  }

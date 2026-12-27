@@ -8,7 +8,16 @@ state (what is not known is left out, or None):
   sim       the simulator drives                   modules   {"steer": heard, "machine": ..., "imu": ...}
   said      the program's last message about AutoSteer, in English as the program has it
   ago       seconds since then
+  ntrip     the correction is switched on          data      it arrives
 """
+KINDS = {"said": str, "ago": (int, float), "fix": int, "modules": dict}        # the others are true or false
+
+
+def clean(state):
+    """What came from the page, without what has the wrong kind: that counts as not known."""
+    return {k: v for k, v in state.items() if isinstance(v, KINDS.get(k, bool))} if isinstance(state, dict) else {}
+
+
 # The beginning, or a part, of the program's messages (MainViewModel, GpsPipelineService, AutoSteerRules in AgOpenWeb).
 SAID = (
     ("line-end", ("past end of curve", "end of the recorded path")),

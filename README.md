@@ -7,13 +7,19 @@ in your own language. It explains and shows. It never steers, switches or change
 
 | Part | State |
 |---|---|
-| Ready questions | 20 of about 100. Ways to ask in 9 languages, answers in English and Hungarian |
-| Finding the answer without internet | Works |
+| Ready questions | 123, in English and Hungarian, checked against the source of both programs. The other 31 languages still get the English answers |
+| Finding the answer without internet | Works: of 123 questions written by somebody else, 113 (English) and 117 (Hungarian) have the right one among the three it offers |
 | "Why does it not steer?" | The rules are written and tested with made-up states; not yet joined to the program's page |
 | Understanding speech | Measured with made voices and made noise: [TRIAL.md](docs/TRIAL.md) |
-| The panel, the part on the internet, reading aloud | Not begun |
+| The "?" and its panel | Work in the browser with a made-up machine; not yet in AgOpenOS |
+| The part on the internet, reading aloud | Not begun |
 
 No native speaker has checked the texts. Nothing has been tried in a real cab.
+
+## Try it
+
+`python demo/demo.py` and http://localhost:5190/?lang=hu in a browser: a made-up machine to set by hand, and the "?" at the left. It is reached from this computer only.
+AgOpenOS and AgOpenWeb must be beside this folder: the names of the buttons come from them.
 
 ## Tests
 

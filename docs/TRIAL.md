@@ -18,6 +18,26 @@ three hits. The bar is 85 in cab noise.
 | Chinese | 95 | 89 | 89 | **88** | 80 | good, barely |
 | Tamil | 95 | 84 | 83 | **74** | 40 | not good enough |
 
+## Again with all 123 entries
+
+The table above had 20 entries to choose from. With all 123 the same recordings were looked up again (2026-12-27; heard once, only the search was run anew):
+
+| Of 100 recordings | Quiet | **Cab at work** | Loud old cab |
+|---|---|---|---|
+| English, 3 ways to ask in each entry | 83 | 83 | 81 |
+| English, 9 ways | 95 | **95** | 94 |
+| Hungarian, 3 ways | 83 | 79 | 55 |
+| Hungarian, 9 ways | 91 | **90** | 68 |
+
+More entries made it worse, more ways to ask put it right. And 123 new questions, one for each entry, written (not spoken) by somebody who had seen only the answers:
+
+| Of 123 | Right one first | Among three | Shown at once | of these wrong |
+|---|---|---|---|---|
+| English | 83 | 113 (92%) | 30 | 3 |
+| Hungarian | 94 | 117 (95%) | 29 | 1 |
+
+The other languages have the entries' names and three ways to ask for 20 entries only. They are measured when their texts are written.
+
 ## What it tells
 
 - In seven languages hearing costs nearly nothing in cab noise. What is missed there is missed in writing too: one question in twenty, mostly "it does not find
@@ -33,7 +53,7 @@ three hits. The bar is 85 in cab noise.
 - **Made voices speak more clearly than people**, and the noise is worked out, not recorded. A real cab, a dialect, a child's or an old voice, a poor microphone at
   arm's length: all untried.
 - 20 questions are few. With them, 95 of 100 can be anything from 76 to 99, and 88 from 67 to 96.
-- There were 20 entries to choose from; there will be about 100. It is measured again then, and that result counts.
+- The table of nine languages had 20 entries to choose from. Only English and Hungarian are measured with all 123, and those recordings cover 20 of them.
 - 24 more languages are not measured.
 - The recordings were WAV files. The browser's compressed sound and Cloudflare's own copy of the model were not tried.
 - The questions were written by a program that had not seen the entries. No native speaker checked them.

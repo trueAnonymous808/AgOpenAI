@@ -66,7 +66,7 @@ class Helper:
     def ask(self, req):
         """One request of the page, one answer. {"do": "open" | "find" | "answer", "lang": ..., "state": {...}, "text" | "id": ...}"""
         do, k = req.get("do"), self._language(req.get("lang"))
-        state = req.get("state") if isinstance(req.get("state"), dict) else {}
+        state = rules.clean(req.get("state"))
         if do == "open":
             topics = {t: [] for t in TOPICS}
             for e in k["shown"].values():
@@ -74,7 +74,7 @@ class Helper:
             return {"panel": k["panel"], "now": [self._title(k["shown"][i]) for i in self.now(state) if i in k["shown"]][:3],
                     "topics": [{"topic": t, "all": all_} for t, all_ in topics.items() if all_]}
         if do == "answer":
-            if req.get("id") not in k["shown"]:
+            if not isinstance(req.get("id"), str) or req["id"] not in k["shown"]:
                 raise Refused("unknown")
             return {"answer": self._answer(k, req["id"], state)}
         if do == "find":

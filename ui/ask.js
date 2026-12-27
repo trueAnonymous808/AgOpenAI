@@ -36,7 +36,7 @@ const AgOpenAI = (() => {
   }
   const words = parts => parts.map(([text, name]) => name ? h('em', null, text) : text);
   const lens = () => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS(s.namespaceURI, 'path');
-    s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('style', 'width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round');
+    s.setAttribute('viewBox', '0 0 24 24');
     p.setAttribute('d', 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 21 21'); s.append(p); return s; };
 
   function mount({ box, button, call, lang, rtl, state, page }) {
@@ -55,7 +55,7 @@ const AgOpenAI = (() => {
       catch { if (mine === turn) body.replaceChildren(h('p', null, text.failed || 'The helper does not answer now.'), first ? back() : ''); return; }
       if (mine === turn) { show(answer); body.scrollTop = 0; }
     }
-    const question = q => h('button.aoa-q', { onclick: () => get({ do: 'answer', id: q.id }, a => answer(a.answer, [])) }, q.ask);
+    const question = q => h('button.aoa-q', { dir: 'auto', onclick: () => get({ do: 'answer', id: q.id }, a => answer(a.answer, [])) }, q.ask);
     const back = () => h('button.aoa-q', { onclick: start }, '‹ ' + (text.back || ''));
 
     function start() { turn++; if (first) draw(); body.scrollTop = 0; }
@@ -67,7 +67,7 @@ const AgOpenAI = (() => {
         }).flat());
     }
     function answer(a, others) {
-      body.replaceChildren(h('div.aoa-a', { role: 'status' }, h('b', null, a.ask), h('p', null, words(a.parts)),
+      body.replaceChildren(h('div.aoa-a', { role: 'status' }, h('b', { dir: 'auto' }, a.ask), h('p', { dir: 'auto' }, words(a.parts)),
         h('button.aoa-main', { onclick: () => follow(a) }, text.show)),
         ...(others.length ? [h('h2', null, text.other), ...others.map(question)] : []), back());
     }
@@ -83,7 +83,7 @@ const AgOpenAI = (() => {
     // The page that helps, with the answer still to be read, and its buttons not covered.
     function follow(a) {
       shut();
-      note.replaceChildren(h('p', null, words(a.parts)), h('button.aoa-x', { onclick: () => { note.hidden = true; }, 'aria-label': text.close }, '✕'));
+      note.replaceChildren(h('p', { dir: 'auto' }, words(a.parts)), h('button.aoa-x', { onclick: () => { note.hidden = true; }, 'aria-label': text.close }, '✕'));
       note.hidden = false;
       page(a.page);
     }
@@ -109,7 +109,7 @@ const AgOpenAI = (() => {
     function open() {
       note.hidden = true; panel.hidden = false; button.setAttribute('aria-expanded', 'true');
       panel.dir = note.dir = rtl() ? 'rtl' : 'ltr';
-      input.value = ''; row.hidden = NO_KEYS.includes(lang()); row.style.display = row.hidden ? 'none' : '';
+      input.value = ''; row.hidden = NO_KEYS.includes(lang());
       first = null; body.replaceChildren();
       get({ do: 'open' }, a => {
         first = a; text = a.panel; title.textContent = text.title; input.placeholder = text.type;
@@ -118,6 +118,7 @@ const AgOpenAI = (() => {
       });
     }
     function shut() { turn++; input.blur(); keys.hidden = true; panel.hidden = true; button.setAttribute('aria-expanded', 'false'); }
+    button.classList.add('aoa-button');
     button.addEventListener('click', () => panel.hidden ? open() : shut());
     return { open, close() { shut(); note.hidden = true; } };
   }

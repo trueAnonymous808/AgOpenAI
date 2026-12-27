@@ -2,6 +2,7 @@
 
 With the other two programs beside this folder, the names in the answers are checked against their texts too."""
 import array
+import io
 import json
 import math
 import pathlib
@@ -13,7 +14,7 @@ import unittest
 TOP = pathlib.Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(TOP / "service"), str(TOP / "trial")]
 import score  # noqa: E402
-from aoa import rules, search, texts  # noqa: E402
+from aoa import helper, rules, search, serve, texts  # noqa: E402
 try:
     import noise  # the trial needs numpy, the product does not
 except ImportError:
@@ -22,6 +23,7 @@ except ImportError:
 KNOW = TOP / "knowledge"
 ENTRIES = texts.read(KNOW / "entries.json")
 IDS = [e["id"] for e in ENTRIES]
+DONE = ("en", "hu")       # these have everything; the others have the first questions, for the trial of speech
 LANGS = sorted(p.stem for p in (KNOW / "lang").glob("*.json"))
 PAGES = {"program", "ready", "wifi", "mobile", "wired", "screen", "region", "fields", "worklog", "usb", "together", "update", "service", "test", "power"}
 OS_UI = TOP.parent / "AgOpenOS/rootfs/usr/share/aow/ui"
@@ -41,7 +43,9 @@ class Knowledge(unittest.TestCase):
         self.assertIn("en", LANGS)
         for lang in LANGS:
             know = texts.load(KNOW, lang)
-            self.assertEqual(sorted(know), sorted(IDS), lang)
+            if lang in DONE:
+                self.assertEqual(list(know), IDS, lang)
+            self.assertLessEqual(set(know), set(IDS), lang)
             for i, e in know.items():
                 self.assertGreaterEqual(len(e["ask"]), 3, (lang, i))
                 self.assertTrue(all(a.strip() == a and 2 < len(a) < 90 for a in e["ask"]), (lang, i))
@@ -71,10 +75,14 @@ class Knowledge(unittest.TestCase):
 
 class Questions(unittest.TestCase):
     def test_all_are_there(self):
-        for lang, asked in texts.read(TOP / "trial/questions.json").items():
-            self.assertEqual(sorted(asked), sorted(IDS), lang)
-            know = {a.casefold() for e in texts.load(KNOW, lang).values() for a in e["ask"]}
-            self.assertFalse(know & {q.casefold() for q in asked.values()}, lang)     # else the trial proves nothing
+        spoken, typed = (texts.read(TOP / f"trial/{name}.json") for name in ("questions", "questions-all"))
+        self.assertEqual({tuple(sorted(asked)) for asked in spoken.values()}, {tuple(sorted(spoken["en"]))})
+        self.assertLessEqual(set(spoken["en"]), set(IDS))
+        self.assertEqual({lang: sorted(asked) for lang, asked in typed.items()}, {lang: sorted(IDS) for lang in DONE})
+        plain = lambda q: "".join(c for c in q.casefold() if c.isalnum())
+        for lang, asked in [*spoken.items(), *typed.items()]:
+            know = {plain(a) for e in texts.load(KNOW, lang).values() for a in e["ask"]}
+            self.assertFalse(know & {plain(q) for q in asked.values()}, lang)     # else the trial proves nothing
 
     def test_every_language_of_the_trial_has_a_voice(self):
         self.assertEqual(set(texts.read(TOP / "trial/questions.json")), set(texts.read(TOP / "trial/downloads.json")["voices"]))
@@ -85,6 +93,64 @@ class Texts(unittest.TestCase):
         self.assertEqual(texts.fill("Open {os:a}, then {app:Go on…}.", {"a": "Fields"}, {"Go on…": "Weiter…"}), "Open Fields, then Weiter.")
         self.assertIsNone(texts.fill("Open {os:gone}.", {}, {}))
         self.assertEqual(texts.load(KNOW, "xx"), {})
+
+
+@unittest.skipUnless(OS_UI.exists() and APP_UI.exists(), "AgOpenOS and AgOpenWeb are not beside this folder")
+class Service(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.h = helper.Helper(str(KNOW), str(OS_UI), str(APP_UI))
+
+    def ask(self, **req):
+        return serve.answer(self.h, json.dumps(req).encode())
+
+    def test_every_answer_can_be_given(self):
+        for lang in DONE:
+            all_ = [q["id"] for t in self.ask(do="open", lang=lang)["topics"] for q in t["all"]]
+            self.assertEqual(sorted(all_), sorted(IDS), lang)
+            for i in all_:
+                a = self.ask(do="answer", lang=lang, id=i, state={"app": True})["answer"]
+                self.assertNotRegex("".join(p for p, _ in a["parts"]), r"[{}<>]|undefined", (lang, i))
+
+    def test_other_languages_still_get_an_answer(self):
+        for lang in ("ja", "ur", "xx", "../../x", "", None, 5, ["hu"]):
+            self.assertIn("parts", self.ask(do="answer", lang=lang, id="wifi")["answer"], lang)
+
+    def test_what_fits_now_comes_first(self):
+        first = lambda **state: self.ask(do="open", lang="en", state=state)["now"][0]["id"]
+        self.assertEqual(first(lost=True), "no-gps")
+        self.assertEqual(first(ntrip=True, data=False), "no-ntrip")
+        self.assertEqual(first(modules={"steer": False}), "modules")
+        self.assertEqual(first(sim=True, lost=True), "simulator")
+        self.assertEqual(first(operator=False), "grey-buttons")
+        self.assertEqual(first(), "no-steer")
+
+    def test_a_name_that_is_gone_hides_the_answer(self):
+        h = helper.Helper(str(KNOW), str(OS_UI), str(APP_UI))
+        names, texts.app_names = texts.app_names, lambda *a: {k: v for k, v in names(*a).items() if k != "Contour"}
+        try:
+            self.assertNotIn("contour", [q["id"] for t in h.ask({"do": "open", "lang": "hu"})["topics"] for q in t["all"]])
+        finally:
+            texts.app_names = names
+
+    def test_broken_requests(self):
+        for line, error in ((b"", "bad-request"), (b"[]", "bad-request"), (b"{", "bad-request"), (b"\xff", "bad-request"), (b"[" * 60000, "bad-request"), (b"{}", "unknown"),
+                            (b'{"do":"find"}', "empty"), (b'{"do":"find","text":5}', "empty"), (b'{"do":"answer","id":["a"]}', "unknown"), (b'{"do":"answer","id":"none"}', "unknown")):
+            self.assertEqual(serve.answer(self.h, line), {"error": error}, line[:20])
+        self.assertEqual(self.ask(do="answer", id="no-steer", state={"app": True, "line": "yes", "modules": 5, "fix": "x"})["answer"]["code"], "unknown")
+        for state in (5, [], {"modules": 5}, {"modules": []}, {"said": 5, "ago": "x", "app": 1}, {"said": "x", "ago": float("inf"), "app": 1}):
+            self.assertIn("answer", self.ask(do="answer", id="no-steer", state=state), state)
+            self.assertIn("now", self.ask(do="open", state=state), state)
+
+    def test_nothing_that_was_asked_is_written_down(self):
+        old, sys.stderr = sys.stderr, io.StringIO()
+        try:
+            broken = helper.Helper(str(KNOW), str(OS_UI / "none"), str(APP_UI))
+            self.assertEqual(serve.answer(broken, b'{"do":"find","text":"secret field"}'), {"error": "internal"})
+            self.assertTrue(sys.stderr.getvalue())
+            self.assertNotIn("secret", sys.stderr.getvalue())
+        finally:
+            sys.stderr = old
 
 
 class Rules(unittest.TestCase):
@@ -150,6 +216,13 @@ class Search(unittest.TestCase):
             self.assertEqual(ix.find(text), [], repr(text))
         self.assertLess(ix.find("What is the price of wheat in Chicago tomorrow?", least=0)[0][1], 0.2)
         self.assertLessEqual(len(ix.find("the " * 100000 + "field")), 3)
+
+    def test_nine_of_ten_questions_find_their_entry(self):
+        # trial/questions-all.json was written by somebody who had not seen the entries' own questions. Nothing is tuned to it.
+        for lang, asked in texts.read(TOP / "trial/questions-all.json").items():
+            ix = index(lang)
+            missed = [i for i, q in asked.items() if i not in [a for a, _ in ix.find(q)]]
+            self.assertLessEqual(len(missed), len(asked) / 10, (lang, missed))
 
     def test_long_questions_are_quick(self):
         ix = index("en")
