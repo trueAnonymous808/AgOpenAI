@@ -3,6 +3,7 @@
 const $ = id => document.getElementById(id), params = new URLSearchParams(location.search);
 let lang = LANGS[params.get('lang')] ? params.get('lang') : 'en', page = 'program';
 const SAID = { '': '', 'RTK lost': 'AutoSteer disengaged - RTK fix lost', 'Too fast': 'AutoSteer disengaged - above maximum steering speed (25.0 km/h)',
+  'Wheels the wrong way': 'AutoSteer off: steering runaway: the wheels turned away from the steer angle (at 12.1°, asked for -3.0°).',
   'Switch at the steering': 'AutoSteer off: steer module stopped steering (switch, button or kickout)' };
 const m = { app: true, operator: true, steer: false, line: true, lost: false, rtk: true, sim: false, ntrip: true, data: true, steerModule: true, idle: false, said: '' };
 const state = () => ({ app: m.app, operator: m.operator, steer: m.steer, idle: m.idle, line: m.line, lost: m.lost, fix: m.rtk ? 4 : 1, sim: m.sim,

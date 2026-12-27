@@ -41,6 +41,7 @@ WantedBy=sockets.target
 ```ini
 [Unit]
 Description=AgOpenAI, the helper
+After=agopenweb.service
 PartOf=agopenweb.service
 StartLimitIntervalSec=0
 
@@ -61,7 +62,7 @@ NoNewPrivileges=true
 InaccessiblePaths=-/data
 ```
 
-`PartOf`: another version of the program means other names, so it ends with the old one, and the next question starts it again. It has no network and does not see `/data`: it can send nothing and read no field.
+`PartOf`: another version of the program means other names, so it ends with the old one, and the next question starts it again. `After`: not before the new version is chosen. It has no network and does not see `/data`: it can send nothing and read no field.
 It writes no question down. When it stops, only the "?" stops; the guidance does not need it, and it has the smallest share of the processor.
 
 ## The server
@@ -114,7 +115,7 @@ The program goes on being drawn beside the panel: opening it must **not** count 
 | `steer` | `tick.op.autoSteer` |
 | `idle` | `tick.op.autoSteer && tick.op.moduleNotSteering` |
 | `line` | `tick.op.autoSteerAvail` |
-| `said`, `ago` | the last `msg` that `showHostToast(msg, stays)` got and that `/steer|track|contour|rtk|gps|line|path|overlap|antenna|heading/i` fits; seconds since then |
+| `said`, `ago` | the last message of the host (`hostText`) that `/^(AutoSteer (off:|disengaged -|not available -|is off)|Guidance stopped|Steer module stopped)/` fits; seconds since then. Any other message must not take its place, and both are forgotten when AutoSteer comes on |
 
 `msg` is the English text, before `hostText()` puts it into the driver's language. It stays inside the terminal: page, server, service, and is not kept. Messages can name
 a field or a line; the filter lets only those about steering through, and the service looks for fixed parts of them and never gives them back.

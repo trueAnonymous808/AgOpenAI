@@ -6,7 +6,7 @@ state (what is not known is left out, or None):
   line      a line, curve or contour to follow     lost      no position
   fix       4 is RTK                               had_rtk   there was an RTK fix since the start
   sim       the simulator drives                   modules   {"steer": heard, "machine": ..., "imu": ...}
-  said      the program's last message about AutoSteer, in English as the program has it
+  said      the program's last message about AutoSteer going off, in English as the program has it; none once it is on again
   ago       seconds since then
   ntrip     the correction is switched on          data      it arrives
 """
@@ -19,7 +19,9 @@ def clean(state):
 
 
 # The beginning, or a part, of the program's messages (MainViewModel, GpsPipelineService, AutoSteerRules in AgOpenWeb).
+# AgOpenWeb can send a template with its values apart: no part here may hold a value that the program fills in.
 SAID = (
+    ("wheels", ("steering runaway", "the wheels do not follow", "wheel angle sensor says")),
     ("line-end", ("past end of curve", "end of the recorded path")),
     ("no-line", ("no active track", "no line to follow", "no contour strip", "contour off", "track changed")),
     ("wizard", ("steer wizard",)),
@@ -29,14 +31,17 @@ SAID = (
     ("gps-lost", ("no gps/guidance update",)),
     ("too-fast", ("above maximum steering speed", "faster than 15 km/h")),
     ("too-slow", ("below minimum steering speed",)),
-    ("module-off", ("steer module stopped steering",)),
+    ("module-off", ("steer module stopped steering", "reached the trip point")),
 )
-RECENT = 600        # a reason older than ten minutes says nothing about now
+# Only a message that begins so tells why it went off or could not go on. "RTK fix lost: the RTK bridge carries on" does not.
+OFF = ("autosteer off:", "autosteer disengaged -", "autosteer not available -", "autosteer is off", "guidance stopped", "steer module stopped")
+RECENT = 600        # a reason older than ten minutes says nothing about now; only wheels that did not obey stay a reason
 
 
 def code_of(said):
+    """The reason in a message, "unknown" for one that is not in the list, None for no such message."""
     said = (said or "").casefold()
-    return next((code for code, parts in SAID if any(p in said for p in parts)), None)
+    return next((code for code, parts in SAID if any(p in said for p in parts)), "unknown") if said.startswith(OFF) else None
 
 
 def steering(state):
@@ -59,7 +64,9 @@ def steering(state):
     if s.get("line") is False:
         return "no-line"
     ago = s.get("ago")
-    code = code_of(s.get("said")) if ago is not None and 0 <= ago <= RECENT else None
+    code = code_of(s.get("said"))
+    if ago is None or ago < 0 or (ago > RECENT and code != "wheels"):
+        code = None
     # "No line" is over when there is a line now. The end of a line is not: a curve stays chosen there.
     if code and not (code == "no-line" and s.get("line")):
         return "rtk-back" if code == "rtk-lost" and s.get("fix") == 4 else code

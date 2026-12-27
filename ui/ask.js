@@ -34,7 +34,8 @@ const AgOpenAI = (() => {
     el.append(...kids.flat().filter(k => k !== null && k !== undefined));
     return el;
   }
-  const words = parts => parts.map(([text, name]) => name ? h('em', null, text) : text);
+  const words = parts => parts.map(([text, name]) => name ? h('em', { dir: 'auto' }, text) : text);
+  const way = q => q.en ? { dir: 'auto' } : {};      // the language's own way, except for a text that is there only in English
   const lens = () => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS(s.namespaceURI, 'path');
     s.setAttribute('viewBox', '0 0 24 24');
     p.setAttribute('d', 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 21 21'); s.append(p); return s; };
@@ -55,7 +56,7 @@ const AgOpenAI = (() => {
       catch { if (mine === turn) body.replaceChildren(h('p', null, text.failed || 'The helper does not answer now.'), first ? back() : ''); return; }
       if (mine === turn) { show(answer); body.scrollTop = 0; }
     }
-    const question = q => h('button.aoa-q', { dir: 'auto', onclick: () => get({ do: 'answer', id: q.id }, a => answer(a.answer, [])) }, q.ask);
+    const question = q => h('button.aoa-q', { ...way(q), onclick: () => get({ do: 'answer', id: q.id }, a => answer(a.answer, [])) }, q.ask);
     const back = () => h('button.aoa-q', { onclick: start }, '‹ ' + (text.back || ''));
 
     function start() { turn++; if (first) draw(); body.scrollTop = 0; }
@@ -67,7 +68,7 @@ const AgOpenAI = (() => {
         }).flat());
     }
     function answer(a, others) {
-      body.replaceChildren(h('div.aoa-a', { role: 'status' }, h('b', { dir: 'auto' }, a.ask), h('p', { dir: 'auto' }, words(a.parts)),
+      body.replaceChildren(h('div.aoa-a', { role: 'status' }, h('b', way(a), a.ask), h('p', way(a), words(a.parts)),
         h('button.aoa-main', { onclick: () => follow(a) }, text.show)),
         ...(others.length ? [h('h2', null, text.other), ...others.map(question)] : []), back());
     }
@@ -85,7 +86,7 @@ const AgOpenAI = (() => {
     // The page that helps, with the answer still to be read, and its buttons not covered.
     function follow(a) {
       shut();
-      note.replaceChildren(h('p', { dir: 'auto' }, words(a.parts)), h('button.aoa-x', { onclick: () => { note.hidden = true; }, 'aria-label': text.close }, '✕'));
+      note.replaceChildren(h('p', way(a), words(a.parts)), h('button.aoa-x', { onclick: () => { note.hidden = true; }, 'aria-label': text.close }, '✕'));
       note.hidden = false;
       page(a.page);
     }

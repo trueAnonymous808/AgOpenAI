@@ -143,6 +143,13 @@ class Service(unittest.TestCase):
         finally:
             texts.app_names = names
 
+    def test_a_text_that_fell_back_to_english_says_so(self):
+        for lang, fell in (("ur", False), ("xx", True)):
+            h = helper.Helper(str(KNOW), str(OS_UI), str(APP_UI))
+            opened = h.ask({"do": "open", "lang": lang})
+            for q in [*opened["now"], *(q for t in opened["topics"] for q in t["all"]), h.ask({"do": "answer", "lang": lang, "id": "line"})["answer"]]:
+                self.assertEqual(q.get("en", False), fell, q)
+
     def test_names_changed_in_place_are_read_again(self):
         with tempfile.TemporaryDirectory() as t:
             for name, folder in (("os", OS_UI), ("app", APP_UI)):
@@ -254,6 +261,18 @@ class Rules(unittest.TestCase):
                 (off | {"said": "AutoSteer disengaged - RTK fix lost", "ago": 5, "lost": True}, "gps-lost"),
                 # The curve stays chosen at its end.
                 (off | {"said": "AutoSteer disengaged - past end of curve", "ago": 1}, "line-end"),
+                # The wheels did not obey: never "switch it on", however long ago.
+                (off | {"said": "AutoSteer off: steering runaway: the wheels turned away from the steer angle (at 12.1°, asked for -3.0°).", "ago": 5}, "wheels"),
+                (off | {"said": "AutoSteer disengaged - the wheels do not follow: check the steering motor", "ago": 3000}, "wheels"),
+                (off | {"said": "AutoSteer disengaged - the tractor turns otherwise than the wheel angle sensor says: check the sensor", "ago": 5}, "wheels"),
+                (off | {"said": "AutoSteer off: pressure sensor 85% reached the trip point (70%)", "ago": 5}, "module-off"),
+                # A reason that is not known here: no guess. A message that is not about AutoSteer going off is no reason.
+                (off | {"said": "AutoSteer disengaged - too far from the route", "ago": 5}, "unknown"), (off | {"said": "AutoSteer off: the tool width changed", "ago": 5}, "unknown"),
+                (off | {"said": "RTK fix lost: the RTK bridge carries the position on", "ago": 5, "fix": 5}, "press"),
+                (off | {"said": "Guidance stopped: track changed", "ago": 5}, "press"),
+                (off | {"said": "Steer module stopped steering (kickout, switch or button)", "ago": 5}, "module-off"),
+                # A message made of a template and its values.
+                (off | {"said": "AutoSteer disengaged - above maximum steering speed ({speed})\x1fspeed:kmh=25", "ago": 5}, "too-fast"),
                 # The simulator needs neither a receiver nor a module.
                 (off | {"sim": True, "lost": True, "modules": {"steer": False}}, "press"), (on | {"sim": True, "lost": True}, "simulator"),
                 ({"app": True}, "unknown")):
@@ -273,7 +292,7 @@ class Rules(unittest.TestCase):
     @unittest.skipUnless(APP_UI.exists(), "AgOpenWeb is not beside this folder")
     def test_the_program_still_says_so(self):
         shared = TOP.parent / "AgOpenWeb/Shared"
-        source = "".join(p.read_text(encoding="utf-8-sig") for d in ("AgOpenWeb.ViewModels", "AgOpenWeb.Services/Pipeline", "AgOpenWeb.Services/Navigation", "AgOpenWeb.Models/Configuration")
+        source = "".join(p.read_text(encoding="utf-8-sig") for d in ("AgOpenWeb.ViewModels", "AgOpenWeb.Services", "AgOpenWeb.Models/Configuration")
                          for p in (shared / d).rglob("*.cs") if "obj" not in p.parts).casefold()
         for code, parts in rules.SAID:
             for part in parts:

@@ -45,11 +45,12 @@ class Helper:
         shown = {}
         for e in self.entries:
             text = know.get(e["id"]) or {}
-            if "answer" not in text:
+            fell = "answer" not in text
+            if fell:
                 text = english[e["id"]] | {"ask": text.get("ask") or english[e["id"]]["ask"]}
             # An answer that names a button which is not there is not given.
             if filled := texts.parts(text["answer"], own, app):
-                shown[e["id"]] = e | {"ask": text["ask"], "parts": filled}
+                shown[e["id"]] = e | {"ask": text["ask"], "parts": filled, "en": fell and lang != "en"}
         why = self._read("why", lang)
         kept = {"stamp": stamp, "shown": shown, "why": {c: p for c, x in why.items() if (p := texts.parts(x, own, app))},
                 "panel": self._read("panel", "en") | self._read("panel", lang), "index": search.Index({i: e["ask"] for i, e in shown.items()})}
@@ -92,7 +93,8 @@ class Helper:
 
     @staticmethod
     def _title(e):
-        return {"id": e["id"], "ask": e["ask"][0]}
+        # "en": it is in English although the page is not, so the page can not know which way it runs.
+        return {"id": e["id"], "ask": e["ask"][0]} | ({"en": True} if e["en"] else {})
 
     @staticmethod
     def _answer(k, i, state):
