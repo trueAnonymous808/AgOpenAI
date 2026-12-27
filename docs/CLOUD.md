@@ -3,8 +3,9 @@
 `cloud/worker.js` turns a recording into text. It runs at Cloudflare, on the free plan, on the owner's account; farmers need no account.
 It keeps and logs nothing that was said.
 
-**Why at all?** Understanding speech in many languages takes a model of 1.6 GB and a strong computer. A tablet that steers at the same time is
-not one. Everything else, finding the answer too, is done on the machine and works without internet.
+**Why at all?** A tablet with a newer processor can hear by itself, in five languages so far; that way comes first, and needs neither this nor internet. This part is for
+weak tablets and for the languages that the small recogniser does not know or does not hear well enough, such as Turkish and Romanian. Everything else, finding the answer too,
+is done on the machine.
 
 ## Putting it there
 

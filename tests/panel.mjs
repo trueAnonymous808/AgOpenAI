@@ -2,6 +2,7 @@
 
      node tests/panel.mjs                    what is said is not recognised: the "model" gives back a set text
      node tests/panel.mjs --whisper hu de    recognised by whisper.cpp, with recordings of the trial (trial/run.py first)
+     node tests/panel.mjs --tablet hu de     recognised by the program and model for the tablet (docs/TRIAL.md)
      node tests/panel.mjs --sent hu de       only makes, of the trial's recordings in cab noise, what is left of them after the browser's compression;
                                              trial/run.py --sent then measures with them
 
@@ -74,11 +75,11 @@ async function browser(folder, sound) {
 const HU = JSON.parse(readFileSync(join(TOP, 'knowledge/panel/hu.json'), 'utf-8'));
 
 /* One browser with one recording, one demo, one cloud. */
-async function stage({ sound, model, langs }, act) {
-  const folder = mkdtempSync(join(tmpdir(), 'aoa-')), mic = join(folder, 'mic.wav'), where = join(folder, 'address.json');
+async function stage({ sound, model, here = {} }, act) {
+  const folder = mkdtempSync(join(tmpdir(), 'aoa-')), mic = join(folder, 'mic.wav'), where = join(folder, 'speech.json');
   writeFileSync(mic, sound);
   const far = await serve(model);
-  writeFileSync(where, JSON.stringify({ address: `http://127.0.0.1:${far.port}` }));
+  writeFileSync(where, JSON.stringify({ address: `http://127.0.0.1:${far.port}`, ...(typeof here === 'function' ? here(folder) : here) }));
   const demo = spawn(PYTHON, ['-X', 'utf8', join(TOP, 'demo/demo.py'), '0', where], { stdio: ['ignore', 'pipe', 'inherit'] });
   let chrome;
   try {
@@ -198,8 +199,39 @@ const CASES = {
       assert.ok(await q.js(`() => document.querySelector('.aoa-mic').hidden`));
     });
   },
+  async 'the machine hears by itself'() {
+    // A stand-in for the program: keeps what it was given, and says always the same.
+    const here = folder => {
+      const windows = process.platform === 'win32', script = join(folder, 'hear.py'), program = join(folder, windows ? 'hear.cmd' : 'hear'), python = windows ? PYTHON.replace(/^\/(\w)\//, '$1:/') : PYTHON;
+      writeFileSync(script, `import shutil, sys\nshutil.copy(sys.argv[-1], ${JSON.stringify(join(folder, 'got.wav'))})\nprint("Miért nem kormányoz a traktor?")\n`);
+      writeFileSync(program, windows ? `@"${python}" -X utf8 "${script}" %*\r\n` : `#!/bin/sh\nexec "${python}" -X utf8 "${script}" "$@"\n`, { mode: 0o755 });
+      writeFileSync(join(folder, 'model.bin'), 'x');
+      return { program, model: join(folder, 'model.bin') };
+    };
+    await stage({ sound: TONE, model: async () => assert.fail('it went out'), here }, async ({ far, where, open }) => {
+      const p = await open('hu');
+      await p.js(WATCH);
+      await p.click('#st-ask');
+      await hold(p, 2000);                                         // at once: nothing leaves, so nothing is asked
+      await until('answer', () => p.js(`() => !!document.querySelector('.aoa-a')`));
+      assert.ok((await p.text()).startsWith('Miért nem kormányoz a traktor?'));
+      assert.equal(far.got.length, 0); assert.ok(await closed(p));
+      const got = readFileSync(join(where, '..', 'got.wav')), samples = new Int16Array(got.buffer.slice(got.byteOffset + 44, got.byteOffset + got.length));
+      assert.equal(got.toString('latin1', 0, 4) + got.toString('latin1', 8, 16), 'RIFFWAVEfmt ');
+      assert.deepEqual([got.readUInt16LE(20), got.readUInt16LE(22), got.readUInt32LE(24), got.readUInt16LE(34), got.readUInt32LE(40), got.readUInt32LE(4)], [1, 1, 16000, 16, got.length - 44, got.length - 8]);
+      assert.ok(samples.length > 1.8 * 16000 && samples.length < 3.2 * 16000, samples.length);
+      assert.ok(samples.reduce((most, x) => Math.max(most, Math.abs(x)), 0) > 3000);
+      await p.click('.aoa-body .aoa-q:last-child');
+      await until('list', async () => (await p.text()).includes(HU.often));
+      assert.ok(!(await p.text()).includes(HU.stop));
+      const q = await open('tr');                                  // a language that only the internet hears: there it is asked
+      await q.click('#st-ask');
+      await q.down(MIC); await q.up(MIC);
+      await until('consent', async () => (await q.text()).includes('Cloudflare'));
+    });
+  },
   async 'every language, 1280 x 800 and 800 x 1280'() {
-    const langs = JSON.parse(readFileSync(join(TOP, 'knowledge/speech.json'), 'utf-8'));
+    const langs = JSON.parse(readFileSync(join(TOP, 'knowledge/speech.json'), 'utf-8')).far;
     await stage({ sound: TONE, model: async () => ({ text: 'x' }) }, async ({ open }) => {
       for (const lang of langs) {
         const p = await open(lang);
@@ -217,7 +249,7 @@ const CASES = {
 };
 
 /* The recordings of the trial, spoken into the browser's microphone, and heard by the model that Cloudflare has too. */
-async function whisper(lang, name) {
+async function whisper(lang, name, tablet) {
   const exe = globSync(join(WORK, 'whisper/**/whisper-cli.exe'))[0], bin = globSync(join(WORK, 'model/*.bin'))[0];
   const folder = mkdtempSync(join(tmpdir(), 'aoa-w-'));
   let page, at = 0;
@@ -230,7 +262,8 @@ async function whisper(lang, name) {
   };
   try {
     const sound = readFileSync(join(WORK, 'sound', lang, name + '.wav')), long = (sound.length - 44) / 32;
-    await stage({ sound, model }, async ({ far, open, chrome }) => {
+    const here = tablet ? { program: globSync(join(WORK, 'whisper/**/parakeet-cli.exe'))[0], model: globSync(join(WORK, 'tablet/*.bin'))[0] } : {};
+    await stage({ sound, model, here }, async ({ far, open, chrome }) => {
       page = await open(lang);
       const p = await open(lang);
       await p.js(`() => localStorage.setItem('aoa-speech', 'yes')`);
@@ -238,7 +271,8 @@ async function whisper(lang, name) {
       await hold(p, long);
       const start = Date.now();
       await until('heard', () => p.js(`() => !!document.querySelector('.aoa-heard')`), 60000);
-      console.log(`${lang} ${name}: ${(long / 1000).toFixed(1)} s, ${far.got[0].body.length} bytes, answer after ${Date.now() - start} ms\n   ${(await p.text()).split('\n').filter(Boolean).slice(0, 4).join('\n   ')}`);
+      assert.equal(far.got.length, tablet ? 0 : 1);
+      console.log(`${lang} ${name}: ${(long / 1000).toFixed(1)} s, ${tablet ? 'nothing went out' : far.got[0].body.length + ' bytes'}, answer after ${Date.now() - start} ms\n   ${(await p.text()).split('\n').filter(Boolean).slice(0, 4).join('\n   ')}`);
       await p.picture('spoken-' + lang);
     });
   } finally { rmSync(folder, { recursive: true, force: true }); }
@@ -270,7 +304,7 @@ async function sent(langs) {
 }
 
 const [, , how, ...rest] = process.argv;
-if (how === '--whisper') for (const lang of rest) await whisper(...lang.split(':').concat('no-steer.0.cab').slice(0, 2));
+if (['--whisper', '--tablet'].includes(how)) for (const lang of rest) await whisper(...lang.split(':').concat('no-steer.0.cab').slice(0, 2), how === '--tablet');
 else if (how === '--sent') await sent(rest);
 else {
   const results = await Promise.all(Object.entries(CASES).filter(([name]) => !how || name.includes(how)).map(async ([name, act]) => { try { await act(); console.log('ok   ' + name); return true; } catch (e) { console.log(`FAIL ${name}\n${e.stack}`); return false; } }));

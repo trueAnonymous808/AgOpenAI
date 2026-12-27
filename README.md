@@ -10,7 +10,7 @@ in your own language. It explains and shows. It never steers, switches or change
 | Ready questions | 123, in all 33 languages of AgOpenOS. The English answers are checked against the source of both programs; every name of a button comes from them |
 | Finding the answer without internet | Works. In nine of ten questions the right one is among the three it offers; Tamil and Brazilian Portuguese are weaker: [TRIAL.md](docs/TRIAL.md) |
 | "Why does it not steer?" | Looks at what the program says at that moment. Tested with made-up states and in a virtual machine |
-| Asking by voice | Written, in no release: hold a button and speak, in 7 languages so far. Works on a computer with a stand-in for Cloudflare; the real one, a real microphone and a real cab are untried: [CLOUD.md](docs/CLOUD.md), [TRIAL.md](docs/TRIAL.md) |
+| Asking by voice | Written, in no release: hold a button and speak. On the machine itself, without internet, in 5 languages; with the internet 2 more, and weak machines. Tried on a laptop with made voices only; a tablet, a real microphone, a real cab and Cloudflare are untried: [TRIAL.md](docs/TRIAL.md), [AGOPENOS.md](docs/AGOPENOS.md) |
 | The "?" and its panel | Work in the browser with a made-up machine, and in AgOpenOS |
 | Free answers from the internet, reading aloud | Not begun |
 | Built into AgOpenOS | Released in 26.12.27.1. In a virtual machine every check of it passes; not yet tried on a real terminal. How it is done: [AGOPENOS.md](docs/AGOPENOS.md) |

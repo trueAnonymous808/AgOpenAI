@@ -55,6 +55,7 @@ const AgOpenAI = (() => {
     const label = h('span'), mic = h('button.aoa-mic', { hidden: '', onpointerdown: press, onpointerup: () => release(true), onpointercancel: () => release(false),
       oncontextmenu: e => e.preventDefault() }, drawn(MIC), label);
     let talk = null;                             // the recording that is being made
+    let ears = null;                             // who hears it: 'here' the machine itself, 'far' the internet
     const panel = h('section', { id: 'aoa-panel', hidden: '' }, h('div.aoa-head', null, title, close), mic, row, body);
     const note = h('div', { id: 'aoa-note', hidden: '', role: 'status' }), keys = h('div', { id: 'aoa-keys', hidden: '', dir: 'ltr' });
     box.append(panel, note); document.body.append(keys);
@@ -68,7 +69,8 @@ const AgOpenAI = (() => {
     }
     const tell = (code, ...more) => { turn++; body.replaceChildren(h('p', { role: 'status' }, text[code]), ...more, back()); body.scrollTop = 0; };
 
-    /* Speaking: the microphone is open only while the button is held, and nothing is sent before the driver has agreed. */
+    /* Speaking: the microphone is open only while the button is held, and nothing goes to the internet before the driver has agreed.
+       Where the machine hears by itself nothing goes out at all, and nothing is asked. */
     async function hasMic() {
       try { return MediaRecorder.isTypeSupported(KIND) && (await navigator.mediaDevices.enumerateDevices()).some(d => d.kind === 'audioinput'); } catch { return false; }
     }
@@ -80,7 +82,7 @@ const AgOpenAI = (() => {
       if (e.button || talk) return;
       e.preventDefault();
       input.blur();
-      if (may() !== true) return consent();
+      if (ears === 'far' && may() !== true) return consent();
       try { mic.setPointerCapture(e.pointerId); } catch { /* the finger has left already */ }
       const mine = talk = { parts: [], since: 0, wanted: false };
       turn++;                                    // an answer on its way is not wanted any more
@@ -114,9 +116,19 @@ const AgOpenAI = (() => {
       silence(mine);
       if (talk === mine) release(true);          // the microphone was pulled out: what there is counts
       if (!mine.wanted || panel.hidden || talk) return;
-      const reader = new FileReader();
-      reader.onload = () => { if (!panel.hidden && !talk) get({ do: 'hear', sound: reader.result.split(',')[1] }, heard); };
-      reader.readAsDataURL(new Blob(mine.parts, { type: 'audio/webm' }));
+      const sound = new Blob(mine.parts, { type: 'audio/webm' }), asked = turn;
+      (ears === 'here' ? wav(sound) : Promise.resolve(sound)).then(coded).then(
+        text64 => { if (asked === turn && !panel.hidden && !talk) get({ do: 'hear', sound: text64 }, heard); }, () => { if (asked === turn) tell('nothing'); });
+    }
+    const coded = blob => new Promise((yes, no) => { const r = new FileReader(); r.onload = () => yes(r.result.split(',')[1]); r.onerror = no; r.readAsDataURL(blob); });
+    // The machine's own recogniser reads plain WAV: 16 kHz, 16 bit.
+    async function wav(blob) {
+      const all = (await new OfflineAudioContext(1, 1, 16000).decodeAudioData(await blob.arrayBuffer())).getChannelData(0).subarray(0, 16 * 16000);
+      const out = new DataView(new ArrayBuffer(44 + all.length * 2)), put = (at, word) => [...word].forEach((c, i) => out.setUint8(at + i, c.charCodeAt(0)));
+      put(0, 'RIFF'); out.setUint32(4, 36 + all.length * 2, true); put(8, 'WAVEfmt '); out.setUint32(16, 16, true); out.setUint16(20, 1, true); out.setUint16(22, 1, true);
+      out.setUint32(24, 16000, true); out.setUint32(28, 32000, true); out.setUint16(32, 2, true); out.setUint16(34, 16, true); put(36, 'data'); out.setUint32(40, all.length * 2, true);
+      all.forEach((x, i) => out.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x)) * 32767, true));
+      return new Blob([out]);
     }
     function heard(a) {
       // Without the internet the ready questions are still there.
@@ -135,7 +147,7 @@ const AgOpenAI = (() => {
         ...first.topics.map(({ topic, all }) => {
           const list = h('div', { hidden: '' }, all.map(question));
           return [h('button.aoa-q', { 'aria-expanded': 'false', onclick: e => { list.hidden = !list.hidden; e.currentTarget.classList.toggle('on', !list.hidden); e.currentTarget.setAttribute('aria-expanded', !list.hidden); } }, text[topic]), list];
-        }).flat(), ...(!mic.hidden && may() ? [h('button.aoa-q.aoa-stop', { onclick: () => { allow(false); start(); } }, text.stop)] : []));
+        }).flat(), ...(!mic.hidden && ears === 'far' && may() ? [h('button.aoa-q.aoa-stop', { onclick: () => { allow(false); start(); } }, text.stop)] : []));
     }
     function answer(a, others) {
       body.replaceChildren(h('div.aoa-a', { role: 'status' }, h('b', way(a), a.ask), h('p', way(a), words(a.parts)),
@@ -189,10 +201,10 @@ const AgOpenAI = (() => {
     function load(then) {
       get({ do: 'open' }, async a => {
         const mine = turn;
-        first = a; text = a.panel; light(false); title.textContent = text.title; input.placeholder = text.type;
+        first = a; text = a.panel; ears = a.speak || null; light(false); title.textContent = text.title; input.placeholder = text.type;
         go.setAttribute('aria-label', text.go); close.setAttribute('aria-label', text.close); button.setAttribute('aria-label', text.title);
         then ? then() : draw();
-        mic.hidden = !(a.speak && await hasMic()) || first !== a;
+        mic.hidden = !(ears && await hasMic()) || first !== a;
         if (!mic.hidden && mine === turn && !then) draw();
       });
     }

@@ -22,7 +22,7 @@ import unittest
 TOP = pathlib.Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(TOP / "service"), str(TOP / "trial")]
 import score  # noqa: E402
-from aoa import cloud, helper, rules, search, serve, texts  # noqa: E402
+from aoa import cloud, helper, local, rules, search, serve, texts  # noqa: E402
 try:
     import noise  # the trial needs numpy, the product does not
 except ImportError:
@@ -304,20 +304,23 @@ class Spoken(unittest.TestCase):
         self.assertNotEqual(self.got[2][1]["X-Day"], head["X-Day"])
 
     def test_without_an_address_nothing_goes_out(self):
-        self.assertTrue(self.ask(do="open")["speak"])
+        self.assertEqual(self.ask(do="open")["speak"], "far")
         for to in ("", None, 5, ["https://x"], "ftp://x", "http://example.com", "https://", "x", "http://localhost.example.com", "http://[::1"):
             self.address(to)
-            self.assertFalse(self.ask(do="open")["speak"], to)
+            self.assertIsNone(self.ask(do="open")["speak"], to)
             self.assertEqual(self.ask(), {"error": "unknown"}, to)
-        self.where.write_text("{")
-        self.assertEqual(self.ask(), {"error": "unknown"})
+        for text in ("{", "[]", "5", ""):
+            self.where.write_text(text)
+            self.assertEqual(self.ask(), {"error": "unknown"}, text)
         self.where.unlink()
         self.assertFalse(self.ask(do="open")["speak"])
         self.assertFalse(helper.Helper(str(KNOW), str(OS_UI), str(APP_UI)).ask({"do": "open", "lang": "hu"})["speak"])
         self.assertEqual(self.got, [])
 
     def test_languages(self):
-        self.assertLessEqual(self.h.spoken, set(LANGS))
+        self.assertEqual(set(self.h.spoken), {"here", "far"})
+        for langs in self.h.spoken.values():
+            self.assertLessEqual(set(langs), set(LANGS))
         for lang in ("ta", "xx", None, 5, ["hu"], "../hu"):
             self.assertFalse(self.ask(do="open", lang=lang)["speak"], lang)
             self.assertEqual(self.ask(lang=lang), {"error": "unknown"}, lang)
@@ -344,6 +347,7 @@ class Spoken(unittest.TestCase):
         self.assertEqual(self.ask(), {"sorry": "offline"})
 
     def test_a_slow_connection_keeps_nobody_waiting(self):
+        self.ask(do="open")          # the language is read once, which takes longer
         self.wait.clear()
         out = []
         slow = threading.Thread(target=lambda: out.append(self.ask()))
@@ -361,6 +365,94 @@ class Spoken(unittest.TestCase):
         with self.assertRaisesRegex(cloud.Away, "offline"):
             cloud.hear(f"http://127.0.0.1:{self.far.server_port}", self.SOUND, "hu", "0" * 16, wait=0.3)
         self.wait.set()
+
+
+@unittest.skipUnless(OS_UI.exists() and APP_UI.exists(), "AgOpenOS and AgOpenWeb are not beside this folder")
+class SpokenHere(unittest.TestCase):
+    """The machine hears by itself: a stand-in for the program writes down how it was called."""
+    SOUND = b"RIFF" + bytes(4000)
+
+    def setUp(self):
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        self.folder = pathlib.Path(t.name)
+        self.model, self.where = self.folder / "model.bin", self.folder / "speech.json"
+        self.model.write_bytes(b"x")
+        self.does("print('  Miért nem kormányoz\\n a traktor? ')")
+        strong, local.strong = local.strong, lambda: self.enough
+        self.enough = True
+        self.addCleanup(setattr, local, "strong", strong)
+        self.settings()
+        self.h = helper.Helper(str(KNOW), str(OS_UI), str(APP_UI), str(self.where))
+
+    def does(self, code):
+        script = self.folder / "does.py"
+        script.write_text("import json, os, sys, time\n"
+                          f"json.dump([sys.argv[1:], os.path.getsize(sys.argv[-1])], open({str(self.folder / 'called.json')!r}, 'w'))\n" + code, encoding="utf-8")
+        self.program = self.folder / ("hear.cmd" if os.name == "nt" else "hear")
+        self.program.write_text(f'@"{sys.executable}" -X utf8 "{script}" %*\n' if os.name == "nt" else f'#!/bin/sh\nexec "{sys.executable}" -X utf8 "{script}" "$@"\n')
+        self.program.chmod(0o755)
+
+    def settings(self, **other):
+        self.where.write_text(json.dumps({"program": str(self.program), "model": str(self.model), "address": "http://127.0.0.1:9"} | other))
+
+    def ask(self, **req):
+        return serve.answer(self.h, json.dumps({"lang": "hu", "do": "hear", "sound": base64.b64encode(self.SOUND).decode()} | req).encode())
+
+    def test_it_hears_without_the_internet_and_keeps_nothing(self):
+        opened, urlopen = [], cloud.OPEN.open
+        cloud.OPEN.open = lambda *a, **k: opened.append(a)
+        try:
+            self.assertEqual(self.ask(do="open")["speak"], "here")
+            a = self.ask(state={"app": True, "line": False})
+        finally:
+            cloud.OPEN.open = urlopen
+        self.assertEqual((a["heard"], a["answer"]["code"], opened), ("Miért nem kormányoz a traktor?", "no-line", []))
+        args, size = json.loads((self.folder / "called.json").read_text())
+        self.assertEqual((args[:3], args[4:6], size), (["-np", "-ng", "-t"], ["-m", str(self.model)], len(self.SOUND)))
+        self.assertIn(args[3], ("1", "2"))
+        self.assertFalse(os.path.exists(args[-1]))
+
+    def test_a_recording_for_the_machine_never_goes_out(self):
+        self.enough = False         # memory got short after the page had been told "here"
+        self.assertEqual(self.ask(do="open")["speak"], "far")
+        self.assertEqual(self.ask(), {"error": "bad-request"})
+        self.enough = True
+        self.assertEqual(self.ask(sound=base64.b64encode(cloud.WEBM + b"x").decode()), {"error": "bad-request"})
+
+    def test_who_hears_which_language(self):
+        for lang, way in (("hu", "here"), ("ro", "far"), ("tr", "far"), ("ta", None), ("xx", None)):
+            self.assertEqual(self.ask(do="open", lang=lang)["speak"], way, lang)
+        self.settings(model=str(self.folder / "gone"))
+        self.assertEqual(self.ask(do="open")["speak"], "far")
+        self.settings(address="")
+        self.assertEqual([self.ask(do="open", lang=lang)["speak"] for lang in ("hu", "ro")], ["here", None])
+        self.settings(program=5, model=None, address=None)
+        self.assertIsNone(self.ask(do="open")["speak"])
+
+    def test_when_the_program_fails(self):
+        self.does("sys.exit(3)")
+        self.assertEqual(self.ask(), {"sorry": "failed"})
+        self.does("pass")
+        self.assertEqual(self.ask(), {"sorry": "nothing"})
+        self.does("time.sleep(5)")
+        with self.assertRaisesRegex(cloud.Away, "failed"):
+            local.hear(str(self.program), str(self.model), self.SOUND, wait=0.5)
+        with self.assertRaisesRegex(cloud.Away, "failed"):
+            local.hear(str(self.folder / "none"), str(self.model), self.SOUND)
+        long = base64.b64encode(b"RIFF" + bytes(local.MOST)).decode()
+        self.assertEqual(self.ask(sound=long), {"error": "bad-request"})
+        self.assertLess(len(json.dumps({"do": "hear", "lang": "zh-Hans", "sound": long, "state": {"said": "x" * 900}})), serve.MOST)
+
+
+class Strong(unittest.TestCase):
+    def test_a_weak_machine_does_not_hear_by_itself(self):
+        with tempfile.TemporaryDirectory() as t:
+            cpu, memory = pathlib.Path(t) / "cpu", pathlib.Path(t) / "memory"
+            for flags, free, enough in (("flags : sse4_2 avx avx2 bmi", 2000000, True), ("flags : sse4_2", 2000000, False), ("flags : avx avx2", 600000, False), ("flags : avx avx2", 716800, True)):
+                cpu.write_text(flags)
+                memory.write_text(f"MemTotal: 4000000 kB\nMemFree: 100 kB\nMemAvailable:   {free} kB\n")
+                self.assertEqual(local.strong(str(cpu), str(memory)), enough, (flags, free))
 
 
 class Rules(unittest.TestCase):

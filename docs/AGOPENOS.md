@@ -131,21 +131,27 @@ a field or a line; the filter lets only those about steering through, and the se
 
 ## Asking by voice
 
-Until an address is set, everything stays as it is: no button, no request to the internet. A proposal, read from AgOpenOS 7da2bc5:
+Until a recogniser or an address is there, everything stays as it is: no button, no request to the internet. There are two ways, and the service takes the first that can be:
+
+1. **On the machine**, where the driver has fetched the recogniser, in the languages `here` of `knowledge/speech.json`. Nothing goes out, nothing is asked, no internet is needed.
+2. **On the internet** ([CLOUD.md](CLOUD.md)), for weak machines and the other languages of `far`, after the driver's *Yes*.
+
+The first one can be built in without the second: then the service stays without network, as it is today. A proposal, read from AgOpenOS 7da2bc5:
 
 | Where | What changes |
 |---|---|
-| Image | A file such as `/usr/lib/aow/ask-address.json`: `{"address": ""}`, as for the fault data. With the Worker's address the button for speaking appears, in the languages of `knowledge/speech.json` and where there is a microphone |
-| `aow-ask.service` | The file as the last word of `ExecStart`. Network: no `PrivateNetwork`, `RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6`. The service only ever calls the address in the file. `InaccessiblePaths` stay, so there is nothing of the driver's to send |
-| `server.py`, `ask()` | `"hear"` as a fourth word; 20 s for it instead of 8 (the service gives up after 15) |
-| `server.py`, `do_POST` | 144 KB for `/api/ask`; today everything ends at 64 KB. 15 seconds are about 80 KB, and 128 KB is the most |
+| Image | The program `parakeet-cli` with its libraries, from whisper.cpp (MIT; `whisper-bin-ubuntu-x64.tar.gz` of release b5907 is 10 MB, whether it runs there is not tried), and a file `speech.json`: `{"program": "/usr/lib/aow/.../parakeet-cli", "model": "/data/speech/model.bin", "address": ""}` |
+| *System* page, root helper | *Speaking without internet: fetch (356 MB)* and *Remove*. The file and its SHA-256 are in [TRIAL.md](TRIAL.md). Offer it only with AVX2 in `/proc/cpuinfo`. The model is by NVIDIA, CC-BY-4.0: its name and licence must be shown |
+| `aow-ask.service` | `speech.json` as the last word of `ExecStart`. `MemoryMax=700M`: the recogniser takes up to 480 MB while it runs, and is not started with less than 700 MB free. The folder of the model must be readable, for nobody else's data |
+| the same, **only with an address** | No `PrivateNetwork`, `RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6`. The service only ever calls the address in the file |
+| `server.py`, `ask()` | `"hear"` as a fourth word; 30 s for it instead of 8 (the service gives up after 25) |
+| `server.py`, `do_POST` | 700 KB for `/api/ask`; today everything ends at 64 KB. 15 seconds are 640 KB for the machine itself, and 80 KB for the internet |
 | Chromium's rules | `"AudioCaptureAllowed": false` stays, and `"AudioCaptureAllowedUrls": ["http://localhost:5180"]` lets only this page use the microphone, without asking |
 | Sound | Chromium must be able to record: the kiosk's user and the sound system |
-| `app.js` | Nothing has to change. The driver's *Yes* is kept in the browser's `localStorage`; if that does not live through a restart, give `mount` the two functions `may` and `allow` |
+| `app.js` | Nothing has to change. The driver's *Yes* to the internet is kept in the browser's `localStorage`; if that does not live through a restart, give `mount` the two functions `may` and `allow` |
 
-The page asks once before anything goes out; *Do not send my voice any more* stands at the end of the list of questions.
+The recording lies in the machine's memory while it is being heard and is gone afterwards. What goes out on the second way: the recording (WebM/Opus, 4 KB a second), the
+language, a number of chance that is new every day. No position, no names, no state. As with every web server, Cloudflare sees the internet address it comes from.
 
-What goes out: the recording (WebM/Opus, 4 KB a second), the language, a number of chance that is new every day. No position, no names, no state. As with
-every web server, Cloudflare sees the internet address it comes from.
-
-To try: with a microphone and without; the button let go at once; no internet; the network slow; **the steering loop's worst gap while recording and sending**.
+To try: with a microphone and without; the button let go at once; no internet; the network slow; little memory; and above all **the steering loop's worst gap while the
+machine is hearing**, on 2 and on 4 cores. The recogniser uses two threads at most, with the service's small share of the processor.

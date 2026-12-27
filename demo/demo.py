@@ -1,6 +1,6 @@
-"""The panel with a made-up machine: python demo/demo.py [port] [address.json]    then open http://localhost:5190
+"""The panel with a made-up machine: python demo/demo.py [port] [speech.json]    then open http://localhost:5190
 
-address.json, {"address": "http://127.0.0.1:5191"}, names what turns speech into text; without it there is no button for speaking.
+speech.json names what turns speech into text, see Helper in service/aoa/helper.py; without it there is no button for speaking.
 
 It starts no guidance program and talks to no module. The names of the buttons come from AgOpenOS and AgOpenWeb beside this folder."""
 import json

@@ -1,11 +1,12 @@
-"""Answers from the machine itself: no internet, no model. The page asks, this looks up. Only what is spoken goes out, to become text (cloud.py)."""
+"""Answers from the machine itself: no internet, no model. The page asks, this looks up. What is spoken becomes text on the
+machine (local.py), or, where it can not and the driver agrees, on the internet (cloud.py)."""
 import base64
 import os
 import secrets
 import threading
 import time
 
-from . import cloud, rules, search, texts
+from . import cloud, local, rules, search, texts
 
 PAGES = {"program", "ready", "wifi", "mobile", "wired", "screen", "region", "fields", "worklog", "usb", "together", "update", "service", "test", "power"}
 TOPICS = ("steering", "gps", "work", "fields", "vehicle", "networks", "machine", "help")
@@ -20,44 +21,55 @@ class Refused(Exception):
 
 class Helper:
     """knowledge: this repository's folder; os_ui: AgOpenOS's pages; app_i18n: the guidance program's languages;
-    address: a file {"address": "https://..."} of what turns speech into text. Without one nothing can be spoken."""
+    speech: a file {"program": ..., "model": ..., "address": "https://..."} of what turns speech into text on the machine and on the
+    internet. Either may be missing; without both nothing can be spoken."""
 
-    def __init__(self, knowledge, os_ui, app_i18n, address=None):
+    def __init__(self, knowledge, os_ui, app_i18n, speech=None):
         self.folder, self.os_ui, self.app_i18n = knowledge, os_ui, app_i18n
         self.entries = texts.read(os.path.join(knowledge, "entries.json"))
         self.kept = {}
-        self.spoken = set(texts.read(os.path.join(knowledge, "speech.json")))       # heard well enough in the trial
-        self.address, self.day = address, (None, "")
+        self.spoken = texts.read(os.path.join(knowledge, "speech.json"))       # heard well enough in the trial
+        self.speech, self.day = speech, (None, "")
         self.lock, self.hearing = threading.Lock(), threading.Lock()
 
-    def _where(self, lang):
-        """Where to send what is said in this language, or None."""
+    def _way(self, lang):
+        """How speech in this language becomes text now: ("here", program and model), ("far", address), or (None, None)."""
         try:
-            to = texts.read(self.address)["address"] if self.address and isinstance(lang, str) and lang in self.spoken else None
-        except (OSError, ValueError, KeyError, TypeError):
-            return None
-        return to if cloud.usable(to) else None
+            with_ = texts.read(self.speech) if self.speech else {}
+            here, address = (with_.get("program"), with_.get("model")), with_.get("address")
+        except (OSError, ValueError, AttributeError):
+            return None, None
+        if not isinstance(lang, str):
+            return None, None
+        # The machine itself first: then nothing leaves it, and it needs no internet.
+        if lang in self.spoken["here"] and local.ready(*here):
+            return "here", here
+        if lang in self.spoken["far"] and cloud.usable(address):
+            return "far", address
+        return None, None
 
     def _hear(self, req):
         lang, sound = req.get("lang"), req.get("sound")
-        to = self._where(lang)
-        if not to:
+        way, to = self._way(lang)
+        if not way:
             raise Refused("unknown")
         try:
             sound = base64.b64decode(sound, validate=True)
         except (ValueError, TypeError):
             raise Refused("bad-request") from None
-        if not sound.startswith(cloud.WEBM) or len(sound) > cloud.MOST:
+        # The page was told which way, and records for it: so a recording made for the machine itself can never go out.
+        begins, most = (b"RIFF", local.MOST) if way == "here" else (cloud.WEBM, cloud.MOST)
+        if not sound.startswith(begins) or len(sound) > most:
             raise Refused("bad-request")
         # A number of chance, another one every day: it only counts the questions of a machine.
         today = time.strftime("%Y-%m-%d", time.gmtime())
         if self.day[0] != today:
             self.day = (today, secrets.token_hex(8))
-        # One at a time: there is one driver, and a slow connection should not carry two.
+        # One at a time: there is one driver, and neither a slow connection nor the processor should carry two.
         if not self.hearing.acquire(blocking=False):
             raise cloud.Away("failed")
         try:
-            return cloud.hear(to, sound, lang, self.day[1])
+            return local.hear(*to, sound) if way == "here" else cloud.hear(to, sound, lang, self.day[1])
         finally:
             self.hearing.release()
 
@@ -126,7 +138,7 @@ class Helper:
             topics = {t: [] for t in TOPICS}
             for e in k["shown"].values():
                 topics[e["topic"]].append(self._title(e))
-            return {"panel": k["panel"], "speak": bool(self._where(req.get("lang"))), "now": [self._title(k["shown"][i]) for i in self.now(state) if i in k["shown"]][:3],
+            return {"panel": k["panel"], "speak": self._way(req.get("lang"))[0], "now": [self._title(k["shown"][i]) for i in self.now(state) if i in k["shown"]][:3],
                     "topics": [{"topic": t, "all": all_} for t, all_ in topics.items() if all_]}
         if do == "answer":
             if not isinstance(req.get("id"), str) or req["id"] not in k["shown"]:
