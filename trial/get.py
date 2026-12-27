@@ -1,4 +1,5 @@
 """Fetches what downloads.json names into trial/work/, and nothing else. A file whose size or SHA-256 differs is thrown away."""
+import concurrent.futures
 import hashlib
 import json
 import pathlib
@@ -31,12 +32,11 @@ def fetch(item, folder):
 
 def main():
     todo = json.loads((HERE / "downloads.json").read_text(encoding="utf-8"))
-    for lang, voices in todo["voices"].items():
-        for v in voices:
-            for f in v.values():
-                fetch(f, WORK / "voices" / lang)
-    fetch(todo["model"], WORK / "model")
-    packed, to = fetch(todo["whisper"], WORK / "download"), WORK / "whisper"
+    files = [(todo["whisper"], WORK / "download"), (todo["model"], WORK / "model")]
+    files += [(f, WORK / "voices" / lang) for lang, voices in todo["voices"].items() for v in voices for f in v.values()]
+    with concurrent.futures.ThreadPoolExecutor(5) as pool:
+        packed = list(pool.map(lambda x: fetch(*x), files))[0]
+    to = WORK / "whisper"
     if not to.exists():
         with zipfile.ZipFile(packed) as z:
             z.extractall(to)

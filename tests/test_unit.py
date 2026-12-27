@@ -11,9 +11,12 @@ import unittest
 
 TOP = pathlib.Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(TOP / "service"), str(TOP / "trial")]
-import noise  # noqa: E402
 import score  # noqa: E402
 from aoa import search, texts  # noqa: E402
+try:
+    import noise  # the trial needs numpy, the product does not
+except ImportError:
+    noise = None
 
 KNOW = TOP / "knowledge"
 ENTRIES = texts.read(KNOW / "entries.json")
@@ -108,6 +111,7 @@ class Search(unittest.TestCase):
             self.assertEqual(ix.find(text)[0][0], i, text)
 
 
+@unittest.skipUnless(noise, "numpy is not there")
 class Noise(unittest.TestCase):
     def test_distance(self):
         n = noise.cab(1, seed=1)
@@ -123,6 +127,14 @@ class Noise(unittest.TestCase):
         self.assertEqual(set(noise.mix(array.array("h", [0] * 100), [1.0], 8)), {0})
         self.assertEqual(noise.mix(array.array("h", [5, -5]), [1.0], None)[noise.RATE // 2], 5)
         self.assertEqual(noise.loudness([]), 0)
+
+    def test_to_16_khz(self):
+        for tone, kept in ((440, True), (7000, True), (10500, False)):
+            x = noise.to_rate([int(9000 * math.sin(i * 2 * math.pi * tone / 22050)) for i in range(22050)], 22050)
+            self.assertEqual(len(x), noise.RATE)
+            self.assertEqual(abs(x[1000:-1000]).max() > 8500, kept, tone)
+            self.assertTrue(kept or abs(x[1000:-1000]).max() < 50)
+        self.assertEqual(len(noise.to_rate([], 22050)), 0)
 
 
 class Score(unittest.TestCase):

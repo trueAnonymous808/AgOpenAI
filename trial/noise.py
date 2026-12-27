@@ -1,9 +1,10 @@
 """A made cab noise: the firing of a diesel with its overtones, wind and fan, a hydraulic whine and jolts.
 
 It is not a recording. What is measured with it is a first sign only; a recording from a real cab can take its place (run.py --noise)."""
-import array
 import math
 import random
+
+import numpy as np
 
 RATE = 16000
 
@@ -37,20 +38,28 @@ def cab(seconds, seed=0, rpm=1900, cylinders=6):
 def loudness(samples, part=0.02):
     """Of the speech itself: the pauses are left out."""
     step = max(1, int(part * RATE))
-    levels = [sum(v * v for v in samples[i:i + step]) / step for i in range(0, len(samples) - step + 1, step)]
-    top = max(levels, default=0)
-    loud = [v for v in levels if v > top / 1000]
-    return math.sqrt(sum(loud) / len(loud)) if loud else 0.0
+    x = np.asarray(samples, dtype=np.float64)
+    levels = np.mean(x[:len(x) // step * step].reshape(-1, step) ** 2, axis=1)
+    if not levels.size or levels.max() <= 0:
+        return 0.0
+    return float(math.sqrt(levels[levels > levels.max() / 1000].mean()))
 
 
 def mix(speech, noise, db):
     """16 bit samples of speech with noise that is db quieter than it. db None: without noise. The noise begins half a second before and ends after,
     as when a button is pressed and let go."""
-    pad = RATE // 2
-    x = [0.0] * pad + [v / 32768 for v in speech] + [0.0] * pad
+    x = np.pad(np.asarray(speech, dtype=np.float64) / 32768, RATE // 2)
     if db is not None:
-        g = loudness(x) / 10 ** (db / 20)
-        x = [v + g * noise[i % len(noise)] for i, v in enumerate(x)]
-    top = max((abs(v) for v in x), default=0)
-    g = 32767 * (0.9 / top if top > 0.9 else 1)
-    return array.array("h", (round(v * g) for v in x))
+        x = x + loudness(x) / 10 ** (db / 20) * np.resize(np.asarray(noise, dtype=np.float64), len(x))
+    top = np.abs(x).max(initial=0)
+    return np.rint(x * 32767 * (0.9 / top if top > 0.9 else 1)).astype(np.int16)
+
+
+def to_rate(samples, rate):
+    """To 16 kHz. What the new rate can not carry is cut off first."""
+    x = np.asarray(samples, dtype=np.float64)
+    if rate == RATE or not len(x):
+        return np.asarray(samples, dtype=np.int16)
+    n = int(len(x) * RATE / rate)
+    waves = np.fft.rfft(x)[:n // 2 + 1]
+    return np.clip(np.rint(np.fft.irfft(waves, n) * n / len(x)), -32768, 32767).astype(np.int16)

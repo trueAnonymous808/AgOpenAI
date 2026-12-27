@@ -4,7 +4,7 @@
   trial/work/venv/Scripts/python trial/run.py [hu en ...]     writes trial/work/result.json and prints the table
 """
 import argparse
-import array
+import concurrent.futures
 import json
 import pathlib
 import subprocess
@@ -15,6 +15,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 WORK = HERE / "work"
 sys.path.insert(0, str(HERE.parent / "service"))
 import noise  # noqa: E402
+import numpy as np  # noqa: E402
 import score  # noqa: E402
 from aoa import search, texts  # noqa: E402
 
@@ -25,23 +26,6 @@ SPEED = [1.0, 0.85, 1.15, 0.95, 1.05]       # length of the sounds: below 1 is f
 KNOW = HERE.parent / "knowledge"
 
 
-def slower(samples, rate):
-    """To 16 kHz: a mean over the time of one new sample keeps most of what is too high away."""
-    if rate == noise.RATE:
-        return samples
-    step, out, sums, s = rate / noise.RATE, array.array("h"), [0], 0
-    for v in samples:
-        s += v
-        sums.append(s)
-
-    def upto(x):
-        i = int(x)
-        return sums[i] + (samples[i] * (x - i) if i < len(samples) else 0)
-    for k in range(int(len(samples) / step)):
-        out.append(int((upto((k + 1) * step) - upto(k * step)) / step))
-    return out
-
-
 def write(path, samples):
     with wave.open(str(path), "wb") as w:
         w.setnchannels(1), w.setsampwidth(2), w.setframerate(noise.RATE)
@@ -50,7 +34,7 @@ def write(path, samples):
 
 def speak(lang, questions, folder):
     """{(id, way): samples at 16 kHz}, kept on the disk."""
-    from piper import PiperVoice, SynthesisConfig
+    from piper_tts import PiperVoice, SynthesisConfig
     voices, out = None, {}
     for i, text in questions.items():
         for way in range(WAYS):
@@ -64,7 +48,7 @@ def speak(lang, questions, folder):
                     v.synthesize_wav(text, w, syn_config=conf)
                 pathlib.Path(str(path) + ".part").replace(path)
             with wave.open(str(path)) as w:
-                out[i, way] = slower(array.array("h", w.readframes(w.getnframes())), w.getframerate())
+                out[i, way] = noise.to_rate(np.frombuffer(w.readframes(w.getnframes()), np.int16), w.getframerate())
     return out
 
 
@@ -83,44 +67,76 @@ def hear(lang, files, prompt):
     return out
 
 
+def prepare(lang, asked, cab, mark, fewer):
+    """Speaks and mixes one language, in a process of its own. [(id, noise, path)]"""
+    folder = WORK / "sound" / lang
+    folder.mkdir(parents=True, exist_ok=True)
+    todo = []
+    for (i, way), samples in speak(lang, dict(list(asked.items())[:fewer]), folder).items():
+        for name, db in LEVELS.items():
+            path = folder / f"{i}.{way}.{name}{mark}.wav"
+            if not path.exists():
+                at = way * 4000
+                write(path, noise.mix(samples, np.roll(cab, -at), db))
+            todo.append((i, name, path))
+    return todo
+
+
+def judge(lang, todo, heard, asked):
+    index = search.Index({i: e["ask"] for i, e in texts.load(KNOW, lang).items()})
+    rows = [{"lang": lang, "noise": n, "id": i, "file": p.name, "heard": t} for (i, n, p), t in zip(todo, heard, strict=True)]
+    # What the search does with the question as it is written: the most that hearing can reach.
+    rows += [{"lang": lang, "noise": "written", "id": i, "file": "", "heard": q} for i, q in asked.items()]
+    for r in rows:
+        r["found"] = [x for x, _ in index.find(r["heard"])]
+    return rows
+
+
+def cab_noise(path):
+    if not path:
+        kept = WORK / "cab.wav"
+        if not kept.exists():
+            write(kept, np.rint(np.clip(np.array(noise.cab(12, seed=5)) * 0.15, -1, 1) * 32767).astype(np.int16))
+        path = kept
+    with wave.open(str(path)) as w:
+        if (w.getframerate(), w.getnchannels(), w.getsampwidth()) != (noise.RATE, 1, 2):
+            raise SystemExit("the noise must be 16 kHz, mono, 16 bit")
+        raw = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768
+    return raw / np.sqrt(np.mean(raw ** 2))
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("langs", nargs="*")
-    p.add_argument("--prompt", default="", help="words of the subject, given to the recogniser")
+    p.add_argument("--fewer", type=int, help="only so many questions of each language, for a quick try")
+    p.add_argument("--prompt", help="JSON {language: words of the subject}, given to the recogniser")
     p.add_argument("--noise", help="a WAV of a real cab, 16 kHz mono 16 bit")
     p.add_argument("--name", default="result")
     a = p.parse_args()
-    if a.noise:
-        with wave.open(a.noise) as w:
-            if (w.getframerate(), w.getnchannels(), w.getsampwidth()) != (noise.RATE, 1, 2):
-                raise SystemExit("the noise must be 16 kHz, mono, 16 bit")
-            raw = [v / 32768 for v in array.array("h", w.readframes(w.getnframes()))]
-        size = noise.loudness(raw)
-        cab = [v / size for v in raw]
-    else:
-        cab = noise.cab(12, seed=5)
-    asked, rows = texts.read(HERE / "questions.json"), []
-    for lang in a.langs or asked:
-        folder = WORK / "sound" / lang
-        folder.mkdir(parents=True, exist_ok=True)
-        index = search.Index({i: e["ask"] for i, e in texts.load(KNOW, lang).items()})
-        said, todo = speak(lang, asked[lang], folder), []
-        for name, db in LEVELS.items():
-            for (i, way), samples in said.items():
-                path = folder / f"{i}.{way}.{name}.wav"
-                write(path, noise.mix(samples, cab[way * 4000:] + cab[:way * 4000], db))
-                todo.append((i, name, path))
-        for (i, name, _), text in zip(todo, hear(lang, [t[2] for t in todo], a.prompt)):
-            rows.append({"lang": lang, "noise": name, "id": i, "heard": text, "found": [x for x, _ in index.find(text)]})
-        # What the search does with the question as it is written: the most that hearing can reach.
-        rows += [{"lang": lang, "noise": "written", "id": i, "heard": q, "found": [x for x, _ in index.find(q)]} for i, q in asked[lang].items()]
-        print(lang, "done", flush=True)
-        (WORK / f"{a.name}.json").write_text(json.dumps(rows, ensure_ascii=False, indent=0), encoding="utf-8")
+    cab, mark = cab_noise(a.noise), "." + a.name if a.noise else ""
+    asked, prompts, rows = texts.read(HERE / "questions.json"), texts.read(a.prompt) if a.prompt else {}, []
+    langs = a.langs or list(asked)
+    # The speaking and mixing uses the processor, the recognising the graphics card: both at the same time.
+    with concurrent.futures.ProcessPoolExecutor(6) as makers, concurrent.futures.ThreadPoolExecutor(2) as hearers:
+        made = {makers.submit(prepare, l, asked[l], cab, mark, a.fewer): l for l in langs}
+        hearing = {}
+        for f in concurrent.futures.as_completed(made):
+            l, todo = made[f], f.result()
+            hearing[hearers.submit(hear, l, [t[2] for t in todo], prompts.get(l, ""))] = l, todo
+        for f in concurrent.futures.as_completed(hearing):
+            l, todo = hearing[f]
+            rows += judge(l, todo, f.result(), dict(list(asked[l].items())[:a.fewer]))
+            print(l, "done", flush=True)
+    (WORK / f"{a.name}.json").write_text(json.dumps(rows, ensure_ascii=False, indent=0), encoding="utf-8")
+    show(rows, langs)
+
+
+def show(rows, langs):
     t = score.table(rows)
-    print(f"{'':8}" + "".join(f"{n:>22}" for n in ["written", *LEVELS]))
-    for lang in dict.fromkeys(r["lang"] for r in rows):
+    print(f"{'':8}" + "".join(f"{n:>16}" for n in ["written", *LEVELS]))
+    for lang in langs:
         cells = [t[lang, n] for n in ["written", *LEVELS]]
-        print(f"{lang:8}" + "".join(f"{100 * c['three'] / c['of']:>9.0f} ({100 * c['low']:.0f}..{100 * c['high']:.0f})".rjust(22) for c in cells), "  good" if t[lang, GATE]["good"] else "  NOT good enough")
+        print(f"{lang:8}" + "".join(f"{100 * c['three'] / c['of']:.0f} ({100 * c['low']:.0f}..{100 * c['high']:.0f})".rjust(16) for c in cells), "  good" if t[lang, GATE]["good"] else "  NOT good enough")
 
 
 if __name__ == "__main__":
