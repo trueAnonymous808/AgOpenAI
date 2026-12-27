@@ -88,7 +88,7 @@ const AgOpenAI = (() => {
       catch { if (talk === mine) { talk = null; tell('nomic'); } return; }
       if (talk !== mine) return silence(mine);   // let go before the microphone was ready
       try {
-        mine.rec = new MediaRecorder(mine.stream, { mimeType: KIND, audioBitsPerSecond: 24000 });
+        mine.rec = new MediaRecorder(mine.stream, { mimeType: KIND, audioBitsPerSecond: 32000 });
         mine.rec.ondataavailable = d => mine.parts.push(d.data);
         mine.rec.onstop = () => send(mine);
         mine.rec.start();

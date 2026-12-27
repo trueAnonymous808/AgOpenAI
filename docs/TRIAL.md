@@ -51,6 +51,23 @@ the wrong ones in the 31 languages, none in English and Hungarian. Below it the 
 languages, and held in the other half. One way to ask ("I hung on another implement") stood in the wrong entry in all languages; the questions showed it, and it was moved.
 It cost Hungarian one of the 20 spoken questions.
 
+## As the browser sends it
+
+The recordings above were WAV files. The panel sends compressed sound (Opus in WebM). The same cab recordings, after Chrome's own compression at 32,000 bits a second:
+
+| Of 100, cab at work | hu | en | de | pl | ro | tr | uk |
+|---|---|---|---|---|---|---|---|
+| WAV | 92 | 94 | 90 | 98 | 85 | 95 | 90 |
+| **Compressed** | **88** | **93** | **94** | **100** | **85** | **96** | **90** |
+
+All seven stay at the bar of 85 or above it, Romanian just so. A few up or down are chance. At 24,000 bits a second Hungarian was clearly worse (78, by the older count), so 32,000 it is; 48,000 was no better.
+
+One thing is counted otherwise than above: "the clock is wrong, where do I change it" was written when only the entry "language" told that. Now there is an entry
+"clock", which tells it too, so it counts as right. For Hungarian that makes 92 of the 85 to 87 before; the others do not change.
+
+One question of each language was also spoken the whole way: a browser with the recording as its microphone, the panel, the service, and the Worker's code with whisper.cpp in
+place of Cloudflare's model (`node tests/panel.mjs --whisper hu`). In all seven the right entry was among the three.
+
 ## What it tells
 
 - In seven languages hearing costs nearly nothing in cab noise. What is missed there is missed in writing too: one question in twenty, mostly "it does not find
@@ -69,7 +86,7 @@ It cost Hungarian one of the 20 spoken questions.
 - The recordings cover 20 of the 123 entries, the questions in 31 languages 41 of them.
 - Some of the new questions fit two entries ("how many hectares did I do"); only one was counted as right.
 - 24 more languages are not measured.
-- The recordings were WAV files. The browser's compressed sound and Cloudflare's own copy of the model were not tried.
+- Cloudflare's own copy of the model was not tried.
 - The questions were written by a program that had not seen the entries. No native speaker checked them.
 
 ## Again

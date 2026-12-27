@@ -244,6 +244,8 @@ async function whisper(lang, name) {
   } finally { rmSync(folder, { recursive: true, force: true }); }
 }
 
+// Bits a second, as in ui/ask.js; RATE=... tries another.
+const RATE = Number(process.env.RATE || /audioBitsPerSecond: (\d+)/.exec(readFileSync(join(TOP, 'ui/ask.js'), 'utf-8'))[1]);
 async function sent(langs) {
   await stage({ sound: TONE, model: null }, async ({ open }) => {
     await Promise.all(langs.map(async lang => {
@@ -252,7 +254,7 @@ async function sent(langs) {
         const samples = await p.js(`async b => {
           const raw = Uint8Array.from(atob(b), x => x.charCodeAt(0)).buffer, up = await new OfflineAudioContext(1, 1, 48000).decodeAudioData(raw), pcm = up.getChannelData(0), out = [], chunks = [];
           const fail = e => { throw e; }, coded = { codec: 'opus', sampleRate: 48000, numberOfChannels: 1 };
-          const enc = new AudioEncoder({ output: c => chunks.push(c), error: fail }); enc.configure({ ...coded, bitrate: 24000 });
+          const enc = new AudioEncoder({ output: c => chunks.push(c), error: fail }); enc.configure({ ...coded, bitrate: ${RATE} });
           for (let i = 0; i < pcm.length; i += 4800) { const part = pcm.slice(i, i + 4800); enc.encode(new AudioData({ format: 'f32-planar', sampleRate: 48000, numberOfChannels: 1, numberOfFrames: part.length, timestamp: i / 0.048, data: part })); }
           await enc.flush();
           const dec = new AudioDecoder({ output: d => { const a = new Float32Array(d.numberOfFrames); d.copyTo(a, { planeIndex: 0, format: 'f32-planar' }); out.push(a); d.close(); }, error: fail }); dec.configure(coded);
@@ -260,7 +262,7 @@ async function sent(langs) {
           const all = new Float32Array(await new Blob(out).arrayBuffer()), c = new OfflineAudioContext(1, Math.ceil(all.length / 3), 16000), s = c.createBufferSource(), a = c.createBuffer(1, all.length, 48000);
           a.copyToChannel(all, 0); s.buffer = a; s.connect(c.destination); s.start();
           return Array.from((await c.startRendering()).getChannelData(0), x => Math.round(x * 1e4) / 1e4); }`, readFileSync(join(folder, name)).toString('base64'));
-        writeFileSync(join(folder, name.replace('.cab.wav', '.sent.wav')), wav(samples));
+        writeFileSync(join(folder, name.replace('.cab.wav', `.sent${process.env.RATE || ''}.wav`)), wav(samples));
       }
       console.log(lang, 'made');
     }));

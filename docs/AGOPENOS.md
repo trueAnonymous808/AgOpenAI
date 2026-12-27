@@ -138,14 +138,14 @@ Until an address is set, everything stays as it is: no button, no request to the
 | Image | A file such as `/usr/lib/aow/ask-address.json`: `{"address": ""}`, as for the fault data. With the Worker's address the button for speaking appears, in the languages of `knowledge/speech.json` and where there is a microphone |
 | `aow-ask.service` | The file as the last word of `ExecStart`. Network: no `PrivateNetwork`, `RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6`. The service only ever calls the address in the file. `InaccessiblePaths` stay, so there is nothing of the driver's to send |
 | `server.py`, `ask()` | `"hear"` as a fourth word; 20 s for it instead of 8 (the service gives up after 15) |
-| `server.py`, `do_POST` | 144 KB for `/api/ask`; today everything ends at 64 KB. A recording is about 60 KB, and 128 KB at most |
+| `server.py`, `do_POST` | 144 KB for `/api/ask`; today everything ends at 64 KB. 15 seconds are about 80 KB, and 128 KB is the most |
 | Chromium's rules | `"AudioCaptureAllowed": false` stays, and `"AudioCaptureAllowedUrls": ["http://localhost:5180"]` lets only this page use the microphone, without asking |
 | Sound | Chromium must be able to record: the kiosk's user and the sound system |
 | `app.js` | Nothing has to change. The driver's *Yes* is kept in the browser's `localStorage`; if that does not live through a restart, give `mount` the two functions `may` and `allow` |
 
 The page asks once before anything goes out; *Do not send my voice any more* stands at the end of the list of questions.
 
-What goes out: the recording (WebM/Opus, 3 KB a second), the language, a number of chance that is new every day. No position, no names, no state. As with
+What goes out: the recording (WebM/Opus, 4 KB a second), the language, a number of chance that is new every day. No position, no names, no state. As with
 every web server, Cloudflare sees the internet address it comes from.
 
 To try: with a microphone and without; the button let go at once; no internet; the network slow; **the steering loop's worst gap while recording and sending**.

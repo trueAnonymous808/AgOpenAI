@@ -1,7 +1,7 @@
 // Speech to text for AgOpenAI, for Cloudflare Workers with Workers AI and one Durable Object.
 // It gets a recording and its language, gives back what was said, and keeps and logs neither.
 const MODEL = '@cf/openai/whisper-large-v3-turbo';
-const MOST = 96 * 1024;                         // 15 seconds of speech are about 45 KB
+const MOST = 96 * 1024;                         // 15 seconds of speech are about 60 KB
 const EACH = 20, PLACE = 60, ALL = 1200;        // recordings a day: one machine, one internet address, everybody
 const LANGS = new Set('bg cs da de en es et fi fr gu hr hu it ja lt lv nl no pl pt ro ru sk sl sr sv ta tr uk ur vi zh'.split(' '));
 

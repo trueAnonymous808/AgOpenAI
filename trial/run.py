@@ -94,13 +94,17 @@ def prepare(lang, asked, cab, mark, fewer):
     return todo
 
 
+# "The clock is an hour out, how do I change the time zone?" was written when only "language" told that. Now "clock" does, too.
+ALSO = {"language": "clock"}
+
+
 def judge(lang, todo, heard, asked):
     index = search.Index({i: e["ask"] for i, e in texts.load(KNOW, lang).items()})
     rows = [{"lang": lang, "noise": n, "id": i, "file": p.name, "heard": t} for (i, n, p), t in zip(todo, heard, strict=True)]
     # What the search does with the question as it is written: the most that hearing can reach.
     rows += [{"lang": lang, "noise": "written", "id": i, "file": "", "heard": q} for i, q in asked.items()]
     for r in rows:
-        r["found"] = [x for x, _ in index.find(r["heard"])]
+        r["found"] = [r["id"] if x == ALSO.get(r["id"]) else x for x, _ in index.find(r["heard"])]
     return rows
 
 
