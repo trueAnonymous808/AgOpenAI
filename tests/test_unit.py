@@ -1,0 +1,131 @@
+"""Fast checks: python -m unittest discover -s tests
+
+With the other two programs beside this folder, the names in the answers are checked against their texts too."""
+import array
+import json
+import math
+import pathlib
+import re
+import sys
+import unittest
+
+TOP = pathlib.Path(__file__).resolve().parent.parent
+sys.path[:0] = [str(TOP / "service"), str(TOP / "trial")]
+import noise  # noqa: E402
+import score  # noqa: E402
+from aoa import search, texts  # noqa: E402
+
+KNOW = TOP / "knowledge"
+ENTRIES = texts.read(KNOW / "entries.json")
+IDS = [e["id"] for e in ENTRIES]
+LANGS = sorted(p.stem for p in (KNOW / "lang").glob("*.json"))
+PAGES = {"program", "ready", "wifi", "mobile", "wired", "screen", "region", "fields", "worklog", "usb", "together", "update", "service", "test", "power"}
+OS_UI = TOP.parent / "AgOpenOS/rootfs/usr/share/aow/ui"
+APP_UI = TOP.parent / "AgOpenWeb/Shared/AgOpenWeb.RemoteServer/wwwroot/i18n"
+
+
+def index(lang):
+    return search.Index({i: e["ask"] for i, e in texts.load(KNOW, lang).items()})
+
+
+class Knowledge(unittest.TestCase):
+    def test_entries(self):
+        self.assertEqual(len(IDS), len(set(IDS)))
+        self.assertLessEqual({e["page"] for e in ENTRIES}, PAGES)
+
+    def test_every_language_has_every_entry(self):
+        self.assertIn("en", LANGS)
+        for lang in LANGS:
+            know = texts.load(KNOW, lang)
+            self.assertEqual(sorted(know), sorted(IDS), lang)
+            for i, e in know.items():
+                self.assertGreaterEqual(len(e["ask"]), 3, (lang, i))
+                self.assertTrue(all(a.strip() == a and 2 < len(a) < 90 for a in e["ask"]), (lang, i))
+
+    def test_answers_are_short_and_name_the_same_things(self):
+        en = texts.load(KNOW, "en")
+        for lang in LANGS:
+            for i, e in texts.load(KNOW, lang).items():
+                if "answer" in e:
+                    self.assertLess(len(texts.MARK.sub("x" * 12, e["answer"])), 330, (lang, i))
+                    self.assertLessEqual(set(texts.marks(en[i]["answer"])), set(texts.marks(e["answer"])), (lang, i))
+                    self.assertNotRegex(texts.MARK.sub("", e["answer"]), r"[{}<>]", (lang, i))
+
+    @unittest.skipUnless(OS_UI.exists() and APP_UI.exists(), "AgOpenOS and AgOpenWeb are not beside this folder")
+    def test_names_stand_in_both_programs(self):
+        source = (OS_UI / "i18n.js").read_text(encoding="utf-8")
+        english = {k: k for k in re.findall(r"'([a-z0-9-]+)': ['\"]", source.split("\nen: {", 1)[1])}
+        for lang in LANGS:
+            app = texts.read(APP_UI / f"{lang}.json")
+            own = english | (texts.read(OS_UI / f"lang-{lang.lower()}.json") if lang != "en" else {})
+            for i, e in texts.load(KNOW, lang).items():
+                if "answer" in e:
+                    self.assertIsNotNone(texts.fill(e["answer"], own, app), (lang, i, texts.marks(e["answer"])))
+
+
+class Texts(unittest.TestCase):
+    def test_fill(self):
+        self.assertEqual(texts.fill("Open {os:a}, then {app:Go on…}.", {"a": "Fields"}, {"Go on…": "Weiter…"}), "Open Fields, then Weiter.")
+        self.assertIsNone(texts.fill("Open {os:gone}.", {}, {}))
+        self.assertEqual(texts.load(KNOW, "xx"), {})
+
+
+class Search(unittest.TestCase):
+    def test_finds_its_own_ways_first(self):
+        for lang in LANGS:
+            ix = index(lang)
+            for i, e in texts.load(KNOW, lang).items():
+                for a in e["ask"]:
+                    self.assertEqual(ix.find(a)[0][0], i, (lang, a))
+
+    def test_endings_accents_and_typing_mistakes(self):
+        hu, en = index("hu"), index("en")
+        for ix, text, i in ((hu, "miert nem kormanyoz a traktor", "no-steer"), (hu, "WIFIRE csatlakoznek", "wifi"), (hu, "kitöröltem a táblámat", "deleted"),
+                            (en, "stearing dose not work why does it not steer", "no-steer"), (en, "brigthness", "brightness"), (en, "updates", "update")):
+            self.assertIn(i, [x for x, _ in ix.find(text)], text)
+
+    def test_nothing_fits(self):
+        ix = index("en")
+        for text in ("", "   ", "?!", "🙂", "zzzz qqqq", "\x00\x01"):
+            self.assertEqual(ix.find(text), [], repr(text))
+        self.assertLess(ix.find("What is the price of wheat in Chicago tomorrow?", least=0)[0][1], 0.2)
+        self.assertLessEqual(len(ix.find("the " * 100000 + "field")), 3)
+
+    def test_other_scripts(self):
+        ix = search.Index({"steer": ["为什么不转向", "自动转向打不开"], "wifi": ["怎么连接无线网络"], "ta": ["ஏன் திருப்பவில்லை"], "ru": ["Почему не рулит трактор"]})
+        for text, i in (("它为什么不自动转向", "steer"), ("连接网络", "wifi"), ("ஏன் திருப்பவில்லை", "ta"), ("не рулит", "ru")):
+            self.assertEqual(ix.find(text)[0][0], i, text)
+
+
+class Noise(unittest.TestCase):
+    def test_distance(self):
+        n = noise.cab(1, seed=1)
+        self.assertAlmostEqual(math.sqrt(sum(v * v for v in n) / len(n)), 1, places=3)
+        speech = array.array("h", (int(6000 * math.sin(i / 8)) for i in range(noise.RATE)))
+        for db in (15, 8, 0):
+            x = noise.mix(speech, n, db)
+            self.assertEqual(len(x), 2 * noise.RATE)
+            before = noise.loudness([v / 32768 for v in x[:7000]])
+            self.assertAlmostEqual(20 * math.log10(6000 / 32768 / math.sqrt(2) / before), db, delta=2.5)
+
+    def test_silence_and_quiet(self):
+        self.assertEqual(set(noise.mix(array.array("h", [0] * 100), [1.0], 8)), {0})
+        self.assertEqual(noise.mix(array.array("h", [5, -5]), [1.0], None)[noise.RATE // 2], 5)
+        self.assertEqual(noise.loudness([]), 0)
+
+
+class Score(unittest.TestCase):
+    def test_share(self):
+        self.assertEqual(score.share(0, 0), (0.0, 0.0, 1.0))
+        p, low, high = score.share(17, 20)
+        self.assertEqual((p, round(low, 2), round(high, 2)), (0.85, 0.64, 0.95))
+        self.assertAlmostEqual(score.share(20, 20)[2], 1.0)
+
+    def test_table(self):
+        rows = [{"lang": "hu", "noise": 8, "id": "a", "found": f} for f in (["a", "b"], ["b", "a"], ["b", "c", "d", "a"], [])]
+        t = score.table(rows)[("hu", 8)]
+        self.assertEqual((t["of"], t["first"], t["three"], t["good"]), (4, 1, 2, False))
+
+
+if __name__ == "__main__":
+    unittest.main()

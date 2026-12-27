@@ -1,7 +1,6 @@
 # AgOpenAI design
 
-> Status, 27 December 2026: the way (a mixture of machine and internet) is chosen by the owner. The details below wait
-> for the owner's yes. Nothing is built yet.
+> Status, 27 December 2026: approved by the owner. Built in the order below; what is ready stands in the README.
 
 ## What it is for
 

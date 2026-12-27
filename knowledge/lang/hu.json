@@ -1,0 +1,162 @@
+{
+ "no-steer": {
+  "ask": [
+   "Miért nem kormányoz?",
+   "Nem kapcsol be az automata kormányzás",
+   "Kikapcsolt magától a robotkormány"
+  ],
+  "answer": "Megnézem, mit mér most a gép."
+ },
+ "no-gps": {
+  "ask": [
+   "Nincs GPS",
+   "Nem találja a pozíciót",
+   "Hol a GPS jel?"
+  ],
+  "answer": "Nézd meg, hogy az antenna látja-e az eget, és be van-e dugva a kábele. A „{os:m-wired}” oldalon a „{os:cc-title}” megmutatja, melyik modul jelentkezik."
+ },
+ "no-ntrip": {
+  "ask": [
+   "Nincs RTK korrekció",
+   "Nem csatlakozik az NTRIP",
+   "Miért csak float van, miért nincs RTK fix?"
+  ],
+  "answer": "A korrekcióhoz internet kell: előbb nézd meg a „{os:m-ready}” oldalt. Aztán a térkép bal szélén nyisd meg ezt: „{app:Network IO}”, azon belül „{app:NTRIP Settings}”. Ott az első sor megmondja, mi a baj."
+ },
+ "modules": {
+  "ask": [
+   "Nem válaszol az egyik modul",
+   "Nem zöldek a modulok",
+   "Nincs kapcsolat a kormánymodullal"
+  ],
+  "answer": "Nézd meg a modul áramellátását és hálózati kábelét. A „{os:m-wired}” oldalon a „{os:cc-title}” megmutatja, ki van a kábelen, és a rossz címet is kijavítja."
+ },
+ "old-fields": {
+  "ask": [
+   "Hogyan töltöm be a régi tábláimat?",
+   "Táblák másolása pendrive-ról",
+   "Áthoznám a tábláimat az AgOpenGPS-ből"
+  ],
+  "answer": "Dugd be a pendrive-ot, amin a Fields mappa van. A „{os:m-fields}” oldalon válaszd ezt: „{os:fi-stick}”, jelöld ki a táblákat, majd „{os:fi-in}”."
+ },
+ "wifi": {
+  "ask": [
+   "Hogyan csatlakozom a WiFihez?",
+   "Nincs internet",
+   "A telefonom hotspotját használnám"
+  ],
+  "answer": "A „{os:m-wifi}” oldalon bökj a hálózatodra, és írd be a jelszavát. A telefon hotspotja ugyanígy működik."
+ },
+ "line": {
+  "ask": [
+   "Hogyan csinálok AB vonalat?",
+   "Új nyomvonal",
+   "A pont és B pont kijelölése"
+  ],
+  "answer": "Előbb nyiss meg egy táblát. Utána lent bökj az AB gombra, és válaszd ezt: „{app:Quick AB Line}”. Hajts A-ból B-be, vagy vedd fel a mostani irányt."
+ },
+ "boundary": {
+  "ask": [
+   "Hogyan veszem fel a táblahatárt?",
+   "Körbejárnám a tábla szélét",
+   "Határ betöltése KML fájlból"
+  ],
+  "answer": "Nyitott táblánál bal oldalt bökj erre: „{app:Field Tools}”, majd „{app:Boundary}”. Körbejárhatod, megrajzolhatod a térképen, vagy behozhatod KML fájlból."
+ },
+ "sections": {
+  "ask": [
+   "Nem kapcsolnak a szakaszok",
+   "Nem működik a szakaszolás",
+   "Kétszer permetez ugyanoda"
+  ],
+  "answer": "Nézd meg a térkép jobb szélét: az „{app:Auto sections}” legyen bekapcsolva, ne a „{app:Manual sections}”. A munkagép moduljának is jelentkeznie kell, ezt itt látod: „{os:m-ready}”."
+ },
+ "u-turn": {
+  "ask": [
+   "Hogyan kapcsolom be az automata fordulót?",
+   "Nem fordul meg a forgóban",
+   "Magától forduljon a tábla végén"
+  ],
+  "answer": "A fordulóhoz határ és kiválasztott vonal kell. Utána a térkép jobb szélén kapcsold be ezt: „{app:U-Turn}”, bekapcsolt kormányzás mellett."
+ },
+ "brightness": {
+  "ask": [
+   "Túl sötét a képernyő",
+   "Fényerő állítása",
+   "Éjszaka túl világos a kijelző"
+  ],
+  "answer": "Bökj bal alul az órára, ott a fényerő csúszkája. Ha magától váltson nappal és éjjel, azt itt állítod: „{os:m-screen}”."
+ },
+ "language": {
+  "ask": [
+   "Nyelv váltása",
+   "Hogyan állítok be másik nyelvet?",
+   "Rossz az időzóna"
+  ],
+  "answer": "A „{os:m-region}” oldalon választhatsz nyelvet és időzónát. A sorvezető program is ezt a nyelvet veszi át."
+ },
+ "update": {
+  "ask": [
+   "Hogyan frissítem a programot?",
+   "Van új verzió?",
+   "A legújabb szoftver telepítése"
+  ],
+  "answer": "A „{os:m-update}” oldalon nyomd meg ezt: „{os:up-check}”. Este, az udvaron csináld, ne munka előtt. Az előző verzió is megmarad a gépen."
+ },
+ "shut-down": {
+  "ask": [
+   "Hogyan kapcsolom ki a gépet?",
+   "A tablet leállítása",
+   "A terminál újraindítása"
+  ],
+  "answer": "Nyisd meg ezt: „{os:m-power}”, vagy nyomd meg röviden a gép bekapcsoló gombját. A rendszernek a hirtelen áramszünet sem árt."
+ },
+ "phone": {
+  "ask": [
+   "Nézném a térképet a telefonomon",
+   "A vezetés megnyitása egy másik tableten",
+   "Telefon csatlakoztatása a terminálhoz"
+  ],
+  "answer": "Bökj bal alul az órára, majd a telefon gombjára: ott vannak a QR-kódok. Olvasd be őket a telefon kamerájával."
+ },
+ "backup": {
+  "ask": [
+   "Hogyan mentek mindent pendrive-ra?",
+   "Biztonsági mentés készítése",
+   "Vinném a beállításaimat egy új gépre"
+  ],
+  "answer": "Dugj be egy pendrive-ot, és nyisd meg ezt: „{os:m-usb}”. A teljes mentés viszi a táblákat és minden beállítást, a WiFi jelszavakat nem."
+ },
+ "deleted": {
+  "ask": [
+   "Véletlenül kitöröltem egy táblát",
+   "Törölt tábla visszahozása",
+   "Eltűnt a táblám"
+  ],
+  "answer": "A „{os:m-fields}” oldalon nyisd meg ezt: „{os:fi-kept}”, válaszd ki a táblát, majd „{os:fi-back}”."
+ },
+ "together": {
+  "ask": [
+   "Két traktor egy táblán",
+   "Látnám a másik gépet a térképemen",
+   "Együtt dolgoznék a szomszéd traktorával"
+  ],
+  "answer": "Mindkét gépnek internet kell. A „{os:m-together}” oldalon kapcsold be ezt: „{os:to-on}”. Az egyik kódot mutat, a másikon beírod; ez csak egyszer kell."
+ },
+ "remote": {
+  "ask": [
+   "Tud valaki távolról segíteni?",
+   "Távoli segítség",
+   "Egy ismerősöm megnézné a képernyőmet"
+  ],
+  "answer": "Előbb állj meg a géppel. A „{os:m-service}” oldalon kapcsold be a távoli segítséget: megjelenik egy szám és egy jelszó, ezt mondd meg a segítődnek."
+ },
+ "tool-width": {
+  "ask": [
+   "Munkaszélesség beállítása",
+   "Másik munkagépet akasztottam rá",
+   "Hogyan veszek fel új eszközt?"
+  ],
+  "answer": "A térkép bal szélén bökj erre: „{app:Vehicle & Tool}”, majd „{app:Configure Tool…}”. Ott add meg a szélességet és a szakaszokat. Minden munkagép megtartja a saját értékeit."
+ }
+}

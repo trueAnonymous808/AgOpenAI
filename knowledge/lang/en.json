@@ -1,0 +1,162 @@
+{
+ "no-steer": {
+  "ask": [
+   "Why does it not steer?",
+   "AutoSteer does not come on",
+   "The automatic steering switched itself off"
+  ],
+  "answer": "I look at what the machine measures now."
+ },
+ "no-gps": {
+  "ask": [
+   "There is no GPS",
+   "It does not find the position",
+   "Where is the GPS signal?"
+  ],
+  "answer": "Look whether the antenna sees the sky and its cable is plugged in. The cable check on the page {os:m-wired} tells which modules are heard."
+ },
+ "no-ntrip": {
+  "ask": [
+   "There is no RTK correction",
+   "NTRIP does not connect",
+   "Why is there only float and no RTK fix?"
+  ],
+  "answer": "The correction needs internet: first look at {os:m-ready}. Then open {app:Network IO} on the left of the map and there {app:NTRIP Settings}: a headline says what is wrong."
+ },
+ "modules": {
+  "ask": [
+   "A module does not answer",
+   "The modules are not green",
+   "The steering module is not connected"
+  ],
+  "answer": "Look at the module's power and network cable. The page {os:m-wired} has the button {os:cc-title}: it shows who is on the cable, and puts a wrong address right."
+ },
+ "old-fields": {
+  "ask": [
+   "How do I load my old fields?",
+   "Copy fields from a USB stick",
+   "Bring my fields over from AgOpenGPS"
+  ],
+  "answer": "Plug in the stick with the Fields folder. On the page {os:m-fields} choose {os:fi-stick}, mark the fields and press {os:fi-in}."
+ },
+ "wifi": {
+  "ask": [
+   "How do I connect to WiFi?",
+   "There is no internet",
+   "Use the hotspot of my phone"
+  ],
+  "answer": "On the page {os:m-wifi} touch your network and type its password. The hotspot of a phone works the same way."
+ },
+ "line": {
+  "ask": [
+   "How do I make an AB line?",
+   "New guidance line",
+   "Set point A and point B"
+  ],
+  "answer": "Open a field first. Then touch the AB button at the bottom and choose {app:Quick AB Line}: drive from A to B, or take the direction you stand in."
+ },
+ "boundary": {
+  "ask": [
+   "How do I record the field boundary?",
+   "Drive around the edge of the field",
+   "Load the boundary from a KML file"
+  ],
+  "answer": "With the field open, touch {app:Field Tools} on the left and choose {app:Boundary}. You can drive around, draw it on the map or bring in a KML file."
+ },
+ "sections": {
+  "ask": [
+   "The sections do not switch",
+   "The section control does not work",
+   "It sprays twice on the same place"
+  ],
+  "answer": "Look at the right edge of the map: {app:Auto sections} must be on, not {app:Manual sections}. The machine module must be heard too: see {os:m-ready}."
+ },
+ "u-turn": {
+  "ask": [
+   "How do I switch on the automatic U-turn?",
+   "It does not turn at the headland",
+   "Turn around by itself at the end of the field"
+  ],
+  "answer": "The turn needs a boundary and a chosen line. Then touch {app:U-Turn} at the right edge of the map while AutoSteer is on."
+ },
+ "brightness": {
+  "ask": [
+   "The screen is too dark",
+   "Change the brightness",
+   "The display is too bright at night"
+  ],
+  "answer": "Touch the clock at the bottom left: the slider for the brightness is there. By itself by day and night: page {os:m-screen}."
+ },
+ "language": {
+  "ask": [
+   "Change the language",
+   "How do I set another language?",
+   "The time zone is wrong"
+  ],
+  "answer": "On the page {os:m-region} you choose the language and the time zone. The guidance program takes the same language."
+ },
+ "update": {
+  "ask": [
+   "How do I update the program?",
+   "Is there a new version?",
+   "Install the newest software"
+  ],
+  "answer": "On the page {os:m-update} press {os:up-check}. Do it in the evening in the yard, not before work; the version before stays on the machine."
+ },
+ "shut-down": {
+  "ask": [
+   "How do I switch the machine off?",
+   "Shut down the tablet",
+   "Restart the terminal"
+  ],
+  "answer": "Open {os:m-power}, or press the power button of the machine for a moment. A sudden loss of power does the system no harm either."
+ },
+ "phone": {
+  "ask": [
+   "Show the map on my phone",
+   "Watch the guidance on a second tablet",
+   "Connect a phone to the terminal"
+  ],
+  "answer": "Touch the clock at the bottom left, then the button for the phone: the QR codes are there. Read them with the camera of the phone."
+ },
+ "backup": {
+  "ask": [
+   "How do I save everything to a USB stick?",
+   "Make a backup",
+   "Take my settings to a new machine"
+  ],
+  "answer": "Plug in a stick and open {os:m-usb}. The full backup takes along the fields and all settings, but not the WiFi passwords."
+ },
+ "deleted": {
+  "ask": [
+   "I deleted a field by mistake",
+   "Get a deleted field back",
+   "My field has disappeared"
+  ],
+  "answer": "On the page {os:m-fields} open {os:fi-kept}, choose the field and press {os:fi-back}."
+ },
+ "together": {
+  "ask": [
+   "Two tractors on one field",
+   "See the other machine on my map",
+   "Work together with my neighbour's tractor"
+  ],
+  "answer": "Both machines need internet. On the page {os:m-together} switch on {os:to-on}; one shows a code, the other types it. That is needed only once."
+ },
+ "remote": {
+  "ask": [
+   "Can someone help me from far away?",
+   "Remote help",
+   "Let a friend look at my screen"
+  ],
+  "answer": "Stop the machine first. On the page {os:m-service} switch on the remote help: a number and a password appear, tell them to your helper."
+ },
+ "tool-width": {
+  "ask": [
+   "Set the working width",
+   "I hung on another implement",
+   "How do I set up a new tool?"
+  ],
+  "answer": "Touch {app:Vehicle & Tool} on the left of the map, then {app:Configure Tool…}. Set the width and the sections there. Each implement keeps its own values."
+ }
+}
