@@ -123,6 +123,7 @@ def main():
     p.add_argument("--fewer", type=int, help="only so many questions of each language, for a quick try")
     p.add_argument("--prompt", help="JSON {language: words of the subject}, given to the recogniser")
     p.add_argument("--noise", help="a WAV of a real cab, 16 kHz mono 16 bit")
+    p.add_argument("--levels", help="only these noises, such as cab,loud")
     p.add_argument("--name", default="result")
     a = p.parse_args()
     cab, mark = cab_noise(a.noise), "." + a.name if a.noise else ""
@@ -134,6 +135,7 @@ def main():
         hearing = {}
         for f in concurrent.futures.as_completed(made):
             l, todo = made[f], f.result()
+            todo = [t for t in todo if not a.levels or t[1] in a.levels.split(",")]
             hearing[hearers.submit(hear, l, [t[2] for t in todo], prompts.get(l, ""))] = l, todo
         for f in concurrent.futures.as_completed(hearing):
             l, todo = hearing[f]
@@ -145,10 +147,11 @@ def main():
 
 def show(rows, langs):
     t = score.table(rows)
-    print(f"{'':8}" + "".join(f"{n:>16}" for n in ["written", *LEVELS]))
+    levels = [n for n in ["written", *LEVELS] if any(r["noise"] == n for r in rows)]
+    print(f"{'':8}" + "".join(f"{n:>16}" for n in levels))
     for lang in langs:
-        cells = [t[lang, n] for n in ["written", *LEVELS]]
-        print(f"{lang:8}" + "".join(f"{100 * c['three'] / c['of']:.0f} ({100 * c['low']:.0f}..{100 * c['high']:.0f})".rjust(16) for c in cells), "  good" if t[lang, GATE]["good"] else "  NOT good enough")
+        cells = [t[lang, n] for n in levels]
+        print(f"{lang:8}" + "".join(f"{100 * c['three'] / c['of']:.0f} ({100 * c['low']:.0f}..{100 * c['high']:.0f})".rjust(16) for c in cells), "  good" if t.get((lang, GATE), {}).get("good") else "  NOT good enough")
 
 
 if __name__ == "__main__":
