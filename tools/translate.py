@@ -48,7 +48,7 @@ def put(lang, path):
             continue
         text = lines[-1]
         kind, _, key = i.partition(":")
-        source = english[i]["answer"] if entry else texts.read(KNOW / kind / "en.json")[key]
+        source = text if lang == "en" else english[i]["answer"] if entry else texts.read(KNOW / kind / "en.json")[key]
         if set(texts.marks(text)) != set(texts.marks(source)):
             say(f"the names in braces are not those of the English text: {sorted(set(texts.marks(source)) ^ set(texts.marks(text)))}")
         elif (shown := texts.fill(text, own, app)) is None or "{" in shown or "}" in shown:
