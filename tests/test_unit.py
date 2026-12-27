@@ -7,6 +7,7 @@ import math
 import pathlib
 import re
 import sys
+import time
 import unittest
 
 TOP = pathlib.Path(__file__).resolve().parent.parent
@@ -150,6 +151,17 @@ class Search(unittest.TestCase):
         self.assertLess(ix.find("What is the price of wheat in Chicago tomorrow?", least=0)[0][1], 0.2)
         self.assertLessEqual(len(ix.find("the " * 100000 + "field")), 3)
 
+    def test_long_questions_are_quick(self):
+        ix = index("en")
+        start = time.perf_counter()
+        ix.find("why does it not steer " * 5000)
+        self.assertLess(time.perf_counter() - start, 0.5)
+
+    def test_languages_without_capitals_or_with_their_own(self):
+        ix = search.Index({"a": ["IŞIK ÇOK PARLAK"], "b": ["Ekran kapanıyor"], "u": ["یہ خود کیوں نہیں مڑتا"], "g": ["ટ્રેક્ટર સીધું ચાલતું નથી"], "j": ["自動操舵が入らない"]})
+        for text, i in (("ışık çok parlak", "a"), ("isik cok parlak", "a"), ("یہ کیوں نہیں مڑتا", "u"), ("ટ્રેક્ટર ચાલતું નથી", "g"), ("操舵が入りません", "j")):
+            self.assertEqual(ix.find(text)[0][0], i, text)
+
     def test_other_scripts(self):
         ix = search.Index({"steer": ["为什么不转向", "自动转向打不开"], "wifi": ["怎么连接无线网络"], "ta": ["ஏன் திருப்பவில்லை"], "ru": ["Почему не рулит трактор"]})
         for text, i in (("它为什么不自动转向", "steer"), ("连接网络", "wifi"), ("ஏன் திருப்பவில்லை", "ta"), ("не рулит", "ru")):
@@ -193,6 +205,7 @@ class Score(unittest.TestCase):
         rows = [{"lang": "hu", "noise": 8, "id": "a", "found": f} for f in (["a", "b"], ["b", "a"], ["b", "c", "d", "a"], [])]
         t = score.table(rows)[("hu", 8)]
         self.assertEqual((t["of"], t["first"], t["three"], t["good"]), (4, 1, 2, False))
+        self.assertGreater(t["high"] - t["low"], 0.7)       # one question said four times is still one question
 
 
 if __name__ == "__main__":
