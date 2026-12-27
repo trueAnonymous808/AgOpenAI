@@ -63,10 +63,40 @@ The recordings above were WAV files. The panel sends compressed sound (Opus in W
 All seven stay at the bar of 85 or above it, Romanian just so. A few up or down are chance. At 24,000 bits a second Hungarian was clearly worse (78, by the older count), so 32,000 it is; 48,000 was no better.
 
 One thing is counted otherwise than above: "the clock is wrong, where do I change it" was written when only the entry "language" told that. Now there is an entry
-"clock", which tells it too, so it counts as right. For Hungarian that makes 92 of the 85 to 87 before; the others do not change.
+"clock", which tells it too, so it counts as right. For Hungarian that makes 92 out of 87; the others do not change.
 
 One question of each language was also spoken the whole way: a browser with the recording as its microphone, the panel, the service, and the Worker's code with whisper.cpp in
 place of Cloudflare's model (`node tests/panel.mjs --whisper hu`). In all seven the right entry was among the three.
+
+## On the tablet itself
+
+Can the machine hear without internet? The same recordings with Parakeet TDT 0.6B v3 (NVIDIA, CC-BY-4.0), packed to 4 bits: a file of 356 MB, run by a small program of
+whisper.cpp. It knows 24 of the 33 languages, Hungarian among them; not Turkish, Serbian, Norwegian, Japanese, Chinese, Tamil, Gujarati, Urdu and Vietnamese.
+
+| Of 100, among the first three | hu | en | de | pl | ro | uk |
+|---|---|---|---|---|---|---|
+| Quiet | 94 | 94 | 90 | 100 | 90 | 92 |
+| **Cab at work** | **88** | **92** | **92** | **99** | **80** | **93** |
+| Loud old cab | 69 | 87 | 49 | 100 | 49 | 82 |
+| Whisper large-v3-turbo, cab at work | 92 | 94 | 90 | 98 | 85 | 90 |
+
+Five of six reach the bar of 85; Romanian does not. The other 18 languages are not measured.
+
+**Time and memory** on the small cores of an i9-13900H, from the start of the program to the text, at best of two:
+
+| | 4.7 s of speech | 15 s of speech |
+|---|---|---|
+| 4 small cores with AVX2 (the kind that is in an Intel N100) | 1.5 s | 2.5 s |
+| 2 of them | 2.1 s | 4.8 s |
+| 1 of them | 5.6 s | 17 s |
+| 4 without AVX2, as in old Atoms | 6.9 s | 20 s |
+| 2 without AVX2 | 14 s | not measured |
+
+It takes 405 to 477 MB of memory while it runs, and none afterwards. A real tablet has a slower clock than this laptop, so its times are longer; no tablet was
+measured. So: only on a processor with AVX2, and not where memory is short. What it does to the steering beside it is not measured either.
+
+`python trial/tablet.py` with the file `ggml-parakeet-tdt-0.6b-v3-q4_0.bin` from `ggml-org/parakeet-GGUF` at Hugging Face in `trial/work/tablet/`
+(SHA-256 `aa7fe2f5fb47d863ca23e8b1d490632d63a2599f515268b6d6bd656158dad45e`).
 
 ## What it tells
 
