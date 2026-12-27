@@ -23,8 +23,7 @@ except ImportError:
 KNOW = TOP / "knowledge"
 ENTRIES = texts.read(KNOW / "entries.json")
 IDS = [e["id"] for e in ENTRIES]
-DONE = ("en", "hu")       # these have everything; the others have the first questions, for the trial of speech
-LANGS = sorted(p.stem for p in (KNOW / "lang").glob("*.json"))
+LANGS = "bg cs da de en es et fi fr gu hr hu it ja lt lv nl no pl pt pt-BR ro ru sk sl sr sv ta tr uk ur vi zh-Hans".split()
 PAGES = {"program", "ready", "wifi", "mobile", "wired", "screen", "region", "fields", "worklog", "usb", "together", "update", "service", "test", "power"}
 OS_UI = TOP.parent / "AgOpenOS/rootfs/usr/share/aow/ui"
 APP_UI = TOP.parent / "AgOpenWeb/Shared/AgOpenWeb.RemoteServer/wwwroot/i18n"
@@ -40,12 +39,13 @@ class Knowledge(unittest.TestCase):
         self.assertLessEqual({e["page"] for e in ENTRIES}, PAGES)
 
     def test_every_language_has_every_entry(self):
-        self.assertIn("en", LANGS)
+        for folder in ("lang", "why", "panel"):
+            self.assertEqual(sorted(p.stem for p in (KNOW / folder).glob("*.json")), sorted(LANGS), folder)
         for lang in LANGS:
             know = texts.load(KNOW, lang)
-            if lang in DONE:
-                self.assertEqual(list(know), IDS, lang)
-            self.assertLessEqual(set(know), set(IDS), lang)
+            self.assertEqual(list(know), IDS, lang)
+            for folder in ("why", "panel"):
+                self.assertEqual(list(texts.read(KNOW / folder / f"{lang}.json")), list(texts.read(KNOW / folder / "en.json")), (lang, folder))
             for i, e in know.items():
                 self.assertGreaterEqual(len(e["ask"]), 3, (lang, i))
                 self.assertTrue(all(a.strip() == a and 2 < len(a) < 90 for a in e["ask"]), (lang, i))
@@ -61,11 +61,9 @@ class Knowledge(unittest.TestCase):
 
     @unittest.skipUnless(OS_UI.exists() and APP_UI.exists(), "AgOpenOS and AgOpenWeb are not beside this folder")
     def test_names_stand_in_both_programs(self):
-        source = (OS_UI / "i18n.js").read_text(encoding="utf-8")
-        english = {k: k for k in re.findall(r"'([a-z0-9-]+)': ['\"]", source.split("\nen: {", 1)[1])}
         for lang in LANGS:
-            app = texts.read(APP_UI / f"{lang}.json")
-            own = english | (texts.read(OS_UI / f"lang-{lang.lower()}.json") if lang != "en" else {})
+            app = texts.app_names(str(APP_UI), lang)
+            own = texts.os_names(str(OS_UI), lang)
             for i, e in texts.load(KNOW, lang).items():
                 if "answer" in e:
                     self.assertIsNotNone(texts.fill(e["answer"], own, app), (lang, i, texts.marks(e["answer"])))
@@ -75,14 +73,17 @@ class Knowledge(unittest.TestCase):
 
 class Questions(unittest.TestCase):
     def test_all_are_there(self):
-        spoken, typed = (texts.read(TOP / f"trial/{name}.json") for name in ("questions", "questions-all"))
+        spoken, typed, third = (texts.read(TOP / f"trial/{name}.json") for name in ("questions", "questions-all", "questions-third"))
         self.assertEqual({tuple(sorted(asked)) for asked in spoken.values()}, {tuple(sorted(spoken["en"]))})
         self.assertLessEqual(set(spoken["en"]), set(IDS))
-        self.assertEqual({lang: sorted(asked) for lang, asked in typed.items()}, {lang: sorted(IDS) for lang in DONE})
+        self.assertEqual({lang: sorted(asked) for lang, asked in typed.items()}, {lang: sorted(IDS) for lang in ("en", "hu")})
+        self.assertEqual({lang: sorted(asked) for lang, asked in third.items()}, {lang: sorted(IDS[1::3]) for lang in LANGS if lang not in typed})
         plain = lambda q: "".join(c for c in q.casefold() if c.isalnum())
-        for lang, asked in [*spoken.items(), *typed.items()]:
+        for lang, asked in [*spoken.items(), *typed.items(), *third.items()]:
             know = {plain(a) for e in texts.load(KNOW, lang).values() for a in e["ask"]}
-            self.assertFalse(know & {plain(q) for q in asked.values()}, lang)     # else the trial proves nothing
+            same = know & {plain(q) for q in asked.values()}
+            # Two who do not know of each other write a short question the same way now and then; more would prove nothing.
+            self.assertLessEqual(len(same), 2 if asked is third.get(lang) else 0, (lang, same))
 
     def test_every_language_of_the_trial_has_a_voice(self):
         self.assertEqual(set(texts.read(TOP / "trial/questions.json")), set(texts.read(TOP / "trial/downloads.json")["voices"]))
@@ -105,7 +106,7 @@ class Service(unittest.TestCase):
         return serve.answer(self.h, json.dumps(req).encode())
 
     def test_every_answer_can_be_given(self):
-        for lang in DONE:
+        for lang in LANGS:
             all_ = [q["id"] for t in self.ask(do="open", lang=lang)["topics"] for q in t["all"]]
             self.assertEqual(sorted(all_), sorted(IDS), lang)
             for i in all_:
@@ -115,6 +116,9 @@ class Service(unittest.TestCase):
     def test_other_languages_still_get_an_answer(self):
         for lang in ("ja", "ur", "xx", "../../x", "", None, 5, ["hu"]):
             self.assertIn("parts", self.ask(do="answer", lang=lang, id="wifi")["answer"], lang)
+
+    def test_a_region_uses_the_words_of_its_language(self):
+        self.assertIn(texts.app_names(APP_UI, "pt")["Field Tools"], json.dumps(self.ask(do="answer", lang="pt-BR", id="boundary"), ensure_ascii=False))
 
     def test_what_fits_now_comes_first(self):
         first = lambda **state: self.ask(do="open", lang="en", state=state)["now"][0]["id"]
@@ -223,6 +227,14 @@ class Search(unittest.TestCase):
             ix = index(lang)
             missed = [i for i, q in asked.items() if i not in [a for a, _ in ix.find(q)]]
             self.assertLessEqual(len(missed), len(asked) / 10, (lang, missed))
+
+    def test_the_other_languages_find_most_of_theirs(self):
+        found = {}
+        for lang, asked in texts.read(TOP / "trial/questions-third.json").items():
+            ix = index(lang)
+            found[lang] = sum(i in [a for a, _ in ix.find(q)] for i, q in asked.items()) / len(asked)
+        self.assertGreaterEqual(min(found.values()), 0.7, found)
+        self.assertGreaterEqual(sum(found.values()) / len(found), 0.85, found)
 
     def test_long_questions_are_quick(self):
         ix = index("en")

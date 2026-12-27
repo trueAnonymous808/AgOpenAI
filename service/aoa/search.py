@@ -56,7 +56,15 @@ class Index:
                 seen[k].add(i)
         self.most = len(asks) + 1
         self.weight = {k: math.log(self.most / len(ids)) for k, ids in seen.items()}
-        self.rows = [(i, *self._vector(p)) for i, p in rows]
+        self.rows = [i for i, _ in rows]
+        self.ways = collections.Counter(self.rows)
+        # For every piece the ways of asking that have it: only those are looked at.
+        self.where = collections.defaultdict(list)
+        for n, (_, p) in enumerate(rows):
+            v, size = self._vector(p)
+            for k, x in v.items():
+                if x:
+                    self.where[k].append((n, x / size))
 
     def _vector(self, p):
         # A piece that no entry has still counts in the length: a question about something else then fits nothing well.
@@ -66,10 +74,15 @@ class Index:
     def find(self, text, most=3, least=0.08):
         """[(id, how well 0..1)], the best first; [] when nothing fits."""
         q, long = self._vector(pieces(text))
-        ways = collections.defaultdict(list)
-        for i, v, size in self.rows:
-            a, b = (q, v) if len(q) < len(v) else (v, q)
-            ways[i].append(sum(x * b[k] for k, x in a.items() if k in b) / long / size)
+        fits = collections.defaultdict(float)
+        for k, x in q.items():
+            for n, y in self.where.get(k, ()):
+                fits[n] += x * y / long
+        best, all_ = collections.defaultdict(float), collections.defaultdict(float)
+        for n, s in fits.items():
+            i = self.rows[n]
+            best[i] = max(best[i], s)
+            all_[i] += s
         # The best way of asking counts, the others help a little.
-        good = {i: 0.8 * max(s) + 0.2 * sum(s) / len(s) for i, s in ways.items()}
+        good = {i: 0.8 * s + 0.2 * all_[i] / self.ways[i] for i, s in best.items()}
         return [(i, round(s, 4)) for i, s in sorted(good.items(), key=lambda x: (-x[1], x[0])) if s >= least][:most]

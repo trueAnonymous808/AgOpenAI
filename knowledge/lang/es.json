@@ -1,0 +1,1724 @@
+{
+ "no-steer": {
+  "ask": [
+   "¿Por qué no gira solo el volante?",
+   "No entra el autoguiado",
+   "El guiado automático se ha desconectado solo",
+   "Le doy al botón de guiado y el volante ni se mueve",
+   "El piloto automático no engancha",
+   "El autoguiado está muerto, voy con las manos",
+   "¿Por qué no coge el volante?",
+   "La autodirección se me salta cada dos por tres",
+   "No hay manera de que tome la dirección"
+  ],
+  "answer": "Miro lo que mide ahora mismo la máquina."
+ },
+ "no-gps": {
+  "ask": [
+   "No hay GPS",
+   "No encuentra la posición",
+   "¿Dónde está la señal GPS?",
+   "No sabe dónde estoy",
+   "No pilla ningún satélite",
+   "El receptor no recibe nada",
+   "Pone sin fix, el tractor no sale en ningún sitio",
+   "Sin señal del cielo",
+   "¿Se ha muerto la antena GPS?"
+  ],
+  "answer": "Mira que la antena vea el cielo y que su cable esté enchufado. {os:cc-title}, en la página {os:m-wired}, dice qué módulos se oyen."
+ },
+ "no-ntrip": {
+  "ask": [
+   "No hay corrección RTK",
+   "El NTRIP no conecta",
+   "¿Por qué solo tengo float y no fix RTK?",
+   "No entra la señal de corrección",
+   "Se queda en float una eternidad",
+   "No me llegan correcciones de la base",
+   "No llego al caster",
+   "Esta mañana no arranca el RTK",
+   "El NTRIP está en rojo, no llega nada"
+  ],
+  "answer": "La corrección necesita internet: mira primero {os:m-ready}. Luego abre {app:Network IO} a la izquierda del mapa y toca {app:NTRIP}: un título allí dice qué falla."
+ },
+ "modules": {
+  "ask": [
+   "Un módulo no responde",
+   "Los módulos no están en verde",
+   "El módulo de dirección no está conectado",
+   "La caja de dirección no habla con la tablet",
+   "La placa de la cabina está muerta",
+   "No ve la electrónica",
+   "La placa de máquina sale en rojo",
+   "No contesta la centralita",
+   "No encuentra la Teensy"
+  ],
+  "answer": "Mira el cable de corriente y el de red del módulo. En la página {os:m-wired}, en {os:cc-title}, pulsa {os:cc-go}: muestra quién está en el cable y ofrece corregir una dirección mala."
+ },
+ "old-fields": {
+  "ask": [
+   "¿Cómo cargo mis parcelas viejas?",
+   "Copiar parcelas desde una memoria USB",
+   "Traer mis parcelas de AgOpenGPS",
+   "Tengo las parcelas del año pasado en un pincho, mételas",
+   "Importar las parcelas de antes",
+   "Pasar las parcelas de la tablet antigua a esta",
+   "Tengo todas mis fincas en un lápiz, ¿cómo las leo?",
+   "¿Puede leer la carpeta Fields del programa de Windows?",
+   "No quiero volver a medir todas, ya las tengo"
+  ],
+  "answer": "Enchufa la memoria con la carpeta Fields. En la página {os:m-fields} elige {os:fi-stick}, marca las parcelas y pulsa {os:fi-in}."
+ },
+ "wifi": {
+  "ask": [
+   "¿Cómo me conecto al WiFi?",
+   "No hay internet",
+   "Usar los datos del móvil compartidos",
+   "Meter este cacharro en la red de casa",
+   "Unirme a una red inalámbrica",
+   "¿Cómo me conecto a la red?",
+   "Enganchar el equipo al router del cortijo",
+   "¿Dónde meto la contraseña del WiFi?",
+   "Compartir internet desde mi teléfono"
+  ],
+  "answer": "En la página {os:m-wifi} toca tu red y escribe su contraseña. El punto de acceso de un móvil funciona igual."
+ },
+ "line": {
+  "ask": [
+   "¿Cómo hago una línea AB?",
+   "Nueva línea de guiado",
+   "Marcar el punto A y el punto B",
+   "Necesito una recta para guiarme",
+   "Trazar un carril nuevo",
+   "¿Dónde está el botón de A y B?",
+   "¿Cómo empiezo derecha la primera pasada?",
+   "Crear guiado para esta parcela",
+   "Hazme una línea de aquí a la otra punta"
+  ],
+  "answer": "Primero abre una parcela. Luego toca el botón AB de abajo y elige {app:Quick AB Line}: conduce de A a B, o toma la dirección en la que estás."
+ },
+ "boundary": {
+  "ask": [
+   "¿Cómo grabo el lindero?",
+   "Dar la vuelta por el borde de la parcela",
+   "Cargar el lindero de un archivo KML",
+   "Levantar el contorno de mi tierra",
+   "Marcar la linde de la finca",
+   "Medir la parcela rodeándola",
+   "Quiero dibujar el perímetro",
+   "¿Cómo le digo dónde termina mi campo?",
+   "Grabar el borde exterior"
+  ],
+  "answer": "Con la parcela abierta, toca {app:Field Tools} a la izquierda y elige {app:Boundary}. Puedes rodearla conduciendo, dibujarla en el mapa o traer un archivo KML."
+ },
+ "sections": {
+  "ask": [
+   "Las secciones no cortan",
+   "El control de secciones no funciona",
+   "Echa dos veces en el mismo sitio",
+   "Las boquillas no cierran donde ya he pasado",
+   "La barra se queda abierta todo el rato",
+   "Doble dosis en lo ya trabajado",
+   "El pulverizador no corta solo",
+   "La sembradora sigue sembrando encima de lo hecho",
+   "El corte automático no hace nada"
+  ],
+  "answer": "Mira el borde derecho del mapa: tiene que estar {app:Auto sections}, no {app:Manual sections}. También hay que oír el módulo de máquina: míralo en {os:m-ready}."
+ },
+ "u-turn": {
+  "ask": [
+   "¿Cómo activo el giro automático en cabecera?",
+   "No da la vuelta en el cabecero",
+   "Que gire solo al final de la parcela",
+   "Quiero que vire solo al acabar la pasada",
+   "Activar la maniobra de cabecera",
+   "Que haga él la vuelta",
+   "El tractor sigue recto en vez de volverse",
+   "Encender el auto giro",
+   "Que entre solo en la siguiente pasada"
+  ],
+  "answer": "El giro necesita un lindero y una línea elegida. Luego toca {app:U-Turn} en el borde derecho del mapa con el autoguiado puesto."
+ },
+ "brightness": {
+  "ask": [
+   "La pantalla está muy oscura",
+   "Cambiar el brillo",
+   "La pantalla brilla demasiado de noche",
+   "Con el sol casi no veo la pantalla",
+   "Bajar la luz de la pantalla",
+   "Me deslumbra en la cabina, atenúala",
+   "Poner la pantalla más clara",
+   "El monitor se ve muy apagado",
+   "¿Dónde está la barra de la luz?"
+  ],
+  "answer": "Toca el reloj abajo a la izquierda: ahí está el control del brillo. Para que cambie solo de día y de noche: página {os:m-screen}."
+ },
+ "language": {
+  "ask": [
+   "Cambiar el idioma",
+   "¿Cómo pongo otro idioma?",
+   "La zona horaria está mal",
+   "Quiero los menús en español",
+   "Me habla en inglés y no lo entiendo",
+   "Pasar a alemán",
+   "Los textos están en una lengua rara",
+   "Estamos en otro país, poner el huso horario",
+   "¿Puede hablar mi idioma?"
+  ],
+  "answer": "En la página {os:m-region} eliges el idioma y la zona horaria. El programa de guiado coge el mismo idioma."
+ },
+ "update": {
+  "ask": [
+   "¿Cómo actualizo el programa?",
+   "¿Hay versión nueva?",
+   "Instalar el software más reciente",
+   "¿Tengo el programa anticuado?",
+   "Bajar la última versión",
+   "Actualizar el sistema",
+   "¿Qué versión tengo?",
+   "¿Hay mejoras nuevas para descargar?",
+   "Poner el equipo al día"
+  ],
+  "answer": "En la página {os:m-update} pulsa {os:up-check}. Hazlo por la tarde en el corral, no antes de trabajar; la versión anterior se queda en el equipo."
+ },
+ "shut-down": {
+  "ask": [
+   "¿Cómo apago la máquina?",
+   "Apagar la tablet",
+   "Reiniciar el terminal",
+   "Desconectar este trasto",
+   "¿Cómo lo apago por la noche?",
+   "Reiniciar",
+   "¿Puedo tirar del cable sin más?",
+   "¿Dónde está el botón de apagado?",
+   "Por hoy vale, ciérralo todo"
+  ],
+  "answer": "Abre {os:m-power}, o pulsa un momento el botón de encendido del equipo. Un corte de corriente de golpe tampoco daña el sistema."
+ },
+ "phone": {
+  "ask": [
+   "Ver el mapa en el móvil",
+   "Seguir el guiado en otra tablet",
+   "Conectar un teléfono al terminal",
+   "¿Puedo ver esta pantalla en mi móvil?",
+   "Duplicar la pantalla en un iPad",
+   "¿Dónde está el código QR?",
+   "Vigilar el tractor desde el smartphone",
+   "Abrir el guiado en el navegador de otro aparato",
+   "Una segunda pantalla para el acompañante"
+  ],
+  "answer": "Toca el reloj abajo a la izquierda y luego {os:ph-title}: lee los códigos QR con la cámara del móvil. Si no hay código, activa allí {os:share}, pero solo en tu propio WiFi."
+ },
+ "backup": {
+  "ask": [
+   "¿Cómo guardo todo en una memoria USB?",
+   "Hacer una copia de seguridad",
+   "Llevar mis ajustes a un equipo nuevo",
+   "Quiero copia de todo por si se rompe",
+   "Guardar el sistema entero",
+   "Recuperar mis datos desde el pincho",
+   "Si se muere la tablet, ¿pierdo mis datos?",
+   "Cambio de terminal, ¿cómo me lo llevo todo?",
+   "Archivar toda la configuración"
+  ],
+  "answer": "Enchufa una memoria y abre {os:m-usb}. La copia completa se lleva las parcelas y todos los ajustes, pero no las contraseñas del WiFi."
+ },
+ "deleted": {
+  "ask": [
+   "He borrado una parcela sin querer",
+   "Recuperar una parcela borrada",
+   "Me ha desaparecido la parcela",
+   "Ay, he eliminado la finca que no era",
+   "Deshacer el borrado de una parcela",
+   "Me falta una parcela en la lista",
+   "¿Hay papelera?",
+   "He tirado una parcela, ¿se puede salvar?",
+   "Rescatar una parcela perdida"
+  ],
+  "answer": "En la página {os:m-fields} abre {os:fi-kept}, elige la parcela y pulsa {os:fi-back}."
+ },
+ "together": {
+  "ask": [
+   "Dos tractores en una parcela",
+   "Ver la otra máquina en mi mapa",
+   "Trabajar junto con el tractor del vecino",
+   "Mi hijo siembra en la misma parcela, enséñame dónde va",
+   "Compartir lo trabajado entre tractores",
+   "Varias máquinas a la vez",
+   "Somos dos conductores, que no nos pisemos",
+   "Enlazar con el otro tractor",
+   "Ver lo que mi compañero ya ha tratado"
+  ],
+  "answer": "Los dos equipos necesitan internet. En la página {os:m-together} activa {os:to-on}; uno muestra un código y el otro lo escribe. Solo hace falta una vez."
+ },
+ "remote": {
+  "ask": [
+   "¿Me puede ayudar alguien a distancia?",
+   "Ayuda remota",
+   "Que un amigo vea mi pantalla",
+   "¿Puede entrar el distribuidor a mirar?",
+   "Que alguien maneje mi pantalla desde la oficina",
+   "Algo como TeamViewer",
+   "Necesito soporte, que entren a mi terminal",
+   "Que me lo arregle un colega por internet",
+   "Dar acceso a un experto a mi tablet"
+  ],
+  "answer": "Primero para la máquina. En la página {os:m-service} activa la ayuda remota: salen un número y una contraseña, díselos a quien te ayude."
+ },
+ "tool-width": {
+  "ask": [
+   "Poner el ancho de trabajo",
+   "¿Cómo doy de alta un implemento nuevo?",
+   "Mi cultivador tiene seis metros, ¿dónde se pone?",
+   "Añadir un apero",
+   "Tengo sembradora nueva, hay que decírselo",
+   "Las pasadas salen mal separadas, la máquina es más ancha",
+   "Meter la medida de la sembradora",
+   "Hoy llevo otra grada detrás"
+  ],
+  "answer": "Toca {app:Vehicle & Tool} a la izquierda del mapa y luego {app:Configure Tool…}. Pon ahí el ancho y las secciones. Cada implemento guarda sus valores."
+ },
+ "weaves": {
+  "ask": [
+   "Va haciendo eses sobre la línea",
+   "El tractor culebrea a izquierda y derecha",
+   "El autoguiado va muy nervioso",
+   "Va en zigzag toda la parcela",
+   "El volante tiembla y da tirones sin parar",
+   "Se menea, las hileras salen como olas",
+   "Corrige de más, va y viene",
+   "La dirección es demasiado brusca",
+   "Va de un lado a otro como un borracho"
+  ],
+  "answer": "En {app:Auto Steer Configuration}, a la izquierda del mapa, pestaña {app:Gain / PWM}, baja {app:Proportional Gain} poco a poco. O activa {app:Automatic tuning} en la pestaña {app:Smart features}: lo hace mientras trabajas."
+ },
+ "slow-steer": {
+  "ask": [
+   "Vuelve a la línea demasiado despacio",
+   "La dirección va floja y con retraso",
+   "Se va y casi no corrige",
+   "Tarda una eternidad en volver al carril",
+   "La dirección es muy perezosa",
+   "Reacciona tarde cuando se desvía",
+   "Muy suave, le falta más nervio",
+   "No tira con fuerza para volver",
+   "Corrección lenta"
+  ],
+  "answer": "En {app:Auto Steer Configuration}, a la izquierda del mapa, pestaña {app:Gain / PWM}, sube {app:Proportional Gain} poco a poco. O activa {app:Automatic tuning} en la pestaña {app:Smart features}: lo hace mientras trabajas."
+ },
+ "beside-line": {
+  "ask": [
+   "Siempre va al lado de la línea",
+   "Mantiene una distancia fija a la línea",
+   "Va diez centímetros a un lado",
+   "Se desvía siempre lo mismo",
+   "Va en paralelo pero no encima de la línea",
+   "Conduce estable, pero un palmo al lado",
+   "Fijo diez centímetros a la izquierda del carril",
+   "Nunca se pone justo sobre la línea",
+   "Error constante hacia un lado al guiar"
+  ],
+  "answer": "Casi siempre está mal el cero de la inclinación o del sensor de dirección. Inclinación: {app:Tools}, {app:Roll Correction}. Sensor, con las ruedas rectas: {app:Auto Steer Configuration}, {app:Steering Sensor}, {app:Zero WAS}."
+ },
+ "auto-tune": {
+  "ask": [
+   "Que ajuste la dirección él solo",
+   "Ajuste automático del autoguiado",
+   "¿Puede aprender a llevar mi tractor?",
+   "¿Puede regular la ganancia él mismo?",
+   "No entiendo estos números, que los busque él",
+   "Dirección que aprende sola",
+   "Encontrar los mejores valores para mi tractor",
+   "Autoajuste",
+   "Que vaya mejor cuanto más trabajo"
+  ],
+  "answer": "En {app:Auto Steer Configuration}, a la izquierda del mapa, abre la pestaña {app:Smart features} y activa {app:Automatic tuning}. Aprende mientras trabajas, a pasitos, y deshace lo que guíe peor."
+ },
+ "steer-wizard": {
+  "ask": [
+   "Configurar el autoguiado por primera vez",
+   "Asistente de dirección",
+   "Calibrar la dirección",
+   "Acabo de montar el kit de dirección, ¿y ahora?",
+   "Guíame para calibrar el volante",
+   "Instalación nueva del piloto automático",
+   "Poner en marcha el guiado paso a paso",
+   "¿Cómo le enseño el giro de tope a tope?",
+   "Puesta a punto inicial de la dirección"
+  ],
+  "answer": "A la izquierda del mapa abre {app:Tools} y luego {app:Steer Wizard}. Te lleva paso a paso, de las medidas al sensor de ángulo de dirección. Hazlo en un terreno abierto y vacío."
+ },
+ "motor-test": {
+  "ask": [
+   "¿Gira el motor de la dirección?",
+   "Probar el motor del volante",
+   "Mover las ruedas desde la pantalla",
+   "¿Está vivo el motor del volante?",
+   "Girar el volante a los lados como prueba",
+   "Conducción libre",
+   "Probar la electroválvula en parado",
+   "No oigo el motor, compruébalo",
+   "¿Puedo mover la dirección con las flechas?"
+  ],
+  "answer": "En {app:Auto Steer Configuration}, a la izquierda del mapa, abre {app:▶ Full} y pulsa {app:Free Drive}: ¡las ruedas se mueven al momento! Tractor parado y nadie cerca. Las flechas las giran. Pulsa otra vez {app:Free Drive} para acabar; cerrar la ventana no basta."
+ },
+ "roll-zero": {
+  "ask": [
+   "Poner a cero la inclinación",
+   "Cree que el tractor está ladeado y está nivelado",
+   "En ladera se va hacia un lado",
+   "La inclinación está mal",
+   "Marca dos grados en un hormigón plano",
+   "Nivelar la IMU",
+   "Calibrar el inclinómetro",
+   "En la cuesta va más abajo de lo que debe",
+   "Dejar el sensor de inclinación en cero"
+  ],
+  "answer": "A la izquierda del mapa abre {app:Tools} y luego {app:Roll Correction}. En terreno llano pulsa {app:Zero Roll}. Es más exacto con {app:Zero by turning round}: mides en el mismo punto en los dos sentidos."
+ },
+ "sensor-zero": {
+  "ask": [
+   "Poner a cero el sensor de ángulo",
+   "Las ruedas están rectas y marca ángulo",
+   "El WAS está descentrado",
+   "El sensor de ángulo mide mal",
+   "Centrar el sensor de las ruedas",
+   "Marca cinco grados yendo totalmente recto",
+   "Calibrar el WAS, posición central",
+   "Se ha movido el potenciómetro del eje",
+   "Decirle que así es recto"
+  ],
+  "answer": "Avanza recto y para. En {app:Auto Steer Configuration}, pestaña {app:Steering Sensor}, pulsa {app:Zero WAS}. {app:Smart WAS}, en {app:▶ Full}, mide el cero mientras trabajas: inícialo ahí y al final pulsa {app:Apply}."
+ },
+ "steer-method": {
+  "ask": [
+   "¿Qué es Stanley y Pure Pursuit?",
+   "¿Qué forma de guiar elijo?",
+   "¿Qué es MPC?",
+   "Diferencia entre Stanley y MPC",
+   "¿Cuál es el mejor algoritmo de dirección?",
+   "Explícame el método híbrido",
+   "¿Qué hace Pure Pursuit?",
+   "Cambiar la forma de seguir el carril",
+   "¿Dejo el método en Automático?"
+  ],
+  "answer": "Son formas de seguir la línea. {app:Automatic} elige solo. Están en {app:Auto Steer Configuration}, a la izquierda del mapa, pestaña {app:Smart features}, en {app:Steering method}. Tras cambiar, ve despacio al principio."
+ },
+ "steer-off": {
+  "ask": [
+   "¿Cómo quito el autoguiado?",
+   "Parar el guiado del volante",
+   "Quiero conducir a mano",
+   "Que suelte el volante",
+   "Quiero tomar yo el mando",
+   "Desconectar el piloto automático",
+   "Devuélveme el control del tractor",
+   "¿Cómo salgo del autoguiado en una emergencia?",
+   "Liberar la dirección"
+  ],
+  "answer": "Toca {app:AutoSteer} en el borde derecho del mapa, o usa el interruptor de la dirección. Con sensor montado, también suelta al girar tú el volante. Pruébalo antes del primer trabajo."
+ },
+ "steer-reverse": {
+  "ask": [
+   "Guiar marcha atrás",
+   "Autoguiado hacia atrás",
+   "Suelta cuando reculo",
+   "Guiado con la reversa metida",
+   "Mantener la línea al recular",
+   "Se desconecta en cuanto meto la marcha atrás",
+   "¿Puede guiar yendo para atrás?",
+   "Reculo al rincón y deja de guiar",
+   "Piloto automático al ir de culo"
+  ],
+  "answer": "En {app:Auto Steer Configuration}, a la izquierda del mapa, pulsa {app:▶ Full}, abre la pestaña {app:Algorithm} y activa {app:Steer in reverse}. Pruébalo despacio, en terreno abierto y vacío."
+ },
+ "steer-speed": {
+  "ask": [
+   "¿A partir de qué velocidad guía?",
+   "Velocidad máxima del autoguiado",
+   "Se desconecta si voy más rápido",
+   "Voy muy despacio y no entra",
+   "Velocidad mínima del piloto automático",
+   "A veinte por hora se corta",
+   "Voy tan lento que no guía",
+   "Subir el límite de velocidad",
+   "¿A cuánto puedo ir con autoguiado?"
+  ],
+  "answer": "En {app:Auto Steer Configuration}, a la izquierda del mapa, pulsa {app:▶ Full} y abre {app:Speed Limits}: ahí están la velocidad mínima y la máxima. Fuera de ellas suelta. No pongas la máxima más alta de lo que pida tu trabajo."
+ },
+ "rtk-bridge": {
+  "ask": [
+   "Aguantar un corte corto de RTK",
+   "Que siga si el RTK se va un momento",
+   "Junto a los árboles se pierde el RTK",
+   "Seguir guiando bajo la arboleda",
+   "La corrección cae unos segundos, que no pare",
+   "Superar cortes breves de señal",
+   "Al lado del monte desaparece el fix",
+   "Mantener la precisión cuando la señal parpadea",
+   "Zona de sombra junto al bosque, ¿puede pasarla?"
+  ],
+  "answer": "En {app:Auto Steer Configuration}, a la izquierda del mapa, pestaña {app:Smart features}, está {app:RTK bridge}: mantiene la posición por sí solo un rato. Ahí pones cuánto tiempo y con qué precisión. De fábrica viene apagado."
+ },
+ "pass-gap": {
+  "ask": [
+   "Queda hueco entre dos pasadas",
+   "Las pasadas se pisan y el ancho está bien",
+   "Un lado sale más ancho que el otro",
+   "Quedan tiras sin hacer entre pasadas",
+   "A la ida y a la vuelta la separación es distinta",
+   "Una junta sí y otra no salen mal",
+   "No me casan las pasadas",
+   "Estrecho por un lado, ancho por el otro",
+   "Medir la junta entre pasadas vecinas"
+  ],
+  "answer": "Usa {app:Track gap wizard}, en {app:Tools}, a la izquierda del mapa. Recorres la misma línea ida y vuelta con autoguiado y mides a cuánto quedas de tu marca. Luego corrige el desfase lateral de la antena."
+ },
+ "implement-line": {
+  "ask": [
+   "El apero arrastrado se come la curva",
+   "El apero no sigue la línea",
+   "El apero se cae hacia abajo en la ladera",
+   "El remolque se mete por dentro en las curvas",
+   "El tractor va bien pero la sembradora se va",
+   "En la cuesta la plantadora deriva",
+   "Que la máquina remolcada vaya por el carril",
+   "El arado se sale del surco",
+   "Guiar por el apero, no por el tractor"
+  ],
+  "answer": "Con apero arrastrado: {app:Auto Steer Configuration}, pestaña {app:Smart features}, activa {app:Trailed implement on the line}. El tractor conduce para que el apero vaya por la línea. Debajo pones cuánto resbala en ladera."
+ },
+ "learn-field": {
+  "ask": [
+   "Se sale siempre en el mismo sitio",
+   "Que recuerde la caída de la parcela",
+   "Aprender los puntos malos de la finca",
+   "Otra vez ahí, siempre patina en ese punto",
+   "Ya debería saber dónde tira el terreno",
+   "Memorizar los blandones",
+   "Mejorar con cada pasada por esta tierra",
+   "Hay un hoyo donde se desvía en cada vuelta",
+   "Que se acuerde de dónde falló"
+  ],
+  "answer": "En {app:Auto Steer Configuration}, a la izquierda del mapa, pestaña {app:Smart features}, activa {app:Learn the field}. Recuerda dónde se salió de la línea y en la próxima pasada lo compensa a tiempo. Solo aprende con RTK."
+ },
+ "grey-buttons": {
+  "ask": [
+   "Los botones están en gris",
+   "No puedo pulsar nada en el mapa",
+   "Esta pantalla solo mira",
+   "El menú está apagado, no se puede tocar",
+   "El mando lo tiene otro",
+   "Quiero manejarlo desde esta pantalla",
+   "Modo de solo ver",
+   "No me deja tocar ningún icono",
+   "Quitarle el mando a la otra pantalla"
+  ],
+  "answer": "Otra pantalla tiene el control: solo una puede mandar en la máquina. Toca el primer símbolo de arriba del mapa y elige {app:Full access}. Luego toca {app:Allow} en la pantalla que tiene el control."
+ },
+ "fix-kinds": {
+  "ask": [
+   "¿Qué significan RTK fix y float?",
+   "¿Qué precisión tiene la posición?",
+   "¿Qué quiere decir single?",
+   "Fix, float, DGPS, ¿qué es todo eso?",
+   "¿Vale float para sembrar?",
+   "¿Cuántos centímetros me desvío?",
+   "Explícame los niveles de precisión",
+   "¿En qué se diferencian fix y float?",
+   "¿Qué exactitud tengo ahora?"
+  ],
+  "answer": "RTK fix es exacto a unos dos centímetros. Float aún está ajustando: algunos decímetros. Sin corrección falla un metro o más. El símbolo de arriba del mapa dice cuál tienes."
+ },
+ "ntrip-setup": {
+  "ask": [
+   "Meter los datos NTRIP",
+   "Configurar el servicio de corrección",
+   "¿Dónde pongo el caster y el punto de montaje?",
+   "He contratado RTK, ¿dónde lo meto?",
+   "Añadir una estación base",
+   "Crear un perfil NTRIP",
+   "¿Qué mountpoint me conviene?",
+   "Dirección y puerto del servidor de correcciones",
+   "El vecino me ha pasado los datos de su base, ¿dónde van?"
+  ],
+  "answer": "A la izquierda del mapa abre {app:Network IO}, luego {app:NTRIP} y {app:NTRIP Profiles}. Crea uno con la dirección, usuario y contraseña de tu servicio. {app:Find mount points} muestra lo que puedes elegir."
+ },
+ "ntrip-login": {
+  "ask": [
+   "NTRIP dice contraseña incorrecta",
+   "El servicio de corrección rechaza el acceso",
+   "Acceso denegado al caster",
+   "Usuario o contraseña no aceptados",
+   "Error 401 no autorizado",
+   "No traga mi cuenta RTK",
+   "No reconoce el punto de montaje",
+   "Tengo la cuota pagada y no me deja entrar",
+   "Revisar mi usuario de correcciones"
+  ],
+  "answer": "El usuario, la contraseña o el punto de montaje están mal. Corrígelo en el perfil: {app:Network IO} a la izquierda del mapa, {app:NTRIP}, {app:NTRIP Profiles}. {app:Test Connection} dice al momento si está bien."
+ },
+ "ntrip-second": {
+  "ask": [
+   "Un segundo servicio de corrección",
+   "¿Y si falla mi servicio NTRIP?",
+   "Reserva para la corrección",
+   "Cambiar a otra base cuando esta se caiga",
+   "Caster de repuesto",
+   "Tengo dos suscripciones RTK, ¿uso las dos?",
+   "El proveedor se cayó, quiero uno de reserva",
+   "Pasar a la base suplente",
+   "Si muere la primera, coger la otra"
+  ],
+  "answer": "En el perfil de {app:NTRIP Profiles} puedes meter un segundo servicio. El cambio se hace a mano, o solo cuando falla el primero. Vuelve al primero únicamente cuando tú quieras."
+ },
+ "map-shifted": {
+  "ask": [
+   "Las líneas viejas están corridas",
+   "El mapa está desplazado unos centímetros",
+   "El lindero no está donde ayer",
+   "Todo queda un poco más allá que el año pasado",
+   "Los carriles de ayer no coinciden hoy",
+   "Se me ha movido lo trabajado y la linde",
+   "La parcela entera ha saltado de lado",
+   "Hay deriva, tengo que corregir la posición",
+   "Cuadrar la parcela con el borde real"
+  ],
+  "answer": "A la izquierda del mapa abre {app:Field Tools} y luego {app:Offset Fix}: mueves todo de centímetro en centímetro. Mira antes si usas el mismo servicio de corrección que cuando hiciste la parcela."
+ },
+ "wrong-heading": {
+  "ask": [
+   "El tractor del mapa mira al revés",
+   "La flecha da vueltas estando parado",
+   "El rumbo está mal",
+   "El tractorcito apunta hacia atrás",
+   "Gira en el mapa cuando me paro",
+   "Cree que voy marcha atrás",
+   "Sale al revés, norte por sur",
+   "La brújula salta de un lado a otro",
+   "El icono va de lado y yo voy recto"
+  ],
+  "answer": "Con una antena, la dirección solo se sabe tras unos metros de marcha. Con dos antenas mira el desfase de rumbo: {app:Vehicle & Tool} a la izquierda, {app:Configure Vehicle…}, página GPS."
+ },
+ "rtk-off-time": {
+  "ask": [
+   "El autoguiado se quita al perder RTK",
+   "¿Cuánto tiempo guía sin RTK?",
+   "Alarma cuando se vaya el RTK",
+   "Segundos hasta que suelta sin fix",
+   "Sin fix no guía, ¿se puede cambiar?",
+   "Avísame cuando caiga el fix",
+   "Cortar el piloto si se pierde precisión",
+   "No debería guiar en float",
+   "Un pitido al perder la corrección"
+  ],
+  "answer": "Se pone en {app:Vehicle & Tool}, a la izquierda del mapa, {app:Configure Vehicle…}, página GPS: a los cuántos segundos sin RTK se quita el autoguiado y si suena una alarma."
+ },
+ "simulator": {
+  "ask": [
+   "Quitar el simulador",
+   "El tractor anda solo por el mapa",
+   "Practicar sin tractor",
+   "Se mueve aunque estoy aparcado",
+   "Modo demostración",
+   "Estoy en la cocina y quiero probarlo",
+   "Jugar con el programa en casa",
+   "Un tractor de mentira dando vueltas en la pantalla",
+   "Encender el simulador"
+  ],
+  "answer": "Toca {app:SIM} en la barra del simulador: así se enciende y se apaga. La barra se muestra u oculta con {app:Simulator} en el menú de arriba a la izquierda del mapa. Mientras está puesto, el mapa no enseña el tractor real."
+ },
+ "satellites": {
+  "ask": [
+   "¿Cuántos satélites hay?",
+   "¿Dónde veo los datos del GPS?",
+   "Edad de la corrección",
+   "Enséñame el HDOP",
+   "Número de satélites a la vista",
+   "¿Está fresca la corrección?",
+   "Detalles de la recepción",
+   "Calidad de señal del receptor",
+   "Altitud y coordenadas de aquí"
+  ],
+  "answer": "Toca el símbolo del GPS arriba del mapa: ahí están los satélites, la precisión y la edad de la corrección. Una edad de más de unos diez segundos indica que la corrección no llega."
+ },
+ "antenna": {
+  "ask": [
+   "Poner la posición de la antena",
+   "Altura de la antena",
+   "He movido la antena GPS",
+   "Han cambiado de sitio la seta del techo",
+   "¿A qué altura está el receptor?",
+   "La antena no está en el centro de la cabina",
+   "Distancia de la antena al eje trasero",
+   "Ahora llevo la antena en el capó",
+   "Meter el desfase de la antena"
+  ],
+  "answer": "A la izquierda del mapa: {app:Vehicle & Tool}, {app:Configure Vehicle…}, página {app:Antenna}. Mide la altura al suelo y la distancia al eje trasero y al centro. Una altura mal puesta da errores en ladera."
+ },
+ "curve": {
+  "ask": [
+   "Grabar una línea curva",
+   "Guiado siguiendo una curva",
+   "Seguir una curva en vez de una recta",
+   "Mi parcela tiene forma de plátano",
+   "Hileras torcidas, no rectas",
+   "Ir a lo largo del arroyo que serpentea",
+   "Guardar un carril curvado",
+   "La linde del camino no es recta, quiero copiar su forma",
+   "¿Cómo grabo una curva?"
+  ],
+  "answer": "Toca el botón AB abajo del mapa y elige {app:Quick AB Line}, y ahí {app:Curve}. Recorre la curva de principio a fin y termínala."
+ },
+ "choose-line": {
+  "ask": [
+   "Elegir otra línea",
+   "Volver a usar una línea guardada",
+   "¿Qué línea AB está activa?",
+   "Tengo tres líneas aquí, coge la segunda",
+   "Sacar de la lista el carril del año pasado",
+   "El siguiente carril, por favor",
+   "Sigue la línea que no es",
+   "¿Dónde están mis carriles guardados?",
+   "Cambiar a la línea de la otra dirección"
+  ],
+  "answer": "Toca el botón AB abajo del mapa y abre la lista de carriles: toca el que quieras. {app:Next track}, en el borde derecho, pasa al siguiente."
+ },
+ "delete-line": {
+  "ask": [
+   "Borrar una línea AB",
+   "Cambiar el nombre a una línea de guiado",
+   "Quitar líneas viejas",
+   "Demasiados carriles, elimina algunos",
+   "Ponerle nombre a la línea",
+   "Tirar un carril de guiado",
+   "Suprimir esta curva",
+   "Ordenar la lista de carriles",
+   "La línea tiene un nombre absurdo, cámbialo"
+  ],
+  "answer": "Toca el botón AB abajo del mapa y abre la lista de carriles. Elige la línea: ahí puedes cambiarle el nombre o borrarla. Una línea borrada no vuelve."
+ },
+ "nudge": {
+  "ask": [
+   "Mover un poco la línea",
+   "Desplazar la línea AB de lado",
+   "Que la línea pase por el tractor",
+   "Empujar el carril cinco centímetros a la derecha",
+   "La línea queda algo al lado de mis rodadas viejas",
+   "Tráeme la línea aquí",
+   "Ajustar al tractor",
+   "Corregir el carril con las flechas",
+   "Correrla como un palmo"
+  ],
+  "answer": "Toca el botón AB abajo del mapa: con las flechas de ahí mueves la línea de lado. {app:Snap line to pivot} la trae a donde está el tractor."
+ },
+ "auto-track": {
+  "ask": [
+   "Que elija sola la línea más cercana",
+   "Cambiar de línea automáticamente",
+   "Que encuentre la línea en la que estoy",
+   "Coger el carril que quede más cerca",
+   "No quiero elegir la línea cada vez",
+   "Que salte al carril bueno al entrar girando",
+   "Carril automático",
+   "Detectar en qué pasada estoy",
+   "Cambio inteligente entre mis carriles"
+  ],
+  "answer": "Toca {app:Auto track} en el borde derecho del mapa: coge sola la línea más cercana. El botón solo sale con dos líneas o más, una elegida y {app:Contour} apagado."
+ },
+ "contour": {
+  "ask": [
+   "Seguir el borde de lo ya hecho",
+   "Ir pegado a mi última pasada",
+   "Guiado por contorno",
+   "Sin línea, solo ir junto a lo trabajado",
+   "Copiar la forma de la vuelta anterior",
+   "Arrimarme al borde de lo labrado",
+   "Trabajar en redondo siguiéndome a mí mismo",
+   "La parcela es muy irregular, seguir mi propio rastro",
+   "Ir al lado de la franja sembrada"
+  ],
+  "answer": "Toca {app:Contour} en el borde derecho del mapa. Sigue el borde de lo que has trabajado, sin línea AB. Va bien en parcelas de bordes torcidos."
+ },
+ "headland": {
+  "ask": [
+   "Hacer un cabecero",
+   "Poner el ancho de la cabecera",
+   "Dejar sitio para girar en las puntas",
+   "Marcar la zona de maniobra",
+   "Dos anchos de pulverizador en cada extremo",
+   "¿Dónde creo las franjas de los extremos?",
+   "Quiero una vuelta exterior de 24 metros",
+   "Cabecera solo en los lados cortos",
+   "Definir la zona donde doy la vuelta"
+  ],
+  "answer": "Antes la parcela necesita lindero. A la izquierda del mapa abre {app:Field Tools}, {app:Field Builder}, página {app:Headland}, y añade uno: alrededor de toda la parcela o solo en las puntas."
+ },
+ "headland-sections": {
+  "ask": [
+   "Secciones cerradas en el cabecero",
+   "Echa producto mientras giro",
+   "Trabajar la cabecera al final",
+   "Cortar la barra en las puntas",
+   "Que no siembre aún en la franja de giro",
+   "Que siga cerrado hasta salir de la cabecera",
+   "Las boquillas siguen abiertas en los extremos",
+   "Las vueltas de fuera las hago al final, déjalas sin tratar",
+   "Permitir o prohibir secciones en la cabecera"
+  ],
+  "answer": "{app:Section control in headland}, abajo del mapa, decide si las secciones pueden trabajar ahí. El cabecero tiene que estar hecho y activado."
+ },
+ "flag": {
+  "ask": [
+   "Marcar una piedra en el mapa",
+   "Poner una bandera",
+   "Recordar un punto malo de la parcela",
+   "Aquí hay un pedrusco, apúntalo",
+   "Clavar una chincheta en este sitio",
+   "Un encharcamiento, quiero volver a encontrarlo",
+   "Señalar los cardos",
+   "Soltar un marcador",
+   "Guardar esta posición como punto"
+  ],
+  "answer": "Toca la bandera de abajo del mapa y elige {app:Place Flag Here}, o {app:Place Flag on Map} para otro sitio. {app:Flag List} las muestra todas y ahí se borran."
+ },
+ "tramlines": {
+  "ask": [
+   "Hacer rodadas para tratamientos",
+   "Preparar carriles para el pulverizador",
+   "Dejar calles sin sembrar para las ruedas",
+   "Pasillos para tratar más adelante",
+   "Cerrar dos surcos donde van las ruedas",
+   "Una calle cada cuatro pasadas",
+   "¿Por dónde irán las ruedas del pulverizador?",
+   "Planificar las calles en el trigo",
+   "Calles de tratamiento a 24 metros"
+  ],
+  "answer": "Antes hace falta una línea. A la izquierda del mapa abre {app:Field Tools}, {app:Field Builder}, página {app:Tram}. Ahí pones el ancho del pulverizador y cuántas pasadas."
+ },
+ "no-turn": {
+  "ask": [
+   "No hace el giro en cabecera",
+   "Dice que no hay sitio para girar",
+   "Rechaza el giro en U",
+   "Se queja de que falta espacio al final",
+   "¿Por qué no quiere dar la vuelta aquí?",
+   "La flecha de giro se queda en rojo",
+   "No dibuja la vuelta automática en esta punta",
+   "No gira en el rincón de la parcela",
+   "Giro imposible, ¿y ahora qué?"
+  ],
+  "answer": "Tienen que caber en esta punta la siguiente pasada y el giro. En {app:Vehicle & Tool}, {app:Configure Tool…}, página {app:U-Turn}, menos radio o menos distancia al lindero dan más sitio. Si no cabe, gira a mano."
+ },
+ "turn-size": {
+  "ask": [
+   "Hacer la vuelta más amplia",
+   "Poner el radio de giro",
+   "El giro es muy cerrado para mi apero",
+   "La lanza toca la rueda al girar",
+   "Círculo más grande al final de la pasada",
+   "Gira demasiado brusco",
+   "¿A qué distancia del borde empieza a girar?",
+   "Mi tractor no gira tan cerrado",
+   "Un giro más suave, por favor"
+  ],
+  "answer": "A la izquierda del mapa abre {app:Vehicle & Tool}, {app:Configure Tool…}, página {app:U-Turn}. Ahí están el radio, la distancia al lindero y el tramo recto tras el giro."
+ },
+ "skip-rows": {
+  "ask": [
+   "Saltar pasadas al girar",
+   "Girar de dos en dos",
+   "Dejar una pasada en medio",
+   "Saltarme dos calles para girar más holgado",
+   "Pasar por encima de la pasada de al lado",
+   "Una sí y una no, luego relleno",
+   "Contador de saltos",
+   "No puedo entrar en la contigua, ir una más allá",
+   "Pasadas alternas"
+  ],
+  "answer": "Con una línea elegida, un botón de abajo del mapa dice cuántas pasadas salta. El de al lado cambia el orden: normal, alterno o saltando lo ya trabajado. El normal no vuelve a por las saltadas."
+ },
+ "turn-by-hand": {
+  "ask": [
+   "Gira ya a la izquierda",
+   "Giro en U con un botón",
+   "Lanzar la vuelta yo mismo",
+   "Vira a la derecha aquí mismo",
+   "Quiero decir yo cuándo gira",
+   "Girar antes del final, hay un bache con agua",
+   "La flecha amarilla para girar",
+   "Hacer un giro manual",
+   "Dar media vuelta ya"
+  ],
+  "answer": "Con el autoguiado puesto, toca la flecha amarilla izquierda o derecha del mapa: el tractor gira al momento, así que mira antes alrededor. Si no están las flechas, activa {app:U-Turn} en {app:Screen & Alerts}, en {app:Buttons & Sounds}."
+ },
+ "recorded-path": {
+  "ask": [
+   "Grabar mi recorrido y repetirlo",
+   "Volver a hacer el mismo trayecto",
+   "Grabar un camino",
+   "Enseñarle una ruta y que la repita",
+   "El mismo paso hasta el silo cada vez",
+   "Reproducir lo que he conducido",
+   "Guardar el paso que hice por los frutales",
+   "Memorizar este viaje",
+   "Ir exactamente por donde fui antes"
+  ],
+  "answer": "Con la parcela abierta: {app:Field Tools}, {app:Recorded Path}, conduce mientras graba y guarda. Luego elígelo en {app:Playback}, inícialo y activa el autoguiado. El tractor va solo hasta el recorrido: vigila el camino."
+ },
+ "obstacle": {
+  "ask": [
+   "Hay un poste en la parcela",
+   "Dibujar una isla dentro de la finca",
+   "Que no abran las secciones junto a una charca",
+   "Torre eléctrica en el medio",
+   "Hay un grupo de árboles dentro",
+   "Recortar un hueco en la parcela",
+   "Un pozo que tengo que rodear",
+   "Lindero interior",
+   "No tratar encima del humedal del centro"
+  ],
+  "answer": "Con lindero hecho, abre {app:Field Tools} a la izquierda del mapa y luego {app:Boundary}. Rodea el obstáculo o dibújalo. Dentro, las secciones se cierran. Esquivarlo es cosa tuya."
+ },
+ "pivot-field": {
+  "ask": [
+   "Guiado en círculo",
+   "Parcela con pivote de riego",
+   "Líneas alrededor del centro de un círculo",
+   "Finca redonda con aspersor central",
+   "Carriles circulares",
+   "Regamos con pívot",
+   "Dar vueltas alrededor de un centro",
+   "Anillos en vez de hileras rectas",
+   "El brazo de riego deja surcos, seguirlos"
+  ],
+  "answer": "Toca el botón AB abajo del mapa y luego {app:Quick AB Line}. En {app:Water Pivot} recorres un trozo del círculo o escribes la posición de su centro."
+ },
+ "easy-drive": {
+  "ask": [
+   "Conducir recto sin crear parcela",
+   "Un guiado rápido solo para hoy",
+   "Empezar ya, sin guardar",
+   "Solo quiero una línea y nada más",
+   "Echo una mano al vecino, no hace falta guardar",
+   "Saltarme toda la preparación y salir",
+   "Solo la barra de luces media hora",
+   "Trabajo suelto sin nombre",
+   "Modo sencillo, pongo el ancho y tira"
+  ],
+  "answer": "Primero cierra la parcela abierta. A la izquierda del mapa abre {app:Field Operations} y luego {app:Easy Drive}. Escribe el ancho de trabajo y adelante. Al cerrar no se guarda nada."
+ },
+ "line-from-edge": {
+  "ask": [
+   "Una línea paralela a la linde",
+   "Sacar la línea AB del lindero",
+   "Paralela al lado más largo",
+   "Hileras siguiendo el seto largo",
+   "Usar el borde como guía",
+   "Coger la dirección del lado de la finca",
+   "Carril junto a la valla, hecho desde el contorno",
+   "Línea de guiado para cada lado",
+   "Seguir la forma del perímetro"
+  ],
+  "answer": "Toca el botón AB abajo del mapa y luego {app:Quick AB Line}. En {app:From Field Boundary} hace una línea del borde más largo o de todos, o una curva a lo largo del lindero."
+ },
+ "clear-coverage": {
+  "ask": [
+   "Borrar lo pintado",
+   "Empezar la parcela otra vez de cero",
+   "Eliminar la cobertura",
+   "Quitar el color verde",
+   "Sale todo como hecho y quiero repetirlo",
+   "Segundo tratamiento, el mapa tiene que estar limpio",
+   "Reiniciar el área trabajada",
+   "Limpiar la pintura de la parcela",
+   "Olvidar por dónde he pasado aquí"
+  ],
+  "answer": "A la izquierda del mapa abre {app:Field Tools} y luego {app:Delete Applied Area}. No se puede deshacer. Para una labor nueva es mejor empezar otro trabajo: así el anterior se conserva."
+ },
+ "overlap": {
+  "ask": [
+   "Poner el solape",
+   "Que las pasadas se pisen diez centímetros",
+   "Dejar hueco entre pasadas a propósito",
+   "Quiero que monte un poco una sobre otra",
+   "Meterme cinco centímetros en la pasada anterior",
+   "Margen de seguridad para no dejar nada",
+   "Pasadas un pelín más juntas",
+   "¿Cuánto piso la franja de al lado?",
+   "Separación menor que el ancho de la máquina"
+  ],
+  "answer": "A la izquierda del mapa abre {app:Vehicle & Tool}, {app:Configure Tool…}, página {app:Tool}, ahí {app:Offset}. En {app:Overlap / gap} escribes cuánto, y si es solape o hueco."
+ },
+ "section-timing": {
+  "ask": [
+   "Las secciones cambian tarde",
+   "Abre las boquillas demasiado pronto",
+   "Queda sin hacer una franja junto a la cabecera",
+   "La barra corta cuando ya he pasado el borde",
+   "La siembra empieza un metro tarde",
+   "Retardo de las válvulas",
+   "Ajustar la anticipación",
+   "Abre cuando ya estoy en el cultivo",
+   "Tiempos de arranque y parada de la sembradora"
+  ],
+  "answer": "A la izquierda del mapa abre {app:Vehicle & Tool}, {app:Configure Tool…}, página {app:Tool}, ahí {app:Timing}. Más {app:Look ahead on (s)} abre antes; más {app:Look ahead off (s)} cierra antes."
+ },
+ "section-setup": {
+  "ask": [
+   "¿Cuántas secciones tiene mi pulverizador?",
+   "Poner el ancho de cada sección",
+   "Dividir la barra en tramos",
+   "Mi barra tiene siete partes de tres metros",
+   "Número de secciones",
+   "Repartir el pulverizador en tramos",
+   "Las partes de fuera son más estrechas que las del centro",
+   "Sembradora de ocho surcos, cada uno por su lado",
+   "¿Cómo añado más secciones?"
+  ],
+  "answer": "A la izquierda del mapa abre {app:Vehicle & Tool}, {app:Configure Tool…}, página {app:Tool}, ahí {app:Sections}. Pon cuántas hay y el ancho de cada una. La suma es el ancho de trabajo."
+ },
+ "one-section": {
+  "ask": [
+   "Cerrar una sección a mano",
+   "Cerrar solo el lado izquierdo de la barra",
+   "Manejar las secciones a mano",
+   "Cortar el último tramo junto a la acequia",
+   "Dejar apagada el ala derecha",
+   "Quiero abrir y cerrar tramos con el dedo",
+   "Modo manual de la barra",
+   "Apagar medio pulverizador",
+   "Una parte tiene que quedarse cerrada"
+  ],
+  "answer": "Toca el botón de la sección en la fila de abajo del mapa: cambia entre apagada, automática y encendida. {app:Manual sections}, en el borde derecho, las pasa todas a mano."
+ },
+ "area-done": {
+  "ask": [
+   "¿Cuántas hectáreas llevo?",
+   "¿Cuánto queda de la parcela?",
+   "¿A qué hora acabaré?",
+   "¿Qué superficie llevo hasta ahora?",
+   "¿Cuánto falta por hacer?",
+   "Tiempo que me queda aquí",
+   "¿Merece la pena empezar el resto hoy?",
+   "Porcentaje terminado",
+   "Ver el área trabajada"
+  ],
+  "answer": "Toca la línea de números de arriba del mapa: ahí salen la superficie hecha y la que falta, el solape y el tiempo restante. Para días pasados está la página {os:m-worklog}."
+ },
+ "hydraulic": {
+  "ask": [
+   "Levantar el apero en la cabecera",
+   "Elevador automático",
+   "El apero no se levanta solo",
+   "Que suba el arado al final de la pasada",
+   "Tripuntal arriba y abajo en automático",
+   "Que lo baje al volver a entrar",
+   "El elevador no reacciona",
+   "Que levante el cultivador antes de girar",
+   "Ajustar los tiempos de elevación"
+  ],
+  "answer": "Necesita el módulo de máquina y un cabecero activado. La elevación está en {app:Vehicle & Tool}, {app:Configure Tool…}, página {app:Machine}, con sus tiempos. El apero se mueve solo al avanzar: pruébalo sin nadie cerca."
+ },
+ "isobus": {
+  "ask": [
+   "Conectar un apero ISOBUS",
+   "Task controller por ISOBUS",
+   "No ve el apero en el bus CAN",
+   "Manejar el pulverizador por el enchufe redondo verde",
+   "La empacadora tiene ISOBUS, ¿funciona aquí?",
+   "Enchufar el adaptador CAN",
+   "Terminal universal, TC, secciones por CAN",
+   "Enchufo la abonadora y no aparece",
+   "Arrancar el ISOBUS"
+  ],
+  "answer": "Enchufa el adaptador CAN. Luego, a la izquierda del mapa, abre {app:Network IO}, {app:ISOBUS}, elige el adaptador y pulsa iniciar. La página {os:m-test} dice si se ha encontrado el adaptador y si alguien contesta."
+ },
+ "hard-edge": {
+  "ask": [
+   "El apero se sale por la valla al girar",
+   "Que el apero no salga de la parcela",
+   "Hay una zanja en el borde",
+   "La barra da en los árboles al dar la vuelta",
+   "Que la sembradora no asome fuera de la linde",
+   "Hay un muro, que no lo roce la cola",
+   "La parte de atrás se mete en lo del vecino",
+   "Lindero duro",
+   "Nada puede pasar del borde"
+  ],
+  "answer": "A la izquierda del mapa abre {app:Field Tools}, {app:Boundary}, y marca el lindero como duro: así el apero se queda dentro al girar. Con un apero ancho habrá menos giros automáticos."
+ },
+ "aerial": {
+  "ask": [
+   "Poner la foto de satélite",
+   "No sale imagen aérea en el mapa",
+   "Foto desde arriba debajo de la parcela",
+   "Quiero ver árboles y caminos como en Google Maps",
+   "Foto de fondo",
+   "Imágenes de Bing bajo mis líneas",
+   "El mapa es solo cuadrícula, enseña el terreno",
+   "Activar las imágenes",
+   "Ortofoto de mi finca"
+  ],
+  "answer": "Toca el dibujo de pantalla a la izquierda del mapa, luego {app:Screen & Alerts}, y activa {app:Aerial Imagery}. La primera vez necesita internet y una parcela con lindero. Después queda guardada en el equipo."
+ },
+ "new-field": {
+  "ask": [
+   "Crear una parcela nueva",
+   "Empezar en una parcela por primera vez",
+   "Dar de alta una parcela aquí",
+   "He arrendado una tierra, métela en el programa",
+   "Añadir una finca",
+   "Esta tierra aún no está en la lista",
+   "Primera vez aquí, ¿cómo empiezo?",
+   "Ponerle nombre a este terreno y arrancar",
+   "Registrar otro recinto"
+  ],
+  "answer": "Colócate en la parcela. A la izquierda del mapa abre {app:Field Operations}, luego {app:New Field}, y escribe un nombre. Después graba el lindero y haz una línea."
+ },
+ "open-field": {
+  "ask": [
+   "Abrir una parcela",
+   "Ponerme a trabajar en una parcela guardada",
+   "¿Dónde están mis parcelas?",
+   "Cargar la finca grande del río",
+   "Elegir una parcela de la lista",
+   "Vuelvo a una tierra que ya medí",
+   "Empezar un trabajo",
+   "Enseñar la lista de mis fincas",
+   "¿En qué parcela estoy? Ábrela"
+  ],
+  "answer": "A la izquierda del mapa abre {app:Field Operations} y luego {app:Fields}. Toca la parcela y pulsa {app:Start a job on this field}: así se guarda lo que trabajes."
+ },
+ "go-on": {
+  "ask": [
+   "Seguir donde lo dejé ayer",
+   "Continuar la última labor",
+   "Seguir con la misma parcela",
+   "Retomar lo de anoche",
+   "Llovió, ahora quiero acabar lo que falta",
+   "Reanudar",
+   "Recuperar el trabajo que dejé a medias",
+   "La misma tarea de antes de comer",
+   "Volver a cargar lo pintado de ayer"
+  ],
+  "answer": "A la izquierda del mapa abre {app:Field Operations} y luego {app:Resume Last Job}. Un trabajo más antiguo está en {app:Jobs}: tócalo y sigue."
+ },
+ "close-field": {
+  "ask": [
+   "Cerrar la parcela",
+   "Ya he terminado la parcela",
+   "Guardar el trabajo",
+   "Aquí está hecho, voy a la siguiente",
+   "Salir de esta parcela",
+   "¿Guarda lo que he hecho?",
+   "Finalizar la labor",
+   "Salir bien de la finca",
+   "¿Cómo remato en la parcela?"
+  ],
+  "answer": "A la izquierda del mapa abre {app:Field Operations} y pulsa {app:Close}. El trabajo se guarda solo mientras conduces. Si pregunta por cobertura sin guardar, elige {app:Save to Job}."
+ },
+ "delete-field": {
+  "ask": [
+   "Borrar una parcela",
+   "Quitar parcelas antiguas",
+   "Hay demasiadas parcelas en la lista",
+   "Ya no llevo esa tierra, sácala",
+   "Limpiar mi lista de fincas",
+   "Deshacerme de la parcela de pruebas",
+   "Suprimir un recinto",
+   "Tirar las parcelas de la campaña pasada",
+   "Eliminar una parcela del terminal"
+  ],
+  "answer": "En la página {os:m-fields} marca las parcelas y pulsa {os:fi-del}. Si está abierta, ciérrala antes. En {os:fi-kept} puedes recuperarla durante un tiempo."
+ },
+ "kml": {
+  "ask": [
+   "Cargar un archivo KML",
+   "Hacer una parcela desde Google Earth",
+   "Parcela desde un archivo ISO-XML",
+   "Dibujé mi finca en el ordenador, ¿cómo la meto?",
+   "La gestoría me dio la forma del terreno en un archivo",
+   "Importar desde el mapa del SIGPAC",
+   "Convertir un KML en parcela",
+   "Importar el ISOXML de mi programa de gestión",
+   "Carpeta TASKDATA"
+  ],
+  "answer": "Copia el archivo a una memoria y enchúfala. En la página {os:m-fields} elige {os:fi-stick} y cópialo. Luego, a la izquierda del mapa: {app:Field Operations}, {app:From KML} o {app:From ISO-XML}."
+ },
+ "fields-to-stick": {
+  "ask": [
+   "Copiar mis parcelas a un pincho",
+   "Llevar las parcelas al ordenador",
+   "Guardar solo las parcelas",
+   "Exportar las fincas",
+   "Necesito los archivos de parcelas en el PC",
+   "Sacar las parcelas de esta tablet",
+   "Poner unas cuantas parcelas en un lápiz USB",
+   "Darle las fincas en una memoria al contratista",
+   "Volcar las parcelas fuera"
+  ],
+  "answer": "Enchufa una memoria. En la página {os:m-fields} marca las parcelas y pulsa {os:fi-out}. Espera hasta que diga que puedes sacarla."
+ },
+ "send-field": {
+  "ask": [
+   "Mandar una parcela a otro tractor",
+   "Copiar una parcela sin pincho",
+   "Recibir una parcela del otro terminal",
+   "Pasarle esta finca al terminal de mi hermano",
+   "Traspaso entre dos terminales por WiFi",
+   "El otro tractorista también necesita esta parcela",
+   "Recibir un campo del segundo equipo",
+   "Compartir una parcela con un código",
+   "Lanzar la parcela al tractor del pulverizador"
+  ],
+  "answer": "Los dos deben estar en el mismo WiFi. En el que la recibe abre {os:m-fields} y pulsa {os:sh-get}: sale un código. En el otro marca la parcela, pulsa {os:sh-send} y escribe el código."
+ },
+ "agshare": {
+  "ask": [
+   "Subir una parcela a AgShare",
+   "Descargar parcelas de internet",
+   "¿Qué es AgShare?",
+   "Poner mi parcela en la nube",
+   "Parcelas online, ¿dónde inicio sesión?",
+   "Meter la clave de AgShare",
+   "Compartir parcelas con otros agricultores por la web",
+   "Traer una finca de la nube",
+   "Clave API de la web de parcelas"
+  ],
+  "answer": "AgShare es un sitio de internet para parcelas. En esta versión del programa está desactivado, así que no hay botones. Lleva las parcelas a otra máquina con una memoria o por WiFi: página {os:m-fields}."
+ },
+ "work-log": {
+  "ask": [
+   "¿Dónde veo lo que trabajé cada día?",
+   "Horas y hectáreas de la semana pasada",
+   "Sacar una tabla de Excel de mi trabajo",
+   "¿Qué hice el martes?",
+   "Cuaderno de mis labores",
+   "Necesito una lista para la factura",
+   "Registro para la inspección, ¿cuándo traté cada parcela?",
+   "Total del mes",
+   "Exportar las horas a una hoja de cálculo"
+  ],
+  "answer": "La página {os:m-worklog} lo muestra día a día: parcela, máquina, horas y hectáreas. Se rellena solo mientras hay un trabajo abierto. {os:wl-save} hace una tabla para Excel."
+ },
+ "auto-copy": {
+  "ask": [
+   "Que copie las parcelas solo",
+   "Copia automática a una memoria",
+   "Dejar un pincho puesto para guardar",
+   "Siempre se me olvida guardar, hazlo tú",
+   "Copia cada hora en el lápiz USB",
+   "Tener una memoria enchufada toda la campaña",
+   "Guardado programado de mis fincas",
+   "¿El pincho se graba solo?",
+   "Copias periódicas sin que yo haga nada"
+  ],
+  "answer": "En la página {os:m-usb} activa {os:us-auto}. Una memoria que se quede puesta recibe copia nueva cada hora. No la saques mientras parpadee la memoria pequeña de la izquierda."
+ },
+ "vehicle-setup": {
+  "ask": [
+   "Dar de alta un tractor nuevo",
+   "Meter la batalla",
+   "Las medidas de mi tractor",
+   "He comprado un tractor más grande, ¿dónde lo pongo?",
+   "Distancia entre el eje delantero y el trasero",
+   "Ancho de vía de las ruedas",
+   "Añadir un vehículo",
+   "Articulado o cosechadora, ¿dónde se elige?",
+   "Las dimensiones de mi Fendt"
+  ],
+  "answer": "A la izquierda del mapa abre {app:Vehicle & Tool} y luego {app:Configure Vehicle…}. Pon la distancia entre ejes, el ancho de vía y dónde está la antena. Mídelos, no a ojo: la dirección cuenta con ellos."
+ },
+ "change-tool": {
+  "ask": [
+   "Cambiar a otro apero guardado",
+   "He enganchado otro apero",
+   "Cargar los ajustes del pulverizador",
+   "Alternar entre dos tractores",
+   "Hoy trato, ayer sembré, cambiar de perfil",
+   "Coger la grada de la lista",
+   "He vuelto a enganchar la sembradora vieja, saca sus valores",
+   "Usar el perfil del otro tractor",
+   "Cargar elegido",
+   "Todavía cree que llevo la segadora"
+  ],
+  "answer": "A la izquierda del mapa abre {app:Vehicle & Tool}. Toca en las listas el tractor y el apero que quieres y pulsa {app:Load Selected}."
+ },
+ "tools-to-stick": {
+  "ask": [
+   "Copiar los ajustes de mis aperos a un pincho",
+   "Llevar la configuración del tractor a otro terminal",
+   "Vehículos y aperos en una memoria USB",
+   "Exportar mis perfiles de máquina",
+   "La misma sembradora en dos tractores, ¿cómo paso sus valores?",
+   "Guardar los valores de dirección en un lápiz",
+   "Importar un perfil de vehículo",
+   "Darle mi archivo de apero a un amigo",
+   "Pasar los perfiles de un equipo a otro"
+  ],
+  "answer": "Enchufa una memoria y abre {os:m-usb}: ahí está {os:vt-title}. Tras cargar ajustes de otro tractor, revisa las medidas y la dirección antes de conducir."
+ },
+ "tool-offset": {
+  "ask": [
+   "El apero no va centrado",
+   "Segadora desplazada a la derecha",
+   "Mi apero trabaja hacia un lado",
+   "La trituradora sobresale por la derecha",
+   "Descentrado detrás del tractor",
+   "Segadora lateral, ¿cómo se lo digo?",
+   "El arado va fuera del centro",
+   "Medio metro más a la izquierda que el tractor",
+   "Apero asimétrico"
+  ],
+  "answer": "A la izquierda del mapa abre {app:Vehicle & Tool}, {app:Configure Tool…}, página {app:Tool}, ahí {app:Offset}. Pon a cuánto está su centro del centro del tractor y hacia qué lado."
+ },
+ "hitch": {
+  "ask": [
+   "Lo pintado sale detrás o delante del apero",
+   "Configurar un apero arrastrado",
+   "Largo de la lanza",
+   "El color aparece demasiado adelantado",
+   "Suspendido o arrastrado, ¿dónde se elige?",
+   "Distancia del enganche a las rejas",
+   "La cobertura va retrasada respecto a la sembradora",
+   "Apero delantero",
+   "Depósito arrastrado detrás de la sembradora"
+  ],
+  "answer": "En {app:Vehicle & Tool}, {app:Configure Tool…}, elige {app:Type} y luego {app:Hitch}. Arrastrado: pon el largo del bulón a las ruedas, y en {app:Pivot} de las ruedas a donde trabaja. Suspendido: hasta donde trabaja."
+ },
+ "wifi-fails": {
+  "ask": [
+   "El WiFi no conecta",
+   "Contraseña del WiFi incorrecta",
+   "Mi red no sale en la lista",
+   "Dice todo el rato que la clave del router está mal",
+   "No encuentra mi router",
+   "Intenta unirse y lo deja",
+   "El inalámbrico se cae cada poco",
+   "No aparece mi zona WiFi del móvil",
+   "Red con nombre oculto"
+  ],
+  "answer": "Revisa la contraseña: mayúsculas y minúsculas cuentan. Acércate al router o al móvil y pulsa {os:wifi-scan}. Una red que no muestra su nombre está en {os:wifi-other}."
+ },
+ "mobile": {
+  "ask": [
+   "Internet con tarjeta SIM",
+   "No van los datos móviles",
+   "Poner el PIN de la SIM",
+   "He metido una tarjeta de datos y nada",
+   "Módem 4G",
+   "Pincho LTE en la tablet",
+   "Tarifa de datos, ¿dónde pongo el APN?",
+   "Conectarme por la red del móvil",
+   "¿Dónde se mete la SIM?"
+  ],
+  "answer": "Con un módem en el equipo existe la página {os:m-mobile}: actívala y pon el PIN de la tarjeta si lo pide. Si la página no está en el menú, el sistema no ha encontrado ningún módem."
+ },
+ "own-wifi": {
+  "ask": [
+   "Que el terminal cree su propio WiFi",
+   "Usar un móvil sin router",
+   "WiFi en el campo para la tablet",
+   "Que haga él de punto de acceso",
+   "Crear una zona WiFi",
+   "No hay router en la cabina, ¿cómo entra mi tablet?",
+   "Que el teléfono se conecte directo al equipo",
+   "Emitir una red desde el terminal",
+   "Enciende el punto de acceso"
+  ],
+  "answer": "En la página {os:m-wifi} activa {os:hs-title}. Los códigos QR de ahí meten el móvil. Mientras tanto el equipo no tiene internet por WiFi."
+ },
+ "cable-address": {
+  "ask": [
+   "¿Qué dirección necesita el terminal?",
+   "Poner la dirección IP",
+   "Los módulos están en otro rango",
+   "¿Qué es 192.168.5?",
+   "Subred equivocada",
+   "Ajustes de Ethernet",
+   "Arreglar el número de red del equipo",
+   "Configurar la LAN de las placas",
+   "IP fija para el puerto de cable"
+  ],
+  "answer": "Los módulos suelen usar 192.168.5.x, y el equipo entonces 192.168.5.10. En la página {os:m-wired}, en {os:cc-title}, pulsa {os:cc-go}: dice si la dirección encaja y ofrece cambiarla."
+ },
+ "loose-contact": {
+  "ask": [
+   "Un módulo se cae de vez en cuando",
+   "Falso contacto en el cable",
+   "La conexión va y viene",
+   "Al coger un bache desaparece la caja de dirección",
+   "Mover el enchufe para buscar el fallo",
+   "Pierde la placa un segundo y vuelve",
+   "Hay un conector malo por algún sitio",
+   "Cable partido, ¿cómo lo encuentro?",
+   "Avería intermitente en el cableado"
+  ],
+  "answer": "En la página {os:m-wired} abre {os:cw-title}. Con el tractor parado, pulsa {os:cw-go} y mueve los cables uno a uno: donde se pierda el contacto, la línea se pone roja y suena un tono."
+ },
+ "volume": {
+  "ask": [
+   "Subir el volumen",
+   "No hay sonido",
+   "Pita demasiado fuerte",
+   "No oigo la alarma con el motor",
+   "Calla ese ruido",
+   "El altavoz está mudo",
+   "Parar los pitidos",
+   "Bajar el sonido",
+   "¿Qué avisos suenan?"
+  ],
+  "answer": "Toca el reloj abajo a la izquierda: ahí está el control del volumen. La página {os:m-test} toca tres tonos de prueba. Qué alarmas suenan se elige en el dibujo de pantalla, a la izquierda del mapa: {app:Screen & Alerts}, {app:Buttons & Sounds}."
+ },
+ "size": {
+  "ask": [
+   "Se ve todo muy pequeño",
+   "Letras y botones más grandes",
+   "La letra es demasiado grande",
+   "Necesito las gafas para leer esto",
+   "Con mis dedazos no acierto en los iconos",
+   "Agrandar el texto",
+   "Escala de la pantalla",
+   "La letra es diminuta",
+   "Los menús no caben en la pantalla, encógelos"
+  ],
+  "answer": "En la página {os:m-screen} cambia {os:scale}. Si la imagen no queda bien, espera: si no respondes, vuelve sola como estaba."
+ },
+ "rotate": {
+  "ask": [
+   "Girar la pantalla",
+   "La pantalla está del revés",
+   "Usar la tablet en vertical",
+   "Vertical en vez de apaisado",
+   "He montado la tablet al revés",
+   "La imagen está de lado",
+   "Voltear la pantalla",
+   "Cambiar la orientación",
+   "Todo sale cabeza abajo"
+  ],
+  "answer": "En la página {os:m-screen} elige en {os:rotate}. La pantalla se apaga un momento. Si la imagen no queda bien, espera: vuelve sola como estaba."
+ },
+ "night": {
+  "ask": [
+   "Mapa oscuro de noche",
+   "Cambiar entre día y noche",
+   "El mapa me deslumbra a oscuras",
+   "Fondo negro cuando se va el sol",
+   "Trabajo tarde y el mapa blanco me daña la vista",
+   "Modo oscuro",
+   "Colores de día, por favor",
+   "Cambiar de tema al anochecer",
+   "Tema nocturno"
+  ],
+  "answer": "Toca el dibujo de pantalla a la izquierda del mapa, luego {app:Screen & Alerts}: {app:Day/Night Theme} cambia al momento, {app:Auto Day/Night} lo hace solo. Para el brillo toca el reloj abajo a la izquierda."
+ },
+ "clock": {
+  "ask": [
+   "El reloj va mal",
+   "Poner la hora",
+   "La fecha no está bien",
+   "Va una hora adelantado",
+   "¿Qué hora tiene este chisme?",
+   "No ha cambiado el horario de verano",
+   "Se cree que es el año pasado",
+   "Ajustar horas y minutos",
+   "La hora atrasa"
+  ],
+  "answer": "Con internet se pone solo; mira únicamente que la zona horaria sea buena en la página {os:m-region}. Sin internet usa {os:ck-title} ahí. Hazlo con el tractor parado."
+ },
+ "frozen": {
+  "ask": [
+   "La pantalla se ha congelado",
+   "El programa se cuelga",
+   "La toco y no pasa nada",
+   "Está atascado, la imagen no se mueve",
+   "Se me ha petado la aplicación",
+   "Ya no responde",
+   "La pantalla se queda quieta mientras conduzco",
+   "Forzar reinicio, no reacciona",
+   "Bloqueado del todo"
+  ],
+  "answer": "Lleva el volante a mano. Una pantalla colgada arranca sola tras medio minuto, con el autoguiado apagado. Si no, para, abre {os:m-power} y pulsa {os:pw-app}, o mantén el botón de encendido hasta que se apague."
+ },
+ "power-gone": {
+  "ask": [
+   "Que se apague al quitar el contacto",
+   "Por la mañana la batería está vacía",
+   "Apagado solo",
+   "Al sacar la llave que se vaya a dormir",
+   "Se queda encendido toda la noche en la nave",
+   "Me chupa la batería del tractor por la noche",
+   "Apagado automático tras aparcar",
+   "Apagar unos minutos después de parar el motor",
+   "Siempre se me olvida apagarlo"
+  ],
+  "answer": "Un equipo con batería puede apagarse solo unos minutos después de irse la corriente: página {os:m-power}, {os:po-set}. Hace una cuenta atrás en pantalla y puedes pararla."
+ },
+ "battery": {
+  "ask": [
+   "Cuidar la batería",
+   "Cargar solo al 80 por ciento",
+   "La batería no aguanta nada",
+   "Está siempre enchufado, ¿es malo para ella?",
+   "Limitar la carga",
+   "El acumulador está gastado",
+   "¿Qué salud tiene la batería?",
+   "Sin cargador solo dura media hora",
+   "Que la batería de la tablet no se sobrecargue"
+  ],
+  "answer": "En la página {os:m-power} activa {os:bc-set}, si tu equipo sabe hacerlo. La página {os:m-test} muestra cómo de bien sigue la batería."
+ },
+ "touch-test": {
+  "ask": [
+   "La pantalla táctil no responde en un punto",
+   "Probar el equipo",
+   "¿Funciona todo en esta tablet?",
+   "Una esquina del cristal está muerta",
+   "Revisar el hardware",
+   "Acabo de comprar esta tablet, ¿está bien?",
+   "Ahí abajo no me reconoce el dedo",
+   "Comprobar altavoz, botones y táctil",
+   "Diagnóstico del aparato"
+  ],
+  "answer": "La página {os:m-test} prueba táctil, sonido, botones, batería y lo enchufado. Para la pantalla táctil, píntala de verde con el dedo: lo que quede oscuro no responde."
+ },
+ "storage-full": {
+  "ask": [
+   "La memoria está llena",
+   "No queda espacio",
+   "Liberar sitio en el equipo",
+   "Disco lleno",
+   "No caben parcelas nuevas",
+   "¿Cuántos gigas quedan libres?",
+   "Pone que hay poca memoria",
+   "¿Qué puedo tirar para hacer hueco?",
+   "El disco se está llenando"
+  ],
+  "answer": "Copia a una memoria las parcelas que no necesites y bórralas en la página {os:m-fields}. Cuánto queda libre está en la página {os:m-service}."
+ },
+ "too-hot": {
+  "ask": [
+   "El equipo está muy caliente",
+   "Con el sol va lento",
+   "La tablet se apaga con el calor",
+   "Se puede freír un huevo encima",
+   "Sobrecalentamiento",
+   "Se cuece detrás del parabrisas",
+   "A mediodía va a pedales",
+   "¿Qué temperatura tiene?",
+   "En verano se apaga solo en la cabina"
+  ],
+  "answer": "Apártalo del sol y deja libres las rejillas de aire. Si se calienta va lento y puede apagarse solo. La temperatura está en la página {os:m-service}."
+ },
+ "go-back": {
+  "ask": [
+   "Volver a la versión de antes",
+   "La versión nueva va peor",
+   "Deshacer la actualización",
+   "Desde que actualicé no va nada bien",
+   "Me gustaba más la anterior",
+   "Bajar de versión",
+   "Poner otra vez el programa de la semana pasada",
+   "Dar marcha atrás al cambio",
+   "La actualización lo ha estropeado"
+  ],
+  "answer": "En la página {os:m-update}, en {os:up-back}, elige {os:up-back-app} o {os:up-back-system}. Las parcelas y los ajustes se quedan. Hazlo con el tractor parado."
+ },
+ "update-stick": {
+  "ask": [
+   "Actualizar sin internet",
+   "Instalar la versión nueva desde un pincho",
+   "Archivo de actualización en USB",
+   "En mi nave no hay red, ¿cómo actualizo?",
+   "He bajado el archivo en el PC de casa",
+   "Actualización sin conexión",
+   "Traer el programa en un lápiz USB",
+   "Subir de versión con memoria",
+   "¿Qué archivo meto en el pincho para actualizar?"
+  ],
+  "answer": "En un ordenador copia el archivo de actualización descargado a una memoria y enchúfala aquí. En la página {os:m-update} pulsa {os:up-usb}. Hazlo en el corral, no antes de trabajar."
+ },
+ "pin": {
+  "ask": [
+   "Bloquear la configuración con un PIN",
+   "He olvidado el PIN",
+   "Que nadie más cambie cosas",
+   "El empleado anda toqueteando los ajustes",
+   "Proteger los menús con contraseña",
+   "Bloqueo para niños",
+   "No me acuerdo del código",
+   "Que los extraños no toquen la configuración",
+   "Impedir cambios al tractorista"
+  ],
+  "answer": "En la página {os:m-service} está {os:pi-set}. No bloquea los ajustes del tractor ni de la dirección. Un PIN olvidado se quita con {os:in-repair} desde la memoria de instalación; las parcelas se quedan."
+ },
+ "what-happened": {
+  "ask": [
+   "¿Qué falló ayer?",
+   "¿Por qué se reinició?",
+   "Ver los fallos de los últimos días",
+   "Lista de errores",
+   "Se apagó en mitad de la faena, ¿cómo es eso?",
+   "Historial de problemas",
+   "¿Hubo un corte de corriente?",
+   "Repasar las alarmas",
+   "El otro día algo falló, cuéntame"
+  ],
+  "answer": "En la página {os:m-service}, la lista {os:fr-title} muestra los últimos 14 días: cortes de corriente, un programa parado, GPS, corrección o un módulo que calló."
+ },
+ "fault-data": {
+  "ask": [
+   "Guardar datos para quien me ayude",
+   "Algo va mal ahora mismo",
+   "Hacer un archivo sobre la avería",
+   "Mandar un registro al programador",
+   "Informe de fallo",
+   "Está fallando en este mismo momento, anótalo",
+   "El mecánico quiere los archivos log",
+   "Recoger el diagnóstico en un pincho",
+   "Comunicar un problema"
+  ],
+  "answer": "Toca el reloj abajo a la izquierda y luego {os:rc-mark}: apunta la hora. Después, en la página {os:m-service}, en {os:rc-title}, guarda el archivo en una memoria. Lleva los sitios por donde anduviste."
+ },
+ "map-3d": {
+  "ask": [
+   "Ver el mapa en 3D",
+   "Mirar la parcela desde arriba",
+   "Inclinar el mapa",
+   "Quiero vista de pájaro",
+   "Mapa plano, por favor",
+   "Perspectiva como en un navegador de coche",
+   "Ver más hacia delante",
+   "Vista 2D",
+   "El horizonte queda muy bajo"
+  ],
+  "answer": "Toca el dibujo de pantalla a la izquierda del mapa y luego 3D. Las flechas de ahí inclinan más o menos el mapa; 2D devuelve la vista desde arriba."
+ },
+ "zoom": {
+  "ask": [
+   "Agrandar el mapa",
+   "Acercar y alejar",
+   "Que el norte quede arriba",
+   "Veo poca parcela, aléjate",
+   "Acércate más al tractor",
+   "El mapa gira conmigo, déjalo quieto",
+   "Pellizcar con dos dedos",
+   "Ver toda la finca de una vez",
+   "Brújula arriba o sentido de marcha arriba"
+  ],
+  "answer": "El más y el menos de arriba a la derecha del mapa lo agrandan y achican; con dos dedos también. Abajo a la derecha, el botón del medio, el de la letra, cambia la vista: H es tu marcha hacia arriba, N es el norte arriba."
+ },
+ "units": {
+  "ask": [
+   "Cambiar a millas y acres",
+   "Sistema métrico o imperial",
+   "Mostrar metros y hectáreas",
+   "Sale en pies, quiero centímetros",
+   "Kilómetros por hora, no millas",
+   "Pulgadas",
+   "Aquí contamos en acres",
+   "Cambiar el sistema de medida",
+   "La velocidad sale en otra unidad"
+  ],
+  "answer": "Abre el menú de arriba a la izquierda del mapa y luego {app:App Settings}. En {app:Units} elige {app:Metric} o el otro."
+ },
+ "look": {
+  "ask": [
+   "Se ve distinto del AgOpenGPS",
+   "Cambiar la disposición de los botones",
+   "Pon los botones donde estaban",
+   "Estaba hecho a la pantalla antigua",
+   "¿Dónde han ido mis iconos?",
+   "Diseño clásico",
+   "No encuentro nada con esta distribución",
+   "Que sea como el programa de Windows",
+   "Pasar al diseño de AgOpenWeb"
+  ],
+  "answer": "Toca el dibujo de pantalla a la izquierda del mapa y luego {app:Screen & Alerts}: en {app:Look} eliges la disposición de AgOpenGPS o la de AgOpenWeb. Los botones hacen lo mismo en las dos."
+ },
+ "first-steps": {
+  "ask": [
+   "¿Qué hago lo primero?",
+   "Configurar el terminal paso a paso",
+   "Soy nuevo en esto",
+   "Recién sacado de la caja, ¿cómo empiezo?",
+   "Guía para principiantes",
+   "Nunca he usado autoguiado, ayúdame",
+   "Llévame por toda la puesta en marcha",
+   "¿Por dónde empiezo con este cacharro?",
+   "Primeros pasos"
+  ],
+  "answer": "Abre {os:m-ready} y pulsa {os:gu-again}. Te lleva por idioma, WiFi, cable y módulos, GPS y corrección, y muestra si cada cosa funciona."
+ },
+ "all-ready": {
+  "ask": [
+   "¿Está todo listo para trabajar?",
+   "Comprobar el equipo antes de salir",
+   "¿Qué luz tiene que estar verde?",
+   "¿Puedo arrancar ya?",
+   "Repaso rápido por la mañana",
+   "¿Van bien GPS, RTK y placas?",
+   "Estado de todo",
+   "¿Qué me falta antes de irme?",
+   "Chequeo previo"
+  ],
+  "answer": "Abre {os:m-ready}: GPS, corrección, módulos, internet y corriente en una sola página. Toca la línea que no esté verde y se abre la página que ayuda."
+ },
+ "road": {
+  "ask": [
+   "Enséñame el camino a la parcela",
+   "Navegación por carretera",
+   "Ir a una dirección",
+   "¿Cómo llego a la finca del pueblo de al lado?",
+   "Navegador GPS de ruta",
+   "Guíame a casa",
+   "Calcular ruta hasta la granja",
+   "No sé dónde cae esa tierra, llévame",
+   "Indicaciones giro a giro"
+  ],
+  "answer": "Primero cierra la parcela. A la izquierda del mapa abre {app:Field Operations} y luego {app:Road navigation}: elige una parcela guardada, una dirección o un punto del mapa. La velocidad, los frenos y el tráfico son cosa tuya."
+ },
+ "firmware": {
+  "ask": [
+   "Grabar firmware nuevo en un módulo",
+   "Actualizar la placa de dirección",
+   "Flashear la Teensy",
+   "Reprogramar la placa",
+   "La electrónica necesita código más nuevo",
+   "¿Puedo subir un archivo hex aquí?",
+   "Actualizar la placa AiO",
+   "Cargar software en la caja de dirección",
+   "Quemar el Arduino"
+  ],
+  "answer": "A la izquierda del mapa: {app:Network IO}, {app:Module configurator}. {app:Write over the network} va si el módulo ya tiene un firmware así; por USB hace falta un PC con Windows. Tractor parado, autoguiado apagado, y no apagues nunca el módulo mientras."
+ },
+ "white-map": {
+  "ask": [
+   "El mapa está blanco o vacío",
+   "No veo el mapa",
+   "La imagen sale negra al arrancar",
+   "Solo una hoja en blanco donde va la parcela",
+   "Los gráficos están rotos",
+   "No dibuja nada",
+   "Tras arrancar se queda en negro",
+   "Se ve basura, rayas y parpadeos",
+   "Gráficos seguros"
+  ],
+  "answer": "Reinicia el equipo primero. Si fallan dos arranques seguidos, el siguiente muestra un menú: elige los gráficos seguros, van más lentos pero dibujan. Si solo el mapa sigue blanco, guarda {os:rc-title} en la página {os:m-service} para quien te ayude."
+ },
+ "what-can-you": {
+  "ask": [
+   "¿Qué sabes hacer?",
+   "¿Qué te puedo preguntar?",
+   "¿Quién eres?",
+   "Hola",
+   "Ayúdame",
+   "¿Eres un robot o una persona?",
+   "¿Para qué sirves?",
+   "Ponme un ejemplo de pregunta",
+   "¿Puedes conducir por mí o solo hablas?"
+  ],
+  "answer": "Conozco este terminal: dirección, GPS, líneas, parcelas, redes y ajustes. Explico y enseño dónde tocar. Nunca conduzco, enciendo ni cambio nada."
+ }
+}

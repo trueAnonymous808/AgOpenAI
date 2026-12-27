@@ -20,23 +20,36 @@ three hits. The bar is 85 in cab noise.
 
 ## Again with all 123 entries
 
-The table above had 20 entries to choose from. With all 123 the same recordings were looked up again (2026-12-27; heard once, only the search was run anew):
+The table above had 20 entries to choose from. Now there are 123, with nine ways to ask in each (2026-12-27).
 
-| Of 100 recordings | Quiet | **Cab at work** | Loud old cab |
-|---|---|---|---|
-| English, 3 ways to ask in each entry | 83 | 83 | 81 |
-| English, 9 ways | 95 | **95** | 94 |
-| Hungarian, 3 ways | 83 | 79 | 55 |
-| Hungarian, 9 ways | 91 | **90** | 68 |
+**The same recordings**, heard once, looked up again. Of 100, among the first three:
 
-More entries made it worse, more ways to ask put it right. And 123 new questions, one for each entry, written (not spoken) by somebody who had seen only the answers:
-
-| Of 123 | Right one first | Among three | Shown at once | of these wrong |
+| | Quiet | **Cab at work** | Loud old cab | |
 |---|---|---|---|---|
-| English | 83 | 113 (92%) | 30 | 3 |
-| Hungarian | 94 | 117 (95%) | 29 | 1 |
+| Polish | 100 | **98** | 99 | good |
+| English | 95 | **95** | 94 | good |
+| Turkish | 95 | **95** | 81 | good |
+| German | 95 | **90** | 61 | good |
+| Ukrainian | 90 | **90** | 90 | good |
+| Hungarian | 86 | **85** | 63 | good, barely |
+| Romanian | 92 | **85** | 67 | good, barely |
+| Chinese | 77 | **79** | 70 | not good enough any more |
+| Tamil | 72 | **61** | 20 | not good enough |
 
-The other languages have the entries' names and three ways to ask for 20 entries only. They are measured when their texts are written.
+With three ways to ask in each entry English had 83 and Hungarian 79 in the cab: more ways to ask make up for more entries.
+
+**New questions**, written (not spoken) by somebody who had seen only the answers:
+
+| | Among three |
+|---|---|
+| Hungarian | 117 of 123 |
+| English | 113 of 123 |
+| 31 other languages, 41 questions each | 90 of 100 on average; from 32 of 41 (Brazilian Portuguese, Tamil) to 40 of 41 (Danish, Polish, Chinese) |
+
+**Shown at once.** An answer is shown without asking back when it fits twice as well as the next. That is so for one question in five or six; of these about 6 of 100 were
+the wrong ones in the 31 languages, none in English and Hungarian. Below it the other two are offered. The limit was chosen with these questions, on one half of the
+languages, and held in the other half. One way to ask ("I hung on another implement") stood in the wrong entry in all languages; the questions showed it, and it was moved.
+It cost Hungarian one of the 20 spoken questions.
 
 ## What it tells
 
@@ -46,14 +59,15 @@ The other languages have the entries' names and three ways to ask for 20 entries
   what it understood, and offers other answers beside the first.
 - Giving the recogniser a list of the subject's words does not help in cab noise (Hungarian 95 to 94, German 95 to 95, Chinese 88 to 87) and does harm in Tamil (74 to 62).
   It is left out.
-- Tamil gets typing and ready questions, no button for speaking, until something better is found.
+- Tamil and Chinese get typing or ready questions, no button for speaking, until something better is found.
 
 ## What it does not tell
 
 - **Made voices speak more clearly than people**, and the noise is worked out, not recorded. A real cab, a dialect, a child's or an old voice, a poor microphone at
   arm's length: all untried.
 - 20 questions are few. With them, 95 of 100 can be anything from 76 to 99, and 88 from 67 to 96.
-- The table of nine languages had 20 entries to choose from. Only English and Hungarian are measured with all 123, and those recordings cover 20 of them.
+- The recordings cover 20 of the 123 entries, the questions in 31 languages 41 of them.
+- Some of the new questions fit two entries ("how many hectares did I do"); only one was counted as right.
 - 24 more languages are not measured.
 - The recordings were WAV files. The browser's compressed sound and Cloudflare's own copy of the model were not tried.
 - The questions were written by a program that had not seen the entries. No native speaker checked them.

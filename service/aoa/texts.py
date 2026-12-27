@@ -62,11 +62,14 @@ def os_names(ui, lang):
 
 
 def app_names(i18n, lang):
-    """The texts of the guidance program: the English text is the key, and shows where the language has none."""
+    """The texts of the guidance program: the English text is the key, and shows where the language has none.
+    What "pt-BR" has no words for is shown in "pt", as the program does."""
     english = {k: k for k in read(os.path.join(i18n, "en.json"))}
     if lang == "en":
         return english | read(os.path.join(i18n, "en.json"))
-    try:
-        return english | {k: v for k, v in read(os.path.join(i18n, lang + ".json")).items() if v}
-    except FileNotFoundError:
-        return english
+    for code in dict.fromkeys((lang.split("-")[0], lang)):
+        try:
+            english |= {k: v for k, v in read(os.path.join(i18n, code + ".json")).items() if v}
+        except FileNotFoundError:
+            pass
+    return english

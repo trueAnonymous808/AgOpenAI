@@ -1,0 +1,1724 @@
+{
+ "no-steer": {
+  "ask": [
+   "Kāpēc tas nestūrē?",
+   "Autostūrēšana neieslēdzas",
+   "Automātiskā stūrēšana pati atslēdzās",
+   "Spiežu stūrēšanas pogu, bet stūre nekustas",
+   "Autopilots negrib ieslēgties",
+   "Autostūre pavisam beigta, pašam jātur stūre",
+   "Kāpēc tas nepārņem stūri?",
+   "Pašstūrēšana visu laiku atkrīt",
+   "Tas atsakās ķerties pie stūres"
+  ],
+  "answer": "Skatos, ko iekārta mēra tagad."
+ },
+ "no-gps": {
+  "ask": [
+   "Nav GPS",
+   "Tas neatrod atrašanās vietu",
+   "Kur ir GPS signāls?",
+   "Tam nav ne jausmas, kur esmu",
+   "Neredz nevienu satelītu",
+   "Uztvērējs neko nesaņem",
+   "Raksta no fix, traktora nekur nav",
+   "Debesis pazudušas, signāla nav",
+   "Vai GPS uztvērējs ir beigts?"
+  ],
+  "answer": "Pārbaudiet, vai antena redz debesis un kabelis ir iesprausts. Lapā „{os:m-wired}” sadaļa „{os:cc-title}” rāda, kurus moduļus dzird."
+ },
+ "no-ntrip": {
+  "ask": [
+   "Nav RTK korekcijas",
+   "NTRIP nepieslēdzas",
+   "Kāpēc ir tikai float, nevis RTK fix?",
+   "Korekcijas signāls nenāk",
+   "Mūžīgi karājas uz float",
+   "No bāzes stacijas nenāk korekcijas",
+   "Nevaru tikt līdz casteram",
+   "RTK šorīt negrib parādīties",
+   "NTRIP ir sarkans, nekas nepienāk"
+  ],
+  "answer": "Korekcijai vajag internetu: vispirms skatiet „{os:m-ready}”. Tad kartes kreisajā pusē atveriet „{app:Network IO}” un pieskarieties {app:NTRIP}: tur virsraksts pasaka, kas nav kārtībā."
+ },
+ "modules": {
+  "ask": [
+   "Kāds modulis neatbild",
+   "Moduļi nav zaļi",
+   "Stūrēšanas modulis nav pieslēgts",
+   "Stūres kastīte nesarunājas ar planšeti",
+   "Plate kabīnē ir beigta",
+   "Tas neredz elektroniku",
+   "Mašīnas plate rāda sarkanu",
+   "Vadības bloks neatbild",
+   "Teensy nav atrodams"
+  ],
+  "answer": "Pārbaudiet moduļa barošanas un tīkla kabeli. Lapā „{os:m-wired}” sadaļā „{os:cc-title}” nospiediet „{os:cc-go}”: tā parāda, kas ir kabelī, un piedāvā salabot nepareizu adresi."
+ },
+ "old-fields": {
+  "ask": [
+   "Kā ielādēt vecos laukus?",
+   "Kopēt laukus no USB zibatmiņas",
+   "Pārnest manus laukus no AgOpenGPS",
+   "Man ir pagājušā gada lauki zibatmiņā, dabūt tos iekšā",
+   "Importēt iepriekšējos laukus",
+   "Pārcelt laukus no vecās planšetes uz šo",
+   "Visi mani lauki ir uz spraudņa, kā tos nolasīt?",
+   "Vai tas prot lasīt Windows programmas Fields mapi?",
+   "Negribu visus laukus mērīt no jauna, man tie jau ir"
+  ],
+  "answer": "Iespraudiet zibatmiņu ar Fields mapi. Lapā „{os:m-fields}” izvēlieties „{os:fi-stick}”, atzīmējiet laukus un nospiediet „{os:fi-in}”."
+ },
+ "wifi": {
+  "ask": [
+   "Kā pieslēgties WiFi?",
+   "Nav interneta",
+   "Izmantot mana telefona tīklāju",
+   "Pieslēgt šo lietu manam mājas tīklam",
+   "Pievienoties bezvadu tīklam",
+   "Kā tikt tīmeklī?",
+   "Savienot kasti ar saimniecības rūteri",
+   "Kur ierakstīt WiFi paroli?",
+   "Dalīt internetu no mobilā telefona"
+  ],
+  "answer": "Lapā „{os:m-wifi}” pieskarieties savam tīklam un ierakstiet tā paroli. Telefona tīklājs darbojas tāpat."
+ },
+ "line": {
+  "ask": [
+   "Kā izveidot AB līniju?",
+   "Jauna vadlīnija",
+   "Uzlikt punktu A un punktu B",
+   "Man vajag taisnu līniju, pa kuru braukt",
+   "Ielikt svaigu sliedi",
+   "Kur ir A un B poga?",
+   "Kā sākt pirmo gājienu taisni?",
+   "Izveidot navigāciju šim laukam",
+   "Novelc man līniju no šejienes līdz otram galam"
+  ],
+  "answer": "Vispirms atveriet lauku. Tad apakšā pieskarieties AB pogai un izvēlieties „{app:Quick AB Line}”: brauciet no A līdz B vai ņemiet virzienu, kurā stāvat."
+ },
+ "boundary": {
+  "ask": [
+   "Kā ierakstīt lauka robežu?",
+   "Apbraukt lauka malu",
+   "Ielādēt robežu no KML faila",
+   "Uzmērīt manas zemes kontūru",
+   "Atzīmēt lauka malas",
+   "Nomērīt lauku, braucot apkārt",
+   "Gribu pats uzzīmēt perimetru",
+   "Kā tam pateikt, kur beidzas mans lauks?",
+   "Ierakstīt ārējo malu"
+  ],
+  "answer": "Kad lauks ir atvērts, kreisajā pusē pieskarieties „{app:Field Tools}” un izvēlieties „{app:Boundary}”. Var apbraukt, uzzīmēt kartē vai ienest KML failu."
+ },
+ "sections": {
+  "ask": [
+   "Sekcijas nepārslēdzas",
+   "Sekciju vadība nestrādā",
+   "Izsmidzina divreiz vienā vietā",
+   "Sprauslas neaizveras, kur jau esmu bijis",
+   "Stienis visu laiku vaļā",
+   "Dubulta deva jau apstrādātā zemē",
+   "Smidzinātājs pats neizslēdzas",
+   "Sējmašīna sēj tālāk pa jau apsēto",
+   "Automātiskā atslēgšana nedara neko"
+  ],
+  "answer": "Skatieties kartes labajā malā: jābūt ieslēgtam „{app:Auto sections}”, nevis „{app:Manual sections}”. Jādzird arī mašīnas modulis: skatiet „{os:m-ready}”."
+ },
+ "u-turn": {
+  "ask": [
+   "Kā ieslēgt automātisko U-pagriezienu?",
+   "Laukmalā tas negriežas",
+   "Lauka galā lai pats apgriežas",
+   "Gribu, lai vagas galā pats apmet loku",
+   "Aktivizēt pagriezienus lauka galos",
+   "Lai tas griežas manā vietā",
+   "Traktors brauc taisni, nevis griežas atpakaļ",
+   "Auto pagrieziens ieslēgt",
+   "Lai pats atgriežas nākamajā gājienā"
+  ],
+  "answer": "Pagriezienam vajag lauka robežu un izvēlētu līniju. Tad, kamēr autostūrēšana ir ieslēgta, kartes labajā malā pieskarieties „{app:U-Turn}”."
+ },
+ "brightness": {
+  "ask": [
+   "Ekrāns ir par tumšu",
+   "Mainīt spilgtumu",
+   "Naktī ekrāns ir par gaišu",
+   "Saulē ekrānā gandrīz neko neredz",
+   "Nogriez apgaismojumu mazāku",
+   "Kabīnē žilbina, padari blāvāku",
+   "Padari ekrānu gaišāku",
+   "Monitors ir galīgi blāvs",
+   "Kur ir gaismas slīdnis?"
+  ],
+  "answer": "Pieskarieties pulkstenim apakšā pa kreisi: tur ir spilgtuma slīdnis. Lai pats mainās dienā un naktī: lapa „{os:m-screen}”."
+ },
+ "language": {
+  "ask": [
+   "Nomainīt valodu",
+   "Kā uzstādīt citu valodu?",
+   "Laika josla ir nepareiza",
+   "Gribu izvēlnes latviski",
+   "Tas runā angliski, es nesaprotu",
+   "Pārslēgt uz vācu valodu",
+   "Teksti ir svešā valodā",
+   "Esam citā valstī, jāuzliek laika josla",
+   "Vai tas māk manā valodā?"
+  ],
+  "answer": "Lapā „{os:m-region}” izvēlaties valodu un laika joslu. Navigācijas programma pārņem to pašu valodu."
+ },
+ "update": {
+  "ask": [
+   "Kā atjaunināt programmu?",
+   "Vai ir jauna versija?",
+   "Uzstādīt jaunāko programmatūru",
+   "Vai man programma ir novecojusi?",
+   "Dabūt pēdējo laidienu",
+   "Uzlabot sistēmu",
+   "Kāda versija man darbojas?",
+   "Vai ir kādi jauni uzlabojumi lejupielādei?",
+   "Atsvaidzināt kasti līdz jaunākajam"
+  ],
+  "answer": "Lapā „{os:m-update}” nospiediet „{os:up-check}”. Dariet to vakarā sētā, nevis pirms darba; iepriekšējā versija paliek iekārtā."
+ },
+ "shut-down": {
+  "ask": [
+   "Kā izslēgt iekārtu?",
+   "Izslēgt planšeti",
+   "Pārstartēt termināli",
+   "Nogriez šo aparātu",
+   "Kā vakarā to nolaist?",
+   "Restartēt",
+   "Vai drīkst vienkārši izraut vadu?",
+   "Kur ir izslēgšanas poga?",
+   "Šodienai pietiek, visu ciet"
+  ],
+  "answer": "Atveriet „{os:m-power}” vai īsi nospiediet iekārtas barošanas pogu. Arī pēkšņs strāvas zudums sistēmai nekaitē."
+ },
+ "phone": {
+  "ask": [
+   "Parādīt karti telefonā",
+   "Vērot vadību otrā planšetē",
+   "Savienot telefonu ar termināli",
+   "Vai šo ekrānu var redzēt mobilajā?",
+   "Spoguļot ekrānu uz iPad",
+   "Kur ir QR kods?",
+   "Sekot traktoram no viedtālruņa",
+   "Atvērt navigāciju citas ierīces pārlūkā",
+   "Otrs ekrāns pasažierim"
+  ],
+  "answer": "Pieskarieties pulkstenim apakšā pa kreisi, tad „{os:ph-title}”: nolasiet QR kodus ar telefona kameru. Ja koda nav, ieslēdziet tur „{os:share}”, bet tikai savā WiFi."
+ },
+ "backup": {
+  "ask": [
+   "Kā visu saglabāt USB zibatmiņā?",
+   "Uztaisīt rezerves kopiju",
+   "Pārnest manus iestatījumus uz jaunu iekārtu",
+   "Gribu pilnu kopiju visam, ja nu salūst",
+   "Saglabāt visu sistēmu",
+   "Atjaunot manus datus no zibatmiņas",
+   "Ja planšete nobeidzas, vai dati ir drošībā?",
+   "Pāreju uz jaunu termināli, kā visu paņemt līdzi?",
+   "Arhivēt visus iestatījumus"
+  ],
+  "answer": "Iespraudiet zibatmiņu un atveriet „{os:m-usb}”. Pilnā rezerves kopija paņem līdzi laukus un visus iestatījumus, bet ne WiFi paroles."
+ },
+ "deleted": {
+  "ask": [
+   "Nejauši izdzēsu lauku",
+   "Atgūt izdzēstu lauku",
+   "Mans lauks ir pazudis",
+   "Ak nē, nodzēsu ne to lauku",
+   "Atcelt lauka dzēšanu",
+   "Sarakstā trūkst viena lauka",
+   "Vai ir atkritne?",
+   "Izmetu lauku, vai to var glābt?",
+   "Atjaunot zudušu lauku"
+  ],
+  "answer": "Lapā „{os:m-fields}” atveriet „{os:fi-kept}”, izvēlieties lauku un nospiediet „{os:fi-back}”."
+ },
+ "together": {
+  "ask": [
+   "Divi traktori vienā laukā",
+   "Redzēt otru iekārtu manā kartē",
+   "Strādāt kopā ar kaimiņa traktoru",
+   "Dēls sēj tajā pašā laukā, parādi, kur viņš ir",
+   "Dalīt apstrādāto platību starp traktoriem",
+   "Vairākas mašīnas strādā reizē",
+   "Mēs te esam divi braucēji, lai nebraucam viens otram virsū",
+   "Sasaistīties ar otru traktoru",
+   "Redzēt, ko kolēģis jau nosmidzinājis"
+  ],
+  "answer": "Abām iekārtām vajag internetu. Lapā „{os:m-together}” ieslēdziet „{os:to-on}”; viena parāda kodu, otrā to ieraksta. Tas jādara tikai vienreiz."
+ },
+ "remote": {
+  "ask": [
+   "Vai kāds man var palīdzēt no attāluma?",
+   "Attālā palīdzība",
+   "Lai draugs paskatās manā ekrānā",
+   "Vai tirgotājs var pieslēgties un apskatīties?",
+   "Lai kāds no biroja pārņem manu ekrānu",
+   "Kaut kas kā TeamViewer",
+   "Vajag atbalstu, pieslēdzies manam terminālim",
+   "Lai čoms salabo caur internetu",
+   "Dot speciālistam piekļuvi planšetei"
+  ],
+  "answer": "Vispirms apturiet iekārtu. Lapā „{os:m-service}” ieslēdziet attālo palīdzību: parādās numurs un parole, pasakiet tos palīgam."
+ },
+ "tool-width": {
+  "ask": [
+   "Uzstādīt darba platumu",
+   "Kā sagatavot jaunu agregātu?",
+   "Kultivators ir sešus metrus plats, kur to ierakstīt?",
+   "Pievienot agregātu",
+   "Nopirku jaunu sējmašīnu, jāpasaka programmai",
+   "Gājienu atstatums ir nepareizs, mašīna ir platāka",
+   "Ievadīt sējmašīnas izmēru",
+   "Šodien aizmugurē cita ecēša"
+  ],
+  "answer": "Kartes kreisajā pusē pieskarieties „{app:Vehicle & Tool}”, tad „{app:Configure Tool…}”. Tur iestatiet platumu un sekcijas. Katram agregātam ir savas vērtības."
+ },
+ "weaves": {
+  "ask": [
+   "Tas līkumo pa līniju",
+   "Traktors vinguļo pa kreisi un labi",
+   "Autostūrēšana ir pārāk nervoza",
+   "Visu lauku iet zigzagā",
+   "Stūre visu laiku trīc un raustās",
+   "Šūpojas, vagas sanāk viļņainas",
+   "Koriģē par daudz, šurpu turpu",
+   "Stūrēšana ir pārāk agresīva",
+   "Mētājas no vienas puses uz otru kā piedzēries"
+  ],
+  "answer": "Kreisajā pusē atveriet „{app:Auto Steer Configuration}”, cilni „{app:Gain / PWM}”, un pamazām samaziniet „{app:Proportional Gain}”. Vai cilnē „{app:Smart features}” ieslēdziet „{app:Automatic tuning}”: tā to dara darba laikā."
+ },
+ "slow-steer": {
+  "ask": [
+   "Līnijā atgriežas pārāk lēni",
+   "Stūrēšana ir vāja un novēlota",
+   "Aizpeld sāņus un gandrīz nelabo",
+   "Paiet mūžība, līdz atkal ir uz sliedes",
+   "Stūrēšana ir slinka",
+   "Reaģē par vēlu, kad aizklīst",
+   "Par mīkstu, vajag vairāk spara",
+   "Nevelk atpakaļ pietiekami stipri",
+   "Gausa koriģēšana"
+  ],
+  "answer": "Kreisajā pusē atveriet „{app:Auto Steer Configuration}”, cilni „{app:Gain / PWM}”, un pamazām palieliniet „{app:Proportional Gain}”. Vai cilnē „{app:Smart features}” ieslēdziet „{app:Automatic tuning}”: tā to dara darba laikā."
+ },
+ "beside-line": {
+  "ask": [
+   "Tas vienmēr brauc blakus līnijai",
+   "Tur nemainīgu attālumu no līnijas",
+   "Iet desmit centimetrus sānis",
+   "Vienmēr ir garām par tikpat",
+   "Brauc līdztekus līnijai, bet ne pa to",
+   "Stūrē mierīgi, tikai plaukstas tiesu blakus",
+   "Pastāvīgi desmit centimetri pa kreisi no sliedes",
+   "Nekad neiet tieši pa līniju",
+   "Stūrējot pastāvīga nobīde uz vienu pusi"
+  ],
+  "answer": "Parasti nepareiza ir sānsveres vai stūres sensora nulle. Sānsvere: „{app:Tools}”, „{app:Roll Correction}”. Sensors, riteņi taisni: „{app:Auto Steer Configuration}”, „{app:Steering Sensor}”, „{app:Zero WAS}”."
+ },
+ "auto-tune": {
+  "ask": [
+   "Noregulēt stūrēšanu pašam",
+   "Automātiska stūrēšanas pielāgošana",
+   "Vai tas var iemācīties stūrēt manu traktoru?",
+   "Vai tas pats var noregulēt pastiprinājumu?",
+   "Nesaprotu šos skaitļus, lai pats atrod",
+   "Pašmācoša stūrēšana",
+   "Atrast manam traktoram labākās vērtības",
+   "Autotune",
+   "Lai kļūst labāks, jo vairāk braucu"
+  ],
+  "answer": "Kreisajā pusē atveriet „{app:Auto Steer Configuration}”, cilni „{app:Smart features}”, un ieslēdziet „{app:Automatic tuning}”. Tā mācās darba laikā maziem soļiem un atceļ to, kas stūrē sliktāk."
+ },
+ "steer-wizard": {
+  "ask": [
+   "Pirmoreiz iestatīt autostūrēšanu",
+   "Stūrēšanas vednis",
+   "Kalibrēt stūrēšanu",
+   "Tikko uzliku stūrēšanas komplektu, ko tālāk?",
+   "Izved mani cauri stūres kalibrēšanai",
+   "Pavisam jauna autopilota uzstādīšana",
+   "Nodot stūrēšanu darbā soli pa solim",
+   "Kā iemācīt stūres leņķi no malas līdz malai?",
+   "Stūrēšanas sākuma iestatīšana"
+  ],
+  "answer": "Kartes kreisajā pusē atveriet „{app:Tools}”, tad „{app:Steer Wizard}”. Tas ved soli pa solim no izmēriem līdz stūres leņķa sensoram. Dariet to klajā, tukšā vietā."
+ },
+ "motor-test": {
+  "ask": [
+   "Vai stūres motors griežas?",
+   "Pārbaudīt stūrēšanas motoru",
+   "Pakustināt riteņus no ekrāna",
+   "Vai motors pie stūres ir dzīvs?",
+   "Izmēģinājumam pagriezt stūri pa kreisi un labi",
+   "Brīvā braukšana",
+   "Izmēģināt vārstu, stāvot uz vietas",
+   "Motoru nedzird, jāpārbauda",
+   "Vai varu stūri grozīt ar bultām?"
+  ],
+  "answer": "Kreisajā pusē atveriet „{app:Auto Steer Configuration}”, „{app:▶ Full}”, spiediet „{app:Free Drive}”: riteņi kustas uzreiz! Stāviet uz vietas, tuvumā neviena. Bultas tos groza. Beidz atkārtots „{app:Free Drive}”; loga aizvēršana nebeidz."
+ },
+ "roll-zero": {
+  "ask": [
+   "Sānsveri uz nulli",
+   "Domā, ka traktors ir sasvēries, lai gan stāv līmenī",
+   "Nogāzē aizbrauc sānis",
+   "Slīpums ir nepareizs",
+   "Uz līdzena betona rāda divus grādus sasveri",
+   "Nolīmeņot IMU",
+   "Kalibrēt slīpuma leņķi",
+   "Kalna sānā brauc zemāk, nekā vajag",
+   "Iestatīt sasveres sensoru uz nulli"
+  ],
+  "answer": "Kreisajā pusē atveriet „{app:Tools}”, tad „{app:Roll Correction}”. Līdzenā vietā spiediet „{app:Zero Roll}”. Precīzāk ir „{app:Zero by turning round}”: mēriet tajā pašā vietā abos virzienos."
+ },
+ "sensor-zero": {
+  "ask": [
+   "Stūres leņķa sensoru uz nulli",
+   "Riteņi ir taisni, bet rāda leņķi",
+   "WAS ir nobīdījies",
+   "Leņķa sensors rāda nepareizi",
+   "Nocentrēt stūres sensoru",
+   "Rāda piecus grādus, kaut braucu pilnīgi taisni",
+   "WAS kalibrēšana, vidējais stāvoklis",
+   "Potenciometrs uz ass ir pakustējies",
+   "Pateikt tam, ka tas ir taisni uz priekšu"
+  ],
+  "answer": "Brauciet taisni un apstājieties. „{app:Auto Steer Configuration}”, cilnē „{app:Steering Sensor}” spiediet „{app:Zero WAS}”. „{app:Smart WAS}” (zem „{app:▶ Full}”) mēra nulli darba laikā: palaidiet to tur un beigās spiediet „{app:Apply}”."
+ },
+ "steer-method": {
+  "ask": [
+   "Kas ir Stanley un Pure Pursuit?",
+   "Kuru stūrēšanas veidu izvēlēties?",
+   "Kas ir MPC?",
+   "Kāda atšķirība starp Stanley un MPC?",
+   "Kurš stūrēšanas algoritms ir labākais?",
+   "Izskaidro hibrīda metodi",
+   "Ko dara Pure Pursuit?",
+   "Mainīt, kā tas seko sliedei",
+   "Vai atstāt metodi uz automātisko?"
+  ],
+  "answer": "Tie ir veidi, kā sekot līnijai. „{app:Automatic}” izvēlas pats. Tie ir kreisajā pusē: „{app:Auto Steer Configuration}”, cilne „{app:Smart features}”, „{app:Steering method}”. Pēc maiņas sākumā brauciet lēni."
+ },
+ "steer-off": {
+  "ask": [
+   "Kā izslēgt autostūrēšanu?",
+   "Apturēt stūrēšanu",
+   "Gribu stūrēt ar rokām",
+   "Lai palaiž stūri",
+   "Gribu pārņemt pats",
+   "Atvienot autopilotu",
+   "Atdod man traktora vadību",
+   "Kā ārkārtas gadījumā tikt ārā no autostūres?",
+   "Atbrīvot stūri"
+  ],
+  "answer": "Kartes labajā malā pieskarieties „{app:AutoSteer}” vai izmantojiet slēdzi pie stūres. Ja sensors ir iestatīts, tas atlaiž arī, pagriežot stūri. Izmēģiniet to pirms pirmā darba."
+ },
+ "steer-reverse": {
+  "ask": [
+   "Stūrēšana atpakaļgaitā",
+   "Autostūrēšana, braucot atmuguriski",
+   "Atlaiž, kad braucu atpakaļ",
+   "Navigācija ar atpakaļgaitu",
+   "Turēt līniju arī atmuguriski",
+   "Atkrīt, tiklīdz ielieku atpakaļgaitu",
+   "Vai tas prot stūrēt atpakaļ?",
+   "Iebraucu atmuguriski stūrī, un tas pārstāj stūrēt",
+   "Autopilots, kad bīdos atpakaļ"
+  ],
+  "answer": "Kreisajā pusē atveriet „{app:Auto Steer Configuration}”, „{app:▶ Full}”, cilni „{app:Algorithm}”, un ieslēdziet „{app:Steer in reverse}”. Izmēģiniet lēni, klajā un tukšā vietā."
+ },
+ "steer-speed": {
+  "ask": [
+   "No kāda ātruma tas stūrē?",
+   "Lielākais autostūrēšanas ātrums",
+   "Izslēdzas, kad braucu ātrāk",
+   "Velkos lēnām, un tas neieslēdzas",
+   "Mazākais autopilota ātrums",
+   "Pie divdesmit km/h atkrīt",
+   "Par lēnu, lai tas stūrētu",
+   "Pacelt augšējo ātruma robežu",
+   "Cik ātri drīkst braukt ar autostūri?"
+  ],
+  "answer": "Kreisajā pusē atveriet „{app:Auto Steer Configuration}”, „{app:▶ Full}” un „{app:Speed Limits}”: tur ir mazākais un lielākais ātrums. Ārpus tiem tas atlaiž. Augšējo nelieciet lielāku, nekā darbam vajag."
+ },
+ "rtk-bridge": {
+  "ask": [
+   "Pārvarēt īsu RTK zudumu",
+   "Lai brauc tālāk, kad RTK uz brīdi pazūd",
+   "RTK pazūd pie kokiem",
+   "Turpināt stūrēt gar koku rindu",
+   "Korekcija pazūd uz dažām sekundēm, lai turpina",
+   "Izturēt īsus signāla pārtrūkumus",
+   "Pie meža fix nozūd",
+   "Noturēt precizitāti, kad signāls nomirgo",
+   "Aklā vieta pie birzs, vai tiks tai garām?"
+  ],
+  "answer": "Kreisajā pusē „{app:Auto Steer Configuration}”, cilnē „{app:Smart features}” ir „{app:RTK bridge}”: īsu brīdi tas pats notur atrašanās vietu. Cik ilgi un cik precīzi, iestata tur. Sākumā tas ir izslēgts."
+ },
+ "pass-gap": {
+  "ask": [
+   "Starp diviem gājieniem paliek sprauga",
+   "Gājieni pārklājas, kaut platums ir pareizs",
+   "Viena puse ir platāka par otru",
+   "Starp vagām paliek strēmeles",
+   "Turp un atpakaļ atstatums atšķiras",
+   "Katra otrā šuve ir slikta",
+   "Mani gājieni nesakrīt",
+   "Vienā pusē šauri, otrā plati",
+   "Nomērīt blakus gājienu šuvi"
+  ],
+  "answer": "Izmantojiet „{app:Track gap wizard}” kreisajā pusē zem „{app:Tools}”. Ar autostūri izbrauciet vienu līniju turp un atpakaļ un izmēriet, cik tālu esat no savas atzīmes. Tad tas izlabo antenas sānu nobīdi."
+ },
+ "implement-line": {
+  "ask": [
+   "Velkamais agregāts nogriež līkumu",
+   "Agregāts neturas uz līnijas",
+   "Nogāzē agregāts slīd uz leju",
+   "Piekabe līkumā iet pa iekšpusi",
+   "Traktors ir labi, bet sējmašīna aiz tā aiziet sānis",
+   "Kalnā stādītāju velk lejup",
+   "Noturēt velkamo mašīnu uz sliedes",
+   "Arkls velk nost no vagas",
+   "Stūrēt pēc agregāta, ne pēc traktora"
+  ],
+  "answer": "Velkamam agregātam: „{app:Auto Steer Configuration}”, cilne „{app:Smart features}”, ieslēdziet „{app:Trailed implement on the line}”. Tad traktors brauc tā, lai agregāts paliek uz līnijas. Zem tā iestata, cik tas slīd nogāzē."
+ },
+ "learn-field": {
+  "ask": [
+   "Katru reizi vienā vietā aiziet sānis",
+   "Iegaumēt lauka nogāzi",
+   "Iemācīties lauka sliktās vietas",
+   "Atkal tā pati vieta, tur vienmēr noslīd",
+   "Tam jau vajadzētu zināt, kur zeme velk",
+   "Iegaumēt mīkstos pleķus",
+   "Ar katru gājienu šajā zemē kļūt labākam",
+   "Tur ir ieplaka, kur tas katrā aplī klejo",
+   "Lai atceras, kur nogāja greizi"
+  ],
+  "answer": "Kreisajā pusē atveriet „{app:Auto Steer Configuration}”, cilni „{app:Smart features}”, un ieslēdziet „{app:Learn the field}”. Tā atceras, kur traktors nogāja no līnijas, un nākamreiz laikus stūrē pretī. Mācās tikai ar RTK."
+ },
+ "grey-buttons": {
+  "ask": [
+   "Pogas ir pelēkas",
+   "Kartē neko nevar nospiest",
+   "Šis ekrāns tikai skatās",
+   "Izvēlne ir izbalējusi, nevaru pieskarties",
+   "Vadība ir kādam citam",
+   "Gribu vadīt iekārtu no šī ekrāna",
+   "Tikai skatīšanās režīms",
+   "Tas neļauj aiztikt nevienu ikonu",
+   "Pārņemt komandu no otra ekrāna"
+  ],
+  "answer": "Vadība ir citam ekrānam: komandēt var tikai viens. Pieskarieties pirmajai zīmei kartes augšā un izvēlieties „{app:Full access}”. Tad vadošajā ekrānā pieskarieties „{app:Allow}”."
+ },
+ "fix-kinds": {
+  "ask": [
+   "Ko nozīmē RTK fix un float?",
+   "Cik precīza ir atrašanās vieta?",
+   "Ko nozīmē single?",
+   "Fix, float, DGPS, kas tie visi ir?",
+   "Vai ar float pietiek sēšanai?",
+   "Par cik centimetriem es kļūdos?",
+   "Izskaidro precizitātes līmeņus",
+   "Kāda starpība starp fix un float?",
+   "Kāda precizitāte man ir tagad?"
+  ],
+  "answer": "RTK fix ir precīzs līdz apmēram diviem centimetriem. Float vēl nostabilizējas: daži desmiti centimetru. Bez korekcijas kļūda ir metrs un vairāk. Zīme kartes augšā rāda, kāds jums ir."
+ },
+ "ntrip-setup": {
+  "ask": [
+   "Ievadīt NTRIP datus",
+   "Uzstādīt korekcijas pakalpojumu",
+   "Kur ierakstīt casteru un pieslēguma punktu?",
+   "Nopirku RTK abonementu, kur to ielikt?",
+   "Pievienot bāzes staciju",
+   "Izveidot NTRIP profilu",
+   "Kurš pieslēguma punkts man der?",
+   "Korekciju servera adrese un ports",
+   "Kaimiņš iedeva savas bāzes datus, kur tos likt?"
+  ],
+  "answer": "Kreisajā pusē atveriet „{app:Network IO}”, tad {app:NTRIP} un „{app:NTRIP Profiles}”. Izveidojiet jaunu ar pakalpojuma adresi, vārdu un paroli. „{app:Find mount points}” parāda, ko var izvēlēties."
+ },
+ "ntrip-login": {
+  "ask": [
+   "NTRIP saka, ka parole nepareiza",
+   "Korekcijas serviss nelaiž iekšā",
+   "Pieteikšanās noraidīta",
+   "Casters atraida lietotājvārdu vai paroli",
+   "401 unauthorized",
+   "Nepieņem manu RTK kontu",
+   "Pieslēguma punkts nav zināms",
+   "Abonements samaksāts, bet iekšā netieku",
+   "Pārbaudīt korekcijas pieteikšanos"
+  ],
+  "answer": "Vārds, parole vai pieslēguma punkts nav pareizs. Izlabojiet profilā: kreisajā pusē „{app:Network IO}”, {app:NTRIP}, „{app:NTRIP Profiles}”. „{app:Test Connection}” uzreiz pasaka, vai ir labi."
+ },
+ "ntrip-second": {
+  "ask": [
+   "Otrs korekcijas pakalpojums",
+   "Ko darīt, ja mans NTRIP serviss nokrīt?",
+   "Rezerves variants korekcijai",
+   "Pārslēgties uz citu bāzi, kad šī pazūd",
+   "Rezerves casters",
+   "Man ir divi RTK abonementi, vai var lietot abus?",
+   "Nodrošinātājam bija avārija, gribu rezervi",
+   "Pāriet uz rezerves bāzi",
+   "Ja pirmais nobeidzas, ņemt otru"
+  ],
+  "answer": "Zem „{app:NTRIP Profiles}” profilā var ierakstīt otru pakalpojumu. Pārslēgt var ar roku, vai arī notiek pats, ja pirmais neizdodas. Atpakaļ iet tikai tad, kad to gribat."
+ },
+ "map-shifted": {
+  "ask": [
+   "Vecās līnijas ir nobīdījušās",
+   "Karte ir garām par dažiem centimetriem",
+   "Robeža nav tur, kur vakar",
+   "Viss ir mazliet tālāk sānis nekā pērn",
+   "Vakardienas sliedes šodien nesakrīt",
+   "Apstrādātais un robeža ir pakustējušies",
+   "Viss lauks ir aizlēcis sāņus",
+   "Dreifs, jāizlabo pozīcija",
+   "Salāgot lauku atkal ar īsto malu"
+  ],
+  "answer": "Kreisajā pusē atveriet „{app:Field Tools}”, tad „{app:Offset Fix}”: visu pārbīdat pa vienam centimetram. Vispirms paskatieties, vai lietojat to pašu korekcijas pakalpojumu, ar kuru veidojāt lauku."
+ },
+ "wrong-heading": {
+  "ask": [
+   "Traktors kartē skatās uz nepareizo pusi",
+   "Bulta griežas, stāvot uz vietas",
+   "Braukšanas virziens ir nepareizs",
+   "Mazais traktoriņš rāda atpakaļ",
+   "Apstājoties grozās pa karti",
+   "Domā, ka braucu atpakaļgaitā",
+   "Ziemeļi ir dienvidos, virziens otrādi",
+   "Kompasa virziens lēkā",
+   "Simbols ir sāniski, kaut braucu taisni"
+  ],
+  "answer": "Ar vienu antenu virziens zināms tikai pēc dažiem metriem braukšanas. Ar divām antenām skatiet virziena nobīdi: kreisajā pusē „{app:Vehicle & Tool}”, „{app:Configure Vehicle…}”, lapa GPS."
+ },
+ "rtk-off-time": {
+  "ask": [
+   "Autostūrēšana izslēdzas, kad zūd RTK",
+   "Cik ilgi tas stūrē bez RTK?",
+   "Trauksme, kad RTK pazudis",
+   "Pēc cik sekundēm bez fix tas atlaiž?",
+   "Nav fix, nav stūrēšanas, vai to var mainīt?",
+   "Brīdināt mani, kad fix pazūd",
+   "Izslēgt autopilotu, kad precizitātes vairs nav",
+   "Uz float tam nevajadzētu stūrēt",
+   "Pīkstiens, kad pazūd korekcija"
+  ],
+  "answer": "To iestata kreisajā pusē: „{app:Vehicle & Tool}”, „{app:Configure Vehicle…}”, lapa GPS: pēc cik sekundēm bez RTK autostūrēšana izslēdzas un vai skan trauksme."
+ },
+ "simulator": {
+  "ask": [
+   "Izslēgt simulatoru",
+   "Traktors pats braukā pa karti",
+   "Patrenēties bez traktora",
+   "Tas kustas, kaut stāvu uz vietas",
+   "Demonstrācijas režīms",
+   "Sēžu virtuvē un gribu izmēģināt",
+   "Paspēlēties ar programmu mājās",
+   "Viltus traktors braukā pa ekrānu",
+   "Ieslēgt simu"
+  ],
+  "answer": "Pieskarieties „{app:SIM}” simulatora joslā: tā to ieslēdz un izslēdz. Pašu joslu parāda un paslēpj „{app:Simulator}” izvēlnē kartes augšā pa kreisi. Kamēr tas ieslēgts, karte nerāda īsto traktoru."
+ },
+ "satellites": {
+  "ask": [
+   "Cik ir satelītu?",
+   "Kur redzēt GPS datus?",
+   "Korekcijas vecums",
+   "Parādi HDOP",
+   "Redzamo satelītu skaits",
+   "Cik svaigi ir korekcijas dati?",
+   "Uztveršanas sīkumi",
+   "Uztvērēja signāla kvalitāte",
+   "Augstums un koordinātas šeit"
+  ],
+  "answer": "Pieskarieties GPS zīmei kartes augšā: tur ir satelīti, precizitāte un korekcijas vecums. Ja vecums pārsniedz kādas desmit sekundes, korekcija nepienāk."
+ },
+ "antenna": {
+  "ask": [
+   "Iestatīt antenas vietu",
+   "Antenas augstums",
+   "Pārliku GPS antenu",
+   "Sēne uz jumta ir pārbīdīta",
+   "Cik augstu uztvērējs ir virs zemes?",
+   "Antena nav kabīnes vidū",
+   "Attālums no antenas līdz aizmugures asij",
+   "Tagad uzliku kupolu uz motora pārsega",
+   "Ievadīt antenas nobīdi"
+  ],
+  "answer": "Kreisajā pusē: „{app:Vehicle & Tool}”, „{app:Configure Vehicle…}”, lapa „{app:Antenna}”. Nomēriet augstumu no zemes, attālumu no aizmugures ass un no vidus. Nepareizs augstums nogāzēs rada kļūdas."
+ },
+ "curve": {
+  "ask": [
+   "Ierakstīt līku līniju",
+   "Navigācija pa līkumu",
+   "Sekot līknei, nevis taisnei",
+   "Mans lauks ir banāna formā",
+   "Līkas vagas, ne taisnas",
+   "Braukt gar līkumotu upīti",
+   "Saglabāt izliektu sliedi",
+   "Ceļa mala nav taisna, gribu nokopēt tās formu",
+   "Kā ierakstīt līkni?"
+  ],
+  "answer": "Kartes apakšā pieskarieties AB pogai, izvēlieties „{app:Quick AB Line}”, tur „{app:Curve}”. Izbrauciet līkumu no sākuma līdz galam un pabeidziet."
+ },
+ "choose-line": {
+  "ask": [
+   "Izvēlēties citu līniju",
+   "Atkal lietot saglabātu līniju",
+   "Kura AB līnija ir aktīva?",
+   "Man te ir trīs līnijas, ņemt otro",
+   "Paņemt no saraksta pērnā gada sliedi",
+   "Nākamo sliedi, lūdzu",
+   "Tas seko nepareizajai līnijai",
+   "Kur ir manas saglabātās sliedes?",
+   "Pārslēgt uz līniju otram virzienam"
+  ],
+  "answer": "Kartes apakšā pieskarieties AB pogai un atveriet vadlīniju sarakstu: pieskarieties vajadzīgajai. „{app:Next track}” labajā malā pārslēdz uz nākamo."
+ },
+ "delete-line": {
+  "ask": [
+   "Izdzēst AB līniju",
+   "Pārdēvēt vadlīniju",
+   "Aizvākt vecās līnijas",
+   "Sliežu par daudz, dažas jāizmet",
+   "Iedot līnijai nosaukumu",
+   "Izmest vadības sliedi",
+   "Nodzēst šo līkni",
+   "Sakārtot sliežu sarakstu",
+   "Līnijai ir muļķīgs nosaukums, nomaini to"
+  ],
+  "answer": "Kartes apakšā pieskarieties AB pogai un atveriet vadlīniju sarakstu. Izvēlieties līniju: tur to var pārdēvēt vai izdzēst. Izdzēsta līnija neatgriežas."
+ },
+ "nudge": {
+  "ask": [
+   "Mazliet pabīdīt līniju",
+   "Pavirzīt AB līniju sāņus",
+   "Līnijai jāiet caur traktoru",
+   "Pastumt sliedi piecus centimetrus pa labi",
+   "Līnija ir mazliet blakus manām vecajām risēm",
+   "Atved līniju pie manis",
+   "Pievilkt līniju traktoram",
+   "Izlabot sliedi ar bultām",
+   "Pabīdīt par plaukstas tiesu"
+  ],
+  "answer": "Kartes apakšā pieskarieties AB pogai: ar tur esošajām bultām līniju bīda sāņus. „{app:Snap line to pivot}” pārceļ to tur, kur stāv traktors."
+ },
+ "auto-track": {
+  "ask": [
+   "Pašam izvēlēties tuvāko līniju",
+   "Mainīt līnijas automātiski",
+   "Lai atrod līniju, pie kuras stāvu",
+   "Ņemt to sliedi, kas vistuvāk",
+   "Negribu katru reizi izvēlēties līniju",
+   "Pārlēkt uz pareizo sliedi, kad iegriežos",
+   "Ieslēgt auto vadlīniju",
+   "Noteikt, kurā vagā esmu",
+   "Gudra pārslēgšanās starp manām sliedēm"
+  ],
+  "answer": "Kartes labajā malā pieskarieties „{app:Auto track}”: tas pats ņem tuvāko līniju. Poga redzama tikai, ja ir vismaz divas līnijas, viena no tām izvēlēta un „{app:Contour}” izslēgts."
+ },
+ "contour": {
+  "ask": [
+   "Sekot jau paveiktā malai",
+   "Braukt gar manu iepriekšējo gājienu",
+   "Kontūras vadība",
+   "Bez līnijas, vienkārši gar apstrādāto",
+   "Atkārtot iepriekšējā apļa formu",
+   "Turēties pie uzartās malas",
+   "Strādāt apli pēc apļa, sekojot sev",
+   "Lauks viss greizs, braukšu pēc savas pēdas",
+   "Turēties blakus apsētajai joslai"
+  ],
+  "answer": "Kartes labajā malā pieskarieties „{app:Contour}”. Tad tas seko jūsu apstrādātā malai bez AB līnijas. Labi laukiem ar līkām malām."
+ },
+ "headland": {
+  "ask": [
+   "Izveidot apgriešanās joslu",
+   "Iestatīt apgriešanās joslas platumu",
+   "Atstāt galos vietu apgriezties",
+   "Atzīmēt griešanās zonu",
+   "Divi smidzinātāja platumi katrā galā",
+   "Kur izveidot gala joslas?",
+   "Gribu 24 metru ārējo apli",
+   "Apgriešanās josla tikai īsajās malās",
+   "Noteikt zonu, kur apgriežos"
+  ],
+  "answer": "Vispirms laukam vajag robežu. Kreisajā pusē atveriet „{app:Field Tools}”, „{app:Field Builder}”, lapu „{app:Headland}”, un pievienojiet joslu: ap visu lauku vai tikai galos."
+ },
+ "headland-sections": {
+  "ask": [
+   "Sekcijas izslēgtas apgriešanās joslā",
+   "Smidzina griežoties",
+   "Apstrādāt galus beigās",
+   "Aizvērt stieni lauka galos",
+   "Apgriešanās joslā vēl nesēt",
+   "Turēt ciet, līdz esmu ārā no gala joslas",
+   "Sprauslas gala zonā paliek vaļā",
+   "Ārējos apļus braukšu beigās, tos nesmidzināt",
+   "Atļaut vai liegt sekcijas apgriešanās joslā"
+  ],
+  "answer": "„{app:Section control in headland}” kartes apakšā nosaka, vai sekcijas tur drīkst strādāt. Pašai apgriešanās joslai jābūt izveidotai un ieslēgtai."
+ },
+ "flag": {
+  "ask": [
+   "Atzīmēt akmeni kartē",
+   "Uzlikt karodziņu",
+   "Iegaumēt sliktu vietu laukā",
+   "Te ir liels akmens, pierakstīt",
+   "Iespraust adatu šajā vietā",
+   "Slapja vieta, gribu to atkal atrast",
+   "Atzīmēt dadžus",
+   "Nomest marķieri",
+   "Saglabāt šo vietu kā punktu"
+  ],
+  "answer": "Kartes apakšā pieskarieties karogam un izvēlieties „{app:Place Flag Here}” vai citai vietai „{app:Place Flag on Map}”. „{app:Flag List}” rāda visus, un tur tos var dzēst."
+ },
+ "tramlines": {
+  "ask": [
+   "Izveidot tehnoloģiskās sliedes",
+   "Sagatavot sliedes smidzinātājam",
+   "Sējot atstāt riteņu sliedes",
+   "Joslas vēlākai smidzināšanai",
+   "Aizvērt divas rindas riepām",
+   "Katrs ceturtais gājiens ar sliedi",
+   "Kur ies smidzinātāja riteņi?",
+   "Saplānot sliedes kviešos",
+   "Sliežu atstatums 24 metri"
+  ],
+  "answer": "Vispirms vajag līniju. Kreisajā pusē atveriet „{app:Field Tools}”, „{app:Field Builder}”, lapu „{app:Tram}”. Tur iestatiet smidzinātāja platumu un cik gājienu."
+ },
+ "no-turn": {
+  "ask": [
+   "Tas neveic U-pagriezienu",
+   "Saka, ka pagriezienam nav vietas",
+   "U-pagrieziens tiek noraidīts",
+   "Vietas par maz, vagas galā sūdzas",
+   "Kāpēc tas šeit atsakās griezties?",
+   "Pagrieziena bulta paliek sarkana",
+   "Šajā galā automātiskais pagrieziens netiek uzzīmēts",
+   "Lauka stūrī tas negriežas",
+   "Pagrieziens neiespējams, ko tagad?"
+  ],
+  "answer": "Šajā galā vietai jāpietiek gan nākamajam gājienam, gan pagriezienam. „{app:Vehicle & Tool}”, „{app:Configure Tool…}”, lapa „{app:U-Turn}”: mazāks rādiuss vai attālums no robežas dod vietu. Kur neder, grieziet ar roku."
+ },
+ "turn-size": {
+  "ask": [
+   "Padarīt pagriezienu platāku",
+   "Iestatīt pagrieziena rādiusu",
+   "U-pagrieziens manam agregātam par šauru",
+   "Jūgstienis griežoties trāpa riepā",
+   "Lielāks loks vagas galā",
+   "Griežas pārāk strauji",
+   "Cik tālu no malas tas sāk griezties?",
+   "Mans traktors tik šauri nespēj apgriezties",
+   "Lēzenāku cilpu, lūdzu"
+  ],
+  "answer": "Kreisajā pusē atveriet „{app:Vehicle & Tool}”, „{app:Configure Tool…}”, lapu „{app:U-Turn}”. Tur ir rādiuss, attālums no robežas un taisnais posms pēc pagrieziena."
+ },
+ "skip-rows": {
+  "ask": [
+   "Griežoties izlaist vagas",
+   "Iegriezties katrā otrajā gājienā",
+   "Izlaist vienu gājienu",
+   "Divas vagas garām, lai vairāk vietas apmest loku",
+   "Pārlēkt blakus gājienam",
+   "Katru otro sliedi, pārējās aizpildīšu vēlāk",
+   "Izlaižamo skaitītājs",
+   "Blakus vagā uzreiz netieku, ej vienu tālāk",
+   "Pamīšus gājieni"
+  ],
+  "answer": "Ja līnija izvēlēta, viena poga kartes apakšā nosaka, cik vagas izlaist. Blakus esošā maina secību: parasta, pamīšus vai apstrādāto izlaišana. Parastā pie izlaistajām vagām neatgriežas."
+ },
+ "turn-by-hand": {
+  "ask": [
+   "Tagad griezties pa kreisi",
+   "U-pagrieziens ar pogas spiedienu",
+   "Sākt pagriezienu pašam",
+   "Apmest loku pa labi tepat",
+   "Gribu pats pateikt, kad griezties",
+   "Pagriezties pirms gala, priekšā slapja bedre",
+   "Dzeltenā pagrieziena bulta",
+   "Manuāls pagrieziens",
+   "Apgriezties tūlīt"
+  ],
+  "answer": "Kad autostūrēšana ieslēgta, kartē pieskarieties dzeltenajai bultai pa kreisi vai labi: traktors griežas uzreiz, tāpēc vispirms apskatieties! Ja bultu nav, ieslēdziet „{app:U-Turn}”: „{app:Screen & Alerts}”, „{app:Buttons & Sounds}”."
+ },
+ "recorded-path": {
+  "ask": [
+   "Ierakstīt manu ceļu un nobraukt vēlreiz",
+   "Atkārtot to pašu maršrutu",
+   "Ierakstīt taku",
+   "Iemācīt maršrutu un lai to atkārto",
+   "Katru reizi braukt to pašu ceļu uz torni",
+   "Mana brauciena atskaņošana",
+   "Saglabāt ceļu, ko izbraucu cauri augļu dārzam",
+   "Iegaumēt šo braucienu",
+   "Braukt tieši tur, kur biju"
+  ],
+  "answer": "Ar atvērtu lauku: „{app:Field Tools}”, „{app:Recorded Path}”, brauciet, kamēr ieraksta, tad saglabājiet. Vēlāk izvēlieties zem „{app:Playback}”, palaidiet un ieslēdziet autostūrēšanu. Traktors tad pats stūrē uz ceļu: vērojiet."
+ },
+ "obstacle": {
+  "ask": [
+   "Laukā ir stabs",
+   "Uzzīmēt saliņu laukā",
+   "Turēt sekcijas izslēgtas ap dīķi",
+   "Elektrības masts lauka vidū",
+   "Laukā ir koku puduris",
+   "Izgriezt laukā caurumu",
+   "Aka, kurai jāapbrauc",
+   "Iekšējā robeža",
+   "Nesmidzināt purvainu vietu vidū"
+  ],
+  "answer": "Kad robeža ir, kreisajā pusē atveriet „{app:Field Tools}”, tad „{app:Boundary}”. Apbrauciet šķērsli vai uzzīmējiet to. Tā iekšpusē sekcijas izslēdzas. Apkārt stūrējiet paši."
+ },
+ "pivot-field": {
+  "ask": [
+   "Navigācija pa apli",
+   "Lauks ar rotējošo laistītāju",
+   "Līnijas ap apļa centru",
+   "Apaļš lauks ar laistītāju",
+   "Apļveida sliedes",
+   "Laistām ar apļveida iekārtu",
+   "Braukt apļus ap centra punktu",
+   "Riņķi, nevis taisnas vagas",
+   "Laistīšanas iekārta atstāj risas, sekot tām"
+  ],
+  "answer": "Kartes apakšā pieskarieties AB pogai, tad „{app:Quick AB Line}”. Zem „{app:Water Pivot}” izbrauciet daļu apļa vai ierakstiet centra vietu."
+ },
+ "easy-drive": {
+  "ask": [
+   "Braukt taisni, neveidojot lauku",
+   "Ātra navigācija tikai šodienai",
+   "Sākt uzreiz, bez saglabāšanas",
+   "Vajag tikai līniju, neko citu",
+   "Palīdzu kaimiņam, nekas nav jāglabā",
+   "Izlaist visu iestatīšanu un aiziet",
+   "Tikai gaismas josla uz pusstundu",
+   "Pagaidu darbs bez nosaukuma",
+   "Vienkāršais režīms, ierakstu platumu un braucam"
+  ],
+  "answer": "Vispirms aizveriet atvērto lauku. Kreisajā pusē atveriet „{app:Field Operations}”, tad „{app:Easy Drive}”. Ierakstiet darba platumu un brauciet. Aizverot nekas no tā nepaliek."
+ },
+ "line-from-edge": {
+  "ask": [
+   "Līnija gar lauka malu",
+   "Izveidot AB līniju no robežas",
+   "Paralēli garākajai malai",
+   "Vagas gar garo dzīvžogu",
+   "Izmantot robežu kā vadlīniju",
+   "Ņemt virzienu no lauka malas",
+   "Sliede blakus žogam, veidota no kontūras",
+   "Vadlīnija katrai malai",
+   "Sekot perimetra formai"
+  ],
+  "answer": "Kartes apakšā pieskarieties AB pogai, tad „{app:Quick AB Line}”. „{app:From Field Boundary}” izveido līniju no garākās malas, no visām malām vai līkni gar robežu."
+ },
+ "clear-coverage": {
+  "ask": [
+   "Nodzēst iekrāsoto laukumu",
+   "Sākt lauku atkal no gala",
+   "Izdzēst pārklājumu",
+   "Noslaucīt zaļo krāsu",
+   "Rāda visu kā paveiktu, bet gribu darīt vēlreiz",
+   "Otrā smidzināšana, kartei jābūt tīrai",
+   "Atiestatīt apstrādāto platību",
+   "Noņemt krāsu no lauka",
+   "Aizmirsti, ko te izbraucu"
+  ],
+  "answer": "Kreisajā pusē atveriet „{app:Field Tools}”, tad „{app:Delete Applied Area}”. To nevar atsaukt. Jaunam darbam labāk sākt jaunu darbu: tad vecais paliek."
+ },
+ "overlap": {
+  "ask": [
+   "Iestatīt pārklājumu",
+   "Gājieniem jāpārklājas par desmit centimetriem",
+   "Ar nolūku atstāt spraugu starp gājieniem",
+   "Lai gājieni mazliet iet viens otram pāri",
+   "Ieiet piecus centimetrus iepriekšējā gājienā",
+   "Drošības rezerve, lai nekas nepaliek",
+   "Vagas mazliet ciešāk",
+   "Cik daudz braucu pāri blakus joslai?",
+   "Atstatums šaurāks par mašīnas platumu"
+  ],
+  "answer": "Kreisajā pusē atveriet „{app:Vehicle & Tool}”, „{app:Configure Tool…}”, lapu „{app:Tool}”, tur „{app:Offset}”. Zem „{app:Overlap / gap}” ierakstiet, cik daudz un vai tas ir pārklājums vai sprauga."
+ },
+ "section-timing": {
+  "ask": [
+   "Sekcijas pārslēdzas par vēlu",
+   "Sprauslas atveras par agru",
+   "Gala joslā paliek neapstrādāta strēmele",
+   "Stienis aizveras tikai, kad esmu pāri malai",
+   "Sēja sākas metru aiz līnijas",
+   "Vārstu aizture",
+   "Iestatīt skatīšanos uz priekšu",
+   "Atveras, kad jau esmu sējumā",
+   "Sējmašīnas ieslēgšanās un izslēgšanās laiki"
+  ],
+  "answer": "Kreisajā pusē atveriet „{app:Vehicle & Tool}”, „{app:Configure Tool…}”, lapu „{app:Tool}”, „{app:Timing}”. Lielāks „{app:Look ahead on (s)}” atver agrāk, lielāks „{app:Look ahead off (s)}” aizver agrāk."
+ },
+ "section-setup": {
+  "ask": [
+   "Cik sekciju ir manam smidzinātājam?",
+   "Iestatīt katras sekcijas platumu",
+   "Sadalīt stieni sekcijās",
+   "Stienim ir septiņas trīs metru daļas",
+   "Sekciju skaits",
+   "Sadalīt smidzinātāju daļās",
+   "Malējās daļas ir šaurākas par vidējām",
+   "Astoņrindu sējmašīna, katra rinda atsevišķi",
+   "Kā pievienot vēl sekcijas?"
+  ],
+  "answer": "Kreisajā pusē atveriet „{app:Vehicle & Tool}”, „{app:Configure Tool…}”, lapu „{app:Tool}”, „{app:Sections}”. Ierakstiet, cik to ir un katras platumu. Kopā sanāk darba platums."
+ },
+ "one-section": {
+  "ask": [
+   "Ar roku izslēgt vienu sekciju",
+   "Aizvērt tikai stieņa kreiso pusi",
+   "Sekcijas ar roku",
+   "Izslēgt pēdējo sprauslu grupu gar grāvi",
+   "Labo spārnu atstāt izslēgtu",
+   "Gribu daļas ieslēgt un izslēgt ar klikšķi",
+   "Stieņa manuālais režīms",
+   "Izslēgt pusi smidzinātāja",
+   "Vienai daļai jāpaliek ciet"
+  ],
+  "answer": "Pieskarieties sekcijas pogai rindā kartes apakšā: tā mainās starp izslēgtu, automātisku un ieslēgtu. „{app:Manual sections}” labajā malā pārslēdz visas ar roku."
+ },
+ "area-done": {
+  "ask": [
+   "Cik hektāru esmu apstrādājis?",
+   "Cik daudz lauka vēl palicis?",
+   "Kad es būšu galā?",
+   "Kāda platība līdz šim?",
+   "Cik liels gabals vēl jāpaveic?",
+   "Atlikušais laiks šajā laukā",
+   "Vai ir vērts šodien sākt atlikušo?",
+   "Cik procenti gatavi",
+   "Parādīt apstrādāto platību"
+  ],
+  "answer": "Pieskarieties skaitļu rindai kartes augšā: tur ir apstrādātā un atlikusī platība, pārklājums un atlikušais laiks. Par iepriekšējām dienām ir lapa „{os:m-worklog}”."
+ },
+ "hydraulic": {
+  "ask": [
+   "Pacelt agregātu apgriešanās joslā",
+   "Automātisks hidrauliskais pacēlājs",
+   "Agregāts pats neceļas",
+   "Lai arklu vagas galā paceļ pats",
+   "Trīspunktu uzkare augšā lejā automātiski",
+   "Nolaist atkal, kad iebraucu atpakaļ",
+   "Pacēlājs nereaģē",
+   "Lai kultivatoru paceļ pirms griešanās",
+   "Iestatīt celšanas laikus"
+  ],
+  "answer": "Vajag mašīnas moduli un ieslēgtu apgriešanās joslu. Pacēlājs un tā laiki: „{app:Vehicle & Tool}”, „{app:Configure Tool…}”, lapa „{app:Machine}”. Tad braucot agregāts kustas pats: izmēģiniet, kad neviena nav tuvumā!"
+ },
+ "isobus": {
+  "ask": [
+   "Pieslēgt ISOBUS agregātu",
+   "Uzdevumu kontrolieris caur ISOBUS",
+   "Agregātu neredz CAN kopnē",
+   "Vadīt smidzinātāju caur zaļo apaļo kontaktligzdu",
+   "Presei ir ISOBUS, vai te darbosies?",
+   "Pievienot CAN adapteri",
+   "Universālais terminālis, TC, sekcijas pa CAN",
+   "Izkliedētājs ir iesprausts, bet neparādās",
+   "Palaist ISOBUS"
+  ],
+  "answer": "Iespraudiet CAN adapteri. Tad kreisajā pusē atveriet „{app:Network IO}”, {app:ISOBUS}, izvēlieties adapteri un spiediet palaist. Lapa „{os:m-test}” rāda, vai adapteris atrasts un vai kāds atbild."
+ },
+ "hard-edge": {
+  "ask": [
+   "Agregāts griežoties pārsveras pāri žogam",
+   "Turēt agregātu lauka iekšpusē",
+   "Malā ir grāvis",
+   "Stienis apgriežoties trāpa kokos",
+   "Neļaut sējmašīnai izlīst pāri robežai",
+   "Tur ir siena, turēt aizmuguri tālāk",
+   "Aizmugure iesniedzas kaimiņa labībā",
+   "Cietā robeža",
+   "Nekas nedrīkst sniegties pāri malai"
+  ],
+  "answer": "Kreisajā pusē atveriet „{app:Field Tools}”, „{app:Boundary}”, un atzīmējiet robežu kā cietu: tad agregāts pagriezienā paliek iekšpusē. Ar platu agregātu automātisko pagriezienu tad ir mazāk."
+ },
+ "aerial": {
+  "ask": [
+   "Parādīt satelīta attēlu",
+   "Kartē nav gaisa foto",
+   "Skats no augšas zem lauka",
+   "Gribu redzēt kokus un ceļus kā Google Maps",
+   "Fona fotoattēls",
+   "Bing bildes zem manām līnijām",
+   "Kartē tikai režģis, parādi īsto zemi",
+   "Ieslēgt attēlus",
+   "Mana lauka ortofoto"
+  ],
+  "answer": "Kreisajā pusē pieskarieties ekrāna attēlam, tad „{app:Screen & Alerts}”, un ieslēdziet „{app:Aerial Imagery}”. Pirmoreiz vajag internetu un lauku ar robežu. Pēc tam attēls paliek iekārtā."
+ },
+ "new-field": {
+  "ask": [
+   "Izveidot jaunu lauku",
+   "Sākt darbu laukā pirmoreiz",
+   "Uzsākt lauku šeit",
+   "Iznomāju zemi, ielikt to programmā",
+   "Pievienot zemes gabalu",
+   "Šīs zemes vēl nav sarakstā",
+   "Pirmo reizi te, kā sākt?",
+   "Iedot šai zemei nosaukumu un sākt",
+   "Reģistrēt vēl vienu gabalu"
+  ],
+  "answer": "Stāviet uz lauka. Kreisajā pusē atveriet „{app:Field Operations}”, tad „{app:New Field}”, un ierakstiet nosaukumu. Pēc tam ierakstiet robežu un izveidojiet līniju."
+ },
+ "open-field": {
+  "ask": [
+   "Atvērt lauku",
+   "Sākt darbu saglabātā laukā",
+   "Kur ir mani lauki?",
+   "Ielādēt lielo gabalu pie upes",
+   "Izvēlēties lauku no saraksta",
+   "Esmu atpakaļ zemē, ko jau uzmērīju",
+   "Uzsākt darbu",
+   "Parādīt manu lauku sarakstu",
+   "Kurā laukā es esmu? Atver to"
+  ],
+  "answer": "Kreisajā pusē atveriet „{app:Field Operations}”, tad „{app:Fields}”. Pieskarieties laukam un nospiediet „{app:Start a job on this field}”: tad paveiktais saglabājas."
+ },
+ "go-on": {
+  "ask": [
+   "Turpināt, kur vakar paliku",
+   "Turpināt pēdējo darbu",
+   "Strādāt tālāk tajā pašā laukā",
+   "Turpināt no vakarvakara",
+   "Lietus pārtrauca, tagad gribu pabeigt atlikušo",
+   "Atsākt",
+   "Atgūt pusratā atstātu darbu",
+   "Tas pats darbs kā pirms pusdienām",
+   "Ielādēt vakardienas pārklājumu"
+  ],
+  "answer": "Kreisajā pusē atveriet „{app:Field Operations}”, tad „{app:Resume Last Job}”. Vecāks darbs ir zem „{app:Jobs}”: pieskarieties tam, un tas turpinās."
+ },
+ "close-field": {
+  "ask": [
+   "Aizvērt lauku",
+   "Lauks ir pabeigts",
+   "Saglabāt darbu",
+   "Te gatavs, uz nākamo",
+   "Iziet no šī lauka",
+   "Vai tas saglabā, ko izdarīju?",
+   "Beigt darbu",
+   "Kārtīgi iziet no lauka",
+   "Kā pabeigt laukā?"
+  ],
+  "answer": "Kreisajā pusē atveriet „{app:Field Operations}” un nospiediet „{app:Close}”. Darbs braucot saglabājas pats. Ja prasa par nesaglabātu pārklājumu, izvēlieties „{app:Save to Job}”."
+ },
+ "delete-field": {
+  "ask": [
+   "Izdzēst lauku",
+   "Aizvākt vecos laukus",
+   "Sarakstā par daudz lauku",
+   "To zemi vairs neapstrādāju, izņemt ārā",
+   "Sakārtot manu lauku sarakstu",
+   "Tikt vaļā no izmēģinājuma lauka",
+   "Nodzēst zemes gabalu",
+   "Izmest pagājušās sezonas laukus",
+   "Noņemt lauku no termināļa"
+  ],
+  "answer": "Lapā „{os:m-fields}” atzīmējiet laukus un nospiediet „{os:fi-del}”. Ja lauks ir atvērts, vispirms aizveriet to. Zem „{os:fi-kept}” to vēl kādu laiku var atgūt."
+ },
+ "kml": {
+  "ask": [
+   "Ielādēt KML failu",
+   "Izveidot lauku no Google Earth",
+   "Lauks no ISO-XML faila",
+   "Uzzīmēju lauku datorā, kā to dabūt iekšā?",
+   "No biroja iedeva zemes formu failā",
+   "Importēt no platību maksājumu kartes",
+   "Pārvērst KML par lauku",
+   "Importēt ISOXML no saimniecības programmas",
+   "TASKDATA mape"
+  ],
+  "answer": "Nokopējiet failu zibatmiņā un iespraudiet to. Lapā „{os:m-fields}” izvēlieties „{os:fi-stick}” un nokopējiet. Tad kartes kreisajā pusē: „{app:Field Operations}”, „{app:From KML}” vai „{app:From ISO-XML}”."
+ },
+ "fields-to-stick": {
+  "ask": [
+   "Kopēt manus laukus USB zibatmiņā",
+   "Aiznest laukus uz datoru",
+   "Saglabāt tikai laukus",
+   "Eksportēt laukus",
+   "Man vajag lauku failus datorā",
+   "Dabūt laukus ārā no šīs planšetes",
+   "Ielikt dažus laukus zibatmiņā",
+   "Iedot pakalpojuma sniedzējam laukus uz spraudņa",
+   "Izrakstīt laukus ārā"
+  ],
+  "answer": "Iespraudiet zibatmiņu. Lapā „{os:m-fields}” atzīmējiet laukus un nospiediet „{os:fi-out}”. Gaidiet, līdz tā pasaka, ka zibatmiņu var izņemt."
+ },
+ "send-field": {
+  "ask": [
+   "Nosūtīt lauku uz citu traktoru",
+   "Kopēt lauku bez zibatmiņas",
+   "Paņemt lauku no otra termināļa",
+   "Nodot šo lauku brāļa terminālī",
+   "Pārsūtīt starp diviem termināļiem pa WiFi",
+   "Otram braucējam arī vajag šo lauku",
+   "Saņemt lauku no otras kastes",
+   "Dalīties ar lauku, izmantojot kodu",
+   "Pārmest lauku smidzinātāja traktoram"
+  ],
+  "answer": "Abām jābūt tajā pašā WiFi. Saņēmējā atveriet „{os:m-fields}” un spiediet „{os:sh-get}”: parādās kods. Otrā atzīmējiet lauku, spiediet „{os:sh-send}” un ierakstiet kodu."
+ },
+ "agshare": {
+  "ask": [
+   "Augšupielādēt lauku AgShare",
+   "Lejupielādēt laukus no interneta",
+   "Kas ir AgShare?",
+   "Ielikt manu lauku mākonī",
+   "Lauki tiešsaistē, kur pieteikties?",
+   "Ievadīt AgShare atslēgu",
+   "Dalīties ar laukiem tīmeklī ar citiem zemniekiem",
+   "Dabūt lauku no mākoņa",
+   "Lauku vietnes API atslēga"
+  ],
+  "answer": "AgShare ir vieta internetā laukiem. Šajā programmas versijā tā ir izslēgta, tāpēc tai nav pogu. Laukus uz citu iekārtu pārnes ar zibatmiņu vai pa WiFi: lapa „{os:m-fields}”."
+ },
+ "work-log": {
+  "ask": [
+   "Kur redzēt, ko katru dienu strādāju?",
+   "Pagājušās nedēļas stundas un hektāri",
+   "Uztaisīt Excel tabulu par manu darbu",
+   "Ko es darīju otrdien?",
+   "Manu darbu dienasgrāmata",
+   "Vajag sarakstu rēķinam",
+   "Uzskaite iestādēm, kad kuru lauku smidzināju?",
+   "Kopsumma par mēnesi",
+   "Eksportēt stundas tabulā"
+  ],
+  "answer": "Lapa „{os:m-worklog}” rāda pa dienām: lauks, mašīna, stundas un hektāri. Tā aizpildās pati, kamēr darbs ir atvērts. „{os:wl-save}” izveido tabulu programmai Excel."
+ },
+ "auto-copy": {
+  "ask": [
+   "Kopēt laukus pašam",
+   "Automātiska rezerves kopija zibatmiņā",
+   "Atstāt zibatmiņu iespraustu saglabāšanai",
+   "Vienmēr aizmirstu saglabāt, dari to manā vietā",
+   "Ik stundu kopija zibatmiņā",
+   "Turēt spraudni iekšā visu sezonu",
+   "Lauku saglabāšana pēc grafika",
+   "Vai zibatmiņā raksta pati?",
+   "Regulāras kopijas, man neko nedarot"
+  ],
+  "answer": "Lapā „{os:m-usb}” ieslēdziet „{os:us-auto}”. Iesprausta zibatmiņa katru stundu saņem jaunu kopiju. Neizraujiet to, kamēr mazā zibatmiņas zīme pa kreisi mirgo."
+ },
+ "vehicle-setup": {
+  "ask": [
+   "Sagatavot jaunu traktoru",
+   "Ievadīt riteņu bāzi",
+   "Mana traktora izmēri",
+   "Nopirku lielāku traktoru, kur to ierakstīt?",
+   "Attālums starp priekšējo un aizmugurējo asi",
+   "Riteņu šķērsbāze",
+   "Pievienot transportlīdzekli",
+   "Lauzta rāmja traktors vai kombains, kur izvēlēties?",
+   "Mana Fendt gabarīti"
+  ],
+  "answer": "Kreisajā pusē atveriet „{app:Vehicle & Tool}”, tad „{app:Configure Vehicle…}”. Ierakstiet riteņu bāzi, šķērsbāzi un antenas vietu. Nomēriet, neminiet: stūrēšana uz tiem paļaujas."
+ },
+ "change-tool": {
+  "ask": [
+   "Pārslēgt uz citu saglabātu agregātu",
+   "Piekabināju citu agregātu",
+   "Ielādēt smidzinātāja iestatījumus",
+   "Pārslēgties starp diviem traktoriem",
+   "Šodien smidzinu, vakar sēju, nomaini profilu",
+   "Izvēlēties no saraksta ecēšas",
+   "Uzliku atpakaļ veco sējmašīnu, atsauc tās vērtības",
+   "Lietot otra traktora profilu",
+   "Ielādēt izvēlēto",
+   "Tas vēl domā, ka pļaujmašīna ir klāt"
+  ],
+  "answer": "Kreisajā pusē atveriet „{app:Vehicle & Tool}”. Sarakstos pieskarieties vajadzīgajam traktoram un agregātam, tad nospiediet „{app:Load Selected}”."
+ },
+ "tools-to-stick": {
+  "ask": [
+   "Kopēt agregātu iestatījumus zibatmiņā",
+   "Aiznest traktora iestatījumus uz citu termināli",
+   "Transportlīdzekļi un agregāti USB zibatmiņā",
+   "Eksportēt mašīnu profilus",
+   "Viena sējmašīna diviem traktoriem, kā pārnest vērtības?",
+   "Ielikt stūrēšanas vērtības zibatmiņā",
+   "Importēt transportlīdzekļa profilu",
+   "Iedot draugam mana agregāta failu",
+   "Pārnest profilus no vienas kastes uz otru"
+  ],
+  "answer": "Iespraudiet zibatmiņu un atveriet „{os:m-usb}”: tur ir „{os:vt-title}”. Pēc cita traktora iestatījumu ielādes pirms braukšanas pārbaudiet izmērus un stūrēšanu."
+ },
+ "tool-offset": {
+  "ask": [
+   "Agregāts nav vidū",
+   "Pļaujmašīnas nobīde pa labi",
+   "Mans agregāts strādā vienā pusē",
+   "Smalcinātājs karājas ārā pa labi",
+   "Nobīdīts sānis aiz traktora",
+   "Sānu pļaujmašīna, kā to pateikt?",
+   "Arkls sēž nost no centra",
+   "Pusmetru vairāk pa kreisi nekā traktors",
+   "Asimetrisks agregāts"
+  ],
+  "answer": "Kreisajā pusē atveriet „{app:Vehicle & Tool}”, „{app:Configure Tool…}”, lapu „{app:Tool}”, „{app:Offset}”. Ierakstiet, cik tālu tā vidus ir no traktora vidus un uz kuru pusi."
+ },
+ "hitch": {
+  "ask": [
+   "Iekrāsotais ir aiz vai priekšā agregātam",
+   "Velkama agregāta iestatīšana",
+   "Jūgstieņa garums",
+   "Krāsa parādās par daudz priekšā",
+   "Uzkarināms vai velkams, kur izvēlēties?",
+   "Attālums no sakabes līdz zariem",
+   "Pārklājums atpaliek no sējmašīnas",
+   "Priekšā uzkarināts agregāts",
+   "Starpā vilkts, gaisa bunkurs aiz sējmašīnas"
+  ],
+  "answer": "„{app:Vehicle & Tool}”, „{app:Configure Tool…}”: izvēlieties „{app:Type}”, tad „{app:Hitch}”. Velkamam: garums no jūgtapas līdz riteņiem un lapā „{app:Pivot}” no riteņiem līdz darba vietai. Uzkarinātam: līdz darba vietai."
+ },
+ "wifi-fails": {
+  "ask": [
+   "WiFi nepieslēdzas",
+   "Nepareiza WiFi parole",
+   "Mana tīkla nav sarakstā",
+   "Visu laiku saka, ka rūtera atslēga nepareiza",
+   "Neatrod manu rūteri",
+   "Mēģina pievienoties un padodas",
+   "Bezvadu savienojums visu laiku krīt nost",
+   "Mans tīklājs neparādās",
+   "Slēptā tīkla nosaukums"
+  ],
+  "answer": "Pārbaudiet paroli: lielie un mazie burti atšķiras. Pieejiet tuvāk rūterim vai telefonam un spiediet „{os:wifi-scan}”. Tīkls, kas nerāda nosaukumu, ir zem „{os:wifi-other}”."
+ },
+ "mobile": {
+  "ask": [
+   "Internets ar SIM karti",
+   "Mobilais internets nestrādā",
+   "Ievadīt SIM kartes PIN",
+   "Ieliku datu karti, nekas nenotiek",
+   "4G modems",
+   "LTE spraudnis planšetē",
+   "Datu plāns, kur likt APN?",
+   "Tikt tīmeklī caur mobilo tīklu",
+   "Kur liek SIM karti?"
+  ],
+  "answer": "Ja iekārtā ir modems, ir lapa „{os:m-mobile}”: ieslēdziet to un, ja prasa, ierakstiet kartes PIN. Ja lapas izvēlnē nav, sistēma modemu nav atradusi."
+ },
+ "own-wifi": {
+  "ask": [
+   "Lai terminālis veido savu WiFi",
+   "Lietot telefonu bez rūtera",
+   "WiFi uz lauka planšetei",
+   "Pats būt par tīklāju",
+   "Izveidot piekļuves punktu",
+   "Kabīnē nav rūtera, kā planšete tiks klāt?",
+   "Lai telefons pieslēdzas tieši šai kastei",
+   "Izdalīt bezvadu tīklu no termināļa",
+   "Piekļuves punktu ieslēgt, lūdzu"
+  ],
+  "answer": "Lapā „{os:m-wifi}” ieslēdziet „{os:hs-title}”. Tur redzamie QR kodi pieslēdz telefonu. Šajā laikā iekārtai nav interneta pa WiFi."
+ },
+ "cable-address": {
+  "ask": [
+   "Kādu adresi vajag terminālim?",
+   "Iestatīt IP adresi",
+   "Moduļi ir citā diapazonā",
+   "Kas ir 192.168.5?",
+   "Nepareizs apakštīkls",
+   "Ethernet iestatījumi",
+   "Salabot kastes tīkla numuru",
+   "Plašu lokālā tīkla konfigurācija",
+   "Statisks IP vadu portam"
+  ],
+  "answer": "Moduļi parasti lieto 192.168.5.x, iekārtai tad ir 192.168.5.10. Lapā „{os:m-wired}” sadaļā „{os:cc-title}” spiediet „{os:cc-go}”: tā pasaka, vai adrese der, un piedāvā to mainīt."
+ },
+ "loose-contact": {
+  "ask": [
+   "Modulis šad tad atkrīt",
+   "Vaļīgs kontakts kabelī",
+   "Savienojums te ir, te nav",
+   "Uz bedres stūres kastīte pazūd",
+   "Pakustināt spraudni, lai atrastu vainu",
+   "Uz sekundi pazaudē plati un atgūst",
+   "Kaut kur slikts savienotājs",
+   "Pārtrūcis vads, kā to atrast?",
+   "Neregulāra vaina elektroinstalācijā"
+  ],
+  "answer": "Lapā „{os:m-wired}” atveriet „{os:cw-title}”. Stāviet uz vietas, spiediet „{os:cw-go}” un pa vienam kustiniet kabeļus: kur kontakts pazūd, rinda kļūst sarkana un atskan signāls."
+ },
+ "volume": {
+  "ask": [
+   "Skaļāk",
+   "Nav skaņas",
+   "Pīkstēšana ir par skaļu",
+   "Motora troksnī nedzirdu trauksmi",
+   "Apklusini to troksni",
+   "Skaļrunis klusē",
+   "Izbeidz to pīkstēšanu",
+   "Nogriez skaņu klusāk",
+   "Kuri brīdinājumi skan?"
+  ],
+  "answer": "Pieskarieties pulkstenim apakšā pa kreisi: tur ir skaļuma slīdnis. Lapā „{os:m-test}” var noklausīties trīs toņus. Trauksmes izvēlas zem ekrāna attēla kreisajā pusē: „{app:Screen & Alerts}”, „{app:Buttons & Sounds}”."
+ },
+ "size": {
+  "ask": [
+   "Viss ir pārāk mazs",
+   "Lielākus burtus un pogas",
+   "Raksts ir par lielu",
+   "Bez brillēm nevaru izlasīt",
+   "Mani pirksti šīm ikonām par resniem",
+   "Palielināt tekstu",
+   "Ekrāna mērogs",
+   "Fonts ir sīciņš",
+   "Izvēlnes neietilpst ekrānā, samazini"
+  ],
+  "answer": "Lapā „{os:m-screen}” mainiet „{os:scale}”. Ja attēls nav labs, pagaidiet: bez atbildes tas pats atgriežas."
+ },
+ "rotate": {
+  "ask": [
+   "Pagriezt attēlu",
+   "Ekrāns ir kājām gaisā",
+   "Lietot planšeti stāvus",
+   "Portrets ainavas vietā",
+   "Piestiprināju planšeti otrādi",
+   "Bilde ir uz sāniem",
+   "Apgriezt displeju",
+   "Mainīt ekrāna orientāciju",
+   "Viss stāv uz galvas"
+  ],
+  "answer": "Lapā „{os:m-screen}” izvēlieties zem „{os:rotate}”. Ekrāns uz brīdi satumst. Ja attēls nav labs, pagaidiet: tas pats atgriežas."
+ },
+ "night": {
+  "ask": [
+   "Tumša karte naktī",
+   "Pārslēgt dienu un nakti",
+   "Tumsā karte žilbina",
+   "Melns fons, kad saule noriet",
+   "Strādāju vēlu, baltā karte sāp acīs",
+   "Tumšais režīms",
+   "Dienas krāsas, lūdzu",
+   "Mainīt tēmu krēslā",
+   "Nakts tēma"
+  ],
+  "answer": "Kreisajā pusē pieskarieties ekrāna attēlam, tad „{app:Screen & Alerts}”: „{app:Day/Night Theme}” nomaina uzreiz, „{app:Auto Day/Night}” dara to pats. Spilgtumam pieskarieties pulkstenim apakšā pa kreisi."
+ },
+ "clock": {
+  "ask": [
+   "Pulkstenis rāda nepareizi",
+   "Uzstādīt laiku",
+   "Datums nav pareizs",
+   "Tas ir stundu priekšā",
+   "Cik pulkstenis uz šī aparāta?",
+   "Vasaras laiks, pats nepārgāja",
+   "Domā, ka ir pagājušais gads",
+   "Noregulēt stundas un minūtes",
+   "Pulkstenis atpaliek"
+  ],
+  "answer": "Ar internetu tas iestatās pats; tikai pārbaudiet, vai laika josla lapā „{os:m-region}” ir pareiza. Bez interneta izmantojiet tur „{os:ck-title}”. Dariet to, stāvot uz vietas."
+ },
+ "frozen": {
+  "ask": [
+   "Ekrāns ir sastindzis",
+   "Programma uzkaras",
+   "Pieskaros, bet nekas nenotiek",
+   "Iestrēdzis, attēls nekustas",
+   "Lietotne avarēja",
+   "Vairs nereaģē",
+   "Braucot attēls stāv",
+   "Piespiedu pārstartēšana, tas neatbild",
+   "Pilnīgi aizķēries"
+  ],
+  "answer": "Stūrējiet ar rokām. Sastindzis ekrāns pēc apmēram pusminūtes pats startē no jauna, autostūrēšana izslēgta. Ja ne, apstājieties, atveriet „{os:m-power}” un spiediet „{os:pw-app}” vai turiet barošanas pogu, līdz iekārta izslēdzas."
+ },
+ "power-gone": {
+  "ask": [
+   "Izslēgties, kad aizdedze izslēgta",
+   "No rīta akumulators tukšs",
+   "Lai pati izslēdzas",
+   "Izņemot atslēgu, tai jāiet gulēt",
+   "Šķūnī paliek ieslēgta visu nakti",
+   "Pa nakti izlādē traktora akumulatoru",
+   "Automātiska izslēgšanās pēc novietošanas",
+   "Izslēgties dažas minūtes pēc motora apturēšanas",
+   "Aizmirstu to izslēgt"
+  ],
+  "answer": "Iekārta ar akumulatoru var pati izslēgties dažas minūtes pēc strāvas pazušanas: lapa „{os:m-power}”, „{os:po-set}”. Ekrānā redzama atskaite, un to var apturēt."
+ },
+ "battery": {
+  "ask": [
+   "Saudzēt akumulatoru",
+   "Lādēt tikai līdz 80 procentiem",
+   "Baterija ilgi netur",
+   "Vienmēr ir pie vada, vai tas tai kaitē?",
+   "Ierobežot lādēšanu",
+   "Akumulators ir nolietots",
+   "Kādā stāvoklī ir baterija?",
+   "Bez lādētāja strādā tikai pusstundu",
+   "Pasargāt planšetes akumulatoru no pārlādes"
+  ],
+  "answer": "Lapā „{os:m-power}” ieslēdziet „{os:bc-set}”, ja jūsu iekārta to prot. Lapa „{os:m-test}” rāda, cik labs akumulators vēl ir."
+ },
+ "touch-test": {
+  "ask": [
+   "Skārienekrāns vienā vietā neatbild",
+   "Pārbaudīt iekārtu",
+   "Vai šai planšetei viss strādā?",
+   "Viens stikla stūris ir beigts",
+   "Pārbaudīt aparatūru",
+   "Tikko nopirku šo planšeti, vai tā ir laba?",
+   "Apakšā neatpazīst pirkstu",
+   "Izmēģināt skaļruni, pogas un skārienu",
+   "Ierīces diagnostika"
+  ],
+  "answer": "Lapa „{os:m-test}” pārbauda skārienu, skaņu, pogas, akumulatoru un pieslēgto. Skārienekrāna pārbaudei nokrāsojiet to ar pirkstu zaļu: kas paliek tumšs, neatbild."
+ },
+ "storage-full": {
+  "ask": [
+   "Atmiņa ir pilna",
+   "Nepietiek vietas",
+   "Atbrīvot vietu iekārtā",
+   "Disks pilns",
+   "Jauniem laukiem nav vietas",
+   "Cik gigabaitu ir brīvi?",
+   "Raksta, ka maz atmiņas",
+   "Ko var izmest, lai būtu vieta?",
+   "Diskā beidzas vieta"
+  ],
+  "answer": "Nevajadzīgos laukus nokopējiet zibatmiņā un izdzēsiet lapā „{os:m-fields}”. Cik brīvas vietas, redzams lapā „{os:m-service}”."
+ },
+ "too-hot": {
+  "ask": [
+   "Iekārta ir ļoti karsta",
+   "Saulē kļūst lēna",
+   "Planšete karstumā izslēdzas",
+   "Uz tās var cept olu",
+   "Pārkaršana",
+   "Cepas aiz vējstikla",
+   "Pusdienlaikā bremzē",
+   "Kāda ir tās temperatūra?",
+   "Vasarā kabīnē pati nodziest"
+  ],
+  "answer": "Sargiet no saules un neaizsedziet gaisa atveres. Karstumā tā kļūst lēna un var pati izslēgties. Temperatūra redzama lapā „{os:m-service}”."
+ },
+ "go-back": {
+  "ask": [
+   "Atgriezt veco versiju",
+   "Jaunā versija ir sliktāka",
+   "Atcelt atjauninājumu",
+   "Kopš atjauninājuma nekas nestrādā kā nākas",
+   "Iepriekšējā patika labāk",
+   "Pazemināt versiju",
+   "Uzlikt atpakaļ pagājušās nedēļas programmu",
+   "Atritināt atpakaļ",
+   "Atjauninājums to salauza"
+  ],
+  "answer": "Lapā „{os:m-update}” zem „{os:up-back}” izvēlieties „{os:up-back-app}” vai „{os:up-back-system}”. Lauki un iestatījumi paliek. Dariet to, stāvot uz vietas."
+ },
+ "update-stick": {
+  "ask": [
+   "Atjaunināt bez interneta",
+   "Uzstādīt jauno versiju no zibatmiņas",
+   "Atjauninājuma fails USB",
+   "Sētā nav tīkla, kā atjaunināt?",
+   "Lejupielādēju failu mājās datorā",
+   "Bezsaistes atjauninājums",
+   "Atnest programmu zibatmiņā",
+   "Atjaunināšana ar spraudni",
+   "Kuru failu likt zibatmiņā atjaunināšanai?"
+  ],
+  "answer": "Datorā nokopējiet lejupielādēto atjauninājuma failu zibatmiņā un iespraudiet to šeit. Lapā „{os:m-update}” spiediet „{os:up-usb}”. Dariet to sētā, nevis pirms darba."
+ },
+ "pin": {
+  "ask": [
+   "Aizslēgt iestatījumus ar PIN",
+   "Aizmirsu PIN",
+   "Nevienam citam nevajag neko mainīt",
+   "Strādnieks visu laiku grozās pa iestatījumiem",
+   "Aizsargāt izvēlnes ar paroli",
+   "Bērnu atslēga",
+   "Neatceros kodu",
+   "Neielaist svešus konfigurācijā",
+   "Liegt vadītājam veikt izmaiņas"
+  ],
+  "answer": "Lapā „{os:m-service}” ir „{os:pi-set}”. Traktora un stūrēšanas iestatījumus tas neaizslēdz. Aizmirstu PIN noņem „{os:in-repair}” no instalācijas zibatmiņas; lauki paliek."
+ },
+ "what-happened": {
+  "ask": [
+   "Kas vakar nogāja greizi?",
+   "Kāpēc tas pārstartējās?",
+   "Parādīt pēdējo dienu kļūmes",
+   "Kļūdu saraksts",
+   "Darba vidū izslēdzās, kā tā?",
+   "Problēmu vēsture",
+   "Vai pazuda strāva?",
+   "Atskatīties uz trauksmēm",
+   "Aizvakar kaut kas neizdevās, pastāsti"
+  ],
+  "answer": "Lapā „{os:m-service}” saraksts „{os:fr-title}” rāda pēdējās 14 dienas: strāvas zudumu, apstājušos programmu, apklusušu GPS, korekciju vai moduli."
+ },
+ "fault-data": {
+  "ask": [
+   "Saglabāt datus palīgam",
+   "Kaut kas tagad nav labi",
+   "Izveidot failu par vainu",
+   "Nosūtīt žurnālu izstrādātājam",
+   "Kļūdas ziņojums",
+   "Niķojas tieši šobrīd, atzīmē",
+   "Mehāniķis grib žurnāla failus",
+   "Savākt diagnostiku zibatmiņā",
+   "Ziņot par problēmu"
+  ],
+  "answer": "Pieskarieties pulkstenim apakšā pa kreisi, tad „{os:rc-mark}”: tas atzīmē laiku. Vēlāk lapā „{os:m-service}” zem „{os:rc-title}” saglabājiet failu zibatmiņā. Tajā ir vietas, kur braucāt."
+ },
+ "map-3d": {
+  "ask": [
+   "Rādīt karti 3D",
+   "Skatīties uz lauku no augšas",
+   "Sasvērt karti",
+   "Gribu skatu no putna lidojuma",
+   "Plakanu karti, lūdzu",
+   "Perspektīva kā auto navigācijā",
+   "Redzēt tālāk uz priekšu",
+   "2D skats",
+   "Horizonts ir par zemu"
+  ],
+  "answer": "Kreisajā pusē pieskarieties ekrāna attēlam, tad 3D. Tur esošās bultas sasver karti vairāk vai mazāk, 2D atgriež skatu no augšas."
+ },
+ "zoom": {
+  "ask": [
+   "Palielināt karti",
+   "Tuvināt un tālināt",
+   "Ziemeļiem jābūt augšā",
+   "Redzu pārāk maz lauka, atvirzi tālāk",
+   "Pievilkt tuvāk traktoru",
+   "Karte griežas man līdzi, lai stāv mierā",
+   "Savilkt ar diviem pirkstiem",
+   "Parādīt visu lauku uzreiz",
+   "Ziemeļi augšā vai braukšanas virziens augšā"
+  ],
+  "answer": "Plus un mīnus kartes augšā pa labi to palielina un samazina; der arī divi pirksti. Apakšā pa labi vidējā poga ar burtu maina skatu: H ir braukšanas virziens augšā, N ir ziemeļi augšā."
+ },
+ "units": {
+  "ask": [
+   "Pārslēgt uz jūdzēm un akriem",
+   "Metriskā vai angļu sistēma",
+   "Rādīt metrus un hektārus",
+   "Rāda pēdas, gribu centimetrus",
+   "Kilometri stundā, ne jūdzes",
+   "Collas",
+   "Mēs te skaitām akros",
+   "Mainīt mērvienību sistēmu",
+   "Nepareiza ātruma mērvienība"
+  ],
+  "answer": "Atveriet izvēlni kartes augšā pa kreisi, tad „{app:App Settings}”. Zem „{app:Units}” izvēlieties „{app:Metric}” vai otru."
+ },
+ "look": {
+  "ask": [
+   "Izskatās citādi nekā AgOpenGPS",
+   "Mainīt pogu izkārtojumu",
+   "Nolikt pogas tur, kur bija",
+   "Biju pieradis pie vecā ekrāna",
+   "Kur palika visas manas ikonas?",
+   "Klasiskais izkārtojums",
+   "Šajā kārtībā neko nevaru atrast",
+   "Lai ir kā Windows programmā",
+   "Pārslēgt uz AgOpenWeb dizainu"
+  ],
+  "answer": "Kreisajā pusē pieskarieties ekrāna attēlam, tad „{app:Screen & Alerts}”: zem „{app:Look}” izvēlaties AgOpenGPS vai AgOpenWeb izkārtojumu. Pogas abos dara to pašu."
+ },
+ "first-steps": {
+  "ask": [
+   "Ko darīt vispirms?",
+   "Iestatīt termināli soli pa solim",
+   "Esmu te jauniņais",
+   "Tikko izsaiņoju, kā sākt?",
+   "Pamācība iesācējam",
+   "Nekad neesmu lietojis navigāciju, palīdzi",
+   "Izved mani cauri visai iestatīšanai",
+   "Ar ko sākt ar šo kasti?",
+   "Darba sākšana"
+  ],
+  "answer": "Atveriet „{os:m-ready}” un nospiediet „{os:gu-again}”. Tas izved cauri valodai, WiFi, kabelim un moduļiem, GPS un korekcijai un parāda, vai katrs darbojas."
+ },
+ "all-ready": {
+  "ask": [
+   "Vai viss gatavs darbam?",
+   "Pārbaudīt iekārtu pirms sākuma",
+   "Kurai lampiņai jābūt zaļai?",
+   "Vai var doties?",
+   "Ātra pārbaude no rīta",
+   "Vai GPS, RTK un plates ir kārtībā?",
+   "Visa stāvoklis",
+   "Kā vēl trūkst, lai varētu braukt?",
+   "Pirmsstarta apskate"
+  ],
+  "answer": "Atveriet „{os:m-ready}”: GPS, korekcija, moduļi, internets un barošana ir vienā lapā. Pieskarieties rindai, kas nav zaļa, un atvērsies lapa, kas palīdz."
+ },
+ "road": {
+  "ask": [
+   "Parādīt ceļu uz lauku",
+   "Navigācija pa ceļu",
+   "Braukt uz adresi",
+   "Kā nokļūt līdz laukam blakus ciemā?",
+   "Autonavigācija",
+   "Aizved mani mājās",
+   "Maršruta plānošana līdz saimniecībai",
+   "Nezinu, kur tā zeme ir, ved mani",
+   "Norādes pa pagriezieniem"
+  ],
+  "answer": "Vispirms aizveriet lauku. Kreisajā pusē atveriet „{app:Field Operations}”, tad „{app:Road navigation}”: izvēlieties saglabātu lauku, adresi vai punktu kartē. Ātrums, bremzes un satiksme paliek jūsu ziņā."
+ },
+ "firmware": {
+  "ask": [
+   "Ierakstīt modulī jaunu programmaparatūru",
+   "Atjaunināt stūrēšanas plati",
+   "Flešot Teensy",
+   "Pārprogrammēt plati",
+   "Elektronikai vajag jaunāku kodu",
+   "Vai te var augšupielādēt hex failu?",
+   "Atjaunot AiO plati",
+   "Ielādēt programmu stūres kastītē",
+   "Iedzīt Arduino"
+  ],
+  "answer": "Kreisajā pusē: „{app:Network IO}”, „{app:Module configurator}”. „{app:Write over the network}” darbojas, ja modulī jau ir šāda programmaparatūra; pa USB vajag Windows datoru. Stāviet uz vietas, autostūri izslēdziet un moduli pa to laiku neizslēdziet!"
+ },
+ "white-map": {
+  "ask": [
+   "Karte ir balta vai tukša",
+   "Kartes neredzu",
+   "Pēc palaišanas attēls ir melns",
+   "Lauka vietā tikai tukša lapa",
+   "Grafika ir salūzusi",
+   "Nekas netiek zīmēts",
+   "Pēc ielādes paliek melns",
+   "Attēlā putra, svītras un mirgoņa",
+   "Drošā grafika"
+  ],
+  "answer": "Vispirms pārstartējiet iekārtu. Ja divas palaišanas pēc kārtas neizdodas, nākamajā parādās izvēlne: izvēlieties drošo grafiku, lēnāku, bet tā zīmē. Ja balta paliek tikai karte, lapā „{os:m-service}” saglabājiet palīgam „{os:rc-title}”."
+ },
+ "what-can-you": {
+  "ask": [
+   "Ko tu proti?",
+   "Ko es tev drīkstu jautāt?",
+   "Kas tu esi?",
+   "Sveiks",
+   "Palīdzi man",
+   "Vai tu esi robots vai cilvēks?",
+   "Kam tu noderi?",
+   "Iedod jautājuma piemēru",
+   "Vai vari braukt manā vietā vai tikai runāt?"
+  ],
+  "answer": "Es pazīstu šo termināli: stūrēšanu, GPS, līnijas, laukus, tīklus un iestatījumus. Paskaidroju un parādu, kur pieskarties. Es nekad nestūrēju, neko nepārslēdzu un nemainu."
+ }
+}

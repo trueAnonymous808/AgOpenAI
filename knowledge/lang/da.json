@@ -1,0 +1,1724 @@
+{
+ "no-steer": {
+  "ask": [
+   "Hvorfor styrer den ikke?",
+   "Autostyringen vil ikke gå til",
+   "Den automatiske styring slog selv fra",
+   "Rattet sker der ingenting med, når jeg trykker på styreknappen",
+   "Autopiloten vil ikke koble ind",
+   "Autostyren er død, jeg må selv holde rattet",
+   "Hvorfor tager den ikke over på rattet?",
+   "Selvstyringen falder hele tiden ud",
+   "Den nægter at gribe rattet"
+  ],
+  "answer": "Jeg ser på, hvad maskinen måler lige nu."
+ },
+ "no-gps": {
+  "ask": [
+   "Der er ingen GPS",
+   "Den finder ikke positionen",
+   "Hvor bliver GPS-signalet af?",
+   "Den aner ikke, hvor jeg er",
+   "Slet ingen satellitter",
+   "Modtageren får ingenting ind",
+   "Den siger no fix, traktoren er ingen steder",
+   "Vi har mistet signalet fra himlen",
+   "Er GPS-modtageren død?"
+  ],
+  "answer": "Se, om antennen kan se himlen, og om dens kabel sidder i. {os:cc-title} på siden {os:m-wired} viser, hvilke moduler der høres."
+ },
+ "no-ntrip": {
+  "ask": [
+   "Der er ingen RTK-korrektion",
+   "NTRIP vil ikke forbinde",
+   "Hvorfor er der kun float og ingen RTK-fix?",
+   "Korrektionssignalet kommer ikke ind",
+   "Den bliver ved med at stå på float",
+   "Jeg får ingen korrektioner fra basestationen",
+   "Kan ikke få fat i casteren",
+   "RTK vil ikke komme i gang her til morgen",
+   "NTRIP er rød, der kommer ikke noget"
+  ],
+  "answer": "Korrektionen kræver internet: se først {os:m-ready}. Åbn så {app:Network IO} til venstre for kortet, og tryk på {app:NTRIP}: en overskrift dér siger, hvad der er galt."
+ },
+ "modules": {
+  "ask": [
+   "Et modul svarer ikke",
+   "Modulerne er ikke grønne",
+   "Styremodulet er ikke forbundet",
+   "Styreboksen snakker ikke med tabletten",
+   "Printet i kabinen er dødt",
+   "Den kan ikke se elektronikken",
+   "Maskinmodulet lyser rødt",
+   "Intet svar fra styreenheden",
+   "Teensyen bliver ikke fundet"
+  ],
+  "answer": "Se på modulets strøm- og netværkskabel. På siden {os:m-wired}, under {os:cc-title}: tryk på {os:cc-go}. Den viser, hvem der er på kablet, og tilbyder at rette en forkert adresse."
+ },
+ "old-fields": {
+  "ask": [
+   "Hvordan henter jeg mine gamle marker ind?",
+   "Kopiér marker fra en USB-nøgle",
+   "Tag mine marker med fra AgOpenGPS",
+   "Jeg har sidste års marker på en pen, få dem ind",
+   "Importer mine tidligere marker",
+   "Flyt markerne fra min gamle tablet til den her",
+   "Alle mine stykker ligger på en memorystick, hvordan læser jeg dem ind?",
+   "Kan den læse Fields-mappen fra Windows-programmet?",
+   "Jeg gider ikke måle alle marker op igen, jeg har dem jo"
+  ],
+  "answer": "Sæt nøglen med Fields-mappen i. På siden {os:m-fields}: vælg {os:fi-stick}, sæt mærke ved markerne, og tryk på {os:fi-in}."
+ },
+ "wifi": {
+  "ask": [
+   "Hvordan kommer jeg på WiFi?",
+   "Der er intet internet",
+   "Brug hotspot fra min telefon",
+   "Sæt den her dims på mit netværk derhjemme",
+   "Forbind til et trådløst netværk",
+   "Hvordan kommer jeg online?",
+   "Kobl boksen på gårdens router",
+   "Hvor skriver jeg koden til WiFi?",
+   "Del net fra mobilen til den"
+  ],
+  "answer": "På siden {os:m-wifi}: tryk på dit netværk, og skriv koden. Hotspot fra en telefon virker på samme måde."
+ },
+ "line": {
+  "ask": [
+   "Hvordan laver jeg en AB-linje?",
+   "Ny styrelinje",
+   "Sæt punkt A og punkt B",
+   "Jeg skal bruge en lige linje at køre efter",
+   "Læg et nyt spor ud",
+   "Hvor er knappen til A og B?",
+   "Hvordan får jeg første træk lige?",
+   "Lav styring til den her mark",
+   "Træk mig en streg herfra til den anden ende"
+  ],
+  "answer": "Åbn først en mark. Tryk så på AB-knappen nederst, og vælg {app:Quick AB Line}: kør fra A til B, eller brug den retning, du holder i."
+ },
+ "boundary": {
+  "ask": [
+   "Hvordan optager jeg markgrænsen?",
+   "Kør rundt langs kanten af marken",
+   "Hent grænsen fra en KML-fil",
+   "Mål omridset af min jord op",
+   "Afmærk skellet på stykket",
+   "Mål marken ved at køre hele vejen rundt",
+   "Jeg vil tegne omkredsen",
+   "Hvordan fortæller jeg den, hvor marken hører op?",
+   "Optag yderkanten"
+  ],
+  "answer": "Med marken åben: tryk på {app:Field Tools} til venstre, og vælg {app:Boundary}. Du kan køre rundt, tegne den på kortet eller hente en KML-fil."
+ },
+ "sections": {
+  "ask": [
+   "Sektionerne kobler ikke",
+   "Sektionsstyringen virker ikke",
+   "Den sprøjter to gange samme sted",
+   "Dyserne lukker ikke, hvor jeg allerede har været",
+   "Bommen står åben hele tiden",
+   "Dobbelt dosering på det, der er kørt",
+   "Sprøjten slukker ikke af sig selv",
+   "Såmaskinen sår videre hen over det færdige",
+   "Den automatiske afbrydelse gør ingenting"
+  ],
+  "answer": "Se i højre side af kortet: {app:Auto sections} skal være tændt, ikke {app:Manual sections}. Maskinmodulet skal også kunne høres: se {os:m-ready}."
+ },
+ "u-turn": {
+  "ask": [
+   "Hvordan tænder jeg den automatiske U-vending?",
+   "Den vender ikke ved forageren",
+   "Vend selv for enden af marken",
+   "Jeg vil have den til selv at svinge rundt for enden af trækket",
+   "Slå vending ved forageren til",
+   "Lad den tage vendingen for mig",
+   "Traktoren kører lige ud i stedet for at vende",
+   "Autovending til",
+   "Få den til selv at komme ind i næste træk"
+  ],
+  "answer": "Vendingen kræver en markgrænse og en valgt linje. Tryk så på {app:U-Turn} i højre side af kortet, mens autostyringen er til."
+ },
+ "brightness": {
+  "ask": [
+   "Skærmen er for mørk",
+   "Skift lysstyrken",
+   "Displayet er for skarpt om natten",
+   "Jeg kan næsten ikke se skærmen i sol",
+   "Skru ned for baggrundslyset",
+   "Den blænder mig i kabinen, dæmp den",
+   "Gør skærmen lysere",
+   "Monitoren er så mat",
+   "Hvor er skyderen til lyset?"
+  ],
+  "answer": "Tryk på uret nederst til venstre: skyderen til lysstyrken er dér. Skift af sig selv ved dag og nat: siden {os:m-screen}."
+ },
+ "language": {
+  "ask": [
+   "Skift sprog",
+   "Hvordan vælger jeg et andet sprog?",
+   "Tidszonen er forkert",
+   "Jeg vil have menuerne på dansk",
+   "Den taler engelsk til mig, det forstår jeg ikke",
+   "Skift til tysk",
+   "Teksterne er på et fremmed sprog",
+   "Vi er i et andet land, indstil tidszonen",
+   "Kan den snakke mit sprog?"
+  ],
+  "answer": "På siden {os:m-region} vælger du sprog og tidszone. Styringsprogrammet får samme sprog."
+ },
+ "update": {
+  "ask": [
+   "Hvordan opdaterer jeg programmet?",
+   "Er der kommet en ny version?",
+   "Installer den nyeste software",
+   "Er min software forældet?",
+   "Hent den seneste udgave",
+   "Opgrader systemet",
+   "Hvilken version kører jeg?",
+   "Er der nye forbedringer at hente?",
+   "Bring boksen up to date"
+  ],
+  "answer": "På siden {os:m-update}: tryk på {os:up-check}. Gør det om aftenen hjemme på gården, ikke lige før arbejdet; den gamle version bliver liggende på maskinen."
+ },
+ "shut-down": {
+  "ask": [
+   "Hvordan slukker jeg maskinen?",
+   "Luk tabletten ned",
+   "Genstart terminalen",
+   "Sluk den her tingest",
+   "Hvordan lukker jeg den ned om aftenen?",
+   "Reboot",
+   "Må jeg bare trække stikket?",
+   "Hvor er sluk-knappen?",
+   "Færdig for i dag, luk det hele"
+  ],
+  "answer": "Åbn ”{os:m-power}”, eller tryk kort på maskinens tænd/sluk-knap. Et pludseligt strømsvigt skader heller ikke systemet."
+ },
+ "phone": {
+  "ask": [
+   "Vis kortet på min telefon",
+   "Se styringen på en tablet nummer to",
+   "Forbind en mobil til terminalen",
+   "Kan jeg se den her skærm på mobilen?",
+   "Spejl displayet til en iPad",
+   "Hvor er QR-koden?",
+   "Følg traktoren fra min smartphone",
+   "Åbn styringen i browseren på en anden enhed",
+   "En ekstra skærm til passageren"
+  ],
+  "answer": "Tryk på uret nederst til venstre, så {os:ph-title}: læs QR-koderne med telefonens kamera. Er der ingen kode, så slå {os:share} til dér, men kun på dit eget WiFi."
+ },
+ "backup": {
+  "ask": [
+   "Hvordan gemmer jeg det hele på en USB-nøgle?",
+   "Lav en sikkerhedskopi",
+   "Tag mine indstillinger med til en ny maskine",
+   "Jeg vil have en komplet kopi, hvis den går i stykker",
+   "Gem hele systemet",
+   "Gendan mine data fra nøglen",
+   "Hvis tabletten dør, er mine data så i sikkerhed?",
+   "Skift til ny terminal, hvordan får jeg alt med?",
+   "Arkivér alle indstillinger"
+  ],
+  "answer": "Sæt en nøgle i, og åbn {os:m-usb}. Den fulde sikkerhedskopi tager marker og alle indstillinger med, men ikke koderne til WiFi."
+ },
+ "deleted": {
+  "ask": [
+   "Jeg kom til at slette en mark",
+   "Få en slettet mark tilbage",
+   "Min mark er forsvundet",
+   "Åh nej, jeg har slettet det forkerte stykke",
+   "Fortryd sletning af mark",
+   "En af mine marker mangler på listen",
+   "Er der en papirkurv?",
+   "Jeg har smidt en mark væk, kan den reddes?",
+   "Gendan en mistet mark"
+  ],
+  "answer": "På siden {os:m-fields}: åbn {os:fi-kept}, vælg marken, og tryk på {os:fi-back}."
+ },
+ "together": {
+  "ask": [
+   "To traktorer på samme mark",
+   "Se den anden maskine på mit kort",
+   "Arbejd sammen med naboens traktor",
+   "Min søn sår på samme mark, vis mig hvor han er",
+   "Del det kørte areal mellem traktorerne",
+   "Flere maskiner i gang på én gang",
+   "Vi er to chauffører her, lad os ikke køre oveni hinanden",
+   "Kobl op med den anden traktor",
+   "Se hvad min kollega allerede har sprøjtet"
+  ],
+  "answer": "Begge maskiner skal have internet. På siden {os:m-together}: slå {os:to-on} til; den ene viser en kode, den anden taster den ind. Det skal kun gøres én gang."
+ },
+ "remote": {
+  "ask": [
+   "Kan nogen hjælpe mig på afstand?",
+   "Fjernhjælp",
+   "Lad en ven kigge på min skærm",
+   "Kan forhandleren logge på og se efter?",
+   "Nogen skal overtage min skærm hjemme fra kontoret",
+   "TeamViewer eller sådan noget",
+   "Jeg har brug for support, koble på min terminal",
+   "Få en kammerat til at ordne det over nettet",
+   "Giv en ekspert adgang til min tablet"
+  ],
+  "answer": "Stop først maskinen. På siden {os:m-service}: slå fjernhjælpen til. Der kommer et nummer og en adgangskode, giv dem til din hjælper."
+ },
+ "tool-width": {
+  "ask": [
+   "Indstil arbejdsbredden",
+   "Hvordan sætter jeg et nyt redskab op?",
+   "Min harve er seks meter bred, hvor skriver jeg det?",
+   "Tilføj et redskab",
+   "Jeg har købt ny såmaskine, fortæl det til programmet",
+   "Trækkene ligger forkert, maskinen er bredere end det",
+   "Indtast bredden på såmaskinen",
+   "En anden harve bagpå i dag"
+  ],
+  "answer": "Tryk på {app:Vehicle & Tool} til venstre for kortet, så {app:Configure Tool…}. Indstil bredde og sektioner dér. Hvert redskab har sine egne værdier."
+ },
+ "weaves": {
+  "ask": [
+   "Den slingrer langs linjen",
+   "Traktoren snor sig til højre og venstre",
+   "Autostyringen er for nervøs",
+   "Den kører zigzag hele vejen ned",
+   "Rattet ryster og rykker hele tiden",
+   "Den vakler, rækkerne ligner bølger",
+   "Den overstyrer frem og tilbage",
+   "Styringen er for aggressiv",
+   "Den svinger fra side til side som en fuld mand"
+  ],
+  "answer": "I {app:Auto Steer Configuration} til venstre for kortet, fanen {app:Gain / PWM}: gør {app:Proportional Gain} mindre, lidt ad gangen. Eller slå {app:Automatic tuning} til på fanen {app:Smart features}: så sker det, mens du arbejder."
+ },
+ "slow-steer": {
+  "ask": [
+   "Den er for længe om at komme ind på linjen",
+   "Styringen er svag og sløv",
+   "Den driver væk og retter næsten ikke op",
+   "Det tager en evighed at komme på sporet igen",
+   "Styringen er doven",
+   "Den reagerer for sent, når den går væk",
+   "For blød, der skal mere bid i den",
+   "Den trækker ikke hårdt nok tilbage",
+   "Træg korrektion"
+  ],
+  "answer": "I {app:Auto Steer Configuration} til venstre for kortet, fanen {app:Gain / PWM}: gør {app:Proportional Gain} større, lidt ad gangen. Eller slå {app:Automatic tuning} til på fanen {app:Smart features}: så sker det, mens du arbejder."
+ },
+ "beside-line": {
+  "ask": [
+   "Den kører altid ved siden af linjen",
+   "Den holder samme afstand til linjen hele vejen",
+   "Den ligger ti centimeter ude til siden",
+   "Den er altid lige meget forkert",
+   "Den kører parallelt, men ikke oven på linjen",
+   "Styrer roligt, bare en håndsbred forbi",
+   "Konstant ti centimeter til venstre for sporet",
+   "Den ligger aldrig lige på linjen",
+   "Fast forskydning til den ene side under autostyring"
+  ],
+  "answer": "Oftest er nulpunktet for hældningen eller styresensoren forkert. Hældning: {app:Tools}, {app:Roll Correction}. Sensor, med hjulene lige: {app:Auto Steer Configuration}, {app:Steering Sensor}, {app:Zero WAS}."
+ },
+ "auto-tune": {
+  "ask": [
+   "Indstil styringen af sig selv",
+   "Automatisk indstilling af styringen",
+   "Kan den lære at styre min traktor?",
+   "Kan den selv justere forstærkningen?",
+   "Jeg forstår ikke de tal, lad den selv finde dem",
+   "Selvlærende styring",
+   "Find de bedste værdier til min traktor",
+   "Autotune",
+   "Den burde blive bedre, jo mere jeg kører"
+  ],
+  "answer": "I {app:Auto Steer Configuration} til venstre for kortet: åbn fanen {app:Smart features}, og slå {app:Automatic tuning} til. Den lærer i små skridt, mens du arbejder, og fortryder det, der styrer dårligere."
+ },
+ "steer-wizard": {
+  "ask": [
+   "Sæt autostyringen op første gang",
+   "Guide til styringen",
+   "Kalibrer styringen",
+   "Jeg har lige monteret styresættet, hvad så nu?",
+   "Hjælp mig igennem kalibrering af rattet",
+   "Splinterny installation af autopiloten",
+   "Sæt styringen i drift trin for trin",
+   "Hvordan lærer jeg den styreudslaget fra side til side?",
+   "Første opsætning af styringen"
+  ],
+  "answer": "Til venstre for kortet: åbn {app:Tools}, så {app:Steer Wizard}. Den fører dig trin for trin, fra målene til styrevinkelsensoren. Gør det på et åbent, tomt areal."
+ },
+ "motor-test": {
+  "ask": [
+   "Drejer styremotoren?",
+   "Test styremotoren",
+   "Drej hjulene fra skærmen",
+   "Er der liv i motoren på rattet?",
+   "Drej til venstre og højre som prøve",
+   "Fri styring",
+   "Prøv ventilen mens jeg holder stille",
+   "Jeg hører ingen motor, tjek den",
+   "Kan jeg få styringen til at rykke sig med pilene?"
+  ],
+  "answer": "I {app:Auto Steer Configuration} til venstre for kortet: åbn {app:▶ Full}, tryk på {app:Free Drive}. Hjulene bevæger sig straks! Hold stille, og ingen må være nær dem. Pilene drejer dem. Tryk på {app:Free Drive} igen for at slutte; at lukke vinduet gør det ikke."
+ },
+ "roll-zero": {
+  "ask": [
+   "Nulstil hældningen",
+   "Den tror, traktoren hælder, selvom den står lige",
+   "Den trækker til siden på skråninger",
+   "Tilt-værdien er forkert",
+   "Den viser to graders hældning på plant beton",
+   "Nivellér IMU'en",
+   "Kalibrer hældningssensoren",
+   "På bakken kører den lavere, end den skal",
+   "Sæt tiltsensoren til nul"
+  ],
+  "answer": "Til venstre for kortet: åbn {app:Tools}, så {app:Roll Correction}. På plan grund: tryk på {app:Zero Roll}. Mere præcist er {app:Zero by turning round}: du måler samme sted i begge retninger."
+ },
+ "sensor-zero": {
+  "ask": [
+   "Nulstil styrevinkelsensoren",
+   "Hjulene står lige, men den viser en vinkel",
+   "WAS er skæv",
+   "Vinkelsensoren måler forkert",
+   "Centrer hjulsensoren",
+   "Den viser fem grader, selvom jeg kører snorlige",
+   "WAS-kalibrering, midterstilling",
+   "Potentiometeret på forakslen har flyttet sig",
+   "Fortæl den, at det her er lige frem"
+  ],
+  "answer": "Kør lige ud, og stop. I {app:Auto Steer Configuration}, fanen {app:Steering Sensor}: tryk på {app:Zero WAS}. {app:Smart WAS}, under {app:▶ Full}, måler nulpunktet, mens du arbejder: start den dér, og tryk til sidst på {app:Apply}."
+ },
+ "steer-method": {
+  "ask": [
+   "Hvad er Stanley og Pure Pursuit?",
+   "Hvilken styremåde skal jeg vælge?",
+   "Hvad er MPC?",
+   "Forskellen på Stanley og MPC",
+   "Hvilken styrealgoritme er bedst?",
+   "Forklar hybridmetoden",
+   "Hvad gør Pure Pursuit?",
+   "Skift den måde, den følger sporet på",
+   "Skal jeg lade metoden stå på Automatisk?"
+  ],
+  "answer": "Det er måder at følge linjen på. {app:Automatic} vælger selv. Du finder dem i {app:Auto Steer Configuration} til venstre for kortet, fanen {app:Smart features}, under {app:Steering method}. Kør langsomt lige efter et skift."
+ },
+ "steer-off": {
+  "ask": [
+   "Hvordan slår jeg autostyringen fra?",
+   "Stop styringen",
+   "Jeg vil styre i hånden",
+   "Slip rattet",
+   "Jeg vil selv tage over",
+   "Kobl autopiloten ud",
+   "Giv mig kontrollen over traktoren tilbage",
+   "Hvordan kommer jeg hurtigt ud af autostyringen i en nødsituation?",
+   "Frigiv styringen"
+  ],
+  "answer": "Tryk på {app:AutoSteer} i højre side af kortet, eller brug kontakten ved styringen. Med en sensor sat op slipper den også, når du drejer på rattet. Prøv det af, før første arbejde."
+ },
+ "steer-reverse": {
+  "ask": [
+   "Styring under bakning",
+   "Autostyring baglæns",
+   "Den slipper, når jeg bakker",
+   "Styring i bakgear",
+   "Hold linjen når jeg kører baglæns",
+   "Den falder ud, så snart jeg sætter i bakgear",
+   "Kan den styre, når jeg kører baglæns?",
+   "Jeg bakker ind i hjørnet, og så holder den op med at styre",
+   "Autopilot ved bakning"
+  ],
+  "answer": "I {app:Auto Steer Configuration} til venstre for kortet: tryk på {app:▶ Full}, åbn fanen {app:Algorithm}, og slå {app:Steer in reverse} til. Prøv det langsomt på et åbent, tomt areal."
+ },
+ "steer-speed": {
+  "ask": [
+   "Fra hvilken fart styrer den?",
+   "Højeste hastighed for autostyring",
+   "Den slår fra, når jeg kører stærkere",
+   "Jeg kryber af sted, og den vil ikke gå til",
+   "Mindste fart for autopiloten",
+   "Ved tyve km/t falder den ud",
+   "Det går for langsomt til, at den vil styre",
+   "Hæv den øvre fartgrænse",
+   "Hvor hurtigt må jeg køre med autostyring?"
+  ],
+  "answer": "I {app:Auto Steer Configuration} til venstre for kortet: tryk på {app:▶ Full}, og åbn {app:Speed Limits}. Dér står laveste og højeste fart. Uden for dem slipper den. Sæt ikke den øvre højere, end arbejdet kræver."
+ },
+ "rtk-bridge": {
+  "ask": [
+   "Klar et kort udfald af RTK",
+   "Den skal køre videre, når RTK er væk et øjeblik",
+   "RTK ryger ved træerne",
+   "Bliv ved med at styre langs læhegnet",
+   "Korrektionen falder ud i nogle sekunder, den skal fortsætte",
+   "Kom over korte signaludfald",
+   "Inde ved skoven forsvinder fix",
+   "Hold nøjagtigheden, når signalet blinker væk",
+   "Dødt hul ved krattet, kan den komme forbi det?"
+  ],
+  "answer": "I {app:Auto Steer Configuration} til venstre for kortet, fanen {app:Smart features}, ligger {app:RTK bridge}: i kort tid fører den selv positionen videre. Hvor længe og hvor nøjagtigt, indstiller du dér. Fra start er den slået fra."
+ },
+ "pass-gap": {
+  "ask": [
+   "Der er et mellemrum mellem to træk",
+   "Trækkene overlapper, selvom bredden passer",
+   "Den ene side er bredere end den anden",
+   "Der står striber tilbage mellem mine træk",
+   "Afstanden er forskellig op og ned ad marken",
+   "Hver anden sammenkøring er dårlig",
+   "Mine træk passer ikke sammen",
+   "Smalt i den ene side, bredt i den anden",
+   "Mål sammenkøringen mellem to nabotræk"
+  ],
+  "answer": "Brug {app:Track gap wizard} under {app:Tools} til venstre for kortet. Du kører samme linje frem og tilbage med autostyring og måler, hvor langt du er fra dit mærke. Så retter den antennens sideforskydning."
+ },
+ "implement-line": {
+  "ask": [
+   "Det bugserede redskab skærer svinget",
+   "Redskabet følger ikke linjen",
+   "Redskabet skrider nedad på skråningen",
+   "Traileren tager indersiden i kurven",
+   "Traktoren kører fint, men såmaskinen bagved går skævt",
+   "På bakken driver plantemaskinen nedad",
+   "Hold den trukne maskine på sporet",
+   "Ploven trækker ud af rækken",
+   "Styr efter redskabet, ikke efter traktoren"
+  ],
+  "answer": "Til et bugseret redskab: {app:Auto Steer Configuration}, fanen {app:Smart features}, slå {app:Trailed implement on the line} til. Så kører traktoren, så redskabet bliver på linjen. Nedenunder indstiller du, hvor meget det skrider på skråninger."
+ },
+ "learn-field": {
+  "ask": [
+   "Den løber ud samme sted hver gang",
+   "Husk hældningen på marken",
+   "Lær de dårlige steder på marken",
+   "Samme sted igen, den skrider altid der",
+   "Den burde da vide, hvor jorden trækker nu",
+   "Husk de bløde pletter",
+   "Bliv bedre for hver gang på den her jord",
+   "Der er en lavning, hvor den går skævt hver omgang",
+   "Lad den huske, hvor det gik galt"
+  ],
+  "answer": "I {app:Auto Steer Configuration} til venstre for kortet, fanen {app:Smart features}: slå {app:Learn the field} til. Den husker, hvor traktoren løb væk fra linjen, og styrer imod i tide næste gang. Den lærer kun med RTK."
+ },
+ "grey-buttons": {
+  "ask": [
+   "Knapperne er grå",
+   "Jeg kan ikke trykke på noget på kortet",
+   "Den her skærm kigger kun med",
+   "Menuen er falmet, jeg kan ikke trykke",
+   "En anden har styringen",
+   "Jeg vil betjene den fra det her display",
+   "Kun visning",
+   "Den lader mig ikke røre et eneste ikon",
+   "Tag kommandoen fra den anden skærm"
+  ],
+  "answer": "En anden skærm har kontrollen: kun én kan styre maskinen ad gangen. Tryk på det første skilt øverst på kortet, og vælg {app:Full access}. Tryk så på {app:Allow} på den skærm, der har kontrollen."
+ },
+ "fix-kinds": {
+  "ask": [
+   "Hvad betyder RTK-fix og float?",
+   "Hvor nøjagtig er positionen?",
+   "Hvad betyder single?",
+   "Fixed, float, DGPS, hvad er alt det?",
+   "Er float godt nok til såning?",
+   "Hvor mange centimeter rammer jeg ved siden af?",
+   "Forklar nøjagtighedsniveauerne",
+   "Hvad er forskellen på fix og float?",
+   "Hvilken præcision har jeg lige nu?"
+  ],
+  "answer": "RTK-fix er nøjagtig til cirka to centimeter. Float er stadig ved at falde på plads: nogle decimeter. Uden korrektion rammer den en meter eller mere ved siden af. Skiltet øverst på kortet viser, hvad du har."
+ },
+ "ntrip-setup": {
+  "ask": [
+   "Indtast NTRIP-oplysningerne",
+   "Sæt korrektionstjenesten op",
+   "Hvor skriver jeg caster og mountpoint?",
+   "Jeg har købt RTK-abonnement, hvor skal det ind?",
+   "Tilføj en basestation",
+   "Opret en NTRIP-profil",
+   "Hvilket mountpoint skal jeg bruge?",
+   "Serveradresse og port til korrektionerne",
+   "Naboen har givet mig data på sin base, hvor skal de ind?"
+  ],
+  "answer": "Til venstre for kortet: åbn {app:Network IO}, så {app:NTRIP} og {app:NTRIP Profiles}. Lav en ny med adresse, navn og kode fra din udbyder. {app:Find mount points} viser, hvad du kan vælge."
+ },
+ "ntrip-login": {
+  "ask": [
+   "NTRIP siger forkert adgangskode",
+   "Korrektionstjenesten afviser mit login",
+   "Login afvist",
+   "Casteren afviser brugernavn eller kode",
+   "401 unauthorized",
+   "Den vil ikke godtage min RTK-konto",
+   "Mountpointet er ukendt",
+   "Abonnementet er betalt, men den lukker mig ikke ind",
+   "Tjek mit login til korrektion"
+  ],
+  "answer": "Navn, adgangskode eller mountpoint er forkert. Ret det i profilen: {app:Network IO} til venstre for kortet, {app:NTRIP}, {app:NTRIP Profiles}. {app:Test Connection} viser med det samme, om det er i orden."
+ },
+ "ntrip-second": {
+  "ask": [
+   "En korrektionstjeneste nummer to",
+   "Hvad hvis min NTRIP-tjeneste svigter?",
+   "Reserve til korrektionen",
+   "Skift til en anden base, når den her går ned",
+   "Backup-caster",
+   "Jeg har to RTK-abonnementer, kan jeg bruge begge?",
+   "Udbyderen var nede, jeg vil have en i reserve",
+   "Skift over til reservebasen",
+   "Hvis den første dør, så tag den anden"
+  ],
+  "answer": "I profilen under {app:NTRIP Profiles} kan du skrive en tjeneste nummer to ind. Skiftet kan ske i hånden, eller af sig selv når den første svigter. Den går kun tilbage, når du vil."
+ },
+ "map-shifted": {
+  "ask": [
+   "De gamle linjer har flyttet sig",
+   "Kortet ligger nogle centimeter skævt",
+   "Markgrænsen er ikke, hvor den var i går",
+   "Alt ligger lidt længere ovre end sidste år",
+   "Gårsdagens spor passer ikke i dag",
+   "Det kørte areal og grænsen har rykket sig",
+   "Hele marken er hoppet sidelæns",
+   "Drift, jeg skal rette positionen",
+   "Læg marken på plads efter den rigtige kant"
+  ],
+  "answer": "Til venstre for kortet: åbn {app:Field Tools}, så {app:Offset Fix}. Du flytter det hele en centimeter ad gangen. Se først efter, om du bruger samme korrektionstjeneste, som da du lavede marken."
+ },
+ "wrong-heading": {
+  "ask": [
+   "Traktoren på kortet vender forkert",
+   "Pilen drejer rundt, når jeg holder stille",
+   "Kursen er forkert",
+   "Den lille traktor peger baglæns",
+   "Den snurrer på kortet, når jeg stopper",
+   "Den tror, jeg bakker",
+   "Nord er syd, retningen er vendt på hovedet",
+   "Kompasretningen hopper rundt",
+   "Symbolet står på tværs, selvom jeg kører lige ud"
+  ],
+  "answer": "Med én antenne kendes retningen først efter nogle meters kørsel. Med to antenner se på kursoffset: {app:Vehicle & Tool} til venstre, {app:Configure Vehicle…}, siden GPS."
+ },
+ "rtk-off-time": {
+  "ask": [
+   "Autostyringen går fra, når RTK ryger",
+   "Hvor længe styrer den uden RTK?",
+   "Alarm når RTK forsvinder",
+   "Sekunder før den slipper uden fix",
+   "Intet fix, ingen styring, kan jeg lave om på det?",
+   "Advar mig, når fix falder ud",
+   "Slå autopiloten fra, når nøjagtigheden er væk",
+   "Den skal ikke styre på float",
+   "Et bip, når korrektionen mistes"
+  ],
+  "answer": "Det indstilles i {app:Vehicle & Tool} til venstre for kortet, {app:Configure Vehicle…}, siden GPS: efter hvor mange sekunder uden RTK autostyringen går fra, og om der skal lyde en alarm."
+ },
+ "simulator": {
+  "ask": [
+   "Slå simulatoren fra",
+   "Traktoren kører af sig selv på kortet",
+   "Øv uden traktor",
+   "Den kører, selvom jeg holder parkeret",
+   "Demotilstand",
+   "Jeg sidder i køkkenet og vil prøve den af",
+   "Leg med programmet derhjemme",
+   "En falsk traktor kører rundt på skærmen",
+   "Tænd for simuleringen"
+  ],
+  "answer": "Tryk på {app:SIM} på simulatorens bjælke: det tænder og slukker den. Selve bjælken vises og skjules med {app:Simulator} i menuen øverst til venstre. Mens den er tændt, viser kortet ikke den rigtige traktor."
+ },
+ "satellites": {
+  "ask": [
+   "Hvor mange satellitter er der?",
+   "Hvor ser jeg GPS-dataene?",
+   "Alderen på korrektionen",
+   "Vis mig HDOP",
+   "Antal satellitter i sigte",
+   "Hvor friske er korrektionsdataene?",
+   "Detaljer om modtagelsen",
+   "Signalkvaliteten på modtageren",
+   "Højde og koordinater her"
+  ],
+  "answer": "Tryk på GPS-skiltet øverst på kortet: satellitter, nøjagtighed og korrektionens alder står dér. En alder over en halv snes sekunder betyder, at korrektionen ikke kommer frem."
+ },
+ "antenna": {
+  "ask": [
+   "Indstil antennens placering",
+   "Antennehøjde",
+   "Jeg har flyttet GPS-antennen",
+   "Paddehatten på taget er blevet flyttet",
+   "Hvor højt sidder modtageren over jorden?",
+   "Antennen sidder ikke midt på kabinen",
+   "Afstand fra antenne til bagaksel",
+   "Nu har jeg sat kuplen på motorhjelmen",
+   "Skriv antenneforskydningen ind"
+  ],
+  "answer": "Til venstre for kortet: {app:Vehicle & Tool}, {app:Configure Vehicle…}, siden {app:Antenna}. Mål højden over jorden, afstanden fra bagakslen og fra midten. Forkert højde giver fejl på skråninger."
+ },
+ "curve": {
+  "ask": [
+   "Optag en buet linje",
+   "Styring langs en bue",
+   "Følg en kurve i stedet for en lige linje",
+   "Min mark er formet som en banan",
+   "Krumme rækker, ikke lige",
+   "Kør langs det snoede vandløb",
+   "Gem et bøjet spor",
+   "Vejsiden er ikke lige, jeg vil kopiere formen",
+   "Hvordan optager jeg en kurve?"
+  ],
+  "answer": "Tryk på AB-knappen nederst på kortet, vælg {app:Quick AB Line}, og dér {app:Curve}. Kør buen fra start til slut, og afslut den."
+ },
+ "choose-line": {
+  "ask": [
+   "Vælg en anden linje",
+   "Brug en gemt linje igen",
+   "Hvilken AB-linje er aktiv?",
+   "Jeg har tre linjer her, tag nummer to",
+   "Find sidste års spor på listen",
+   "Næste spor tak",
+   "Den følger den forkerte linje",
+   "Hvor er mine gemte spor?",
+   "Skift til linjen til den anden retning"
+  ],
+  "answer": "Tryk på AB-knappen nederst på kortet, og åbn listen med spor: tryk på det, du vil have. {app:Next track} i højre side skifter til det næste."
+ },
+ "delete-line": {
+  "ask": [
+   "Slet en AB-linje",
+   "Omdøb en styrelinje",
+   "Fjern gamle linjer",
+   "Der er for mange spor, væk med nogle",
+   "Giv linjen et navn",
+   "Smid et styrespor ud",
+   "Slet den her kurve",
+   "Ryd op i sporlisten",
+   "Linjen hedder noget fjollet, ret det"
+  ],
+  "answer": "Tryk på AB-knappen nederst på kortet, og åbn listen med spor. Vælg linjen: dér kan du omdøbe eller slette den. En slettet linje kommer ikke igen."
+ },
+ "nudge": {
+  "ask": [
+   "Flyt linjen en smule",
+   "Skub AB-linjen sidelæns",
+   "Linjen skal gå gennem traktoren",
+   "Ryk sporet fem centimeter til højre",
+   "Linjen ligger lidt ved siden af mine gamle hjulspor",
+   "Hent linjen hen til mig",
+   "Snap til traktoren",
+   "Ret sporet med pilene",
+   "Rok den en håndsbred over"
+  ],
+  "answer": "Tryk på AB-knappen nederst på kortet: med pilene dér flytter du linjen sidelæns. {app:Snap line to pivot} bringer den hen, hvor traktoren står."
+ },
+ "auto-track": {
+  "ask": [
+   "Vælg selv den nærmeste linje",
+   "Skift linje automatisk",
+   "Den skal finde den linje, jeg holder ved",
+   "Tag det spor, der er tættest på",
+   "Jeg gider ikke vælge linjen hver gang",
+   "Hop til det rigtige spor, når jeg svinger ind",
+   "Auto-spor",
+   "Find ud af, hvilken række jeg er på",
+   "Smart skift mellem mine spor"
+  ],
+  "answer": "Tryk på {app:Auto track} i højre side af kortet: så tager den selv den nærmeste linje. Knappen vises kun med mindst to linjer, hvoraf én er valgt, og {app:Contour} slået fra."
+ },
+ "contour": {
+  "ask": [
+   "Følg kanten af det, der er kørt",
+   "Kør langs mit sidste træk",
+   "Konturstyring",
+   "Ingen linje, bare kør ved siden af det bearbejdede",
+   "Kopiér formen på forrige omgang",
+   "Læg dig tæt op ad det pløjede",
+   "Kør rundt og rundt efter mig selv",
+   "Marken er helt skæv, kør efter mit eget spor",
+   "Hold dig langs den såede stribe"
+  ],
+  "answer": "Tryk på {app:Contour} i højre side af kortet. Så følger den kanten af det, du har kørt, uden AB-linje. Godt til marker med skæve kanter."
+ },
+ "headland": {
+  "ask": [
+   "Lav en forager",
+   "Indstil bredden på forageren",
+   "Giv plads til at vende i enderne",
+   "Afmærk vendeområdet",
+   "To sprøjtebredder i hver ende",
+   "Hvor laver jeg forpløjningen?",
+   "Jeg vil have en yderste omgang på 24 meter",
+   "Forager kun i de korte ender",
+   "Afgræns zonen, hvor jeg vender"
+  ],
+  "answer": "Marken skal først have en markgrænse. Til venstre for kortet: åbn {app:Field Tools}, {app:Field Builder}, siden {app:Headland}, og tilføj en: hele vejen rundt eller kun i enderne."
+ },
+ "headland-sections": {
+  "ask": [
+   "Sektionerne slukket i forageren",
+   "Den sprøjter, mens jeg vender",
+   "Kør forageren til sidst",
+   "Luk bommen i enderne",
+   "Så ikke i vendestriben endnu",
+   "Hold lukket, til jeg er ude af forageren",
+   "Dyserne står åbne i endezonen",
+   "Jeg tager de yderste omgange til sidst, hold dem usprøjtede",
+   "Tillad eller forbyd sektioner i forageren"
+  ],
+  "answer": "{app:Section control in headland} nederst på kortet bestemmer, om sektionerne må arbejde dér. Selve forageren skal være lavet og slået til."
+ },
+ "flag": {
+  "ask": [
+   "Markér en sten på kortet",
+   "Sæt et flag",
+   "Husk et dårligt sted i marken",
+   "Der ligger en stor sten her, notér den",
+   "Sæt en nål på det her sted",
+   "Vådt hul, jeg vil kunne finde det igen",
+   "Markér tidslerne",
+   "Smid en markør",
+   "Gem den her plet som et punkt"
+  ],
+  "answer": "Tryk på flaget nederst på kortet, og vælg {app:Place Flag Here}, eller {app:Place Flag on Map} til et andet sted. {app:Flag List} viser dem alle, og dér sletter du dem."
+ },
+ "tramlines": {
+  "ask": [
+   "Lav plejespor",
+   "Sæt kørespor op til sprøjten",
+   "Efterlad hjulspor ved såning",
+   "Spor til sprøjtningen senere",
+   "Luk to rækker af til hjulene",
+   "Plejespor i hvert fjerde træk",
+   "Hvor skal sprøjtens hjul køre?",
+   "Planlæg sporene i hveden",
+   "Sporafstand 24 meter"
+  ],
+  "answer": "Du skal først have en linje. Til venstre for kortet: åbn {app:Field Tools}, {app:Field Builder}, siden {app:Tram}. Dér indstiller du sprøjtens bredde og antal træk."
+ },
+ "no-turn": {
+  "ask": [
+   "Den laver ingen U-vending",
+   "Den siger, der ikke er plads til at vende",
+   "U-vendingen bliver afvist",
+   "Ikke plads nok, klager den for enden af trækket",
+   "Hvorfor vil den ikke vende her?",
+   "Vendepilen bliver ved med at være rød",
+   "Den tegner ingen vending i den her ende",
+   "Den vil ikke vende i hjørnet af marken",
+   "Vending umulig, hvad nu?"
+  ],
+  "answer": "Der skal være plads til næste træk i denne ende, og til vendingen. I {app:Vehicle & Tool}, {app:Configure Tool…}, siden {app:U-Turn}, giver mindre radius eller mindre afstand til grænsen mere plads. Går det ikke, så vend i hånden."
+ },
+ "turn-size": {
+  "ask": [
+   "Gør vendingen bredere",
+   "Indstil venderadius",
+   "U-vendingen er for snæver til mit redskab",
+   "Trækstangen rammer dækket, når den svinger rundt",
+   "Større bue for enden af trækket",
+   "Den drejer alt for skarpt",
+   "Hvor langt fra kanten begynder den at vende?",
+   "Min traktor kan ikke dreje så kort",
+   "En blødere sløjfe, tak"
+  ],
+  "answer": "Til venstre for kortet: åbn {app:Vehicle & Tool}, {app:Configure Tool…}, siden {app:U-Turn}. Dér står radius, afstanden til markgrænsen og det lige stykke efter vendingen."
+ },
+ "skip-rows": {
+  "ask": [
+   "Spring træk over ved vending",
+   "Vend ind i hvert andet træk",
+   "Udelad et træk",
+   "Spring to rækker over, så jeg har plads til at komme rundt",
+   "Hop over nabotrækket",
+   "Hvert andet spor, og fyld op bagefter",
+   "Overspringstæller",
+   "Jeg kan ikke komme direkte i næste træk, gå et længere",
+   "Skiftevis træk"
+  ],
+  "answer": "Med en valgt linje bestemmer en knap nederst på kortet, hvor mange træk der springes over. Knappen ved siden af skifter rækkefølgen: almindelig, skiftevis eller forbi det kørte. Almindelig vender ikke tilbage til de oversprungne."
+ },
+ "turn-by-hand": {
+  "ask": [
+   "Vend nu til venstre",
+   "U-vending med et tryk",
+   "Jeg starter selv vendingen",
+   "Sving rundt til højre her",
+   "Jeg vil selv bestemme, hvornår den vender",
+   "Vend før enden, der er et vådt hul",
+   "Gul pil til vending",
+   "Lav en manuel vending",
+   "Vend om med det samme"
+  ],
+  "answer": "Med autostyring til: tryk på den gule pil til venstre eller højre på kortet. Traktoren vender straks, så se dig for først. Mangler pilene, så slå {app:U-Turn} til i {app:Screen & Alerts}, under {app:Buttons & Sounds}."
+ },
+ "recorded-path": {
+  "ask": [
+   "Optag min vej og kør den igen",
+   "Gentag samme rute",
+   "Optag en rute",
+   "Lær den en vej, og lad den køre den igen",
+   "Kør samme vej til siloen hver gang",
+   "Afspil min køretur",
+   "Gem den vej, jeg kørte gennem frugtplantagen",
+   "Husk den her tur",
+   "Kør præcis, hvor jeg kørte før"
+  ],
+  "answer": "Med marken åben: {app:Field Tools}, {app:Recorded Path}, kør mens den optager, og gem. Vælg den senere under {app:Playback}, start den, og slå autostyringen til. Så styrer traktoren selv hen på ruten: hold øje med vejen."
+ },
+ "obstacle": {
+  "ask": [
+   "Der står en pæl i marken",
+   "Tegn en ø i marken",
+   "Hold sektionerne lukket omkring et vandhul",
+   "Elmast midt på stykket",
+   "Der er en klynge træer inde i marken",
+   "Skær et hul ud af marken",
+   "En brønd jeg skal udenom",
+   "Indre grænse",
+   "Sprøjt ikke over mosehullet i midten"
+  ],
+  "answer": "Når der er en markgrænse, åbn {app:Field Tools} til venstre for kortet, så {app:Boundary}. Kør rundt om forhindringen, eller tegn den. Sektionerne slukker indenfor. Du skal selv styre udenom."
+ },
+ "pivot-field": {
+  "ask": [
+   "Styring i cirkler",
+   "Mark med pivotvanding",
+   "Linjer rundt om midten af en cirkel",
+   "Rund mark med vandingsanlæg",
+   "Cirkelformede spor",
+   "Vi vander med en pivot",
+   "Kør rundt og rundt om et centrum",
+   "Ringe i stedet for lige rækker",
+   "Vandingsarmen laver hjulspor, følg dem"
+  ],
+  "answer": "Tryk på AB-knappen nederst på kortet, så {app:Quick AB Line}. Under {app:Water Pivot} kører du et stykke af cirklen eller taster centrums position."
+ },
+ "easy-drive": {
+  "ask": [
+   "Kør lige uden at oprette en mark",
+   "Hurtig styring kun for i dag",
+   "Start straks, uden at gemme",
+   "Jeg vil bare have en linje, ikke andet",
+   "Jeg hjælper en nabo, intet skal gemmes",
+   "Spring al opsætning over og kør",
+   "Kun en lysbjælke i en halv time",
+   "Midlertidigt job uden navn",
+   "Enkel tilstand, skriv bredden, og af sted"
+  ],
+  "answer": "Luk først den åbne mark. Til venstre for kortet: åbn {app:Field Operations}, så {app:Easy Drive}. Skriv arbejdsbredden, og kør. Intet bliver gemt, når du lukker."
+ },
+ "line-from-edge": {
+  "ask": [
+   "En linje langs kanten af marken",
+   "Lav AB-linjen ud fra markgrænsen",
+   "Parallelt med den længste side",
+   "Rækker på langs af det lange hegn",
+   "Brug skellet som styring",
+   "Tag retningen fra siden af stykket",
+   "Spor langs hegnspælene, lavet ud fra omridset",
+   "Styrelinje til hver side",
+   "Følg formen på omkredsen"
+  ],
+  "answer": "Tryk på AB-knappen nederst på kortet, så {app:Quick AB Line}. Under {app:From Field Boundary} laver den en linje ud fra den længste kant, fra alle kanter eller en kurve langs grænsen."
+ },
+ "clear-coverage": {
+  "ask": [
+   "Ryd det malede areal",
+   "Start marken forfra",
+   "Slet dækningen",
+   "Tør den grønne farve væk",
+   "Den viser alt som færdigt, men jeg skal køre det igen",
+   "Anden sprøjtning, kortet skal være blankt",
+   "Nulstil det bearbejdede areal",
+   "Fjern malingen fra marken",
+   "Glem, hvor jeg har kørt her"
+  ],
+  "answer": "Til venstre for kortet: åbn {app:Field Tools}, så {app:Delete Applied Area}. Det kan ikke fortrydes. Til et nyt arbejde er det bedre at starte en ny opgave: så bliver den gamle liggende."
+ },
+ "overlap": {
+  "ask": [
+   "Indstil overlappet",
+   "Trækkene skal overlappe ti centimeter",
+   "Lad med vilje et mellemrum mellem trækkene",
+   "Jeg vil have trækkene til at gå lidt ind over",
+   "Kør fem centimeter ind i sidste træk",
+   "Sikkerhedsmargen, så intet springes over",
+   "Rækkerne lidt tættere sammen",
+   "Hvor meget kører jeg ind over nabostriben?",
+   "Smallere sporafstand end maskinens bredde"
+  ],
+  "answer": "Til venstre for kortet: åbn {app:Vehicle & Tool}, {app:Configure Tool…}, siden {app:Tool}, dér {app:Offset}. Under {app:Overlap / gap} skriver du hvor meget, og om det er overlap eller hul."
+ },
+ "section-timing": {
+  "ask": [
+   "Sektionerne kobler for sent",
+   "Den åbner dyserne for tidligt",
+   "Ubehandlet stribe ved forageren",
+   "Bommen lukker først, når jeg er forbi kanten",
+   "Såsæden starter en meter efter stregen",
+   "Forsinkelse på ventilerne",
+   "Indstil forudsynet",
+   "Den åbner, når jeg allerede står i afgrøden",
+   "Til- og frakoblingstider på såmaskinen"
+  ],
+  "answer": "Til venstre for kortet: åbn {app:Vehicle & Tool}, {app:Configure Tool…}, siden {app:Tool}, dér {app:Timing}. Større {app:Look ahead on (s)} åbner tidligere, større {app:Look ahead off (s)} lukker tidligere."
+ },
+ "section-setup": {
+  "ask": [
+   "Hvor mange sektioner har min sprøjte?",
+   "Indstil bredden på hver sektion",
+   "Del bommen op i sektioner",
+   "Min bom har syv stykker på tre meter",
+   "Antal sektioner",
+   "Opdel sprøjten",
+   "De yderste stykker er smallere end de midterste",
+   "Otterækket sålægger, hver række for sig",
+   "Hvordan får jeg flere sektioner?"
+  ],
+  "answer": "Til venstre for kortet: åbn {app:Vehicle & Tool}, {app:Configure Tool…}, siden {app:Tool}, dér {app:Sections}. Skriv antallet og bredden på hver. Tilsammen er det arbejdsbredden."
+ },
+ "one-section": {
+  "ask": [
+   "Luk en enkelt sektion i hånden",
+   "Luk kun venstre side af bommen",
+   "Sektioner manuelt",
+   "Luk yderste dysegruppe langs grøften",
+   "Lad højre vinge være slukket",
+   "Jeg vil klikke delene til og fra",
+   "Håndbetjening af bommen",
+   "Sluk halvdelen af sprøjten",
+   "Et stykke skal blive lukket"
+  ],
+  "answer": "Tryk på sektionens knap i rækken nederst på kortet: den skifter mellem fra, automatisk og til. {app:Manual sections} i højre side skifter dem alle i hånden."
+ },
+ "area-done": {
+  "ask": [
+   "Hvor mange hektar har jeg kørt?",
+   "Hvor meget mangler jeg af marken?",
+   "Hvornår er jeg færdig?",
+   "Hvor stort er arealet indtil nu?",
+   "Hvor stor er resten?",
+   "Tid tilbage på den her mark",
+   "Kan det betale sig at tage resten i dag?",
+   "Procent færdigt",
+   "Vis bearbejdet areal"
+  ],
+  "answer": "Tryk på linjen med tallene øverst på kortet: kørt og resterende areal, overlap og tid tilbage står dér. Til tidligere dage er der siden {os:m-worklog}."
+ },
+ "hydraulic": {
+  "ask": [
+   "Løft redskabet ved forageren",
+   "Automatisk hydraulikløft",
+   "Redskabet løfter ikke af sig selv",
+   "Løft ploven selv for enden af trækket",
+   "Trepunktsliften op og ned automatisk",
+   "Sænk den igen, når jeg kører ind",
+   "Liften reagerer ikke",
+   "Den skal tage harven op, før den vender",
+   "Indstil løftetiderne"
+  ],
+  "answer": "Det kræver maskinmodulet og en forager, der er slået til. Løftet er i {app:Vehicle & Tool}, {app:Configure Tool…}, siden {app:Machine}, med tiderne. Så bevæger redskabet sig selv, mens du kører: prøv det uden folk i nærheden."
+ },
+ "isobus": {
+  "ask": [
+   "Kobl et ISOBUS-redskab til",
+   "Task controller over ISOBUS",
+   "Redskabet ses ikke på CAN-bussen",
+   "Styr sprøjten gennem det grønne runde stik",
+   "Pressen har ISOBUS, virker den her?",
+   "Kobl CAN-adapteren til",
+   "Universalterminal, TC, sektionsstyring via CAN",
+   "Gødningssprederen er sat i, men dukker ikke op",
+   "Start ISOBUS"
+  ],
+  "answer": "Sæt CAN-adapteren i. Til venstre for kortet: åbn så {app:Network IO}, {app:ISOBUS}, vælg adapteren, og tryk på start. Siden {os:m-test} viser, om adapteren er fundet, og om nogen svarer."
+ },
+ "hard-edge": {
+  "ask": [
+   "Redskabet svinger ud over hegnet, når jeg vender",
+   "Hold redskabet inden for marken",
+   "Der er en grøft i kanten",
+   "Bommen rammer træerne, når den drejer rundt",
+   "Såmaskinen må ikke stikke ud over skellet",
+   "Der er en mur, hold bagenden fri",
+   "Bagenden svinger ind i naboens afgrøde",
+   "Hård grænse",
+   "Intet må nå ud over kanten"
+  ],
+  "answer": "Til venstre for kortet: åbn {app:Field Tools}, {app:Boundary}, og markér grænsen som hård. Så bliver redskabet indenfor i en vending. Med et bredt redskab bliver der så færre automatiske vendinger."
+ },
+ "aerial": {
+  "ask": [
+   "Vis satellitbilledet",
+   "Der er intet luftfoto på kortet",
+   "Foto oppefra under marken",
+   "Jeg vil se træer og veje som på Google Maps",
+   "Billede i baggrunden",
+   "Bing-billeder under mine linjer",
+   "Kortet er kun et gitter, vis rigtigt landskab",
+   "Slå billeder til",
+   "Ortofoto af min mark"
+  ],
+  "answer": "Tryk på skærmbilledet til venstre for kortet, så {app:Screen & Alerts}, og slå {app:Aerial Imagery} til. Første gang kræver det internet og en mark med markgrænse. Derefter ligger det på maskinen."
+ },
+ "new-field": {
+  "ask": [
+   "Opret en ny mark",
+   "Første gang på en mark",
+   "Lav en mark her",
+   "Jeg har forpagtet noget jord, få det ind i programmet",
+   "Tilføj et stykke",
+   "Det her stykke står ikke på listen endnu",
+   "Første gang her, hvordan begynder jeg?",
+   "Giv jorden et navn og start",
+   "Registrer endnu en parcel"
+  ],
+  "answer": "Stil dig på marken. Til venstre for kortet: åbn {app:Field Operations}, så {app:New Field}, og skriv et navn. Derefter optager du markgrænsen og laver en linje."
+ },
+ "open-field": {
+  "ask": [
+   "Åbn en mark",
+   "Begynd på en gemt mark",
+   "Hvor er mine marker?",
+   "Hent den store mark ved åen",
+   "Vælg en mark fra listen",
+   "Jeg er tilbage på jord, jeg har målt op før",
+   "Begynd et job",
+   "Vis listen over mine stykker",
+   "Hvilken af markerne står jeg på? Åbn den"
+  ],
+  "answer": "Til venstre for kortet: åbn {app:Field Operations}, så {app:Fields}. Tryk på marken, og tryk på {app:Start a job on this field}: så bliver dit arbejde gemt."
+ },
+ "go-on": {
+  "ask": [
+   "Fortsæt, hvor jeg slap i går",
+   "Tag fat på det sidste arbejde",
+   "Kør videre på samme mark",
+   "Tag den op fra i aftes",
+   "Det regnede, nu vil jeg have resten færdigt",
+   "Genoptag",
+   "Hent det halvfærdige job frem igen",
+   "Samme arbejde som før frokost",
+   "Indlæs gårsdagens dækning"
+  ],
+  "answer": "Til venstre for kortet: åbn {app:Field Operations}, så {app:Resume Last Job}. Et ældre arbejde ligger under {app:Jobs}: tryk på det, så fortsætter det."
+ },
+ "close-field": {
+  "ask": [
+   "Luk marken",
+   "Jeg er færdig med marken",
+   "Gem arbejdet",
+   "Færdig her, videre til den næste",
+   "Forlad den her mark",
+   "Gemmer den, hvad jeg har lavet?",
+   "Afslut opgaven",
+   "Kom ordentligt ud af marken",
+   "Hvordan slutter jeg af ude i marken?"
+  ],
+  "answer": "Til venstre for kortet: åbn {app:Field Operations}, og tryk på {app:Close}. Arbejdet gemmes af sig selv, mens du kører. Spørger den om dækning, der ikke er gemt, så vælg {app:Save to Job}."
+ },
+ "delete-field": {
+  "ask": [
+   "Slet en mark",
+   "Fjern gamle marker",
+   "Der er for mange marker på listen",
+   "Den jord driver jeg ikke mere, få den væk",
+   "Ryd op i listen over mine stykker",
+   "Skil mig af med prøvemarken",
+   "Slet en parcel",
+   "Smid sidste sæsons marker ud",
+   "Fjern en mark fra terminalen"
+  ],
+  "answer": "På siden {os:m-fields}: sæt mærke ved markerne, og tryk på {os:fi-del}. Luk først marken, hvis den er åben. Under {os:fi-kept} kan du hente den tilbage et stykke tid."
+ },
+ "kml": {
+  "ask": [
+   "Hent en KML-fil",
+   "Lav en mark ud fra Google Earth",
+   "Mark fra en ISO-XML-fil",
+   "Jeg har tegnet marken på computeren, hvordan får jeg den ind?",
+   "Konsulenten har sendt omridset af jorden som fil",
+   "Importer fra markkortet til ansøgningen",
+   "Gør en KML til en mark",
+   "Importer ISOXML fra mit markprogram",
+   "TASKDATA-mappen"
+  ],
+  "answer": "Kopiér filen til en nøgle, og sæt den i. På siden {os:m-fields}: vælg {os:fi-stick}, og kopiér den. Så til venstre for kortet: {app:Field Operations}, {app:From KML} eller {app:From ISO-XML}."
+ },
+ "fields-to-stick": {
+  "ask": [
+   "Kopiér mine marker til en USB-nøgle",
+   "Tag markerne med over på computeren",
+   "Gem kun markerne",
+   "Eksportér stykkerne",
+   "Jeg skal bruge markfilerne på pc'en",
+   "Få markerne ud af den her tablet",
+   "Læg nogle få marker på en pen",
+   "Giv maskinstationen stykkerne på en memorystick",
+   "Skriv markerne ud"
+  ],
+  "answer": "Sæt en nøgle i. På siden {os:m-fields}: sæt mærke ved markerne, og tryk på {os:fi-out}. Vent, til den siger, du må tage nøglen ud."
+ },
+ "send-field": {
+  "ask": [
+   "Send en mark til en anden traktor",
+   "Kopiér en mark uden USB-nøgle",
+   "Hent en mark fra den anden terminal",
+   "Giv det her stykke videre til min brors terminal",
+   "Overfør mellem to terminaler over WiFi",
+   "Den anden chauffør skal også bruge marken",
+   "Modtag et stykke fra boks nummer to",
+   "Del en mark med en kode",
+   "Skyd marken over til sprøjtetraktoren"
+  ],
+  "answer": "Begge skal være på samme WiFi. På modtageren: åbn {os:m-fields}, og tryk på {os:sh-get}. Den viser en kode. På den anden: sæt mærke ved marken, tryk på {os:sh-send}, og tast koden."
+ },
+ "agshare": {
+  "ask": [
+   "Upload en mark til AgShare",
+   "Download marker fra internettet",
+   "Hvad er AgShare?",
+   "Læg min mark i skyen",
+   "Marker online, hvor logger jeg ind?",
+   "Skriv AgShare-nøglen ind",
+   "Del marker med andre landmænd på nettet",
+   "Hent et stykke ned fra skyen",
+   "API-nøgle til markhjemmesiden"
+  ],
+  "answer": "AgShare er et sted på internettet til marker. I denne version af programmet er det slået fra, så der er ingen knapper til det. Flyt marker til en anden maskine med en nøgle eller over WiFi: siden {os:m-fields}."
+ },
+ "work-log": {
+  "ask": [
+   "Hvor ser jeg, hvad jeg har lavet hver dag?",
+   "Timer og hektar i sidste uge",
+   "Lav et Excel-ark over mit arbejde",
+   "Hvad lavede jeg i tirsdags?",
+   "Dagbog over mine opgaver",
+   "Jeg skal bruge en liste til fakturaen",
+   "Dokumentation til kontrollen, hvornår sprøjtede jeg hvilken mark?",
+   "Total for måneden",
+   "Eksportér timerne til et regneark"
+  ],
+  "answer": "Siden {os:m-worklog} viser det dag for dag: mark, maskine, timer og hektar. Den udfyldes af sig selv, mens en opgave er åben. {os:wl-save} laver en tabel til Excel."
+ },
+ "auto-copy": {
+  "ask": [
+   "Kopiér markerne af sig selv",
+   "Automatisk backup til en nøgle",
+   "Lad en nøgle sidde i til lagring",
+   "Jeg glemmer altid at gemme, gør det for mig",
+   "Kopi til pennen hver time",
+   "Lad en USB-nøgle sidde i hele sæsonen",
+   "Fast lagring af mine stykker",
+   "Bliver nøglen skrevet af sig selv?",
+   "Løbende kopier uden at jeg gør noget"
+  ],
+  "answer": "På siden {os:m-usb}: slå {os:us-auto} til. En nøgle, der bliver siddende, får en ny kopi hver time. Træk den ikke ud, mens den lille nøgle til venstre blinker."
+ },
+ "vehicle-setup": {
+  "ask": [
+   "Sæt en ny traktor op",
+   "Indtast akselafstanden",
+   "Målene på min traktor",
+   "Jeg har købt en større traktor, hvor skriver jeg den ind?",
+   "Afstand mellem for- og bagaksel",
+   "Sporvidden på hjulene",
+   "Tilføj et køretøj",
+   "Knækstyret traktor eller mejetærsker, hvor vælger jeg det?",
+   "Dimensionerne på min Fendt"
+  ],
+  "answer": "Til venstre for kortet: åbn {app:Vehicle & Tool}, så {app:Configure Vehicle…}. Skriv akselafstand, sporvidde og antennens placering. Mål dem, gæt ikke: styringen regner med dem."
+ },
+ "change-tool": {
+  "ask": [
+   "Skift til et andet gemt redskab",
+   "Jeg har koblet et andet redskab på",
+   "Hent indstillingerne til sprøjten",
+   "Skift mellem to traktorer",
+   "I dag sprøjter jeg, i går såede jeg, byt profil",
+   "Vælg harven på listen",
+   "Den gamle såmaskine er på igen, hent dens værdier",
+   "Brug profilen til den anden traktor",
+   "Indlæs valgte",
+   "Den tror stadig, skårlæggeren er på"
+  ],
+  "answer": "Til venstre for kortet: åbn {app:Vehicle & Tool}. Tryk på den traktor og det redskab, du vil have, på listerne, og tryk så på {app:Load Selected}."
+ },
+ "tools-to-stick": {
+  "ask": [
+   "Kopiér redskabernes indstillinger til en nøgle",
+   "Tag traktorindstillingerne med til en anden terminal",
+   "Køretøjer og redskaber på en USB-nøgle",
+   "Eksportér mine maskinprofiler",
+   "Samme såmaskine på to traktorer, hvordan får jeg værdierne med?",
+   "Læg styreværdierne på en pen",
+   "Importer en køretøjsprofil",
+   "Giv min redskabsfil til en ven",
+   "Bær profilerne fra den ene boks til den næste"
+  ],
+  "answer": "Sæt en nøgle i, og åbn {os:m-usb}: dér er {os:vt-title}. Når du har hentet en anden traktors indstillinger, så tjek målene og styringen, før du kører."
+ },
+ "tool-offset": {
+  "ask": [
+   "Redskabet sidder ikke i midten",
+   "Skårlæggeren sidder forskudt til højre",
+   "Mit redskab arbejder ud til den ene side",
+   "Brakpudseren hænger ud til højre",
+   "Sideforskudt bag traktoren",
+   "Sidemonteret slåmaskine, hvordan fortæller jeg den det?",
+   "Ploven går skævt for midten",
+   "En halv meter længere til venstre end traktoren",
+   "Asymmetrisk redskab"
+  ],
+  "answer": "Til venstre for kortet: åbn {app:Vehicle & Tool}, {app:Configure Tool…}, siden {app:Tool}, dér {app:Offset}. Skriv, hvor langt dets midte er fra traktorens midte, og til hvilken side."
+ },
+ "hitch": {
+  "ask": [
+   "Det malede ligger bag eller foran redskabet",
+   "Opsætning af bugseret redskab",
+   "Længden på trækstangen",
+   "Farven kommer alt for langt fremme",
+   "Liftophængt eller trukket, hvor vælger jeg det?",
+   "Afstanden fra trækket til tænderne",
+   "Dækningen halter bagefter min såmaskine",
+   "Frontmonteret redskab",
+   "Trukken såvogn bag såmaskinen"
+  ],
+  "answer": "I {app:Vehicle & Tool}, {app:Configure Tool…}: vælg {app:Type}, så {app:Hitch}. Bugseret: skriv længden fra trækbolten til hjulene, og under {app:Pivot} fra hjulene til arbejdsstedet. Liftophængt: ud til hvor det arbejder."
+ },
+ "wifi-fails": {
+  "ask": [
+   "WiFi vil ikke forbinde",
+   "Forkert kode til WiFi",
+   "Mit netværk er ikke på listen",
+   "Den bliver ved med at sige, at koden til routeren er forkert",
+   "Kan ikke finde min router",
+   "Den prøver at koble på og giver op",
+   "Det trådløse falder hele tiden ud",
+   "Mit hotspot dukker ikke op",
+   "Skjult netværksnavn"
+  ],
+  "answer": "Se på koden: store og små bogstaver tæller. Gå tættere på routeren eller telefonen, og tryk på {os:wifi-scan}. Et netværk, der ikke viser sit navn, ligger under {os:wifi-other}."
+ },
+ "mobile": {
+  "ask": [
+   "Internet med SIM-kort",
+   "Det mobile net virker ikke",
+   "Skriv PIN-koden til SIM-kortet",
+   "Jeg har sat et datakort i, der sker ikke noget",
+   "4G-modem",
+   "LTE-stik i tabletten",
+   "Dataabonnement, hvor sætter jeg APN?",
+   "Kom på nettet via mobilnettet",
+   "Hvor skal SIM-kortet i?"
+  ],
+  "answer": "Med et modem i maskinen findes siden {os:m-mobile}: slå den til, og skriv kortets PIN, hvis den spørger. Er siden ikke i menuen, har systemet ikke fundet noget modem."
+ },
+ "own-wifi": {
+  "ask": [
+   "Terminalen skal lave sit eget WiFi",
+   "Brug en telefon uden router",
+   "WiFi i marken til tabletten",
+   "Vær selv hotspot",
+   "Lav et adgangspunkt",
+   "Ingen router i kabinen, hvordan kommer min tablet på?",
+   "Lad telefonen koble direkte på boksen",
+   "Send et trådløst netværk ud fra terminalen",
+   "Tænd for adgangspunktet, tak"
+  ],
+  "answer": "På siden {os:m-wifi}: slå {os:hs-title} til. QR-koderne dér får telefonen på. Imens har maskinen ikke internet over WiFi."
+ },
+ "cable-address": {
+  "ask": [
+   "Hvilken adresse skal terminalen have?",
+   "Indstil IP-adressen",
+   "Modulerne ligger i et andet område",
+   "Hvad er 192.168.5?",
+   "Forkert subnet",
+   "Ethernet-indstillinger",
+   "Ret boksens netværksnummer",
+   "LAN-opsætning til printene",
+   "Fast IP på kabelstikket"
+  ],
+  "answer": "Modulerne bruger mest 192.168.5.x, og maskinen så 192.168.5.10. På siden {os:m-wired}, under {os:cc-title}: tryk på {os:cc-go}. Den siger, om adressen passer, og tilbyder at ændre den."
+ },
+ "loose-contact": {
+  "ask": [
+   "Et modul falder ud en gang imellem",
+   "Løs forbindelse i kablet",
+   "Forbindelsen kommer og går",
+   "Når jeg rammer et bump, forsvinder styreboksen",
+   "Vrik i stikket for at finde fejlen",
+   "Den mister printet et sekund og får det igen",
+   "Et dårligt stik et sted",
+   "Knækket ledning, hvordan finder jeg den?",
+   "Periodisk fejl i ledningsnettet"
+  ],
+  "answer": "På siden {os:m-wired}: åbn {os:cw-title}. Hold stille, tryk på {os:cw-go}, og ryk i kablerne et ad gangen: hvor forbindelsen ryger, bliver linjen rød, og der lyder en tone."
+ },
+ "volume": {
+  "ask": [
+   "Skru op for lyden",
+   "Der er ingen lyd",
+   "Bippet er for højt",
+   "Jeg kan ikke høre alarmen for motoren",
+   "Slå den larm fra",
+   "Højttaleren er tavs",
+   "Stop det bippen",
+   "Skru ned for lyden",
+   "Hvilke advarsler larmer?"
+  ],
+  "answer": "Tryk på uret nederst til venstre: skyderen til lydstyrken er dér. Siden {os:m-test} spiller tre toner til prøve. Hvilke alarmer der lyder, vælger du under skærmbilledet til venstre for kortet: {app:Screen & Alerts}, {app:Buttons & Sounds}."
+ },
+ "size": {
+  "ask": [
+   "Det hele er for småt",
+   "Større bogstaver og knapper",
+   "Skriften er for stor",
+   "Jeg skal have briller på for at læse det",
+   "Mine fingre er for tykke til de ikoner",
+   "Forstør teksten",
+   "Skalering af skærmen",
+   "Skriften er bitte lille",
+   "Menuerne kan ikke være på skærmen, gør dem mindre"
+  ],
+  "answer": "På siden {os:m-screen}: ret {os:scale}. Ser billedet forkert ud, så vent: uden svar går den selv tilbage."
+ },
+ "rotate": {
+  "ask": [
+   "Drej skærmbilledet",
+   "Skærmen står på hovedet",
+   "Brug tabletten på højkant",
+   "Stående i stedet for liggende",
+   "Jeg har monteret tabletten den forkerte vej",
+   "Billedet ligger på siden",
+   "Vend displayet",
+   "Skift retningen på skærmen",
+   "Alting vender på hovedet"
+  ],
+  "answer": "På siden {os:m-screen}: vælg under {os:rotate}. Skærmen bliver sort et øjeblik. Ser billedet forkert ud, så vent: den går selv tilbage."
+ },
+ "night": {
+  "ask": [
+   "Mørkt kort om natten",
+   "Skift mellem dag og nat",
+   "Kortet blænder i mørke",
+   "Sort baggrund, når solen går ned",
+   "Jeg kører sent, det hvide kort gør ondt i øjnene",
+   "Mørk tilstand",
+   "Dagfarver tak",
+   "Skift tema i skumringen",
+   "Nattema"
+  ],
+  "answer": "Tryk på skærmbilledet til venstre for kortet, så {app:Screen & Alerts}: {app:Day/Night Theme} skifter med det samme, {app:Auto Day/Night} gør det af sig selv. Lysstyrken: tryk på uret nederst til venstre."
+ },
+ "clock": {
+  "ask": [
+   "Uret går forkert",
+   "Stil klokken",
+   "Datoen passer ikke",
+   "Den er en time foran",
+   "Hvad er klokken på den her?",
+   "Sommertid, den skiftede ikke",
+   "Den tror, det er sidste år",
+   "Ret timer og minutter",
+   "Uret sakker bagud"
+  ],
+  "answer": "Med internet stiller den sig selv; se bare, om tidszonen er rigtig på siden {os:m-region}. Uden internet brug {os:ck-title} dér. Gør det, mens du holder stille."
+ },
+ "frozen": {
+  "ask": [
+   "Skærmen er frosset",
+   "Programmet hænger",
+   "Der sker ingenting, når jeg trykker",
+   "Den sidder fast, billedet rører sig ikke",
+   "Appen gik ned for mig",
+   "Den reagerer ikke længere",
+   "Skærmen står stille, mens jeg kører",
+   "Tving den til at genstarte",
+   "Låst helt fast"
+  ],
+  "answer": "Styr i hånden. En frossen skærm starter selv igen efter cirka et halvt minut, med autostyringen slået fra. Ellers: stop, åbn ”{os:m-power}” og tryk på ”{os:pw-app}”, eller hold tænd/sluk-knappen nede, til maskinen slukker."
+ },
+ "power-gone": {
+  "ask": [
+   "Luk ned, når tændingen slås fra",
+   "Batteriet er fladt om morgenen",
+   "Sluk af sig selv",
+   "Når jeg tager nøglen ud, skal den gå i dvale",
+   "Den står tændt hele natten i laden",
+   "Den tømmer traktorens batteri om natten",
+   "Automatisk sluk efter parkering",
+   "Sluk nogle minutter efter motoren stopper",
+   "Jeg glemmer at slukke den"
+  ],
+  "answer": "En maskine med batteri kan selv lukke ned nogle minutter efter, strømmen er væk: siden ”{os:m-power}”, ”{os:po-set}”. Den tæller ned på skærmen, og du kan stoppe det."
+ },
+ "battery": {
+  "ask": [
+   "Hold batteriet sundt",
+   "Oplad kun til 80 procent",
+   "Batteriet holder ikke ret længe",
+   "Den er altid sat til, er det skidt for det?",
+   "Begræns opladningen",
+   "Akkuen er slidt op",
+   "Hvor godt er batteriet?",
+   "Den kører kun en halv time uden lader",
+   "Beskyt tablettens batteri mod overopladning"
+  ],
+  "answer": "På siden ”{os:m-power}”: slå {os:bc-set} til, hvis din maskine kan det. Siden {os:m-test} viser, hvor godt batteriet stadig er."
+ },
+ "touch-test": {
+  "ask": [
+   "Touchskærmen reagerer ikke ét sted",
+   "Afprøv maskinen",
+   "Virker alting på den her tablet?",
+   "Et hjørne af glasset er dødt",
+   "Tjek hardwaren",
+   "Jeg har lige købt tabletten, fejler den noget?",
+   "Den mærker ikke min finger dernede",
+   "Prøv højttaler, knapper og touch",
+   "Diagnose af enheden"
+  ],
+  "answer": "Siden {os:m-test} prøver touch, lyd, knapper, batteri og det, der er sat i. Ved touchskærmen maler du den grøn med fingeren: det, der bliver mørkt, svarer ikke."
+ },
+ "storage-full": {
+  "ask": [
+   "Lageret er fyldt",
+   "Ikke plads nok",
+   "Frigør plads på maskinen",
+   "Disken er fuld",
+   "Ingen plads til nye marker",
+   "Hvor mange gigabyte er ledige?",
+   "Den siger lav hukommelse",
+   "Hvad kan jeg smide ud for at få plads?",
+   "Drevet er ved at løbe fuldt"
+  ],
+  "answer": "Kopiér marker, du ikke bruger, til en nøgle, og slet dem på siden {os:m-fields}. Hvor meget der er ledigt, står på siden {os:m-service}."
+ },
+ "too-hot": {
+  "ask": [
+   "Maskinen er meget varm",
+   "Den bliver sløv i solen",
+   "Tabletten slukker i varmen",
+   "Man kan spejle æg på den",
+   "Overophedning",
+   "Den koger bag forruden",
+   "Den er træg midt på dagen",
+   "Hvad er dens temperatur?",
+   "Om sommeren slukker den af sig selv i kabinen"
+  ],
+  "answer": "Hold den ude af solen, og hold lufthullerne fri. Når den er varm, bliver den langsom og kan slukke af sig selv. Temperaturen står på siden {os:m-service}."
+ },
+ "go-back": {
+  "ask": [
+   "Gå tilbage til den gamle version",
+   "Den nye version er værre",
+   "Fortryd opdateringen",
+   "Efter opdateringen virker intet rigtigt",
+   "Jeg var gladere for den forrige",
+   "Nedgrader",
+   "Læg sidste uges software på igen",
+   "Rul tilbage",
+   "Opdateringen har ødelagt det"
+  ],
+  "answer": "På siden {os:m-update}, under {os:up-back}: vælg {os:up-back-app} eller {os:up-back-system}. Marker og indstillinger bliver. Gør det, mens du holder stille."
+ },
+ "update-stick": {
+  "ask": [
+   "Opdatering uden internet",
+   "Installer den nye version fra en nøgle",
+   "Opdateringsfil på USB",
+   "Der er intet net på gården, hvordan opgraderer jeg?",
+   "Jeg har hentet filen derhjemme på pc'en",
+   "Offline-opdatering",
+   "Tag softwaren med på en pen",
+   "Opgrader med memorystick",
+   "Hvilken fil skal på nøglen for at opdatere?"
+  ],
+  "answer": "Kopiér den hentede opdateringsfil til en nøgle på en computer, og sæt den i her. På siden {os:m-update}: tryk på {os:up-usb}. Gør det hjemme på gården, ikke lige før arbejdet."
+ },
+ "pin": {
+  "ask": [
+   "Lås indstillingerne med en PIN-kode",
+   "Jeg har glemt PIN-koden",
+   "Andre skal ikke kunne lave om på tingene",
+   "Min medhjælper piller hele tiden ved indstillingerne",
+   "Adgangskode på menuerne",
+   "Børnesikring",
+   "Jeg kan ikke huske koden",
+   "Hold fremmede væk fra opsætningen",
+   "Spær for førerens ændringer"
+  ],
+  "answer": "På siden {os:m-service} findes {os:pi-set}. Traktorens og styringens indstillinger låses ikke af den. En glemt PIN fjernes med {os:in-repair} fra installationsnøglen; markerne bliver."
+ },
+ "what-happened": {
+  "ask": [
+   "Hvad gik galt i går?",
+   "Hvorfor genstartede den?",
+   "Vis fejlene fra de sidste dage",
+   "Fejlliste",
+   "Den gik ud midt i arbejdet, hvordan kan det være?",
+   "Historik over problemer",
+   "Var der strømsvigt?",
+   "Se alarmerne igennem bagefter",
+   "Noget svigtede i forgårs, fortæl mig det"
+  ],
+  "answer": "På siden {os:m-service} viser listen ”{os:fr-title}” de sidste 14 dage: strømsvigt, et program der stoppede, GPS, korrektion eller et modul der blev tavst."
+ },
+ "fault-data": {
+  "ask": [
+   "Gem data til en, der hjælper mig",
+   "Noget er galt lige nu",
+   "Lav en fil om fejlen",
+   "Send en log til udvikleren",
+   "Fejlrapport",
+   "Den driller lige i det her øjeblik, skriv det ned",
+   "Mekanikeren vil have logfilerne",
+   "Saml fejlsøgningsdata på en nøgle",
+   "Meld et problem"
+  ],
+  "answer": "Tryk på uret nederst til venstre, så ”{os:rc-mark}”: den noterer tidspunktet. Gem senere filen til en nøgle på siden {os:m-service} under {os:rc-title}. Den indeholder de steder, du har kørt."
+ },
+ "map-3d": {
+  "ask": [
+   "Vis kortet i 3D",
+   "Se marken oppefra",
+   "Vip kortet",
+   "Jeg vil have fugleperspektiv",
+   "Fladt kort tak",
+   "Perspektiv som i bilens navigation",
+   "Se længere frem",
+   "2D-visning",
+   "Horisonten sidder for lavt"
+  ],
+  "answer": "Tryk på skærmbilledet til venstre for kortet, så 3D. Pilene dér vipper kortet mere eller mindre, 2D giver visningen oppefra igen."
+ },
+ "zoom": {
+  "ask": [
+   "Gør kortet større",
+   "Zoom ind og ud",
+   "Nord skal være opad",
+   "Jeg ser for lidt af marken, længere ud",
+   "Tættere på traktoren",
+   "Kortet drejer hele tiden med mig, hold det stille",
+   "Knib med to fingre",
+   "Vis hele stykket på én gang",
+   "Kompas op eller køreretning op"
+  ],
+  "answer": "Plus og minus øverst til højre på kortet gør det større og mindre; to fingre kan også. Nederst til højre skifter den midterste knap, den med et bogstav, visningen: H er køreretning opad, N er nord opad."
+ },
+ "units": {
+  "ask": [
+   "Skift til miles og acres",
+   "Metrisk eller engelske mål",
+   "Vis meter og hektar",
+   "Den viser fod, jeg vil have centimeter",
+   "Kilometer i timen, ikke mph",
+   "Tommer",
+   "Vi regner i acres her",
+   "Skift målesystem",
+   "Forkert enhed på farten"
+  ],
+  "answer": "Åbn menuen øverst til venstre på kortet, så {app:App Settings}. Under {app:Units}: vælg {app:Metric} eller den anden."
+ },
+ "look": {
+  "ask": [
+   "Den ser anderledes ud end AgOpenGPS",
+   "Skift knappernes placering",
+   "Sæt knapperne, hvor de plejede at være",
+   "Jeg var vant til den gamle skærm",
+   "Hvor blev alle mine ikoner af?",
+   "Klassisk opstilling",
+   "Jeg kan ikke finde noget i den her opsætning",
+   "Gør den ligesom Windows-programmet",
+   "Skift til AgOpenWeb-designet"
+  ],
+  "answer": "Tryk på skærmbilledet til venstre for kortet, så {app:Screen & Alerts}: under {app:Look} vælger du opstillingen fra AgOpenGPS eller fra AgOpenWeb. Knapperne gør det samme i begge."
+ },
+ "first-steps": {
+  "ask": [
+   "Hvad gør jeg først?",
+   "Sæt terminalen op trin for trin",
+   "Jeg er ny til det her",
+   "Lige pakket ud, hvordan begynder jeg?",
+   "Begynderguide",
+   "Har aldrig brugt GPS-styring før, hjælp mig",
+   "Før mig gennem hele opsætningen",
+   "Hvor starter jeg med den her boks?",
+   "Kom godt i gang"
+  ],
+  "answer": "Åbn {os:m-ready}, og tryk på {os:gu-again}. Den fører dig gennem sprog, WiFi, kabel og moduler, GPS og korrektion og viser, om hver ting virker."
+ },
+ "all-ready": {
+  "ask": [
+   "Er alt klar til arbejde?",
+   "Tjek maskinen, før jeg starter",
+   "Hvilken lampe skal være grøn?",
+   "Kan jeg køre af sted?",
+   "Hurtigt morgentjek",
+   "Er GPS, RTK og print i orden?",
+   "Status på det hele",
+   "Hvad mangler, før jeg kan køre?",
+   "Tjek før start"
+  ],
+  "answer": "Åbn {os:m-ready}: GPS, korrektion, moduler, internet og strøm står på én side. Tryk på en linje, der ikke er grøn, så åbner den siden, der hjælper."
+ },
+ "road": {
+  "ask": [
+   "Vis mig vej til marken",
+   "Navigation på vejen",
+   "Kør til en adresse",
+   "Hvordan kommer jeg til marken i nabobyen?",
+   "Satnav",
+   "Guid mig hjem",
+   "Ruteplanlægning til gården",
+   "Jeg ved ikke, hvor den jord ligger, vis vej",
+   "Vejvisning sving for sving"
+  ],
+  "answer": "Luk først marken. Til venstre for kortet: åbn {app:Field Operations}, så {app:Road navigation}. Vælg en gemt mark, en adresse eller et punkt på kortet. Fart, bremser og trafikken er stadig dit ansvar."
+ },
+ "firmware": {
+  "ask": [
+   "Læg ny firmware på et modul",
+   "Opdater styreprintet",
+   "Flash Teensyen",
+   "Omprogrammér printet",
+   "Elektronikken trænger til nyere kode",
+   "Kan jeg uploade en hex-fil her?",
+   "Opgrader AiO-printet",
+   "Læg software ind i styreboksen",
+   "Brænd Arduinoen"
+  ],
+  "answer": "Til venstre for kortet: {app:Network IO}, {app:Module configurator}. {app:Write over the network} virker, når modulet allerede har sådan firmware; over USB kræver det en Windows-pc. Hold stille, autostyring fra, og sluk aldrig modulet imens."
+ },
+ "white-map": {
+  "ask": [
+   "Kortet er hvidt eller tomt",
+   "Jeg ser intet kort",
+   "Billedet er sort efter opstart",
+   "Kun en blank side, hvor marken skulle være",
+   "Grafikken er i stykker",
+   "Der bliver ikke tegnet noget",
+   "Efter opstart bliver den ved med at være sort",
+   "Billedet er noget rod, striber og flimmer",
+   "Sikker grafik"
+  ],
+  "answer": "Genstart først maskinen. Når to opstarter i træk mislykkes, viser den næste en menu: vælg sikker grafik dér, langsommere, men den tegner. Er kun kortet hvidt, så gem {os:rc-title} på siden {os:m-service} til din hjælper."
+ },
+ "what-can-you": {
+  "ask": [
+   "Hvad kan du?",
+   "Hvad må jeg spørge dig om?",
+   "Hvem er du?",
+   "Hej",
+   "Hjælp mig",
+   "Er du en robot eller et menneske?",
+   "Hvad er du god til?",
+   "Giv mig et eksempel på et spørgsmål",
+   "Kan du køre for mig, eller snakker du bare?"
+  ],
+  "answer": "Jeg kender denne terminal: styring, GPS, linjer, marker, netværk og indstillinger. Jeg forklarer og viser, hvor du skal trykke. Jeg styrer, tænder eller ændrer aldrig noget."
+ }
+}

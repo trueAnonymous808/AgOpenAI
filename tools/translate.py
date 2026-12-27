@@ -31,7 +31,7 @@ def out(lang, path):
 
 
 def put(lang, path):
-    english, old = texts.load(KNOW, "en"), texts.load(KNOW, lang)
+    english = texts.load(KNOW, "en")
     want = {i: None for i in english} | {f"{kind}:{k}": v for kind in ("why", "panel") for k, v in texts.read(KNOW / kind / "en.json").items()}
     own, app = texts.os_names(NAMES[0], lang), texts.app_names(NAMES[1], lang)
     trial = {plain(q) for q in texts.read(TOP / "trial/questions.json").get(lang, {}).values()}
@@ -66,9 +66,12 @@ def put(lang, path):
                 say(f"this way to ask is too short, too long or has a brace: {a}")
             if owner.setdefault(plain(a), i) != i:
                 say(f"asked the same way as {owner[plain(a)]}: {a}")
-        # What was there stays first; what the trial asks with is left out, or the trial would prove nothing.
-        kept = {plain(a): a for a in reversed((old.get(i) or {}).get("ask", []) + asks) if plain(a) not in trial}
-        know[i] = {"ask": list(reversed(kept.values())), "answer": text}
+        # The first one is the title. What the trial asks with is left out, or the trial would prove nothing.
+        kept = {}
+        for a in asks:
+            if plain(a) not in trial:
+                kept.setdefault(plain(a), a)
+        know[i] = {"ask": list(kept.values()), "answer": text}
     wrong += [f"{i}: is missing" for i in want]
     if wrong:
         sys.exit("\n".join(wrong) + f"\n{len(wrong)} to put right, nothing written")

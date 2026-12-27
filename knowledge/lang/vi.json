@@ -1,0 +1,1724 @@
+{
+ "no-steer": {
+  "ask": [
+   "Sao nó không tự lái?",
+   "Bật lái tự động không ăn",
+   "Lái tự động tự nhiên tắt ngang",
+   "Bấm nút lái mà vô lăng đứng im",
+   "Máy tự lái không chịu vào",
+   "Lái tự động chết rồi, tôi phải cầm tay lái",
+   "Sao nó không giành lấy vô lăng?",
+   "Đang tự lái cứ nhả hoài",
+   "Nó không chịu cầm lái"
+  ],
+  "answer": "Để tôi xem máy đang đo được gì."
+ },
+ "no-gps": {
+  "ask": [
+   "Không có GPS",
+   "Máy không tìm được vị trí",
+   "Tín hiệu GPS đâu rồi?",
+   "Nó chẳng biết tôi đang ở đâu",
+   "Không bắt được vệ tinh nào",
+   "Bộ thu không nhận được gì hết",
+   "Báo không có fix, không thấy máy kéo đâu",
+   "Mất trời rồi, không có sóng",
+   "Bộ thu GPS hỏng rồi sao?"
+  ],
+  "answer": "Xem ăng-ten có thấy bầu trời và dây đã cắm chưa. Mục {os:cc-title} trên trang {os:m-wired} cho biết nghe được mô-đun nào."
+ },
+ "no-ntrip": {
+  "ask": [
+   "Không có tín hiệu hiệu chỉnh RTK",
+   "NTRIP không kết nối được",
+   "Sao chỉ có float mà không lên RTK fix?",
+   "Tín hiệu hiệu chỉnh không về",
+   "Cứ ở float mãi",
+   "Không nhận được hiệu chỉnh từ trạm gốc",
+   "Không gọi được caster",
+   "Sáng nay RTK không chịu lên",
+   "NTRIP đỏ lòm, chẳng có gì về"
+  ],
+  "answer": "Hiệu chỉnh cần internet: trước hết xem trang {os:m-ready}. Rồi mở {app:Network IO} bên trái bản đồ và chạm {app:NTRIP}: dòng tiêu đề ở đó cho biết sai chỗ nào."
+ },
+ "modules": {
+  "ask": [
+   "Một mô-đun không trả lời",
+   "Các mô-đun không xanh",
+   "Mô-đun lái chưa kết nối",
+   "Hộp lái không nói chuyện với máy tính bảng",
+   "Bo mạch trong cabin chết rồi",
+   "Máy không thấy phần điện tử",
+   "Bo máy báo đỏ",
+   "Bộ điều khiển không phản hồi",
+   "Không tìm thấy Teensy"
+  ],
+  "answer": "Xem dây nguồn và dây mạng của mô-đun. Ở trang {os:m-wired}, mục {os:cc-title}, bấm {os:cc-go}: máy cho thấy ai đang trên dây và đề nghị sửa địa chỉ sai."
+ },
+ "old-fields": {
+  "ask": [
+   "Làm sao nạp lại ruộng cũ?",
+   "Chép ruộng từ USB",
+   "Đưa ruộng bên AgOpenGPS sang đây",
+   "Ruộng năm ngoái nằm trong USB, nạp vào giúp",
+   "Nhập các ruộng trước đây",
+   "Chuyển ruộng từ máy tính bảng cũ sang",
+   "Mấy thửa đất lưu trong thẻ nhớ, đọc vào sao?",
+   "Đọc được thư mục Fields của chương trình Windows không?",
+   "Khỏi đo lại từng ruộng, tôi có sẵn rồi"
+  ],
+  "answer": "Cắm USB có thư mục Fields. Ở trang {os:m-fields} chọn {os:fi-stick}, đánh dấu các ruộng rồi bấm {os:fi-in}."
+ },
+ "wifi": {
+  "ask": [
+   "Kết nối WiFi thế nào?",
+   "Không có internet",
+   "Dùng điểm phát của điện thoại",
+   "Cho máy này vào mạng ở nhà",
+   "Vào một mạng không dây",
+   "Làm sao lên mạng?",
+   "Nối cái hộp vào bộ phát của trang trại",
+   "Mật khẩu WiFi gõ ở đâu?",
+   "Chia sẻ mạng từ điện thoại di động"
+  ],
+  "answer": "Ở trang {os:m-wifi} chạm vào mạng của bạn rồi gõ mật khẩu. Điểm phát từ điện thoại cũng làm y vậy."
+ },
+ "line": {
+  "ask": [
+   "Tạo đường AB thế nào?",
+   "Đường dẫn mới",
+   "Đặt điểm A và điểm B",
+   "Cần một đường thẳng để chạy theo",
+   "Vạch một đường mới",
+   "Nút A và B ở đâu?",
+   "Làm sao chạy lượt đầu cho thẳng?",
+   "Tạo đường dẫn cho ruộng này",
+   "Kẻ cho tôi một đường từ đây sang đầu kia"
+  ],
+  "answer": "Mở ruộng trước. Rồi chạm nút AB ở dưới, chọn {app:Quick AB Line}: chạy từ A đến B, hoặc lấy hướng xe đang đứng."
+ },
+ "boundary": {
+  "ask": [
+   "Ghi ranh giới ruộng thế nào?",
+   "Chạy quanh mép ruộng để ghi",
+   "Nạp ranh giới từ tệp KML",
+   "Đo đường bao đất của tôi",
+   "Đánh dấu bờ thửa ruộng",
+   "Đo ruộng bằng cách chạy một vòng quanh",
+   "Tôi muốn vẽ đường viền",
+   "Làm sao cho máy biết ruộng tới đâu?",
+   "Ghi mép ngoài"
+  ],
+  "answer": "Khi ruộng đang mở, chạm {app:Field Tools} bên trái, chọn {app:Boundary}. Có thể chạy quanh, vẽ trên bản đồ hoặc đưa tệp KML vào."
+ },
+ "sections": {
+  "ask": [
+   "Phân đoạn không đóng mở",
+   "Điều khiển phân đoạn không chạy",
+   "Phun chồng hai lần một chỗ",
+   "Béc không tắt ở chỗ đã làm rồi",
+   "Giàn phun cứ mở suốt",
+   "Chỗ làm rồi bị phun liều gấp đôi",
+   "Bình phun không tự ngắt",
+   "Máy gieo vẫn gieo lên chỗ đã xong",
+   "Tự ngắt chẳng có tác dụng"
+  ],
+  "answer": "Nhìn mép phải bản đồ: phải bật {app:Auto sections}, không phải {app:Manual sections}. Mô-đun máy cũng phải nghe được: xem {os:m-ready}."
+ },
+ "u-turn": {
+  "ask": [
+   "Bật tự quay đầu thế nào?",
+   "Đến đầu bờ nó không quay",
+   "Hết ruộng thì tự quay lại",
+   "Muốn cuối luống nó tự vòng",
+   "Bật quay đầu ở đầu bờ",
+   "Để máy tự quay giúp",
+   "Máy kéo chạy thẳng tuốt không chịu quay",
+   "Bật tự quay",
+   "Cho nó tự vào lượt kế tiếp"
+  ],
+  "answer": "Quay đầu cần có ranh giới và một đường đã chọn. Rồi chạm {app:U-Turn} ở mép phải bản đồ khi đang bật lái tự động."
+ },
+ "brightness": {
+  "ask": [
+   "Màn hình tối quá",
+   "Chỉnh độ sáng",
+   "Ban đêm màn hình chói quá",
+   "Nắng quá nhìn màn hình không ra",
+   "Giảm đèn nền",
+   "Chói mắt trong cabin, giảm bớt đi",
+   "Cho màn hình sáng hơn",
+   "Màn mờ tịt",
+   "Thanh chỉnh sáng nằm đâu?"
+  ],
+  "answer": "Chạm đồng hồ ở góc dưới bên trái: thanh độ sáng ở đó. Muốn máy tự đổi ngày đêm: trang {os:m-screen}."
+ },
+ "language": {
+  "ask": [
+   "Đổi ngôn ngữ",
+   "Chọn tiếng khác thế nào?",
+   "Múi giờ sai",
+   "Muốn menu bằng tiếng Hungary",
+   "Máy toàn nói tiếng Anh, tôi không hiểu",
+   "Chuyển sang tiếng Đức",
+   "Chữ toàn tiếng nước ngoài",
+   "Đang ở nước khác, đặt lại múi giờ",
+   "Máy nói được tiếng của tôi không?"
+  ],
+  "answer": "Ở trang {os:m-region} bạn chọn ngôn ngữ và múi giờ. Chương trình dẫn đường cũng dùng ngôn ngữ đó."
+ },
+ "update": {
+  "ask": [
+   "Cập nhật chương trình thế nào?",
+   "Có bản mới chưa?",
+   "Cài phần mềm mới nhất",
+   "Phần mềm của tôi cũ rồi phải không?",
+   "Lấy bản phát hành mới",
+   "Nâng cấp hệ thống",
+   "Đang chạy phiên bản nào?",
+   "Có cải tiến mới nào để tải không?",
+   "Làm cho cái hộp lên bản mới"
+  ],
+  "answer": "Ở trang {os:m-update} bấm {os:up-check}. Nên làm buổi tối ngoài sân, đừng làm trước giờ đi làm; bản cũ vẫn còn trên máy."
+ },
+ "shut-down": {
+  "ask": [
+   "Tắt máy thế nào?",
+   "Tắt máy tính bảng",
+   "Khởi động lại thiết bị",
+   "Tắt cái này đi",
+   "Tối về tắt nguồn ra sao?",
+   "Reset lại",
+   "Rút điện luôn được không?",
+   "Nút tắt ở đâu?",
+   "Hôm nay xong rồi, tắt hết đi"
+  ],
+  "answer": "Mở {os:m-power}, hoặc bấm nhẹ nút nguồn của máy. Mất điện đột ngột cũng không làm hại hệ thống."
+ },
+ "phone": {
+  "ask": [
+   "Xem bản đồ trên điện thoại",
+   "Theo dõi dẫn đường trên máy tính bảng thứ hai",
+   "Nối điện thoại với máy",
+   "Xem màn hình này trên di động được không?",
+   "Chiếu màn hình sang iPad",
+   "Mã QR đâu?",
+   "Theo dõi máy kéo bằng điện thoại",
+   "Mở dẫn đường trên trình duyệt máy khác",
+   "Màn hình phụ cho người ngồi bên"
+  ],
+  "answer": "Chạm đồng hồ góc dưới trái, rồi {os:ph-title}: quét mã QR bằng camera điện thoại. Không thấy mã thì bật {os:share} ở đó, nhưng chỉ trên WiFi của riêng bạn."
+ },
+ "backup": {
+  "ask": [
+   "Lưu hết mọi thứ vào USB thế nào?",
+   "Sao lưu máy",
+   "Mang cài đặt sang máy mới",
+   "Muốn có bản sao đầy đủ phòng khi hỏng",
+   "Lưu cả hệ thống",
+   "Lấy lại dữ liệu từ USB",
+   "Máy tính bảng chết thì dữ liệu còn không?",
+   "Đổi sang máy mới, mang theo hết kiểu gì?",
+   "Cất giữ toàn bộ cài đặt"
+  ],
+  "answer": "Cắm USB rồi mở {os:m-usb}. Bản sao lưu toàn bộ gồm ruộng và mọi cài đặt, nhưng không có mật khẩu WiFi."
+ },
+ "deleted": {
+  "ask": [
+   "Lỡ xóa mất một ruộng",
+   "Lấy lại ruộng đã xóa",
+   "Ruộng của tôi biến đâu mất",
+   "Chết rồi, xóa nhầm thửa",
+   "Hủy việc xóa ruộng",
+   "Danh sách thiếu mất một ruộng",
+   "Có thùng rác không?",
+   "Bỏ ruộng đi rồi, cứu được không?",
+   "Khôi phục ruộng bị mất"
+  ],
+  "answer": "Ở trang {os:m-fields} mở {os:fi-kept}, chọn ruộng rồi bấm {os:fi-back}."
+ },
+ "together": {
+  "ask": [
+   "Hai máy kéo trên một ruộng",
+   "Thấy máy kia trên bản đồ của tôi",
+   "Làm chung với máy kéo nhà hàng xóm",
+   "Con tôi đang gieo cùng ruộng, chỉ xem nó ở đâu",
+   "Chia sẻ diện tích đã làm giữa các máy",
+   "Nhiều máy cùng làm một lúc",
+   "Hai người lái, đừng để làm chồng lên nhau",
+   "Liên kết với máy kéo kia",
+   "Xem bạn làm chung đã phun đến đâu"
+  ],
+  "answer": "Cả hai máy đều cần internet. Ở trang {os:m-together} bật {os:to-on}; một máy hiện mã, máy kia gõ vào. Chỉ cần làm một lần."
+ },
+ "remote": {
+  "ask": [
+   "Có ai giúp từ xa được không?",
+   "Hỗ trợ từ xa",
+   "Cho bạn tôi xem màn hình",
+   "Đại lý vào xem giúp được không?",
+   "Để người ở văn phòng điều khiển màn hình",
+   "Có kiểu như TeamViewer không?",
+   "Cần hỗ trợ, kết nối vào máy tôi đi",
+   "Nhờ anh bạn sửa qua mạng",
+   "Cho thợ vào máy tính bảng của tôi"
+  ],
+  "answer": "Dừng máy trước. Ở trang {os:m-service} bật hỗ trợ từ xa: sẽ hiện một số và mật khẩu, đọc cho người giúp bạn."
+ },
+ "tool-width": {
+  "ask": [
+   "Đặt bề rộng làm việc",
+   "Cài nông cụ mới thế nào?",
+   "Máy xới rộng sáu mét, nhập vào đâu?",
+   "Thêm nông cụ",
+   "Mới mua máy gieo, khai cho chương trình",
+   "Khoảng cách lượt sai, máy rộng hơn thế",
+   "Nhập kích thước máy sạ",
+   "Hôm nay móc bừa khác"
+  ],
+  "answer": "Chạm {app:Vehicle & Tool} bên trái bản đồ, rồi {app:Configure Tool…}. Đặt bề rộng và phân đoạn ở đó. Mỗi nông cụ giữ giá trị riêng."
+ },
+ "weaves": {
+  "ask": [
+   "Xe đi lạng qua lạng lại quanh đường",
+   "Máy kéo bò ngoằn ngoèo như rắn",
+   "Lái tự động nhạy quá mức",
+   "Chạy zíc zắc suốt cả ruộng",
+   "Vô lăng rung giật liên tục",
+   "Nó lắc lư, hàng gieo như sóng",
+   "Sửa lái quá tay, qua rồi lại",
+   "Đánh lái gắt quá",
+   "Đảo bên này sang bên kia như say rượu"
+  ],
+  "answer": "Ở {app:Auto Steer Configuration} bên trái, thẻ {app:Gain / PWM}, giảm {app:Proportional Gain} từng chút. Hoặc bật {app:Automatic tuning} ở thẻ {app:Smart features}: máy tự chỉnh khi bạn làm."
+ },
+ "slow-steer": {
+  "ask": [
+   "Quay về đường chậm quá",
+   "Lái yếu và trễ",
+   "Trôi ra ngoài mà chẳng sửa mấy",
+   "Mãi mới bám lại được đường",
+   "Lái lờ đờ",
+   "Lệch rồi mới phản ứng muộn",
+   "Mềm quá, cần mạnh hơn",
+   "Kéo về không đủ lực",
+   "Sửa hướng ì ạch"
+  ],
+  "answer": "Ở {app:Auto Steer Configuration} bên trái, thẻ {app:Gain / PWM}, tăng {app:Proportional Gain} từng chút. Hoặc bật {app:Automatic tuning} ở thẻ {app:Smart features}: máy tự chỉnh khi bạn làm."
+ },
+ "beside-line": {
+  "ask": [
+   "Lúc nào cũng chạy lệch bên đường",
+   "Giữ một khoảng cách không đổi với đường",
+   "Chạy lệch ngang mười phân",
+   "Lệch y một mức hoài",
+   "Chạy song song mà không nằm trên đường",
+   "Lái êm nhưng lệch một gang tay",
+   "Cứ nằm bên trái đường mười phân",
+   "Không bao giờ ngồi đúng trên đường",
+   "Khi tự lái bị lệch đều một bên"
+  ],
+  "answer": "Thường là do điểm 0 của góc nghiêng hoặc cảm biến lái bị sai. Nghiêng: {app:Tools}, {app:Roll Correction}. Cảm biến, bánh để thẳng: {app:Auto Steer Configuration}, {app:Steering Sensor}, {app:Zero WAS}."
+ },
+ "auto-tune": {
+  "ask": [
+   "Cho máy tự chỉnh lái",
+   "Tự tinh chỉnh bộ lái",
+   "Máy tự học lái xe của tôi được không?",
+   "Nó tự chỉnh độ lợi được không?",
+   "Mấy con số này tôi không hiểu, để máy tự tìm",
+   "Lái tự học",
+   "Tìm thông số tốt nhất cho máy kéo tôi",
+   "Autotune",
+   "Chạy càng nhiều càng hay hơn"
+  ],
+  "answer": "Ở {app:Auto Steer Configuration} bên trái, mở thẻ {app:Smart features} và bật {app:Automatic tuning}. Máy học dần khi bạn làm, từng bước nhỏ, và bỏ thay đổi làm lái tệ hơn."
+ },
+ "steer-wizard": {
+  "ask": [
+   "Cài lái tự động lần đầu",
+   "Trình hướng dẫn cài lái",
+   "Hiệu chuẩn bộ lái",
+   "Mới lắp bộ lái xong, giờ làm gì?",
+   "Chỉ tôi hiệu chuẩn vô lăng",
+   "Máy tự lái vừa lắp mới tinh",
+   "Đưa bộ lái vào chạy từng bước",
+   "Dạy máy góc đánh hết lái thế nào?",
+   "Thiết lập lái ban đầu"
+  ],
+  "answer": "Bên trái bản đồ mở {app:Tools}, rồi {app:Steer Wizard}. Máy dẫn từng bước, từ số đo đến cảm biến góc lái. Làm ở bãi trống, thoáng."
+ },
+ "motor-test": {
+  "ask": [
+   "Mô-tơ lái có quay không?",
+   "Thử mô-tơ lái",
+   "Cho bánh lái quay từ màn hình",
+   "Mô-tơ ở vô lăng còn sống không?",
+   "Quay thử sang trái sang phải",
+   "Lái tự do",
+   "Thử van khi xe đứng yên",
+   "Không nghe tiếng mô-tơ, kiểm tra xem",
+   "Bấm mũi tên để quay lái được không?"
+  ],
+  "answer": "Ở {app:Auto Steer Configuration} bên trái mở {app:▶ Full}, bấm {app:Free Drive}: bánh quay ngay! Xe đứng yên, không ai ở gần. Mũi tên để quay. Bấm {app:Free Drive} lần nữa để dừng; đóng cửa sổ không dừng."
+ },
+ "roll-zero": {
+  "ask": [
+   "Đặt 0 độ nghiêng",
+   "Máy tưởng xe nghiêng dù đang đứng bằng",
+   "Lên sườn dốc thì lệch ngang",
+   "Góc nghiêng bị sai",
+   "Sân xi măng phẳng mà báo nghiêng hai độ",
+   "Cân bằng lại IMU",
+   "Hiệu chuẩn cảm biến nghiêng",
+   "Trên sườn đồi xe chạy thấp hơn đường",
+   "Đưa cảm biến nghiêng về không"
+  ],
+  "answer": "Bên trái bản đồ mở {app:Tools}, rồi {app:Roll Correction}. Trên nền bằng bấm {app:Zero Roll}. Chính xác hơn là {app:Zero by turning round}: đo cùng một chỗ theo hai hướng."
+ },
+ "sensor-zero": {
+  "ask": [
+   "Đặt 0 cảm biến góc lái",
+   "Bánh thẳng mà máy báo có góc",
+   "WAS bị lệch",
+   "Cảm biến góc đọc sai",
+   "Căn giữa cảm biến bánh lái",
+   "Đang chạy thẳng mà báo năm độ",
+   "Hiệu chuẩn WAS, vị trí giữa",
+   "Biến trở trên cầu trước bị xê dịch",
+   "Báo cho máy biết đây là đi thẳng"
+  ],
+  "answer": "Chạy thẳng rồi dừng. Ở {app:Auto Steer Configuration}, thẻ {app:Steering Sensor}, bấm {app:Zero WAS}. {app:Smart WAS}, trong {app:▶ Full}, đo điểm 0 khi đang làm: bật ở đó, xong bấm {app:Apply}."
+ },
+ "steer-method": {
+  "ask": [
+   "Stanley và Pure Pursuit là gì?",
+   "Nên chọn kiểu lái nào?",
+   "MPC là gì?",
+   "Stanley khác MPC chỗ nào?",
+   "Thuật toán lái nào tốt nhất?",
+   "Giải thích phương pháp lai",
+   "Pure Pursuit làm gì?",
+   "Đổi cách máy bám đường",
+   "Có nên để phương pháp ở Tự động không?"
+  ],
+  "answer": "Đó là các cách bám theo đường. {app:Automatic} thì máy tự chọn. Nằm ở {app:Auto Steer Configuration} bên trái, thẻ {app:Smart features}, mục {app:Steering method}. Đổi xong thì chạy chậm trước."
+ },
+ "steer-off": {
+  "ask": [
+   "Tắt lái tự động thế nào?",
+   "Ngừng tự lái",
+   "Tôi muốn lái bằng tay",
+   "Nhả vô lăng ra",
+   "Để tôi cầm lái lại",
+   "Ngắt máy tự lái",
+   "Trả quyền điều khiển xe cho tôi",
+   "Khẩn cấp thì thoát tự lái ra sao?",
+   "Thả tay lái"
+  ],
+  "answer": "Chạm {app:AutoSteer} ở mép phải bản đồ, hoặc dùng công tắc bên vô lăng. Đã cài cảm biến thì xoay vô lăng cũng nhả. Thử trước lần làm đầu tiên."
+ },
+ "steer-reverse": {
+  "ask": [
+   "Tự lái khi đi lùi",
+   "Lái tự động lúc de",
+   "Cứ lùi là nó nhả",
+   "Dẫn đường khi vào số lùi",
+   "Giữ đường lúc chạy giật lùi",
+   "Vừa gài số lùi là ngắt ngay",
+   "Đi lùi nó lái được không?",
+   "De vào góc ruộng thì máy ngừng lái",
+   "Tự lái khi lùi xe"
+  ],
+  "answer": "Ở {app:Auto Steer Configuration} bên trái bấm {app:▶ Full}, mở thẻ {app:Algorithm}, bật {app:Steer in reverse}. Thử chậm ở chỗ trống, thoáng."
+ },
+ "steer-speed": {
+  "ask": [
+   "Từ tốc độ nào máy mới lái?",
+   "Tốc độ tối đa khi tự lái",
+   "Chạy nhanh hơn là nó tắt",
+   "Bò chậm quá nên không vào lái",
+   "Tốc độ tối thiểu để tự lái",
+   "Hai mươi cây số một giờ là bị ngắt",
+   "Chậm quá máy không chịu lái",
+   "Nâng giới hạn tốc độ trên",
+   "Bật tự lái thì được chạy nhanh cỡ nào?"
+  ],
+  "answer": "Ở {app:Auto Steer Configuration} bên trái bấm {app:▶ Full}, mở {app:Speed Limits}: tốc độ thấp nhất và cao nhất ở đó. Ngoài khoảng này máy nhả lái. Đừng đặt mức trên cao quá mức cần làm."
+ },
+ "rtk-bridge": {
+  "ask": [
+   "Bắc cầu khi mất RTK chốc lát",
+   "RTK mất một lúc vẫn chạy tiếp",
+   "Cạnh hàng cây là mất RTK",
+   "Chạy dưới bóng cây vẫn giữ lái",
+   "Hiệu chỉnh rớt vài giây, cứ đi tiếp",
+   "Vượt qua lúc sóng đứt ngắn",
+   "Sát rừng thì fix biến mất",
+   "Giữ độ chính xác khi sóng chớp tắt",
+   "Góc chết cạnh bìa rừng, qua được không?"
+  ],
+  "answer": "Ở {app:Auto Steer Configuration} bên trái, thẻ {app:Smart features}, có {app:RTK bridge}: nó tự giữ vị trí trong chốc lát. Lâu bao nhiêu, chính xác cỡ nào đặt ở đó. Mặc định là tắt."
+ },
+ "pass-gap": {
+  "ask": [
+   "Giữa hai lượt bị hở",
+   "Bề rộng đúng mà các lượt vẫn chồng nhau",
+   "Một bên rộng hơn bên kia",
+   "Giữa các hàng còn sót dải chưa làm",
+   "Đi và về khoảng cách khác nhau",
+   "Cách một mối lại hỏng một mối",
+   "Các lượt không khớp nhau",
+   "Bên này hẹp bên kia rộng",
+   "Đo mối giáp giữa hai lượt kề"
+  ],
+  "answer": "Dùng {app:Track gap wizard} trong {app:Tools} bên trái bản đồ. Bạn tự lái đi rồi về trên cùng một đường và đo khoảng lệch so với dấu. Máy sẽ chỉnh độ lệch ngang của ăng-ten."
+ },
+ "implement-line": {
+  "ask": [
+   "Nông cụ kéo theo cắt vào trong cua",
+   "Nông cụ không đi theo đường",
+   "Nông cụ tuột xuống dốc",
+   "Rơ moóc ăn vào phía trong khúc cua",
+   "Máy kéo đúng mà máy gieo phía sau chạy lệch",
+   "Trên đồi máy gieo bị trôi xuống",
+   "Giữ máy kéo theo đúng đường",
+   "Cày cứ kéo ra khỏi hàng",
+   "Lái theo nông cụ chứ đừng theo máy kéo"
+  ],
+  "answer": "Với nông cụ kéo: {app:Auto Steer Configuration}, thẻ {app:Smart features}, bật {app:Trailed implement on the line}. Máy kéo sẽ chạy sao cho nông cụ nằm trên đường. Bên dưới đặt độ trượt trên dốc."
+ },
+ "learn-field": {
+  "ask": [
+   "Lần nào cũng chạy lệch đúng chỗ đó",
+   "Nhớ độ dốc của ruộng",
+   "Học các chỗ xấu trong ruộng",
+   "Lại chỗ đó, lần nào cũng trượt",
+   "Lẽ ra máy phải biết đất kéo lệch ở đâu",
+   "Ghi nhớ mấy chỗ đất mềm",
+   "Mỗi lần qua ruộng này lại tốt hơn",
+   "Có chỗ trũng, vòng nào cũng đảo ở đó",
+   "Cho nó nhớ chỗ từng sai"
+  ],
+  "answer": "Ở {app:Auto Steer Configuration} bên trái, thẻ {app:Smart features}, bật {app:Learn the field}. Máy nhớ chỗ xe lệch khỏi đường và lượt sau chống lệch kịp lúc. Chỉ học khi có RTK."
+ },
+ "grey-buttons": {
+  "ask": [
+   "Các nút bị xám",
+   "Bấm gì trên bản đồ cũng không được",
+   "Màn hình này chỉ để xem",
+   "Menu mờ, không chạm được",
+   "Người khác đang cầm quyền điều khiển",
+   "Muốn điều khiển từ màn hình này",
+   "Chế độ chỉ xem",
+   "Không cho tôi chạm biểu tượng nào",
+   "Giành quyền chỉ huy từ màn hình kia"
+  ],
+  "answer": "Màn hình khác đang điều khiển: chỉ một nơi được ra lệnh cho máy. Chạm dấu đầu tiên ở đầu bản đồ, chọn {app:Full access}. Rồi chạm {app:Allow} trên màn hình đang giữ quyền."
+ },
+ "fix-kinds": {
+  "ask": [
+   "RTK fix và float nghĩa là gì?",
+   "Vị trí chính xác cỡ nào?",
+   "Single là sao?",
+   "Fixed, float, DGPS là những gì?",
+   "Float có đủ để gieo không?",
+   "Tôi đang lệch bao nhiêu phân?",
+   "Giải thích các mức chính xác",
+   "Fix với float khác nhau sao?",
+   "Hiện giờ độ chính xác bao nhiêu?"
+  ],
+  "answer": "RTK fix chính xác khoảng hai phân. Float còn đang ổn định: vài tấc. Không có hiệu chỉnh thì lệch một mét trở lên. Dấu ở đầu bản đồ cho biết bạn đang ở mức nào."
+ },
+ "ntrip-setup": {
+  "ask": [
+   "Nhập thông số NTRIP",
+   "Cài dịch vụ hiệu chỉnh",
+   "Caster và mount point gõ ở đâu?",
+   "Mua gói RTK rồi, điền vào chỗ nào?",
+   "Thêm một trạm gốc",
+   "Tạo hồ sơ NTRIP",
+   "Mountpoint nào hợp với tôi?",
+   "Địa chỉ máy chủ và cổng lấy hiệu chỉnh",
+   "Hàng xóm cho thông số trạm gốc, nhập đâu?"
+  ],
+  "answer": "Bên trái bản đồ mở {app:Network IO}, rồi {app:NTRIP} và {app:NTRIP Profiles}. Tạo mới với địa chỉ, tên và mật khẩu của dịch vụ. {app:Find mount points} cho thấy có gì để chọn."
+ },
+ "ntrip-login": {
+  "ask": [
+   "NTRIP báo sai mật khẩu",
+   "Dịch vụ hiệu chỉnh không cho đăng nhập",
+   "Đăng nhập bị từ chối",
+   "Caster không chịu tên hoặc mật khẩu",
+   "Lỗi 401 không được phép",
+   "Không nhận tài khoản RTK của tôi",
+   "Báo không biết điểm gắn kết",
+   "Đóng tiền rồi mà vẫn không vào được",
+   "Kiểm tra lại thông tin đăng nhập hiệu chỉnh"
+  ],
+  "answer": "Tên, mật khẩu hoặc điểm gắn kết chưa đúng. Sửa trong hồ sơ: {app:Network IO} bên trái bản đồ, {app:NTRIP}, {app:NTRIP Profiles}. {app:Test Connection} cho biết ngay đúng hay chưa."
+ },
+ "ntrip-second": {
+  "ask": [
+   "Dịch vụ hiệu chỉnh thứ hai",
+   "Nhỡ dịch vụ NTRIP của tôi sập thì sao?",
+   "Dự phòng cho tín hiệu hiệu chỉnh",
+   "Trạm này chết thì chuyển trạm khác",
+   "Caster dự phòng",
+   "Tôi có hai gói RTK, dùng cả hai được không?",
+   "Nhà cung cấp bị sự cố, muốn có cái sơ cua",
+   "Đổi sang trạm gốc dự bị",
+   "Cái đầu mất thì lấy cái kia"
+  ],
+  "answer": "Ở {app:NTRIP Profiles}, mỗi hồ sơ nhập thêm được dịch vụ thứ hai. Đổi bằng tay, hoặc tự đổi khi cái đầu bị mất. Chỉ quay lại khi bạn muốn."
+ },
+ "map-shifted": {
+  "ask": [
+   "Đường cũ bị xê dịch",
+   "Bản đồ lệch vài phân",
+   "Ranh giới không còn đúng chỗ hôm qua",
+   "Mọi thứ dịch sang bên so với năm ngoái",
+   "Đường hôm qua hôm nay không khớp",
+   "Vùng đã làm và bờ ruộng bị dời",
+   "Cả ruộng nhảy sang một bên",
+   "Bị trôi, cần chỉnh lại vị trí",
+   "Căn ruộng lại cho khớp bờ thật"
+  ],
+  "answer": "Bên trái bản đồ mở {app:Field Tools}, rồi {app:Offset Fix}: dời mọi thứ mỗi lần một phân. Trước hết xem có đang dùng đúng dịch vụ hiệu chỉnh như lúc tạo ruộng không."
+ },
+ "wrong-heading": {
+  "ask": [
+   "Máy kéo trên bản đồ quay sai hướng",
+   "Đứng yên mà mũi tên cứ xoay",
+   "Hướng bị sai",
+   "Hình máy kéo chỉ ngược ra sau",
+   "Dừng lại là nó quay tít trên bản đồ",
+   "Nó tưởng tôi đang lùi",
+   "Bắc thành nam, hướng lộn ngược",
+   "La bàn nhảy lung tung",
+   "Đi thẳng mà biểu tượng quay ngang"
+  ],
+  "answer": "Một ăng-ten thì phải chạy vài mét mới biết hướng. Hai ăng-ten thì xem độ lệch hướng: {app:Vehicle & Tool} bên trái, {app:Configure Vehicle…}, trang GPS."
+ },
+ "rtk-off-time": {
+  "ask": [
+   "Mất RTK thì lái tự động tắt",
+   "Không có RTK thì còn lái được bao lâu?",
+   "Báo động khi mất RTK",
+   "Mất fix bao nhiêu giây thì nhả lái",
+   "Không fix là không lái, đổi được không?",
+   "Cảnh báo khi rớt fix",
+   "Mất độ chính xác thì ngắt tự lái",
+   "Đang float thì đừng cho lái",
+   "Kêu bíp khi mất hiệu chỉnh"
+  ],
+  "answer": "Đặt ở {app:Vehicle & Tool} bên trái, {app:Configure Vehicle…}, trang GPS: mất RTK bao nhiêu giây thì lái tự động tắt, và có báo động hay không."
+ },
+ "simulator": {
+  "ask": [
+   "Tắt mô phỏng",
+   "Máy kéo tự chạy trên bản đồ",
+   "Tập dùng khi không có máy kéo",
+   "Xe đang đỗ mà trên máy vẫn chạy",
+   "Chế độ chạy thử",
+   "Ngồi trong bếp muốn thử chơi",
+   "Nghịch chương trình ở nhà",
+   "Máy kéo giả chạy vòng vòng trên màn hình",
+   "Bật giả lập"
+  ],
+  "answer": "Chạm {app:SIM} trên thanh mô phỏng để bật tắt. Hiện và ẩn thanh đó bằng {app:Simulator} trong menu góc trên trái bản đồ. Khi đang bật, bản đồ không hiện máy kéo thật."
+ },
+ "satellites": {
+  "ask": [
+   "Đang có bao nhiêu vệ tinh?",
+   "Xem dữ liệu GPS ở đâu?",
+   "Tuổi tín hiệu hiệu chỉnh",
+   "Cho xem HDOP",
+   "Số vệ tinh đang thấy",
+   "Dữ liệu hiệu chỉnh còn mới không?",
+   "Chi tiết việc thu sóng",
+   "Chất lượng tín hiệu bộ thu",
+   "Độ cao và tọa độ chỗ này"
+  ],
+  "answer": "Chạm dấu GPS ở đầu bản đồ: vệ tinh, độ chính xác và tuổi hiệu chỉnh nằm ở đó. Tuổi quá chừng mười giây nghĩa là hiệu chỉnh không về."
+ },
+ "antenna": {
+  "ask": [
+   "Đặt vị trí ăng-ten",
+   "Chiều cao ăng-ten",
+   "Tôi dời ăng-ten GPS rồi",
+   "Cục nấm trên nóc bị chuyển chỗ",
+   "Bộ thu cao cách đất bao nhiêu?",
+   "Ăng-ten không nằm giữa cabin",
+   "Khoảng cách từ ăng-ten đến cầu sau",
+   "Giờ tôi đặt cái chụp trên nắp máy",
+   "Nhập độ lệch ăng-ten"
+  ],
+  "answer": "Bên trái bản đồ: {app:Vehicle & Tool}, {app:Configure Vehicle…}, trang {app:Antenna}. Đo chiều cao từ đất, khoảng cách từ cầu sau và từ giữa xe. Sai chiều cao sẽ gây lệch trên dốc."
+ },
+ "curve": {
+  "ask": [
+   "Ghi một đường cong",
+   "Dẫn đường theo khúc lượn",
+   "Chạy theo đường cong thay vì đường thẳng",
+   "Ruộng tôi hình quả chuối",
+   "Hàng cong queo, không thẳng",
+   "Chạy dọc theo con mương uốn khúc",
+   "Lưu một đường lượn",
+   "Mép đường không thẳng, muốn chạy theo dáng nó",
+   "Ghi đường cong kiểu gì?"
+  ],
+  "answer": "Chạm nút AB ở dưới bản đồ, chọn {app:Quick AB Line}, trong đó chọn {app:Curve}. Chạy khúc cong từ đầu đến cuối rồi kết thúc."
+ },
+ "choose-line": {
+  "ask": [
+   "Chọn đường khác",
+   "Dùng lại đường đã lưu",
+   "Đường AB nào đang chạy?",
+   "Ở đây có ba đường, lấy cái thứ hai",
+   "Chọn đường năm ngoái trong danh sách",
+   "Cho đường kế tiếp",
+   "Máy đang bám nhầm đường",
+   "Mấy đường đã lưu đâu rồi?",
+   "Đổi sang đường cho hướng kia"
+  ],
+  "answer": "Chạm nút AB ở dưới bản đồ, mở danh sách đường: chạm đường muốn dùng. {app:Next track} ở mép phải chuyển sang đường tiếp theo."
+ },
+ "delete-line": {
+  "ask": [
+   "Xóa đường AB",
+   "Đổi tên đường dẫn",
+   "Bỏ mấy đường cũ",
+   "Nhiều đường quá, dẹp bớt",
+   "Đặt tên cho đường",
+   "Vứt một đường dẫn đi",
+   "Xóa đường cong này",
+   "Dọn danh sách đường",
+   "Đường bị đặt tên kỳ quá, đổi đi"
+  ],
+  "answer": "Chạm nút AB ở dưới bản đồ, mở danh sách đường. Chọn đường: ở đó đổi tên hoặc xóa. Đường đã xóa thì không lấy lại được."
+ },
+ "nudge": {
+  "ask": [
+   "Nhích đường một chút",
+   "Dời đường AB sang ngang",
+   "Cho đường đi qua máy kéo",
+   "Đẩy đường sang phải năm phân",
+   "Đường lệch nhẹ so với vết bánh cũ",
+   "Kéo đường lại chỗ tôi",
+   "Bắt đường vào máy kéo",
+   "Chỉnh đường bằng mũi tên",
+   "Xê qua một gang tay"
+  ],
+  "answer": "Chạm nút AB ở dưới bản đồ: dùng mũi tên ở đó để dời đường sang ngang. {app:Snap line to pivot} đưa đường đến chỗ máy kéo đang đứng."
+ },
+ "auto-track": {
+  "ask": [
+   "Tự chọn đường gần nhất",
+   "Tự động đổi đường",
+   "Máy tự tìm đường tôi đang đứng",
+   "Đường nào gần nhất thì lấy",
+   "Khỏi phải chọn đường mỗi lần",
+   "Vòng vào là nhảy đúng đường",
+   "Tự bắt đường",
+   "Nhận biết tôi đang ở hàng nào",
+   "Chuyển đường thông minh"
+  ],
+  "answer": "Chạm {app:Auto track} ở mép phải bản đồ: máy tự lấy đường gần nhất. Nút chỉ hiện khi có từ hai đường, đã chọn một đường và {app:Contour} đang tắt."
+ },
+ "contour": {
+  "ask": [
+   "Chạy theo mép phần đã làm",
+   "Đi sát lượt vừa rồi",
+   "Dẫn đường đồng mức",
+   "Không cần đường, cứ đi cạnh đất đã làm",
+   "Chép hình dạng vòng trước",
+   "Ôm sát mép cày",
+   "Cứ vòng vòng bám theo vết mình",
+   "Ruộng méo mó, chạy theo dấu của tôi",
+   "Đi kèm bên dải đã gieo"
+  ],
+  "answer": "Chạm {app:Contour} ở mép phải bản đồ. Máy bám theo mép phần bạn đã làm, không cần đường AB. Hợp với ruộng có bờ cong queo."
+ },
+ "headland": {
+  "ask": [
+   "Tạo đầu bờ",
+   "Đặt bề rộng đầu bờ",
+   "Chừa chỗ quay xe ở hai đầu",
+   "Đánh dấu khu quay đầu",
+   "Mỗi đầu chừa hai lần bề rộng bình phun",
+   "Tạo dải đầu ruộng ở đâu?",
+   "Muốn vòng ngoài rộng 24 mét",
+   "Chỉ làm đầu bờ ở cạnh ngắn",
+   "Xác định vùng tôi quay xe"
+  ],
+  "answer": "Phải có ranh giới trước. Bên trái bản đồ mở {app:Field Tools}, {app:Field Builder}, trang {app:Headland}, rồi thêm: quanh cả ruộng hoặc chỉ ở hai đầu."
+ },
+ "headland-sections": {
+  "ask": [
+   "Tắt phân đoạn ở đầu bờ",
+   "Đang quay xe mà vẫn phun",
+   "Để đầu bờ làm sau cùng",
+   "Ngắt giàn phun ở hai đầu",
+   "Đừng gieo vội ở dải quay xe",
+   "Đóng cho đến khi ra khỏi đầu bờ",
+   "Béc vẫn mở ở vùng cuối ruộng",
+   "Vòng ngoài làm sau, giờ đừng phun vào",
+   "Cho hay cấm phân đoạn chạy ở đầu bờ"
+  ],
+  "answer": "{app:Section control in headland} ở dưới bản đồ quyết định phân đoạn có được làm ở đó không. Đầu bờ phải được tạo và đang bật."
+ },
+ "flag": {
+  "ask": [
+   "Đánh dấu hòn đá trên bản đồ",
+   "Cắm cờ",
+   "Ghi nhớ chỗ xấu trong ruộng",
+   "Chỗ này có tảng đá to, ghi lại",
+   "Ghim chỗ này",
+   "Chỗ ngập nước, lần sau tìm lại",
+   "Đánh dấu đám cỏ gai",
+   "Thả một điểm đánh dấu",
+   "Lưu vị trí này thành một điểm"
+  ],
+  "answer": "Chạm lá cờ ở dưới bản đồ, chọn {app:Place Flag Here}, hoặc {app:Place Flag on Map} cho chỗ khác. {app:Flag List} hiện tất cả, xóa cũng ở đó."
+ },
+ "tramlines": {
+  "ask": [
+   "Làm vệt cho xe phun",
+   "Tạo đường đi cho máy phun thuốc",
+   "Gieo chừa lại vết bánh",
+   "Lối đi để phun sau này",
+   "Tắt hai hàng cho bánh xe",
+   "Cứ bốn lượt chừa một vệt",
+   "Bánh máy phun sẽ đi chỗ nào?",
+   "Tính lối đi trong ruộng lúa mì",
+   "Vệt chăm sóc cách nhau 24 mét"
+  ],
+  "answer": "Cần có đường dẫn trước. Bên trái bản đồ mở {app:Field Tools}, {app:Field Builder}, trang {app:Tram}. Ở đó đặt bề rộng máy phun và cách mấy lượt."
+ },
+ "no-turn": {
+  "ask": [
+   "Nó không chịu quay đầu",
+   "Báo không đủ chỗ quay",
+   "Lệnh quay đầu bị từ chối",
+   "Cuối luống cứ kêu thiếu chỗ",
+   "Sao ở đây không cho quay?",
+   "Mũi tên quay vẫn màu đỏ",
+   "Đầu này không vẽ đường tự quay",
+   "Góc ruộng nó không quay",
+   "Không quay được, làm sao giờ?"
+  ],
+  "answer": "Đầu này phải đủ chỗ cho lượt kế và cả đường quay. Ở {app:Vehicle & Tool}, {app:Configure Tool…}, trang {app:U-Turn}, giảm bán kính hoặc khoảng cách tới ranh giới. Vẫn không vừa thì quay tay."
+ },
+ "turn-size": {
+  "ask": [
+   "Cho vòng quay rộng hơn",
+   "Đặt bán kính quay",
+   "Quay đầu gắt quá so với nông cụ",
+   "Càng kéo chạm vào lốp khi quay",
+   "Cuối luống lượn vòng to hơn",
+   "Quay gấp quá",
+   "Cách bờ bao xa thì bắt đầu quay?",
+   "Máy kéo của tôi không quay gắt thế được",
+   "Lượn êm hơn chút đi"
+  ],
+  "answer": "Bên trái bản đồ mở {app:Vehicle & Tool}, {app:Configure Tool…}, trang {app:U-Turn}. Ở đó có bán kính, khoảng cách tới ranh giới và đoạn đi thẳng sau khi quay."
+ },
+ "skip-rows": {
+  "ask": [
+   "Quay đầu có nhảy hàng",
+   "Quay vào lượt cách một",
+   "Bỏ qua một lượt",
+   "Chừa hai hàng cho rộng chỗ vòng",
+   "Nhảy qua lượt sát bên",
+   "Làm cách hàng rồi quay lại làm bù",
+   "Bộ đếm nhảy hàng",
+   "Không vào được hàng kề, đi xa thêm một",
+   "Làm so le các lượt"
+  ],
+  "answer": "Khi đã chọn đường, một nút ở dưới bản đồ đặt số hàng bỏ qua. Nút bên cạnh đổi thứ tự: thường, so le, hoặc bỏ qua chỗ đã làm. Kiểu thường không quay lại hàng đã bỏ."
+ },
+ "turn-by-hand": {
+  "ask": [
+   "Quay sang trái ngay",
+   "Bấm một nút là quay đầu",
+   "Để tôi tự ra lệnh quay",
+   "Vòng sang phải ngay chỗ này",
+   "Muốn tự quyết lúc nào quay",
+   "Quay trước khi tới cuối, phía trước có chỗ lầy",
+   "Mũi tên vàng để quay xe",
+   "Quay đầu thủ công",
+   "Vòng lại liền"
+  ],
+  "answer": "Đang bật lái tự động, chạm mũi tên vàng trái hoặc phải trên bản đồ: máy kéo quay ngay, nhìn quanh trước. Không thấy mũi tên thì bật {app:U-Turn} trong {app:Screen & Alerts}, mục {app:Buttons & Sounds}."
+ },
+ "recorded-path": {
+  "ask": [
+   "Ghi đường tôi đi rồi chạy lại",
+   "Lặp lại đúng lối cũ",
+   "Ghi một lộ trình",
+   "Dạy máy một tuyến rồi để nó tự đi",
+   "Lần nào ra kho cũng đi đúng lối đó",
+   "Phát lại chuyến đã lái",
+   "Lưu đường tôi đi qua vườn cây",
+   "Nhớ chuyến đi này",
+   "Đi y chỗ đã đi trước đó"
+  ],
+  "answer": "Khi ruộng đang mở: {app:Field Tools}, {app:Recorded Path}, vừa chạy vừa ghi rồi lưu. Sau đó chọn trong {app:Playback}, bắt đầu và bật lái tự động. Máy kéo tự đi theo: hãy canh đường."
+ },
+ "obstacle": {
+  "ask": [
+   "Trong ruộng có cột điện nhỏ",
+   "Vẽ một ô cù lao trong ruộng",
+   "Tắt phân đoạn quanh ao",
+   "Trụ điện cao thế nằm giữa ruộng",
+   "Giữa thửa có khóm cây",
+   "Khoét một lỗ ra khỏi ruộng",
+   "Cái giếng phải chạy vòng qua",
+   "Ranh giới trong",
+   "Đừng phun lên chỗ sình giữa ruộng"
+  ],
+  "answer": "Khi đã có ranh giới, mở {app:Field Tools} bên trái, rồi {app:Boundary}. Chạy quanh vật cản hoặc vẽ nó. Phân đoạn sẽ tắt ở trong đó. Bạn tự lái tránh nó."
+ },
+ "pivot-field": {
+  "ask": [
+   "Dẫn đường theo vòng tròn",
+   "Ruộng tưới xoay tâm",
+   "Đường quanh tâm một hình tròn",
+   "Ruộng tròn có giàn tưới",
+   "Đường chạy hình tròn",
+   "Chúng tôi tưới bằng giàn xoay",
+   "Chạy vòng quanh một điểm giữa",
+   "Hàng hình vành khăn thay vì hàng thẳng",
+   "Giàn tưới để lại rãnh bánh, chạy theo đó"
+  ],
+  "answer": "Chạm nút AB ở dưới bản đồ, rồi {app:Quick AB Line}. Trong {app:Water Pivot} chạy một phần vòng tròn, hoặc gõ vị trí tâm."
+ },
+ "easy-drive": {
+  "ask": [
+   "Chạy thẳng mà khỏi tạo ruộng",
+   "Dẫn đường nhanh cho hôm nay thôi",
+   "Bắt đầu ngay, không lưu",
+   "Chỉ cần một đường, không cần gì khác",
+   "Đi làm giúp hàng xóm, khỏi lưu lại",
+   "Bỏ qua cài đặt, đi luôn",
+   "Chỉ cần thanh chỉ hướng nửa tiếng",
+   "Việc tạm không đặt tên",
+   "Chế độ đơn giản, gõ bề rộng là chạy"
+  ],
+  "answer": "Đóng ruộng đang mở trước. Bên trái bản đồ mở {app:Field Operations}, rồi {app:Easy Drive}. Gõ bề rộng làm việc rồi chạy. Đóng lại là không lưu gì."
+ },
+ "line-from-edge": {
+  "ask": [
+   "Đường dọc theo mép ruộng",
+   "Tạo đường AB từ ranh giới",
+   "Song song với cạnh dài nhất",
+   "Hàng chạy theo dãy rào dài",
+   "Lấy bờ ruộng làm đường dẫn",
+   "Lấy hướng theo cạnh thửa đất",
+   "Đường sát hàng rào, lấy từ đường bao",
+   "Đường dẫn cho mọi cạnh",
+   "Chạy theo hình dạng chu vi"
+  ],
+  "answer": "Chạm nút AB ở dưới bản đồ, rồi {app:Quick AB Line}. {app:From Field Boundary} tạo đường từ cạnh dài nhất, từ mọi cạnh, hoặc đường cong dọc ranh giới."
+ },
+ "clear-coverage": {
+  "ask": [
+   "Xóa vùng đã tô màu",
+   "Làm lại ruộng từ đầu",
+   "Xóa phần ghi diện tích đã làm",
+   "Lau sạch màu xanh",
+   "Máy báo xong hết mà tôi muốn làm lại",
+   "Phun đợt hai, bản đồ phải trống",
+   "Đặt lại diện tích đã làm",
+   "Gỡ lớp sơn trên ruộng",
+   "Quên chỗ tôi đã chạy đi"
+  ],
+  "answer": "Bên trái bản đồ mở {app:Field Tools}, rồi {app:Delete Applied Area}. Không hoàn tác được. Làm đợt mới thì nên mở công việc mới: cái cũ vẫn còn."
+ },
+ "overlap": {
+  "ask": [
+   "Đặt độ chồng lấn",
+   "Cho các lượt chồng nhau mười phân",
+   "Cố ý chừa khe giữa các lượt",
+   "Muốn các vòng đè lên nhau một chút",
+   "Lấn vào lượt trước năm phân",
+   "Chừa biên an toàn để khỏi sót",
+   "Các hàng sít lại chút",
+   "Đè lên dải bên cạnh bao nhiêu?",
+   "Khoảng cách hẹp hơn bề rộng máy"
+  ],
+  "answer": "Bên trái bản đồ mở {app:Vehicle & Tool}, {app:Configure Tool…}, trang {app:Tool}, mục {app:Offset}. Dưới {app:Overlap / gap} gõ con số, và chọn là chồng lấn hay hở."
+ },
+ "section-timing": {
+  "ask": [
+   "Phân đoạn đóng mở trễ",
+   "Béc mở sớm quá",
+   "Đầu bờ còn sót một dải",
+   "Qua khỏi mép rồi giàn mới ngắt",
+   "Hạt bắt đầu rơi sau vạch một mét",
+   "Van bị trễ",
+   "Chỉnh khoảng nhìn trước",
+   "Vào tới cây trồng rồi mới mở",
+   "Thời gian bật tắt của máy gieo"
+  ],
+  "answer": "Bên trái bản đồ mở {app:Vehicle & Tool}, {app:Configure Tool…}, trang {app:Tool}, mục {app:Timing}. Tăng {app:Look ahead on (s)} thì mở sớm hơn, tăng {app:Look ahead off (s)} thì đóng sớm hơn."
+ },
+ "section-setup": {
+  "ask": [
+   "Bình phun của tôi có mấy đoạn?",
+   "Đặt bề rộng từng phân đoạn",
+   "Chia giàn phun thành đoạn",
+   "Giàn tôi có bảy khúc, mỗi khúc ba mét",
+   "Số lượng phân đoạn",
+   "Tách bình phun ra từng phần",
+   "Đoạn ngoài hẹp hơn đoạn giữa",
+   "Máy gieo tám hàng, mỗi hàng riêng",
+   "Thêm phân đoạn kiểu gì?"
+  ],
+  "answer": "Bên trái bản đồ mở {app:Vehicle & Tool}, {app:Configure Tool…}, trang {app:Tool}, mục {app:Sections}. Gõ số đoạn và bề rộng mỗi đoạn. Tổng là bề rộng làm việc."
+ },
+ "one-section": {
+  "ask": [
+   "Tắt tay một phân đoạn",
+   "Chỉ khóa bên trái giàn phun",
+   "Điều khiển đoạn bằng tay",
+   "Đóng cụm béc cuối dọc theo mương",
+   "Để cánh phải tắt",
+   "Muốn bấm bật tắt từng phần",
+   "Chế độ tay cho giàn phun",
+   "Tắt nửa bình phun",
+   "Một đoạn phải đóng hẳn"
+  ],
+  "answer": "Chạm nút của đoạn đó ở hàng dưới bản đồ: nó đổi giữa tắt, tự động và bật. {app:Manual sections} ở mép phải chuyển tất cả sang tay."
+ },
+ "area-done": {
+  "ask": [
+   "Tôi làm được mấy héc ta rồi?",
+   "Ruộng còn lại bao nhiêu?",
+   "Chừng nào xong?",
+   "Đến giờ được bao nhiêu công?",
+   "Phần chưa làm còn lớn cỡ nào?",
+   "Còn bao lâu nữa hết ruộng này",
+   "Hôm nay làm nốt có đáng không?",
+   "Được bao nhiêu phần trăm",
+   "Cho xem diện tích đã làm"
+  ],
+  "answer": "Chạm dòng số ở đầu bản đồ: diện tích đã làm, còn lại, chồng lấn và thời gian còn lại ở đó. Ngày trước thì có trang {os:m-worklog}."
+ },
+ "hydraulic": {
+  "ask": [
+   "Nâng nông cụ ở đầu bờ",
+   "Nâng hạ thủy lực tự động",
+   "Nông cụ không tự nhấc lên",
+   "Cuối luống cho cày tự nâng",
+   "Móc ba điểm tự lên xuống",
+   "Vào lại hàng thì tự hạ xuống",
+   "Bộ nâng không phản ứng",
+   "Phải nhấc máy xới trước khi quay",
+   "Đặt thời gian nâng hạ"
+  ],
+  "answer": "Cần mô-đun máy và đầu bờ đang bật. Nâng hạ và thời gian ở {app:Vehicle & Tool}, {app:Configure Tool…}, trang {app:Machine}. Sau đó nông cụ tự động chuyển động khi chạy: thử lúc không ai ở gần."
+ },
+ "isobus": {
+  "ask": [
+   "Nối nông cụ ISOBUS",
+   "Bộ điều khiển công việc qua ISOBUS",
+   "Nông cụ không hiện trên bus CAN",
+   "Điều khiển bình phun qua giắc tròn màu xanh",
+   "Máy cuốn rơm có ISOBUS, chạy được ở đây không?",
+   "Cắm bộ chuyển đổi CAN",
+   "Màn hình UT, TC, điều khiển đoạn qua CAN",
+   "Máy rải phân cắm rồi mà không hiện",
+   "Khởi động ISOBUS"
+  ],
+  "answer": "Cắm bộ chuyển đổi CAN. Rồi bên trái bản đồ mở {app:Network IO}, {app:ISOBUS}, chọn bộ đó và bấm bắt đầu. Trang {os:m-test} cho biết có tìm thấy nó và có ai trả lời không."
+ },
+ "hard-edge": {
+  "ask": [
+   "Quay đầu thì nông cụ vung qua hàng rào",
+   "Giữ nông cụ nằm trong ruộng",
+   "Mép ruộng có mương",
+   "Giàn phun quẹt cây khi vòng lại",
+   "Đừng để máy gieo thò ra ngoài bờ",
+   "Có bức tường, giữ đuôi xe tránh xa",
+   "Phía sau văng sang ruộng hàng xóm",
+   "Ranh giới cứng",
+   "Không được có gì vượt qua mép"
+  ],
+  "answer": "Bên trái bản đồ mở {app:Field Tools}, {app:Boundary}, đánh dấu ranh giới là cứng: khi quay, nông cụ sẽ ở bên trong. Nông cụ rộng thì sẽ ít đường tự quay hơn."
+ },
+ "aerial": {
+  "ask": [
+   "Hiện ảnh vệ tinh",
+   "Bản đồ không có ảnh chụp trên cao",
+   "Ảnh chụp từ trên lót dưới ruộng",
+   "Muốn thấy cây và đường như Google Maps",
+   "Ảnh nền",
+   "Ảnh Bing dưới các đường dẫn",
+   "Bản đồ chỉ toàn ô lưới, cho xem đất thật",
+   "Bật lớp hình ảnh",
+   "Ảnh trực giao thửa ruộng tôi"
+  ],
+  "answer": "Chạm hình màn hình bên trái bản đồ, rồi {app:Screen & Alerts}, bật {app:Aerial Imagery}. Lần đầu cần internet và ruộng có ranh giới. Sau đó ảnh được giữ trên máy."
+ },
+ "new-field": {
+  "ask": [
+   "Tạo ruộng mới",
+   "Lần đầu làm một thửa ruộng",
+   "Lập ruộng ngay chỗ này",
+   "Mới thuê đất, khai vào chương trình",
+   "Thêm một thửa",
+   "Đất này chưa có trong danh sách",
+   "Lần đầu đến đây, bắt đầu sao?",
+   "Đặt tên cho đất này rồi làm",
+   "Đăng ký thêm mảnh ruộng"
+  ],
+  "answer": "Đứng trên ruộng. Bên trái bản đồ mở {app:Field Operations}, rồi {app:New Field}, gõ tên. Sau đó ghi ranh giới và tạo đường dẫn."
+ },
+ "open-field": {
+  "ask": [
+   "Mở ruộng",
+   "Bắt đầu làm trên ruộng đã lưu",
+   "Mấy ruộng của tôi đâu?",
+   "Nạp thửa lớn cạnh sông",
+   "Chọn ruộng trong danh sách",
+   "Tôi trở lại đất đã đo trước đây",
+   "Bắt đầu một công việc",
+   "Cho xem danh sách thửa",
+   "Tôi đang ở ruộng nào? Mở nó ra"
+  ],
+  "answer": "Bên trái bản đồ mở {app:Field Operations}, rồi {app:Fields}. Chạm vào ruộng, bấm {app:Start a job on this field}: như vậy phần bạn làm mới được giữ."
+ },
+ "go-on": {
+  "ask": [
+   "Làm tiếp chỗ hôm qua bỏ dở",
+   "Tiếp tục việc lần trước",
+   "Làm tiếp ruộng cũ",
+   "Nối lại từ tối qua",
+   "Mưa xong rồi, giờ làm nốt",
+   "Làm tiếp",
+   "Lấy lại việc đang làm dở",
+   "Vẫn việc như trước bữa trưa",
+   "Nạp lại vùng đã làm hôm qua"
+  ],
+  "answer": "Bên trái bản đồ mở {app:Field Operations}, rồi {app:Resume Last Job}. Việc cũ hơn nằm trong {app:Jobs}: chạm vào là làm tiếp."
+ },
+ "close-field": {
+  "ask": [
+   "Đóng ruộng",
+   "Làm xong ruộng này rồi",
+   "Lưu công việc",
+   "Xong chỗ này, sang chỗ khác",
+   "Rời ruộng này",
+   "Việc tôi làm có được lưu không?",
+   "Kết thúc công việc",
+   "Thoát khỏi thửa cho đúng cách",
+   "Làm xong thì dọn dẹp trên ruộng thế nào?"
+  ],
+  "answer": "Bên trái bản đồ mở {app:Field Operations}, bấm {app:Close}. Công việc tự lưu trong lúc chạy. Nếu máy hỏi về diện tích chưa lưu, chọn {app:Save to Job}."
+ },
+ "delete-field": {
+  "ask": [
+   "Xóa ruộng",
+   "Bỏ mấy ruộng cũ",
+   "Danh sách nhiều ruộng quá",
+   "Đất đó tôi không làm nữa, bỏ ra",
+   "Dọn danh sách thửa đất",
+   "Dẹp cái ruộng thử đi",
+   "Xóa một mảnh đất",
+   "Vứt mấy ruộng mùa trước",
+   "Loại một ruộng khỏi máy"
+  ],
+  "answer": "Ở trang {os:m-fields} đánh dấu ruộng rồi bấm {os:fi-del}. Ruộng đang mở thì đóng trước. Trong {os:fi-kept} vẫn lấy lại được một thời gian."
+ },
+ "kml": {
+  "ask": [
+   "Nạp tệp KML",
+   "Tạo ruộng từ Google Earth",
+   "Ruộng từ tệp ISO-XML",
+   "Tôi vẽ thửa trên máy tính, đưa vào sao?",
+   "Phòng nông nghiệp đưa hình đất dạng tệp",
+   "Nhập từ bản đồ trợ cấp",
+   "Biến KML thành ruộng",
+   "Nhập ISOXML từ phần mềm trang trại",
+   "Thư mục TASKDATA"
+  ],
+  "answer": "Chép tệp vào USB rồi cắm vào. Ở trang {os:m-fields} chọn {os:fi-stick} và chép. Rồi bên trái bản đồ: {app:Field Operations}, {app:From KML} hoặc {app:From ISO-XML}."
+ },
+ "fields-to-stick": {
+  "ask": [
+   "Chép ruộng ra USB",
+   "Mang ruộng về máy tính",
+   "Chỉ lưu riêng ruộng",
+   "Xuất các thửa đất",
+   "Cần tệp ruộng trên máy PC",
+   "Lấy ruộng ra khỏi máy tính bảng này",
+   "Bỏ vài ruộng vào thẻ nhớ",
+   "Đưa nhà thầu mấy thửa bằng USB",
+   "Ghi ruộng ra ngoài"
+  ],
+  "answer": "Cắm USB. Ở trang {os:m-fields} đánh dấu ruộng rồi bấm {os:fi-out}. Chờ đến khi máy báo rút USB được."
+ },
+ "send-field": {
+  "ask": [
+   "Gửi ruộng sang máy kéo khác",
+   "Chép ruộng không cần USB",
+   "Lấy ruộng từ máy kia",
+   "Chuyển thửa này sang máy của anh tôi",
+   "Truyền giữa hai máy qua WiFi",
+   "Người lái kia cũng cần ruộng này",
+   "Nhận thửa đất từ hộp thứ hai",
+   "Chia sẻ ruộng bằng mã",
+   "Bắn ruộng qua máy kéo phun thuốc"
+  ],
+  "answer": "Hai máy phải cùng một WiFi. Máy nhận mở {os:m-fields}, bấm {os:sh-get}: sẽ hiện mã. Máy kia đánh dấu ruộng, bấm {os:sh-send} rồi gõ mã."
+ },
+ "agshare": {
+  "ask": [
+   "Tải ruộng lên AgShare",
+   "Tải ruộng từ internet về",
+   "AgShare là gì?",
+   "Đưa ruộng lên đám mây",
+   "Ruộng trực tuyến, đăng nhập chỗ nào?",
+   "Nhập khóa AgShare",
+   "Chia sẻ ruộng với nông dân khác trên mạng",
+   "Lấy thửa đất từ đám mây",
+   "Khóa API của trang web ruộng"
+  ],
+  "answer": "AgShare là chỗ để ruộng trên internet. Bản chương trình này đang tắt nó nên không có nút. Chuyển ruộng sang máy khác bằng USB hoặc WiFi: trang {os:m-fields}."
+ },
+ "work-log": {
+  "ask": [
+   "Xem mỗi ngày tôi làm gì ở đâu?",
+   "Số giờ và héc ta tuần trước",
+   "Làm bảng Excel công việc của tôi",
+   "Thứ ba tôi làm gì?",
+   "Sổ ghi việc",
+   "Cần danh sách để tính tiền",
+   "Sổ báo cáo, ruộng nào phun ngày nào?",
+   "Tổng cả tháng",
+   "Xuất số giờ ra bảng tính"
+  ],
+  "answer": "Trang {os:m-worklog} ghi từng ngày: ruộng, máy, giờ và héc ta. Tự ghi khi có công việc đang mở. {os:wl-save} tạo bảng cho Excel."
+ },
+ "auto-copy": {
+  "ask": [
+   "Tự động chép ruộng",
+   "Tự sao lưu vào USB",
+   "Cắm sẵn USB để lưu",
+   "Tôi hay quên lưu, làm giùm đi",
+   "Mỗi giờ chép một bản vào USB",
+   "Cắm USB cả mùa luôn",
+   "Hẹn giờ lưu các thửa đất",
+   "USB có được ghi tự động không?",
+   "Sao chép đều đặn mà tôi khỏi làm gì"
+  ],
+  "answer": "Ở trang {os:m-usb} bật {os:us-auto}. USB cắm luôn trong máy được chép bản mới mỗi giờ. Đừng rút khi hình USB nhỏ bên trái đang nháy."
+ },
+ "vehicle-setup": {
+  "ask": [
+   "Cài máy kéo mới",
+   "Nhập chiều dài cơ sở",
+   "Số đo máy kéo của tôi",
+   "Mua máy kéo to hơn, nhập ở đâu?",
+   "Khoảng cách cầu trước đến cầu sau",
+   "Khoảng cách giữa hai vết bánh",
+   "Thêm xe",
+   "Xe gập thân hay máy gặt thì chọn ở đâu?",
+   "Kích thước con Fendt của tôi"
+  ],
+  "answer": "Bên trái bản đồ mở {app:Vehicle & Tool}, rồi {app:Configure Vehicle…}. Gõ chiều dài cơ sở, khoảng cách bánh và vị trí ăng-ten. Đo thật, đừng đoán: bộ lái dựa vào đó."
+ },
+ "change-tool": {
+  "ask": [
+   "Đổi sang nông cụ khác đã lưu",
+   "Tôi móc nông cụ khác vào",
+   "Nạp cài đặt của bình phun",
+   "Chuyển qua lại giữa hai máy kéo",
+   "Nay phun, qua gieo, đổi hồ sơ",
+   "Chọn cái bừa trong danh sách",
+   "Lắp lại máy gieo cũ, gọi thông số ra",
+   "Dùng hồ sơ của máy kéo kia",
+   "Tải mục đã chọn",
+   "Máy vẫn tưởng đang móc máy cắt cỏ"
+  ],
+  "answer": "Bên trái bản đồ mở {app:Vehicle & Tool}. Chạm máy kéo và nông cụ cần dùng trong danh sách, rồi bấm {app:Load Selected}."
+ },
+ "tools-to-stick": {
+  "ask": [
+   "Chép cài đặt nông cụ ra USB",
+   "Mang cài đặt máy kéo sang máy khác",
+   "Xe và nông cụ trên USB",
+   "Xuất hồ sơ máy của tôi",
+   "Một máy gieo dùng hai máy kéo, mang thông số qua sao?",
+   "Lưu thông số lái vào thẻ nhớ",
+   "Nhập hồ sơ xe",
+   "Đưa tệp nông cụ cho bạn",
+   "Chuyển hồ sơ từ hộp này sang hộp kia"
+  ],
+  "answer": "Cắm USB rồi mở {os:m-usb}: có mục {os:vt-title}. Nạp cài đặt của máy kéo khác xong thì kiểm tra số đo và bộ lái trước khi chạy."
+ },
+ "tool-offset": {
+  "ask": [
+   "Nông cụ không nằm giữa",
+   "Máy cắt cỏ lệch sang phải",
+   "Nông cụ của tôi làm về một bên",
+   "Máy băm thò ra bên phải",
+   "Lắp lệch ngang sau máy kéo",
+   "Máy cắt bên hông thì khai sao?",
+   "Cày nằm lệch tâm",
+   "Lệch trái nửa mét so với máy kéo",
+   "Nông cụ không đối xứng"
+  ],
+  "answer": "Bên trái bản đồ mở {app:Vehicle & Tool}, {app:Configure Tool…}, trang {app:Tool}, mục {app:Offset}. Gõ tâm nông cụ cách tâm máy kéo bao xa và về bên nào."
+ },
+ "hitch": {
+  "ask": [
+   "Vùng tô màu bị trước hoặc sau nông cụ",
+   "Cài nông cụ kéo theo",
+   "Chiều dài càng kéo",
+   "Màu hiện quá xa phía trước",
+   "Treo hay kéo thì chọn ở đâu?",
+   "Khoảng cách từ chốt kéo đến răng",
+   "Vùng phủ chạy trễ sau máy gieo",
+   "Nông cụ lắp đằng trước",
+   "Xe bồn hạt kéo sau máy gieo"
+  ],
+  "answer": "Trong {app:Vehicle & Tool}, {app:Configure Tool…} chọn {app:Type}, rồi {app:Hitch}. Kéo: gõ chiều dài từ chốt kéo đến bánh, ở {app:Pivot} từ bánh đến chỗ làm. Treo: đến chỗ làm."
+ },
+ "wifi-fails": {
+  "ask": [
+   "WiFi không kết nối được",
+   "Sai mật khẩu WiFi",
+   "Mạng của tôi không có trong danh sách",
+   "Cứ báo sai khóa của bộ phát",
+   "Không tìm thấy bộ phát của tôi",
+   "Đang thử vào rồi bỏ cuộc",
+   "Sóng không dây cứ rớt",
+   "Điểm phát điện thoại không hiện",
+   "Tên mạng bị ẩn"
+  ],
+  "answer": "Xem lại mật khẩu: chữ hoa chữ thường đều tính. Lại gần bộ phát hoặc điện thoại rồi bấm {os:wifi-scan}. Mạng không hiện tên thì nằm trong {os:wifi-other}."
+ },
+ "mobile": {
+  "ask": [
+   "Internet bằng thẻ SIM",
+   "Mạng di động không chạy",
+   "Nhập mã PIN thẻ SIM",
+   "Cắm thẻ dữ liệu vào mà chẳng thấy gì",
+   "Modem 4G",
+   "USB 4G trong máy tính bảng",
+   "Gói data, APN cài ở đâu?",
+   "Lên mạng bằng sóng điện thoại",
+   "Thẻ SIM cắm chỗ nào?"
+  ],
+  "answer": "Máy có modem thì có trang {os:m-mobile}: bật lên, nếu hỏi thì gõ mã PIN của thẻ. Menu không có trang này nghĩa là hệ thống không thấy modem."
+ },
+ "own-wifi": {
+  "ask": [
+   "Cho máy tự phát WiFi",
+   "Dùng điện thoại khi không có bộ phát",
+   "WiFi ngoài ruộng cho máy tính bảng",
+   "Tự làm điểm phát sóng",
+   "Tạo điểm truy cập",
+   "Cabin không có bộ phát, máy bảng vào kiểu gì?",
+   "Cho điện thoại nối thẳng vào cái hộp",
+   "Phát mạng không dây từ thiết bị",
+   "Bật giúp điểm truy cập"
+  ],
+  "answer": "Ở trang {os:m-wifi} bật {os:hs-title}. Mã QR ở đó giúp điện thoại vào mạng. Trong lúc này máy không có internet qua WiFi."
+ },
+ "cable-address": {
+  "ask": [
+   "Máy cần địa chỉ nào?",
+   "Đặt địa chỉ IP",
+   "Mô-đun ở dải địa chỉ khác",
+   "192.168.5 là gì?",
+   "Sai mạng con",
+   "Cài đặt Ethernet",
+   "Sửa số mạng của cái hộp",
+   "Cấu hình LAN cho các bo mạch",
+   "IP tĩnh cho cổng có dây"
+  ],
+  "answer": "Mô-đun thường dùng 192.168.5.x, máy khi đó là 192.168.5.10. Ở trang {os:m-wired}, mục {os:cc-title}, bấm {os:cc-go}: máy báo địa chỉ có hợp không và đề nghị đổi."
+ },
+ "loose-contact": {
+  "ask": [
+   "Thỉnh thoảng một mô-đun bị rớt",
+   "Dây tiếp xúc chập chờn",
+   "Kết nối lúc có lúc mất",
+   "Xe xóc là hộp lái biến mất",
+   "Lay phích cắm để tìm lỗi",
+   "Bo mạch mất một giây rồi có lại",
+   "Đâu đó có giắc cắm lỏng",
+   "Dây đứt ngầm, tìm sao?",
+   "Lỗi dây điện lúc bị lúc không"
+  ],
+  "answer": "Ở trang {os:m-wired} mở {os:cw-title}. Cho xe đứng yên, bấm {os:cw-go} và lay từng dây: chỗ nào mất tiếp xúc thì dòng chuyển đỏ và có tiếng kêu."
+ },
+ "volume": {
+  "ask": [
+   "Cho to tiếng lên",
+   "Không có tiếng",
+   "Tiếng bíp to quá",
+   "Máy nổ ồn quá không nghe báo động",
+   "Tắt cái tiếng ồn đó đi",
+   "Loa câm tịt",
+   "Ngừng kêu bíp đi",
+   "Vặn nhỏ tiếng",
+   "Cảnh báo nào phát ra tiếng?"
+  ],
+  "answer": "Chạm đồng hồ góc dưới trái: thanh âm lượng ở đó. Trang {os:m-test} phát ba tiếng để thử. Chọn báo động nào kêu ở hình màn hình bên trái: {app:Screen & Alerts}, {app:Buttons & Sounds}."
+ },
+ "size": {
+  "ask": [
+   "Cái gì cũng nhỏ quá",
+   "Cho chữ và nút to hơn",
+   "Chữ to quá mức",
+   "Đọc cái này phải đeo kính",
+   "Ngón tay tôi to so với mấy biểu tượng",
+   "Phóng to chữ",
+   "Tỷ lệ hiển thị",
+   "Phông chữ bé tí",
+   "Menu không vừa màn hình, thu lại"
+  ],
+  "answer": "Ở trang {os:m-screen} đổi {os:scale}. Nếu hình không ổn thì chờ: không trả lời, máy tự quay về như cũ."
+ },
+ "rotate": {
+  "ask": [
+   "Xoay hình",
+   "Màn hình bị lộn ngược",
+   "Dùng máy tính bảng dựng đứng",
+   "Để dọc thay vì ngang",
+   "Tôi gắn máy bảng ngược",
+   "Hình nằm nghiêng",
+   "Lật màn hình",
+   "Đổi hướng hiển thị",
+   "Mọi thứ chổng ngược đầu"
+  ],
+  "answer": "Ở trang {os:m-screen} chọn trong {os:rotate}. Màn hình tối đi một lát. Nếu hình không ổn thì chờ: máy tự quay về."
+ },
+ "night": {
+  "ask": [
+   "Bản đồ tối cho ban đêm",
+   "Đổi giữa ngày và đêm",
+   "Tối trời bản đồ chói mắt",
+   "Nền đen khi mặt trời lặn",
+   "Làm khuya, bản đồ trắng nhức mắt",
+   "Chế độ tối",
+   "Cho màu ban ngày đi",
+   "Đến chạng vạng thì đổi giao diện",
+   "Giao diện ban đêm"
+  ],
+  "answer": "Chạm hình màn hình bên trái, rồi {app:Screen & Alerts}: {app:Day/Night Theme} đổi ngay, {app:Auto Day/Night} thì tự đổi. Độ sáng thì chạm đồng hồ góc dưới trái."
+ },
+ "clock": {
+  "ask": [
+   "Đồng hồ sai",
+   "Chỉnh giờ",
+   "Ngày tháng không đúng",
+   "Chạy nhanh một tiếng",
+   "Cái này đang báo mấy giờ?",
+   "Đổi giờ mùa hè mà nó không đổi",
+   "Máy tưởng đang là năm ngoái",
+   "Chỉnh giờ và phút",
+   "Đồng hồ chạy chậm"
+  ],
+  "answer": "Có internet thì giờ tự đặt; chỉ cần xem múi giờ đúng chưa ở trang {os:m-region}. Không có internet thì dùng {os:ck-title} ở đó. Làm khi xe đứng yên."
+ },
+ "frozen": {
+  "ask": [
+   "Màn hình bị đơ",
+   "Chương trình treo",
+   "Chạm vào chẳng có gì xảy ra",
+   "Kẹt cứng, hình không nhúc nhích",
+   "Ứng dụng bị sập",
+   "Máy không phản hồi nữa",
+   "Đang chạy mà màn hình đứng im",
+   "Ép khởi động lại, nó không chịu nghe",
+   "Khóa cứng hoàn toàn"
+  ],
+  "answer": "Lái bằng tay. Màn hình đơ tự chạy lại sau chừng nửa phút, lái tự động tắt. Nếu không, dừng xe, mở {os:m-power}, bấm {os:pw-app}, hoặc giữ nút nguồn đến khi máy tắt."
+ },
+ "power-gone": {
+  "ask": [
+   "Tắt khóa điện thì máy tự tắt",
+   "Sáng ra bình ắc quy cạn",
+   "Cho máy tự tắt",
+   "Rút chìa khóa thì máy nên ngủ",
+   "Đậu trong nhà kho mà nó mở suốt đêm",
+   "Qua đêm nó hút cạn bình máy kéo",
+   "Tự cắt nguồn sau khi đỗ",
+   "Tắt sau khi máy nổ dừng vài phút",
+   "Tôi hay quên tắt"
+  ],
+  "answer": "Máy có pin tự tắt được vài phút sau khi mất điện: trang {os:m-power}, {os:po-set}. Máy đếm ngược trên màn hình, bạn có thể dừng lại."
+ },
+ "battery": {
+  "ask": [
+   "Giữ pin bền",
+   "Chỉ sạc đến 80 phần trăm",
+   "Pin mau hết",
+   "Cắm điện hoài có hại pin không?",
+   "Giới hạn mức sạc",
+   "Pin chai rồi",
+   "Sức khỏe pin thế nào?",
+   "Rút sạc ra chỉ chạy được nửa tiếng",
+   "Đừng để pin máy tính bảng sạc quá"
+  ],
+  "answer": "Ở trang {os:m-power} bật {os:bc-set}, nếu máy bạn làm được. Trang {os:m-test} cho biết pin còn tốt cỡ nào."
+ },
+ "touch-test": {
+  "ask": [
+   "Cảm ứng có một chỗ không ăn",
+   "Kiểm tra máy",
+   "Mọi thứ trên máy bảng này chạy tốt không?",
+   "Một góc kính bị liệt",
+   "Kiểm tra phần cứng",
+   "Mới mua máy, xem có ngon không",
+   "Ngón tay chạm phía dưới không nhận",
+   "Thử loa, nút và cảm ứng",
+   "Chẩn đoán thiết bị"
+  ],
+  "answer": "Trang {os:m-test} thử cảm ứng, âm thanh, nút, pin và thiết bị đang cắm. Thử cảm ứng thì lấy ngón tay tô xanh màn hình: chỗ còn tối là không ăn."
+ },
+ "storage-full": {
+  "ask": [
+   "Bộ nhớ đầy",
+   "Không đủ dung lượng",
+   "Giải phóng chỗ trên máy",
+   "Đầy ổ đĩa",
+   "Hết chỗ cho ruộng mới",
+   "Còn trống bao nhiêu GB?",
+   "Máy báo bộ nhớ thấp",
+   "Bỏ bớt gì cho có chỗ?",
+   "Ổ sắp hết"
+  ],
+  "answer": "Chép những ruộng không cần ra USB, rồi xóa chúng ở trang {os:m-fields}. Còn trống bao nhiêu xem ở trang {os:m-service}."
+ },
+ "too-hot": {
+  "ask": [
+   "Máy nóng quá",
+   "Ra nắng là nó chậm",
+   "Trời nóng máy bảng tự tắt",
+   "Đập trứng lên chiên được luôn",
+   "Quá nhiệt",
+   "Nó bị nướng sau kính chắn gió",
+   "Trưa nắng máy ì ra",
+   "Nhiệt độ máy bao nhiêu?",
+   "Mùa hè trong cabin nó tự tắt"
+  ],
+  "answer": "Để máy tránh nắng, đừng bịt các khe gió. Nóng thì máy chậm đi và có thể tự tắt. Nhiệt độ xem ở trang {os:m-service}."
+ },
+ "go-back": {
+  "ask": [
+   "Quay về bản cũ",
+   "Bản mới tệ hơn",
+   "Hủy bản cập nhật",
+   "Từ lúc cập nhật chẳng cái gì chạy đúng",
+   "Tôi thích bản trước hơn",
+   "Hạ phiên bản",
+   "Cài lại phần mềm tuần trước",
+   "Lùi lại",
+   "Cập nhật xong là hỏng"
+  ],
+  "answer": "Ở trang {os:m-update}, mục {os:up-back}, chọn {os:up-back-app} hoặc {os:up-back-system}. Ruộng và cài đặt vẫn còn. Làm khi xe đứng yên."
+ },
+ "update-stick": {
+  "ask": [
+   "Cập nhật không cần internet",
+   "Cài bản mới từ USB",
+   "Tệp cập nhật trong USB",
+   "Sân nhà không có mạng, nâng cấp sao?",
+   "Tôi tải tệp ở nhà bằng máy tính rồi",
+   "Cập nhật ngoại tuyến",
+   "Mang phần mềm vào bằng thẻ nhớ",
+   "Nâng cấp bằng USB",
+   "Chép tệp nào vào USB để cập nhật?"
+  ],
+  "answer": "Trên máy tính, chép tệp cập nhật đã tải vào USB rồi cắm vào đây. Ở trang {os:m-update} bấm {os:up-usb}. Làm ở sân nhà, đừng làm trước giờ đi làm."
+ },
+ "pin": {
+  "ask": [
+   "Khóa cài đặt bằng mã PIN",
+   "Tôi quên mã PIN",
+   "Không cho người khác đổi gì",
+   "Người làm cứ nghịch cài đặt",
+   "Đặt mật khẩu cho menu",
+   "Khóa trẻ em",
+   "Tôi không nhớ mã",
+   "Không cho người lạ vào cấu hình",
+   "Chặn tài xế thay đổi"
+  ],
+  "answer": "Ở trang {os:m-service} có {os:pi-set}. Cài đặt máy kéo và bộ lái không bị khóa. Quên PIN thì dùng {os:in-repair} trên USB cài đặt để gỡ; ruộng vẫn còn."
+ },
+ "what-happened": {
+  "ask": [
+   "Hôm qua bị trục trặc gì?",
+   "Sao máy khởi động lại?",
+   "Cho xem lỗi mấy ngày qua",
+   "Danh sách lỗi",
+   "Đang làm giữa chừng thì tắt, vì sao?",
+   "Lịch sử sự cố",
+   "Có bị mất điện không?",
+   "Xem lại các báo động",
+   "Hôm kia có cái gì hỏng, nói xem"
+  ],
+  "answer": "Ở trang {os:m-service}, danh sách {os:fr-title} cho thấy 14 ngày gần nhất: mất điện, chương trình bị dừng, GPS, hiệu chỉnh hay mô-đun im lặng."
+ },
+ "fault-data": {
+  "ask": [
+   "Lưu dữ liệu cho người giúp tôi",
+   "Ngay lúc này đang có trục trặc",
+   "Tạo tệp về sự cố",
+   "Gửi nhật ký cho người lập trình",
+   "Báo lỗi phần mềm",
+   "Nó đang giở chứng, ghi lại giùm",
+   "Thợ cần tệp nhật ký",
+   "Gom thông tin chẩn đoán vào USB",
+   "Báo một vấn đề"
+  ],
+  "answer": "Chạm đồng hồ góc dưới trái, rồi {os:rc-mark}: máy ghi lại giờ. Sau đó ở trang {os:m-service}, mục {os:rc-title}, lưu tệp vào USB. Trong đó có cả nơi bạn đã chạy."
+ },
+ "map-3d": {
+  "ask": [
+   "Xem bản đồ 3D",
+   "Nhìn ruộng từ trên xuống",
+   "Nghiêng bản đồ",
+   "Muốn nhìn kiểu chim bay",
+   "Cho bản đồ phẳng",
+   "Phối cảnh như định vị ô tô",
+   "Nhìn xa về phía trước hơn",
+   "Chế độ xem 2D",
+   "Đường chân trời thấp quá"
+  ],
+  "answer": "Chạm hình màn hình bên trái bản đồ, rồi 3D. Mũi tên ở đó nghiêng bản đồ nhiều hay ít, 2D trở về nhìn từ trên xuống."
+ },
+ "zoom": {
+  "ask": [
+   "Phóng to bản đồ",
+   "Thu phóng",
+   "Cho hướng bắc lên trên",
+   "Thấy ruộng ít quá, nhìn xa ra",
+   "Lại gần máy kéo hơn",
+   "Bản đồ cứ xoay theo tôi, giữ yên đi",
+   "Dùng hai ngón tay chụm",
+   "Xem cả thửa một lúc",
+   "Để la bàn hay hướng chạy lên trên"
+  ],
+  "answer": "Dấu cộng trừ góc trên phải bản đồ để phóng to, thu nhỏ; hai ngón tay cũng được. Nút giữa có chữ ở góc dưới phải đổi góc nhìn: H là hướng chạy lên trên, N là hướng bắc lên trên."
+ },
+ "units": {
+  "ask": [
+   "Đổi sang dặm và mẫu Anh",
+   "Hệ mét hay hệ Anh",
+   "Hiện mét và héc ta",
+   "Máy hiện feet, tôi muốn phân",
+   "Đo bằng km một giờ, đừng dùng mph",
+   "Inch",
+   "Ở đây tính bằng acre",
+   "Đổi hệ đo lường",
+   "Đơn vị tốc độ sai"
+  ],
+  "answer": "Mở menu góc trên trái bản đồ, rồi {app:App Settings}. Trong {app:Units} chọn {app:Metric} hoặc hệ kia."
+ },
+ "look": {
+  "ask": [
+   "Trông khác AgOpenGPS quá",
+   "Đổi cách bày các nút",
+   "Đặt nút lại chỗ cũ",
+   "Tôi quen màn hình cũ rồi",
+   "Mấy biểu tượng của tôi đâu hết?",
+   "Bố cục kiểu cổ điển",
+   "Bày thế này chẳng tìm ra gì",
+   "Làm cho giống chương trình Windows",
+   "Chuyển sang kiểu AgOpenWeb"
+  ],
+  "answer": "Chạm hình màn hình bên trái, rồi {app:Screen & Alerts}: trong {app:Look} chọn bố cục của AgOpenGPS hoặc của AgOpenWeb. Các nút ở hai kiểu làm việc như nhau."
+ },
+ "first-steps": {
+  "ask": [
+   "Đầu tiên tôi làm gì?",
+   "Cài máy từng bước",
+   "Tôi mới dùng lần đầu",
+   "Vừa khui hộp, bắt đầu sao?",
+   "Hướng dẫn cho người mới",
+   "Chưa dùng dẫn đường bao giờ, giúp với",
+   "Dắt tôi qua toàn bộ cài đặt",
+   "Với cái hộp này thì bắt đầu từ đâu?",
+   "Nhập môn"
+  ],
+  "answer": "Mở {os:m-ready} rồi bấm {os:gu-again}. Máy dẫn qua ngôn ngữ, WiFi, dây và mô-đun, GPS và hiệu chỉnh, và cho biết từng thứ có chạy không."
+ },
+ "all-ready": {
+  "ask": [
+   "Mọi thứ sẵn sàng làm chưa?",
+   "Kiểm tra máy trước khi chạy",
+   "Đèn nào phải xanh?",
+   "Đi được chưa?",
+   "Kiểm tra nhanh buổi sáng",
+   "GPS, RTK và bo mạch ổn hết không?",
+   "Tình trạng của mọi thứ",
+   "Còn thiếu gì trước khi đi?",
+   "Rà soát trước giờ làm"
+  ],
+  "answer": "Mở {os:m-ready}: GPS, hiệu chỉnh, mô-đun, internet và nguồn điện nằm trên một trang. Chạm dòng chưa xanh, máy mở trang giúp xử lý."
+ },
+ "road": {
+  "ask": [
+   "Chỉ đường ra ruộng",
+   "Định vị trên đường lộ",
+   "Chạy tới một địa chỉ",
+   "Ra thửa đất ở làng bên đi đường nào?",
+   "Chỉ đường bằng vệ tinh",
+   "Dẫn tôi về nhà",
+   "Lập lộ trình về trang trại",
+   "Không biết đất đó ở đâu, dẫn đi",
+   "Hướng dẫn rẽ từng ngã"
+  ],
+  "answer": "Đóng ruộng trước. Bên trái bản đồ mở {app:Field Operations}, rồi {app:Road navigation}: chọn ruộng đã lưu, địa chỉ hoặc điểm trên bản đồ. Tốc độ, phanh và xe cộ vẫn do bạn lo."
+ },
+ "firmware": {
+  "ask": [
+   "Nạp firmware mới cho mô-đun",
+   "Cập nhật bo lái",
+   "Flash con Teensy",
+   "Lập trình lại bo mạch",
+   "Phần điện tử cần mã mới",
+   "Tải tệp hex lên ở đây được không?",
+   "Nâng cấp bo AiO",
+   "Nạp phần mềm vào hộp lái",
+   "Đốt chương trình cho Arduino"
+  ],
+  "answer": "Bên trái bản đồ: {app:Network IO}, {app:Module configurator}. {app:Write over the network} chạy khi mô-đun đã có firmware loại đó; qua USB cần máy tính Windows. Xe đứng yên, tắt lái tự động, đừng ngắt điện mô-đun giữa chừng."
+ },
+ "white-map": {
+  "ask": [
+   "Bản đồ trắng hoặc trống trơn",
+   "Không thấy bản đồ đâu",
+   "Mở máy lên hình đen thui",
+   "Chỗ ruộng chỉ là trang trắng",
+   "Đồ họa bị lỗi",
+   "Không vẽ được gì cả",
+   "Khởi động xong vẫn đen",
+   "Hình nát bấy, sọc và nhấp nháy",
+   "Đồ họa an toàn"
+  ],
+  "answer": "Khởi động lại máy trước. Hai lần liền không lên được thì lần sau hiện menu: chọn đồ họa an toàn, chậm hơn nhưng vẽ được. Chỉ bản đồ vẫn trắng thì lưu {os:rc-title} ở trang {os:m-service} cho người giúp."
+ },
+ "what-can-you": {
+  "ask": [
+   "Bạn làm được gì?",
+   "Tôi được hỏi gì?",
+   "Bạn là ai?",
+   "Xin chào",
+   "Giúp tôi với",
+   "Bạn là robot hay người?",
+   "Bạn giỏi việc gì?",
+   "Cho một câu hỏi mẫu",
+   "Bạn lái giùm được hay chỉ nói thôi?"
+  ],
+  "answer": "Tôi rành thiết bị này: lái, GPS, đường dẫn, ruộng, mạng và cài đặt. Tôi giải thích và chỉ chỗ cần chạm. Tôi không bao giờ tự lái, bật tắt hay thay đổi gì cả."
+ }
+}

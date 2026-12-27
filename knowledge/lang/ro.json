@@ -1,142 +1,1724 @@
 {
  "no-steer": {
   "ask": [
-   "De ce nu trage de volan?",
+   "De ce nu virează singur?",
    "Direcția automată nu pornește",
-   "Direcția automată s-a oprit singură"
-  ]
+   "Ghidarea automată s-a oprit singură",
+   "Apăs butonul de direcție și volanul nu face nimic",
+   "Autopilotul nu vrea să cupleze",
+   "Autosteer-ul e mort, țin singur de volan",
+   "De ce nu preia volanul?",
+   "Autopilotul tot decuplează",
+   "Refuză să apuce volanul"
+  ],
+  "answer": "Mă uit la ce măsoară mașina acum."
  },
  "no-gps": {
   "ask": [
    "Nu am GPS",
    "Nu găsește poziția",
-   "Unde e semnalul GPS?"
-  ]
+   "Unde e semnalul GPS?",
+   "Habar n-are unde mă aflu",
+   "Nu prinde niciun satelit",
+   "Receptorul nu primește nimic",
+   "Zice că nu are fix, tractorul nu e nicăieri",
+   "Am pierdut cerul, fără semnal",
+   "E stricat receptorul GPS?"
+  ],
+  "answer": "Vedeți dacă antena are cerul liber și are cablul băgat. {os:cc-title}, de pe pagina {os:m-wired}, arată ce module se aud."
  },
  "no-ntrip": {
   "ask": [
    "Nu am corecție RTK",
    "NTRIP nu se conectează",
-   "De ce e doar float și nu am RTK fix?"
-  ]
+   "De ce stă doar pe float și nu prinde RTK fix?",
+   "Nu intră semnalul de corecție",
+   "Rămâne pe float o veșnicie",
+   "Nu primesc corecții de la stația de bază",
+   "Nu ajunge la caster",
+   "RTK-ul nu vrea să vină azi-dimineață",
+   "NTRIP e roșu, nu vine nimic"
+  ],
+  "answer": "Corecția vine prin internet: întâi vedeți {os:m-ready}. Apoi deschideți {app:Network IO}, în stânga hărții, și atingeți {app:NTRIP}: un titlu de acolo spune ce nu e în regulă."
  },
  "modules": {
   "ask": [
    "Un modul nu răspunde",
    "Modulele nu sunt verzi",
-   "Modulul de direcție nu e conectat"
-  ]
+   "Modulul de direcție nu e conectat",
+   "Cutia de direcție nu vorbește cu tableta",
+   "Placa din cabină e moartă",
+   "Nu vede electronica",
+   "Placa utilajului apare cu roșu",
+   "Niciun răspuns de la unitatea de comandă",
+   "Nu se găsește Teensy-ul"
+  ],
+  "answer": "Verificați cablul de curent și de rețea al modulului. Pe pagina {os:m-wired}, la {os:cc-title}, apăsați {os:cc-go}: arată cine e pe cablu și se oferă să îndrepte o adresă greșită."
  },
  "old-fields": {
   "ask": [
-   "Cum încarc câmpurile mele vechi?",
-   "Copiază câmpurile de pe stick USB",
-   "Adu-mi câmpurile din AgOpenGPS"
-  ]
+   "Cum îmi încarc câmpurile vechi?",
+   "Copiez câmpurile de pe un stick USB",
+   "Aduc câmpurile din AgOpenGPS",
+   "Am câmpurile de anul trecut pe stick, bagă-le",
+   "Import câmpurile de dinainte",
+   "Mut câmpurile de pe tableta veche pe asta",
+   "Am toate parcelele pe stick, cum le citesc?",
+   "Poate citi dosarul Fields din programul de Windows?",
+   "Nu vreau să măsor iar toate câmpurile, le am deja"
+  ],
+  "answer": "Băgați stickul cu dosarul Fields. Pe pagina {os:m-fields} alegeți {os:fi-stick}, bifați câmpurile și apăsați {os:fi-in}."
  },
  "wifi": {
   "ask": [
    "Cum mă conectez la WiFi?",
    "Nu am internet",
-   "Folosește hotspotul de la telefonul meu"
-  ]
+   "Folosesc hotspotul de pe telefon",
+   "Bag aparatul în rețeaua de acasă",
+   "Intru într-o rețea fără fir",
+   "Cum ajung online?",
+   "Leg cutia la routerul din fermă",
+   "Unde scriu parola de WiFi?",
+   "Iau net de pe mobil"
+  ],
+  "answer": "Pe pagina {os:m-wifi} atingeți rețeaua voastră și scrieți parola. Cu hotspotul unui telefon merge la fel."
  },
  "line": {
   "ask": [
    "Cum fac o linie AB?",
    "Linie de ghidare nouă",
-   "Pune punctul A și punctul B"
-  ]
+   "Pun punctul A și punctul B",
+   "Am nevoie de o linie dreaptă după care să merg",
+   "Trag un traseu nou",
+   "Unde e butonul pentru A și B?",
+   "Cum fac prima trecere dreaptă?",
+   "Fac ghidare pe câmpul ăsta",
+   "Trage-mi o linie de aici până la capătul celălalt"
+  ],
+  "answer": "Întâi deschideți un câmp. Apoi atingeți butonul AB de jos și alegeți {app:Quick AB Line}: mergeți de la A la B sau luați direcția în care stați."
  },
  "boundary": {
   "ask": [
    "Cum înregistrez limita câmpului?",
-   "Să ocolesc câmpul pe margine",
-   "Încarcă limita dintr-un fișier KML"
-  ]
+   "Dau o tură pe marginea câmpului",
+   "Încarc limita dintr-un fișier KML",
+   "Măsor conturul pământului meu",
+   "Marchez hotarul parcelei",
+   "Măsor câmpul mergând de jur împrejur",
+   "Vreau să desenez perimetrul",
+   "Cum îi spun unde se termină câmpul?",
+   "Înregistrez marginea de afară"
+  ],
+  "answer": "Cu câmpul deschis, atingeți {app:Field Tools} în stânga și alegeți {app:Boundary}. Puteți da o tură, o desenați pe hartă sau aduceți un fișier KML."
  },
  "sections": {
   "ask": [
    "Secțiunile nu comută",
    "Controlul secțiunilor nu merge",
-   "Stropește de două ori în același loc"
-  ]
+   "Stropește de două ori în același loc",
+   "Duzele nu se închid pe unde am trecut deja",
+   "Rampa stă deschisă tot timpul",
+   "Doză dublă pe pământul lucrat",
+   "Erbicidatorul nu se oprește singur",
+   "Semănătoarea seamănă peste ce e deja făcut",
+   "Oprirea automată nu face nimic"
+  ],
+  "answer": "Uitați-vă în dreapta hărții: să fie pornit {app:Auto sections}, nu {app:Manual sections}. Trebuie să se audă și modulul utilajului: vedeți {os:m-ready}."
  },
  "u-turn": {
   "ask": [
-   "Cum pornesc întoarcerea în U automată?",
-   "Nu întoarce la capăt de câmp",
-   "Să întoarcă singur la capătul tarlalei"
-  ]
+   "Cum pornesc întoarcerea automată în U?",
+   "Nu întoarce la capăt de rând",
+   "Să întoarcă singur la capătul câmpului",
+   "Vreau să facă singur bucla la capăt",
+   "Activez întoarcerea la capăt de câmp",
+   "Lasă-l pe el să întoarcă",
+   "Tractorul merge drept înainte în loc să se întoarcă",
+   "Pornesc auto turn",
+   "Să intre singur pe trecerea următoare"
+  ],
+  "answer": "Pentru întoarcere trebuie limită și o linie aleasă. Apoi atingeți {app:U-Turn}, în dreapta hărții, cu direcția automată pornită."
  },
  "brightness": {
   "ask": [
    "Ecranul e prea întunecat",
-   "Schimbă luminozitatea",
-   "Noaptea ecranul luminează prea tare"
-  ]
+   "Schimb luminozitatea",
+   "Ecranul e prea puternic noaptea",
+   "Abia văd ecranul în soare",
+   "Dau lumina mai încet",
+   "Mă orbește în cabină, să fie mai slab",
+   "Fă ecranul mai luminos",
+   "Monitorul e tare șters",
+   "Unde e cursorul de lumină?"
+  ],
+  "answer": "Atingeți ceasul din stânga jos: acolo e cursorul de luminozitate. Să se schimbe singur zi și noapte: pagina {os:m-screen}."
  },
  "language": {
   "ask": [
-   "Schimbă limba",
+   "Schimb limba",
    "Cum pun altă limbă?",
-   "Fusul orar e greșit"
-  ]
+   "Fusul orar e greșit",
+   "Vreau meniurile în română",
+   "Îmi vorbește în engleză, nu pricep",
+   "Trec pe germană",
+   "Textele sunt într-o limbă străină",
+   "Suntem în altă țară, pun fusul orar",
+   "Știe să vorbească pe limba mea?"
+  ],
+  "answer": "Pe pagina {os:m-region} alegeți limba și fusul orar. Programul de ghidare ia aceeași limbă."
  },
  "update": {
   "ask": [
    "Cum actualizez programul?",
    "A apărut o versiune nouă?",
-   "Instalează ultimul software"
-  ]
+   "Instalez ultimul program",
+   "E învechit programul meu?",
+   "Iau ultima versiune",
+   "Fac upgrade la sistem",
+   "Ce versiune am acum?",
+   "Sunt îmbunătățiri noi de descărcat?",
+   "Aduc aparatul la zi"
+  ],
+  "answer": "Pe pagina {os:m-update} apăsați {os:up-check}. Faceți-o seara în curte, nu înainte de lucru; versiunea dinainte rămâne pe aparat."
  },
  "shut-down": {
   "ask": [
    "Cum opresc aparatul?",
-   "Închide tableta",
-   "Repornește terminalul"
-  ]
+   "Închid tableta",
+   "Repornesc terminalul",
+   "Stinge chestia asta",
+   "Cum îl sting seara?",
+   "Restart",
+   "Pot să trag pur și simplu din priză?",
+   "Unde e butonul de oprire?",
+   "Gata pe azi, închid tot"
+  ],
+  "answer": "Deschideți {os:m-power} sau apăsați scurt butonul de pornire al aparatului. Nici dacă se taie brusc curentul nu pățește nimic sistemul."
  },
  "phone": {
   "ask": [
-   "Arată harta pe telefonul meu",
-   "Să văd ghidarea pe o a doua tabletă",
-   "Conectează un telefon la terminal"
-  ]
+   "Văd harta pe telefon",
+   "Urmăresc ghidarea pe a doua tabletă",
+   "Leg un telefon la terminal",
+   "Pot vedea ecranul ăsta pe mobil?",
+   "Oglindesc ecranul pe un iPad",
+   "Unde e codul QR?",
+   "Urmăresc tractorul de pe smartphone",
+   "Deschid ghidarea în browserul altui aparat",
+   "Un al doilea ecran pentru cel de lângă mine"
+  ],
+  "answer": "Atingeți ceasul din stânga jos, apoi {os:ph-title}: citiți codurile QR cu camera telefonului. Dacă nu apare cod, porniți acolo {os:share}, dar numai pe WiFi-ul vostru."
  },
  "backup": {
   "ask": [
    "Cum salvez totul pe un stick USB?",
-   "Fă o copie de siguranță",
-   "Să-mi mut setările pe un aparat nou"
-  ]
+   "Fac o copie de siguranță",
+   "Mut setările pe un aparat nou",
+   "Vreau copie la tot, în caz că se strică",
+   "Salvez tot sistemul",
+   "Refac datele de pe stick",
+   "Dacă moare tableta, datele mele sunt în siguranță?",
+   "Trec pe alt terminal, cum iau totul cu mine?",
+   "Arhivez toate setările"
+  ],
+  "answer": "Băgați un stick și deschideți {os:m-usb}. Copia completă ia câmpurile și toate setările, dar nu și parolele de WiFi."
  },
  "deleted": {
   "ask": [
    "Am șters un câmp din greșeală",
-   "Adu înapoi un câmp șters",
-   "Mi-a dispărut câmpul"
-  ]
+   "Aduc înapoi un câmp șters",
+   "Mi-a dispărut câmpul",
+   "Vai, am șters parcela greșită",
+   "Anulez ștergerea unui câmp",
+   "Îmi lipsește un câmp din listă",
+   "Există coș de gunoi?",
+   "Am aruncat un câmp, se mai poate salva?",
+   "Recuperez un câmp pierdut"
+  ],
+  "answer": "Pe pagina {os:m-fields} deschideți {os:fi-kept}, alegeți câmpul și apăsați {os:fi-back}."
  },
  "together": {
   "ask": [
    "Două tractoare pe același câmp",
-   "Să văd cealaltă mașină pe harta mea",
-   "Să lucrez împreună cu tractorul vecinului"
-  ]
+   "Vreau să văd cealaltă mașină pe hartă",
+   "Lucrez împreună cu tractorul vecinului",
+   "Băiatul seamănă pe același câmp, arată-mi unde e",
+   "Împărțim suprafața lucrată între tractoare",
+   "Mai multe mașini lucrează deodată",
+   "Suntem doi șoferi aici, să nu ne suprapunem",
+   "Mă leg cu celălalt tractor",
+   "Să văd ce a stropit deja colegul"
+  ],
+  "answer": "Ambele mașini au nevoie de internet. Pe pagina {os:m-together} porniți {os:to-on}; una arată un cod, cealaltă îl scrie. E nevoie doar o dată."
  },
  "remote": {
   "ask": [
-   "Poate să mă ajute cineva de la distanță?",
+   "Mă poate ajuta cineva de la distanță?",
    "Ajutor de la distanță",
-   "Lasă un prieten să se uite pe ecranul meu"
-  ]
+   "Las un prieten să se uite pe ecranul meu",
+   "Poate dealerul să intre să vadă?",
+   "Cineva de la birou să preia ecranul",
+   "Ceva ca TeamViewer",
+   "Am nevoie de suport, intră pe terminalul meu",
+   "Să-mi repare un amic prin internet",
+   "Dau acces unui specialist la tabletă"
+  ],
+  "answer": "Întâi opriți mașina. Pe pagina {os:m-service} porniți ajutorul de la distanță: apar un număr și o parolă, spuneți-le celui care vă ajută."
  },
  "tool-width": {
   "ask": [
-   "Setează lățimea de lucru",
-   "Am prins alt utilaj",
-   "Cum configurez un utilaj nou?"
-  ]
+   "Pun lățimea de lucru",
+   "Cum configurez o unealtă nouă?",
+   "Cultivatorul are șase metri, unde scriu asta?",
+   "Adaug un utilaj",
+   "Am luat semănătoare nouă, îi spun programului",
+   "Rândurile ies prost, utilajul e mai lat de atât",
+   "Trec mărimea semănătorii",
+   "Azi am altă grapă în spate"
+  ],
+  "answer": "Atingeți {app:Vehicle & Tool} în stânga hărții, apoi {app:Configure Tool…}. Acolo puneți lățimea și secțiunile. Fiecare utilaj își ține valorile lui."
+ },
+ "weaves": {
+  "ask": [
+   "Șerpuiește pe linie",
+   "Tractorul face șarpele stânga-dreapta",
+   "Direcția automată e prea nervoasă",
+   "Merge în zigzag pe tot câmpul",
+   "Volanul tremură și smucește întruna",
+   "Se bâțâie, rândurile ies în valuri",
+   "Tot corectează prea mult, înainte și înapoi",
+   "Virează prea agresiv",
+   "Se leagănă dintr-o parte în alta ca un om beat"
+  ],
+  "answer": "În {app:Auto Steer Configuration}, în stânga hărții, fila {app:Gain / PWM}, micșorați {app:Proportional Gain}, câte puțin. Sau porniți {app:Automatic tuning} din fila {app:Smart features}: o face în timp ce lucrați."
+ },
+ "slow-steer": {
+  "ask": [
+   "Revine prea încet pe linie",
+   "Virează slab și cu întârziere",
+   "Se abate și abia corectează",
+   "Îi ia o veșnicie să revină pe traseu",
+   "Direcția e leneșă",
+   "Reacționează prea târziu când fuge de pe linie",
+   "E prea moale, trebuie mai multă vlagă",
+   "Nu trage destul de tare înapoi",
+   "Corecție molâie"
+  ],
+  "answer": "În {app:Auto Steer Configuration}, în stânga hărții, fila {app:Gain / PWM}, măriți {app:Proportional Gain}, câte puțin. Sau porniți {app:Automatic tuning} din fila {app:Smart features}: o face în timp ce lucrați."
+ },
+ "beside-line": {
+  "ask": [
+   "Merge mereu pe lângă linie",
+   "Ține o distanță constantă față de linie",
+   "Merge cu zece centimetri într-o parte",
+   "Greșește mereu cu aceeași distanță",
+   "Merge paralel, dar nu pe linie",
+   "Virează liniștit, doar cu o palmă alături",
+   "Tot timpul zece centimetri în stânga traseului",
+   "Nu stă niciodată fix pe linie",
+   "Abatere constantă într-o parte pe direcție automată"
+  ],
+  "answer": "De obicei zeroul la ruliu sau la senzorul de direcție e greșit. Ruliu: {app:Tools}, {app:Roll Correction}. Senzor, cu roțile drepte: {app:Auto Steer Configuration}, {app:Steering Sensor}, {app:Zero WAS}."
+ },
+ "auto-tune": {
+  "ask": [
+   "Să-și regleze singur direcția",
+   "Reglare automată a direcției",
+   "Poate învăța cum se conduce tractorul meu?",
+   "Își poate ajusta singur factorul?",
+   "Nu pricep cifrele astea, să le găsească el",
+   "Direcție care învață singură",
+   "Găsește cele mai bune valori pentru tractor",
+   "Autotune",
+   "Să meargă tot mai bine cu cât lucrez"
+  ],
+  "answer": "În {app:Auto Steer Configuration}, în stânga hărții, deschideți fila {app:Smart features} și porniți {app:Automatic tuning}. Învață în timp ce lucrați, cu pași mici, și dă înapoi ce virează mai rău."
+ },
+ "steer-wizard": {
+  "ask": [
+   "Configurez direcția automată prima dată",
+   "Asistent de ghidare",
+   "Calibrez direcția",
+   "Tocmai am montat kitul de direcție, și acum?",
+   "Ajută-mă pas cu pas să calibrez volanul",
+   "Autopilot instalat de la zero",
+   "Punerea în funcțiune a direcției, pe pași",
+   "Cum îl învăț unghiul de la un capăt la altul?",
+   "Prima setare a direcției"
+  ],
+  "answer": "În stânga hărții deschideți {app:Tools}, apoi {app:Steer Wizard}. Vă duce pas cu pas, de la măsurători până la senzorul de unghi. Faceți-o pe teren liber și gol."
+ },
+ "motor-test": {
+  "ask": [
+   "Se învârte motorul de direcție?",
+   "Testez motorul de pe volan",
+   "Mișc roțile din ecran",
+   "E viu motorul de pe volan?",
+   "Întorc volanul stânga-dreapta de probă",
+   "Conducere liberă",
+   "Încerc supapa stând pe loc",
+   "Nu aud motorul, verifică-l",
+   "Pot să mișc direcția din săgeți?"
+  ],
+  "answer": "În {app:Auto Steer Configuration} deschideți {app:▶ Full} și apăsați {app:Free Drive}: roțile se mișcă imediat! Stați pe loc și să nu fie nimeni lângă ele. Săgețile le întorc. Apăsați iar {app:Free Drive} ca să opriți; închiderea ferestrei nu oprește."
+ },
+ "roll-zero": {
+  "ask": [
+   "Aduc ruliul la zero",
+   "Crede că tractorul e înclinat, deși stă drept",
+   "Fuge într-o parte pe pantă",
+   "Înclinarea e greșită",
+   "Arată două grade de înclinare pe beton drept",
+   "Nivelez IMU-ul",
+   "Calibrez înclinarea",
+   "Pe deal merge mai jos decât trebuie",
+   "Pun senzorul de înclinare pe zero"
+  ],
+  "answer": "În stânga hărții deschideți {app:Tools}, apoi {app:Roll Correction}. Pe teren drept apăsați {app:Zero Roll}. Mai exact e cu {app:Zero by turning round}: măsurați în același loc din ambele direcții."
+ },
+ "sensor-zero": {
+  "ask": [
+   "Pun pe zero senzorul de unghi",
+   "Roțile sunt drepte, dar arată un unghi",
+   "WAS-ul e decalat",
+   "Senzorul de unghi citește greșit",
+   "Centrez senzorul de pe roată",
+   "Arată cinci grade deși merg perfect drept",
+   "Calibrare WAS, poziția de mijloc",
+   "S-a mișcat potențiometrul de pe punte",
+   "Spune-i că asta înseamnă drept înainte"
+  ],
+  "answer": "Mergeți drept și opriți. În {app:Auto Steer Configuration}, fila {app:Steering Sensor}, apăsați {app:Zero WAS}. {app:Smart WAS}, de la {app:▶ Full}, măsoară zeroul în timp ce lucrați: porniți-l acolo, iar la final apăsați {app:Apply}."
+ },
+ "steer-method": {
+  "ask": [
+   "Ce sunt Stanley și Pure Pursuit?",
+   "Ce mod de virare să aleg?",
+   "Ce e MPC?",
+   "Diferența dintre Stanley și MPC",
+   "Care algoritm de direcție e mai bun?",
+   "Explică-mi metoda hibridă",
+   "Ce face Pure Pursuit?",
+   "Schimb felul în care urmărește traseul",
+   "Las metoda pe Automat?"
+  ],
+  "answer": "Sunt moduri de a urma linia. {app:Automatic} alege singur. Le găsiți în {app:Auto Steer Configuration}, în stânga hărții, fila {app:Smart features}, la {app:Steering method}. După o schimbare mergeți încet la început."
+ },
+ "steer-off": {
+  "ask": [
+   "Cum opresc direcția automată?",
+   "Oprește virarea",
+   "Vreau să conduc cu mâna",
+   "Să dea drumul la volan",
+   "Vreau să preiau eu",
+   "Decuplez autopilotul",
+   "Dă-mi înapoi controlul tractorului",
+   "Cum ies urgent din autosteer?",
+   "Eliberează direcția"
+  ],
+  "answer": "Atingeți {app:AutoSteer} în dreapta hărții sau folosiți întrerupătorul de la volan. Cu senzor configurat, dă drumul și când învârtiți volanul. Încercați asta înainte de prima lucrare."
+ },
+ "steer-reverse": {
+  "ask": [
+   "Direcție automată în marșarier",
+   "Autosteer cu spatele",
+   "Dă drumul când merg înapoi",
+   "Ghidare în marșarier",
+   "Ține linia când dau cu spatele",
+   "Iese imediat ce bag în marșarier",
+   "Poate să vireze mergând înapoi?",
+   "Dau cu spatele în colț și nu mai virează",
+   "Autopilot la mersul înapoi"
+  ],
+  "answer": "În {app:Auto Steer Configuration}, în stânga hărții, apăsați {app:▶ Full}, deschideți fila {app:Algorithm} și porniți {app:Steer in reverse}. Încercați încet, pe teren liber și gol."
+ },
+ "steer-speed": {
+  "ask": [
+   "De la ce viteză virează singur?",
+   "Viteza maximă pentru direcția automată",
+   "Se oprește când merg mai repede",
+   "Merg la pas și nu vrea să cupleze",
+   "Viteza minimă pentru autopilot",
+   "La douăzeci de km/h decuplează",
+   "Prea încet ca să vireze",
+   "Ridic limita de viteză de sus",
+   "Cât de repede pot merge cu autosteer?"
+  ],
+  "answer": "În {app:Auto Steer Configuration}, în stânga hărții, apăsați {app:▶ Full} și deschideți {app:Speed Limits}: acolo sunt viteza minimă și maximă. În afara lor dă drumul. Nu puneți maxima mai sus decât cere lucrarea."
+ },
+ "rtk-bridge": {
+  "ask": [
+   "Trec peste o pierdere scurtă de RTK",
+   "Să meargă mai departe când RTK dispare o clipă",
+   "Pierd RTK pe lângă copaci",
+   "Să țină direcția sub liziera de pomi",
+   "Corecția cade câteva secunde, să meargă înainte",
+   "Rezistă la întreruperi scurte de semnal",
+   "Lângă pădure dispare fixul",
+   "Ține precizia când semnalul clipește",
+   "Loc mort lângă pădure, poate trece de el?"
+  ],
+  "answer": "În {app:Auto Steer Configuration}, în stânga hărții, fila {app:Smart features}, e {app:RTK bridge}: duce singur poziția mai departe un timp scurt. Cât și cât de exact, setați acolo. Din fabrică e oprit."
+ },
+ "pass-gap": {
+  "ask": [
+   "Rămâne gol între două treceri",
+   "Trecerile se suprapun deși lățimea e bună",
+   "O parte iese mai lată decât cealaltă",
+   "Rămân fâșii nelucrate între rânduri",
+   "Dus și întors, distanța e diferită",
+   "Fiecare a doua îmbinare e proastă",
+   "Trecerile mele nu se potrivesc",
+   "Îngust pe o parte, lat pe cealaltă",
+   "Măsor îmbinarea dintre treceri vecine"
+  ],
+  "answer": "Folosiți {app:Track gap wizard}, la {app:Tools} în stânga hărții. Mergeți dus-întors pe aceeași linie cu direcția automată și măsurați cât sunteți față de semn. Apoi corectează decalajul lateral al antenei."
+ },
+ "implement-line": {
+  "ask": [
+   "Utilajul tractat taie curba",
+   "Utilajul nu ține linia",
+   "Utilajul alunecă în jos pe pantă",
+   "Remorca intră pe interiorul curbei",
+   "Tractorul merge bine, dar semănătoarea din spate fuge",
+   "Pe deal semănătoarea de păioase o ia la vale",
+   "Să rămână pe traseu mașina trasă",
+   "Plugul trage pe lângă rând",
+   "Să vireze pentru utilaj, nu pentru tractor"
+  ],
+  "answer": "La utilaj tractat: {app:Auto Steer Configuration}, fila {app:Smart features}, porniți {app:Trailed implement on the line}. Tractorul merge așa ca utilajul să stea pe linie. Dedesubt puneți cât alunecă pe pantă."
+ },
+ "learn-field": {
+  "ask": [
+   "Iese de pe linie mereu în același loc",
+   "Ține minte panta câmpului",
+   "Învață locurile rele din câmp",
+   "Iar în același loc, mereu alunecă acolo",
+   "Ar trebui să știe de acum unde trage pământul",
+   "Memorează petele moi",
+   "Mai bine la fiecare trecere pe pământul ăsta",
+   "E o adâncitură unde fuge la fiecare tură",
+   "Să țină minte unde a greșit"
+  ],
+  "answer": "În {app:Auto Steer Configuration}, în stânga hărții, fila {app:Smart features}, porniți {app:Learn the field}. Ține minte unde a ieșit tractorul de pe linie și corectează din timp la trecerea următoare. Învață doar cu RTK."
+ },
+ "grey-buttons": {
+  "ask": [
+   "Butoanele sunt gri",
+   "Nu pot apăsa nimic pe hartă",
+   "Ecranul ăsta doar se uită",
+   "Meniul e șters, nu-l pot atinge",
+   "Altcineva are comanda",
+   "Vreau să comand de pe ecranul ăsta",
+   "Mod doar vizualizare",
+   "Nu mă lasă să ating niciun buton",
+   "Preiau comanda de la celălalt ecran"
+  ],
+  "answer": "Alt ecran are comanda: doar unul poate comanda mașina. Atingeți primul semn de sus de pe hartă și alegeți {app:Full access}. Apoi atingeți {app:Allow} pe ecranul care are comanda."
+ },
+ "fix-kinds": {
+  "ask": [
+   "Ce înseamnă RTK fix și float?",
+   "Cât de exactă e poziția?",
+   "Ce înseamnă single?",
+   "Fix, float, DGPS, ce sunt astea?",
+   "E destul float pentru semănat?",
+   "Cu câți centimetri greșesc?",
+   "Explică nivelurile de precizie",
+   "Care e diferența dintre fix și float?",
+   "Ce precizie am acum?"
+  ],
+  "answer": "RTK fix e exact la vreo doi centimetri. Float încă se așază: câțiva decimetri. Fără corecție greșește cu un metru sau mai mult. Semnul de sus de pe hartă arată ce aveți."
+ },
+ "ntrip-setup": {
+  "ask": [
+   "Introduc datele NTRIP",
+   "Configurez serviciul de corecție",
+   "Unde scriu casterul și punctul de montare?",
+   "Am luat abonament RTK, unde îl trec?",
+   "Adaug o stație de bază",
+   "Fac un profil NTRIP",
+   "Ce mountpoint mi se potrivește?",
+   "Adresa și portul serverului de corecții",
+   "Vecinul mi-a dat datele bazei lui, unde le bag?"
+  ],
+  "answer": "În stânga hărții deschideți {app:Network IO}, apoi {app:NTRIP} și {app:NTRIP Profiles}. Faceți unul nou cu adresa, numele și parola de la serviciu. {app:Find mount points} arată ce puteți alege."
+ },
+ "ntrip-login": {
+  "ask": [
+   "NTRIP zice parolă greșită",
+   "Serviciul de corecție nu mă lasă să intru",
+   "Autentificare refuzată",
+   "Casterul respinge utilizatorul sau parola",
+   "401 unauthorized",
+   "Nu-mi primește contul RTK",
+   "Punctul de montare nu e cunoscut",
+   "Am plătit abonamentul și tot mă ține afară",
+   "Verific datele de intrare la corecție"
+  ],
+  "answer": "Numele, parola sau punctul de montare nu e bun. Îndreptați în profil: {app:Network IO} în stânga hărții, {app:NTRIP}, {app:NTRIP Profiles}. {app:Test Connection} arată pe loc dacă e bine."
+ },
+ "ntrip-second": {
+  "ask": [
+   "Un al doilea serviciu de corecție",
+   "Dacă pică serviciul meu NTRIP?",
+   "Rezervă pentru corecție",
+   "Trec pe altă bază când asta cade",
+   "Caster de rezervă",
+   "Am două abonamente RTK, le pot folosi pe amândouă?",
+   "Furnizorul a avut pană, vreau unul de schimb",
+   "Comut pe baza de rezervă",
+   "Dacă primul moare, să-l ia pe celălalt"
+  ],
+  "answer": "În profil, la {app:NTRIP Profiles}, puteți pune un al doilea serviciu. Schimbarea se face cu mâna sau singură când pică primul. Înapoi trece doar când vreți."
+ },
+ "map-shifted": {
+  "ask": [
+   "Liniile vechi sunt mutate",
+   "Harta e decalată cu câțiva centimetri",
+   "Limita nu mai e unde era ieri",
+   "Totul stă puțin mai încolo față de anul trecut",
+   "Traseele de ieri nu se mai potrivesc azi",
+   "Mi s-au mutat suprafața lucrată și hotarul",
+   "Tot câmpul a sărit într-o parte",
+   "Drift, trebuie să corectez poziția",
+   "Potrivesc câmpul la marginea adevărată"
+  ],
+  "answer": "În stânga hărții deschideți {app:Field Tools}, apoi {app:Offset Fix}: mutați totul centimetru cu centimetru. Vedeți întâi dacă folosiți același serviciu de corecție ca atunci când ați făcut câmpul."
+ },
+ "wrong-heading": {
+  "ask": [
+   "Tractorul de pe hartă stă în direcția greșită",
+   "Săgeata se învârte când stau",
+   "Heading-ul e greșit",
+   "Tractorașul arată cu spatele înainte",
+   "Se rotește pe hartă când opresc",
+   "Crede că merg cu spatele",
+   "Nordul e sud, direcția e pe dos",
+   "Direcția busolei sare aiurea",
+   "Simbolul stă pieziș deși merg drept"
+  ],
+  "answer": "Cu o singură antenă direcția se știe abia după câțiva metri de mers. Cu două antene vedeți decalajul de direcție: {app:Vehicle & Tool} în stânga, {app:Configure Vehicle…}, pagina GPS."
+ },
+ "rtk-off-time": {
+  "ask": [
+   "Direcția automată se oprește când pierd RTK",
+   "Cât timp virează fără RTK?",
+   "Alarmă când dispare RTK",
+   "Câte secunde până dă drumul fără fix",
+   "Fără fix nu virează, pot schimba asta?",
+   "Să mă anunțe când cade fixul",
+   "Să oprească autopilotul când se duce precizia",
+   "Să nu vireze pe float",
+   "Un bip când se pierde corecția"
+  ],
+  "answer": "Se setează în {app:Vehicle & Tool}, în stânga hărții, {app:Configure Vehicle…}, pagina GPS: după câte secunde fără RTK se oprește direcția automată și dacă sună alarma."
+ },
+ "simulator": {
+  "ask": [
+   "Opresc simulatorul",
+   "Tractorul merge singur pe hartă",
+   "Exersez fără tractor",
+   "Se mișcă deși sunt parcat",
+   "Mod demonstrativ",
+   "Sunt în bucătărie și vreau să-l încerc",
+   "Mă joc cu programul acasă",
+   "Un tractor fals se plimbă pe ecran",
+   "Pornesc sim-ul"
+  ],
+  "answer": "Atingeți {app:SIM} pe bara simulatorului: îl pornește și îl oprește. Bara se arată și se ascunde cu {app:Simulator} din meniul din stânga sus al hărții. Cât e pornit, harta nu arată tractorul adevărat."
+ },
+ "satellites": {
+  "ask": [
+   "Câți sateliți sunt?",
+   "Unde văd datele GPS?",
+   "Vechimea corecției",
+   "Arată-mi HDOP-ul",
+   "Numărul de sateliți prinși",
+   "Cât de proaspătă e corecția?",
+   "Detalii despre recepție",
+   "Calitatea semnalului la receptor",
+   "Altitudinea și coordonatele de aici"
+  ],
+  "answer": "Atingeți semnul GPS de sus de pe hartă: acolo sunt sateliții, precizia și vechimea corecției. O vechime de peste vreo zece secunde înseamnă că nu mai vine corecția."
+ },
+ "antenna": {
+  "ask": [
+   "Setez poziția antenei",
+   "Înălțimea antenei",
+   "Am mutat antena GPS",
+   "S-a mutat ciuperca de pe cabină",
+   "La ce înălțime stă receptorul de pământ?",
+   "Antena nu e pe mijlocul cabinei",
+   "Distanța de la antenă la puntea spate",
+   "Am pus antena pe capotă",
+   "Introduc decalajul antenei"
+  ],
+  "answer": "În stânga hărții: {app:Vehicle & Tool}, {app:Configure Vehicle…}, pagina {app:Antenna}. Măsurați înălțimea de la pământ, distanța de la puntea spate și de la mijloc. O înălțime greșită dă erori pe pantă."
+ },
+ "curve": {
+  "ask": [
+   "Înregistrez o linie curbă",
+   "Ghidare pe o cotitură",
+   "Urmăresc o curbă în loc de linie dreaptă",
+   "Câmpul meu e ca o banană",
+   "Rânduri strâmbe, nu drepte",
+   "Merg pe lângă pârâul întortocheat",
+   "Salvez un traseu cotit",
+   "Marginea dinspre drum nu e dreaptă, vreau forma ei",
+   "Cum înregistrez o curbă?"
+  ],
+  "answer": "Atingeți butonul AB de jos de pe hartă și alegeți {app:Quick AB Line}, acolo {app:Curve}. Parcurgeți curba de la început la sfârșit și încheiați-o."
+ },
+ "choose-line": {
+  "ask": [
+   "Aleg altă linie",
+   "Folosesc iar o linie salvată",
+   "Care linie AB e activă?",
+   "Am trei linii aici, o iau pe a doua",
+   "Aleg din listă traseul de anul trecut",
+   "Traseul următor, te rog",
+   "Urmează linia greșită",
+   "Unde sunt traseele salvate?",
+   "Trec pe linia pentru cealaltă direcție"
+  ],
+  "answer": "Atingeți butonul AB de jos de pe hartă și deschideți lista de trasee: atingeți-l pe cel dorit. {app:Next track}, din dreapta, trece la următorul."
+ },
+ "delete-line": {
+  "ask": [
+   "Șterg o linie AB",
+   "Redenumesc o linie de ghidare",
+   "Scot liniile vechi",
+   "Prea multe trasee, mai scăpăm de unele",
+   "Dau un nume liniei",
+   "Arunc un traseu de ghidare",
+   "Șterge curba asta",
+   "Fac ordine în lista de trasee",
+   "Linia are un nume aiurea, îl schimb"
+  ],
+  "answer": "Atingeți butonul AB de jos de pe hartă și deschideți lista de trasee. Alegeți linia: acolo o puteți redenumi sau șterge. O linie ștearsă nu mai vine înapoi."
+ },
+ "nudge": {
+  "ask": [
+   "Mut linia puțin",
+   "Deplasez linia AB într-o parte",
+   "Linia să treacă prin tractor",
+   "Împing traseul cinci centimetri la dreapta",
+   "Linia e puțin pe lângă urmele vechi",
+   "Adu linia la mine",
+   "Lipește de tractor",
+   "Corectez traseul din săgeți",
+   "Dă-o o palmă mai încolo"
+  ],
+  "answer": "Atingeți butonul AB de jos de pe hartă: cu săgețile de acolo mutați linia în lateral. {app:Snap line to pivot} o aduce unde stă tractorul."
+ },
+ "auto-track": {
+  "ask": [
+   "Să aleagă singur cea mai apropiată linie",
+   "Schimbă liniile automat",
+   "Să găsească linia lângă care stau",
+   "Ia traseul cel mai aproape",
+   "Nu vreau să aleg linia de fiecare dată",
+   "Sare pe traseul bun când intru",
+   "Auto track",
+   "Să vadă pe ce rând sunt",
+   "Comutare deșteaptă între trasee"
+  ],
+  "answer": "Atingeți {app:Auto track} în dreapta hărții: ia singur cea mai apropiată linie. Butonul apare doar cu cel puțin două linii, una aleasă, și cu {app:Contour} oprit."
+ },
+ "contour": {
+  "ask": [
+   "Urmez marginea a ce e deja lucrat",
+   "Merg pe lângă ultima trecere",
+   "Ghidare pe contur",
+   "Fără linie, doar lipit de pământul lucrat",
+   "Copiez forma turei de dinainte",
+   "Țin de marginea arăturii",
+   "Lucrez de jur împrejur, după propria urmă",
+   "Câmpul e tot strâmb, merg după urma mea",
+   "Stau lângă fâșia semănată"
+  ],
+  "answer": "Atingeți {app:Contour} în dreapta hărții. Atunci urmează marginea a ce ați lucrat, fără linie AB. Bun la câmpuri cu margini strâmbe."
+ },
+ "headland": {
+  "ask": [
+   "Fac capete de câmp",
+   "Setez lățimea capătului de câmp",
+   "Las loc de întors la capete",
+   "Marchez zona de întoarcere",
+   "Două lățimi de stropit la fiecare capăt",
+   "Unde creez fâșiile de la capete?",
+   "Vreau o tură de 24 de metri pe margine",
+   "Capăt doar pe laturile scurte",
+   "Stabilesc zona unde întorc"
+  ],
+  "answer": "Câmpul are nevoie întâi de limită. În stânga hărții deschideți {app:Field Tools}, {app:Field Builder}, pagina {app:Headland}, și adăugați-l: de jur împrejur sau numai la capete."
+ },
+ "headland-sections": {
+  "ask": [
+   "Secțiunile închise în capătul de câmp",
+   "Stropește în timp ce întorc",
+   "Lucrez capătul la sfârșit",
+   "Închid rampa la capete",
+   "Încă să nu semene în fâșia de întors",
+   "Ține închis până ies din capăt",
+   "Duzele rămân deschise în zona de la capăt",
+   "Fac turele de margine ultimele, să rămână nestropite",
+   "Permit sau interzic secțiunile în capăt"
+  ],
+  "answer": "{app:Section control in headland}, jos pe hartă, hotărăște dacă secțiunile au voie să lucreze acolo. Capătul de câmp trebuie să fie făcut și pornit."
+ },
+ "flag": {
+  "ask": [
+   "Marchez o piatră pe hartă",
+   "Pun un steag",
+   "Țin minte un loc rău din câmp",
+   "E un bolovan mare aici, notează-l",
+   "Pune un semn în locul ăsta",
+   "Loc ud, vreau să-l găsesc iar",
+   "Marchez pălămida",
+   "Las un marcaj",
+   "Salvez locul ăsta ca punct"
+  ],
+  "answer": "Atingeți steagul de jos de pe hartă și alegeți {app:Place Flag Here} sau {app:Place Flag on Map} pentru alt loc. {app:Flag List} le arată pe toate și de acolo le ștergeți."
+ },
+ "tramlines": {
+  "ask": [
+   "Fac cărări tehnologice",
+   "Pregătesc urme pentru erbicidator",
+   "Las cărări la semănat",
+   "Culoare pentru stropitul de mai târziu",
+   "Închid două rânduri pentru roți",
+   "La a patra trecere, cărare",
+   "Pe unde vor merge roțile erbicidatorului?",
+   "Plănuiesc cărările în grâu",
+   "Cărări la 24 de metri"
+  ],
+  "answer": "Întâi trebuie o linie. În stânga hărții deschideți {app:Field Tools}, {app:Field Builder}, pagina {app:Tram}. Acolo puneți lățimea erbicidatorului și din câte treceri."
+ },
+ "no-turn": {
+  "ask": [
+   "Nu face întoarcerea în U",
+   "Zice că nu e loc de întors",
+   "Întoarcerea e refuzată",
+   "Nu e spațiu destul, se plânge la capăt de rând",
+   "De ce nu vrea să întoarcă aici?",
+   "Săgeata de întoarcere rămâne roșie",
+   "Nu desenează întoarcerea la capătul ăsta",
+   "Nu întoarce în colțul câmpului",
+   "Întoarcere imposibilă, ce fac?"
+  ],
+  "answer": "Trecerea următoare și bucla trebuie să aibă loc la capătul ăsta. În {app:Vehicle & Tool}, {app:Configure Tool…}, pagina {app:U-Turn}, o rază sau o distanță de la limită mai mică dă loc. Unde nu încape, întoarceți cu mâna."
+ },
+ "turn-size": {
+  "ask": [
+   "Fac întoarcerea mai largă",
+   "Setez raza de întoarcere",
+   "Întoarcerea e prea strânsă pentru utilaj",
+   "Proțapul dă în roată când întoarce",
+   "Cerc mai mare la capăt de rând",
+   "Virează prea scurt",
+   "La ce distanță de margine începe să întoarcă?",
+   "Tractorul meu nu poate vira așa strâns",
+   "Buclă mai blândă, te rog"
+  ],
+  "answer": "În stânga hărții deschideți {app:Vehicle & Tool}, {app:Configure Tool…}, pagina {app:U-Turn}. Acolo sunt raza, distanța de la limită și porțiunea dreaptă de după întoarcere."
+ },
+ "skip-rows": {
+  "ask": [
+   "Sar rânduri la întoarcere",
+   "Intru din două în două treceri",
+   "Las o trecere pe dinafară",
+   "Sar două rânduri ca să am loc de întors",
+   "Sar peste trecerea vecină",
+   "Din două în două, umplu după",
+   "Numărul de rânduri sărite",
+   "Nu pot intra direct pe rândul vecin, mergi unul mai departe",
+   "Treceri alternate"
+  ],
+  "answer": "Cu o linie aleasă, un buton de jos de pe hartă stabilește câte rânduri lasă. Cel de lângă schimbă ordinea: simplă, alternativă sau sare ce e lucrat. La cea simplă nu revine la rândurile lăsate."
+ },
+ "turn-by-hand": {
+  "ask": [
+   "Întoarce acum la stânga",
+   "Întoarcere în U la apăsare de buton",
+   "Pornesc eu întoarcerea",
+   "Ia-o la dreapta aici",
+   "Vreau să zic eu când întoarce",
+   "Întoarce înainte de capăt, e o băltoacă",
+   "Săgeata galbenă de întoarcere",
+   "Fac o întoarcere manuală",
+   "Întoarce imediat"
+  ],
+  "answer": "Cu direcția automată pornită, atingeți săgeata galbenă stânga sau dreapta: tractorul întoarce pe loc, deci uitați-vă întâi în jur. Dacă nu sunt săgeți, porniți {app:U-Turn} în {app:Screen & Alerts}, la {app:Buttons & Sounds}."
+ },
+ "recorded-path": {
+  "ask": [
+   "Înregistrez drumul și îl merg iar",
+   "Repet același traseu",
+   "Înregistrez un drum",
+   "Îl învăț o rută și o reia",
+   "Același drum la siloz de fiecare dată",
+   "Redau cum am condus",
+   "Salvez drumul pe care l-am făcut prin livadă",
+   "Memorează cursa asta",
+   "Mergi fix pe unde am mai fost"
+  ],
+  "answer": "Cu câmpul deschis: {app:Field Tools}, {app:Recorded Path}, mergeți cât înregistrează, apoi salvați. Mai târziu alegeți-l la {app:Playback}, porniți-l și porniți direcția automată. Tractorul virează singur pe drum: fiți atenți."
+ },
+ "obstacle": {
+  "ask": [
+   "E un stâlp în câmp",
+   "Desenez o insulă în câmp",
+   "Secțiunile închise în jurul unei bălți",
+   "Stâlp de curent în mijloc",
+   "E un pâlc de copaci în parcelă",
+   "Scot o gaură din câmp",
+   "O fântână pe care trebuie s-o ocolesc",
+   "Limită interioară",
+   "Să nu stropească peste mlaștina din mijloc"
+  ],
+  "answer": "Cu limita făcută, deschideți {app:Field Tools} în stânga hărții, apoi {app:Boundary}. Dați o tură în jurul obstacolului sau desenați-l. Secțiunile se închid în el. De ocolit îl ocoliți voi."
+ },
+ "pivot-field": {
+  "ask": [
+   "Ghidare în cerc",
+   "Câmp cu pivot de irigat",
+   "Linii în jurul centrului unui cerc",
+   "Câmp rotund cu aspersor",
+   "Trasee circulare",
+   "Irigăm cu pivot",
+   "Merg de jur împrejurul unui punct",
+   "Cercuri în loc de rânduri drepte",
+   "Brațul de irigat lasă șleauri, urmează-le"
+  ],
+  "answer": "Atingeți butonul AB de jos de pe hartă, apoi {app:Quick AB Line}. La {app:Water Pivot} parcurgeți o parte din cerc sau scrieți poziția centrului."
+ },
+ "easy-drive": {
+  "ask": [
+   "Merg drept fără să fac un câmp",
+   "Ghidare rapidă doar pentru azi",
+   "Pornesc imediat, fără să salvez",
+   "Vreau doar o linie, nimic altceva",
+   "Ajut un vecin, n-are rost să salvez nimic",
+   "Sar peste toate setările și pornesc",
+   "Doar o bară de ghidaj pentru o jumătate de oră",
+   "Treabă trecătoare, fără nume",
+   "Mod simplu, scriu lățimea și plecăm"
+  ],
+  "answer": "Întâi închideți câmpul deschis. În stânga hărții deschideți {app:Field Operations}, apoi {app:Easy Drive}. Scrieți lățimea de lucru și porniți. La închidere nu se păstrează nimic."
+ },
+ "line-from-edge": {
+  "ask": [
+   "Linie pe lângă marginea câmpului",
+   "Fac linia AB din limită",
+   "Paralel cu latura cea mai lungă",
+   "Rândurile în lungul gardului viu",
+   "Folosesc hotarul ca ghidare",
+   "Iau direcția de la latura parcelei",
+   "Traseu lângă gard, făcut din contur",
+   "Linie de ghidare pentru fiecare latură",
+   "Urmez forma perimetrului"
+  ],
+  "answer": "Atingeți butonul AB de jos de pe hartă, apoi {app:Quick AB Line}. La {app:From Field Boundary} face linie din latura cea mai lungă, din toate laturile sau o curbă pe limită."
+ },
+ "clear-coverage": {
+  "ask": [
+   "Șterg zona vopsită",
+   "Încep câmpul din nou de la zero",
+   "Șterg suprafața lucrată",
+   "Iau verdele de pe hartă",
+   "Arată totul ca făcut, dar vreau să fac iar",
+   "A doua stropire, harta trebuie goală",
+   "Resetez zona lucrată",
+   "Scot vopseaua de pe câmp",
+   "Uită pe unde am mers aici"
+  ],
+  "answer": "În stânga hărții deschideți {app:Field Tools}, apoi {app:Delete Applied Area}. Nu se mai poate reface. Dacă lucrați din nou, mai bine începeți o lucrare nouă: cea veche rămâne."
+ },
+ "overlap": {
+  "ask": [
+   "Setez suprapunerea",
+   "Trecerile să se suprapună zece centimetri",
+   "Las intenționat gol între treceri",
+   "Vreau să calce puțin una peste alta",
+   "Intru cinci centimetri în trecerea de dinainte",
+   "Rezervă ca să nu rămână nimic",
+   "Rândurile puțin mai strânse",
+   "Cât calc peste fâșia vecină?",
+   "Distanță mai mică decât lățimea utilajului"
+  ],
+  "answer": "În stânga hărții deschideți {app:Vehicle & Tool}, {app:Configure Tool…}, pagina {app:Tool}, acolo {app:Offset}. La {app:Overlap / gap} scrieți cât și dacă e suprapunere sau gol."
+ },
+ "section-timing": {
+  "ask": [
+   "Secțiunile comută prea târziu",
+   "Deschide duzele prea devreme",
+   "Fâșie nelucrată la capăt",
+   "Rampa se închide abia după ce trec de margine",
+   "Sămânța începe la un metru după linie",
+   "Întârzierea supapelor",
+   "Setez anticiparea",
+   "Deschide când sunt deja în cultură",
+   "Timpii de pornire și oprire la semănătoare"
+  ],
+  "answer": "În stânga hărții: {app:Vehicle & Tool}, {app:Configure Tool…}, pagina {app:Tool}, acolo {app:Timing}. {app:Look ahead on (s)} mai mare deschide mai devreme, {app:Look ahead off (s)} mai mare închide mai devreme."
+ },
+ "section-setup": {
+  "ask": [
+   "Câte secțiuni are erbicidatorul?",
+   "Pun lățimea fiecărei secțiuni",
+   "Împart rampa în secțiuni",
+   "Rampa mea are șapte bucăți de trei metri",
+   "Numărul de secțiuni",
+   "Împart erbicidatorul",
+   "Cele de la capete sunt mai înguste ca la mijloc",
+   "Semănătoare pe opt rânduri, fiecare rând separat",
+   "Cum adaug mai multe secțiuni?"
+  ],
+  "answer": "În stânga hărții deschideți {app:Vehicle & Tool}, {app:Configure Tool…}, pagina {app:Tool}, acolo {app:Sections}. Scrieți câte sunt și lățimea fiecăreia. Totalul e lățimea de lucru."
+ },
+ "one-section": {
+  "ask": [
+   "Închid o secțiune cu mâna",
+   "Închid doar partea stângă a rampei",
+   "Secțiuni manual",
+   "Opresc ultimul grup de duze pe lângă șanț",
+   "Las aripa dreaptă oprită",
+   "Vreau să pornesc și să opresc bucăți din atingere",
+   "Mod manual pentru rampă",
+   "Opresc jumătate din erbicidator",
+   "O bucată trebuie să stea închisă"
+  ],
+  "answer": "Atingeți butonul secțiunii din rândul de jos al hărții: trece prin oprit, automat și pornit. {app:Manual sections}, din dreapta, le comută pe toate manual."
+ },
+ "area-done": {
+  "ask": [
+   "Câte hectare am făcut?",
+   "Cât a mai rămas din câmp?",
+   "Când termin?",
+   "Ce suprafață am până acum?",
+   "Cât mai e de făcut?",
+   "Timpul rămas pe câmpul ăsta",
+   "Merită să mă apuc de rest azi?",
+   "Cât la sută e gata",
+   "Arată suprafața lucrată"
+  ],
+  "answer": "Atingeți rândul cu cifre de sus de pe hartă: acolo sunt suprafața lucrată și rămasă, suprapunerea și timpul rămas. Pentru zile trecute e pagina {os:m-worklog}."
+ },
+ "hydraulic": {
+  "ask": [
+   "Ridic utilajul la capăt de câmp",
+   "Ridicare hidraulică automată",
+   "Utilajul nu se ridică singur",
+   "Să ridice singur plugul la capăt de rând",
+   "Tirantul în trei puncte sus-jos automat",
+   "Să-l lase jos când reintru",
+   "Hidraulica nu reacționează",
+   "Să ridice cultivatorul înainte de întoarcere",
+   "Setez timpii de ridicare"
+  ],
+  "answer": "Trebuie modulul utilajului și capăt de câmp pornit. Ridicarea e în {app:Vehicle & Tool}, {app:Configure Tool…}, pagina {app:Machine}, cu timpii ei. Apoi utilajul se mișcă singur din mers: încercați fără nimeni aproape."
+ },
+ "isobus": {
+  "ask": [
+   "Leg un utilaj ISOBUS",
+   "Task controller pe ISOBUS",
+   "Utilajul nu se vede pe magistrala CAN",
+   "Comand erbicidatorul prin mufa verde rotundă",
+   "Balotiera are ISOBUS, merge aici?",
+   "Conectez adaptorul CAN",
+   "Terminal universal, TC, secțiuni prin CAN",
+   "Mașina de împrăștiat e băgată, dar nu apare",
+   "Pornesc ISOBUS"
+  ],
+  "answer": "Băgați adaptorul CAN. Apoi în stânga hărții deschideți {app:Network IO}, {app:ISOBUS}, alegeți adaptorul și apăsați start. Pagina {os:m-test} arată dacă s-a găsit adaptorul și dacă răspunde cineva."
+ },
+ "hard-edge": {
+  "ask": [
+   "Utilajul trece peste gard când întorc",
+   "Țin utilajul în interiorul câmpului",
+   "E șanț la margine",
+   "Rampa lovește pomii când întoarce",
+   "Semănătoarea să nu iasă peste hotar",
+   "E un zid, să nu dau cu spatele utilajului",
+   "Coada intră în cultura vecinului",
+   "Limită dură",
+   "Nimic să nu treacă de margine"
+  ],
+  "answer": "În stânga hărții deschideți {app:Field Tools}, {app:Boundary}, și marcați limita ca dură: atunci utilajul rămâne înăuntru la întoarcere. Cu un utilaj lat vor fi mai puține întoarceri automate."
+ },
+ "aerial": {
+  "ask": [
+   "Arată poza din satelit",
+   "Nu am imagine aeriană pe hartă",
+   "Fotografie de sus sub câmp",
+   "Aș vrea să văd pomii și drumurile ca pe Google Maps",
+   "Poză de fundal",
+   "Poze Bing sub linii",
+   "Harta e doar un caroiaj, arată pământul adevărat",
+   "Pornesc imaginile",
+   "Ortofotoplan al parcelei"
+  ],
+  "answer": "Atingeți ecranul desenat din stânga hărții, apoi {app:Screen & Alerts}, și porniți {app:Aerial Imagery}. Prima dată cere internet și un câmp cu limită. Apoi rămâne salvată pe aparat."
+ },
+ "new-field": {
+  "ask": [
+   "Fac un câmp nou",
+   "Încep un câmp prima dată",
+   "Creez un câmp aici",
+   "Am luat pământ în arendă, îl trec în program",
+   "Adaug o parcelă",
+   "Terenul ăsta nu e încă în listă",
+   "Prima oară aici, cum încep?",
+   "Dau nume la locul ăsta și pornesc",
+   "Înregistrez altă parcelă"
+  ],
+  "answer": "Stați pe câmp. În stânga hărții deschideți {app:Field Operations}, apoi {app:New Field}, și scrieți un nume. După aceea înregistrați limita și faceți o linie."
+ },
+ "open-field": {
+  "ask": [
+   "Deschid un câmp",
+   "Încep lucrul pe un câmp salvat",
+   "Unde sunt câmpurile mele?",
+   "Încarc parcela mare de lângă râu",
+   "Aleg un câmp din listă",
+   "M-am întors pe un teren măsurat înainte",
+   "Pornesc o lucrare",
+   "Arată lista parcelelor",
+   "Pe care câmp sunt? Deschide-l"
+  ],
+  "answer": "În stânga hărții deschideți {app:Field Operations}, apoi {app:Fields}. Atingeți câmpul și apăsați {app:Start a job on this field}: așa se păstrează ce lucrați."
+ },
+ "go-on": {
+  "ask": [
+   "Continui de unde am rămas ieri",
+   "Reiau ultima lucrare",
+   "Merg mai departe pe același câmp",
+   "Iau de unde am lăsat aseară",
+   "A plouat, acum vreau să termin restul",
+   "Reluare",
+   "Adu lucrarea lăsată la jumătate",
+   "Aceeași lucrare ca înainte de prânz",
+   "Încarc ce am lucrat ieri"
+  ],
+  "answer": "În stânga hărții deschideți {app:Field Operations}, apoi {app:Resume Last Job}. O lucrare mai veche e la {app:Jobs}: atingeți-o și continuă."
+ },
+ "close-field": {
+  "ask": [
+   "Închid câmpul",
+   "Am terminat câmpul",
+   "Salvez lucrarea",
+   "Gata aici, merg la următorul",
+   "Ies din câmpul ăsta",
+   "A păstrat ce am lucrat?",
+   "Închei lucrarea",
+   "Cum ies ca lumea din parcelă",
+   "Cum termin treaba pe câmp?"
+  ],
+  "answer": "În stânga hărții deschideți {app:Field Operations} și apăsați {app:Close}. Lucrul se salvează singur din mers. Dacă întreabă de suprafață nesalvată, alegeți {app:Save to Job}."
+ },
+ "delete-field": {
+  "ask": [
+   "Șterg un câmp",
+   "Scot câmpurile vechi",
+   "Prea multe câmpuri în listă",
+   "Nu mai lucrez pământul ăla, scoate-l",
+   "Curăț lista de parcele",
+   "Scap de câmpul de probă",
+   "Șterg o parcelă",
+   "Arunc câmpurile de sezonul trecut",
+   "Elimin un câmp din terminal"
+  ],
+  "answer": "Pe pagina {os:m-fields} bifați câmpurile și apăsați {os:fi-del}. Dacă e deschis, închideți-l întâi. La {os:fi-kept} îl mai puteți aduce înapoi o vreme."
+ },
+ "kml": {
+  "ask": [
+   "Încarc un fișier KML",
+   "Fac un câmp din Google Earth",
+   "Câmp dintr-un fișier ISO-XML",
+   "Am desenat parcela pe calculator, cum o bag?",
+   "Biroul fermei mi-a dat forma terenului într-un fișier",
+   "Import din harta de subvenții",
+   "Fac dintr-un KML un câmp",
+   "Import ISOXML din programul de fermă",
+   "Dosarul TASKDATA"
+  ],
+  "answer": "Copiați fișierul pe un stick și băgați-l. Pe pagina {os:m-fields} alegeți {os:fi-stick} și copiați-l. Apoi în stânga hărții: {app:Field Operations}, {app:From KML} sau {app:From ISO-XML}."
+ },
+ "fields-to-stick": {
+  "ask": [
+   "Copiez câmpurile pe un stick",
+   "Duc câmpurile pe calculatorul meu",
+   "Salvez doar câmpurile",
+   "Export parcelele",
+   "Îmi trebuie fișierele câmpurilor pe PC",
+   "Scot câmpurile din tableta asta",
+   "Pun câteva câmpuri pe stick",
+   "Dau prestatorului parcelele pe stick",
+   "Scrie câmpurile afară"
+  ],
+  "answer": "Băgați un stick. Pe pagina {os:m-fields} bifați câmpurile și apăsați {os:fi-out}. Așteptați până spune că puteți scoate stickul."
+ },
+ "send-field": {
+  "ask": [
+   "Trimit un câmp la alt tractor",
+   "Copiez un câmp fără stick",
+   "Iau un câmp de pe celălalt terminal",
+   "Dau parcela pe terminalul fratelui",
+   "Transfer între două terminale prin WiFi",
+   "Și celălalt șofer are nevoie de câmpul ăsta",
+   "Primesc o parcelă de pe a doua cutie",
+   "Partajez un câmp cu un cod",
+   "Trimit câmpul la tractorul de stropit"
+  ],
+  "answer": "Ambele calculatoare să fie în același WiFi. Pe cel care primește deschideți {os:m-fields} și apăsați {os:sh-get}: apare un cod. Pe celălalt bifați câmpul, apăsați {os:sh-send} și scrieți codul."
+ },
+ "agshare": {
+  "ask": [
+   "Urc un câmp pe AgShare",
+   "Descarc câmpuri de pe internet",
+   "Ce e AgShare?",
+   "Pun câmpul în cloud",
+   "Câmpuri online, unde mă loghez?",
+   "Introduc cheia AgShare",
+   "Împart câmpuri cu alți fermieri pe net",
+   "Iau o parcelă din cloud",
+   "Cheia API pentru site-ul de câmpuri"
+  ],
+  "answer": "AgShare e un loc pe internet pentru câmpuri. În versiunea asta a programului e oprit, deci nu are butoane. Mutați câmpurile pe altă mașină cu un stick sau prin WiFi: pagina {os:m-fields}."
+ },
+ "work-log": {
+  "ask": [
+   "Unde văd ce am lucrat în fiecare zi?",
+   "Orele și hectarele de săptămâna trecută",
+   "Fac un tabel Excel cu lucrările",
+   "Ce am făcut marți?",
+   "Jurnalul lucrărilor mele",
+   "Îmi trebuie o listă pentru factură",
+   "Evidență pentru control, când am stropit fiecare câmp?",
+   "Totalul pe lună",
+   "Export orele într-un tabel"
+  ],
+  "answer": "Pagina {os:m-worklog} arată pe zile: câmpul, mașina, orele și hectarele. Se scrie singur cât e deschisă o lucrare. {os:wl-save} face un tabel pentru Excel."
+ },
+ "auto-copy": {
+  "ask": [
+   "Să copieze singur câmpurile",
+   "Copie automată pe stick",
+   "Las un stick băgat pentru salvare",
+   "Mereu uit să salvez, fă tu",
+   "Copie din oră în oră pe stick",
+   "Țin un stick în aparat tot sezonul",
+   "Salvare programată a parcelelor",
+   "Se scrie singur pe stick?",
+   "Copii regulate fără să fac nimic"
+  ],
+  "answer": "Pe pagina {os:m-usb} porniți {os:us-auto}. Un stick lăsat băgat primește o copie nouă în fiecare oră. Nu-l scoateți cât clipește stickul mic din stânga."
+ },
+ "vehicle-setup": {
+  "ask": [
+   "Configurez un tractor nou",
+   "Introduc ampatamentul",
+   "Dimensiunile tractorului meu",
+   "Am luat tractor mai mare, unde îl trec?",
+   "Distanța dintre puntea față și spate",
+   "Ecartamentul roților",
+   "Adaug un vehicul",
+   "Tractor articulat sau combină, unde aleg?",
+   "Măsurile Fendtului meu"
+  ],
+  "answer": "În stânga hărții deschideți {app:Vehicle & Tool}, apoi {app:Configure Vehicle…}. Scrieți ampatamentul, ecartamentul și unde e antena. Măsurați, nu ghiciți: direcția se bazează pe ele."
+ },
+ "change-tool": {
+  "ask": [
+   "Trec pe alt utilaj salvat",
+   "Am agățat alt utilaj",
+   "Încarc setările erbicidatorului",
+   "Schimb între două tractoare",
+   "Azi stropesc, ieri am semănat, schimb profilul",
+   "Aleg grapa din listă",
+   "Am pus iar semănătoarea veche, adu-i valorile",
+   "Folosesc profilul celuilalt tractor",
+   "Încarc selectat",
+   "Tot crede că am cositoarea"
+  ],
+  "answer": "În stânga hărții deschideți {app:Vehicle & Tool}. Atingeți în liste tractorul și utilajul dorit, apoi apăsați {app:Load Selected}."
+ },
+ "tools-to-stick": {
+  "ask": [
+   "Copiez setările utilajelor pe stick",
+   "Duc setările tractorului pe alt terminal",
+   "Vehicule și unelte pe stick USB",
+   "Export profilurile mașinilor",
+   "Aceeași semănătoare pe două tractoare, cum îi mut valorile?",
+   "Pun valorile direcției pe stick",
+   "Import un profil de vehicul",
+   "Dau unui prieten fișierul uneltei",
+   "Car profilurile de la o cutie la alta"
+  ],
+  "answer": "Băgați un stick și deschideți {os:m-usb}: acolo e {os:vt-title}. După ce încărcați setările altui tractor, verificați măsurile și direcția înainte să porniți."
+ },
+ "tool-offset": {
+  "ask": [
+   "Utilajul nu e pe mijloc",
+   "Cositoarea e decalată la dreapta",
+   "Utilajul lucrează într-o parte",
+   "Tocătoarea iese în afară pe dreapta",
+   "Deplasat lateral în spatele tractorului",
+   "Cositoare laterală, cum îi spun?",
+   "Plugul stă descentrat",
+   "Cu jumătate de metru mai la stânga decât tractorul",
+   "Utilaj asimetric"
+  ],
+  "answer": "În stânga hărții deschideți {app:Vehicle & Tool}, {app:Configure Tool…}, pagina {app:Tool}, acolo {app:Offset}. Scrieți cât e mijlocul lui față de mijlocul tractorului și în ce parte."
+ },
+ "hitch": {
+  "ask": [
+   "Zona vopsită apare în spatele sau în fața utilajului",
+   "Configurare utilaj tractat",
+   "Lungimea proțapului",
+   "Culoarea apare prea în față",
+   "Purtat sau tractat, unde aleg?",
+   "Distanța de la cuplă la dinți",
+   "Suprafața desenată rămâne în urma semănătorii",
+   "Utilaj montat în față",
+   "Buncăr tras între tractor și semănătoare"
+  ],
+  "answer": "În {app:Vehicle & Tool}, {app:Configure Tool…} alegeți {app:Type}, apoi {app:Hitch}. Tractat: lungimea de la bolțul cuplei la roți, iar la {app:Pivot} de la roți la unde lucrează. Purtat: până unde lucrează."
+ },
+ "wifi-fails": {
+  "ask": [
+   "WiFi nu se conectează",
+   "Parolă WiFi greșită",
+   "Rețeaua mea nu e în listă",
+   "Tot zice că parola routerului e greșită",
+   "Nu-mi găsește routerul",
+   "Încearcă să intre și renunță",
+   "Netul fără fir tot cade",
+   "Hotspotul meu nu apare",
+   "Rețea cu nume ascuns"
+  ],
+  "answer": "Verificați parola: literele mici și mari contează. Apropiați-vă de router sau telefon și apăsați {os:wifi-scan}. O rețea care nu-și arată numele e la {os:wifi-other}."
+ },
+ "mobile": {
+  "ask": [
+   "Internet cu cartelă SIM",
+   "Internetul mobil nu merge",
+   "Introduc PIN-ul cartelei",
+   "Am pus o cartelă de date, nu se întâmplă nimic",
+   "Modem 4G",
+   "Stick LTE în tabletă",
+   "Abonament de date, unde pun APN-ul?",
+   "Net prin rețeaua de telefonie",
+   "Unde bag SIM-ul?"
+  ],
+  "answer": "Dacă aparatul are modem, există pagina {os:m-mobile}: porniți-l și scrieți PIN-ul cartelei dacă cere. Dacă pagina nu e în meniu, sistemul n-a găsit niciun modem."
+ },
+ "own-wifi": {
+  "ask": [
+   "Terminalul să-și facă WiFi-ul lui",
+   "Folosesc telefonul fără router",
+   "WiFi în câmp pentru tabletă",
+   "Fii tu hotspotul",
+   "Creez un punct de acces",
+   "N-am router în cabină, cum intră tableta?",
+   "Telefonul să se lege direct la cutia asta",
+   "Să emită terminalul o rețea fără fir",
+   "Pornește punctul de acces"
+  ],
+  "answer": "Pe pagina {os:m-wifi} porniți {os:hs-title}. Codurile QR de acolo bagă telefonul în rețea. În acest timp aparatul nu are internet prin WiFi."
+ },
+ "cable-address": {
+  "ask": [
+   "Ce adresă îi trebuie terminalului?",
+   "Setez adresa IP",
+   "Modulele sunt pe altă plajă de adrese",
+   "Ce e 192.168.5?",
+   "Subrețea greșită",
+   "Setări Ethernet",
+   "Potrivesc numărul de rețea al cutiei",
+   "Configurare LAN pentru plăci",
+   "IP fix pentru portul cu cablu"
+  ],
+  "answer": "Modulele folosesc de obicei 192.168.5.x, iar aparatul 192.168.5.10. Pe pagina {os:m-wired}, la {os:cc-title}, apăsați {os:cc-go}: spune dacă adresa se potrivește și se oferă s-o schimbe."
+ },
+ "loose-contact": {
+  "ask": [
+   "Un modul cade din când în când",
+   "Contact imperfect la cablu",
+   "Legătura vine și pleacă",
+   "La hopuri dispare cutia de direcție",
+   "Mișc mufa ca să găsesc defectul",
+   "Pierde placa o secundă și revine",
+   "Un conector prost pe undeva",
+   "Fir rupt, cum îl găsesc?",
+   "Defecțiune intermitentă la cablaj"
+  ],
+  "answer": "Pe pagina {os:m-wired} deschideți {os:cw-title}. Stați pe loc, apăsați {os:cw-go} și mișcați cablurile pe rând: unde se pierde contactul, rândul se face roșu și sună."
+ },
+ "volume": {
+  "ask": [
+   "Dau mai tare",
+   "Nu se aude nimic",
+   "Piuie prea tare",
+   "Nu aud alarma de la motor",
+   "Taie zgomotul ăla",
+   "Difuzorul tace",
+   "Oprește piuitul",
+   "Dau sunetul mai încet",
+   "Care avertizări fac zgomot?"
+  ],
+  "answer": "Atingeți ceasul din stânga jos: acolo e cursorul de volum. Pagina {os:m-test} cântă trei tonuri de probă. Ce alarme sună alegeți la ecranul desenat din stânga hărții: {app:Screen & Alerts}, {app:Buttons & Sounds}."
+ },
+ "size": {
+  "ask": [
+   "Totul e prea mic",
+   "Litere și butoane mai mari",
+   "Scrisul e prea mare",
+   "Îmi trebuie ochelarii ca să citesc",
+   "Am degete prea groase pentru butoanele astea",
+   "Măresc textul",
+   "Scara ecranului",
+   "Fontul e minuscul",
+   "Meniurile nu încap pe ecran, micșorează-le"
+  ],
+  "answer": "Pe pagina {os:m-screen} schimbați {os:scale}. Dacă imaginea nu iese bine, așteptați: fără răspuns revine singură."
+ },
+ "rotate": {
+  "ask": [
+   "Rotesc imaginea",
+   "Ecranul e cu susul în jos",
+   "Folosesc tableta în picioare",
+   "Portret în loc de vedere",
+   "Am montat tableta pe dos",
+   "Imaginea stă într-o rână",
+   "Întorc afișajul",
+   "Schimb orientarea",
+   "Totul stă în cap"
+  ],
+  "answer": "Pe pagina {os:m-screen} alegeți la {os:rotate}. Ecranul se stinge o clipă. Dacă imaginea nu iese bine, așteptați: revine singură."
+ },
+ "night": {
+  "ask": [
+   "Hartă întunecată noaptea",
+   "Schimb între zi și noapte",
+   "Harta mă orbește pe întuneric",
+   "Fundal negru după apusul soarelui",
+   "Lucrez târziu, harta albă îmi rupe ochii",
+   "Mod întunecat",
+   "Culori de zi, te rog",
+   "Schimbă tema la înserat",
+   "Temă de noapte"
+  ],
+  "answer": "Atingeți ecranul desenat din stânga hărții, apoi {app:Screen & Alerts}: {app:Day/Night Theme} schimbă pe loc, {app:Auto Day/Night} o face singur. Pentru luminozitate atingeți ceasul din stânga jos."
+ },
+ "clock": {
+  "ask": [
+   "Ceasul merge greșit",
+   "Pun ora",
+   "Data nu e bună",
+   "E cu o oră înainte",
+   "Cât arată ceasul la chestia asta?",
+   "N-a trecut la ora de vară",
+   "Crede că e anul trecut",
+   "Potrivesc orele și minutele",
+   "Ceasul rămâne în urmă"
+  ],
+  "answer": "Cu internet se potrivește singur; vedeți doar dacă fusul orar e bun pe pagina {os:m-region}. Fără internet folosiți acolo {os:ck-title}. Faceți asta stând pe loc."
+ },
+ "frozen": {
+  "ask": [
+   "Ecranul a înghețat",
+   "Programul se blochează",
+   "Ating și nu se întâmplă nimic",
+   "S-a înțepenit, imaginea nu se mișcă",
+   "Aplicația a crăpat",
+   "Nu mai răspunde",
+   "Ecranul stă pe loc în timp ce merg",
+   "Forțez repornirea, nu reacționează",
+   "Blocat de tot"
+  ],
+  "answer": "Țineți de volan. Un ecran înghețat repornește singur după o jumătate de minut, cu direcția automată oprită. Dacă nu, opriți, deschideți {os:m-power} și apăsați {os:pw-app}, sau țineți butonul de pornire până se stinge."
+ },
+ "power-gone": {
+  "ask": [
+   "Să se oprească atunci când iau contactul",
+   "Bateria e goală dimineața",
+   "Să se stingă singur",
+   "Când scot cheia să se culce",
+   "Stă aprins toată noaptea în șopron",
+   "Îmi golește bateria tractorului peste noapte",
+   "Oprire automată după parcare",
+   "Să se închidă la câteva minute după motor",
+   "Uit să-l sting"
+  ],
+  "answer": "Un aparat cu baterie se poate opri singur la câteva minute după ce se taie curentul: pagina {os:m-power}, {os:po-set}. Numără invers pe ecran și îl puteți opri."
+ },
+ "battery": {
+  "ask": [
+   "Păstrez bateria sănătoasă",
+   "Încarc doar până la 80 la sută",
+   "Bateria nu ține mult",
+   "Stă mereu în priză, îi strică?",
+   "Limitez încărcarea",
+   "Acumulatorul e uzat",
+   "Cât de bună mai e bateria?",
+   "Ține doar o jumătate de oră fără încărcător",
+   "Feresc bateria tabletei de supraîncărcare"
+  ],
+  "answer": "Pe pagina {os:m-power} porniți {os:bc-set}, dacă aparatul poate. Pagina {os:m-test} arată cât de bună mai e bateria."
+ },
+ "touch-test": {
+  "ask": [
+   "Atingerea nu merge într-un loc",
+   "Testez aparatul",
+   "Merge totul pe tableta asta?",
+   "Un colț al sticlei e mort",
+   "Verific hardware-ul",
+   "Abia am cumpărat tableta, e bună?",
+   "Nu-mi simte degetul acolo jos",
+   "Încerc difuzorul, butoanele și atingerea",
+   "Diagnostic al aparatului"
+  ],
+  "answer": "Pagina {os:m-test} probează atingerea, sunetul, butoanele, bateria și ce e conectat. La ecranul tactil vopsiți-l în verde cu degetul: ce rămâne închis nu răspunde."
+ },
+ "storage-full": {
+  "ask": [
+   "Memoria e plină",
+   "Nu mai e spațiu",
+   "Eliberez loc pe aparat",
+   "Disc plin",
+   "Nu mai am loc de câmpuri noi",
+   "Câți gigabytes sunt liberi?",
+   "Zice că are memorie puțină",
+   "Ce pot arunca ca să fac loc?",
+   "Se umple discul"
+  ],
+  "answer": "Copiați pe stick câmpurile care nu vă trebuie, apoi ștergeți-le pe pagina {os:m-fields}. Cât loc e liber scrie pe pagina {os:m-service}."
+ },
+ "too-hot": {
+  "ask": [
+   "Aparatul e foarte fierbinte",
+   "Merge greu în soare",
+   "Tableta se oprește de la căldură",
+   "Poți prăji un ou pe ea",
+   "Supraîncălzire",
+   "Se coace în spatele parbrizului",
+   "La prânz se mișcă greu",
+   "Ce temperatură are?",
+   "Vara se stinge singur în cabină"
+  ],
+  "answer": "Țineți-l ferit de soare și cu gurile de aer libere. Când e fierbinte merge greu și se poate opri. Temperatura scrie pe pagina {os:m-service}."
+ },
+ "go-back": {
+  "ask": [
+   "Revin la versiunea veche",
+   "Versiunea nouă e mai proastă",
+   "Anulez actualizarea",
+   "De la actualizare nu mai merge nimic",
+   "Îmi plăcea mai mult cea dinainte",
+   "Downgrade",
+   "Pun iar programul de săptămâna trecută",
+   "Dau înapoi",
+   "Actualizarea l-a stricat"
+  ],
+  "answer": "Pe pagina {os:m-update}, la {os:up-back}, alegeți {os:up-back-app} sau {os:up-back-system}. Câmpurile și setările rămân. Faceți-o stând pe loc."
+ },
+ "update-stick": {
+  "ask": [
+   "Actualizez fără internet",
+   "Instalez versiunea nouă de pe stick",
+   "Fișier de actualizare pe USB",
+   "N-am net în curte, cum fac upgrade?",
+   "Am descărcat fișierul acasă pe PC",
+   "Actualizare offline",
+   "Aduc programul pe stick",
+   "Upgrade de pe memory stick",
+   "Ce fișier pun pe stick pentru actualizare?"
+  ],
+  "answer": "Pe un calculator copiați pe stick fișierul de actualizare descărcat și băgați-l aici. Pe pagina {os:m-update} apăsați {os:up-usb}. Faceți-o în curte, nu înainte de lucru."
+ },
+ "pin": {
+  "ask": [
+   "Blochez setările cu PIN",
+   "Am uitat PIN-ul",
+   "Să nu mai umble altcineva",
+   "Angajatul tot umblă la setări",
+   "Parolă la meniuri",
+   "Blocare pentru copii",
+   "Nu mai știu codul",
+   "Țin străinii departe de configurare",
+   "Blochez schimbările șoferului"
+  ],
+  "answer": "Pe pagina {os:m-service} este {os:pi-set}. Setările tractorului și ale direcției nu sunt blocate de el. Un PIN uitat se scoate cu {os:in-repair} de pe stickul de instalare; câmpurile rămân."
+ },
+ "what-happened": {
+  "ask": [
+   "Ce n-a mers ieri?",
+   "De ce a repornit?",
+   "Arată defecțiunile din ultimele zile",
+   "Lista erorilor",
+   "S-a oprit în mijlocul lucrării, de ce?",
+   "Istoricul problemelor",
+   "A fost pană de curent?",
+   "Mă uit la alarmele de dinainte",
+   "A dat rateu alaltăieri, spune-mi"
+  ],
+  "answer": "Pe pagina {os:m-service} lista {os:fr-title} arată ultimele 14 zile: căderi de curent, un program care s-a oprit, GPS, corecție sau un modul care a tăcut."
+ },
+ "fault-data": {
+  "ask": [
+   "Salvez datele pentru cine mă ajută",
+   "Acum ceva nu merge",
+   "Fac un fișier despre defecțiune",
+   "Trimit un jurnal programatorului",
+   "Raportez un bug",
+   "Face figuri chiar acum, notează",
+   "Mecanicul vrea fișierele de jurnal",
+   "Strâng datele de diagnostic pe stick",
+   "Raportez o problemă"
+  ],
+  "answer": "Atingeți ceasul din stânga jos, apoi {os:rc-mark}: notează ora. Mai târziu, pe pagina {os:m-service}, la {os:rc-title}, salvați fișierul pe stick. Conține și locurile pe unde ați mers."
+ },
+ "map-3d": {
+  "ask": [
+   "Arată harta în 3D",
+   "Privesc câmpul de sus",
+   "Înclin harta",
+   "Vreau vedere ca din zbor",
+   "Hartă plată, te rog",
+   "Perspectivă ca la navigația din mașină",
+   "Să văd mai departe în față",
+   "Vedere 2D",
+   "Orizontul e prea jos"
+  ],
+  "answer": "Atingeți ecranul desenat din stânga hărții, apoi 3D. Săgețile de acolo înclină harta mai mult sau mai puțin, 2D aduce înapoi vederea de sus."
+ },
+ "zoom": {
+  "ask": [
+   "Măresc harta",
+   "Apropii și depărtez harta",
+   "Nordul să fie sus",
+   "Văd prea puțin din câmp, depărtează",
+   "Mai aproape de tractor",
+   "Harta se tot învârte cu mine, ține-o pe loc",
+   "Ciupesc cu două degete",
+   "Arată toată parcela deodată",
+   "Nordul sus sau direcția de mers sus"
+  ],
+  "answer": "Plus și minus din dreapta sus măresc și micșorează harta; merge și cu două degete. În dreapta jos, butonul din mijloc, cel cu o literă, schimbă vederea: H e sensul de mers în sus, N e nordul sus."
+ },
+ "units": {
+  "ask": [
+   "Trec pe mile și acri",
+   "Metric sau imperial",
+   "Arată metri și hectare",
+   "Arată picioare, vreau centimetri",
+   "Kilometri pe oră, nu mph",
+   "Inci",
+   "Noi numărăm în acri",
+   "Schimb sistemul de măsură",
+   "Unitate greșită la viteză"
+  ],
+  "answer": "Deschideți meniul din stânga sus al hărții, apoi {app:App Settings}. La {app:Units} alegeți {app:Metric} sau cealaltă."
+ },
+ "look": {
+  "ask": [
+   "Arată altfel decât AgOpenGPS",
+   "Schimb așezarea butoanelor",
+   "Pune butoanele unde erau",
+   "Eram obișnuit cu ecranul vechi",
+   "Unde mi-au dispărut butoanele?",
+   "Aspectul clasic",
+   "Nu găsesc nimic în așezarea asta",
+   "Fă-l ca programul de Windows",
+   "Trec pe designul AgOpenWeb"
+  ],
+  "answer": "Atingeți ecranul desenat din stânga hărții, apoi {app:Screen & Alerts}: la {app:Look} alegeți așezarea din AgOpenGPS sau din AgOpenWeb. Butoanele fac la fel în amândouă."
+ },
+ "first-steps": {
+  "ask": [
+   "Ce fac mai întâi?",
+   "Configurez terminalul pas cu pas",
+   "Sunt nou cu asta",
+   "Abia l-am despachetat, cum încep?",
+   "Ghid pentru începători",
+   "N-am folosit niciodată ghidare, ajută-mă",
+   "Du-mă prin toată instalarea",
+   "De unde o apuc cu cutia asta?",
+   "Primii pași"
+  ],
+  "answer": "Deschideți {os:m-ready} și apăsați {os:gu-again}. Vă duce prin limbă, WiFi, cablu și module, GPS și corecție și arată dacă fiecare merge."
+ },
+ "all-ready": {
+  "ask": [
+   "E totul gata de lucru?",
+   "Verific mașina înainte să pornesc",
+   "Ce lumină trebuie să fie verde?",
+   "Pot pleca la treabă?",
+   "Verificare rapidă de dimineață",
+   "GPS, RTK și plăcile sunt bune?",
+   "Starea la toate",
+   "Ce mai lipsește ca să pot porni?",
+   "Control înainte de start"
+  ],
+  "answer": "Deschideți {os:m-ready}: GPS, corecția, modulele, internetul și alimentarea sunt pe o pagină. Atingeți un rând care nu e verde și se deschide pagina care ajută."
+ },
+ "road": {
+  "ask": [
+   "Arată-mi drumul spre câmp",
+   "Navigație pe șosea",
+   "Mă duci la o adresă",
+   "Cum ajung la parcela din satul vecin?",
+   "Satnav",
+   "Du-mă acasă",
+   "Traseu până la fermă",
+   "Nu știu unde e terenul ăla, condu-mă",
+   "Indicații pas cu pas pe drum"
+  ],
+  "answer": "Întâi închideți câmpul. În stânga hărții deschideți {app:Field Operations}, apoi {app:Road navigation}: alegeți un câmp salvat, o adresă sau un punct pe hartă. Viteza, frânele și circulația rămân grija voastră."
+ },
+ "firmware": {
+  "ask": [
+   "Scriu firmware nou pe un modul",
+   "Actualizez placa de direcție",
+   "Flash pe Teensy",
+   "Reprogramez placa",
+   "Electronica cere cod mai nou",
+   "Pot încărca aici un fișier hex?",
+   "Upgrade la placa AiO",
+   "Încarc software în cutia de direcție",
+   "Ard Arduino-ul"
+  ],
+  "answer": "În stânga hărții: {app:Network IO}, {app:Module configurator}. {app:Write over the network} merge când modulul are deja un asemenea firmware; prin USB trebuie PC cu Windows. Stați pe loc, direcția automată oprită, și nu opriți modulul în timpul scrierii."
+ },
+ "white-map": {
+  "ask": [
+   "Harta e albă sau goală",
+   "Nu văd nicio hartă",
+   "Imaginea e neagră după pornire",
+   "Doar o pagină goală unde trebuia să fie câmpul",
+   "Grafica e stricată",
+   "Nu se desenează nimic",
+   "După boot rămâne negru",
+   "Se vede varză, dungi și pâlpâit",
+   "Grafică sigură"
+  ],
+  "answer": "Întâi reporniți aparatul. Când două porniri la rând dau greș, următoarea arată un meniu: alegeți grafica sigură, e mai lentă, dar desenează. Dacă doar harta rămâne albă, salvați {os:rc-title}, de pe pagina {os:m-service}, pentru cine vă ajută."
+ },
+ "what-can-you": {
+  "ask": [
+   "Ce știi să faci?",
+   "Ce pot să te întreb?",
+   "Cine ești?",
+   "Salut",
+   "Ajută-mă",
+   "Ești robot sau om?",
+   "La ce ești bun?",
+   "Dă-mi un exemplu de întrebare",
+   "Poți conduce tu sau doar vorbești?"
+  ],
+  "answer": "Cunosc terminalul ăsta: direcție, GPS, linii, câmpuri, rețele și setări. Explic și arăt unde să atingeți. Nu virez, nu comut și nu schimb niciodată nimic."
  }
 }

@@ -3,140 +3,1722 @@
   "ask": [
    "Neden direksiyonu çevirmiyor?",
    "Oto direksiyon devreye girmiyor",
-   "Otomatik direksiyon kendi kendine kapandı"
-  ]
+   "Otomatik direksiyon kendi kendine kapandı",
+   "Direksiyon düğmesine basıyorum, teker kıpırdamıyor",
+   "Otopilot bir türlü tutmuyor",
+   "Oto direksiyon ölü, direksiyonu elle tutuyorum",
+   "Direksiyonu niye devralmıyor?",
+   "Kendi kendine sürme ikide bir bırakıyor",
+   "Simidi almak istemiyor"
+  ],
+  "answer": "Makinenin şu anda ne ölçtüğüne bakıyorum."
  },
  "no-gps": {
   "ask": [
    "GPS yok",
-   "Konumu bulamıyor",
-   "GPS sinyali nerede?"
-  ]
+   "Konum bulamıyor",
+   "GPS sinyali nerede?",
+   "Nerede olduğumu bilmiyor",
+   "Hiç uydu çekmiyor",
+   "Alıcıya hiçbir şey gelmiyor",
+   "Fix yok diyor, traktör ortada yok",
+   "Gökyüzünü kaybettik, sinyal yok",
+   "GPS alıcısı bozuk mu?"
+  ],
+  "answer": "Anten gökyüzünü görüyor mu, kablosu takılı mı, bakın. {os:m-wired} sayfasındaki {os:cc-title} hangi modüllerin duyulduğunu gösterir."
  },
  "no-ntrip": {
   "ask": [
-   "RTK düzeltmesi gelmiyor",
+   "RTK düzeltmesi yok",
    "NTRIP bağlanmıyor",
-   "Neden sadece float var da RTK fix yok?"
-  ]
+   "Neden RTK fix yok da sadece float var?",
+   "Düzeltme sinyali gelmiyor",
+   "Uzun süredir float'ta takılı",
+   "Baz istasyonundan düzeltme alamıyorum",
+   "Caster'a ulaşamıyor",
+   "Bu sabah RTK bir türlü gelmedi",
+   "NTRIP kırmızı, hiçbir şey gelmiyor"
+  ],
+  "answer": "Düzeltme için internet gerekir: önce {os:m-ready} sayfasına bakın. Sonra haritanın solunda {app:Network IO} açın ve {app:NTRIP} öğesine dokunun: oradaki başlık neyin yanlış olduğunu söyler."
  },
  "modules": {
   "ask": [
    "Bir modül cevap vermiyor",
-   "Modüller yeşil yanmıyor",
-   "Direksiyon modülü bağlı değil"
-  ]
+   "Modüller yeşil değil",
+   "Direksiyon modülü bağlı değil",
+   "Direksiyon kutusu tabletle konuşmuyor",
+   "Kabindeki kart ölü",
+   "Elektroniği görmüyor",
+   "Makine kartı kırmızı yanıyor",
+   "Kontrol ünitesinden ses yok",
+   "Teensy bulunamıyor"
+  ],
+  "answer": "Modülün elektrik ve ağ kablosuna bakın. {os:m-wired} sayfasında, {os:cc-title} altında {os:cc-go} düğmesine basın: kabloda kimin olduğunu gösterir, yanlış adresi düzeltmeyi de önerir."
  },
  "old-fields": {
   "ask": [
    "Eski tarlalarımı nasıl yüklerim?",
-   "USB bellekten tarlaları kopyala",
-   "AgOpenGPS'teki tarlalarımı buraya getir"
-  ]
+   "Tarlaları USB bellekten kopyala",
+   "AgOpenGPS'teki tarlalarımı buraya getir",
+   "Geçen senenin tarlaları flaşta, içeri al",
+   "Önceki tarlalarımı içe aktar",
+   "Eski tabletteki tarlaları buna taşı",
+   "Bütün parsellerim bellekte, nasıl okuturum?",
+   "Windows programının Fields klasörünü okuyor mu?",
+   "Her tarlayı baştan ölçmek istemiyorum, bende var"
+  ],
+  "answer": "Fields klasörünün olduğu belleği takın. {os:m-fields} sayfasında {os:fi-stick} seçin, tarlaları işaretleyin ve {os:fi-in} düğmesine basın."
  },
  "wifi": {
   "ask": [
    "WiFi'ye nasıl bağlanırım?",
    "İnternet yok",
-   "Telefonumun hotspot'unu kullan"
-  ]
+   "Telefonumun internetini kullan",
+   "Bunu evdeki ağa bağla",
+   "Kablosuz ağa katıl",
+   "Nasıl internete çıkarım?",
+   "Kutuyu çiftliğin modemine bağla",
+   "WiFi şifresini nereye yazıyorum?",
+   "Cep telefonundan internet paylaş"
+  ],
+  "answer": "{os:m-wifi} sayfasında ağınıza dokunun ve şifresini yazın. Telefonun paylaştığı internet de aynı şekilde olur."
  },
  "line": {
   "ask": [
-   "AB çizgisi nasıl yapılır?",
+   "AB çizgisi nasıl yaparım?",
    "Yeni kılavuz çizgisi",
-   "A noktasını ve B noktasını koy"
-  ]
+   "A ve B noktasını koy",
+   "Düz sürmek için bir çizgi lazım",
+   "Yeni bir iz çek",
+   "A B düğmesi nerede?",
+   "İlk geçişi nasıl düz başlatırım?",
+   "Bu tarlaya rota oluştur",
+   "Buradan karşı uca bir hat çiz"
+  ],
+  "answer": "Önce bir tarla açın. Sonra alttaki AB düğmesine dokunun ve {app:Quick AB Line} seçin: A'dan B'ye sürün ya da durduğunuz yönü alın."
  },
  "boundary": {
   "ask": [
-   "Tarla sınırını nasıl kaydederim?",
-   "Tarlanın kenarından bir tur atmak",
-   "Sınırı KML dosyasından yükle"
-  ]
+   "Tarla sınırı nasıl kaydedilir?",
+   "Tarlanın kenarından dolaşıp kaydet",
+   "KML dosyasından sınır yükle",
+   "Arazimin çevresini ölç",
+   "Parselin kenarını işaretle",
+   "Tarlayı etrafında dönerek ölçmek istiyorum",
+   "Çevre çizgisini çizmek istiyorum",
+   "Tarlanın nerede bittiğini nasıl anlatırım?",
+   "Dış kenarı kaydet"
+  ],
+  "answer": "Tarla açıkken soldan {app:Field Tools} öğesine dokunup {app:Boundary} seçin. Etrafını sürebilir, haritada çizebilir ya da KML dosyası alabilirsiniz."
  },
  "sections": {
   "ask": [
    "Bölümler açılıp kapanmıyor",
    "Bölüm kontrolü çalışmıyor",
-   "Aynı yere iki kere ilaç atıyor"
-  ]
+   "Aynı yere iki kere ilaç atıyor",
+   "Geçtiğim yerde memeler kapanmıyor",
+   "Bum sürekli açık kalıyor",
+   "İşlenen yere çift doz gidiyor",
+   "Pülverizatör kendi kesmiyor",
+   "Mibzer bitmiş yere ekmeye devam ediyor",
+   "Otomatik kapatma hiçbir şey yapmıyor"
+  ],
+  "answer": "Haritanın sağ kenarına bakın: {app:Manual sections} değil, {app:Auto sections} açık olmalı. Makine modülü de duyulmalı: {os:m-ready} sayfasına bakın."
  },
  "u-turn": {
   "ask": [
    "Otomatik U dönüşü nasıl açılır?",
    "Tarla başında dönmüyor",
-   "Tarlanın sonunda kendi kendine dönsün"
-  ]
+   "Tarla sonunda kendi dönsün",
+   "Sıra sonunda kendiliğinden dönmesini istiyorum",
+   "Tarla başı dönüşünü aç",
+   "Dönüşü o yapsın",
+   "Traktör dönmeyip dümdüz gidiyor",
+   "Oto dönüş açık olsun",
+   "Kendi kendine sonraki sıraya girsin"
+  ],
+  "answer": "Dönüş için sınır ve seçili bir çizgi gerekir. Sonra oto direksiyon açıkken haritanın sağ kenarındaki {app:U-Turn} düğmesine dokunun."
  },
  "brightness": {
   "ask": [
    "Ekran çok karanlık",
    "Parlaklığı değiştir",
-   "Gece ekran gözümü alıyor"
-  ]
+   "Ekran gece çok parlak",
+   "Güneşte ekranı zor görüyorum",
+   "Arka ışığı kıs",
+   "Kabinde gözümü alıyor, kıs şunu",
+   "Ekranı aydınlat",
+   "Monitör çok soluk",
+   "Işık ayarının sürgüsü nerede?"
+  ],
+  "answer": "Sol alttaki saate dokunun: parlaklık sürgüsü orada. Gündüz ve gece kendiliğinden ayarlansın derseniz: {os:m-screen} sayfası."
  },
  "language": {
   "ask": [
    "Dili değiştir",
    "Başka dil nasıl ayarlanır?",
-   "Saat dilimi yanlış"
-  ]
+   "Saat dilimi yanlış",
+   "Menüler Macarca olsun istiyorum",
+   "Benimle İngilizce konuşuyor, anlamıyorum",
+   "Almancaya geç",
+   "Yazılar yabancı dilde",
+   "Başka ülkedeyiz, saat dilimini ayarla",
+   "Benim dilimi konuşabiliyor mu?"
+  ],
+  "answer": "{os:m-region} sayfasında dili ve saat dilimini seçersiniz. Yönlendirme programı da aynı dile geçer."
  },
  "update": {
   "ask": [
    "Programı nasıl güncellerim?",
    "Yeni sürüm var mı?",
-   "En yeni yazılımı kur"
-  ]
+   "En yeni yazılımı kur",
+   "Yazılımım eski mi kalmış?",
+   "Son sürümü al",
+   "Sistemi yükselt",
+   "Hangi sürümü kullanıyorum?",
+   "İndirilecek yeni iyileştirme var mı?",
+   "Kutuyu güncel hale getir"
+  ],
+  "answer": "{os:m-update} sayfasında {os:up-check} düğmesine basın. Bunu işten önce değil, akşam avluda yapın; önceki sürüm cihazda kalır."
  },
  "shut-down": {
   "ask": [
    "Cihazı nasıl kapatırım?",
    "Tableti kapat",
-   "Terminali yeniden başlat"
-  ]
+   "Terminali yeniden başlat",
+   "Şu aleti kapat",
+   "Akşam nasıl kapatacağım?",
+   "Reset at",
+   "Fişi direkt çeksem olur mu?",
+   "Kapatma tuşu nerede?",
+   "Bugünlük bitti, hepsini kapat"
+  ],
+  "answer": "{os:m-power} öğesini açın ya da cihazın güç tuşuna kısaca basın. Ani elektrik kesilmesi de sisteme zarar vermez."
  },
  "phone": {
   "ask": [
    "Haritayı telefonumda göster",
-   "Yönlendirmeyi ikinci bir tabletten izle",
-   "Terminale telefon bağla"
-  ]
+   "Yönlendirmeyi ikinci tabletten izle",
+   "Telefonu terminale bağla",
+   "Bu ekranı cepten görebilir miyim?",
+   "Ekranı iPad'e yansıt",
+   "QR kod nerede?",
+   "Traktörü akıllı telefondan takip et",
+   "Yönlendirmeyi başka cihazın tarayıcısında aç",
+   "Yolcu için ikinci ekran"
+  ],
+  "answer": "Sol alttaki saate dokunun, sonra {os:ph-title}: QR kodları telefonun kamerasıyla okutun. Kod yoksa oradan {os:share} seçeneğini açın, ama yalnız kendi WiFi'nizde."
  },
  "backup": {
   "ask": [
    "Her şeyi USB belleğe nasıl kaydederim?",
    "Yedek al",
-   "Ayarlarımı yeni cihaza taşı"
-  ]
+   "Ayarlarımı yeni cihaza götür",
+   "Bozulur diye her şeyin tam kopyasını istiyorum",
+   "Tüm sistemi kaydet",
+   "Verilerimi bellekten geri yükle",
+   "Tablet ölürse bilgilerim güvende mi?",
+   "Yeni terminale geçiyorum, hepsini nasıl taşırım?",
+   "Bütün ayarları arşivle"
+  ],
+  "answer": "Bir bellek takın ve {os:m-usb} sayfasını açın. Tam yedek tarlaları ve tüm ayarları alır, ama WiFi şifrelerini almaz."
  },
  "deleted": {
   "ask": [
-   "Yanlışlıkla bir tarlayı sildim",
+   "Yanlışlıkla tarla sildim",
    "Silinen tarlayı geri getir",
-   "Tarlam kayboldu"
-  ]
+   "Tarlam kaybolmuş",
+   "Eyvah, yanlış parseli sildim",
+   "Tarla silmeyi geri al",
+   "Listede bir tarlam eksik",
+   "Çöp kutusu var mı?",
+   "Tarlayı attım, kurtarılır mı?",
+   "Kayıp tarlayı kurtar"
+  ],
+  "answer": "{os:m-fields} sayfasında {os:fi-kept} öğesini açın, tarlayı seçin ve {os:fi-back} düğmesine basın."
  },
  "together": {
   "ask": [
-   "Bir tarlada iki traktör",
-   "Diğer makineyi haritamda görmek",
-   "Komşunun traktörüyle birlikte çalışmak"
-  ]
+   "Aynı tarlada iki traktör",
+   "Öbür makineyi haritamda göster",
+   "Komşunun traktörüyle beraber çalış",
+   "Oğlum aynı tarlada ekim yapıyor, nerede göster",
+   "Traktörler işlenen alanı paylaşsın",
+   "Birkaç makine aynı anda çalışıyor",
+   "İki sürücüyüz, birbirimizin üstünden geçmeyelim",
+   "Diğer traktöre bağlan",
+   "Arkadaşım nereyi ilaçlamış, göreyim"
+  ],
+  "answer": "İki cihazda da internet olmalı. {os:m-together} sayfasında {os:to-on} seçeneğini açın; biri kod gösterir, öbürü o kodu yazar. Bu yalnızca bir kez gerekir."
  },
  "remote": {
   "ask": [
-   "Uzaktan biri bana yardım edebilir mi?",
+   "Uzaktan biri yardım edebilir mi?",
    "Uzaktan yardım",
-   "Bir arkadaşım ekranıma baksın"
-  ]
+   "Bir arkadaş ekranıma baksın",
+   "Bayi bağlanıp bakabilir mi?",
+   "Ofisten biri ekranımı devralsın",
+   "TeamViewer gibi bir şey",
+   "Destek lazım, terminalime bağlanın",
+   "Ahbabım internetten düzeltsin",
+   "Ustaya tabletime erişim ver"
+  ],
+  "answer": "Önce makineyi durdurun. {os:m-service} sayfasında uzaktan yardımı açın: bir numara ve parola çıkar, bunları yardım edene söyleyin."
  },
  "tool-width": {
   "ask": [
    "Çalışma genişliğini ayarla",
-   "Başka bir ekipman taktım",
-   "Yeni ekipman nasıl tanıtılır?"
-  ]
+   "Yeni ekipmanı nasıl tanıtırım?",
+   "Kültivatörüm altı metre, nereye gireceğim?",
+   "Ekipman ekle",
+   "Yeni mibzer aldım, programa söyle",
+   "Sıra araları yanlış, makine bundan geniş",
+   "Ekim makinesinin ölçüsünü gir",
+   "Bugün arkada farklı tırmık var"
+  ],
+  "answer": "Haritanın solunda {app:Vehicle & Tool}, sonra {app:Configure Tool…} öğesine dokunun. Genişliği ve bölümleri orada ayarlayın. Her ekipman kendi değerlerini tutar."
+ },
+ "weaves": {
+  "ask": [
+   "Çizgide yalpalıyor",
+   "Traktör sağa sola yılan gibi gidiyor",
+   "Oto direksiyon çok sinirli",
+   "Tarla boyunca zikzak çiziyor",
+   "Direksiyon sürekli titreyip sarsılıyor",
+   "Sallanıyor, sıralarım dalga gibi",
+   "Fazla düzeltiyor, ileri geri oynuyor",
+   "Direksiyon çok sert davranıyor",
+   "Sarhoş gibi bir o yana bir bu yana"
+  ],
+  "answer": "Soldaki {app:Auto Steer Configuration}, {app:Gain / PWM} sekmesinde {app:Proportional Gain} değerini azar azar küçültün. Ya da {app:Smart features} sekmesinde {app:Automatic tuning} açın: bunu siz çalışırken yapar."
+ },
+ "slow-steer": {
+  "ask": [
+   "Çizgiye çok yavaş dönüyor",
+   "Direksiyon zayıf ve geç kalıyor",
+   "Kayıp gidiyor, neredeyse hiç düzeltmiyor",
+   "Yola oturması bir ömür sürüyor",
+   "Direksiyon tembel",
+   "Çizgiden açılınca geç tepki veriyor",
+   "Çok yumuşak, biraz daha güç lazım",
+   "Yeterince sert toplamıyor",
+   "Ağır kanlı düzeltme"
+  ],
+  "answer": "Soldaki {app:Auto Steer Configuration}, {app:Gain / PWM} sekmesinde {app:Proportional Gain} değerini azar azar büyütün. Ya da {app:Smart features} sekmesinde {app:Automatic tuning} açın: bunu siz çalışırken yapar."
+ },
+ "beside-line": {
+  "ask": [
+   "Hep çizginin yanından gidiyor",
+   "Çizgiye hep aynı mesafede kalıyor",
+   "On santim yandan gidiyor",
+   "Her zaman aynı miktar kaçık",
+   "Çizgiye paralel ama üstünde değil",
+   "Düzgün sürüyor ama bir el kadar yanda",
+   "Sürekli izin on santim solunda",
+   "Bir türlü çizginin üstüne oturmuyor",
+   "Sürerken tek tarafa sabit sapma"
+  ],
+  "answer": "Çoğunlukla yatışın ya da direksiyon sensörünün sıfırı yanlıştır. Yatış: {app:Tools}, {app:Roll Correction}. Sensör, tekerler düzken: {app:Auto Steer Configuration}, {app:Steering Sensor}, {app:Zero WAS}."
+ },
+ "auto-tune": {
+  "ask": [
+   "Direksiyonu kendi ayarlasın",
+   "Direksiyonun otomatik ince ayarı",
+   "Traktörümü sürmeyi kendi öğrenebilir mi?",
+   "Kazancı kendisi ayarlayabilir mi?",
+   "Bu rakamlardan anlamıyorum, o bulsun",
+   "Kendi kendine öğrenen direksiyon",
+   "Traktörüm için en iyi değerleri bul",
+   "Autotune",
+   "Sürdükçe daha iyi olsun"
+  ],
+  "answer": "Soldaki {app:Auto Steer Configuration} içinde {app:Smart features} sekmesini açıp {app:Automatic tuning} seçeneğini açın. Siz çalışırken küçük adımlarla öğrenir, kötü süren ayarı geri alır."
+ },
+ "steer-wizard": {
+  "ask": [
+   "Oto direksiyonu ilk kez kur",
+   "Direksiyon sihirbazı",
+   "Direksiyonu kalibre et",
+   "Direksiyon kitini yeni taktım, şimdi ne olacak?",
+   "Direksiyon kalibrasyonunda bana yol göster",
+   "Otopilotu sıfırdan kurdum",
+   "Direksiyonu adım adım devreye al",
+   "Tam sağ tam sol açısını nasıl öğretirim?",
+   "İlk direksiyon ayarı"
+  ],
+  "answer": "Haritanın solunda {app:Tools}, sonra {app:Steer Wizard} açın. Ölçülerden direksiyon açı sensörüne kadar adım adım götürür. Bunu açık, boş bir arazide yapın."
+ },
+ "motor-test": {
+  "ask": [
+   "Direksiyon motoru dönüyor mu?",
+   "Direksiyon motorunu dene",
+   "Tekerleri ekrandan oynat",
+   "Direksiyondaki motor çalışıyor mu?",
+   "Deneme için sağa sola çevir",
+   "Serbest sürüş",
+   "Valfi dururken dene",
+   "Motor sesi yok, bir kontrol et",
+   "Oklarla direksiyonu oynatabilir miyim?"
+  ],
+  "answer": "Soldaki {app:Auto Steer Configuration} içinde {app:▶ Full} açın, {app:Free Drive} düğmesine basın: tekerler hemen döner! Durun, yanlarında kimse olmasın. Oklar çevirir. Bitirmek için {app:Free Drive} düğmesine yeniden basın; pencereyi kapatmak bitirmez."
+ },
+ "roll-zero": {
+  "ask": [
+   "Yatışı sıfırla",
+   "Traktör düz durduğu halde yatık sanıyor",
+   "Eğimde yana kaçıyor",
+   "Eğim değeri yanlış",
+   "Dümdüz betonda iki derece yatık gösteriyor",
+   "IMU'yu teraziye al",
+   "Eğim sensörünü kalibre et",
+   "Yamaçta olması gerekenden aşağıdan gidiyor",
+   "Yatış sensörünü sıfıra getir"
+  ],
+  "answer": "Haritanın solunda {app:Tools}, sonra {app:Roll Correction} açın. Düz zeminde {app:Zero Roll} düğmesine basın. {app:Zero by turning round} daha hassastır: aynı noktada iki yöne bakarak ölçersiniz."
+ },
+ "sensor-zero": {
+  "ask": [
+   "Direksiyon açı sensörünü sıfırla",
+   "Tekerler düz ama açı gösteriyor",
+   "WAS kaymış",
+   "Açı sensörü yanlış okuyor",
+   "Teker sensörünü ortala",
+   "Dümdüz giderken beş derece gösteriyor",
+   "WAS kalibrasyonu, orta konum",
+   "Akstaki potansiyometre yerinden oynamış",
+   "Düz gidiş budur diye tanıt"
+  ],
+  "answer": "Düz sürüp durun. {app:Auto Steer Configuration}, {app:Steering Sensor} sekmesinde {app:Zero WAS} düğmesine basın. {app:▶ Full} altındaki {app:Smart WAS} sıfırı siz çalışırken ölçer: orada başlatın, sonunda {app:Apply} düğmesine basın."
+ },
+ "steer-method": {
+  "ask": [
+   "Stanley ve Pure Pursuit nedir?",
+   "Hangi sürüş yöntemini seçeyim?",
+   "MPC nedir?",
+   "Stanley ile MPC farkı",
+   "En iyi direksiyon algoritması hangisi?",
+   "Hibrit yöntemi anlat",
+   "Pure Pursuit ne yapar?",
+   "Çizgiyi takip etme şeklini değiştir",
+   "Yöntem otomatikte kalsın mı?"
+  ],
+  "answer": "Bunlar çizgiyi takip etme yöntemleri. {app:Automatic} kendisi seçer. Soldaki {app:Auto Steer Configuration}, {app:Smart features} sekmesinde {app:Steering method} altındadır. Değiştirince önce yavaş sürün."
+ },
+ "steer-off": {
+  "ask": [
+   "Oto direksiyon nasıl kapatılır?",
+   "Direksiyonu durdur",
+   "Elle sürmek istiyorum",
+   "Direksiyonu bıraksın",
+   "Kontrolü ben alayım",
+   "Otopilotu devreden çıkar",
+   "Traktörün idaresini bana geri ver",
+   "Acil durumda otomatikten nasıl çıkarım?",
+   "Simidi serbest bırak"
+  ],
+  "answer": "Haritanın sağ kenarındaki {app:AutoSteer} düğmesine dokunun ya da direksiyondaki anahtarı kullanın. Sensör ayarlıysa direksiyonu çevirince de bırakır. İlk işten önce bunu deneyin."
+ },
+ "steer-reverse": {
+  "ask": [
+   "Geri giderken direksiyon tutsun",
+   "Geri viteste oto direksiyon",
+   "Geri gidince bırakıyor",
+   "Geri viteste yönlendirme",
+   "Geri geri giderken çizgiyi tutsun",
+   "Geriye takar takmaz devreden çıkıyor",
+   "Geri giderken de sürebiliyor mu?",
+   "Köşeye geri giriyorum, direksiyon duruyor",
+   "Geri manevrada otopilot"
+  ],
+  "answer": "Soldaki {app:Auto Steer Configuration} içinde {app:▶ Full} düğmesine basın, {app:Algorithm} sekmesini açıp {app:Steer in reverse} seçeneğini açın. Açık, boş arazide yavaşça deneyin."
+ },
+ "steer-speed": {
+  "ask": [
+   "Kaç hızdan sonra direksiyon çalışır?",
+   "Oto direksiyon için en yüksek hız",
+   "Hızlanınca kapanıyor",
+   "Çok ağır gidiyorum, devreye girmiyor",
+   "Otopilot için asgari hız",
+   "Yirmi kilometrede kesiliyor",
+   "Sürmesi için fazla yavaşım",
+   "Üst hız sınırını yükselt",
+   "Oto direksiyonla en fazla kaç yapabilirim?"
+  ],
+  "answer": "Soldaki {app:Auto Steer Configuration} içinde {app:▶ Full} düğmesine basıp {app:Speed Limits} açın: en düşük ve en yüksek hız orada. Bunların dışında bırakır. Üst sınırı işinizin gerektirdiğinden yüksek yapmayın."
+ },
+ "rtk-bridge": {
+  "ask": [
+   "Kısa RTK kaybını köprüle",
+   "RTK bir an gidince devam etsin",
+   "Ağaçların yanında RTK kayboluyor",
+   "Ağaç sırasının dibinde de sürsün",
+   "Düzeltme birkaç saniye kesilince devam etsin",
+   "Kısa sinyal kopmalarını atlatsın",
+   "Orman kenarında fix gidiyor",
+   "Sinyal göz kırpınca hassasiyet korunsun",
+   "Koruluk dibindeki ölü noktayı geçebilir mi?"
+  ],
+  "answer": "Soldaki {app:Auto Steer Configuration}, {app:Smart features} sekmesinde {app:RTK bridge} var: konumu kısa süre kendisi taşır. Süreyi ve hassasiyeti orada ayarlarsınız. Fabrikadan kapalı gelir."
+ },
+ "pass-gap": {
+  "ask": [
+   "İki geçiş arasında boşluk kalıyor",
+   "Genişlik doğru ama geçişler üst üste biniyor",
+   "Bir taraf öbüründen geniş",
+   "Sıralarımın arasında şeritler kalıyor",
+   "Gidişte ve dönüşte aralık farklı",
+   "Her ikinci ek yeri bozuk",
+   "Geçişlerim birbirini tutmuyor",
+   "Bir yanda dar, öbür yanda geniş",
+   "Komşu sıraların ek mesafesini ölç"
+  ],
+  "answer": "Soldaki {app:Tools} altında {app:Track gap wizard} kullanın. Aynı çizgiyi oto direksiyonla gidip dönersiniz ve işaretinize uzaklığı ölçersiniz. Sonra antenin yan ofsetini düzeltir."
+ },
+ "implement-line": {
+  "ask": [
+   "Çekilen ekipman virajı içten kesiyor",
+   "Ekipman çizgiyi takip etmiyor",
+   "Ekipman eğimde aşağı kayıyor",
+   "Römork virajın içine giriyor",
+   "Traktör iyi de arkadaki mibzer kaçıyor",
+   "Yamaçta ekim makinesi aşağı sürükleniyor",
+   "Çekilen makine izde kalsın",
+   "Pulluk sıradan çekiyor",
+   "Traktöre değil ekipmana göre sür"
+  ],
+  "answer": "Çekilir ekipman için: {app:Auto Steer Configuration}, {app:Smart features} sekmesi, {app:Trailed implement on the line} açın. Traktör ekipmanı çizgide tutacak şekilde sürer. Altında eğimde ne kadar kaydığını ayarlarsınız."
+ },
+ "learn-field": {
+  "ask": [
+   "Her seferinde aynı yerde kaçıyor",
+   "Tarlanın eğimini aklında tutsun",
+   "Tarlanın kötü yerlerini öğrensin",
+   "Yine aynı nokta, hep orada kayıyor",
+   "Toprağın nerede çektiğini artık bilmeli",
+   "Yumuşak yerleri ezberlesin",
+   "Bu arazide her geçişte daha iyi olsun",
+   "Bir çukur var, her turda orada sapıyor",
+   "Nerede hata yaptığını hatırlasın"
+  ],
+  "answer": "Soldaki {app:Auto Steer Configuration}, {app:Smart features} sekmesinde {app:Learn the field} açın. Traktörün çizgiden nerede kaçtığını hatırlar, sonraki geçişte zamanında karşı koyar. Yalnız RTK ile öğrenir."
+ },
+ "grey-buttons": {
+  "ask": [
+   "Düğmeler gri",
+   "Haritada hiçbir şeye basamıyorum",
+   "Bu ekran sadece izliyor",
+   "Menü soluk, dokunamıyorum",
+   "Kontrol başkasında",
+   "Buradan kumanda etmek istiyorum",
+   "Sadece izleme modu",
+   "Hiçbir simgeye dokundurmuyor",
+   "Komutayı öbür ekrandan al"
+  ],
+  "answer": "Kontrol başka ekranda: makineye yalnız biri komut verebilir. Haritanın üstündeki ilk işarete dokunup {app:Full access} seçin. Sonra kontrolün olduğu ekranda {app:Allow} öğesine dokunun."
+ },
+ "fix-kinds": {
+  "ask": [
+   "RTK fix ve float ne demek?",
+   "Konum ne kadar hassas?",
+   "Single ne demek?",
+   "Fixed, float, DGPS, bunlar ne?",
+   "Ekim için float yeter mi?",
+   "Kaç santim kaçığım?",
+   "Hassasiyet seviyelerini anlat",
+   "Fix ile float arasında ne fark var?",
+   "Şu anki hassasiyetim ne?"
+  ],
+  "answer": "RTK fix yaklaşık iki santim hassastır. Float henüz oturuyor: birkaç desimetre. Düzeltme yoksa bir metre ve üstü kaçar. Hangisinde olduğunuzu haritanın üstündeki işaret gösterir."
+ },
+ "ntrip-setup": {
+  "ask": [
+   "NTRIP bilgilerini gir",
+   "Düzeltme servisini kur",
+   "Caster ve mount point nereye yazılır?",
+   "RTK aboneliği aldım, nereye gireceğim?",
+   "Baz istasyonu ekle",
+   "NTRIP profili oluştur",
+   "Hangi mountpoint bana uygun?",
+   "Düzeltme için sunucu adresi ve port",
+   "Komşu baz bilgilerini verdi, nereye yazılır?"
+  ],
+  "answer": "Haritanın solunda {app:Network IO}, sonra {app:NTRIP} ve {app:NTRIP Profiles} açın. Servisinizin adresi, kullanıcı adı ve şifresiyle yeni profil yapın. {app:Find mount points} seçenekleri gösterir."
+ },
+ "ntrip-login": {
+  "ask": [
+   "NTRIP şifre yanlış diyor",
+   "Düzeltme servisi girişi reddediyor",
+   "Giriş reddedildi",
+   "Caster kullanıcı adını veya şifreyi kabul etmedi",
+   "401 yetkisiz",
+   "RTK hesabımı kabul etmiyor",
+   "Bağlantı noktası bilinmiyor diyor",
+   "Aboneliğim ödenmiş ama beni almıyor",
+   "Düzeltme girişimi kontrol et"
+  ],
+  "answer": "Kullanıcı adı, şifre ya da bağlantı noktası yanlış. Profilde düzeltin: haritanın solunda {app:Network IO}, {app:NTRIP}, {app:NTRIP Profiles}. {app:Test Connection} doğru olup olmadığını hemen söyler."
+ },
+ "ntrip-second": {
+  "ask": [
+   "İkinci bir düzeltme servisi",
+   "NTRIP servisim çökerse ne olur?",
+   "Düzeltme için yedek",
+   "Bu baz giderse başkasına geç",
+   "Yedek caster",
+   "İki RTK aboneliğim var, ikisi de olur mu?",
+   "Sağlayıcı kesildi, yedek istiyorum",
+   "Yedek baza geçiş yap",
+   "Birincisi ölürse öbürünü al"
+  ],
+  "answer": "{app:NTRIP Profiles} altındaki profilde ikinci bir servis girebilirsiniz. Elle ya da birincisi kesilince kendiliğinden geçilir. Geri dönüş ise yalnız siz isteyince olur."
+ },
+ "map-shifted": {
+  "ask": [
+   "Eski çizgiler kaymış",
+   "Harita birkaç santim kaçık",
+   "Sınır dünkü yerinde değil",
+   "Her şey geçen seneye göre biraz yana gitmiş",
+   "Dünkü izler bugün tutmuyor",
+   "İşlenen alan ve sınır yer değiştirmiş",
+   "Bütün tarla yana sıçramış",
+   "Kayma var, konumu düzeltmem lazım",
+   "Tarlayı gerçek kenara yeniden hizala"
+  ],
+  "answer": "Haritanın solunda {app:Field Tools}, sonra {app:Offset Fix} açın: her şeyi santim santim kaydırırsınız. Önce tarlayı yaparkenki düzeltme servisini kullanıp kullanmadığınıza bakın."
+ },
+ "wrong-heading": {
+  "ask": [
+   "Haritadaki traktör ters yöne bakıyor",
+   "Dururken ok dönüyor",
+   "Yön yanlış",
+   "Küçük traktör geriyi gösteriyor",
+   "Durunca haritada fırıl fırıl dönüyor",
+   "Geri gidiyorum sanıyor",
+   "Kuzey güney olmuş, yön tepetaklak",
+   "Pusula yönü oradan oraya zıplıyor",
+   "Düz gidiyorum, simge yana bakıyor"
+  ],
+  "answer": "Tek antenle yön ancak birkaç metre sürdükten sonra bilinir. İki antende yön ofsetine bakın: solda {app:Vehicle & Tool}, {app:Configure Vehicle…}, GPS sayfası."
+ },
+ "rtk-off-time": {
+  "ask": [
+   "RTK gidince oto direksiyon kapanıyor",
+   "RTK olmadan ne kadar süre sürer?",
+   "RTK gidince alarm çalsın",
+   "Fix yokken kaç saniye sonra bırakıyor",
+   "Fix yoksa direksiyon yok, değişir mi?",
+   "Fix düşünce beni uyar",
+   "Hassasiyet gidince otopilotu kes",
+   "Float'ta direksiyon çalışmasın",
+   "Düzeltme kaybolunca bip sesi"
+  ],
+  "answer": "Bu, soldaki {app:Vehicle & Tool}, {app:Configure Vehicle…}, GPS sayfasında: RTK yokken kaç saniye sonra oto direksiyonun kapanacağı ve alarm çalıp çalmayacağı."
+ },
+ "simulator": {
+  "ask": [
+   "Simülatörü kapat",
+   "Traktör haritada kendi kendine gidiyor",
+   "Traktörsüz alıştırma yap",
+   "Park halindeyim ama hareket ediyor",
+   "Demo modu",
+   "Mutfaktayım, denemek istiyorum",
+   "Programla evde oyna",
+   "Ekranda sahte traktör dolaşıyor",
+   "Sim'i aç"
+  ],
+  "answer": "Simülatör çubuğundaki {app:SIM} düğmesine dokunun: açar kapatır. Çubuk, haritanın sol üstündeki menüden {app:Simulator} ile gösterilir ve gizlenir. Açıkken harita gerçek traktörü göstermez."
+ },
+ "satellites": {
+  "ask": [
+   "Kaç uydu var?",
+   "GPS verilerini nereden görürüm?",
+   "Düzeltmenin yaşı",
+   "HDOP değerini göster",
+   "Görünen uydu sayısı",
+   "Düzeltme verisi ne kadar taze?",
+   "Alıcının çekim ayrıntıları",
+   "Alıcının sinyal kalitesi",
+   "Buranın rakımı ve koordinatları"
+  ],
+  "answer": "Haritanın üstündeki GPS işaretine dokunun: uydular, hassasiyet ve düzeltme yaşı orada. Yaş on saniyeyi epey geçiyorsa düzeltme gelmiyor demektir."
+ },
+ "antenna": {
+  "ask": [
+   "Antenin yerini ayarla",
+   "Anten yüksekliği",
+   "GPS antenini taşıdım",
+   "Tepedeki mantarın yeri değişti",
+   "Alıcı yerden ne kadar yüksekte?",
+   "Anten kabinin ortasında değil",
+   "Antenden arka aksa mesafe",
+   "Kubbeyi kaputa koydum",
+   "Anten ofsetini gir"
+  ],
+  "answer": "Haritanın solunda: {app:Vehicle & Tool}, {app:Configure Vehicle…}, {app:Antenna} sayfası. Yerden yüksekliği, arka akstan ve ortadan uzaklığı ölçün. Yanlış yükseklik eğimde hata yapar."
+ },
+ "curve": {
+  "ask": [
+   "Eğri bir çizgi kaydet",
+   "Kıvrım boyunca yönlendirme",
+   "Düz çizgi yerine eğri takip et",
+   "Tarlam muz gibi",
+   "Sıralar düz değil yamuk",
+   "Kıvrılan dere boyunca sür",
+   "Eğri izi kaydet",
+   "Yol kenarı düz değil, şeklini kopyalayayım",
+   "Eğri nasıl kaydedilir?"
+  ],
+  "answer": "Haritanın altındaki AB düğmesine dokunup {app:Quick AB Line}, orada {app:Curve} seçin. Kıvrımı başından sonuna sürün ve bitirin."
+ },
+ "choose-line": {
+  "ask": [
+   "Başka çizgi seç",
+   "Kayıtlı çizgiyi yine kullan",
+   "Hangi AB çizgisi aktif?",
+   "Burada üç çizgim var, ikincisini al",
+   "Listeden geçen senenin izini seç",
+   "Sıradaki çizgi lütfen",
+   "Yanlış çizgiyi takip ediyor",
+   "Kayıtlı hatlarım nerede?",
+   "Öbür yön için olan çizgiye geç"
+  ],
+  "answer": "Haritanın altındaki AB düğmesine dokunup çizgi listesini açın: istediğinize dokunun. Sağ kenardaki {app:Next track} sonrakine geçer."
+ },
+ "delete-line": {
+  "ask": [
+   "AB çizgisini sil",
+   "Kılavuz çizgisinin adını değiştir",
+   "Eski çizgileri kaldır",
+   "Çok fazla iz var, birkaçını at",
+   "Çizgiye isim ver",
+   "Bir kılavuz izini at",
+   "Bu eğriyi sil",
+   "Çizgi listesini toparla",
+   "Çizginin adı saçma, değiştir"
+  ],
+  "answer": "Haritanın altındaki AB düğmesine dokunup çizgi listesini açın. Çizgiyi seçin: adını orada değiştirir ya da silersiniz. Silinen çizgi geri gelmez."
+ },
+ "nudge": {
+  "ask": [
+   "Çizgiyi azıcık oynat",
+   "AB çizgisini yana kaydır",
+   "Çizgi traktörün altından geçsin",
+   "İzi beş santim sağa it",
+   "Çizgi eski teker izimin biraz yanında",
+   "Çizgiyi bana getir",
+   "Traktöre yapıştır",
+   "Oklarla izi düzelt",
+   "Bir el kadar kaydır"
+  ],
+  "answer": "Haritanın altındaki AB düğmesine dokunun: oradaki oklarla çizgiyi yana kaydırırsınız. {app:Snap line to pivot} düğmesi çizgiyi traktörün durduğu yere getirir."
+ },
+ "auto-track": {
+  "ask": [
+   "En yakın çizgiyi kendi seçsin",
+   "Çizgileri otomatik değiştir",
+   "Durduğum çizgiyi bulsun",
+   "En yakın iz hangisiyse onu alsın",
+   "Her seferinde çizgi seçmek istemiyorum",
+   "Dönüp girince doğru ize atlasın",
+   "Otomatik iz",
+   "Hangi sırada olduğumu anlasın",
+   "İzlerim arasında akıllı geçiş"
+  ],
+  "answer": "Haritanın sağ kenarındaki {app:Auto track} düğmesine dokunun: en yakın çizgiyi kendi alır. Düğme yalnız iki ya da daha çok çizgi varken, biri seçili ve {app:Contour} kapalıyken görünür."
+ },
+ "contour": {
+  "ask": [
+   "İşlenen yerin kenarını takip et",
+   "Son geçişimin yanından sür",
+   "Kontur yönlendirme",
+   "Çizgi yok, işlenen yerin bitişiğinden git",
+   "Önceki turun şeklini kopyala",
+   "Sürülen kenara yanaş",
+   "Kendimi takip ederek dolana dolana çalış",
+   "Tarla yamuk yumuk, kendi izime göre gideyim",
+   "Ekilen şeridin yanında kal"
+  ],
+  "answer": "Haritanın sağ kenarındaki {app:Contour} düğmesine dokunun. AB çizgisi olmadan işlediğiniz yerin kenarını takip eder. Kenarı yamuk tarlalar için iyidir."
+ },
+ "headland": {
+  "ask": [
+   "Tarla başı oluştur",
+   "Tarla başı genişliğini ayarla",
+   "Uçlarda dönüş payı bırak",
+   "Dönüş alanını işaretle",
+   "Her uçta iki pülverizatör eni",
+   "Uç şeritlerini nereden yaparım?",
+   "24 metrelik dış tur istiyorum",
+   "Tarla başı yalnız kısa kenarlarda olsun",
+   "Döndüğüm bölgeyi tanımla"
+  ],
+  "answer": "Önce tarla sınırı gerekir. Haritanın solunda {app:Field Tools}, {app:Field Builder}, {app:Headland} sayfasını açıp tarla başı ekleyin: tarlanın tüm çevresine ya da yalnız uçlara."
+ },
+ "headland-sections": {
+  "ask": [
+   "Tarla başında bölümler kapalı olsun",
+   "Dönerken ilaç atıyor",
+   "Tarla başını en son işle",
+   "Uçlarda bumu kapat",
+   "Dönüş şeridine henüz ekme",
+   "Tarla başından çıkana kadar kapalı kalsın",
+   "Uç bölgede memeler açık kalıyor",
+   "Dış turları sona bırakacağım, ilaçlanmasın",
+   "Tarla başında bölümlere izin ver ya da verme"
+  ],
+  "answer": "Haritanın altındaki {app:Section control in headland} düğmesi bölümlerin orada çalışıp çalışmayacağını belirler. Tarla başının yapılmış ve açık olması gerekir."
+ },
+ "flag": {
+  "ask": [
+   "Haritada bir taşı işaretle",
+   "Bayrak koy",
+   "Tarladaki kötü yeri unutma",
+   "Burada büyük kaya var, not al",
+   "Buraya iğne koy",
+   "Islak yer, sonra yine bulayım",
+   "Devedikenlerini işaretle",
+   "İşaretçi bırak",
+   "Bu konumu nokta olarak kaydet"
+  ],
+  "answer": "Haritanın altındaki bayrağa dokunup {app:Place Flag Here}, başka bir nokta için {app:Place Flag on Map} seçin. {app:Flag List} hepsini gösterir, silme de oradadır."
+ },
+ "tramlines": {
+  "ask": [
+   "İlaç yolu yap",
+   "Pülverizatör için iz bırak",
+   "Ekerken teker yolu boş kalsın",
+   "Sonraki ilaçlama için şeritler",
+   "Lastikler için iki sırayı kapat",
+   "Her dördüncü geçişte ilaç yolu",
+   "Pülverizatör tekerleri nereden geçecek?",
+   "Buğdayda yolları planla",
+   "24 metre aralıklı tramline"
+  ],
+  "answer": "Önce bir çizgi gerekir. Haritanın solunda {app:Field Tools}, {app:Field Builder}, {app:Tram} sayfasını açın. Orada pülverizatör genişliğini ve kaç geçişte bir olacağını ayarlarsınız."
+ },
+ "no-turn": {
+  "ask": [
+   "U dönüşü yapmıyor",
+   "Dönüşe yer yok diyor",
+   "U dönüşü reddediliyor",
+   "Sıra sonunda yer yetmiyor diye şikayet ediyor",
+   "Burada dönüşü neden kabul etmiyor?",
+   "Dönüş oku kırmızı kalıyor",
+   "Bu uçta otomatik dönüş çizilmiyor",
+   "Tarlanın köşesinde dönmüyor",
+   "Dönüş imkansız, şimdi ne yapayım?"
+  ],
+  "answer": "Bu uçta sonraki geçişe ve dönüşe yer olmalı. {app:Vehicle & Tool}, {app:Configure Tool…}, {app:U-Turn} sayfasında yarıçapı ya da sınıra mesafeyi küçültmek yer açar. Hiçbiri sığmıyorsa elle dönün."
+ },
+ "turn-size": {
+  "ask": [
+   "Dönüşü genişlet",
+   "Dönüş yarıçapını ayarla",
+   "U dönüşü ekipmanıma dar geliyor",
+   "Dönerken çeki oku lastiğe vuruyor",
+   "Sıra sonunda daha büyük daire",
+   "Çok keskin dönüyor",
+   "Kenardan ne kadar uzakta dönmeye başlıyor?",
+   "Traktörüm o kadar dar dönemez",
+   "Daha yumuşak kavis lütfen"
+  ],
+  "answer": "Haritanın solunda {app:Vehicle & Tool}, {app:Configure Tool…}, {app:U-Turn} sayfasını açın. Yarıçap, sınıra mesafe ve dönüş sonrası düz mesafe oradadır."
+ },
+ "skip-rows": {
+  "ask": [
+   "Dönerken sıra atla",
+   "İkinci geçişe dön",
+   "Bir sırayı boş geç",
+   "Rahat dönmek için iki sıra atlasın",
+   "Komşu geçişin üstünden atla",
+   "Birer atlayıp sonra aralarını doldur",
+   "Atlama sayacı",
+   "Yan sıraya giremiyorum, bir ileriye geç",
+   "Almaşık geçişler"
+  ],
+  "answer": "Çizgi seçiliyken haritanın altındaki bir düğme kaç sıra atlanacağını ayarlar. Yanındaki düzeni değiştirir: düz, almaşık ya da işlenmişi atlayarak. Düz düzende atlanan sıralara geri dönülmez."
+ },
+ "turn-by-hand": {
+  "ask": [
+   "Şimdi sola dön",
+   "Tek tuşla U dönüşü",
+   "Dönüşü ben başlatayım",
+   "Burada sağa dönüver",
+   "Ne zaman döneceğine ben karar vereyim",
+   "Uca varmadan dön, ileride çamur var",
+   "Dönüş için sarı ok",
+   "Elle dönüş yaptır",
+   "Hemen geri dön"
+  ],
+  "answer": "Oto direksiyon açıkken haritadaki sarı sol ya da sağ oka dokunun: traktör hemen döner, önce etrafa bakın. Oklar yoksa {app:Screen & Alerts}, {app:Buttons & Sounds} altında {app:U-Turn} seçeneğini açın."
+ },
+ "recorded-path": {
+  "ask": [
+   "Yolumu kaydet, yine aynısını sür",
+   "Aynı güzergahı tekrarla",
+   "Yol kaydet",
+   "Rotayı öğret, sonra kendi oynatsın",
+   "Siloya her seferinde aynı yoldan git",
+   "Sürüşümü tekrar oynat",
+   "Bahçeden geçtiğim izi kaydet",
+   "Bu gidişi ezberle",
+   "Önceden gittiğim yerden aynen git"
+  ],
+  "answer": "Tarla açıkken: {app:Field Tools}, {app:Recorded Path}, kayıt sırasında sürün, sonra kaydedin. Sonra {app:Playback} altından seçip başlatın ve oto direksiyonu açın. Traktör yola kendi gider: yolu gözleyin."
+ },
+ "obstacle": {
+  "ask": [
+   "Tarlada direk var",
+   "Tarlanın içine ada çiz",
+   "Gölet çevresinde bölümler kapalı kalsın",
+   "Ortada elektrik direği",
+   "Parselin içinde ağaç kümesi var",
+   "Tarlanın içinden bir boşluk kes",
+   "Etrafından dolaşmam gereken kuyu",
+   "İç sınır",
+   "Ortadaki bataklığa ilaç atma"
+  ],
+  "answer": "Sınır varken soldan {app:Field Tools}, sonra {app:Boundary} açın. Engelin çevresini sürün ya da çizin. Bölümler içinde kapanır. Engelin etrafından direksiyonu siz çevirin."
+ },
+ "pivot-field": {
+  "ask": [
+   "Daire şeklinde yönlendirme",
+   "Pivot sulamalı tarla",
+   "Dairenin merkezi etrafında çizgiler",
+   "Fıskiyeli yuvarlak tarla",
+   "Dairesel izler",
+   "Pivotla suluyoruz",
+   "Bir merkez etrafında döne döne git",
+   "Düz sıra yerine halkalar",
+   "Sulama kolu teker izi bırakıyor, onları takip et"
+  ],
+  "answer": "Haritanın altındaki AB düğmesine, sonra {app:Quick AB Line} öğesine dokunun. {app:Water Pivot} altında dairenin bir parçasını sürün ya da merkezin konumunu yazın."
+ },
+ "easy-drive": {
+  "ask": [
+   "Tarla oluşturmadan düz sür",
+   "Bugünlük hızlı yönlendirme",
+   "Kaydetmeden hemen başla",
+   "Sadece bir çizgi olsun, başka bir şey istemem",
+   "Komşuya yardım ediyorum, kayda gerek yok",
+   "Ayarları geç, hemen başla",
+   "Yarım saatlik ışık çubuğu gibi kullan",
+   "İsimsiz geçici iş",
+   "Basit mod, genişliği yaz ve yürü"
+  ],
+  "answer": "Önce açık tarlayı kapatın. Haritanın solunda {app:Field Operations}, sonra {app:Easy Drive} açın. Çalışma genişliğini yazıp başlayın. Kapatınca hiçbir şey saklanmaz."
+ },
+ "line-from-edge": {
+  "ask": [
+   "Tarla kenarı boyunca çizgi",
+   "AB çizgisini sınırdan yap",
+   "En uzun kenara paralel",
+   "Sıralar uzun çit boyunca gitsin",
+   "Sınırı kılavuz olarak kullan",
+   "Yönü parselin kenarından al",
+   "Çite yakın iz, çevre hattından",
+   "Her kenar için kılavuz çizgisi",
+   "Çevrenin şeklini takip et"
+  ],
+  "answer": "Haritanın altındaki AB düğmesine, sonra {app:Quick AB Line} öğesine dokunun. {app:From Field Boundary} ile en uzun kenardan, tüm kenarlardan çizgi ya da sınır boyunca eğri yapılır."
+ },
+ "clear-coverage": {
+  "ask": [
+   "Boyalı alanı temizle",
+   "Tarlaya baştan başla",
+   "İşlenen alan kaydını sil",
+   "Yeşil rengi sil",
+   "Her yer bitmiş görünüyor ama yeniden yapacağım",
+   "İkinci ilaçlama, harita boş olsun",
+   "İşlenen alanı sıfırla",
+   "Tarladaki boyayı kaldır",
+   "Burada sürdüğümü unut"
+  ],
+  "answer": "Haritanın solunda {app:Field Tools}, sonra {app:Delete Applied Area} açın. Geri alınamaz. Yeni bir çalışma için yeni iş başlatmak daha iyidir: eskisi durur."
+ },
+ "overlap": {
+  "ask": [
+   "Bindirmeyi ayarla",
+   "Geçişler on santim üst üste binsin",
+   "Geçişler arasında bilerek boşluk bırak",
+   "Turlar biraz taşsın istiyorum",
+   "Son geçişin beş santim içine gir",
+   "Hiç yer kalmasın diye emniyet payı",
+   "Sıralar biraz daha sık olsun",
+   "Yan şeridin üstüne ne kadar bineyim?",
+   "Aralık makine eninden dar olsun"
+  ],
+  "answer": "Haritanın solunda {app:Vehicle & Tool}, {app:Configure Tool…}, {app:Tool} sayfası, orada {app:Offset} açın. {app:Overlap / gap} altına miktarı yazın, bindirme mi boşluk mu seçin."
+ },
+ "section-timing": {
+  "ask": [
+   "Bölümler geç açılıp kapanıyor",
+   "Memeleri erken açıyor",
+   "Tarla başında boş şerit kalıyor",
+   "Bum kenarı geçtikten sonra kapanıyor",
+   "Tohum çizginin bir metre gerisinde başlıyor",
+   "Valf gecikmesi",
+   "İleri bakışı ayarla",
+   "Ekine girdikten sonra açıyor",
+   "Mibzerin açma kapama süreleri"
+  ],
+  "answer": "Haritanın solunda {app:Vehicle & Tool}, {app:Configure Tool…}, {app:Tool} sayfası, orada {app:Timing}. Büyük {app:Look ahead on (s)} erken açar, büyük {app:Look ahead off (s)} erken kapatır."
+ },
+ "section-setup": {
+  "ask": [
+   "Pülverizatörümde kaç bölüm var?",
+   "Her bölümün genişliğini gir",
+   "Bumu bölümlere ayır",
+   "Bumum üçer metrelik yedi parça",
+   "Bölüm sayısı",
+   "Pülverizatörü parçalara böl",
+   "Dış parçalar ortadakilerden dar",
+   "Sekiz sıralı ekim makinesi, her sıra ayrı",
+   "Nasıl daha fazla bölüm eklerim?"
+  ],
+  "answer": "Haritanın solunda {app:Vehicle & Tool}, {app:Configure Tool…}, {app:Tool} sayfası, orada {app:Sections}. Kaç bölüm olduğunu ve her birinin enini yazın. Toplam, çalışma genişliğidir."
+ },
+ "one-section": {
+  "ask": [
+   "Bir bölümü elle kapat",
+   "Bumun yalnız sol tarafını kapat",
+   "Bölümler elle",
+   "Hendek boyunca son meme grubunu kapat",
+   "Sağ kanat kapalı kalsın",
+   "Parçaları tıklayıp açıp kapatmak istiyorum",
+   "Bum için manuel mod",
+   "Pülverizatörün yarısını kapat",
+   "Bir parça kapalı kalmalı"
+  ],
+  "answer": "Haritanın altındaki sırada o bölümün düğmesine dokunun: kapalı, otomatik ve açık arasında değişir. Sağ kenardaki {app:Manual sections} hepsini elle yönetir."
+ },
+ "area-done": {
+  "ask": [
+   "Kaç hektar yaptım?",
+   "Tarladan ne kadar kaldı?",
+   "Ne zaman biterim?",
+   "Şu ana kadar kaç dönüm oldu?",
+   "Yapılacak kısım ne kadar?",
+   "Bu tarlada kalan süre",
+   "Kalanına bugün başlamaya değer mi?",
+   "Yüzde kaçı bitti",
+   "İşlenen alanı göster"
+  ],
+  "answer": "Haritanın üstündeki rakamlı satıra dokunun: işlenen ve kalan alan, bindirme ve kalan süre orada. Geçmiş günler için {os:m-worklog} sayfası var."
+ },
+ "hydraulic": {
+  "ask": [
+   "Tarla başında ekipmanı kaldır",
+   "Otomatik hidrolik kaldırma",
+   "Ekipman kendi kalkmıyor",
+   "Sıra sonunda pulluk kendi kalksın",
+   "Üç nokta askı otomatik inip kalksın",
+   "Sıraya girince yine indirsin",
+   "Kaldırma tepki vermiyor",
+   "Dönmeden önce kültivatörü kaldırmalı",
+   "Kaldırma sürelerini ayarla"
+  ],
+  "answer": "Makine modülü ve açık bir tarla başı gerekir. Kaldırma, süreleriyle {app:Vehicle & Tool}, {app:Configure Tool…}, {app:Machine} sayfasındadır. Sonra ekipman sürerken kendiliğinden hareket eder: yakında kimse yokken deneyin."
+ },
+ "isobus": {
+  "ask": [
+   "ISOBUS ekipman bağla",
+   "ISOBUS üzerinden görev kontrolcüsü",
+   "Ekipman CAN hattında görünmüyor",
+   "Pülverizatörü yeşil yuvarlak fişten kontrol et",
+   "Balya makinesinde ISOBUS var, burada çalışır mı?",
+   "CAN adaptörünü bağla",
+   "Universal terminal, TC, CAN ile bölüm kontrolü",
+   "Gübre serpici takılı ama çıkmıyor",
+   "ISOBUS'u başlat"
+  ],
+  "answer": "CAN adaptörünü takın. Sonra soldan {app:Network IO}, {app:ISOBUS} açın, adaptörü seçip başlatın. {os:m-test} sayfası adaptörün bulunup bulunmadığını ve cevap veren olup olmadığını gösterir."
+ },
+ "hard-edge": {
+  "ask": [
+   "Dönerken ekipman çitin üstünden taşıyor",
+   "Ekipman tarlanın içinde kalsın",
+   "Kenarda hendek var",
+   "Bum dönerken ağaçlara çarpıyor",
+   "Mibzer sınırdan dışarı çıkmasın",
+   "Duvar var, arka uç uzak dursun",
+   "Arkası komşunun ekinine savruluyor",
+   "Sert sınır",
+   "Hiçbir şey kenarı geçmesin"
+  ],
+  "answer": "Soldan {app:Field Tools}, {app:Boundary} açın ve sınırı sert olarak işaretleyin: o zaman ekipman dönüşte içeride kalır. Geniş ekipmanda bu durumda otomatik dönüş sayısı azalır."
+ },
+ "aerial": {
+  "ask": [
+   "Uydu görüntüsünü göster",
+   "Haritada havadan resim yok",
+   "Tarlanın altında yukarıdan fotoğraf",
+   "Google Maps gibi ağaçları yolları göreyim",
+   "Arka plan fotoğrafı",
+   "Çizgilerin altında Bing resimleri",
+   "Harita sadece kareli, gerçek araziyi göster",
+   "Görüntü katmanını aç",
+   "Parselimin ortofotosu"
+  ],
+  "answer": "Haritanın solundaki ekran resmine, sonra {app:Screen & Alerts} öğesine dokunup {app:Aerial Imagery} açın. İlk seferde internet ve sınırlı bir tarla gerekir. Sonra cihazda saklanır."
+ },
+ "new-field": {
+  "ask": [
+   "Yeni tarla oluştur",
+   "Bir tarlaya ilk kez başlıyorum",
+   "Burada tarla aç",
+   "Arazi kiraladım, programa ekle",
+   "Parsel ekle",
+   "Bu yer henüz listede yok",
+   "Buraya ilk gelişim, nasıl başlarım?",
+   "Bu araziye isim ver ve başla",
+   "Başka bir parsel kaydet"
+  ],
+  "answer": "Tarlanın üstünde durun. Haritanın solunda {app:Field Operations}, sonra {app:New Field} açıp bir ad yazın. Ardından sınırı kaydedin ve bir çizgi yapın."
+ },
+ "open-field": {
+  "ask": [
+   "Tarla aç",
+   "Kayıtlı tarlada çalışmaya başla",
+   "Tarlalarım nerede?",
+   "Dere kenarındaki büyük parseli yükle",
+   "Listeden tarla seç",
+   "Daha önce ölçtüğüm araziye geldim",
+   "İşe başla",
+   "Parsel listemi göster",
+   "Şu an hangi tarladayım? Onu aç"
+  ],
+  "answer": "Haritanın solunda {app:Field Operations}, sonra {app:Fields} açın. Tarlaya dokunup {app:Start a job on this field} düğmesine basın: yaptığınız iş o zaman saklanır."
+ },
+ "go-on": {
+  "ask": [
+   "Dün kaldığım yerden devam et",
+   "Son işe devam",
+   "Aynı tarlayla sürdür",
+   "Dün geceden kaldığı yerden al",
+   "Yağmur yağdı, şimdi kalanını bitireyim",
+   "Devam et",
+   "Yarım bıraktığım işi geri getir",
+   "Öğleden önceki işin aynısı",
+   "Dünkü işlenen alanı yeniden yükle"
+  ],
+  "answer": "Haritanın solunda {app:Field Operations}, sonra {app:Resume Last Job} seçin. Daha eski iş {app:Jobs} altındadır: dokunun, devam eder."
+ },
+ "close-field": {
+  "ask": [
+   "Tarlayı kapat",
+   "Tarlayı bitirdim",
+   "İşi kaydet",
+   "Burası tamam, sıradakine",
+   "Bu tarladan çık",
+   "Yaptığım saklanıyor mu?",
+   "İşi sonlandır",
+   "Parselden düzgünce çık",
+   "Tarlada işi nasıl toparlarım?"
+  ],
+  "answer": "Haritanın solunda {app:Field Operations} açıp {app:Close} düğmesine basın. İş siz sürerken kendiliğinden kaydedilir. Kaydedilmemiş işlenen alan diye sorarsa {app:Save to Job} seçin."
+ },
+ "delete-field": {
+  "ask": [
+   "Tarla sil",
+   "Eski tarlaları kaldır",
+   "Listede çok fazla tarla var",
+   "O araziyi artık ekmiyorum, çıkar",
+   "Parsel listemi temizle",
+   "Deneme tarlasından kurtul",
+   "Bir parseli sil",
+   "Geçen sezonun tarlalarını at",
+   "Terminalden bir tarlayı düşür"
+  ],
+  "answer": "{os:m-fields} sayfasında tarlaları işaretleyip {os:fi-del} düğmesine basın. Açıksa önce tarlayı kapatın. Bir süre {os:fi-kept} altından geri getirebilirsiniz."
+ },
+ "kml": {
+  "ask": [
+   "KML dosyası yükle",
+   "Google Earth'ten tarla yap",
+   "ISO-XML dosyasından tarla",
+   "Parseli bilgisayarda çizdim, buraya nasıl girer?",
+   "Ziraat ofisi arazinin şeklini dosya olarak verdi",
+   "Destek haritasından içe aktar",
+   "KML'yi tarlaya çevir",
+   "Çiftlik yazılımımdan ISOXML al",
+   "TASKDATA klasörü"
+  ],
+  "answer": "Dosyayı belleğe kopyalayıp takın. {os:m-fields} sayfasında {os:fi-stick} seçip kopyalayın. Sonra haritanın solunda: {app:Field Operations}, {app:From KML} ya da {app:From ISO-XML}."
+ },
+ "fields-to-stick": {
+  "ask": [
+   "Tarlalarımı USB belleğe kopyala",
+   "Tarlaları bilgisayarıma götür",
+   "Yalnız tarlaları kaydet",
+   "Parselleri dışa aktar",
+   "Tarla dosyaları bana PC'de lazım",
+   "Tarlaları bu tabletten çıkar",
+   "Birkaç tarlayı flaşa at",
+   "Müteahhide parselleri bellekte ver",
+   "Tarlaları dışarı yaz"
+  ],
+  "answer": "Bir bellek takın. {os:m-fields} sayfasında tarlaları işaretleyip {os:fi-out} düğmesine basın. Belleği çıkarabilirsiniz deyinceye kadar bekleyin."
+ },
+ "send-field": {
+  "ask": [
+   "Tarlayı başka traktöre gönder",
+   "Belleksiz tarla kopyala",
+   "Öbür terminalden tarla al",
+   "Bu parseli kardeşimin terminaline aktar",
+   "İki terminal arasında WiFi ile aktarım",
+   "Öbür sürücüye de bu tarla lazım",
+   "İkinci kutudan parsel al",
+   "Kodla tarla paylaş",
+   "Tarlayı pülverizatör traktörüne yolla"
+  ],
+  "answer": "İkisi de aynı WiFi'de olmalı. Alacak olanda {os:m-fields} açıp {os:sh-get} düğmesine basın: bir kod gösterir. Öbüründe tarlayı işaretleyin, {os:sh-send} düğmesine basın ve kodu yazın."
+ },
+ "agshare": {
+  "ask": [
+   "AgShare'e tarla yükle",
+   "İnternetten tarla indir",
+   "AgShare nedir?",
+   "Tarlamı buluta koy",
+   "Çevrimiçi tarlalar, nereden giriş yapılır?",
+   "AgShare anahtarını gir",
+   "Tarlaları internette başka çiftçilerle paylaş",
+   "Buluttan parsel çek",
+   "Tarla sitesinin API anahtarı"
+  ],
+  "answer": "AgShare internette tarlalar için bir yerdir. Programın bu sürümünde kapalı, o yüzden düğmesi yok. Tarlaları başka cihaza bellekle ya da WiFi ile götürün: {os:m-fields} sayfası."
+ },
+ "work-log": {
+  "ask": [
+   "Her gün ne yaptığımı nereden görürüm?",
+   "Geçen haftanın saat ve hektarı",
+   "İşimin Excel tablosunu yap",
+   "Salı günü ne yaptım?",
+   "İş defterim",
+   "Fatura için liste lazım",
+   "Resmi kayıt: hangi tarlayı ne zaman ilaçladım?",
+   "Ayın toplamı",
+   "Saatleri hesap tablosuna aktar"
+  ],
+  "answer": "{os:m-worklog} sayfası gün gün gösterir: tarla, makine, saat ve hektar. İş açıkken kendiliğinden yazılır. {os:wl-save} Excel için tablo yapar."
+ },
+ "auto-copy": {
+  "ask": [
+   "Tarlaları kendiliğinden kopyalasın",
+   "Belleğe otomatik yedek",
+   "Kayıt için bellek takılı kalsın",
+   "Kaydetmeyi hep unutuyorum, benim yerime yapsın",
+   "Flaşa saat başı kopya",
+   "Bellek bütün sezon takılı dursun",
+   "Parsellerin zamanlı kaydı",
+   "Belleğe kendiliğinden yazılıyor mu?",
+   "Ben bir şey yapmadan düzenli kopya"
+  ],
+  "answer": "{os:m-usb} sayfasında {os:us-auto} seçeneğini açın. Takılı kalan bellek her saat yeni kopya alır. Soldaki küçük bellek yanıp sönerken belleği çıkarmayın."
+ },
+ "vehicle-setup": {
+  "ask": [
+   "Yeni traktör tanıt",
+   "Dingil mesafesini gir",
+   "Traktörümün ölçüleri",
+   "Daha büyük traktör aldım, nereye gireyim?",
+   "Ön ve arka aks arası mesafe",
+   "Tekerlerin iz genişliği",
+   "Araç ekle",
+   "Belden kırmalı traktör ya da biçerdöver, nereden seçilir?",
+   "Fendt'imin boyutları"
+  ],
+  "answer": "Haritanın solunda {app:Vehicle & Tool}, sonra {app:Configure Vehicle…} açın. Dingil mesafesini, iz genişliğini ve antenin yerini yazın. Tahmin etmeyin, ölçün: direksiyon bunlara güvenir."
+ },
+ "change-tool": {
+  "ask": [
+   "Kayıtlı başka ekipmana geç",
+   "Arkaya başka ekipman taktım",
+   "Pülverizatör ayarlarını yükle",
+   "İki traktör arasında geçiş",
+   "Bugün ilaç, dün ekim, profili değiştir",
+   "Listeden tırmığı seç",
+   "Eski mibzeri geri taktım, değerlerini çağır",
+   "Öbür traktörün profilini kullan",
+   "Load Selected",
+   "Hâlâ çayır biçme makinesi takılı sanıyor"
+  ],
+  "answer": "Haritanın solunda {app:Vehicle & Tool} açın. Listelerden istediğiniz traktöre ve ekipmana dokunup {app:Load Selected} düğmesine basın."
+ },
+ "tools-to-stick": {
+  "ask": [
+   "Ekipman ayarlarımı belleğe kopyala",
+   "Traktör ayarlarını başka terminale götür",
+   "Araç ve ekipmanlar USB bellekte",
+   "Makine profillerimi dışa aktar",
+   "Aynı mibzer iki traktörde, değerleri nasıl taşırım?",
+   "Direksiyon değerlerini flaşa at",
+   "Araç profili içe aktar",
+   "Ekipman dosyamı arkadaşa ver",
+   "Profilleri bir kutudan öbürüne götür"
+  ],
+  "answer": "Bir bellek takıp {os:m-usb} açın: {os:vt-title} orada. Başka traktörün ayarlarını yükledikten sonra, sürmeden önce ölçüleri ve direksiyonu kontrol edin."
+ },
+ "tool-offset": {
+  "ask": [
+   "Ekipman ortada değil",
+   "Çayır biçme makinesi sağa kaçık",
+   "Ekipmanım tek yana çalışıyor",
+   "Malç makinesi sağdan taşıyor",
+   "Traktörün arkasında yana kaydırılmış",
+   "Yan tırpanı nasıl anlatırım?",
+   "Pulluk merkezden kaçık duruyor",
+   "Traktörden yarım metre solda",
+   "Asimetrik ekipman"
+  ],
+  "answer": "Haritanın solunda {app:Vehicle & Tool}, {app:Configure Tool…}, {app:Tool} sayfası, orada {app:Offset} açın. Ortasının traktör ortasından ne kadar, hangi yana uzak olduğunu yazın."
+ },
+ "hitch": {
+  "ask": [
+   "Boyanan alan ekipmanın gerisinde ya da önünde",
+   "Çekilir ekipman ayarı",
+   "Çeki oku uzunluğu",
+   "Renk çok önde çıkıyor",
+   "Asılır mı çekilir mi, nereden seçilir?",
+   "Çeki piminden uçlara mesafe",
+   "Boyama mibzerimin gerisinden geliyor",
+   "Öne takılan ekipman",
+   "Mibzerin arkasında hava tankı arabası"
+  ],
+  "answer": "{app:Vehicle & Tool}, {app:Configure Tool…} içinde {app:Type}, sonra {app:Hitch} seçin. Çekilirse: çeki piminden tekerlere uzunluğu, {app:Pivot} altına tekerlerden çalışma noktasını yazın. Asılırsa: çalışma noktasına kadar."
+ },
+ "wifi-fails": {
+  "ask": [
+   "WiFi bağlanmıyor",
+   "WiFi şifresi yanlış",
+   "Ağım listede yok",
+   "Modem için sürekli anahtar yanlış diyor",
+   "Modemimi bulamıyor",
+   "Bağlanmaya çalışıp vazgeçiyor",
+   "Kablosuz ikide bir düşüyor",
+   "Telefonun interneti görünmüyor",
+   "Gizli ağ adı"
+  ],
+  "answer": "Şifreye bakın: küçük ve büyük harf fark eder. Modeme ya da telefona yaklaşıp {os:wifi-scan} düğmesine basın. Adını göstermeyen ağ {os:wifi-other} altındadır."
+ },
+ "mobile": {
+  "ask": [
+   "SIM kartla internet",
+   "Mobil internet çalışmıyor",
+   "SIM kartın PIN kodunu gir",
+   "Data kartı taktım, hiçbir şey olmuyor",
+   "4G modem",
+   "Tablette LTE çubuğu",
+   "İnternet paketi, APN nereye yazılır?",
+   "Hücresel ağdan bağlan",
+   "SIM kart nereye takılır?"
+  ],
+  "answer": "Cihazda modem varsa {os:m-mobile} sayfası çıkar: açın, sorarsa kartın PIN kodunu yazın. Sayfa menüde yoksa sistem modem bulamamıştır."
+ },
+ "own-wifi": {
+  "ask": [
+   "Terminal kendi WiFi'sini yaysın",
+   "Modemsiz telefon bağlamak",
+   "Tarlada tablet için WiFi",
+   "Kendin erişim noktası ol",
+   "Hotspot oluştur",
+   "Kabinde modem yok, tabletim nasıl girecek?",
+   "Telefon doğrudan bu kutuya bağlansın",
+   "Terminalden kablosuz ağ ver",
+   "Erişim noktasını aç"
+  ],
+  "answer": "{os:m-wifi} sayfasında {os:hs-title} seçeneğini açın. Oradaki QR kodlar telefonu bağlar. Bu sırada cihazın WiFi'den interneti olmaz."
+ },
+ "cable-address": {
+  "ask": [
+   "Terminale hangi adres gerekli?",
+   "IP adresini ayarla",
+   "Modüller başka aralıkta",
+   "192.168.5 nedir?",
+   "Yanlış alt ağ",
+   "Ethernet ayarları",
+   "Kutunun ağ numarasını düzelt",
+   "Kartlar için LAN ayarı",
+   "Kablolu port için sabit IP"
+  ],
+  "answer": "Modüller çoğunlukla 192.168.5.x, cihaz da 192.168.5.10 kullanır. {os:m-wired} sayfasında, {os:cc-title} altında {os:cc-go} düğmesine basın: adresin uyup uymadığını söyler, değiştirmeyi de önerir."
+ },
+ "loose-contact": {
+  "ask": [
+   "Modül arada bir kopuyor",
+   "Kabloda temassızlık",
+   "Bağlantı gidip geliyor",
+   "Sarsılınca direksiyon kutusu kayboluyor",
+   "Fişi oynatıp arızayı bul",
+   "Kart bir saniye gidip geri geliyor",
+   "Bir yerde kötü soket var",
+   "Kopuk tel, nasıl bulurum?",
+   "Tesisatta ara sıra arıza"
+  ],
+  "answer": "{os:m-wired} sayfasında {os:cw-title} açın. Araç dururken {os:cw-go} düğmesine basıp kabloları tek tek oynatın: temas kesilince satır kırmızı olur ve ses duyulur."
+ },
+ "volume": {
+  "ask": [
+   "Sesi aç",
+   "Ses yok",
+   "Bip sesi çok yüksek",
+   "Motordan alarmı duyamıyorum",
+   "Şu gürültüyü sustur",
+   "Hoparlör sessiz",
+   "Bipleri durdur",
+   "Sesi kıs",
+   "Hangi uyarılar ses çıkarıyor?"
+  ],
+  "answer": "Sol alttaki saate dokunun: ses sürgüsü orada. {os:m-test} sayfası deneme için üç ton çalar. Hangi alarmların çalacağı soldaki ekran resminde: {app:Screen & Alerts}, {app:Buttons & Sounds}."
+ },
+ "size": {
+  "ask": [
+   "Her şey çok küçük",
+   "Yazı ve düğmeler büyüsün",
+   "Yazılar fazla büyük",
+   "Bunu okumak için gözlük lazım",
+   "Parmaklarım bu simgelere kalın geliyor",
+   "Metni büyüt",
+   "Ekran ölçeği",
+   "Yazı tipi minicik",
+   "Menüler ekrana sığmıyor, küçült"
+  ],
+  "answer": "{os:m-screen} sayfasında {os:scale} değerini değiştirin. Görüntü bozulursa bekleyin: cevap vermezseniz kendiliğinden geri döner."
+ },
+ "rotate": {
+  "ask": [
+   "Resmi döndür",
+   "Ekran baş aşağı",
+   "Tableti dik kullan",
+   "Yatay yerine dikey",
+   "Tableti ters monte ettim",
+   "Görüntü yan duruyor",
+   "Ekranı çevir",
+   "Yönü değiştir",
+   "Her şey tepe üstü duruyor"
+  ],
+  "answer": "{os:m-screen} sayfasında {os:rotate} altından seçin. Ekran bir an kararır. Görüntü bozulursa bekleyin: kendiliğinden geri döner."
+ },
+ "night": {
+  "ask": [
+   "Gece koyu harita",
+   "Gündüz ve gece arasında geç",
+   "Harita karanlıkta göz alıyor",
+   "Güneş batınca siyah arka plan",
+   "Geç saatte beyaz harita gözümü yoruyor",
+   "Karanlık mod",
+   "Gündüz renkleri lütfen",
+   "Akşam olunca tema değişsin",
+   "Gece teması"
+  ],
+  "answer": "Soldaki ekran resmine, sonra {app:Screen & Alerts} öğesine dokunun: {app:Day/Night Theme} hemen değiştirir, {app:Auto Day/Night} kendiliğinden yapar. Parlaklık için sol alttaki saate dokunun."
+ },
+ "clock": {
+  "ask": [
+   "Saat yanlış",
+   "Saati ayarla",
+   "Tarih doğru değil",
+   "Bir saat ileri",
+   "Bu aletin saati kaç?",
+   "Yaz saati, değişmedi",
+   "Geçen senede sanıyor kendini",
+   "Saat ve dakikayı düzelt",
+   "Saat geri kalıyor"
+  ],
+  "answer": "İnternet varsa saat kendi ayarlanır; yalnız {os:m-region} sayfasında saat dilimi doğru mu bakın. İnternet yoksa oradaki {os:ck-title} bölümünü kullanın. Bunu araç dururken yapın."
+ },
+ "frozen": {
+  "ask": [
+   "Ekran dondu",
+   "Program takılıyor",
+   "Dokunuyorum, hiçbir şey olmuyor",
+   "Kilitlendi, görüntü kıpırdamıyor",
+   "Uygulama çöktü",
+   "Artık tepki vermiyor",
+   "Sürerken ekran öylece duruyor",
+   "Zorla yeniden başlat, cevap yok",
+   "Tamamen kilitlendi"
+  ],
+  "answer": "Elle sürün. Donan ekran yarım dakika kadar sonra, oto direksiyon kapalı olarak kendiliğinden açılır. Açılmazsa durun, {os:m-power} sayfasını açıp {os:pw-app} düğmesine basın ya da cihaz kapanana dek güç tuşunu basılı tutun."
+ },
+ "power-gone": {
+  "ask": [
+   "Kontak kapanınca cihaz kapansın",
+   "Sabah akü boş oluyor",
+   "Kendi kendine kapansın",
+   "Anahtarı çekince uykuya geçsin",
+   "Gece boyu garajda açık kalıyor",
+   "Gece traktörün aküsünü bitiriyor",
+   "Park edince otomatik güç kesilsin",
+   "Motor durduktan birkaç dakika sonra kapan",
+   "Kapatmayı unutuyorum"
+  ],
+  "answer": "Akülü cihaz, elektrik kesildikten birkaç dakika sonra kendiliğinden kapanabilir: {os:m-power} sayfası, {os:po-set}. Ekranda geri sayar, durdurabilirsiniz."
+ },
+ "battery": {
+  "ask": [
+   "Bataryayı sağlıklı tut",
+   "Sadece yüzde 80'e kadar şarj et",
+   "Pil uzun gitmiyor",
+   "Hep fişte, zararı olur mu?",
+   "Şarjı sınırla",
+   "Akü yıpranmış",
+   "Pilin sağlığı nasıl?",
+   "Şarjdan çıkınca yarım saat dayanıyor",
+   "Tabletin bataryasını aşırı şarjdan koru"
+  ],
+  "answer": "Cihazınız destekliyorsa {os:m-power} sayfasında {os:bc-set} seçeneğini açın. {os:m-test} sayfası bataryanın ne durumda olduğunu gösterir."
+ },
+ "touch-test": {
+  "ask": [
+   "Dokunmatik ekran bir yerde tepki vermiyor",
+   "Cihazı test et",
+   "Bu tablette her şey çalışıyor mu?",
+   "Camın bir köşesi ölü",
+   "Donanımı kontrol et",
+   "Tableti yeni aldım, sağlam mı?",
+   "Parmağımı aşağıda algılamıyor",
+   "Hoparlör, tuşlar ve dokunmayı dene",
+   "Cihaz arıza teşhisi"
+  ],
+  "answer": "{os:m-test} sayfası dokunmayı, sesi, tuşları, bataryayı ve takılı olanları dener. Dokunmatik için ekranı parmağınızla yeşile boyayın: karanlık kalan yer tepki vermiyor."
+ },
+ "storage-full": {
+  "ask": [
+   "Hafıza dolu",
+   "Yeterli alan yok",
+   "Cihazda yer aç",
+   "Disk dolu",
+   "Yeni tarlaya yer yok",
+   "Kaç gigabayt boş?",
+   "Bellek az diyor",
+   "Yer açmak için ne atabilirim?",
+   "Disk bitmek üzere"
+  ],
+  "answer": "Gerekmeyen tarlaları belleğe kopyalayın, sonra {os:m-fields} sayfasında silin. Ne kadar boş yer olduğu {os:m-service} sayfasında yazar."
+ },
+ "too-hot": {
+  "ask": [
+   "Cihaz çok sıcak",
+   "Güneşte yavaşlıyor",
+   "Tablet sıcakta kapanıyor",
+   "Üstünde yumurta pişer",
+   "Aşırı ısınma",
+   "Ön camın arkasında pişiyor",
+   "Öğle vakti ağırlaşıyor",
+   "Sıcaklığı kaç derece?",
+   "Yazın kabinde kendini kapatıyor"
+  ],
+  "answer": "Güneşten uzak tutun, hava deliklerini açık bırakın. Isınınca yavaşlar ve kendini kapatabilir. Sıcaklık {os:m-service} sayfasında yazar."
+ },
+ "go-back": {
+  "ask": [
+   "Eski sürüme dön",
+   "Yeni sürüm daha kötü",
+   "Güncellemeyi geri al",
+   "Güncellemeden beri hiçbir şey düzgün değil",
+   "Öncekini daha çok beğenmiştim",
+   "Sürüm düşür",
+   "Geçen haftaki yazılımı geri koy",
+   "Geri sar",
+   "Güncelleme bozdu"
+  ],
+  "answer": "{os:m-update} sayfasında, {os:up-back} altından {os:up-back-app} ya da {os:up-back-system} seçin. Tarlalar ve ayarlar kalır. Bunu araç dururken yapın."
+ },
+ "update-stick": {
+  "ask": [
+   "İnternetsiz güncelleme",
+   "Yeni sürümü bellekten kur",
+   "Güncelleme dosyası USB'de",
+   "Avluda ağ yok, nasıl güncellerim?",
+   "Dosyayı evde bilgisayardan indirdim",
+   "Çevrimdışı güncelleme",
+   "Yazılımı flaşla getir",
+   "Bellekten yükseltme",
+   "Güncellemek için belleğe hangi dosyayı koyayım?"
+  ],
+  "answer": "İndirdiğiniz güncelleme dosyasını bilgisayarda belleğe kopyalayıp buraya takın. {os:m-update} sayfasında {os:up-usb} düğmesine basın. Bunu işten önce değil, avluda yapın."
+ },
+ "pin": {
+  "ask": [
+   "Ayarları PIN ile kilitle",
+   "PIN'i unuttum",
+   "Kimse bir şey değiştiremesin",
+   "Çalışanım ayarları kurcalayıp duruyor",
+   "Menülere şifre koy",
+   "Çocuk kilidi",
+   "Şifreyi hatırlamıyorum",
+   "Yabancılar yapılandırmaya giremesin",
+   "Sürücünün değişiklik yapmasını engelle"
+  ],
+  "answer": "{os:m-service} sayfasında {os:pi-set} var. Traktör ve direksiyon ayarlarını kilitlemez. Unutulan PIN, kurulum belleğindeki {os:in-repair} ile kalkar; tarlalar durur."
+ },
+ "what-happened": {
+  "ask": [
+   "Dün ne ters gitti?",
+   "Neden yeniden başladı?",
+   "Son günlerin arızalarını göster",
+   "Hata listesi",
+   "İşin ortasında kapandı, niye?",
+   "Sorun geçmişi",
+   "Elektrik mi kesildi?",
+   "Geçmiş alarmlara bak",
+   "Evvelsi gün bir şey bozuldu, söyle"
+  ],
+  "answer": "{os:m-service} sayfasındaki {os:fr-title} listesi son 14 günü gösterir: elektrik kesilmesi, duran program, susan GPS, düzeltme ya da modül."
+ },
+ "fault-data": {
+  "ask": [
+   "Bana yardım edecek kişi için veri kaydet",
+   "Şu anda bir şey ters gidiyor",
+   "Arıza için dosya hazırla",
+   "Geliştiriciye kayıt gönder",
+   "Hata bildirimi",
+   "Tam şu an saçmalıyor, not al",
+   "Tamirci log dosyalarını istiyor",
+   "Teşhis bilgilerini belleğe topla",
+   "Sorun bildir"
+  ],
+  "answer": "Sol alttaki saate, sonra {os:rc-mark} öğesine dokunun: saati not eder. Sonra {os:m-service} sayfasında {os:rc-title} altından dosyayı belleğe kaydedin. İçinde sürdüğünüz yerler de vardır."
+ },
+ "map-3d": {
+  "ask": [
+   "Haritayı 3D göster",
+   "Tarlaya yukarıdan bak",
+   "Haritayı yatır",
+   "Kuş bakışı görmek istiyorum",
+   "Düz harita lütfen",
+   "Araba navigasyonu gibi perspektif",
+   "Daha ileriyi göreyim",
+   "2D görünüm",
+   "Ufuk çok aşağıda"
+  ],
+  "answer": "Haritanın solundaki ekran resmine, sonra 3D'ye dokunun. Oradaki oklar haritayı az ya da çok yatırır, 2D yukarıdan görünümü geri getirir."
+ },
+ "zoom": {
+  "ask": [
+   "Haritayı büyüt",
+   "Yakınlaştır uzaklaştır",
+   "Kuzey yukarıda olsun",
+   "Tarlanın azını görüyorum, daha uzaktan göster",
+   "Traktöre yaklaş",
+   "Harita benimle dönüp duruyor, sabit kalsın",
+   "İki parmakla büyütme",
+   "Bütün parseli bir kerede göster",
+   "Pusula yukarı mı, gidiş yönü yukarı mı"
+  ],
+  "answer": "Haritanın sağ üstündeki artı ve eksi büyütüp küçültür; iki parmak da olur. Sağ alttaki harfli orta düğme görünümü değiştirir: H gidiş yönünü, N kuzeyi yukarı alır."
+ },
+ "units": {
+  "ask": [
+   "Mil ve akre'ye geç",
+   "Metrik mi imperial mi",
+   "Metre ve hektar göster",
+   "Feet gösteriyor, santim istiyorum",
+   "Saatte kilometre olsun, mil değil",
+   "İnç",
+   "Biz burada akre sayarız",
+   "Ölçü sistemini değiştir",
+   "Hız birimi yanlış"
+  ],
+  "answer": "Haritanın sol üstündeki menüyü, sonra {app:App Settings} açın. {app:Units} altında {app:Metric} ya da diğerini seçin."
+ },
+ "look": {
+  "ask": [
+   "AgOpenGPS'ten farklı görünüyor",
+   "Düğmelerin yerleşimini değiştir",
+   "Düğmeleri eski yerine koy",
+   "Eski ekrana alışmıştım",
+   "Simgelerim nereye gitti?",
+   "Klasik yerleşim",
+   "Bu düzende hiçbir şey bulamıyorum",
+   "Windows programı gibi yap",
+   "AgOpenWeb tasarımına geç"
+  ],
+  "answer": "Soldaki ekran resmine, sonra {app:Screen & Alerts} öğesine dokunun: {app:Look} altında AgOpenGPS ya da AgOpenWeb yerleşimini seçersiniz. Düğmeler ikisinde de aynı işi yapar."
+ },
+ "first-steps": {
+  "ask": [
+   "Önce ne yapayım?",
+   "Terminali adım adım kur",
+   "Bu işte yeniyim",
+   "Kutudan yeni çıkardım, nasıl başlarım?",
+   "Yeni başlayan rehberi",
+   "Hiç oto direksiyon kullanmadım, yardım et",
+   "Bütün kurulumu benimle yürüt",
+   "Bu kutuya nereden başlanır?",
+   "Başlarken"
+  ],
+  "answer": "{os:m-ready} sayfasını açıp {os:gu-again} düğmesine basın. Dil, WiFi, kablo ve modüller, GPS ve düzeltme sırayla gider, her birinin çalışıp çalışmadığını gösterir."
+ },
+ "all-ready": {
+  "ask": [
+   "Her şey işe hazır mı?",
+   "Başlamadan cihazı kontrol et",
+   "Hangi ışık yeşil olmalı?",
+   "Yola çıkabilir miyim?",
+   "Sabah hızlı kontrol",
+   "GPS, RTK ve kartlar iyi mi?",
+   "Her şeyin durumu",
+   "Gitmeden önce eksik ne var?",
+   "Çalışma öncesi kontrol"
+  ],
+  "answer": "{os:m-ready} sayfasını açın: GPS, düzeltme, modüller, internet ve elektrik tek sayfada. Yeşil olmayan satıra dokunun, yardımcı olacak sayfayı açar."
+ },
+ "road": {
+  "ask": [
+   "Bana tarlanın yolunu göster",
+   "Karayolu navigasyonu",
+   "Bir adrese git",
+   "Komşu köydeki parsele nasıl giderim?",
+   "Sesli yol tarifi aleti gibi",
+   "Beni eve götür",
+   "Çiftliğe rota çiz",
+   "O arazi nerede bilmiyorum, götür",
+   "Dönüş dönüş yol tarifi"
+  ],
+  "answer": "Önce tarlayı kapatın. Soldan {app:Field Operations}, sonra {app:Road navigation} açın: kayıtlı tarla, adres ya da haritada nokta seçin. Hız, fren ve trafik sizin sorumluluğunuzda."
+ },
+ "firmware": {
+  "ask": [
+   "Modüle yeni yazılım yaz",
+   "Direksiyon kartını güncelle",
+   "Teensy'ye firmware at",
+   "Kartı yeniden programla",
+   "Elektroniğe yeni kod lazım",
+   "Buradan hex dosyası yükleyebilir miyim?",
+   "AiO kartını yükselt",
+   "Direksiyon kutusuna yazılım yükle",
+   "Arduino'ya kod yak"
+  ],
+  "answer": "Soldan {app:Network IO}, {app:Module configurator}. {app:Write over the network} modülde böyle bir firmware varsa çalışır; USB ile Windows PC gerekir. Araç dursun, oto direksiyon kapalı olsun, modülün elektriğini bu sırada asla kesmeyin."
+ },
+ "white-map": {
+  "ask": [
+   "Harita beyaz ya da boş",
+   "Harita görünmüyor",
+   "Açılıştan sonra ekran simsiyah",
+   "Tarlanın olacağı yerde bomboş sayfa",
+   "Grafikler bozuk",
+   "Hiçbir şey çizilmiyor",
+   "Boot ettikten sonra kara ekranda kalıyor",
+   "Görüntü çöp gibi, çizgiler ve titreme",
+   "Güvenli grafik"
+  ],
+  "answer": "Önce cihazı yeniden başlatın. İki açılış üst üste olmazsa sonrakinde menü çıkar: güvenli grafiği seçin, yavaştır ama çizer. Yalnız harita beyaz kalıyorsa yardım edecek kişi için {os:m-service} sayfasında {os:rc-title} kaydedin."
+ },
+ "what-can-you": {
+  "ask": [
+   "Neler yapabilirsin?",
+   "Sana ne sorabilirim?",
+   "Sen kimsin?",
+   "Merhaba",
+   "Yardım et",
+   "Robot musun insan mı?",
+   "Ne işe yararsın?",
+   "Örnek bir soru ver",
+   "Benim yerime sürer misin, yoksa sadece konuşur musun?"
+  ],
+  "answer": "Bu terminali bilirim: direksiyon, GPS, çizgiler, tarlalar, ağlar ve ayarlar. Anlatır, nereye dokunacağınızı gösteririm. Asla direksiyon çevirmem, bir şeyi açıp kapatmam, değiştirmem."
  }
 }

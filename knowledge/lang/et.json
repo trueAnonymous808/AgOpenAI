@@ -1,0 +1,1724 @@
+{
+ "no-steer": {
+  "ask": [
+   "Miks ta ei rooli?",
+   "Automaatrool ei lähe sisse",
+   "Automaatika lülitas ise välja",
+   "Vajutan roolimise nuppu, aga rool ei liigu",
+   "Autopiloot ei haaku",
+   "Automaatrool on surnud, pean ise rooli hoidma",
+   "Miks ta rooli enda kätte ei võta?",
+   "Isejuhtimine kukub kogu aeg välja",
+   "Ei taha rooli haarata"
+  ],
+  "answer": "Vaatan, mida masin praegu mõõdab."
+ },
+ "no-gps": {
+  "ask": [
+   "GPS puudub",
+   "Asukohta ei leia",
+   "Kus GPS-i signaal on?",
+   "Tal pole aimugi, kus ma olen",
+   "Ühtegi satelliiti ei näe",
+   "Vastuvõtja ei saa midagi kätte",
+   "Kirjutab no fix, traktorit pole kuskil",
+   "Taevas on kadunud, signaali pole",
+   "Kas GPS-i vastuvõtja on läbi?"
+  ],
+  "answer": "Vaata, kas antenn näeb taevast ja kas selle juhe on sees. Lehel „{os:m-wired}“ näitab „{os:cc-title}“, milliseid mooduleid on kuulda."
+ },
+ "no-ntrip": {
+  "ask": [
+   "RTK parandust pole",
+   "NTRIP ei ühendu",
+   "Miks on ainult float, mitte RTK fix?",
+   "Parandussignaal ei tule kohale",
+   "Püsib lõputult float peal",
+   "Baasjaamast ei tule parandusi",
+   "Casteriga ei saa ühendust",
+   "RTK ei taha täna hommikul tulla",
+   "NTRIP on punane, midagi ei tule"
+  ],
+  "answer": "Parandus vajab internetti: vaata enne lehte „{os:m-ready}“. Siis ava kaardist vasakul „{app:Network IO}“ ja puuduta {app:NTRIP}: seal ütleb pealkiri, mis viga on."
+ },
+ "modules": {
+  "ask": [
+   "Üks moodul ei vasta",
+   "Moodulid pole rohelised",
+   "Roolimoodul pole ühendatud",
+   "Roolikarp ei räägi tahvliga",
+   "Kabiinis olev plaat on surnud",
+   "Elektroonikat ei näe",
+   "Masinaplaat on punane",
+   "Juhtplokk ei anna vastust",
+   "Teensyt ei leita"
+  ],
+  "answer": "Vaata mooduli toite- ja võrgukaablit. Lehel „{os:m-wired}“, jaotises „{os:cc-title}“, vajuta „{os:cc-go}“: see näitab, kes kaabli otsas on, ja pakub vale aadressi parandamist."
+ },
+ "old-fields": {
+  "ask": [
+   "Kuidas vanad põllud sisse tuua?",
+   "Kopeeri põllud USB-pulgalt",
+   "Too mu põllud AgOpenGPS-ist üle",
+   "Mul on eelmise aasta põllud mälupulgal, pane need sisse",
+   "Impordi varasemad põllud",
+   "Vii põllud vanast tahvlist siia",
+   "Kõik mu maatükid on pulgal, kuidas need sisse loen?",
+   "Kas ta loeb Windowsi programmi Fields kausta?",
+   "Ei taha kõiki põlde uuesti mõõta, need on mul olemas"
+  ],
+  "answer": "Pane sisse pulk, kus on Fields kaust. Lehel „{os:m-fields}“ vali „{os:fi-stick}“, märgi põllud ja vajuta „{os:fi-in}“."
+ },
+ "wifi": {
+  "ask": [
+   "Kuidas WiFi-ga ühendada?",
+   "Internetti pole",
+   "Kasuta mu telefoni jagatud netti",
+   "Pane see asi mu koduvõrku",
+   "Liitu traadita võrguga",
+   "Kuidas netti saada?",
+   "Ühenda karp talu ruuteriga",
+   "Kuhu ma WiFi parooli kirjutan?",
+   "Jaga netti mobiiltelefonist"
+  ],
+  "answer": "Lehel „{os:m-wifi}“ puuduta oma võrku ja kirjuta selle parool. Telefoni jagatud internet käib samamoodi."
+ },
+ "line": {
+  "ask": [
+   "Kuidas teha AB-joont?",
+   "Uus juhtjoon",
+   "Sea punkt A ja punkt B",
+   "Vajan sirget joont, mille järgi sõita",
+   "Tee värske rada",
+   "Kus on A ja B nupp?",
+   "Kuidas esimest käiku sirgelt alustada?",
+   "Loo sellele põllule juhtimine",
+   "Tõmba mulle joon siit teise otsa"
+  ],
+  "answer": "Ava enne põld. Siis puuduta all AB-nuppu ja vali „{app:Quick AB Line}“: sõida A-st B-sse või võta suund, kuidas parajasti seisad."
+ },
+ "boundary": {
+  "ask": [
+   "Kuidas põllu piiri salvestada?",
+   "Sõida ümber põllu serva",
+   "Laadi piir KML-failist",
+   "Mõõda mu maa ümbermõõt üles",
+   "Märgi maatüki ääred",
+   "Mõõda põld ringi ümber sõites",
+   "Tahan piiri ise joonistada",
+   "Kuidas öelda, kus mu põld lõpeb?",
+   "Salvesta välisserv"
+  ],
+  "answer": "Kui põld on avatud, puuduta vasakul „{app:Field Tools}“ ja vali „{app:Boundary}“. Võid ümber sõita, kaardile joonistada või KML-faili tuua."
+ },
+ "sections": {
+  "ask": [
+   "Sektsioonid ei lülitu",
+   "Sektsioonijuhtimine ei tööta",
+   "Pritsib samale kohale kaks korda",
+   "Pihustid ei sulgu, kus ma juba käinud olen",
+   "Poom on kogu aeg lahti",
+   "Topeltkogus juba tehtud maale",
+   "Prits ei lülita ise kinni",
+   "Külvik külvab tehtud osa peale edasi",
+   "Automaatne sulgemine ei tee midagi"
+  ],
+  "answer": "Vaata kaardi paremat serva: sees peab olema „{app:Auto sections}“, mitte „{app:Manual sections}“. Ka masinamoodul peab kuulda olema: vaata „{os:m-ready}“."
+ },
+ "u-turn": {
+  "ask": [
+   "Kuidas automaatne U-pööre sisse lülitada?",
+   "Pöörderibal ta ei keera",
+   "Keera põllu lõpus ise ümber",
+   "Tahan, et rea lõpus keeraks ise ringi",
+   "Aktiveeri pöörded põllu otstes",
+   "Las ta teeb pöörde minu eest",
+   "Traktor sõidab otse edasi, ei pööra tagasi",
+   "Auto pööre sisse",
+   "Pane ta ise järgmisele käigule tagasi tulema"
+  ],
+  "answer": "Pöördeks on vaja põllu piiri ja valitud joont. Siis puuduta kaardi paremas servas „{app:U-Turn}“, kui automaatrool on sees."
+ },
+ "brightness": {
+  "ask": [
+   "Ekraan on liiga tume",
+   "Muuda heledust",
+   "Öösel on ekraan liiga ere",
+   "Päikese käes ei näe ekraanilt peaaegu midagi",
+   "Keera taustavalgus maha",
+   "Pimestab kabiinis, tee tuhmimaks",
+   "Tee ekraan heledamaks",
+   "Monitor on nii hämar",
+   "Kus on valguse liugur?"
+  ],
+  "answer": "Puuduta all vasakul kella: seal on heleduse liugur. Kui tahad, et päeval ja öösel muutuks ise: leht „{os:m-screen}“."
+ },
+ "language": {
+  "ask": [
+   "Vaheta keelt",
+   "Kuidas teist keelt valida?",
+   "Ajavöönd on vale",
+   "Tahan menüüd eesti keeles",
+   "Räägib minuga inglise keeles, ma ei saa aru",
+   "Lülita saksa keelele",
+   "Tekstid on võõras keeles",
+   "Oleme teises riigis, sea ajavöönd",
+   "Kas ta oskab minu keelt?"
+  ],
+  "answer": "Lehel „{os:m-region}“ valid keele ja ajavööndi. Juhtimisprogramm võtab sama keele."
+ },
+ "update": {
+  "ask": [
+   "Kuidas programmi uuendada?",
+   "Kas uus versioon on olemas?",
+   "Paigalda kõige uuem tarkvara",
+   "Kas mu tarkvara on vananenud?",
+   "Too viimane väljalase",
+   "Uuenda süsteem",
+   "Mis versioon mul jookseb?",
+   "Kas on midagi uut alla laadida?",
+   "Tee karp ajakohaseks"
+  ],
+  "answer": "Lehel „{os:m-update}“ vajuta „{os:up-check}“. Tee seda õhtul hoovis, mitte enne tööd; eelmine versioon jääb masinasse alles."
+ },
+ "shut-down": {
+  "ask": [
+   "Kuidas masinat välja lülitada?",
+   "Pane tahvel kinni",
+   "Taaskäivita terminal",
+   "Lülita see asi välja",
+   "Kuidas õhtul seda välja panna?",
+   "Restart",
+   "Kas võin lihtsalt juhtme välja tõmmata?",
+   "Kus on väljalülitamise nupp?",
+   "Tänaseks valmis, pane kõik kinni"
+  ],
+  "answer": "Ava „{os:m-power}“ või vajuta korraks masina toitenuppu. Ka äkiline voolukatkestus süsteemile häda ei tee."
+ },
+ "phone": {
+  "ask": [
+   "Näita kaarti telefonis",
+   "Jälgi juhtimist teises tahvlis",
+   "Ühenda telefon terminaliga",
+   "Kas seda pilti näeb ka mobiilis?",
+   "Peegelda ekraan iPadi",
+   "Kus on QR-kood?",
+   "Jälgi traktorit nutitelefonist",
+   "Ava juhtimine teise seadme brauseris",
+   "Teine ekraan kaassõitjale"
+  ],
+  "answer": "Puuduta all vasakul kella, siis „{os:ph-title}“: loe QR-koodid telefoni kaameraga. Kui koodi pole, lülita seal sisse „{os:share}“, aga ainult oma WiFi-s."
+ },
+ "backup": {
+  "ask": [
+   "Kuidas kõik USB-pulgale salvestada?",
+   "Tee varukoopia",
+   "Vii mu seaded uude masinasse",
+   "Tahan kõigest täit koopiat juhuks, kui katki läheb",
+   "Salvesta kogu süsteem",
+   "Taasta mu andmed pulgalt",
+   "Kui tahvel ära sureb, kas andmed on alles?",
+   "Kolin uude terminali, kuidas kõik kaasa võtta?",
+   "Arhiveeri kõik seaded"
+  ],
+  "answer": "Pane pulk sisse ja ava „{os:m-usb}“. Täisvarukoopia võtab kaasa põllud ja kõik seaded, aga mitte WiFi paroole."
+ },
+ "deleted": {
+  "ask": [
+   "Kustutasin kogemata põllu",
+   "Too kustutatud põld tagasi",
+   "Mu põld on kadunud",
+   "Oi ei, kustutasin vale maatüki",
+   "Võta põllu kustutamine tagasi",
+   "Üks põld on loendist puudu",
+   "Kas prügikast on olemas?",
+   "Viskasin põllu ära, kas seda saab päästa?",
+   "Taasta kaotsi läinud põld"
+  ],
+  "answer": "Lehel „{os:m-fields}“ ava „{os:fi-kept}“, vali põld ja vajuta „{os:fi-back}“."
+ },
+ "together": {
+  "ask": [
+   "Kaks traktorit ühel põllul",
+   "Näita teist masinat mu kaardil",
+   "Teen naabri traktoriga koos tööd",
+   "Poeg külvab samal põllul, näita, kus ta on",
+   "Jaga töödeldud ala traktorite vahel",
+   "Mitu masinat korraga tööl",
+   "Meid on siin kaks juhti, et teineteise peale ei sõidaks",
+   "Seo teise traktoriga",
+   "Vaata, mida kaaslane on juba pritsinud"
+  ],
+  "answer": "Mõlemal masinal peab internet olema. Lehel „{os:m-together}“ lülita sisse „{os:to-on}“; üks näitab koodi, teine kirjutab selle. Seda on vaja ainult korra."
+ },
+ "remote": {
+  "ask": [
+   "Kas keegi saab mind kaugelt aidata?",
+   "Kaugabi",
+   "Las sõber vaatab mu ekraani",
+   "Kas müüja saab sisse logida ja pilgu peale heita?",
+   "Keegi võiks kontorist mu ekraani üle võtta",
+   "Midagi nagu TeamViewer",
+   "Vajan tuge, ühendu mu terminaliga",
+   "Las semu parandab üle interneti",
+   "Anna asjatundjale ligipääs mu tahvlile"
+  ],
+  "answer": "Peata enne masin. Lehel „{os:m-service}“ lülita kaugabi sisse: ilmuvad number ja parool, ütle need oma abilisele."
+ },
+ "tool-width": {
+  "ask": [
+   "Sea töölaius",
+   "Kuidas uut tööriista seadistada?",
+   "Mu kultivaator on kuus meetrit lai, kuhu ma selle kirjutan?",
+   "Lisa haakeriist",
+   "Ostsin uue külviku, anna programmile teada",
+   "Käiguvahe on vale, masin on sellest laiem",
+   "Sisesta külviku mõõt",
+   "Täna on taga teine äke"
+  ],
+  "answer": "Puuduta kaardist vasakul „{app:Vehicle & Tool}“, siis „{app:Configure Tool…}“. Sea seal laius ja sektsioonid. Igal haakeriistal jäävad oma väärtused."
+ },
+ "weaves": {
+  "ask": [
+   "Loogeldab joonel",
+   "Traktor vingerdab vasakule-paremale",
+   "Automaatrool on liiga närviline",
+   "Sõidab terve põllu siksakis",
+   "Rool väriseb ja jõnksub kogu aeg",
+   "Võngub, read tulevad lainelised",
+   "Korrigeerib üle, edasi-tagasi",
+   "Roolimine on liiga agressiivne",
+   "Kõigub ühelt poolt teisele nagu purjus"
+  ],
+  "answer": "Ava vasakul „{app:Auto Steer Configuration}“, sakk „{app:Gain / PWM}“, ja tee „{app:Proportional Gain}“ väiksemaks, vähehaaval. Või lülita sakil „{app:Smart features}“ sisse „{app:Automatic tuning}“: see teeb seda töö ajal."
+ },
+ "slow-steer": {
+  "ask": [
+   "Tuleb joonele liiga aeglaselt tagasi",
+   "Roolimine on nõrk ja hiline",
+   "Triivib ära ja peaaegu ei paranda",
+   "Läheb terve igavik, enne kui rajale saab",
+   "Rool on laisk",
+   "Reageerib liiga hilja, kui kõrvale kaldub",
+   "Liiga pehme, vaja rohkem jõudu",
+   "Ei tõmba piisavalt kõvasti tagasi",
+   "Uimane korrigeerimine"
+  ],
+  "answer": "Ava vasakul „{app:Auto Steer Configuration}“, sakk „{app:Gain / PWM}“, ja tee „{app:Proportional Gain}“ suuremaks, vähehaaval. Või lülita sakil „{app:Smart features}“ sisse „{app:Automatic tuning}“: see teeb seda töö ajal."
+ },
+ "beside-line": {
+  "ask": [
+   "Sõidab kogu aeg joone kõrval",
+   "Hoiab joonest ühte ja sama vahet",
+   "Jookseb kümme sentimeetrit külje peal",
+   "On alati sama palju mööda",
+   "Sõidab joonega rööbiti, aga mitte peal",
+   "Roolib ühtlaselt, lihtsalt käelaiuse võrra kõrval",
+   "Püsivalt kümme sentimeetrit rajast vasakul",
+   "Ei istu kunagi täpselt joonel",
+   "Roolides püsiv nihe ühele poole"
+  ],
+  "answer": "Enamasti on vale külgkalde või roolianduri null. Kalle: „{app:Tools}“, „{app:Roll Correction}“. Andur, rattad otse: „{app:Auto Steer Configuration}“, „{app:Steering Sensor}“, „{app:Zero WAS}“."
+ },
+ "auto-tune": {
+  "ask": [
+   "Häälesta roolimine ise",
+   "Rooli automaatne häälestus",
+   "Kas ta õpib ise mu traktorit roolima?",
+   "Kas ta saab võimendust ise paika panna?",
+   "Ma neid numbreid ei jaga, las leiab ise",
+   "Iseõppiv roolimine",
+   "Leia mu traktorile parimad väärtused",
+   "Autotune",
+   "Mida rohkem sõidan, seda paremaks peaks minema"
+  ],
+  "answer": "Ava vasakul „{app:Auto Steer Configuration}“, sakk „{app:Smart features}“, ja lülita sisse „{app:Automatic tuning}“. Ta õpib töö ajal väikeste sammudega ja võtab tagasi selle, mis roolib halvemini."
+ },
+ "steer-wizard": {
+  "ask": [
+   "Sea automaatrool esimest korda üles",
+   "Rooliviisard",
+   "Kalibreeri roolimine",
+   "Panin just roolikomplekti peale, mis nüüd?",
+   "Juhenda mind rooli kalibreerimisel",
+   "Täiesti uus autopiloodi paigaldus",
+   "Võta roolimine samm-sammult kasutusele",
+   "Kuidas õpetada talle rooli lõpust lõpuni nurka?",
+   "Roolimise esmane seadistus"
+  ],
+  "answer": "Ava kaardist vasakul „{app:Tools}“, siis „{app:Steer Wizard}“. See juhib sind samm-sammult mõõtudest rooliandurini. Tee seda lagedal tühjal maal."
+ },
+ "motor-test": {
+  "ask": [
+   "Kas roolimootor keerab?",
+   "Testi roolimootorit",
+   "Liiguta rattaid ekraanilt",
+   "Kas rooli küljes olev mootor on elus?",
+   "Keera proovi mõttes ratast vasakule ja paremale",
+   "Vaba sõit",
+   "Proovi klappi paigal seistes",
+   "Mootorit pole kuulda, kontrolli",
+   "Kas saan rooli noolte abil liigutada?"
+  ],
+  "answer": "Ava vasakul „{app:Auto Steer Configuration}“, „{app:▶ Full}“ ja vajuta „{app:Free Drive}“: rattad hakkavad kohe liikuma! Seisa paigal, kedagi ei tohi nende lähedal olla. Nooled keeravad. Lõpetab uus vajutus „{app:Free Drive}“, akna sulgemine mitte."
+ },
+ "roll-zero": {
+  "ask": [
+   "Nulli külgkalle",
+   "Arvab, et traktor on kaldu, kuigi seisab loodis",
+   "Kallakul jookseb kõrvale",
+   "Kalle on vale",
+   "Näitab tasasel betoonil kaks kraadi kallet",
+   "Loodi IMU",
+   "Kalibreeri kaldenurk",
+   "Nõlval sõidab allpool, kui peaks",
+   "Sea kaldeandur nulli"
+  ],
+  "answer": "Ava vasakul „{app:Tools}“, siis „{app:Roll Correction}“. Tasasel maal vajuta „{app:Zero Roll}“. Täpsem on „{app:Zero by turning round}“: mõõdad samas kohas mõlemas suunas."
+ },
+ "sensor-zero": {
+  "ask": [
+   "Nulli rooli nurgaandur",
+   "Rattad on otse, aga näitab nurka",
+   "WAS on paigast ära",
+   "Nurgaandur näitab valesti",
+   "Sea rooliandur keskele",
+   "Näitab viit kraadi, kuigi sõidan täiesti otse",
+   "WAS-i kalibreerimine, keskasend",
+   "Telje potentsiomeeter on nihkunud",
+   "Ütle talle, et see ongi otse"
+  ],
+  "answer": "Sõida otse ja peatu. Ava „{app:Auto Steer Configuration}“, sakk „{app:Steering Sensor}“, vajuta „{app:Zero WAS}“. „{app:Smart WAS}“ (all „{app:▶ Full}“) mõõdab nulli töö ajal: käivita seal ja lõpus vajuta „{app:Apply}“."
+ },
+ "steer-method": {
+  "ask": [
+   "Mis on Stanley ja Pure Pursuit?",
+   "Millise roolimisviisi valin?",
+   "Mis on MPC?",
+   "Mis vahe on Stanleyl ja MPC-l?",
+   "Milline roolimisalgoritm on parim?",
+   "Seleta hübriidmeetodit",
+   "Mida Pure Pursuit teeb?",
+   "Muuda, kuidas ta rada järgib",
+   "Kas jätta meetod automaatse peale?"
+  ],
+  "answer": "Need on joone järgimise viisid. „{app:Automatic}“ valib ise. Leiad need vasakult: „{app:Auto Steer Configuration}“, sakk „{app:Smart features}“, „{app:Steering method}“. Pärast muutmist sõida alguses aeglaselt."
+ },
+ "steer-off": {
+  "ask": [
+   "Kuidas automaatrooli välja lülitada?",
+   "Peata roolimine",
+   "Tahan käsitsi roolida",
+   "Lase rool lahti",
+   "Tahan ise üle võtta",
+   "Ühenda autopiloot lahti",
+   "Anna traktori juhtimine mulle tagasi",
+   "Kuidas hädaolukorras automaatroolist välja saada?",
+   "Vabasta rool"
+  ],
+  "answer": "Puuduta kaardi paremas servas „{app:AutoSteer}“ või kasuta lülitit rooli juures. Kui andur on seadistatud, laseb ta lahti ka siis, kui rooli keerad. Proovi see enne esimest tööd läbi."
+ },
+ "steer-reverse": {
+  "ask": [
+   "Roolimine tagurpidi sõites",
+   "Automaatrool tagasikäigul",
+   "Laseb lahti, kui tagurdan",
+   "Juhtimine tagasikäiguga",
+   "Hoia tagurdades joont",
+   "Kukub välja kohe, kui tagasikäigu panen",
+   "Kas ta oskab tagurpidi roolida?",
+   "Tagurdan nurka ja ta lõpetab roolimise",
+   "Autopiloot tagurdamisel"
+  ],
+  "answer": "Ava vasakul „{app:Auto Steer Configuration}“, „{app:▶ Full}“, sakk „{app:Algorithm}“, ja lülita sisse „{app:Steer in reverse}“. Proovi aeglaselt ja lagedal tühjal maal."
+ },
+ "steer-speed": {
+  "ask": [
+   "Mis kiirusest alates ta roolib?",
+   "Automaatrooli suurim kiirus",
+   "Kiiremini sõites lülitub välja",
+   "Rooman tasakesi ja ta ei haaku",
+   "Autopiloodi väikseim kiirus",
+   "Kahekümne km/h peal kukub välja",
+   "Liiga aeglane, et ta rooliks",
+   "Tõsta ülemist kiiruspiiri",
+   "Kui kiiresti võib automaatrooliga sõita?"
+  ],
+  "answer": "Ava vasakul „{app:Auto Steer Configuration}“, „{app:▶ Full}“ ja „{app:Speed Limits}“: seal on väikseim ja suurim kiirus. Neist väljaspool laseb ta lahti. Ära sea ülemist suuremaks, kui töö nõuab."
+ },
+ "rtk-bridge": {
+  "ask": [
+   "Ületa lühike RTK katkestus",
+   "Peaks edasi sõitma, kui RTK korraks kaob",
+   "RTK kaob puude juures",
+   "Rooli edasi puudeviiru all",
+   "Parandus katkeb mõneks sekundiks, ta võiks jätkata",
+   "Pea vastu lühikesed signaaliaugud",
+   "Metsa ääres kaob fix ära",
+   "Hoia täpsust, kui signaal vilgub ära",
+   "Metsatuka juures surnud koht, kas saab läbi?"
+  ],
+  "answer": "Vasakul „{app:Auto Steer Configuration}“, sakil „{app:Smart features}“ on „{app:RTK bridge}“: lühikest aega kannab see asukohta ise edasi. Kui kaua ja kui täpselt, sead seal. Vaikimisi on see väljas."
+ },
+ "pass-gap": {
+  "ask": [
+   "Kahe käigu vahele jääb vahe",
+   "Käigud kattuvad, kuigi laius on õige",
+   "Üks pool on laiem kui teine",
+   "Ridade vahele jäävad ribad püsti",
+   "Edasi ja tagasi sõites on vahe erinev",
+   "Iga teine liitekoht on kehv",
+   "Mu käigud ei klapi omavahel",
+   "Ühel pool kitsas, teisel lai",
+   "Mõõda naaberkäikude liitekohta"
+  ],
+  "answer": "Abiks on „{app:Track gap wizard}“, vasakul „{app:Tools}“ all. Sõidad automaatrooliga sama joont sinna ja tagasi ning mõõdad, kui kaugel oled oma märgist. Siis parandab see antenni külgnihet."
+ },
+ "implement-line": {
+  "ask": [
+   "Järelveetav riist lõikab kurvi",
+   "Haakeriist ei püsi joonel",
+   "Riist vajub kallakul allapoole",
+   "Haagis võtab kurvis sisemise tee",
+   "Traktor on korras, aga külvik taga jookseb ära",
+   "Mäenõlval triivib külvimasin alla",
+   "Hoia veetav masin rajal",
+   "Ader tõmbab realt kõrvale",
+   "Rooli riista järgi, mitte traktori järgi"
+  ],
+  "answer": "Järelveetava riista jaoks: „{app:Auto Steer Configuration}“, sakk „{app:Smart features}“, lülita sisse „{app:Trailed implement on the line}“. Siis sõidab traktor nii, et riist püsib joonel. Selle all sead, kui palju ta kallakul libiseb."
+ },
+ "learn-field": {
+  "ask": [
+   "Jookseb iga kord samas kohas kõrvale",
+   "Jäta põllu kallak meelde",
+   "Õpi põllu halvad kohad ära",
+   "Jälle sama koht, seal ta alati libiseb",
+   "Peaks juba teadma, kus maa tõmbab",
+   "Jäta pehmed laigud meelde",
+   "Muutu sel maal iga käiguga paremaks",
+   "Seal on lohk, kus ta iga ring uitama läheb",
+   "Las jätab meelde, kus eksis"
+  ],
+  "answer": "Ava vasakul „{app:Auto Steer Configuration}“, sakk „{app:Smart features}“, ja lülita sisse „{app:Learn the field}“. Ta jätab meelde, kus traktor joonelt maha läks, ja hoiab järgmisel käigul õigel ajal vastu. Õpib ainult RTK-ga."
+ },
+ "grey-buttons": {
+  "ask": [
+   "Nupud on hallid",
+   "Kaardil ei saa midagi vajutada",
+   "See ekraan ainult vaatab",
+   "Menüü on tuhm, ei saa puudutada",
+   "Juhtimine on kellegi teise käes",
+   "Tahan masinat sellelt ekraanilt juhtida",
+   "Ainult vaatamise režiim",
+   "Ta ei lase ühtegi ikooni puudutada",
+   "Võta käsk teiselt ekraanilt üle"
+  ],
+  "answer": "Juhtimine on teisel ekraanil: masinat saab käsutada ainult üks. Puuduta esimest märki kaardi ülaosas ja vali „{app:Full access}“. Siis puuduta „{app:Allow}“ juhtival ekraanil."
+ },
+ "fix-kinds": {
+  "ask": [
+   "Mida tähendavad RTK fix ja float?",
+   "Kui täpne asukoht on?",
+   "Mida tähendab single?",
+   "Fix, float, DGPS, mis need kõik on?",
+   "Kas float kõlbab külvamiseks?",
+   "Mitu sentimeetrit ma mööda panen?",
+   "Seleta täpsuse tasemeid",
+   "Mis vahe on fixil ja floatil?",
+   "Mis täpsus mul praegu on?"
+  ],
+  "answer": "RTK fix on täpne umbes kahe sentimeetrini. Float alles seab end paika: mõnikümmend sentimeetrit. Ilma paranduseta on viga meeter või rohkem. Kaardi ülaosas olev märk näitab, mis sul on."
+ },
+ "ntrip-setup": {
+  "ask": [
+   "Sisesta NTRIP-i andmed",
+   "Seadista parandusteenus",
+   "Kuhu kirjutan casteri ja ühenduspunkti?",
+   "Ostsin RTK tellimuse, kuhu see sisestada?",
+   "Lisa baasjaam",
+   "Loo NTRIP-profiil",
+   "Milline ühenduspunkt mulle sobib?",
+   "Paranduste serveri aadress ja port",
+   "Naaber andis oma baasi andmed, kuhu need lähevad?"
+  ],
+  "answer": "Ava vasakul „{app:Network IO}“, siis {app:NTRIP} ja „{app:NTRIP Profiles}“. Tee uus oma teenuse aadressi, nime ja parooliga. „{app:Find mount points}“ näitab, mille vahel valida saad."
+ },
+ "ntrip-login": {
+  "ask": [
+   "NTRIP ütleb, et parool on vale",
+   "Parandusteenus ei lase sisse",
+   "Sisselogimine lükati tagasi",
+   "Caster ei võta kasutajanime või parooli vastu",
+   "401 unauthorized",
+   "Ei võta mu RTK kontot vastu",
+   "Ühenduspunkti ei tunta",
+   "Tellimus on makstud, aga sisse ei saa",
+   "Kontrolli mu paranduse sisselogimist"
+  ],
+  "answer": "Nimi, parool või ühenduspunkt pole õige. Paranda profiilis: vasakul „{app:Network IO}“, {app:NTRIP}, „{app:NTRIP Profiles}“. „{app:Test Connection}“ ütleb kohe, kas on korras."
+ },
+ "ntrip-second": {
+  "ask": [
+   "Teine parandusteenus",
+   "Mis siis, kui mu NTRIP-teenus maha läheb?",
+   "Paranduse tagavaravariant",
+   "Lülitu teisele baasile, kui see kaob",
+   "Varucaster",
+   "Mul on kaks RTK tellimust, kas saan mõlemat kasutada?",
+   "Pakkujal oli rike, tahan tagavara",
+   "Vaheta varubaasi peale",
+   "Kui esimene ära kukub, võta teine"
+  ],
+  "answer": "„{app:NTRIP Profiles}“ all saad profiili lisada teise teenuse. Vahetada saab käsitsi või ise, kui esimene tõrgub. Tagasi läheb ainult siis, kui sina tahad."
+ },
+ "map-shifted": {
+  "ask": [
+   "Vanad jooned on nihkes",
+   "Kaart on mõne sentimeetri mööda",
+   "Põllupiir pole seal, kus eile",
+   "Kõik on mullusega võrreldes veidi kõrvale läinud",
+   "Eilsed rajad ei klapi tänastega",
+   "Töödeldud ala ja piir on paigast läinud",
+   "Terve põld on külje peale hüpanud",
+   "Triiv, pean asukohta parandama",
+   "Sea põld jälle tegeliku servaga kohakuti"
+  ],
+  "answer": "Ava vasakul „{app:Field Tools}“, siis „{app:Offset Fix}“: nihutad kõike sentimeetri kaupa. Vaata enne, kas kasutad sama parandusteenust nagu põldu tehes."
+ },
+ "wrong-heading": {
+  "ask": [
+   "Traktor kaardil vaatab valele poole",
+   "Nool keerleb paigal seistes",
+   "Sõidusuund on vale",
+   "Väike traktor näitab tagurpidi",
+   "Peatudes pöörleb kaardil ringi",
+   "Arvab, et sõidan tagurpidi",
+   "Põhi on lõunas, suund on tagurpidi",
+   "Kompassisuund hüpleb",
+   "Sümbol vaatab külili, kuigi sõidan otse"
+  ],
+  "answer": "Ühe antenniga selgub suund alles pärast paarimeetrist sõitu. Kahe antenniga vaata suuna nihet: vasakul „{app:Vehicle & Tool}“, „{app:Configure Vehicle…}“, leht GPS."
+ },
+ "rtk-off-time": {
+  "ask": [
+   "Automaatrool läheb välja, kui RTK kaob",
+   "Kui kaua ta ilma RTK-ta roolib?",
+   "Alarm, kui RTK on läinud",
+   "Mitme sekundi pärast ta ilma fixita lahti laseb",
+   "Pole fixi, pole roolimist, kas seda saab muuta?",
+   "Hoiata mind, kui fix kaob",
+   "Lülita autopiloot välja, kui täpsus on läinud",
+   "Float peal ta ei tohiks roolida",
+   "Piiks, kui parandus kaob"
+  ],
+  "answer": "Seda seatakse vasakul: „{app:Vehicle & Tool}“, „{app:Configure Vehicle…}“, leht GPS: mitme RTK-ta sekundi järel automaatrool välja läheb ja kas kostab alarm."
+ },
+ "simulator": {
+  "ask": [
+   "Lülita simulaator välja",
+   "Traktor sõidab kaardil iseenesest",
+   "Harjuta ilma traktorita",
+   "Liigub, kuigi olen pargitud",
+   "Demorežiim",
+   "Istun köögis ja tahan proovida",
+   "Mängi kodus programmiga",
+   "Võltstraktor sõidab ekraanil ringi",
+   "Pane sim tööle"
+  ],
+  "answer": "Puuduta simulaatori ribal „{app:SIM}“: see lülitab sisse ja välja. Riba ennast näitab ja peidab „{app:Simulator}“ kaardi ülemises vasakus menüüs. Kuni see on sees, ei näita kaart päris traktorit."
+ },
+ "satellites": {
+  "ask": [
+   "Mitu satelliiti on?",
+   "Kus ma GPS-i andmeid näen?",
+   "Paranduse vanus",
+   "Näita mulle HDOP-i",
+   "Mitu satelliiti on vaates",
+   "Kui värsked on parandusandmed?",
+   "Vastuvõtu üksikasjad",
+   "Vastuvõtja signaali kvaliteet",
+   "Kõrgus ja koordinaadid siin"
+  ],
+  "answer": "Puuduta GPS-i märki kaardi ülaosas: seal on satelliidid, täpsus ja paranduse vanus. Üle kümnekonna sekundi vanus tähendab, et parandus ei jõua kohale."
+ },
+ "antenna": {
+  "ask": [
+   "Sea antenni asukoht",
+   "Antenni kõrgus",
+   "Tõstsin GPS-antenni ümber",
+   "Seent katusel nihutati",
+   "Kui kõrgel on vastuvõtja maapinnast?",
+   "Antenn pole kabiini keskel",
+   "Kaugus antennist tagasillani",
+   "Panin nüüd kupli kapotile",
+   "Sisesta antenni nihe"
+  ],
+  "answer": "Vasakul: „{app:Vehicle & Tool}“, „{app:Configure Vehicle…}“, leht „{app:Antenna}“. Mõõda kõrgus maast, kaugus tagasillast ja keskjoonest. Vale kõrgus teeb kallakul vigu."
+ },
+ "curve": {
+  "ask": [
+   "Salvesta kõver joon",
+   "Juhtimine mööda kurvi",
+   "Järgi sirge asemel kõverat",
+   "Mu põld on banaanikujuline",
+   "Kõverad read, mitte sirged",
+   "Sõida mööda looklevat oja",
+   "Salvesta paindunud rada",
+   "Teeäärne külg pole sirge, tahan selle kuju kopeerida",
+   "Kuidas kõverat salvestada?"
+  ],
+  "answer": "Puuduta kaardi all AB-nuppu, vali „{app:Quick AB Line}“ ja seal „{app:Curve}“. Sõida kurv algusest lõpuni läbi ja lõpeta."
+ },
+ "choose-line": {
+  "ask": [
+   "Vali teine joon",
+   "Kasuta salvestatud joont uuesti",
+   "Milline AB-joon on aktiivne?",
+   "Mul on siin kolm joont, võta teine",
+   "Vali loendist mulluse aasta rada",
+   "Järgmine rada palun",
+   "Järgib valet joont",
+   "Kus mu salvestatud rajad on?",
+   "Vaheta teise suuna joone vastu"
+  ],
+  "answer": "Puuduta kaardi all AB-nuppu ja ava radade loend: puuduta seda, mida tahad. Paremas servas „{app:Next track}“ vahetab järgmisele."
+ },
+ "delete-line": {
+  "ask": [
+   "Kustuta AB-joon",
+   "Nimeta juhtjoon ümber",
+   "Eemalda vanad jooned",
+   "Radu on liiga palju, viska mõned ära",
+   "Anna joonele nimi",
+   "Viska juhtrada välja",
+   "Kustuta see kõver ära",
+   "Korista radade loend korda",
+   "Joonel on totter nimi, muuda ära"
+  ],
+  "answer": "Puuduta kaardi all AB-nuppu ja ava radade loend. Vali joon: seal saad selle ümber nimetada või kustutada. Kustutatud joon tagasi ei tule."
+ },
+ "nudge": {
+  "ask": [
+   "Nihuta joont veidi",
+   "Lükka AB-joon külje peale",
+   "Joon peaks minema läbi traktori",
+   "Lükka rada viis sentimeetrit paremale",
+   "Joon on mu vanadest rööbastest pisut kõrval",
+   "Too joon minu juurde",
+   "Haaku traktori külge",
+   "Paranda rada noolte abil",
+   "Libista seda käelaiuse võrra"
+  ],
+  "answer": "Puuduta kaardi all AB-nuppu: sealsete nooltega nihutad joont külgsuunas. „{app:Snap line to pivot}“ toob selle sinna, kus traktor seisab."
+ },
+ "auto-track": {
+  "ask": [
+   "Vali lähim joon ise",
+   "Vaheta jooni automaatselt",
+   "Peaks leidma joone, mille juures seisan",
+   "Võta see rada, mis on kõige lähemal",
+   "Ei taha iga kord joont valida",
+   "Hüppa õigele rajale, kui sisse keeran",
+   "Auto joonevalik sisse",
+   "Tuvasta, millise rea peal olen",
+   "Nutikas vahetamine mu radade vahel"
+  ],
+  "answer": "Puuduta kaardi paremas servas „{app:Auto track}“: ta võtab lähima joone ise. Nupp ilmub ainult siis, kui jooni on vähemalt kaks, üks neist valitud ja „{app:Contour}“ väljas."
+ },
+ "contour": {
+  "ask": [
+   "Järgi juba tehtu serva",
+   "Sõida mööda eelmist käiku",
+   "Kontuurjuhtimine",
+   "Ilma jooneta, sõida lihtsalt tehtud maa kõrval",
+   "Kopeeri eelmise ringi kuju",
+   "Hoia küntud serva ligi",
+   "Tööta ring ringi järel iseenda jälgedes",
+   "Põld on üleni kõver, sõidan oma jälje järgi",
+   "Püsi külvatud riba kõrval"
+  ],
+  "answer": "Puuduta kaardi paremas servas „{app:Contour}“. Siis järgib ta sinu tehtud töö serva ilma AB-jooneta. Hea kõverate servadega põldudel."
+ },
+ "headland": {
+  "ask": [
+   "Tee pöörderiba",
+   "Sea pöörderiba laius",
+   "Jäta otstesse ruumi keeramiseks",
+   "Märgi pööramise ala",
+   "Kaks pritsi laiust kummassegi otsa",
+   "Kus ma otsaribasid teen?",
+   "Tahan 24-meetrist välisringi",
+   "Pöörderiba ainult lühikestele külgedele",
+   "Määra tsoon, kus keeran"
+  ],
+  "answer": "Põllul peab enne piir olema. Ava vasakul „{app:Field Tools}“, „{app:Field Builder}“, leht „{app:Headland}“, ja lisa riba: ümber kogu põllu või ainult otstesse."
+ },
+ "headland-sections": {
+  "ask": [
+   "Sektsioonid pöörderibal kinni",
+   "Pritsib keerates",
+   "Tee pöörderiba lõpus",
+   "Sulge poom põllu otstes",
+   "Ära veel pöörderibale külva",
+   "Hoia kinni, kuni olen pöörderibalt väljas",
+   "Pihustid jäävad otsaalal lahti",
+   "Välisringid teen viimasena, hoia need pritsimata",
+   "Luba või keela sektsioonid pöörderibal"
+  ],
+  "answer": "Kaardi all olev „{app:Section control in headland}“ otsustab, kas sektsioonid tohivad seal töötada. Pöörderiba ise peab olema tehtud ja sisse lülitatud."
+ },
+ "flag": {
+  "ask": [
+   "Märgi kivi kaardile",
+   "Pane lipp",
+   "Jäta põllul halb koht meelde",
+   "Siin on suur rahn, pane kirja",
+   "Pane siia märgis",
+   "Märg koht, tahan selle hiljem üles leida",
+   "Märgi ohakad ära",
+   "Viska marker maha",
+   "Salvesta see koht punktina"
+  ],
+  "answer": "Puuduta kaardi all lippu ja vali „{app:Place Flag Here}“ või muu koha jaoks „{app:Place Flag on Map}“. „{app:Flag List}“ näitab kõiki, seal saab neid ka kustutada."
+ },
+ "tramlines": {
+  "ask": [
+   "Tee tehnorajad",
+   "Sea pritsile sõidujäljed valmis",
+   "Jäta külvates rattarööpad",
+   "Read hilisemaks pritsimiseks",
+   "Sulge rataste jaoks kaks rida",
+   "Iga neljas käik tehnorada",
+   "Kuhu pritsi rattad jooksma hakkavad?",
+   "Kavanda rajad nisus",
+   "Tehnoradade vahe 24 meetrit"
+  ],
+  "answer": "Kõigepealt on vaja joont. Ava vasakul „{app:Field Tools}“, „{app:Field Builder}“, leht „{app:Tram}“. Seal sead pritsi laiuse ja käikude arvu."
+ },
+ "no-turn": {
+  "ask": [
+   "Ta ei tee U-pööret",
+   "Ütleb, et pöördeks pole ruumi",
+   "U-pööre lükatakse tagasi",
+   "Ruumi pole, kurdab rea lõpus",
+   "Miks ta siin pööramisest keeldub?",
+   "Pöördenool jääb punaseks",
+   "Selles otsas automaatpööret ei joonistata",
+   "Põllu nurgas ta ei keera",
+   "Pööre võimatu, mis nüüd?"
+  ],
+  "answer": "Selles otsas peab nii järgmisel käigul kui pöördel olema piisavalt ruumi. „{app:Vehicle & Tool}“, „{app:Configure Tool…}“, leht „{app:U-Turn}“: väiksem raadius või väiksem kaugus piirist annab ruumi. Kui ei mahu, keera käsitsi."
+ },
+ "turn-size": {
+  "ask": [
+   "Tee pööre laiemaks",
+   "Sea pöörderaadius",
+   "U-pööre on mu riistale liiga järsk",
+   "Veotiisel läheb ringi keerates vastu rehvi",
+   "Suurem kaar rea lõpus",
+   "Keerab liiga järsult",
+   "Kui kaugel servast ta pööramist alustab?",
+   "Mu traktor nii kitsalt ei pööra",
+   "Laugem silmus palun"
+  ],
+  "answer": "Ava vasakul „{app:Vehicle & Tool}“, „{app:Configure Tool…}“, leht „{app:U-Turn}“. Seal on raadius, kaugus piirist ja sirge lõik pärast pööret."
+ },
+ "skip-rows": {
+  "ask": [
+   "Jäta pöördel read vahele",
+   "Keera iga teise käigu peale",
+   "Jäta üks käik vahele",
+   "Kaks rida vahele, et ringi keeramiseks rohkem ruumi oleks",
+   "Hüppa üle naaberkäigu",
+   "Üle ühe raja, vahed täidan hiljem",
+   "Vahelejätmise loendur",
+   "Kõrvalreale otse ei saa, mine üks edasi",
+   "Vahelduvad käigud"
+  ],
+  "answer": "Kui joon on valitud, seab üks nupp kaardi all, mitu rida vahele jääb. Kõrvalnupp muudab järjekorda: tavaline, vaheldumisi või juba tehtu vahele jätmine. Tavaline vahele jäetud ridadele tagasi ei tule."
+ },
+ "turn-by-hand": {
+  "ask": [
+   "Keera nüüd vasakule",
+   "U-pööre nupuvajutusega",
+   "Alusta pööret ise",
+   "Pööra siinsamas paremale",
+   "Tahan ise öelda, millal keerab",
+   "Keera enne lõppu, ees on märg lohk",
+   "Kollane pöördenool",
+   "Tee pööre käsitsi käsu peale",
+   "Keera kohe ringi"
+  ],
+  "answer": "Kui automaatrool on sees, puuduta kaardil kollast noolt vasakule või paremale: traktor keerab kohe, nii et vaata enne ringi! Kui nooli pole, lülita „{app:U-Turn}“ sisse: „{app:Screen & Alerts}“, „{app:Buttons & Sounds}“."
+ },
+ "recorded-path": {
+  "ask": [
+   "Salvesta mu tee ja sõida see uuesti",
+   "Korda sama teekonda",
+   "Salvesta rada",
+   "Õpeta talle marsruut ja las mängib tagasi",
+   "Sõida iga kord sama teed hoidlani",
+   "Minu sõidu taasesitus",
+   "Salvesta tee, mille läbi viljapuuaia sõitsin",
+   "Jäta see sõit meelde",
+   "Mine täpselt sealt, kust enne käisin"
+  ],
+  "answer": "Põld avatud: „{app:Field Tools}“, „{app:Recorded Path}“, sõida salvestamise ajal, siis salvesta. Hiljem vali „{app:Playback}“ all, käivita ja lülita automaatrool sisse. Traktor roolib siis ise rajale: jälgi teed!"
+ },
+ "obstacle": {
+  "ask": [
+   "Põllul on post",
+   "Joonista põllu sisse saareke",
+   "Hoia sektsioonid tiigi ümber kinni",
+   "Elektrimast keset põldu",
+   "Maatüki sees on puudetukk",
+   "Lõika põllust auk välja",
+   "Kaev, millest pean ümber sõitma",
+   "Sisepiir",
+   "Ära pritsi keskel olevat soolaiku"
+  ],
+  "answer": "Kui piir on olemas, ava vasakul „{app:Field Tools}“, siis „{app:Boundary}“. Sõida takistusele ring peale või joonista see. Selle sees lähevad sektsioonid kinni. Ümber rooli ise."
+ },
+ "pivot-field": {
+  "ask": [
+   "Juhtimine ringis",
+   "Keskpöördega vihmutiga põld",
+   "Jooned ümber ringi keskpunkti",
+   "Ümmargune vihmutiga põld",
+   "Ringikujulised rajad",
+   "Kastame pöördvihmutiga",
+   "Sõida ringe ümber keskpunkti",
+   "Sirgete ridade asemel rõngad",
+   "Vihmuti jätab rööpad, järgi neid"
+  ],
+  "answer": "Puuduta kaardi all AB-nuppu, siis „{app:Quick AB Line}“. „{app:Water Pivot}“ all sõidad osa ringist või kirjutad keskpunkti asukoha."
+ },
+ "easy-drive": {
+  "ask": [
+   "Sõida sirgelt ilma põldu tegemata",
+   "Kiire juhtimine ainult tänaseks",
+   "Alusta kohe, salvestamata",
+   "Tahan lihtsalt joont, muud midagi",
+   "Aitan naabrit, midagi pole vaja salvestada",
+   "Jäta seadistamine vahele ja lähme",
+   "Ainult valgusriba pooleks tunniks",
+   "Ajutine töö ilma nimeta",
+   "Lihtne režiim, kirjutan laiuse ja minek"
+  ],
+  "answer": "Sulge enne avatud põld. Ava vasakul „{app:Field Operations}“, siis „{app:Easy Drive}“. Kirjuta töölaius ja sõida. Sulgemisel ei jää sellest midagi alles."
+ },
+ "line-from-edge": {
+  "ask": [
+   "Joon piki põllu serva",
+   "Tee AB-joon põllupiirist",
+   "Rööbiti pikima küljega",
+   "Read pika heki suunas",
+   "Kasuta piiri juhtjoonena",
+   "Võta suund maatüki küljelt",
+   "Rada aia kõrvale, tehtud piirjoonest",
+   "Juhtjoon igale küljele",
+   "Järgi ümbermõõdu kuju"
+  ],
+  "answer": "Puuduta kaardi all AB-nuppu, siis „{app:Quick AB Line}“. „{app:From Field Boundary}“ all teeb ta joone pikimast servast, kõigist servadest või kõvera piki piiri."
+ },
+ "clear-coverage": {
+  "ask": [
+   "Puhasta värvitud ala",
+   "Alusta põldu uuesti otsast",
+   "Kustuta kate",
+   "Pühi roheline värv maha",
+   "Näitab kõike tehtuna, aga tahan uuesti teha",
+   "Teine pritsimine, kaart peab puhas olema",
+   "Lähtesta töödeldud ala",
+   "Võta värv põllult ära",
+   "Unusta, mis ma siin sõitsin"
+  ],
+  "answer": "Ava vasakul „{app:Field Tools}“, siis „{app:Delete Applied Area}“. Seda ei saa tagasi võtta. Uueks tööks on parem alustada uut tööd: siis jääb vana alles."
+ },
+ "overlap": {
+  "ask": [
+   "Sea ülekate",
+   "Käigud peaksid kümme sentimeetrit kattuma",
+   "Jäta meelega käikude vahele vahe",
+   "Tahan, et käigud veidi üksteise peale läheksid",
+   "Mine viis sentimeetrit eelmise käigu sisse",
+   "Varu, et midagi vahele ei jääks",
+   "Read natuke tihedamalt kokku",
+   "Kui palju ma naaberriba peale sõidan?",
+   "Vahe kitsam kui masina laius"
+  ],
+  "answer": "Ava vasakul „{app:Vehicle & Tool}“, „{app:Configure Tool…}“, leht „{app:Tool}“, seal „{app:Offset}“. Välja „{app:Overlap / gap}“ alla kirjutad, kui palju ja kas see on ülekate või vahe."
+ },
+ "section-timing": {
+  "ask": [
+   "Sektsioonid lülituvad liiga hilja",
+   "Avab pihustid liiga vara",
+   "Pöörderiba juurde jääb tegemata riba",
+   "Poom sulgub alles siis, kui olen servast üle",
+   "Külv algab meeter joone tagant",
+   "Klappide viivitus",
+   "Sea ettevaatus paika",
+   "Avab siis, kui olen juba vilja sees",
+   "Külviku sisse- ja väljalülituse ajad"
+  ],
+  "answer": "Ava vasakul „{app:Vehicle & Tool}“, „{app:Configure Tool…}“, leht „{app:Tool}“, „{app:Timing}“. Suurem „{app:Look ahead on (s)}“ avab varem, suurem „{app:Look ahead off (s)}“ sulgeb varem."
+ },
+ "section-setup": {
+  "ask": [
+   "Mitu sektsiooni mu pritsil on?",
+   "Sea iga sektsiooni laius",
+   "Jaga poom sektsioonideks",
+   "Mu poomil on seitse kolmemeetrist osa",
+   "Sektsioonide arv",
+   "Jaota prits osadeks",
+   "Välimised osad on keskmistest kitsamad",
+   "Kaheksarealine külvik, iga rida eraldi",
+   "Kuidas sektsioone juurde panna?"
+  ],
+  "answer": "Ava vasakul „{app:Vehicle & Tool}“, „{app:Configure Tool…}“, leht „{app:Tool}“, „{app:Sections}“. Kirjuta, mitu neid on ja kui lai igaüks. Kokku tuleb töölaius."
+ },
+ "one-section": {
+  "ask": [
+   "Lülita üks sektsioon käsitsi välja",
+   "Sulge ainult poomi vasak pool",
+   "Sektsioonid käsitsi",
+   "Pane kraavi ääres viimane pihustirühm kinni",
+   "Jäta parem tiib välja",
+   "Tahan osi klõpsates sisse ja välja lülitada",
+   "Poomi käsirežiim",
+   "Lülita pool pritsi välja",
+   "Üks osa peab kinni jääma"
+  ],
+  "answer": "Puuduta sektsiooni nuppu reas kaardi all: see vahetub väljas, automaatse ja sees vahel. „{app:Manual sections}“ paremas servas lülitab kõik käsitsi."
+ },
+ "area-done": {
+  "ask": [
+   "Mitu hektarit olen teinud?",
+   "Kui palju põllust on veel teha?",
+   "Millal ma valmis saan?",
+   "Mis pindala praeguseks on?",
+   "Kui suur tükk on veel ees?",
+   "Sellel põllul jäänud aeg",
+   "Kas tasub ülejäänuga täna alustada?",
+   "Mitu protsenti on valmis",
+   "Näita töödeldud ala"
+  ],
+  "answer": "Puuduta numbririda kaardi ülaosas: seal on tehtud ja järelejäänud ala, ülekate ja jäänud aeg. Möödunud päevade jaoks on leht „{os:m-worklog}“."
+ },
+ "hydraulic": {
+  "ask": [
+   "Tõsta riist pöörderibal üles",
+   "Automaatne hüdrotõstuk",
+   "Haakeriist ei tõuse ise",
+   "Tõsta ader rea lõpus iseenesest",
+   "Kolmepunktirippsüsteem automaatselt üles-alla",
+   "Lase uuesti alla, kui tagasi sisse sõidan",
+   "Tõstuk ei reageeri",
+   "Peaks kultivaatori enne keeramist üles võtma",
+   "Sea tõstmise ajad"
+  ],
+  "answer": "Vaja on masinamoodulit ja sisselülitatud pöörderiba. Tõstuk ja ajad: „{app:Vehicle & Tool}“, „{app:Configure Tool…}“, leht „{app:Machine}“. Siis liigub riist sõites ise: proovi, kui kedagi lähedal pole!"
+ },
+ "isobus": {
+  "ask": [
+   "Ühenda ISOBUS-riist",
+   "Tööülesande kontroller üle ISOBUS-i",
+   "Riista pole CAN-siinil näha",
+   "Juhi pritsi läbi rohelise ümmarguse pistiku",
+   "Pressil on ISOBUS, kas siin töötab?",
+   "Ühenda CAN-adapter",
+   "Universaalterminal, TC, sektsioonid CAN-i kaudu",
+   "Laotur on ühendatud, aga ei ilmu",
+   "Käivita ISOBUS"
+  ],
+  "answer": "Ühenda CAN-adapter. Ava vasakul „{app:Network IO}“, {app:ISOBUS}, vali adapter ja vajuta käivita. Leht „{os:m-test}“ näitab, kas adapter leiti ja kas keegi vastab."
+ },
+ "hard-edge": {
+  "ask": [
+   "Riist käib keerates üle aia",
+   "Hoia haakeriist põllu sees",
+   "Serva ääres on kraav",
+   "Poom läheb ringi tulles vastu puid",
+   "Ära lase külvikul üle piiri ulatuda",
+   "Seal on müür, hoia tagumine ots eemale",
+   "Tagaosa ulatub naabri vilja",
+   "Range piir",
+   "Miski ei tohi servast üle minna"
+  ],
+  "answer": "Ava vasakul „{app:Field Tools}“, „{app:Boundary}“, ja märgi piir rangeks: siis jääb riist pöördel piiri sisse. Laia riistaga on automaatpöördeid siis vähem."
+ },
+ "aerial": {
+  "ask": [
+   "Näita satelliidipilti",
+   "Kaardil pole aerofotot",
+   "Ülaltpilt põllu alla",
+   "Tahaks näha puid ja teid nagu Google Mapsis",
+   "Taustafoto",
+   "Bingi pildid mu joonte alla",
+   "Kaart on ainult ruudustik, näita päris maad",
+   "Lülita pildid sisse",
+   "Mu maatüki ortofoto"
+  ],
+  "answer": "Puuduta vasakul ekraani pilti, siis „{app:Screen & Alerts}“, ja lülita sisse „{app:Aerial Imagery}“. Esimesel korral on vaja internetti ja piiriga põldu. Edasi on pilt masinas."
+ },
+ "new-field": {
+  "ask": [
+   "Tee uus põld",
+   "Alusta põllul esimest korda",
+   "Loo siia põld",
+   "Rentisin maad, pane see programmi",
+   "Lisa maatükk",
+   "Seda maad pole veel loendis",
+   "Esimest korda siin, kuidas alustada?",
+   "Anna sellele maale nimi ja alusta",
+   "Registreeri veel üks tükk"
+  ],
+  "answer": "Seisa põllul. Ava vasakul „{app:Field Operations}“, siis „{app:New Field}“, ja kirjuta nimi. Seejärel salvesta piir ja tee joon."
+ },
+ "open-field": {
+  "ask": [
+   "Ava põld",
+   "Alusta tööd salvestatud põllul",
+   "Kus mu põllud on?",
+   "Laadi jõeäärne suur tükk",
+   "Vali loendist põld",
+   "Olen tagasi maal, mille varem üles mõõtsin",
+   "Alusta töö",
+   "Näita mu maatükkide loendit",
+   "Millisel põllul ma olen? Ava see"
+  ],
+  "answer": "Ava vasakul „{app:Field Operations}“, siis „{app:Fields}“. Puuduta põldu ja vajuta „{app:Start a job on this field}“: siis tehtud töö jääb alles."
+ },
+ "go-on": {
+  "ask": [
+   "Jätka sealt, kus eile pooleli jäi",
+   "Jätka viimast tööd",
+   "Tee sama põlluga edasi",
+   "Võta eilsest õhtust üles",
+   "Vihm segas, nüüd tahan ülejäänu ära teha",
+   "Jätka",
+   "Too tagasi töö, mis pooleli jäi",
+   "Sama töö mis enne lõunat",
+   "Laadi eilne kate"
+  ],
+  "answer": "Ava vasakul „{app:Field Operations}“, siis „{app:Resume Last Job}“. Vanem töö on „{app:Jobs}“ all: puuduta seda ja see läheb edasi."
+ },
+ "close-field": {
+  "ask": [
+   "Sulge põld",
+   "Põld on valmis",
+   "Salvesta töö",
+   "Siin tehtud, lähen järgmisele",
+   "Lahku sellelt põllult",
+   "Kas ta salvestab, mis ma tegin?",
+   "Lõpeta töö",
+   "Välju maatükilt korralikult",
+   "Kuidas põllul otsad kokku tõmmata?"
+  ],
+  "answer": "Ava vasakul „{app:Field Operations}“ ja vajuta „{app:Close}“. Töö salvestub sõites ise. Kui küsib salvestamata katte kohta, vali „{app:Save to Job}“."
+ },
+ "delete-field": {
+  "ask": [
+   "Kustuta põld",
+   "Eemalda vanad põllud",
+   "Loendis on liiga palju põlde",
+   "Seda maad ma enam ei hari, võta ära",
+   "Korista mu maatükkide loend",
+   "Saa lahti proovipõllust",
+   "Kustuta maatükk",
+   "Viska eelmise hooaja põllud ära",
+   "Eemalda põld terminalist"
+  ],
+  "answer": "Lehel „{os:m-fields}“ märgi põllud ja vajuta „{os:fi-del}“. Kui põld on avatud, sulge see enne. „{os:fi-kept}“ alt saad selle veel mõnda aega tagasi."
+ },
+ "kml": {
+  "ask": [
+   "Laadi KML-fail",
+   "Tee põld Google Earthist",
+   "Põld ISO-XML-failist",
+   "Joonistasin maatüki arvutis, kuidas see sisse saada?",
+   "Kontorist anti maa kuju failina",
+   "Impordi toetuste kaardilt",
+   "Muuda KML põlluks",
+   "Impordi ISOXML mu talutarkvarast",
+   "TASKDATA kaust"
+  ],
+  "answer": "Kopeeri fail pulgale ja pane pulk sisse. Lehel „{os:m-fields}“ vali „{os:fi-stick}“ ja kopeeri. Siis kaardist vasakul: „{app:Field Operations}“, „{app:From KML}“ või „{app:From ISO-XML}“."
+ },
+ "fields-to-stick": {
+  "ask": [
+   "Kopeeri mu põllud USB-pulgale",
+   "Vii põllud mu arvutisse",
+   "Salvesta ainult põllud",
+   "Ekspordi maatükid",
+   "Vajan põllufaile arvutis",
+   "Saa põllud sellest tahvlist välja",
+   "Pane paar põldu mälupulgale",
+   "Anna töövõtjale maatükid pulga peal",
+   "Kirjuta põllud välja"
+  ],
+  "answer": "Pane pulk sisse. Lehel „{os:m-fields}“ märgi põllud ja vajuta „{os:fi-out}“. Oota, kuni ta ütleb, et võid pulga välja võtta."
+ },
+ "send-field": {
+  "ask": [
+   "Saada põld teise traktorisse",
+   "Kopeeri põld ilma pulgata",
+   "Too põld teisest terminalist",
+   "Anna see maatükk venna terminali",
+   "Üle WiFi kahe terminali vahel",
+   "Teisel juhil on ka seda põldu vaja",
+   "Võta maatükk teisest karbist vastu",
+   "Jaga põldu koodiga",
+   "Saada põld üle pritsitraktorisse"
+  ],
+  "answer": "Mõlemad peavad olema samas WiFi-s. Saajas ava „{os:m-fields}“ ja vajuta „{os:sh-get}“: ilmub kood. Teises märgi põld, vajuta „{os:sh-send}“ ja kirjuta kood."
+ },
+ "agshare": {
+  "ask": [
+   "Laadi põld AgShare'i üles",
+   "Laadi põlde internetist alla",
+   "Mis on AgShare?",
+   "Pane mu põld pilve",
+   "Põllud veebis, kus sisse logida?",
+   "Sisesta AgShare'i võti",
+   "Jaga põlde veebis teiste talunikega",
+   "Too maatükk pilvest",
+   "Põldude veebilehe API võti"
+  ],
+  "answer": "AgShare on põldude koht internetis. Selles programmi versioonis on see välja lülitatud, nii et nuppe pole. Vii põllud teise masinasse pulgaga või üle WiFi: leht „{os:m-fields}“."
+ },
+ "work-log": {
+  "ask": [
+   "Kust näen, mida ma iga päev tegin?",
+   "Eelmise nädala tunnid ja hektarid",
+   "Tee mu töödest Exceli tabel",
+   "Mida ma teisipäeval tegin?",
+   "Minu tööde päevik",
+   "Vajan arve jaoks nimekirja",
+   "Ametile aruanne, millal mis põldu pritsisin?",
+   "Kuu kokkuvõte",
+   "Ekspordi tunnid tabelisse"
+  ],
+  "answer": "Leht „{os:m-worklog}“ näitab päevade kaupa: põld, masin, tunnid ja hektarid. See täitub ise, kui töö on avatud. „{os:wl-save}“ teeb Excelile tabeli."
+ },
+ "auto-copy": {
+  "ask": [
+   "Kopeeri põllud iseenesest",
+   "Automaatne varukoopia pulgale",
+   "Jäta pulk salvestamiseks sisse",
+   "Unustan alati salvestada, tee seda minu eest",
+   "Iga tunni tagant koopia mälupulgale",
+   "Hoia pulk terve hooaja sees",
+   "Maatükkide ajastatud salvestamine",
+   "Kas pulgale kirjutatakse ise?",
+   "Regulaarsed koopiad, ilma et ma midagi teeks"
+  ],
+  "answer": "Lehel „{os:m-usb}“ lülita sisse „{os:us-auto}“. Sisse jäetud pulk saab iga tund uue koopia. Ära tõmba seda välja, kui väike pulk vasakul vilgub."
+ },
+ "vehicle-setup": {
+  "ask": [
+   "Sea uus traktor üles",
+   "Sisesta teljevahe",
+   "Mu traktori mõõdud",
+   "Ostsin suurema traktori, kuhu see sisestada?",
+   "Vahe esi- ja tagasilla vahel",
+   "Rataste rööbe laius",
+   "Lisa sõiduk",
+   "Liigendraamiga traktor või kombain, kust valida?",
+   "Minu Fendti mõõtmed"
+  ],
+  "answer": "Ava vasakul „{app:Vehicle & Tool}“, siis „{app:Configure Vehicle…}“. Kirjuta teljevahe, rööbe ja antenni asukoht. Mõõda need, ära arva: roolimine toetub neile."
+ },
+ "change-tool": {
+  "ask": [
+   "Vaheta teisele salvestatud riistale",
+   "Haakisin teise riista taha",
+   "Laadi pritsi seaded",
+   "Lülita kahe traktori vahel",
+   "Täna pritsin, eile külvasin, vaheta profiil",
+   "Vali loendist äke",
+   "Panin vana külviku tagasi, võta selle väärtused",
+   "Kasuta teise traktori profiili",
+   "Laadi valitud",
+   "Arvab ikka, et niiduk on taga"
+  ],
+  "answer": "Ava vasakul „{app:Vehicle & Tool}“. Puuduta loendites soovitud traktorit ja haakeriista, siis vajuta „{app:Load Selected}“."
+ },
+ "tools-to-stick": {
+  "ask": [
+   "Kopeeri riistade seaded pulgale",
+   "Vii traktori seaded teise terminali",
+   "Sõidukid ja tööriistad USB-pulgale",
+   "Ekspordi masinaprofiilid",
+   "Sama külvik kahe traktoriga, kuidas väärtused üle viia?",
+   "Pane roolimise väärtused mälupulgale",
+   "Impordi sõiduki profiil",
+   "Anna mu riista fail sõbrale",
+   "Kanna profiilid ühest karbist teise"
+  ],
+  "answer": "Pane pulk sisse ja ava „{os:m-usb}“: seal on „{os:vt-title}“. Kui laadid teise traktori seaded, kontrolli enne sõitu mõõdud ja roolimine üle."
+ },
+ "tool-offset": {
+  "ask": [
+   "Riist pole keskel",
+   "Niiduki nihe paremale",
+   "Mu riist töötab ühele küljele",
+   "Multšer ripub paremale välja",
+   "Traktori taga külje peale nihutatud",
+   "Külgniiduk, kuidas talle öelda?",
+   "Ader istub keskelt mööda",
+   "Pool meetrit traktorist vasemal",
+   "Ebasümmeetriline haakeriist"
+  ],
+  "answer": "Ava vasakul „{app:Vehicle & Tool}“, „{app:Configure Tool…}“, leht „{app:Tool}“, „{app:Offset}“. Kirjuta, kui kaugel on riista keskkoht traktori keskelt ja kummal pool."
+ },
+ "hitch": {
+  "ask": [
+   "Värvitud ala on riistast taga või ees",
+   "Järelveetava riista seadistus",
+   "Veotiisli pikkus",
+   "Värv ilmub liiga ette",
+   "Rippes või järel, kus ma valin?",
+   "Kaugus haakepunktist piideni",
+   "Kate jääb mu külvikust maha",
+   "Ette paigaldatud tööriist",
+   "Vahelveetav, õhuvanker külviku taga"
+  ],
+  "answer": "„{app:Vehicle & Tool}“, „{app:Configure Tool…}“: vali „{app:Type}“, siis „{app:Hitch}“. Järelveetav: pikkus veopoldist ratasteni ja lehel „{app:Pivot}“ ratastest töökohani. Rippriist: kaugus töökohani."
+ },
+ "wifi-fails": {
+  "ask": [
+   "WiFi ei ühendu",
+   "Vale WiFi parool",
+   "Minu võrku pole loendis",
+   "Ütleb kogu aeg, et ruuteri võti on vale",
+   "Ei leia mu ruuterit",
+   "Proovib liituda ja annab alla",
+   "Traadita ühendus kukub pidevalt ära",
+   "Mu telefoni jagatud võrk ei ilmu",
+   "Peidetud võrgunimi"
+  ],
+  "answer": "Vaata parool üle: suured ja väikesed tähed loevad. Mine ruuterile või telefonile lähemale ja vajuta „{os:wifi-scan}“. Nime varjav võrk on „{os:wifi-other}“ all."
+ },
+ "mobile": {
+  "ask": [
+   "Internet SIM-kaardiga",
+   "Mobiilne internet ei tööta",
+   "Sisesta SIM-kaardi PIN",
+   "Panin andmesidekaardi sisse, midagi ei juhtu",
+   "4G-modem",
+   "LTE-pulk tahvlis",
+   "Andmepakett, kuhu ma APN-i panen?",
+   "Netti mobiilivõrgu kaudu",
+   "Kuhu SIM-kaart käib?"
+  ],
+  "answer": "Kui masinas on modem, on olemas leht „{os:m-mobile}“: lülita see sisse ja kirjuta küsimisel kaardi PIN. Kui lehte menüüs pole, pole süsteem modemit leidnud."
+ },
+ "own-wifi": {
+  "ask": [
+   "Terminal tehku oma WiFi",
+   "Kasuta telefoni ilma ruuterita",
+   "Põllul WiFi tahvli jaoks",
+   "Ole ise leviala",
+   "Loo pääsupunkt",
+   "Kabiinis ruuterit pole, kuidas mu tahvel sisse saab?",
+   "Las telefon liitub otse selle karbiga",
+   "Jaga terminalist traadita võrku",
+   "Pääsupunkt sisse, palun"
+  ],
+  "answer": "Lehel „{os:m-wifi}“ lülita sisse „{os:hs-title}“. Sealsed QR-koodid toovad telefoni võrku. Sel ajal pole masinal WiFi kaudu internetti."
+ },
+ "cable-address": {
+  "ask": [
+   "Millist aadressi terminal vajab?",
+   "Sea IP-aadress",
+   "Moodulid on teises vahemikus",
+   "Mis on 192.168.5?",
+   "Vale alamvõrk",
+   "Etherneti seaded",
+   "Paranda karbi võrgunumber",
+   "Plaatide kohtvõrgu seadistus",
+   "Püsiv IP kaabliporti"
+  ],
+  "answer": "Moodulid kasutavad enamasti 192.168.5.x, masinal on siis 192.168.5.10. Lehel „{os:m-wired}“, jaotises „{os:cc-title}“, vajuta „{os:cc-go}“: see ütleb, kas aadress sobib, ja pakub muutmist."
+ },
+ "loose-contact": {
+  "ask": [
+   "Moodul kukub aeg-ajalt ära",
+   "Kaablis on logisev kontakt",
+   "Ühendus tuleb ja läheb",
+   "August üle sõites kaob roolikarp ära",
+   "Liiguta pistikut, et viga leida",
+   "Kaotab plaadi sekundiks ja saab tagasi",
+   "Kuskil on kehv pistik",
+   "Katkine juhe, kuidas seda leida?",
+   "Juhtmestikus hootine viga"
+  ],
+  "answer": "Lehel „{os:m-wired}“ ava „{os:cw-title}“. Seisa paigal, vajuta „{os:cw-go}“ ja liiguta kaableid ükshaaval: kus kontakt kaob, läheb rida punaseks ja kostab heli."
+ },
+ "volume": {
+  "ask": [
+   "Tee valjemaks",
+   "Häält pole",
+   "Piiksumine on liiga vali",
+   "Ma ei kuule mootori kõrvalt alarmi",
+   "Vaigista see lärm",
+   "Kõlar on vait",
+   "Lõpeta piiksumine",
+   "Keera heli maha",
+   "Millised hoiatused häält teevad?"
+  ],
+  "answer": "Puuduta all vasakul kella: seal on helitugevuse liugur. Leht „{os:m-test}“ laseb proovida kolme tooni. Häirehelid valid vasakul ekraani pildi all: „{app:Screen & Alerts}“, „{app:Buttons & Sounds}“."
+ },
+ "size": {
+  "ask": [
+   "Kõik on liiga väike",
+   "Suuremad tähed ja nupud",
+   "Kiri on liiga suur",
+   "Ilma prillideta ma seda ei loe",
+   "Mu näpud on nende ikoonide jaoks liiga jämedad",
+   "Suurenda teksti",
+   "Ekraani mastaap",
+   "Font on tilluke",
+   "Menüüd ei mahu ekraanile, tee väiksemaks"
+  ],
+  "answer": "Lehel „{os:m-screen}“ muuda „{os:scale}“. Kui pilt pole hea, oota: ilma vastuseta läheb see ise tagasi."
+ },
+ "rotate": {
+  "ask": [
+   "Keera pilti",
+   "Ekraan on tagurpidi",
+   "Kasuta tahvlit püsti",
+   "Püstpilt rõhtpildi asemel",
+   "Kinnitasin tahvli valepidi",
+   "Pilt on külili",
+   "Pööra ekraan ümber",
+   "Muuda ekraani suunda",
+   "Kõik on pea peal"
+  ],
+  "answer": "Lehel „{os:m-screen}“ vali „{os:rotate}“ alt. Ekraan läheb hetkeks mustaks. Kui pilt pole hea, oota: see läheb ise tagasi."
+ },
+ "night": {
+  "ask": [
+   "Öösel tume kaart",
+   "Vaheta päeva ja öö vahel",
+   "Kaart pimestab pimedas",
+   "Must taust, kui päike looja läheb",
+   "Töötan hilja, valge kaart teeb silmadele haiget",
+   "Tume režiim",
+   "Päevavärvid palun",
+   "Vaheta hämaras teemat",
+   "Öine teema"
+  ],
+  "answer": "Puuduta vasakul ekraani pilti, siis „{app:Screen & Alerts}“: „{app:Day/Night Theme}“ muudab kohe, „{app:Auto Day/Night}“ teeb seda ise. Heleduseks puuduta all vasakul kella."
+ },
+ "clock": {
+  "ask": [
+   "Kell on vale",
+   "Sea kellaaeg",
+   "Kuupäev pole õige",
+   "Käib tunni võrra ees",
+   "Mis kell selle asja peal on?",
+   "Suveaeg, ise üle ei läinud",
+   "Arvab, et on möödunud aasta",
+   "Muuda tunde ja minuteid",
+   "Kell jääb taha"
+  ],
+  "answer": "Internetiga seab ta end ise; vaata ainult, kas ajavöönd on lehel „{os:m-region}“ õige. Ilma internetita kasuta seal „{os:ck-title}“. Tee seda paigal seistes."
+ },
+ "frozen": {
+  "ask": [
+   "Ekraan on kinni jooksnud",
+   "Programm hangub",
+   "Puudutan, aga midagi ei juhtu",
+   "On kinni, pilt ei liigu",
+   "Rakendus jooksis kokku",
+   "Ei reageeri enam",
+   "Pilt seisab sõidu ajal",
+   "Sunni taaskäivitus, ta ei vasta",
+   "Täiesti lukus"
+  ],
+  "answer": "Rooli käsitsi. Hangunud ekraan käivitub umbes poole minuti pärast ise uuesti, automaatrool väljas. Kui ei, peatu, ava „{os:m-power}“ ja vajuta „{os:pw-app}“ või hoia toitenuppu, kuni masin kustub."
+ },
+ "power-gone": {
+  "ask": [
+   "Lülitu välja, kui süüde on maas",
+   "Hommikul on aku tühi",
+   "Lülitu ise välja",
+   "Kui võtme välja võtan, peaks magama jääma",
+   "Seisab kuuris terve öö sees",
+   "Tühjendab öösel traktori aku",
+   "Automaatne väljalülitus pärast parkimist",
+   "Kustu mõni minut pärast mootori seiskamist",
+   "Unustan seda välja lülitada"
+  ],
+  "answer": "Akuga masin saab mõni minut pärast toite kadumist ise kustuda: leht „{os:m-power}“, „{os:po-set}“. Ekraanil jookseb loendus ja sa saad selle peatada."
+ },
+ "battery": {
+  "ask": [
+   "Hoia aku terve",
+   "Lae ainult 80 protsendini",
+   "Aku ei pea kaua vastu",
+   "On kogu aeg juhtme otsas, kas see teeb liiga?",
+   "Piira laadimist",
+   "Akumulaator on läbi",
+   "Mis seisus aku on?",
+   "Ilma laadijata töötab ainult pool tundi",
+   "Kaitse tahvli akut ülelaadimise eest"
+  ],
+  "answer": "Lehel „{os:m-power}“ lülita sisse „{os:bc-set}“, kui su masin seda oskab. Leht „{os:m-test}“ näitab, kui heas seisus aku veel on."
+ },
+ "touch-test": {
+  "ask": [
+   "Puuteekraan ei vasta ühes kohas",
+   "Testi masinat",
+   "Kas sellel tahvlil töötab kõik?",
+   "Klaasi üks nurk on surnud",
+   "Kontrolli riistvara",
+   "Ostsin just selle tahvli, kas on korralik?",
+   "All ei tunne mu näppu ära",
+   "Proovi kõlarit, nuppe ja puudet",
+   "Seadme diagnostika"
+  ],
+  "answer": "Leht „{os:m-test}“ proovib puudet, heli, nuppe, akut ja seda, mis on ühendatud. Puuteekraani testiks värvi see sõrmega roheliseks: mis jääb tumedaks, see ei vasta."
+ },
+ "storage-full": {
+  "ask": [
+   "Mälu on täis",
+   "Ruumi pole piisavalt",
+   "Tee masinas ruumi",
+   "Ketas täis",
+   "Uutele põldudele pole kohta",
+   "Mitu gigabaiti on vaba?",
+   "Ütleb, et mälu on vähe",
+   "Mida võin ära visata, et ruumi saada?",
+   "Kettaruum saab otsa"
+  ],
+  "answer": "Kopeeri mittevajalikud põllud pulgale ja kustuta need lehel „{os:m-fields}“. Vaba ruumi näed lehel „{os:m-service}“."
+ },
+ "too-hot": {
+  "ask": [
+   "Masin on väga kuum",
+   "Päikese käes läheb aeglaseks",
+   "Tahvel lülitub kuumaga välja",
+   "Selle peal võiks muna praadida",
+   "Ülekuumenemine",
+   "Küpseb tuuleklaasi taga",
+   "Keskpäeval on uimane",
+   "Mis ta temperatuur on?",
+   "Suvel kustub kabiinis iseenesest"
+  ],
+  "answer": "Hoia teda päikese eest ja õhuavad vabad. Kuumaga muutub ta aeglaseks ja võib ise välja lülituda. Temperatuur on lehel „{os:m-service}“."
+ },
+ "go-back": {
+  "ask": [
+   "Mine tagasi vanale versioonile",
+   "Uus versioon on halvem",
+   "Võta uuendus tagasi",
+   "Pärast uuendust ei tööta miski korralikult",
+   "Eelmine meeldis rohkem",
+   "Alandamine vanemale",
+   "Pane eelmise nädala tarkvara tagasi",
+   "Keera tagasi",
+   "Uuendus lõhkus ära"
+  ],
+  "answer": "Lehel „{os:m-update}“, „{os:up-back}“ all, vali „{os:up-back-app}“ või „{os:up-back-system}“. Põllud ja seaded jäävad alles. Tee seda paigal seistes."
+ },
+ "update-stick": {
+  "ask": [
+   "Uuenda ilma internetita",
+   "Paigalda uus versioon pulgalt",
+   "Uuendusfail USB peal",
+   "Hoovis pole levi, kuidas uuendada?",
+   "Laadisin faili kodus arvutis alla",
+   "Võrguühenduseta uuendus",
+   "Too tarkvara mälupulgaga",
+   "Uuendamine mälupulga abil",
+   "Mis faili ma uuendamiseks pulgale panen?"
+  ],
+  "answer": "Kopeeri allalaaditud uuendusfail arvutis pulgale ja pane pulk siia. Lehel „{os:m-update}“ vajuta „{os:up-usb}“. Tee seda hoovis, mitte enne tööd."
+ },
+ "pin": {
+  "ask": [
+   "Lukusta seaded PIN-iga",
+   "Unustasin PIN-i",
+   "Keegi teine ei tohiks asju muuta",
+   "Tööline näpib kogu aeg seadeid",
+   "Kaitse menüüd parooliga",
+   "Lapselukk",
+   "Koodi ei mäleta",
+   "Hoia võõrad seadistustest eemal",
+   "Keela juhil muudatused teha"
+  ],
+  "answer": "Lehel „{os:m-service}“ on „{os:pi-set}“. Traktori ja roolimise seadeid see ei lukusta. Unustatud PIN-i eemaldab paigalduspulgal „{os:in-repair}“; põllud jäävad alles."
+ },
+ "what-happened": {
+  "ask": [
+   "Mis eile valesti läks?",
+   "Miks ta taaskäivitus?",
+   "Näita viimaste päevade tõrkeid",
+   "Vigade loend",
+   "Kustus keset tööd, miks ometi?",
+   "Probleemide ajalugu",
+   "Kas vool katkes?",
+   "Vaata hoiatusi tagantjärele",
+   "Üleeile miski ütles üles, räägi"
+  ],
+  "answer": "Lehel „{os:m-service}“ näitab loend „{os:fr-title}“ viimast 14 päeva: voolukatkestus, seiskunud programm ning vaikseks jäänud GPS, parandus või moodul."
+ },
+ "fault-data": {
+  "ask": [
+   "Salvesta andmed abilise jaoks",
+   "Praegu on miski valesti",
+   "Tee vea kohta fail",
+   "Saada arendajale logi",
+   "Veateade",
+   "Jupsib just praegu, märgi üles",
+   "Mehaanik tahab logifaile",
+   "Kogu diagnostika pulgale",
+   "Teata probleemist"
+  ],
+  "answer": "Puuduta all vasakul kella, siis „{os:rc-mark}“: see märgib aja üles. Hiljem salvesta lehel „{os:m-service}“, „{os:rc-title}“ all, fail pulgale. Seal on ka kohad, kus sõitsid."
+ },
+ "map-3d": {
+  "ask": [
+   "Näita kaarti 3D-s",
+   "Vaata põldu ülalt",
+   "Kalluta kaarti",
+   "Tahan linnulennuvaadet",
+   "Lame kaart palun",
+   "Perspektiiv nagu auto navis",
+   "Näe kaugemale ette",
+   "2D-vaade",
+   "Horisont on liiga madalal"
+  ],
+  "answer": "Puuduta vasakul ekraani pilti, siis 3D. Sealsed nooled kallutavad kaarti rohkem või vähem, 2D toob tagasi pealtvaate."
+ },
+ "zoom": {
+  "ask": [
+   "Tee kaart suuremaks",
+   "Suumi sisse ja välja",
+   "Põhi peaks olema üleval",
+   "Näen põllust liiga vähe, mine kaugemale",
+   "Too traktor lähemale",
+   "Kaart keerleb koos minuga, hoia paigal",
+   "Kahe näpuga kokku ja laiali",
+   "Näita tervet tükki korraga",
+   "Põhi üleval või sõidusuund üleval"
+  ],
+  "answer": "Kaardi üleval paremal olevad pluss ja miinus suurendavad ja vähendavad; ka kahe sõrmega saab. All paremal keskmine tähega nupp vahetab vaadet: H on sõidusuund üleval, N on põhi üleval."
+ },
+ "units": {
+  "ask": [
+   "Vaheta miilidele ja aakritele",
+   "Meetermõõdustik või inglise mõõdud",
+   "Näita meetreid ja hektareid",
+   "Näitab jalgu, tahan sentimeetreid",
+   "Kilomeetrid tunnis, mitte miilid",
+   "Tollid",
+   "Meil loetakse aakrites",
+   "Muuda mõõtühikute süsteemi",
+   "Kiiruse ühik on vale"
+  ],
+  "answer": "Ava kaardi ülemises vasakus nurgas menüü, siis „{app:App Settings}“. „{app:Units}“ alt vali „{app:Metric}“ või teine."
+ },
+ "look": {
+  "ask": [
+   "Näeb välja teistsugune kui AgOpenGPS",
+   "Muuda nuppude paigutust",
+   "Pane nupud sinna, kus nad olid",
+   "Olin vana ekraaniga harjunud",
+   "Kuhu kõik mu ikoonid läksid?",
+   "Klassikaline paigutus",
+   "Ma ei leia selles asetuses midagi",
+   "Tee nagu Windowsi programmis",
+   "Lülita AgOpenWebi kujundusele"
+  ],
+  "answer": "Puuduta vasakul ekraani pilti, siis „{app:Screen & Alerts}“: „{app:Look}“ all valid AgOpenGPS-i või AgOpenWebi paigutuse. Nupud teevad mõlemas sama."
+ },
+ "first-steps": {
+  "ask": [
+   "Mida esimesena teha?",
+   "Seadista terminal samm-sammult",
+   "Olen selles uus",
+   "Pakkisin just lahti, kuidas alustada?",
+   "Juhend algajale",
+   "Pole kunagi juhtimist kasutanud, aita",
+   "Vii mind läbi kogu seadistuse",
+   "Kust selle karbiga alustada?",
+   "Alustamine"
+  ],
+  "answer": "Ava „{os:m-ready}“ ja vajuta „{os:gu-again}“. See viib sind läbi keele, WiFi, kaabli ja moodulite, GPS-i ja paranduse ning näitab, kas igaüks töötab."
+ },
+ "all-ready": {
+  "ask": [
+   "Kas kõik on tööks valmis?",
+   "Kontrolli masin enne alustamist",
+   "Milline tuli peab roheline olema?",
+   "Kas võib sõitma minna?",
+   "Kiire hommikune kontroll",
+   "Kas GPS, RTK ja plaadid on korras?",
+   "Kõige seis",
+   "Mis on veel puudu, enne kui saan minna?",
+   "Stardieelne ülevaatus"
+  ],
+  "answer": "Ava „{os:m-ready}“: GPS, parandus, moodulid, internet ja toide on ühel lehel. Puuduta rida, mis pole roheline, ja avaneb leht, mis aitab."
+ },
+ "road": {
+  "ask": [
+   "Juhata mind põllule",
+   "Navigatsioon maanteel",
+   "Sõida aadressile",
+   "Kuidas saada järgmise küla põllule?",
+   "GPS-navi teele",
+   "Juhata mind koju",
+   "Marsruudi planeerimine talusse",
+   "Ma ei tea, kus see maa on, vii mind",
+   "Pöördejuhised teel"
+  ],
+  "answer": "Sulge enne põld. Ava vasakul „{app:Field Operations}“, siis „{app:Road navigation}“: vali salvestatud põld, aadress või punkt kaardil. Kiirus, pidurid ja liiklus jäävad sinu teha."
+ },
+ "firmware": {
+  "ask": [
+   "Kirjuta moodulisse uus püsivara",
+   "Uuenda rooliplaati",
+   "Flashi Teensy",
+   "Programmeeri plaat uuesti",
+   "Elektroonikale on uuemat koodi vaja",
+   "Kas siin saab hex-faili üles laadida?",
+   "Uuenda AiO plaati",
+   "Laadi roolikarpi tarkvara",
+   "Põleta Arduino"
+  ],
+  "answer": "Vasakul: „{app:Network IO}“, „{app:Module configurator}“. „{app:Write over the network}“ käib, kui moodulis on juba selline püsivara; USB kaudu on vaja Windowsi arvutit. Seisa paigal, automaatrool väljas, ja ära moodulit vahepeal välja lülita!"
+ },
+ "white-map": {
+  "ask": [
+   "Kaart on valge või tühi",
+   "Kaarti pole näha",
+   "Pärast käivitust on pilt must",
+   "Põllu asemel ainult tühi leht",
+   "Graafika on katki",
+   "Midagi ei joonistata",
+   "Pärast buutimist jääb mustaks",
+   "Pilt on sodi, triibud ja virvendus",
+   "Turvaline graafika"
+  ],
+  "answer": "Tee enne masinale taaskäivitus. Kui kaks käivitust järjest nurjuvad, näitab järgmine menüüd: vali turvaline graafika, aeglasem, aga joonistab. Kui ainult kaart jääb valgeks, salvesta abilisele lehel „{os:m-service}“ „{os:rc-title}“."
+ },
+ "what-can-you": {
+  "ask": [
+   "Mida sa oskad?",
+   "Mida ma sinult küsida võin?",
+   "Kes sa oled?",
+   "Tere",
+   "Aita mind",
+   "Kas sa oled robot või inimene?",
+   "Milleks sa hea oled?",
+   "Too mõni näidisküsimus",
+   "Kas sa oskad minu eest sõita või ainult rääkida?"
+  ],
+  "answer": "Tunnen seda terminali: roolimist, GPS-i, jooni, põlde, võrke ja seadeid. Seletan ja näitan, kuhu puudutada. Ma ise kunagi ei rooli, ei lülita ega muuda midagi."
+ }
+}

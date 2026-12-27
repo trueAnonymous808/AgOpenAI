@@ -1,0 +1,1724 @@
+{
+ "no-steer": {
+  "ask": [
+   "Zašto ne upravlja?",
+   "Autopilot se neće uključiti",
+   "Automatsko upravljanje se samo isključilo",
+   "Volan se ne miče kad stisnem gumb za autopilot",
+   "Neće preuzeti volan",
+   "Autopilot je mrtav, moram sam držati volan",
+   "Zašto traktor ne ide sam po liniji?",
+   "Samoupravljanje mi stalno ispada",
+   "Ne hvata volan nikako"
+  ],
+  "answer": "Gledam što stroj upravo sada mjeri."
+ },
+ "no-gps": {
+  "ask": [
+   "Nema GPS-a",
+   "Ne nalazi položaj",
+   "Gdje je GPS signal?",
+   "Nema pojma gdje sam",
+   "Uopće nema satelita",
+   "Prijamnik ništa ne hvata",
+   "Piše da nema fiksa, traktora nema nigdje",
+   "Izgubili smo nebo, nema signala",
+   "Je li GPS prijamnik crkao?"
+  ],
+  "answer": "Pogledajte vidi li antena nebo i je li joj kabel utaknut. Na stranici {os:m-wired} pod {os:cc-title} vidi se koji se moduli čuju."
+ },
+ "no-ntrip": {
+  "ask": [
+   "Nema RTK korekcije",
+   "NTRIP se ne spaja",
+   "Zašto je samo float, a nema RTK fiksa?",
+   "Korekcijski signal ne dolazi",
+   "Vječno stoji na floatu",
+   "Od bazne stanice ne dobivam ništa",
+   "Ne mogu do castera",
+   "Jutros RTK nikako da proradi",
+   "NTRIP je crven, ništa ne stiže"
+  ],
+  "answer": "Korekciji treba internet: prvo pogledajte {os:m-ready}. Zatim otvorite {app:Network IO} lijevo od karte i dodirnite gumb {app:NTRIP}: naslov ondje kaže što ne valja."
+ },
+ "modules": {
+  "ask": [
+   "Modul se ne javlja",
+   "Moduli nisu zeleni",
+   "Upravljački modul nije spojen",
+   "Kutija za upravljanje ne priča s tabletom",
+   "Pločica u kabini je mrtva",
+   "Ne vidi elektroniku",
+   "Modul stroja je crven",
+   "Nema odgovora od upravljačke jedinice",
+   "Ne nalazi Teensy"
+  ],
+  "answer": "Pogledajte napajanje i mrežni kabel modula. Na stranici {os:m-wired}, pod {os:cc-title}, stisnite gumb {os:cc-go}: pokaže tko je na kabelu i ponudi da ispravi krivu adresu."
+ },
+ "old-fields": {
+  "ask": [
+   "Kako da učitam stare parcele?",
+   "Kopiranje parcela s USB sticka",
+   "Prebaci moje parcele iz AgOpenGPS-a",
+   "Imam lanjske parcele na sticku, ubaci ih",
+   "Uvoz mojih prijašnjih parcela",
+   "Preseli parcele sa starog tableta na ovaj",
+   "Sva polja su mi na memorijskom sticku, kako ih učitati?",
+   "Čita li mapu Fields od Windows programa?",
+   "Neću svaku parcelu snimati ispočetka, već ih imam"
+  ],
+  "answer": "Utaknite stick na kojem je mapa Fields. Na stranici {os:m-fields} odaberite {os:fi-stick}, označite parcele i stisnite gumb {os:fi-in}."
+ },
+ "wifi": {
+  "ask": [
+   "Kako da se spojim na WiFi?",
+   "Nema interneta",
+   "Koristi hotspot mog mobitela",
+   "Stavi ovo na moju kućnu mrežu",
+   "Spajanje na bežičnu mrežu",
+   "Kako doći na internet?",
+   "Zakači kutiju na ruter na gospodarstvu",
+   "Gdje da upišem lozinku za WiFi?",
+   "Veži ga na internet preko telefona"
+  ],
+  "answer": "Na stranici {os:m-wifi} dodirnite svoju mrežu i upišite lozinku. S hotspotom mobitela ide isto tako."
+ },
+ "line": {
+  "ask": [
+   "Kako napraviti AB liniju?",
+   "Nova linija za navođenje",
+   "Postavi točku A i točku B",
+   "Treba mi ravna linija po kojoj ću voziti",
+   "Povuci novi trag",
+   "Gdje je gumb za A i B?",
+   "Kako da prvi prohod krene ravno?",
+   "Napravi mi vođenje za ovu parcelu",
+   "Nacrtaj crtu odavde do drugog kraja"
+  ],
+  "answer": "Prvo otvorite parcelu. Zatim dodirnite gumb AB dolje i odaberite {app:Quick AB Line}: vozite od A do B ili uzmite smjer u kojem stojite."
+ },
+ "boundary": {
+  "ask": [
+   "Kako snimiti među parcele?",
+   "Provozaj rub parcele",
+   "Učitaj među iz KML datoteke",
+   "Snimanje obrisa moje zemlje",
+   "Obilježi granicu table",
+   "Izmjeri parcelu tako da je obiđem",
+   "Želim nacrtati opseg",
+   "Kako da mu kažem gdje mi parcela završava?",
+   "Snimi vanjski rub"
+  ],
+  "answer": "Dok je parcela otvorena, lijevo dodirnite gumb {app:Field Tools} i odaberite {app:Boundary}. Možete je obići vozilom, nacrtati na karti ili učitati KML datoteku."
+ },
+ "sections": {
+  "ask": [
+   "Sekcije se ne prebacuju",
+   "Upravljanje sekcijama ne radi",
+   "Prska dvaput po istom",
+   "Dizne se ne gase gdje sam već bio",
+   "Grana stalno ostaje otvorena",
+   "Dupla doza po obrađenom",
+   "Prskalica se sama ne gasi",
+   "Sijačica i dalje sije po gotovom",
+   "Automatsko gašenje ne radi ništa"
+  ],
+  "answer": "Pogledajte desni rub karte: uključen mora biti gumb {app:Auto sections}, a ne {app:Manual sections}. Mora se čuti i modul stroja: pogledajte {os:m-ready}."
+ },
+ "u-turn": {
+  "ask": [
+   "Kako uključiti automatski U-okret?",
+   "Ne okreće se na uvratini",
+   "Neka se sam okrene na kraju parcele",
+   "Hoću da se sam zaokrene na kraju reda",
+   "Aktiviraj okretanje na uvrtini",
+   "Neka on okreće umjesto mene",
+   "Traktor ide ravno umjesto da se okrene",
+   "Uključi auto okretanje",
+   "Neka se sam vrati u sljedeći prohod"
+  ],
+  "answer": "Za okret treba međa i odabrana linija. Zatim, dok je autopilot uključen, dodirnite gumb {app:U-Turn} na desnom rubu karte."
+ },
+ "brightness": {
+  "ask": [
+   "Zaslon je pretaman",
+   "Promijeni svjetlinu",
+   "Ekran noću presvijetli",
+   "Na suncu jedva vidim ekran",
+   "Smanji pozadinsko svjetlo",
+   "Blješti mi u kabini, priguši",
+   "Posvijetli zaslon",
+   "Monitor je jako mutan",
+   "Gdje je klizač za svjetlo?"
+  ],
+  "answer": "Dodirnite sat dolje lijevo: ondje je klizač za svjetlinu. Da se sam mijenja danju i noću: stranica {os:m-screen}."
+ },
+ "language": {
+  "ask": [
+   "Promijeni jezik",
+   "Kako postaviti drugi jezik?",
+   "Vremenska zona je kriva",
+   "Hoću izbornike na mađarskom",
+   "Priča sa mnom engleski, ne razumijem",
+   "Prebaci na njemački",
+   "Tekstovi su na stranom jeziku",
+   "U drugoj smo državi, namjesti vremensku zonu",
+   "Zna li govoriti moj jezik?"
+  ],
+  "answer": "Na stranici {os:m-region} birate jezik i vremensku zonu. Program za navođenje preuzima isti jezik."
+ },
+ "update": {
+  "ask": [
+   "Kako ažurirati program?",
+   "Ima li nova verzija?",
+   "Instaliraj najnoviji softver",
+   "Je li mi program zastario?",
+   "Skini zadnje izdanje",
+   "Nadogradi sustav",
+   "Koja mi je verzija?",
+   "Ima li kakvih novih poboljšanja za preuzeti?",
+   "Dovedi kutiju na najnovije"
+  ],
+  "answer": "Na stranici {os:m-update} stisnite gumb {os:up-check}. Napravite to navečer u dvorištu, ne prije posla; prijašnja verzija ostaje na uređaju."
+ },
+ "shut-down": {
+  "ask": [
+   "Kako ugasiti uređaj?",
+   "Isključi tablet",
+   "Ponovno pokreni terminal",
+   "Ugasi ovu stvar",
+   "Kako ga navečer gasim?",
+   "Restart",
+   "Smijem li samo iščupati utikač?",
+   "Gdje je tipka za gašenje?",
+   "Gotov sam za danas, sve pogasi"
+  ],
+  "answer": "Otvorite {os:m-power} ili kratko pritisnite tipku za uključivanje na uređaju. Ni nagli nestanak struje neće naškoditi sustavu."
+ },
+ "phone": {
+  "ask": [
+   "Pokaži kartu na mom mobitelu",
+   "Gledaj navođenje na drugom tabletu",
+   "Spoji telefon na terminal",
+   "Mogu li ovaj ekran vidjeti na mobitelu?",
+   "Preslikaj zaslon na iPad",
+   "Gdje je QR kod?",
+   "Prati traktor sa smartfona",
+   "Otvori navođenje u pregledniku drugog uređaja",
+   "Drugi ekran za suvozača"
+  ],
+  "answer": "Dodirnite sat dolje lijevo, zatim {os:ph-title}: očitajte QR kodove kamerom mobitela. Ako koda nema, ondje uključite {os:share}, ali samo na vlastitom WiFi-ju."
+ },
+ "backup": {
+  "ask": [
+   "Kako sve spremiti na USB stick?",
+   "Napravi sigurnosnu kopiju",
+   "Prenesi moje postavke na novi uređaj",
+   "Hoću kopiju svega za slučaj kvara",
+   "Spremi cijeli sustav",
+   "Vrati moje podatke sa sticka",
+   "Ako tablet crkne, jesu li mi podaci sigurni?",
+   "Selim na novi terminal, kako sve ponijeti?",
+   "Arhiviraj sve postavke"
+  ],
+  "answer": "Utaknite stick i otvorite {os:m-usb}. Puna kopija uzima parcele i sve postavke, ali ne i lozinke za WiFi."
+ },
+ "deleted": {
+  "ask": [
+   "Greškom sam obrisao parcelu",
+   "Vrati obrisanu parcelu",
+   "Parcela mi je nestala",
+   "Joj, obrisao sam krivu parcelu",
+   "Poništi brisanje parcele",
+   "Na popisu mi fali jedna parcela",
+   "Ima li koš za smeće?",
+   "Bacio sam parcelu, može li se spasiti?",
+   "Izgubljena parcela, kako do nje?"
+  ],
+  "answer": "Na stranici {os:m-fields} otvorite {os:fi-kept}, odaberite parcelu i stisnite gumb {os:fi-back}."
+ },
+ "together": {
+  "ask": [
+   "Dva traktora na jednoj parceli",
+   "Vidi drugi stroj na mojoj karti",
+   "Rad zajedno sa susjedovim traktorom",
+   "Sin sije na istoj parceli, pokaži mi gdje je",
+   "Dijeljenje obrađene površine među traktorima",
+   "Više strojeva radi istodobno",
+   "Dvojica smo vozača, da ne gazimo jedan po drugome",
+   "Poveži se s drugim traktorom",
+   "Vidi što je kolega već poprskao"
+  ],
+  "answer": "Oba stroja trebaju internet. Na stranici {os:m-together} uključite opciju {os:to-on}; jedan pokaže kod, drugi ga upiše. To treba samo jednom."
+ },
+ "remote": {
+  "ask": [
+   "Može li mi netko pomoći na daljinu?",
+   "Daljinska pomoć",
+   "Neka mi prijatelj pogleda ekran",
+   "Može li se trgovac spojiti i pogledati?",
+   "Netko iz ureda da preuzme moj zaslon",
+   "TeamViewer ili nešto takvo",
+   "Trebam podršku, spojite se na moj terminal",
+   "Neka mi frend popravi preko interneta",
+   "Daj stručnjaku pristup mom tabletu"
+  ],
+  "answer": "Prvo zaustavite stroj. Na stranici {os:m-service} uključite daljinsku pomoć: pojave se broj i lozinka, javite ih onome tko vam pomaže."
+ },
+ "tool-width": {
+  "ask": [
+   "Postavi radni zahvat",
+   "Kako postaviti novo oruđe?",
+   "Gruber mi je širok šest metara, gdje to upisati?",
+   "Dodaj priključak",
+   "Kupio sam novu sijačicu, javi programu",
+   "Redovi su krivo razmaknuti, stroj je širi od toga",
+   "Upiši širinu sijačice",
+   "Danas je straga druga drljača"
+  ],
+  "answer": "Lijevo od karte dodirnite gumb {app:Vehicle & Tool}, zatim {app:Configure Tool…}. Ondje postavite širinu i sekcije. Svaki priključak pamti svoje vrijednosti."
+ },
+ "weaves": {
+  "ask": [
+   "Vijuga po liniji",
+   "Traktor krivuda lijevo-desno",
+   "Autopilot je previše nervozan",
+   "Cik-cak preko cijele parcele",
+   "Volan se stalno trese i trza",
+   "Njiše se, redovi mi izgledaju kao valovi",
+   "Pretjerano ispravlja, sim-tam",
+   "Upravljanje je preoštro",
+   "Baca ga s jedne strane na drugu kao pijanog"
+  ],
+  "answer": "U prozoru {app:Auto Steer Configuration} lijevo od karte, kartica {app:Gain / PWM}, malo-pomalo smanjujte {app:Proportional Gain}. Ili na kartici {app:Smart features} uključite {app:Automatic tuning}: radi to dok vi radite."
+ },
+ "slow-steer": {
+  "ask": [
+   "Presporo se vraća na liniju",
+   "Upravljanje je slabo i kasni",
+   "Odluta i jedva ispravlja",
+   "Treba mu vječnost da se vrati na trag",
+   "Autopilot je lijen",
+   "Prekasno reagira kad pobjegne",
+   "Premekano je, treba mu više snage",
+   "Ne povlači dovoljno jako natrag",
+   "Trom ispravak"
+  ],
+  "answer": "U prozoru {app:Auto Steer Configuration} lijevo od karte, kartica {app:Gain / PWM}, malo-pomalo povećavajte {app:Proportional Gain}. Ili na kartici {app:Smart features} uključite {app:Automatic tuning}: radi to dok vi radite."
+ },
+ "beside-line": {
+  "ask": [
+   "Stalno vozi pored linije",
+   "Drži jednak razmak od linije",
+   "Ide deset centimetara u stranu",
+   "Uvijek je pomaknut za isto",
+   "Vozi usporedno, ali ne po liniji",
+   "Ide mirno, samo za dlan sa strane",
+   "Trajno deset centimetara lijevo od traga",
+   "Nikad ne sjedne točno na liniju",
+   "Stalni bočni odmak dok upravlja"
+  ],
+  "answer": "Najčešće je kriva nula nagiba ili senzora upravljanja. Nagib: {app:Tools}, {app:Roll Correction}. Senzor, s ravnim kotačima: {app:Auto Steer Configuration}, {app:Steering Sensor}, {app:Zero WAS}."
+ },
+ "auto-tune": {
+  "ask": [
+   "Neka sam podesi upravljanje",
+   "Automatsko podešavanje autopilota",
+   "Može li naučiti upravljati mojim traktorom?",
+   "Zna li sam namjestiti pojačanje?",
+   "Ne razumijem te brojke, neka ih sam nađe",
+   "Samoučeće upravljanje",
+   "Nađi najbolje vrijednosti za moj traktor",
+   "Autotune",
+   "Trebalo bi biti sve bolji što više vozim"
+  ],
+  "answer": "U prozoru {app:Auto Steer Configuration} lijevo od karte otvorite karticu {app:Smart features} i uključite {app:Automatic tuning}. Uči dok radite, u malim koracima, a što upravlja lošije, to vrati."
+ },
+ "steer-wizard": {
+  "ask": [
+   "Prvo postavljanje autopilota",
+   "Čarobnjak za upravljanje",
+   "Kalibracija autopilota",
+   "Upravo sam ugradio komplet za upravljanje, što sad?",
+   "Vodi me kroz kalibraciju volana",
+   "Potpuno nova ugradnja autopilota",
+   "Puštanje upravljanja u rad korak po korak",
+   "Kako ga naučiti kut od kraja do kraja?",
+   "Početno namještanje autopilota"
+  ],
+  "answer": "Lijevo od karte otvorite {app:Tools}, zatim {app:Steer Wizard}. Vodi vas korak po korak, od mjera do senzora kuta kotača. Radite to na otvorenom i praznom terenu."
+ },
+ "motor-test": {
+  "ask": [
+   "Okreće li se motor volana?",
+   "Proba motora za upravljanje",
+   "Pomakni kotače sa zaslona",
+   "Je li motor na volanu živ?",
+   "Probno okreni volan lijevo i desno",
+   "Slobodni pogon",
+   "Probaj ventil dok stojim",
+   "Ne čujem motor, provjeri ga",
+   "Mogu li strelicama pokretati upravljanje?"
+  ],
+  "answer": "U prozoru {app:Auto Steer Configuration} lijevo otvorite {app:▶ Full} i stisnite gumb {app:Free Drive}: kotači se odmah miču! Stojte na mjestu i nitko ne smije biti blizu. Okrećete ih strelicama. Za kraj opet stisnite gumb {app:Free Drive}; zatvaranje prozora to ne prekida."
+ },
+ "roll-zero": {
+  "ask": [
+   "Nuliraj nagib",
+   "Misli da je traktor nagnut, a stoji ravno",
+   "Na kosini bježi u stranu",
+   "Nagib je krivi",
+   "Na ravnom betonu pokazuje dva stupnja",
+   "Niveliraj IMU",
+   "Kalibracija inklinacije",
+   "Na padini vozi niže nego što treba",
+   "Postavi senzor nagiba na nulu"
+  ],
+  "answer": "Lijevo od karte otvorite {app:Tools}, zatim {app:Roll Correction}. Na ravnom stisnite gumb {app:Zero Roll}. Točnije je {app:Zero by turning round}: mjerite na istom mjestu u oba smjera."
+ },
+ "sensor-zero": {
+  "ask": [
+   "Nuliraj senzor kuta kotača",
+   "Kotači su ravni, a pokazuje kut",
+   "WAS je pobjegao",
+   "Senzor kuta krivo očitava",
+   "Centriraj senzor na kotaču",
+   "Pokazuje pet stupnjeva, a vozim sasvim ravno",
+   "Kalibracija WAS-a, srednji položaj",
+   "Pomaknuo se potenciometar na osovini",
+   "Reci mu da je ovo ravno"
+  ],
+  "answer": "Vozite ravno i stanite. U prozoru {app:Auto Steer Configuration}, kartica {app:Steering Sensor}, stisnite gumb {app:Zero WAS}. {app:Smart WAS}, pod {app:▶ Full}, mjeri nulu dok radite: ondje ga pokrenite, a na kraju stisnite gumb {app:Apply}."
+ },
+ "steer-method": {
+  "ask": [
+   "Što su Stanley i Pure Pursuit?",
+   "Koji način upravljanja da odaberem?",
+   "Što je MPC?",
+   "Razlika između Stanleya i MPC-a",
+   "Koji je algoritam upravljanja najbolji?",
+   "Objasni hibridni način",
+   "Što radi Pure Pursuit?",
+   "Promijeni način na koji prati liniju",
+   "Da ostavim način na automatskom?"
+  ],
+  "answer": "To su načini praćenja linije. {app:Automatic} bira sam. Naći ćete ih u {app:Auto Steer Configuration} lijevo od karte, kartica {app:Smart features}, pod {app:Steering method}. Nakon promjene prvo vozite polako."
+ },
+ "steer-off": {
+  "ask": [
+   "Kako isključiti autopilot?",
+   "Zaustavi upravljanje",
+   "Hoću voziti ručno",
+   "Pusti volan",
+   "Želim preuzeti",
+   "Otkači autopilota",
+   "Vrati mi kontrolu nad traktorom",
+   "Kako u nuždi izaći iz autopilota?",
+   "Otpusti upravljanje"
+  ],
+  "answer": "Dodirnite gumb {app:AutoSteer} na desnom rubu karte ili upotrijebite prekidač kod volana. Uz ugrađen senzor otpušta i kad okrenete volan. Isprobajte to prije prvog posla."
+ },
+ "steer-reverse": {
+  "ask": [
+   "Upravljanje u rikverc",
+   "Autopilot unatrag",
+   "Pusti volan kad krenem natrag",
+   "Navođenje u vožnji unatrag",
+   "Drži liniju kad vozim natraške",
+   "Ispadne čim ubacim u rikverc",
+   "Zna li upravljati kad idem unazad?",
+   "Uvlačim se u kut unatrag i prestane upravljati",
+   "Autopilot pri vožnji unatraške"
+  ],
+  "answer": "U prozoru {app:Auto Steer Configuration} lijevo od karte stisnite gumb {app:▶ Full}, otvorite karticu {app:Algorithm} i uključite {app:Steer in reverse}. Probajte polako, na otvorenom i praznom terenu."
+ },
+ "steer-speed": {
+  "ask": [
+   "Od koje brzine upravlja?",
+   "Najveća brzina za autopilot",
+   "Isključi se kad vozim brže",
+   "Puzim i neće se uključiti",
+   "Najmanja brzina za autopilot",
+   "Na dvadeset na sat se isključi",
+   "Presporo za upravljanje",
+   "Podigni gornju granicu brzine",
+   "Koliko brzo smijem s autopilotom?"
+  ],
+  "answer": "U prozoru {app:Auto Steer Configuration} lijevo od karte stisnite gumb {app:▶ Full} i otvorite {app:Speed Limits}: ondje stoje najmanja i najveća brzina. Izvan njih pušta volan. Gornju nemojte staviti višu nego što posao traži."
+ },
+ "rtk-bridge": {
+  "ask": [
+   "Premosti kratki gubitak RTK-a",
+   "Neka ide dalje kad RTK nakratko nestane",
+   "Uz drveće se gubi RTK",
+   "Upravljaj i pod drvoredom",
+   "Korekcija padne na par sekundi, neka nastavi",
+   "Preživi kratke prekide signala",
+   "Kraj šume nestaje fiks",
+   "Zadrži točnost kad signal trepne",
+   "Mrtva točka uz šumarak, može li je proći?"
+  ],
+  "answer": "U prozoru {app:Auto Steer Configuration} lijevo od karte, kartica {app:Smart features}, nalazi se {app:RTK bridge}: kratko vrijeme sam nosi položaj dalje. Koliko dugo i koliko točno, postavite ondje. Tvornički je isključen."
+ },
+ "pass-gap": {
+  "ask": [
+   "Ostaje razmak između dva prohoda",
+   "Prohodi se preklapaju iako je zahvat dobar",
+   "Jedna je strana šira od druge",
+   "Među redovima ostaju neobrađene trake",
+   "Gore i dolje po parceli razmak je različit",
+   "Svaki drugi spoj je loš",
+   "Prohodi mi se ne poklapaju",
+   "S jedne strane usko, s druge široko",
+   "Izmjeri spoj između susjednih prohoda"
+  ],
+  "answer": "Koristite {app:Track gap wizard}, pod {app:Tools} lijevo od karte. Istu liniju s autopilotom prođete tamo i natrag i izmjerite koliko ste od svoje oznake. Tada ispravi bočni odmak antene."
+ },
+ "implement-line": {
+  "ask": [
+   "Vučeni priključak reže zavoj",
+   "Priključak ne prati liniju",
+   "Na kosini priključak klizi niz padinu",
+   "Prikolica ide unutarnjom stranom zavoja",
+   "Traktor je dobar, ali sijačica iza bježi",
+   "Na brdu sijačica odlazi prema dolje",
+   "Drži vučeni stroj na tragu",
+   "Plug povlači iz reda",
+   "Upravljaj po priključku, a ne po traktoru"
+  ],
+  "answer": "Za vučeni priključak: {app:Auto Steer Configuration}, kartica {app:Smart features}, uključite {app:Trailed implement on the line}. Traktor tada vozi tako da priključak ostaje na liniji. Ispod postavite koliko klizi na kosini."
+ },
+ "learn-field": {
+  "ask": [
+   "Uvijek pobjegne na istom mjestu",
+   "Zapamti nagibe na parceli",
+   "Nauči loša mjesta na parceli",
+   "Opet ista točka, tu uvijek sklizne",
+   "Trebao bi već znati gdje ga zemlja povlači",
+   "Zapamti meka mjesta",
+   "Da bude bolji sa svakim prohodom po ovoj zemlji",
+   "Ima udubina gdje svaki krug zaluta",
+   "Neka zapamti gdje je pogriješio"
+  ],
+  "answer": "U prozoru {app:Auto Steer Configuration} lijevo od karte, kartica {app:Smart features}, uključite opciju {app:Learn the field}. Pamti gdje je traktor sišao s linije i idući put na vrijeme upravlja protiv toga. Uči samo uz RTK."
+ },
+ "grey-buttons": {
+  "ask": [
+   "Gumbi su sivi",
+   "Ne mogu ništa stisnuti na karti",
+   "Ovaj ekran samo gleda",
+   "Izbornik je blijed, ne mogu ga dodirnuti",
+   "Netko drugi ima kontrolu",
+   "Hoću upravljati s ovog zaslona",
+   "Način samo za gledanje",
+   "Ne da mi taknuti nijednu ikonu",
+   "Preuzmi naredbe od drugog ekrana"
+  ],
+  "answer": "Kontrolu ima drugi zaslon: strojem može upravljati samo jedan. Dodirnite prvi znak na vrhu karte i odaberite {app:Full access}. Zatim na zaslonu koji ima kontrolu dodirnite gumb {app:Allow}."
+ },
+ "fix-kinds": {
+  "ask": [
+   "Što znače RTK fiks i float?",
+   "Koliko je točan položaj?",
+   "Što znači single?",
+   "Fiks, float, DGPS, što je sve to?",
+   "Je li float dovoljno dobar za sjetvu?",
+   "Za koliko centimetara griješim?",
+   "Objasni razine točnosti",
+   "U čemu je razlika između fiksa i floata?",
+   "Kakvu preciznost sada imam?"
+  ],
+  "answer": "RTK fiks je točan na oko dva centimetra. Float se još smiruje: nekoliko decimetara. Bez korekcije griješi metar i više. Znak na vrhu karte pokazuje što imate."
+ },
+ "ntrip-setup": {
+  "ask": [
+   "Upis NTRIP podataka",
+   "Postavi korekcijsku uslugu",
+   "Gdje upisati caster i mount točku?",
+   "Kupio sam RTK pretplatu, gdje je unosim?",
+   "Dodaj baznu stanicu",
+   "Napravi NTRIP profil",
+   "Koja je mount točka prava za mene?",
+   "Adresa i port poslužitelja za korekcije",
+   "Susjed mi dao podatke svoje baze, kamo s njima?"
+  ],
+  "answer": "Lijevo od karte otvorite {app:Network IO}, zatim {app:NTRIP} i {app:NTRIP Profiles}. Napravite novi s adresom, imenom i lozinkom od davatelja usluge. Gumb {app:Find mount points} pokazuje što možete birati."
+ },
+ "ntrip-login": {
+  "ask": [
+   "NTRIP kaže kriva lozinka",
+   "Korekcijska usluga odbija prijavu",
+   "Prijava odbijena",
+   "Caster ne prihvaća korisničko ime ili lozinku",
+   "401 neovlašteno",
+   "Ne prima moj RTK račun",
+   "Mount točka nije poznata",
+   "Pretplata je plaćena, a ne pušta me unutra",
+   "Provjeri moju prijavu za korekciju"
+  ],
+  "answer": "Ime, lozinka ili mount točka nisu točni. Ispravite u profilu: {app:Network IO} lijevo od karte, {app:NTRIP}, {app:NTRIP Profiles}. Gumb {app:Test Connection} odmah kaže je li dobro."
+ },
+ "ntrip-second": {
+  "ask": [
+   "Druga korekcijska usluga",
+   "Što ako mi NTRIP usluga zakaže?",
+   "Zamjena za korekciju",
+   "Prebaci na drugu bazu kad ova padne",
+   "Rezervni caster",
+   "Imam dvije RTK pretplate, mogu li obje?",
+   "Davatelj je imao ispad, hoću rezervu",
+   "Prijeđi na pričuvnu bazu",
+   "Ako prva crkne, uzmi drugu"
+  ],
+  "answer": "U profilu pod {app:NTRIP Profiles} možete upisati drugu uslugu. Prebaciti se može ručno ili samo kad prva zakaže. Natrag se vraća tek kad vi to želite."
+ },
+ "map-shifted": {
+  "ask": [
+   "Stare linije su pomaknute",
+   "Karta je odmaknuta za koji centimetar",
+   "Međa nije gdje je jučer bila",
+   "Sve je malo dalje nego lani",
+   "Jučerašnji tragovi se danas ne poklapaju",
+   "Obrađeno i međa su mi se pomaknuli",
+   "Cijela parcela je skočila u stranu",
+   "Drift, moram ispraviti položaj",
+   "Poravnaj parcelu s pravim rubom"
+  ],
+  "answer": "Lijevo od karte otvorite {app:Field Tools}, zatim {app:Offset Fix}: sve pomičete po jedan centimetar. Prvo provjerite koristite li istu korekcijsku uslugu kao kad ste radili parcelu."
+ },
+ "wrong-heading": {
+  "ask": [
+   "Traktor na karti gleda na krivu stranu",
+   "Strelica se vrti dok stojim",
+   "Smjer je krivi",
+   "Traktorić je okrenut unatrag",
+   "Vrti se po karti kad stanem",
+   "Misli da vozim u rikverc",
+   "Sjever je jug, smjer je naopako",
+   "Smjer na kompasu skače",
+   "Simbol gleda bočno, a ja idem ravno"
+  ],
+  "answer": "S jednom antenom smjer se zna tek nakon nekoliko metara vožnje. S dvije antene pogledajte odmak smjera: {app:Vehicle & Tool} lijevo, {app:Configure Vehicle…}, stranica GPS."
+ },
+ "rtk-off-time": {
+  "ask": [
+   "Autopilot se gasi kad nestane RTK",
+   "Koliko dugo upravlja bez RTK?",
+   "Alarm kad nestane RTK",
+   "Sekunde do otpuštanja bez fiksa",
+   "Nema fiksa, nema upravljanja, može li se to promijeniti?",
+   "Upozori me kad fiks padne",
+   "Ugasi autopilot kad nestane točnosti",
+   "Ne smije upravljati na floatu",
+   "Zvučni znak kad se izgubi korekcija"
+  ],
+  "answer": "To se postavlja u izborniku {app:Vehicle & Tool} lijevo od karte, {app:Configure Vehicle…}, stranica GPS: nakon koliko sekundi bez RTK se autopilot gasi i hoće li se oglasiti alarm."
+ },
+ "simulator": {
+  "ask": [
+   "Isključi simulator",
+   "Traktor sam vozi po karti",
+   "Vježbanje bez traktora",
+   "Miče se, a ja sam parkiran",
+   "Demo način",
+   "U kuhinji sam i htio bih isprobati",
+   "Igranje s programom kod kuće",
+   "Lažni traktor se vozika po ekranu",
+   "Uključi sim"
+  ],
+  "answer": "Dodirnite gumb {app:SIM} na traci simulatora: time se uključuje i isključuje. Samu traku prikazuje i skriva {app:Simulator} u izborniku gore lijevo na karti. Dok je uključen, karta ne pokazuje pravi traktor."
+ },
+ "satellites": {
+  "ask": [
+   "Koliko ima satelita?",
+   "Gdje vidim GPS podatke?",
+   "Starost korekcije",
+   "Pokaži mi HDOP",
+   "Broj satelita na vidiku",
+   "Koliko su svježi podaci korekcije?",
+   "Pojedinosti o prijemu",
+   "Kvaliteta signala prijamnika",
+   "Nadmorska visina i koordinate ovdje"
+  ],
+  "answer": "Dodirnite GPS znak na vrhu karte: ondje su sateliti, točnost i starost korekcije. Starost veća od desetak sekundi znači da korekcija ne stiže."
+ },
+ "antenna": {
+  "ask": [
+   "Postavi položaj antene",
+   "Visina antene",
+   "Premjestio sam GPS antenu",
+   "Gljiva na krovu je pomaknuta",
+   "Koliko je prijamnik visoko od tla?",
+   "Antena nije na sredini kabine",
+   "Udaljenost antene od stražnje osovine",
+   "Sad sam kupolu stavio na haubu",
+   "Upiši odmak antene"
+  ],
+  "answer": "Lijevo od karte: {app:Vehicle & Tool}, {app:Configure Vehicle…}, stranica {app:Antenna}. Izmjerite visinu od tla, udaljenost od stražnje osovine i od sredine. Kriva visina daje greške na kosinama."
+ },
+ "curve": {
+  "ask": [
+   "Snimi zakrivljenu liniju",
+   "Navođenje po zavoju",
+   "Prati krivulju umjesto ravne linije",
+   "Parcela mi je oblika banane",
+   "Krivi redovi, nisu ravni",
+   "Vozi uz vijugavi potok",
+   "Spremi savijeni trag",
+   "Rub ceste nije ravan, hoću preslikati njegov oblik",
+   "Kako snimiti krivulju?"
+  ],
+  "answer": "Dodirnite gumb AB dolje na karti i odaberite {app:Quick AB Line}, pa ondje {app:Curve}. Provezite zavoj od početka do kraja i završite ga."
+ },
+ "choose-line": {
+  "ask": [
+   "Odaberi drugu liniju",
+   "Ponovno upotrijebi spremljenu liniju",
+   "Koja je AB linija aktivna?",
+   "Imam ovdje tri linije, uzmi drugu",
+   "Uzmi lanjski trag s popisa",
+   "Sljedeći trag, molim",
+   "Prati krivu liniju",
+   "Gdje su moji spremljeni tragovi?",
+   "Prebaci na liniju za drugi smjer"
+  ],
+  "answer": "Dodirnite gumb AB dolje na karti i otvorite popis linija: dodirnite onu koju želite. Gumb {app:Next track} na desnom rubu prebacuje na sljedeću."
+ },
+ "delete-line": {
+  "ask": [
+   "Obriši AB liniju",
+   "Preimenuj liniju navođenja",
+   "Makni stare linije",
+   "Previše tragova, riješi se nekih",
+   "Daj liniji ime",
+   "Izbaci jedan trag za vođenje",
+   "Izbriši ovu krivulju",
+   "Pospremi popis linija",
+   "Linija se glupo zove, promijeni to"
+  ],
+  "answer": "Dodirnite gumb AB dolje na karti i otvorite popis linija. Odaberite liniju: ondje je možete preimenovati ili obrisati. Obrisana linija se ne vraća."
+ },
+ "nudge": {
+  "ask": [
+   "Pomakni malo liniju",
+   "Pomakni AB liniju u stranu",
+   "Linija neka prolazi kroz traktor",
+   "Gurni trag pet centimetara udesno",
+   "Linija je malo pored mojih starih kolotraga",
+   "Dovuci liniju k meni",
+   "Zalijepi na traktor",
+   "Ispravi trag strelicama",
+   "Makni je za jedan dlan"
+  ],
+  "answer": "Dodirnite gumb AB dolje na karti: ondje strelicama pomičete liniju u stranu. Gumb {app:Snap line to pivot} dovodi je tamo gdje traktor stoji."
+ },
+ "auto-track": {
+  "ask": [
+   "Neka sam bira najbližu liniju",
+   "Automatska izmjena linija",
+   "Trebao bi naći liniju kod koje stojim",
+   "Uzmi trag koji je najbliže",
+   "Neću svaki put birati liniju",
+   "Skoči na pravi trag kad uđem",
+   "Auto trag",
+   "Prepoznaj u kojem sam redu",
+   "Pametno prebacivanje među mojim linijama"
+  ],
+  "answer": "Dodirnite gumb {app:Auto track} na desnom rubu karte: sam uzima najbližu liniju. Gumb se vidi samo kad postoje dvije ili više linija, jedna je odabrana, a gumb {app:Contour} isključen."
+ },
+ "contour": {
+  "ask": [
+   "Prati rub onoga što je već obrađeno",
+   "Vozi uz moj zadnji prohod",
+   "Konturno navođenje",
+   "Bez linije, samo idi uz obrađeno",
+   "Preslikaj oblik prethodnog kruga",
+   "Drži se ruba oranja",
+   "Radim ukrug, pratim sam sebe",
+   "Parcela je sva kriva, vozi po mom tragu",
+   "Ostani uz posijanu traku"
+  ],
+  "answer": "Dodirnite gumb {app:Contour} na desnom rubu karte. Tada prati rub onoga što ste obradili, bez AB linije. Dobro za parcele s krivim rubovima."
+ },
+ "headland": {
+  "ask": [
+   "Napravi uvratine",
+   "Postavi širinu uvrtina",
+   "Ostavi mjesta za okretanje na krajevima",
+   "Označi prostor za okretanje",
+   "Dvije širine prskalice na svakom kraju",
+   "Gdje se rade trake na krajevima?",
+   "Hoću vanjski krug od 24 metra",
+   "Uvrtine samo na kraćim stranama",
+   "Odredi zonu u kojoj okrećem"
+  ],
+  "answer": "Parcela prvo mora imati među. Lijevo od karte otvorite {app:Field Tools}, {app:Field Builder}, stranica {app:Headland}, i dodajte uvratine: oko cijele parcele ili samo na krajevima."
+ },
+ "headland-sections": {
+  "ask": [
+   "Sekcije isključene na uvratini",
+   "Prska dok se okreće",
+   "Obradi uvrtine na kraju",
+   "Zatvori granu na krajevima",
+   "Nemoj još sijati u traci za okretanje",
+   "Drži zatvoreno dok ne izađem s uvrtine",
+   "Dizne ostaju otvorene u krajnjoj zoni",
+   "Vanjske krugove radim zadnje, neka ostanu neprskani",
+   "Dopusti ili zabrani sekcije na uvratinama"
+  ],
+  "answer": "Gumb {app:Section control in headland} dolje na karti određuje smiju li ondje sekcije raditi. Same uvratine moraju biti napravljene i uključene."
+ },
+ "flag": {
+  "ask": [
+   "Označi kamen na karti",
+   "Postavi zastavicu",
+   "Zapamti loše mjesto na parceli",
+   "Ovdje je velika stijena, zabilježi",
+   "Zabodi pribadaču na ovo mjesto",
+   "Mokro mjesto, hoću ga opet naći",
+   "Označi osjak",
+   "Spusti marker",
+   "Spremi ovaj položaj kao točku"
+  ],
+  "answer": "Dodirnite zastavicu dolje na karti i odaberite {app:Place Flag Here}, ili {app:Place Flag on Map} za drugo mjesto. {app:Flag List} pokazuje sve oznake i ondje ih brišete."
+ },
+ "tramlines": {
+  "ask": [
+   "Napravi stalne tragove",
+   "Postavi tragove za prskalicu",
+   "Ostavi kolotrage pri sjetvi",
+   "Staze za kasnije prskanje",
+   "Zatvori dva reda za kotače",
+   "Svaki četvrti prohod trag",
+   "Kuda će ići kotači prskalice?",
+   "Isplaniraj staze u pšenici",
+   "Razmak stalnih tragova 24 metra"
+  ],
+  "answer": "Prvo trebate liniju. Lijevo od karte otvorite {app:Field Tools}, {app:Field Builder}, stranica {app:Tram}. Ondje postavite širinu prskalice i koliko prohoda."
+ },
+ "no-turn": {
+  "ask": [
+   "Ne radi U-okret",
+   "Kaže da nema mjesta za okret",
+   "U-okret je odbijen",
+   "Nema dovoljno prostora, buni se na kraju reda",
+   "Zašto ovdje neće okrenuti?",
+   "Strelica okreta ostaje crvena",
+   "Na ovom kraju ne crta automatski okret",
+   "Neće se okrenuti u kutu parcele",
+   "Okret nemoguć, što sad?"
+  ],
+  "answer": "Na tom kraju mora biti mjesta za sljedeći prohod i za okret. U izborniku {app:Vehicle & Tool}, {app:Configure Tool…}, stranica {app:U-Turn}, manji polumjer ili manja udaljenost od međe daju više mjesta. Gdje nijedan ne stane, okrenite ručno."
+ },
+ "turn-size": {
+  "ask": [
+   "Napravi širi okret",
+   "Postavi polumjer okretanja",
+   "U-okret je pretijesan za moj priključak",
+   "Ruda udara u gumu kad se zaokrene",
+   "Veći krug na kraju reda",
+   "Preoštro skreće",
+   "Koliko od ruba počinje okretati?",
+   "Moj traktor ne može tako usko",
+   "Blažu petlju, molim"
+  ],
+  "answer": "Lijevo od karte otvorite {app:Vehicle & Tool}, {app:Configure Tool…}, stranica {app:U-Turn}. Ondje su polumjer, udaljenost od međe i ravni dio nakon okreta."
+ },
+ "skip-rows": {
+  "ask": [
+   "Preskoči redove pri okretanju",
+   "Skreni u svaki drugi prohod",
+   "Ispusti jedan prohod",
+   "Preskoči dva reda da imam više mjesta za okret",
+   "Preskoči susjedni prohod",
+   "Svaki drugi trag, a ostalo popunim poslije",
+   "Brojač preskakanja",
+   "Ne mogu ravno u sljedeći red, idi jedan dalje",
+   "Naizmjenični prohodi"
+  ],
+  "answer": "Kad je linija odabrana, jedan gumb dolje na karti određuje koliko redova preskače. Onaj pored njega mijenja redoslijed: obični, naizmjenični ili preskakanje već obrađenog. Obični se ne vraća po preskočene redove."
+ },
+ "turn-by-hand": {
+  "ask": [
+   "Okreni sad ulijevo",
+   "U-okret na pritisak gumba",
+   "Sam ću pokrenuti okret",
+   "Zaokreni ovdje udesno",
+   "Ja hoću reći kad se okreće",
+   "Okreni prije kraja, tamo je mokra rupa",
+   "Žuta strelica za okretanje",
+   "Napravi ručni okret",
+   "Okreni se odmah"
+  ],
+  "answer": "Dok je autopilot uključen, dodirnite na karti žutu strelicu lijevo ili desno: traktor se odmah okreće, zato se prije ogledajte. Ako strelica nema, uključite {app:U-Turn} u izborniku {app:Screen & Alerts}, pod {app:Buttons & Sounds}."
+ },
+ "recorded-path": {
+  "ask": [
+   "Snimi moj put i vozi ga ponovno",
+   "Ponovi istu putanju",
+   "Snimanje staze",
+   "Nauči ga rutu i neka je ponovi",
+   "Svaki put ista staza do silosa",
+   "Reprodukcija moje vožnje",
+   "Spremi trag kojim sam prošao kroz voćnjak",
+   "Zapamti ovu vožnju",
+   "Idi točno kuda sam prije išao"
+  ],
+  "answer": "Uz otvorenu parcelu: {app:Field Tools}, {app:Recorded Path}, vozite dok snima, pa spremite. Poslije to odaberite pod {app:Playback}, pokrenite i uključite autopilot. Traktor tada sam upravlja po putanji: pazite na put."
+ },
+ "obstacle": {
+  "ask": [
+   "Na parceli je stup",
+   "Nacrtaj otok na parceli",
+   "Neka sekcije budu isključene oko bare",
+   "Stup dalekovoda nasred njive",
+   "U parceli je skupina stabala",
+   "Izreži rupu iz parcele",
+   "Bunar koji moram obilaziti",
+   "Unutarnja međa",
+   "Nemoj prskati po močvari u sredini"
+  ],
+  "answer": "Kad međa postoji, lijevo od karte otvorite {app:Field Tools}, zatim {app:Boundary}. Obiđite prepreku ili je nacrtajte. Unutar nje sekcije se gase. Oko nje upravljajte sami."
+ },
+ "pivot-field": {
+  "ask": [
+   "Navođenje u krug",
+   "Parcela s kružnim navodnjavanjem",
+   "Linije oko središta kruga",
+   "Okrugla parcela s rasprskivačem",
+   "Kružni tragovi",
+   "Navodnjavamo pivotom",
+   "Vozi ukrug oko središnje točke",
+   "Prstenovi umjesto ravnih redova",
+   "Ruka za navodnjavanje ostavlja kolotrage, prati ih"
+  ],
+  "answer": "Dodirnite gumb AB dolje na karti, zatim {app:Quick AB Line}. Pod {app:Water Pivot} provezite dio kruga ili upišite položaj njegova središta."
+ },
+ "easy-drive": {
+  "ask": [
+   "Vozi ravno bez izrade parcele",
+   "Brzo navođenje samo za danas",
+   "Kreni odmah, bez spremanja",
+   "Hoću samo liniju, ništa drugo",
+   "Pomažem susjedu, ne treba ništa pamtiti",
+   "Preskoči sve postavke i kreni",
+   "Samo svjetlosne lampice na pola sata",
+   "Privremeni posao bez imena",
+   "Jednostavni način, upišem širinu i idemo"
+  ],
+  "answer": "Prvo zatvorite otvorenu parcelu. Lijevo od karte otvorite {app:Field Operations}, zatim {app:Easy Drive}. Upišite radni zahvat i krenite. Kad zatvorite, ništa se od toga ne čuva."
+ },
+ "line-from-edge": {
+  "ask": [
+   "Linija uz rub parcele",
+   "Napravi AB liniju iz međe",
+   "Usporedno s najdužom stranom",
+   "Redovi uz dugu živicu",
+   "Uzmi među za navođenje",
+   "Smjer uzmi od boka table",
+   "Trag uz ogradu napravljen iz obrisa",
+   "Linija vođenja za svaku stranu",
+   "Prati oblik oboda"
+  ],
+  "answer": "Dodirnite gumb AB dolje na karti, zatim {app:Quick AB Line}. Pod {app:From Field Boundary} radi liniju iz najduljeg ruba, iz svih rubova ili krivulju uz među."
+ },
+ "clear-coverage": {
+  "ask": [
+   "Obriši obojanu površinu",
+   "Kreni parcelu ispočetka",
+   "Izbriši pokrivenost",
+   "Makni zelenu boju",
+   "Sve pokazuje kao gotovo, a hoću ponovno",
+   "Drugo prskanje, karta mora biti čista",
+   "Poništi obrađenu površinu",
+   "Ukloni boju s parcele",
+   "Zaboravi kuda sam ovdje vozio"
+  ],
+  "answer": "Lijevo od karte otvorite {app:Field Tools}, zatim {app:Delete Applied Area}. To se ne može poništiti. Za novi rad bolje je započeti novi posao: tada stari ostaje."
+ },
+ "overlap": {
+  "ask": [
+   "Postavi preklop",
+   "Prohodi neka se preklapaju deset centimetara",
+   "Namjerno ostavi razmak između prohoda",
+   "Hoću da prohodi malo zahvate jedan u drugi",
+   "Zahvati pet centimetara u zadnji prohod",
+   "Sigurnosna zaliha da ništa ne ostane",
+   "Redove malo zbiti",
+   "Koliko da prelazim preko susjedne trake?",
+   "Razmak uži od širine stroja"
+  ],
+  "answer": "Lijevo od karte otvorite {app:Vehicle & Tool}, {app:Configure Tool…}, stranica {app:Tool}, ondje {app:Offset}. Ispod {app:Overlap / gap} upišite koliko i je li preklop ili razmak."
+ },
+ "section-timing": {
+  "ask": [
+   "Sekcije se prebacuju prekasno",
+   "Prerano otvara dizne",
+   "Neobrađena traka na uvratini",
+   "Grana se zatvori tek kad sam već prošao rub",
+   "Sjeme kreće metar iza crte",
+   "Kašnjenje ventila",
+   "Postavi pogled unaprijed",
+   "Otvara kad sam već u usjevu",
+   "Vremena uključivanja i isključivanja sijačice"
+  ],
+  "answer": "Lijevo od karte otvorite {app:Vehicle & Tool}, {app:Configure Tool…}, stranica {app:Tool}, ondje {app:Timing}. Veći {app:Look ahead on (s)} otvara ranije, veći {app:Look ahead off (s)} zatvara ranije."
+ },
+ "section-setup": {
+  "ask": [
+   "Koliko sekcija ima moja prskalica?",
+   "Postavi širinu svake sekcije",
+   "Podijeli granu na sekcije",
+   "Grana mi ima sedam dijelova po tri metra",
+   "Broj sekcija",
+   "Razdijeli prskalicu",
+   "Vanjski su dijelovi uži od srednjih",
+   "Osmoredna sijačica, svaki red zasebno",
+   "Kako dodati još sekcija?"
+  ],
+  "answer": "Lijevo od karte otvorite {app:Vehicle & Tool}, {app:Configure Tool…}, stranica {app:Tool}, ondje {app:Sections}. Upišite koliko ih je i širinu svake. Zbroj je radni zahvat."
+ },
+ "one-section": {
+  "ask": [
+   "Isključi jednu sekciju ručno",
+   "Zatvori samo lijevu stranu grane",
+   "Sekcije na ruke",
+   "Zatvori zadnju skupinu dizni uz kanal",
+   "Ostavi desno krilo isključeno",
+   "Hoću klikom paliti i gasiti dijelove",
+   "Ručni način za granu",
+   "Ugasi pola prskalice",
+   "Jedan dio mora ostati zatvoren"
+  ],
+  "answer": "Dodirnite gumb sekcije u redu na dnu karte: mijenja između isključeno, automatski i uključeno. Gumb {app:Manual sections} na desnom rubu prebacuje sve na ručno."
+ },
+ "area-done": {
+  "ask": [
+   "Koliko sam hektara napravio?",
+   "Koliko je parcele još ostalo?",
+   "Kad ću biti gotov?",
+   "Kolika je površina dosad?",
+   "Koliki je dio još za napraviti?",
+   "Preostalo vrijeme na ovoj parceli",
+   "Isplati li se danas početi ostatak?",
+   "Postotak dovršenosti",
+   "Pokaži obrađenu površinu"
+  ],
+  "answer": "Dodirnite redak s brojkama na vrhu karte: ondje su obrađena i preostala površina, preklop i preostalo vrijeme. Za prošle dane postoji stranica {os:m-worklog}."
+ },
+ "hydraulic": {
+  "ask": [
+   "Podigni priključak na uvratini",
+   "Automatsko dizanje hidraulike",
+   "Priključak se ne diže sam",
+   "Neka sam digne plug na kraju reda",
+   "Poteznica u tri točke automatski gore-dolje",
+   "Spusti ga opet kad se vratim unutra",
+   "Dizalica ne reagira",
+   "Trebao bi podići gruber prije okreta",
+   "Postavi vremena dizanja"
+  ],
+  "answer": "Za to treba modul stroja i uključene uvratine. Dizanje je u izborniku {app:Vehicle & Tool}, {app:Configure Tool…}, stranica {app:Machine}, s vremenima. Tada se priključak miče sam dok vozite: probajte kad nikoga nema blizu."
+ },
+ "isobus": {
+  "ask": [
+   "Spoji ISOBUS priključak",
+   "Task controller preko ISOBUS-a",
+   "Priključak se ne vidi na CAN sabirnici",
+   "Upravljaj prskalicom preko okrugle zelene utičnice",
+   "Balirka ima ISOBUS, hoće li ovdje raditi?",
+   "Prikopčaj CAN adapter",
+   "Univerzalni terminal, TC, sekcije preko CAN-a",
+   "Rasipač je utaknut, a ne pojavljuje se",
+   "Pokreni ISOBUS"
+  ],
+  "answer": "Utaknite CAN adapter. Zatim lijevo od karte otvorite {app:Network IO}, {app:ISOBUS}, odaberite adapter i stisnite start. Stranica {os:m-test} pokazuje je li adapter nađen i javlja li se itko."
+ },
+ "hard-edge": {
+  "ask": [
+   "Priključak pri okretu prelazi preko ograde",
+   "Drži priključak unutar parcele",
+   "Na rubu je jarak",
+   "Grana udara u drveće kad se okreće",
+   "Ne daj da sijačica viri preko međe",
+   "Tu je zid, stražnji kraj neka ne priđe",
+   "Stražnji dio zamahne u susjedov usjev",
+   "Tvrda međa",
+   "Ništa ne smije preko ruba"
+  ],
+  "answer": "Lijevo od karte otvorite {app:Field Tools}, {app:Boundary}, i označite među kao tvrdu: tada priključak pri okretu ostaje unutra. Sa širokim priključkom tada ima manje automatskih okreta."
+ },
+ "aerial": {
+  "ask": [
+   "Pokaži satelitsku snimku",
+   "Na karti nema snimke iz zraka",
+   "Fotografija odozgo ispod parcele",
+   "Htio bih vidjeti drveće i ceste kao na Google kartama",
+   "Pozadinska fotografija",
+   "Bingove slike ispod mojih linija",
+   "Karta je samo mreža, pokaži pravu zemlju",
+   "Uključi snimke",
+   "Ortofoto moje table"
+  ],
+  "answer": "Dodirnite sličicu zaslona lijevo od karte, zatim {app:Screen & Alerts}, i uključite {app:Aerial Imagery}. Prvi put treba internet i parcelu s međom. Poslije ostaje spremljeno na uređaju."
+ },
+ "new-field": {
+  "ask": [
+   "Napravi novu parcelu",
+   "Prvi put krećem na parcelu",
+   "Ovdje stvori parcelu",
+   "Unajmio sam zemlju, unesi je u program",
+   "Dodaj tablu",
+   "Te zemlje još nema na popisu",
+   "Prvi put sam tu, kako početi?",
+   "Daj ovoj zemlji ime i kreni",
+   "Upiši još jednu česticu"
+  ],
+  "answer": "Stanite na parcelu. Lijevo od karte otvorite {app:Field Operations}, zatim {app:New Field}, i upišite ime. Poslije toga snimite među i napravite liniju."
+ },
+ "open-field": {
+  "ask": [
+   "Otvori parcelu",
+   "Kreni raditi na spremljenoj parceli",
+   "Gdje su moje parcele?",
+   "Učitaj veliku tablu kraj rijeke",
+   "Odaberi parcelu s popisa",
+   "Opet sam na zemlji koju sam već snimio",
+   "Započni posao",
+   "Pokaži popis mojih čestica",
+   "Na kojoj sam parceli? Otvori je"
+  ],
+  "answer": "Lijevo od karte otvorite {app:Field Operations}, zatim {app:Fields}. Dodirnite parcelu i stisnite gumb {app:Start a job on this field}: tada se vaš rad čuva."
+ },
+ "go-on": {
+  "ask": [
+   "Nastavi gdje sam jučer stao",
+   "Nastavak zadnjeg posla",
+   "Produži na istoj parceli",
+   "Kreni od sinoć",
+   "Padala je kiša, sad hoću dovršiti ostatak",
+   "Nastavi",
+   "Vrati posao koji sam ostavio napola",
+   "Isti posao kao prije ručka",
+   "Ponovno učitaj jučerašnju pokrivenost"
+  ],
+  "answer": "Lijevo od karte otvorite {app:Field Operations}, zatim {app:Resume Last Job}. Stariji rad je pod {app:Jobs}: dodirnite ga i nastavlja se."
+ },
+ "close-field": {
+  "ask": [
+   "Zatvori parcelu",
+   "Gotov sam s parcelom",
+   "Spremi rad",
+   "Ovdje sam završio, idem na drugu",
+   "Izađi iz ove parcele",
+   "Pamti li što sam napravio?",
+   "Završi posao",
+   "Kako uredno izaći s table",
+   "Kako dovršiti na parceli?"
+  ],
+  "answer": "Lijevo od karte otvorite {app:Field Operations} i stisnite gumb {app:Close}. Rad se sam sprema dok vozite. Ako pita za nespremljenu obradu, odaberite {app:Save to Job}."
+ },
+ "delete-field": {
+  "ask": [
+   "Obriši parcelu",
+   "Makni stare parcele",
+   "Previše parcela na popisu",
+   "Tu zemlju više ne obrađujem, izbaci je",
+   "Počisti popis mojih tabli",
+   "Riješi se probne parcele",
+   "Izbriši česticu",
+   "Baci lanjske parcele",
+   "Izbaci parcelu s terminala"
+  ],
+  "answer": "Na stranici {os:m-fields} označite parcele i stisnite gumb {os:fi-del}. Ako je parcela otvorena, prvo je zatvorite. Pod {os:fi-kept} možete je neko vrijeme vratiti."
+ },
+ "kml": {
+  "ask": [
+   "Učitaj KML datoteku",
+   "Napravi parcelu iz Google Eartha",
+   "Parcela iz ISO-XML datoteke",
+   "Nacrtao sam tablu na računalu, kako da uđe?",
+   "Iz ureda sam dobio oblik zemljišta kao datoteku",
+   "Uvoz iz karte za poticaje",
+   "Pretvori KML u parcelu",
+   "Uvezi ISOXML iz programa za gospodarstvo",
+   "Mapa TASKDATA"
+  ],
+  "answer": "Kopirajte datoteku na stick i utaknite ga. Na stranici {os:m-fields} odaberite {os:fi-stick} i kopirajte je. Zatim lijevo od karte: {app:Field Operations}, {app:From KML} ili {app:From ISO-XML}."
+ },
+ "fields-to-stick": {
+  "ask": [
+   "Kopiraj parcele na USB stick",
+   "Prenesi parcele na moje računalo",
+   "Spremi samo parcele",
+   "Izvoz čestica",
+   "Trebam datoteke parcela na kompjuteru",
+   "Izvuci parcele iz ovog tableta",
+   "Stavi nekoliko parcela na stick",
+   "Daj uslužniku moje table na memorijskom sticku",
+   "Ispiši parcele van"
+  ],
+  "answer": "Utaknite stick. Na stranici {os:m-fields} označite parcele i stisnite gumb {os:fi-out}. Pričekajte da javi da stick smijete izvući."
+ },
+ "send-field": {
+  "ask": [
+   "Pošalji parcelu na drugi traktor",
+   "Kopiraj parcelu bez sticka",
+   "Dohvati parcelu s drugog terminala",
+   "Proslijedi ovu tablu na bratov terminal",
+   "Prijenos između dva terminala preko WiFi-ja",
+   "I drugi vozač treba ovu parcelu",
+   "Primi česticu s druge kutije",
+   "Podijeli parcelu pomoću koda",
+   "Prebaci parcelu bežično na traktor s prskalicom"
+  ],
+  "answer": "Oba moraju biti na istom WiFi-ju. Na onom koji prima otvorite {os:m-fields} i stisnite gumb {os:sh-get}: pokaže kod. Na drugom označite parcelu, stisnite gumb {os:sh-send} i upišite kod."
+ },
+ "agshare": {
+  "ask": [
+   "Pošalji parcelu na AgShare",
+   "Skidanje parcela s interneta",
+   "Što je AgShare?",
+   "Stavi moju parcelu u oblak",
+   "Parcele na internetu, gdje se prijaviti?",
+   "Upiši AgShare ključ",
+   "Dijeljenje parcela s drugim ratarima na webu",
+   "Povuci tablu iz oblaka",
+   "API ključ za stranicu s parcelama"
+  ],
+  "answer": "AgShare je mjesto na internetu za parcele. U ovoj verziji programa je isključen pa za njega nema gumba. Parcele na drugi stroj prenesite stickom ili preko WiFi-ja: stranica {os:m-fields}."
+ },
+ "work-log": {
+  "ask": [
+   "Gdje vidim što sam radio koji dan?",
+   "Sati i hektari prošlog tjedna",
+   "Napravi Excel tablicu mog rada",
+   "Što sam radio u utorak?",
+   "Dnevnik mojih poslova",
+   "Treba mi popis za račun",
+   "Evidencija za inspekciju, kad sam koju parcelu prskao?",
+   "Ukupno za mjesec",
+   "Izvezi sate u tablicu"
+  ],
+  "answer": "Stranica {os:m-worklog} to pokazuje dan po dan: parcela, stroj, sati i hektari. Piše se sam dok je posao otvoren. Gumb {os:wl-save} radi tablicu za Excel."
+ },
+ "auto-copy": {
+  "ask": [
+   "Neka sam kopira parcele",
+   "Automatska sigurnosna kopija na stick",
+   "Ostaviti stick unutra za spremanje",
+   "Stalno zaboravim spremiti, radi to umjesto mene",
+   "Kopija na stick svaki sat",
+   "Držati stick utaknut cijelu sezonu",
+   "Spremanje parcela po rasporedu",
+   "Zapisuje li se stick sam?",
+   "Redovite kopije bez da išta radim"
+  ],
+  "answer": "Na stranici {os:m-usb} uključite opciju {os:us-auto}. Stick koji ostane utaknut dobije novu kopiju svaki sat. Ne vadite ga dok mali stick lijevo treperi."
+ },
+ "vehicle-setup": {
+  "ask": [
+   "Postavi novi traktor",
+   "Upiši međuosovinski razmak",
+   "Mjere mog traktora",
+   "Kupio sam veći traktor, gdje ga unosim?",
+   "Razmak prednje i stražnje osovine",
+   "Trag kotača",
+   "Dodaj vozilo",
+   "Zglobni traktor ili kombajn, gdje se bira?",
+   "Dimenzije mog Fendta"
+  ],
+  "answer": "Lijevo od karte otvorite {app:Vehicle & Tool}, zatim {app:Configure Vehicle…}. Upišite međuosovinski razmak, trag kotača i gdje je antena. Izmjerite ih, ne nagađajte: upravljanje računa na njih."
+ },
+ "change-tool": {
+  "ask": [
+   "Prebaci na drugi spremljeni priključak",
+   "Zakačio sam drugi priključak",
+   "Učitaj postavke prskalice",
+   "Mijenjanje između dva traktora",
+   "Danas prskam, jučer sam sijao, promijeni profil",
+   "Uzmi drljaču s popisa",
+   "Vratio sam staru sijačicu, pozovi njene vrijednosti",
+   "Koristi profil drugog traktora",
+   "Učitaj odabrano",
+   "Još misli da je kosilica zakačena"
+  ],
+  "answer": "Lijevo od karte otvorite {app:Vehicle & Tool}. Na popisima dodirnite traktor i priključak koje želite, pa stisnite gumb {app:Load Selected}."
+ },
+ "tools-to-stick": {
+  "ask": [
+   "Kopiraj postavke priključaka na stick",
+   "Prenesi postavke traktora na drugi terminal",
+   "Vozila i oruđa na USB sticku",
+   "Izvezi profile mojih strojeva",
+   "Ista sijačica na dva traktora, kako prenijeti njene vrijednosti?",
+   "Stavi vrijednosti upravljanja na stick",
+   "Uvezi profil vozila",
+   "Daj prijatelju datoteku mog oruđa",
+   "Ponesi profile iz jedne kutije u drugu"
+  ],
+  "answer": "Utaknite stick i otvorite {os:m-usb}: ondje je odjeljak {os:vt-title}. Nakon učitavanja postavki drugog traktora provjerite mjere i upravljanje prije vožnje."
+ },
+ "tool-offset": {
+  "ask": [
+   "Priključak nije na sredini",
+   "Kosilica odmaknuta udesno",
+   "Moj priključak radi sa strane",
+   "Malčer viri nadesno",
+   "Pomaknut u stranu iza traktora",
+   "Bočna kosilica, kako mu to reći?",
+   "Plug stoji izvan sredine",
+   "Pola metra više ulijevo od traktora",
+   "Nesimetrični priključak"
+  ],
+  "answer": "Lijevo od karte otvorite {app:Vehicle & Tool}, {app:Configure Tool…}, stranica {app:Tool}, ondje {app:Offset}. Upišite koliko mu je sredina od sredine traktora i na koju stranu."
+ },
+ "hitch": {
+  "ask": [
+   "Obojano je iza ili ispred priključka",
+   "Postavljanje vučenog priključka",
+   "Duljina rude",
+   "Boja se pojavljuje previše naprijed",
+   "Nošeni ili vučeni, gdje se bira?",
+   "Udaljenost od poteznice do motičica",
+   "Pokrivenost kasni za mojom sijačicom",
+   "Priključak sprijeda",
+   "Spremnik između traktora i sijačice"
+  ],
+  "answer": "U izborniku {app:Vehicle & Tool}, {app:Configure Tool…} odaberite {app:Type}, zatim {app:Hitch}. Vučeni: upišite duljinu od klina rude do kotača, a pod {app:Pivot} od kotača do mjesta rada. Nošeni: do mjesta rada."
+ },
+ "wifi-fails": {
+  "ask": [
+   "WiFi se ne spaja",
+   "Kriva lozinka za WiFi",
+   "Moje mreže nema na popisu",
+   "Stalno govori da je ključ za ruter pogrešan",
+   "Ne nalazi moj ruter",
+   "Pokuša se spojiti pa odustane",
+   "Bežična veza stalno puca",
+   "Hotspot mi se ne pojavljuje",
+   "Skriveno ime mreže"
+  ],
+  "answer": "Provjerite lozinku: mala i velika slova se razlikuju. Priđite bliže ruteru ili mobitelu i stisnite gumb {os:wifi-scan}. Mreža koja ne pokazuje ime nalazi se pod {os:wifi-other}."
+ },
+ "mobile": {
+  "ask": [
+   "Internet sa SIM karticom",
+   "Mobilni internet ne radi",
+   "Upiši PIN SIM kartice",
+   "Stavio sam podatkovnu karticu i ništa",
+   "4G modem",
+   "LTE stick u tabletu",
+   "Tarifa za podatke, gdje se postavlja APN?",
+   "Spajanje preko mobilne mreže",
+   "Kamo ide SIM?"
+  ],
+  "answer": "Ako je u uređaju modem, postoji stranica {os:m-mobile}: uključite ga i upišite PIN kartice ako ga traži. Ako stranice nema u izborniku, sustav nije našao modem."
+ },
+ "own-wifi": {
+  "ask": [
+   "Neka terminal radi svoj WiFi",
+   "Mobitel bez rutera",
+   "WiFi na njivi za tablet",
+   "Budi sam hotspot",
+   "Napravi pristupnu točku",
+   "Nema rutera u kabini, kako da se tablet spoji?",
+   "Neka se telefon spoji izravno na ovu kutiju",
+   "Pusti bežičnu mrežu s terminala",
+   "Uključi access point, molim"
+  ],
+  "answer": "Na stranici {os:m-wifi} uključite {os:hs-title}. QR kodovi ondje spajaju mobitel. Za to vrijeme uređaj nema internet preko WiFi-ja."
+ },
+ "cable-address": {
+  "ask": [
+   "Koju adresu terminal treba?",
+   "Postavi IP adresu",
+   "Moduli su u drugom rasponu",
+   "Što je 192.168.5?",
+   "Kriva podmreža",
+   "Postavke Etherneta",
+   "Popravi mrežni broj kutije",
+   "LAN postavke za pločice",
+   "Statički IP za žičani priključak"
+  ],
+  "answer": "Moduli uglavnom koriste 192.168.5.x, a uređaj tada 192.168.5.10. Na stranici {os:m-wired}, pod {os:cc-title}, stisnite gumb {os:cc-go}: kaže odgovara li adresa i ponudi da je promijeni."
+ },
+ "loose-contact": {
+  "ask": [
+   "Modul povremeno ispada",
+   "Loš spoj u kabelu",
+   "Veza dolazi i odlazi",
+   "Kad udarim u rupu, upravljačka kutija nestane",
+   "Drmaj utikač da nađeš kvar",
+   "Izgubi pločicu na sekundu pa se vrati",
+   "Negdje je loš konektor",
+   "Pukla žica, kako je naći?",
+   "Povremeni kvar na instalaciji"
+  ],
+  "answer": "Na stranici {os:m-wired} otvorite {os:cw-title}. Stojte na mjestu, stisnite gumb {os:cw-go} i pomičite kabele jedan po jedan: gdje se kontakt gubi, redak pocrveni i čuje se ton."
+ },
+ "volume": {
+  "ask": [
+   "Pojačaj zvuk",
+   "Nema zvuka",
+   "Pištanje je preglasno",
+   "Od motora ne čujem alarm",
+   "Utišaj tu buku",
+   "Zvučnik šuti",
+   "Zaustavi pištanje",
+   "Smanji ton",
+   "Koja upozorenja daju zvuk?"
+  ],
+  "answer": "Dodirnite sat dolje lijevo: ondje je klizač za glasnoću. Stranica {os:m-test} pušta tri tona za probu. Koji se alarmi čuju bira se pod sličicom zaslona lijevo od karte: {app:Screen & Alerts}, {app:Buttons & Sounds}."
+ },
+ "size": {
+  "ask": [
+   "Sve je presitno",
+   "Veća slova i gumbi",
+   "Natpisi su preveliki",
+   "Trebam naočale da ovo pročitam",
+   "Prsti su mi predebeli za ove ikone",
+   "Povećaj tekst",
+   "Mjerilo prikaza",
+   "Font je sićušan",
+   "Izbornici ne stanu na ekran, smanji ih"
+  ],
+  "answer": "Na stranici {os:m-screen} promijenite {os:scale}. Ako slika nije dobra, pričekajte: bez odgovora se sama vrati."
+ },
+ "rotate": {
+  "ask": [
+   "Okreni sliku",
+   "Ekran je naopako",
+   "Koristiti tablet uspravno",
+   "Portretno umjesto položeno",
+   "Montirao sam tablet krivim krajem",
+   "Slika je na boku",
+   "Preokreni zaslon",
+   "Promijeni orijentaciju",
+   "Sve stoji na glavi"
+  ],
+  "answer": "Na stranici {os:m-screen} odaberite pod {os:rotate}. Zaslon se nakratko zacrni. Ako slika nije dobra, pričekajte: sama se vrati."
+ },
+ "night": {
+  "ask": [
+   "Tamna karta noću",
+   "Prebaci između dana i noći",
+   "Karta me zasljepljuje u mraku",
+   "Crna pozadina kad sunce zađe",
+   "Radim do kasna, bijela karta mi bode oči",
+   "Tamni način",
+   "Dnevne boje, molim",
+   "Promijeni temu u sumrak",
+   "Noćna tema"
+  ],
+  "answer": "Dodirnite sličicu zaslona lijevo od karte, zatim {app:Screen & Alerts}: gumb {app:Day/Night Theme} mijenja odmah, {app:Auto Day/Night} radi to samo. Za svjetlinu dodirnite sat dolje lijevo."
+ },
+ "clock": {
+  "ask": [
+   "Sat je kriv",
+   "Namjesti vrijeme",
+   "Datum nije točan",
+   "Ide sat naprijed",
+   "Koliko je sati na ovoj spravi?",
+   "Ljetno računanje vremena, nije se prebacio",
+   "Misli da je prošla godina",
+   "Podesi sate i minute",
+   "Sat kasni"
+  ],
+  "answer": "Uz internet se namješta sam; samo provjerite je li vremenska zona dobra na stranici {os:m-region}. Bez interneta ondje koristite {os:ck-title}. Radite to dok stojite."
+ },
+ "frozen": {
+  "ask": [
+   "Ekran se zamrznuo",
+   "Program se ukočio",
+   "Ništa se ne događa kad dodirnem",
+   "Zapelo je, slika se ne miče",
+   "Aplikacija mi se srušila",
+   "Više ne reagira",
+   "Prikaz stoji dok vozim",
+   "Prisilni restart, ne odaziva se",
+   "Sve se potpuno blokiralo"
+  ],
+  "answer": "Upravljajte ručno. Zamrznut ekran se za pola minute sam ponovno pokrene, s isključenim autopilotom. Ako ne, stanite, otvorite {os:m-power} i stisnite gumb {os:pw-app}, ili držite tipku za uključivanje dok se uređaj ne ugasi."
+ },
+ "power-gone": {
+  "ask": [
+   "Ugasi se kad isključim kontakt",
+   "Akumulator je ujutro prazan",
+   "Neka se sam isključi",
+   "Kad izvadim ključ, neka ide spavati",
+   "Cijelu noć ostaje upaljen u garaži",
+   "Preko noći mi isprazni akumulator traktora",
+   "Automatsko gašenje nakon parkiranja",
+   "Gašenje par minuta nakon motora",
+   "Zaboravljam ga ugasiti"
+  ],
+  "answer": "Uređaj s baterijom može se sam ugasiti nekoliko minuta nakon nestanka struje: stranica {os:m-power}, {os:po-set}. Na ekranu odbrojava i možete to zaustaviti."
+ },
+ "battery": {
+  "ask": [
+   "Čuvaj bateriju zdravom",
+   "Puni samo do 80 posto",
+   "Baterija ne traje dugo",
+   "Stalno je na struji, šteti li joj to?",
+   "Ograniči punjenje",
+   "Baterija je istrošena",
+   "U kakvom je stanju baterija?",
+   "Bez punjača drži samo pola sata",
+   "Zaštiti bateriju tableta od prepunjavanja"
+  ],
+  "answer": "Na stranici {os:m-power} uključite opciju {os:bc-set}, ako vaš uređaj to može. Stranica {os:m-test} pokazuje koliko je baterija još dobra."
+ },
+ "touch-test": {
+  "ask": [
+   "Dodir ne radi na jednom mjestu",
+   "Ispitaj uređaj",
+   "Radi li sve na ovom tabletu?",
+   "Jedan kut stakla je mrtav",
+   "Provjera hardvera",
+   "Tek sam kupio ovaj tablet, valja li?",
+   "Dolje mi ne prepoznaje prst",
+   "Isprobaj zvučnik, tipke i dodir",
+   "Dijagnostika uređaja"
+  ],
+  "answer": "Stranica {os:m-test} isprobava dodir, zvuk, tipke, bateriju i što je priključeno. Za zaslon na dodir prstom ga obojite u zeleno: što ostane tamno, ne reagira."
+ },
+ "storage-full": {
+  "ask": [
+   "Memorija je puna",
+   "Nema dovoljno prostora",
+   "Oslobodi mjesto na uređaju",
+   "Disk je pun",
+   "Nema mjesta za nove parcele",
+   "Koliko je gigabajta slobodno?",
+   "Javlja da je malo memorije",
+   "Što mogu izbaciti da napravim mjesta?",
+   "Disk se puni do kraja"
+  ],
+  "answer": "Parcele koje ne trebate kopirajte na stick pa ih obrišite na stranici {os:m-fields}. Koliko je slobodno piše na stranici {os:m-service}."
+ },
+ "too-hot": {
+  "ask": [
+   "Uređaj je jako vruć",
+   "Na suncu postane spor",
+   "Tablet se gasi od vrućine",
+   "Na njemu bi se moglo jaje ispeći",
+   "Pregrijavanje",
+   "Kuha se iza vjetrobrana",
+   "U podne je trom",
+   "Kolika mu je temperatura?",
+   "Ljeti se sam isključi u kabini"
+  ],
+  "answer": "Sklonite ga sa sunca i ne pokrivajte otvore za zrak. Kad je vruć, usporava i može se sam ugasiti. Temperatura piše na stranici {os:m-service}."
+ },
+ "go-back": {
+  "ask": [
+   "Vrati staru verziju",
+   "Nova je verzija lošija",
+   "Poništi ažuriranje",
+   "Od ažuriranja ništa ne radi kako treba",
+   "Prijašnja mi je bila bolja",
+   "Vraćanje na nižu verziju",
+   "Stavi opet softver od prošlog tjedna",
+   "Vrati unatrag",
+   "Ažuriranje ga je pokvarilo"
+  ],
+  "answer": "Na stranici {os:m-update}, pod {os:up-back}, odaberite {os:up-back-app} ili {os:up-back-system}. Parcele i postavke ostaju. Radite to dok stojite."
+ },
+ "update-stick": {
+  "ask": [
+   "Ažuriranje bez interneta",
+   "Instaliraj novu verziju sa sticka",
+   "Datoteka za ažuriranje na USB-u",
+   "U dvorištu nemam mreže, kako nadograditi?",
+   "Skinuo sam datoteku doma na računalu",
+   "Offline ažuriranje",
+   "Donesi program na sticku",
+   "Nadogradnja s memorijskog sticka",
+   "Koju datoteku staviti na stick za ažuriranje?"
+  ],
+  "answer": "Preuzetu datoteku za ažuriranje na računalu kopirajte na stick i utaknite ga ovdje. Na stranici {os:m-update} stisnite gumb {os:up-usb}. Radite to u dvorištu, ne prije posla."
+ },
+ "pin": {
+  "ask": [
+   "Zaključaj postavke PIN-om",
+   "Zaboravio sam PIN",
+   "Nitko drugi ne smije ništa mijenjati",
+   "Radnik mi stalno čačka po postavkama",
+   "Zaštiti izbornike lozinkom",
+   "Zaključavanje od djece",
+   "Ne sjećam se koda",
+   "Drži tuđe ruke dalje od konfiguracije",
+   "Zabrani vozaču izmjene"
+  ],
+  "answer": "Na stranici {os:m-service} nalazi se gumb {os:pi-set}. Time se ne zaključavaju postavke traktora i upravljanja. Zaboravljeni PIN uklanja {os:in-repair} s instalacijskog sticka; parcele ostaju."
+ },
+ "what-happened": {
+  "ask": [
+   "Što je jučer pošlo po zlu?",
+   "Zašto se ponovno pokrenuo?",
+   "Pokaži kvarove zadnjih dana",
+   "Popis grešaka",
+   "Ugasio se usred posla, kako to?",
+   "Povijest problema",
+   "Je li nestalo struje?",
+   "Pogledaj alarme unatrag",
+   "Nešto je prekjučer zakazalo, reci mi"
+  ],
+  "answer": "Na stranici {os:m-service} popis {os:fr-title} pokazuje zadnjih 14 dana: nestanak struje, zaustavljen program, GPS, korekciju ili modul koji je zašutio."
+ },
+ "fault-data": {
+  "ask": [
+   "Spremi podatke za onoga tko mi pomaže",
+   "Upravo sada nešto ne štima",
+   "Napravi datoteku o kvaru",
+   "Pošalji zapisnik programeru",
+   "Prijava greške",
+   "Baš ovog trena divlja, zabilježi",
+   "Serviser traži log datoteke",
+   "Skupi dijagnostiku na stick",
+   "Prijavi problem"
+  ],
+  "answer": "Dodirnite sat dolje lijevo, zatim {os:rc-mark}: zabilježi vrijeme. Poslije na stranici {os:m-service} pod {os:rc-title} spremite datoteku na stick. U njoj su i mjesta kuda ste vozili."
+ },
+ "map-3d": {
+  "ask": [
+   "Prikaži kartu u 3D",
+   "Gledaj parcelu odozgo",
+   "Nagni kartu",
+   "Hoću ptičju perspektivu",
+   "Ravnu kartu, molim",
+   "Perspektiva kao u auto navigaciji",
+   "Da vidim dalje naprijed",
+   "2D prikaz",
+   "Horizont je prenisko"
+  ],
+  "answer": "Dodirnite sličicu zaslona lijevo od karte, zatim 3D. Strelicama ondje kartu nagnete više ili manje, a 2D vraća pogled odozgo."
+ },
+ "zoom": {
+  "ask": [
+   "Povećaj kartu",
+   "Približi i udalji",
+   "Sjever neka bude gore",
+   "Vidim premalo parcele, udalji još",
+   "Priđi bliže traktoru",
+   "Karta se stalno vrti sa mnom, neka miruje",
+   "Štipanje s dva prsta",
+   "Pokaži cijelu tablu odjednom",
+   "Kompas gore ili smjer vožnje gore"
+  ],
+  "answer": "Plus i minus gore desno na karti povećavaju je i smanjuju; može i s dva prsta. Dolje desno srednji gumb, onaj sa slovom, mijenja pogled: H znači smjer vožnje gore, N sjever gore."
+ },
+ "units": {
+  "ask": [
+   "Prebaci na milje i jutra",
+   "Metričke ili imperijalne",
+   "Pokaži metre i hektare",
+   "Pokazuje stope, a ja hoću centimetre",
+   "Kilometri na sat, a ne mph",
+   "Inči",
+   "Ovdje računamo u akrima",
+   "Promijeni mjerni sustav",
+   "Kriva jedinica za brzinu"
+  ],
+  "answer": "Otvorite izbornik gore lijevo na karti, zatim {app:App Settings}. Pod {app:Units} odaberite {app:Metric} ili ono drugo."
+ },
+ "look": {
+  "ask": [
+   "Izgleda drukčije od AgOpenGPS-a",
+   "Promijeni raspored gumba",
+   "Vrati gumbe gdje su bili",
+   "Navikao sam na stari ekran",
+   "Kamo su nestale sve moje ikone?",
+   "Klasični raspored",
+   "U ovom rasporedu ništa ne nalazim",
+   "Neka bude kao Windows program",
+   "Prebaci na dizajn AgOpenWeba"
+  ],
+  "answer": "Dodirnite sličicu zaslona lijevo od karte, zatim {app:Screen & Alerts}: pod {app:Look} birate raspored AgOpenGPS-a ili AgOpenWeba. Gumbi u oba rade isto."
+ },
+ "first-steps": {
+  "ask": [
+   "Što da prvo napravim?",
+   "Postavi terminal korak po korak",
+   "Novi sam u ovome",
+   "Tek raspakirano, kako početi?",
+   "Upute za početnike",
+   "Nikad nisam koristio navođenje, pomozi",
+   "Provedi me kroz cijelo postavljanje",
+   "Otkud krenuti s ovom kutijom?",
+   "Prvi koraci"
+  ],
+  "answer": "Otvorite {os:m-ready} i stisnite gumb {os:gu-again}. Vodi vas kroz jezik, WiFi, kabel i module, GPS i korekciju te pokazuje radi li svako od toga."
+ },
+ "all-ready": {
+  "ask": [
+   "Je li sve spremno za rad?",
+   "Provjeri stroj prije polaska",
+   "Koja lampica mora biti zelena?",
+   "Mogu li krenuti?",
+   "Brza jutarnja provjera",
+   "Jesu li GPS, RTK i pločice u redu?",
+   "Stanje svega",
+   "Što još fali prije nego krenem?",
+   "Pregled prije starta"
+  ],
+  "answer": "Otvorite {os:m-ready}: GPS, korekcija, moduli, internet i napajanje su na jednoj stranici. Dodirnite redak koji nije zelen, otvara stranicu koja pomaže."
+ },
+ "road": {
+  "ask": [
+   "Pokaži mi put do parcele",
+   "Navigacija po cesti",
+   "Vozi do adrese",
+   "Kako do table u susjednom selu?",
+   "Satelitska navigacija",
+   "Vodi me doma",
+   "Planiranje rute do gospodarstva",
+   "Ne znam gdje je ta zemlja, povedi me",
+   "Upute skretanje po skretanje"
+  ],
+  "answer": "Prvo zatvorite parcelu. Lijevo od karte otvorite {app:Field Operations}, zatim {app:Road navigation}: odaberite spremljenu parcelu, adresu ili točku na karti. Brzina, kočenje i promet ostaju na vama."
+ },
+ "firmware": {
+  "ask": [
+   "Upiši novi firmware u modul",
+   "Ažuriraj upravljačku pločicu",
+   "Flashaj Teensy",
+   "Reprogramiraj pločicu",
+   "Elektronici treba noviji kod",
+   "Mogu li ovdje učitati hex datoteku?",
+   "Nadogradi AiO ploču",
+   "Ubaci softver u upravljačku kutiju",
+   "Sprži Arduino"
+  ],
+  "answer": "Lijevo od karte: {app:Network IO}, {app:Module configurator}. Gumb {app:Write over the network} radi kad modul već ima takav firmware; preko USB-a treba Windows računalo. Stojte na mjestu, autopilot isključen, i modul za to vrijeme nikako ne gasite."
+ },
+ "white-map": {
+  "ask": [
+   "Karta je bijela ili prazna",
+   "Ne vidim kartu",
+   "Slika je crna nakon pokretanja",
+   "Samo prazna stranica gdje bi trebala biti parcela",
+   "Grafika je pokvarena",
+   "Ništa se ne crta",
+   "Nakon paljenja ostaje crno",
+   "Prikaz je smeće, pruge i treperenje",
+   "Sigurna grafika"
+  ],
+  "answer": "Prvo ponovno pokrenite uređaj. Kad dva pokretanja zaredom ne uspiju, iduće pokaže izbornik: odaberite sigurnu grafiku, sporija je, ali crta. Ako samo karta ostaje bijela, spremite {os:rc-title} na stranici {os:m-service} za onoga tko vam pomaže."
+ },
+ "what-can-you": {
+  "ask": [
+   "Što sve znaš?",
+   "Što te smijem pitati?",
+   "Tko si ti?",
+   "Bok",
+   "Pomozi mi",
+   "Jesi li robot ili čovjek?",
+   "Za što si dobar?",
+   "Daj mi primjer pitanja",
+   "Možeš li voziti umjesto mene ili samo pričaš?"
+  ],
+  "answer": "Poznajem ovaj terminal: upravljanje, GPS, linije, parcele, mreže i postavke. Objasnim i pokažem gdje dodirnuti. Nikad ništa sam ne upravljam, ne uključujem i ne mijenjam."
+ }
+}

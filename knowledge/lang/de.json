@@ -2,141 +2,1723 @@
  "no-steer": {
   "ask": [
    "Warum lenkt er nicht?",
-   "Die automatische Lenkung geht nicht an",
-   "Die Lenkung hat sich von selbst ausgeschaltet"
-  ]
+   "Die autom. Lenkung geht nicht an",
+   "Die Lenkautomatik hat sich von selbst abgeschaltet",
+   "Ich drück den Lenkknopf und am Lenkrad tut sich nix",
+   "Autopilot lässt sich nicht einschalten",
+   "Die Lenkung ist tot, ich muss selber halten",
+   "Wieso übernimmt er das Lenkrad nicht?",
+   "Die Selbstlenkung fliegt dauernd raus",
+   "Er will einfach nicht ins Lenkrad greifen"
+  ],
+  "answer": "Ich schaue mir an, was die Maschine gerade misst."
  },
  "no-gps": {
   "ask": [
-   "Kein GPS da",
+   "Kein GPS",
    "Er findet die Position nicht",
-   "Wo ist das GPS-Signal?"
-  ]
+   "Wo bleibt das GPS-Signal?",
+   "Das Ding weiß gar nicht, wo ich bin",
+   "Null Satellitenempfang",
+   "Beim Empfänger kommt nichts an",
+   "Da steht kein Fix, der Traktor ist nirgends",
+   "Kein Himmel, kein Signal",
+   "Ist der GPS-Empfänger kaputt?"
+  ],
+  "answer": "Schau, ob die Antenne freie Sicht zum Himmel hat und ihr Kabel steckt. Unter {os:cc-title} auf der Seite {os:m-wired} siehst du, welche Module gehört werden."
  },
  "no-ntrip": {
   "ask": [
-   "Ich hab keine RTK-Korrektur",
-   "NTRIP verbindet sich nicht",
-   "Warum nur Float und kein RTK-Fix?"
-  ]
+   "Keine RTK-Korrektur",
+   "NTRIP verbindet nicht",
+   "Warum nur Float und kein RTK Fix?",
+   "Das Korrektursignal kommt nicht rein",
+   "Er hängt ewig auf Float",
+   "Von der Referenzstation kommen keine Korrekturdaten",
+   "Komme nicht auf den Caster",
+   "RTK will heute früh nicht kommen",
+   "NTRIP ist rot, da kommt nichts an"
+  ],
+  "answer": "Die Korrektur braucht Internet: schau zuerst auf die Seite „{os:m-ready}“. Dann öffne links neben der Karte {app:Network IO} und tipp auf {app:NTRIP}: dort steht oben, was nicht stimmt."
  },
  "modules": {
   "ask": [
-   "Ein Modul antwortet nicht",
-   "Die Module werden nicht grün",
-   "Das Lenkmodul ist nicht verbunden"
-  ]
+   "Ein Modul meldet sich nicht",
+   "Die Module sind nicht grün",
+   "Das Lenkmodul ist nicht verbunden",
+   "Der Lenkkasten redet nicht mit dem Tablet",
+   "Die Platine in der Kabine ist tot",
+   "Er sieht die Elektronik nicht",
+   "Das Maschinenmodul ist rot",
+   "Keine Antwort vom Steuergerät",
+   "Der Teensy wird nicht gefunden"
+  ],
+  "answer": "Prüf Strom- und Netzwerkkabel des Moduls. Drück auf der Seite {os:m-wired} unter {os:cc-title} auf {os:cc-go}: das zeigt, wer am Kabel hängt, und bietet an, eine falsche Adresse zu richten."
  },
  "old-fields": {
   "ask": [
    "Wie lade ich meine alten Felder?",
    "Felder vom USB-Stick kopieren",
-   "Meine Felder aus AgOpenGPS rüberholen"
-  ]
+   "Meine Felder aus AgOpenGPS herüberholen",
+   "Ich hab die Felder vom letzten Jahr auf dem Stick",
+   "Frühere Felder importieren",
+   "Felder vom alten Tablet auf dieses bringen",
+   "Alle meine Schläge sind auf dem Stick, wie lese ich die ein?",
+   "Kann er den Fields-Ordner vom Windows-Programm lesen?",
+   "Ich will nicht alles neu einmessen, die Felder hab ich schon"
+  ],
+  "answer": "Steck den Stick mit dem Ordner Fields ein. Wähle auf der Seite {os:m-fields} „{os:fi-stick}“, markier die Felder und drück „{os:fi-in}“."
  },
  "wifi": {
   "ask": [
-   "Wie komme ich ins WiFi?",
-   "Ich hab kein Internet",
-   "Den Hotspot vom Handy nutzen"
-  ]
+   "Wie verbinde ich mich mit dem WiFi?",
+   "Kein Internet",
+   "Den Hotspot vom Handy benutzen",
+   "Das Gerät ins Heimnetz bringen",
+   "Mit einem Funknetz verbinden",
+   "Wie komme ich online?",
+   "Die Kiste an den Router am Hof hängen",
+   "Wo gebe ich das WiFi-Passwort ein?",
+   "Über das Smartphone ins Netz gehen"
+  ],
+  "answer": "Tipp auf der Seite {os:m-wifi} dein Netz an und gib das Passwort ein. Mit dem Hotspot vom Handy geht es genauso."
  },
  "line": {
   "ask": [
-   "Wie mache ich eine AB Linie?",
-   "Neue Führungslinie anlegen",
-   "Punkt A und Punkt B setzen"
-  ]
+   "Wie mache ich eine AB-Linie?",
+   "Neue Führungslinie",
+   "Punkt A und Punkt B setzen",
+   "Ich brauch eine gerade Linie zum Nachfahren",
+   "Eine frische Spur anlegen",
+   "Wo ist der Knopf für A und B?",
+   "Wie fange ich die erste Fahrt gerade an?",
+   "Spurführung für dieses Feld anlegen",
+   "Zieh mir eine Linie von hier zum anderen Ende"
+  ],
+  "answer": "Öffne zuerst ein Feld. Dann tipp unten auf den AB-Knopf und wähle „{app:Quick AB Line}“: fahr von A nach B, oder nimm die Richtung, in der du stehst."
  },
  "boundary": {
   "ask": [
-   "Wie nehme ich die Feldgrenze auf?",
-   "Einmal außen ums Feld fahren",
-   "Feldgrenze aus einer KML-Datei laden"
-  ]
+   "Wie zeichne ich die Feldgrenze auf?",
+   "Einmal um das Feld herumfahren",
+   "Grenze aus einer KML-Datei laden",
+   "Den Umriss vom Acker einmessen",
+   "Den Rand vom Schlag festlegen",
+   "Das Feld durch Abfahren ausmessen",
+   "Ich will den Umfang einzeichnen",
+   "Wie sag ich ihm, wo mein Feld aufhört?",
+   "Die Außenkante aufnehmen"
+  ],
+  "answer": "Tipp bei offenem Feld links auf „{app:Field Tools}“ und wähle „{app:Boundary}“. Du kannst außen herumfahren, sie auf der Karte zeichnen oder eine KML-Datei holen."
  },
  "sections": {
   "ask": [
    "Die Teilbreiten schalten nicht",
-   "Die Teilbreitenschaltung geht nicht",
-   "Er spritzt an derselben Stelle doppelt"
-  ]
+   "Section Control geht nicht",
+   "Er spritzt zweimal auf dieselbe Stelle",
+   "Die Düsen gehen nicht zu, wo ich schon war",
+   "Das Gestänge bleibt dauernd offen",
+   "Doppelte Menge auf schon bearbeitetem Boden",
+   "Die Spritze schaltet nicht selbst ab",
+   "Die Drille sät über das Fertige weiter",
+   "Die automatische Abschaltung macht nichts"
+  ],
+  "answer": "Schau an den rechten Kartenrand: „{app:Auto sections}“ muss an sein, nicht „{app:Manual sections}“. Auch das Maschinenmodul muss gehört werden: siehe Seite „{os:m-ready}“."
  },
  "u-turn": {
   "ask": [
-   "Wie schalte ich den automatischen U-Turn ein?",
-   "Er wendet nicht im Vorgewende",
-   "Am Feldende von selbst umdrehen"
-  ]
+   "Wie schalte ich das automatische Wenden ein?",
+   "Am Vorgewende dreht er nicht um",
+   "Am Feldende selber umdrehen",
+   "Am Reihenende soll er allein herumschwenken",
+   "Vorgewende-Wendung aktivieren",
+   "Das Wenden soll er für mich machen",
+   "Der Traktor fährt geradeaus weiter statt zu wenden",
+   "Auto-Wenden an",
+   "Er soll von selbst in die nächste Spur einfahren"
+  ],
+  "answer": "Zum Wenden braucht es eine Feldgrenze und eine gewählte Linie. Dann tipp am rechten Kartenrand auf {app:U-Turn}, während die Lenkautomatik läuft."
  },
  "brightness": {
   "ask": [
    "Der Bildschirm ist zu dunkel",
-   "Helligkeit verstellen",
-   "Nachts ist die Anzeige viel zu hell"
-  ]
+   "Helligkeit ändern",
+   "Nachts ist das Display viel zu hell",
+   "In der Sonne sehe ich kaum was auf dem Bildschirm",
+   "Hintergrundlicht runterdrehen",
+   "Das blendet in der Kabine, mach dunkler",
+   "Den Schirm heller stellen",
+   "Der Monitor ist so düster",
+   "Wo ist der Regler fürs Licht?"
+  ],
+  "answer": "Tipp unten links auf die Uhr: dort ist der Regler für die Helligkeit. Von selbst nach Tag und Nacht: Seite {os:m-screen}."
  },
  "language": {
   "ask": [
    "Sprache ändern",
    "Wie stelle ich eine andere Sprache ein?",
-   "Die Zeitzone stimmt nicht"
-  ]
+   "Die Zeitzone ist falsch",
+   "Ich will die Menüs auf Ungarisch",
+   "Der redet Englisch mit mir, ich versteh nix",
+   "Auf Deutsch umstellen",
+   "Die Texte sind in einer fremden Sprache",
+   "Wir sind in einem anderen Land, Zeitzone einstellen",
+   "Kann er meine Sprache?"
+  ],
+  "answer": "Auf der Seite {os:m-region} wählst du Sprache und Zeitzone. Das Spurführungsprogramm übernimmt dieselbe Sprache."
  },
  "update": {
   "ask": [
-   "Wie mache ich ein Update vom Programm?",
+   "Wie aktualisiere ich das Programm?",
    "Gibt es eine neue Version?",
-   "Die neueste Software installieren"
-  ]
+   "Die neueste Software installieren",
+   "Ist meine Software veraltet?",
+   "Den letzten Stand holen",
+   "System-Upgrade machen",
+   "Welche Version läuft bei mir?",
+   "Gibt es was Neues zum Herunterladen?",
+   "Die Kiste auf den neuesten Stand bringen"
+  ],
+  "answer": "Drück auf der Seite {os:m-update} auf „{os:up-check}“. Mach das abends am Hof, nicht vor der Arbeit; die vorige Version bleibt auf der Maschine."
  },
  "shut-down": {
   "ask": [
    "Wie schalte ich das Gerät aus?",
-   "Das Tablet herunterfahren",
-   "Das Terminal neu starten"
-  ]
+   "Tablet herunterfahren",
+   "Terminal neu starten",
+   "Das Ding ausmachen",
+   "Wie fahre ich es abends herunter?",
+   "Reboot",
+   "Kann ich einfach den Stecker ziehen?",
+   "Wo ist der Aus-Knopf?",
+   "Feierabend, alles zumachen"
+  ],
+  "answer": "Öffne „{os:m-power}“ oder drück kurz die Einschalttaste am Gerät. Auch ein plötzlicher Stromausfall schadet dem System nicht."
  },
  "phone": {
   "ask": [
-   "Die Karte auf meinem Handy anzeigen",
+   "Die Karte am Handy zeigen",
    "Die Spurführung auf einem zweiten Tablet mitschauen",
-   "Ein Handy mit dem Terminal verbinden"
-  ]
+   "Ein Telefon mit dem Terminal koppeln",
+   "Kann ich das Bild auf meinem Smartphone sehen?",
+   "Den Bildschirm aufs iPad spiegeln",
+   "Wo ist der QR-Code?",
+   "Den Traktor vom Handy aus verfolgen",
+   "Spurführung im Browser eines anderen Geräts öffnen",
+   "Zweite Anzeige für den Beifahrer"
+  ],
+  "answer": "Tipp unten links auf die Uhr, dann auf „{os:ph-title}“: lies die QR-Codes mit der Handykamera. Ist kein Code da, schalte dort „{os:share}“ ein, aber nur in deinem eigenen WiFi."
  },
  "backup": {
   "ask": [
-   "Wie sichere ich alles auf einen USB-Stick?",
-   "Ein Backup machen",
-   "Meine Einstellungen auf ein neues Gerät mitnehmen"
-  ]
+   "Wie speichere ich alles auf einen USB-Stick?",
+   "Sicherung machen",
+   "Meine Einstellungen auf ein neues Gerät mitnehmen",
+   "Ich will eine Komplettkopie, falls was kaputtgeht",
+   "Das ganze System sichern",
+   "Meine Daten vom Stick wiederherstellen",
+   "Wenn das Tablet stirbt, sind meine Daten dann weg?",
+   "Neues Terminal, wie nehme ich alles mit?",
+   "Alle Einstellungen archivieren"
+  ],
+  "answer": "Steck einen Stick ein und öffne „{os:m-usb}“. Die volle Sicherung nimmt Felder und alle Einstellungen mit, aber nicht die WiFi-Passwörter."
  },
  "deleted": {
   "ask": [
    "Ich hab aus Versehen ein Feld gelöscht",
    "Gelöschtes Feld zurückholen",
-   "Mein Feld ist weg"
-  ]
+   "Mein Feld ist verschwunden",
+   "Oh nein, falschen Schlag weggelöscht",
+   "Löschen eines Felds rückgängig machen",
+   "Ein Feld fehlt in der Liste",
+   "Gibt es einen Papierkorb?",
+   "Feld weggeworfen, kann man das retten?",
+   "Verlorenes Feld wiederherstellen"
+  ],
+  "answer": "Öffne auf der Seite {os:m-fields} „{os:fi-kept}“, wähle das Feld und drück „{os:fi-back}“."
  },
  "together": {
   "ask": [
    "Zwei Traktoren auf einem Feld",
    "Die andere Maschine auf meiner Karte sehen",
-   "Mit dem Traktor vom Nachbarn zusammenarbeiten"
-  ]
+   "Mit dem Schlepper vom Nachbarn zusammenarbeiten",
+   "Mein Sohn drillt im selben Feld, zeig mir, wo er ist",
+   "Bearbeitete Fläche zwischen Traktoren teilen",
+   "Mehrere Maschinen gleichzeitig im Einsatz",
+   "Wir sind zu zweit hier, nicht doppelt drüberfahren",
+   "Mit dem anderen Traktor koppeln",
+   "Sehen, was der Kollege schon gespritzt hat"
+  ],
+  "answer": "Beide Maschinen brauchen Internet. Schalte auf der Seite {os:m-together} „{os:to-on}“ ein; eine zeigt einen Code, die andere tippt ihn ein. Das braucht es nur einmal."
  },
  "remote": {
   "ask": [
    "Kann mir jemand aus der Ferne helfen?",
    "Fernhilfe",
-   "Einen Kumpel auf meinen Bildschirm schauen lassen"
-  ]
+   "Ein Freund soll auf meinen Bildschirm schauen",
+   "Kann sich der Händler einloggen und nachsehen?",
+   "Jemand soll vom Büro aus mein Display bedienen",
+   "So was wie TeamViewer",
+   "Ich brauche Support, verbinde dich auf mein Terminal",
+   "Mein Kumpel soll das übers Internet richten",
+   "Einem Fachmann Zugriff aufs Tablet geben"
+  ],
+  "answer": "Halte zuerst an. Schalte auf der Seite {os:m-service} die Fernhilfe ein: es erscheinen eine Nummer und ein Passwort, die sagst du deinem Helfer."
  },
  "tool-width": {
   "ask": [
    "Arbeitsbreite einstellen",
+   "Wie lege ich ein neues Anbaugerät an?",
+   "Mein Grubber ist sechs Meter breit, wo gebe ich das ein?",
+   "Gerät hinzufügen",
+   "Neue Sämaschine gekauft, dem Programm sagen",
+   "Die Reihen stehen falsch, das Gerät ist breiter",
+   "Maße der Drille eingeben",
+   "Heute hängt eine andere Egge hinten dran"
+  ],
+  "answer": "Tipp links neben der Karte auf {app:Vehicle & Tool}, dann auf „{app:Configure Tool…}“. Stell dort Breite und Teilbreiten ein. Jedes Gerät behält seine eigenen Werte."
+ },
+ "weaves": {
+  "ask": [
+   "Er pendelt um die Linie",
+   "Der Traktor fährt Schlangenlinien",
+   "Die Lenkung ist zu nervös",
+   "Er fährt Zickzack über das ganze Feld",
+   "Das Lenkrad zappelt und ruckt ständig",
+   "Er eiert, meine Reihen sehen aus wie Wellen",
+   "Übersteuert, immer hin und her",
+   "Die Lenkung ist zu aggressiv",
+   "Er schwankt von links nach rechts wie besoffen"
+  ],
+  "answer": "Mach in „{app:Auto Steer Configuration}“ links, Reiter {app:Gain / PWM}, „{app:Proportional Gain}“ nach und nach kleiner. Oder schalte im Reiter „{app:Smart features}“ „{app:Automatic tuning}“ ein: dann passiert das beim Arbeiten."
+ },
+ "slow-steer": {
+  "ask": [
+   "Er kommt zu langsam zurück zur Linie",
+   "Die Lenkung ist schwach und spät dran",
+   "Er treibt ab und korrigiert kaum",
+   "Bis der wieder in der Spur ist, dauert es ewig",
+   "Die Lenkung ist faul",
+   "Er reagiert zu spät, wenn er wegläuft",
+   "Zu weich, da muss mehr Biss rein",
+   "Er zieht nicht kräftig genug zurück",
+   "Träge Korrektur"
+  ],
+  "answer": "Mach in „{app:Auto Steer Configuration}“ links, Reiter {app:Gain / PWM}, „{app:Proportional Gain}“ nach und nach größer. Oder schalte im Reiter „{app:Smart features}“ „{app:Automatic tuning}“ ein: dann passiert das beim Arbeiten."
+ },
+ "beside-line": {
+  "ask": [
+   "Er fährt immer neben der Linie",
+   "Er hält gleichbleibend Abstand zur Spur",
+   "Er läuft zehn Zentimeter seitlich daneben",
+   "Immer um denselben Betrag versetzt",
+   "Er fährt parallel, aber nicht drauf",
+   "Lenkt ruhig, nur eine Handbreit daneben",
+   "Dauernd zehn Zentimeter links von der Spur",
+   "Er sitzt nie richtig auf der Linie",
+   "Konstanter Versatz zu einer Seite beim Lenken"
+  ],
+  "answer": "Meist stimmt der Nullpunkt der Neigung oder des Lenksensors nicht. Neigung: {app:Tools}, „{app:Roll Correction}“. Sensor, bei geraden Rädern: „{app:Auto Steer Configuration}“, „{app:Steering Sensor}“, „{app:Zero WAS}“."
+ },
+ "auto-tune": {
+  "ask": [
+   "Die Lenkung sich selbst einstellen lassen",
+   "Automatische Abstimmung der Lenkung",
+   "Kann er lernen, meinen Traktor zu lenken?",
+   "Kann er den Faktor selbst anpassen?",
+   "Ich versteh die Zahlen nicht, die soll er selber finden",
+   "Selbstlernende Lenkung",
+   "Die besten Werte für meinen Schlepper suchen",
+   "Autotune",
+   "Er soll besser werden, je mehr ich fahre"
+  ],
+  "answer": "Öffne in „{app:Auto Steer Configuration}“ links den Reiter „{app:Smart features}“ und schalte „{app:Automatic tuning}“ ein. Er lernt beim Arbeiten in kleinen Schritten und nimmt zurück, was schlechter lenkt."
+ },
+ "steer-wizard": {
+  "ask": [
+   "Lenkung zum ersten Mal einrichten",
+   "Lenk-Assistent",
+   "Die Lenkung kalibrieren",
+   "Lenkbausatz frisch eingebaut, was jetzt?",
+   "Führ mich durch das Einmessen vom Lenkrad",
+   "Nagelneuer Einbau vom Autopilot",
+   "Lenkung Schritt für Schritt in Betrieb nehmen",
+   "Wie bringe ich ihm den vollen Lenkeinschlag bei?",
+   "Erstinbetriebnahme Lenkung"
+  ],
+  "answer": "Öffne links neben der Karte {app:Tools}, dann „{app:Steer Wizard}“. Er führt dich Schritt für Schritt, von den Maßen bis zum Lenkwinkelsensor. Mach das auf freiem, leerem Gelände."
+ },
+ "motor-test": {
+  "ask": [
+   "Dreht der Lenkmotor?",
+   "Lenkmotor testen",
+   "Die Räder vom Bildschirm aus bewegen",
+   "Lebt der Motor am Lenkrad?",
+   "Lenkrad probeweise links und rechts drehen",
+   "Freies Lenken",
+   "Ventil im Stand ausprobieren",
+   "Ich hör keinen Motor, prüf das",
+   "Kann ich mit den Pfeilen lenken lassen?"
+  ],
+  "answer": "Öffne in „{app:Auto Steer Configuration}“ links „{app:▶ Full}“ und drück „{app:Free Drive}“: die Räder bewegen sich sofort! Steh still, niemand darf in ihrer Nähe sein. Die Pfeile drehen sie. Nochmal „{app:Free Drive}“ drücken beendet es; das Fenster schließen nicht."
+ },
+ "roll-zero": {
+  "ask": [
+   "Neigung nullen",
+   "Er meint, der Traktor steht schief, dabei steht er eben",
+   "Am Hang läuft er zur Seite",
+   "Die Neigungsanzeige stimmt nicht",
+   "Zwei Grad Schräglage auf ebenem Beton",
+   "IMU ausnivellieren",
+   "Neigungssensor kalibrieren",
+   "Am Hang fährt er tiefer als er soll",
+   "Den Querneigungswert auf null setzen"
+  ],
+  "answer": "Öffne links neben der Karte {app:Tools}, dann „{app:Roll Correction}“. Drück auf ebenem Boden „{app:Zero Roll}“. Genauer ist „{app:Zero by turning round}“: du misst an derselben Stelle in beide Richtungen."
+ },
+ "sensor-zero": {
+  "ask": [
+   "Lenkwinkelsensor nullen",
+   "Räder stehen gerade, aber er zeigt einen Winkel",
+   "Der LWS ist verstellt",
+   "Der Winkelsensor misst falsch",
+   "Radsensor auf Mitte stellen",
+   "Er zeigt fünf Grad, obwohl ich schnurgerade fahre",
+   "LWS-Kalibrierung, Mittelstellung",
+   "Das Poti an der Achse hat sich verschoben",
+   "Ihm sagen, dass das geradeaus ist"
+  ],
+  "answer": "Fahr geradeaus und halte an. Drück in „{app:Auto Steer Configuration}“, Reiter „{app:Steering Sensor}“, auf „{app:Zero WAS}“. „{app:Smart WAS}“ unter „{app:▶ Full}“ misst den Nullpunkt beim Arbeiten: dort starten, am Ende „{app:Apply}“ drücken."
+ },
+ "steer-method": {
+  "ask": [
+   "Was ist Stanley und Pure Pursuit?",
+   "Welche Lenkart soll ich nehmen?",
+   "Was ist MPC?",
+   "Unterschied zwischen Stanley und MPC",
+   "Welcher Lenkalgorithmus ist der beste?",
+   "Erklär mir die Hybrid-Methode",
+   "Was macht Pure Pursuit?",
+   "Die Art ändern, wie er der Spur folgt",
+   "Soll ich das Verfahren auf Automatisch lassen?"
+  ],
+  "answer": "Das sind Arten, der Linie zu folgen. „{app:Automatic}“ wählt selbst. Du findest sie links in „{app:Auto Steer Configuration}“, Reiter „{app:Smart features}“, unter „{app:Steering method}“. Fahr nach einer Änderung erst langsam."
+ },
+ "steer-off": {
+  "ask": [
+   "Wie schalte ich die Lenkautomatik aus?",
+   "Lenkung stoppen",
+   "Ich will von Hand lenken",
+   "Lass das Lenkrad los",
+   "Ich will übernehmen",
+   "Autopilot auskuppeln",
+   "Gib mir die Kontrolle über den Traktor zurück",
+   "Wie komme ich im Notfall aus der autom. Lenkung raus?",
+   "Die Lenkung freigeben"
+  ],
+  "answer": "Tipp am rechten Kartenrand auf {app:AutoSteer} oder nimm den Schalter an der Lenkung. Mit eingerichtetem Sensor lässt sie auch los, wenn du am Lenkrad drehst. Probier das vor dem ersten Einsatz aus."
+ },
+ "steer-reverse": {
+  "ask": [
+   "Lenken beim Rückwärtsfahren",
+   "Autom. Lenkung rückwärts",
+   "Er lässt los, wenn ich zurücksetze",
+   "Spurführung im Rückwärtsgang",
+   "Die Linie beim Zurückfahren halten",
+   "Sobald ich den Rückwärtsgang einlege, steigt er aus",
+   "Kann er auch rückwärts lenken?",
+   "Ich setz in die Ecke zurück und er hört auf zu lenken",
+   "Autopilot beim Reversieren"
+  ],
+  "answer": "Drück in „{app:Auto Steer Configuration}“ links auf „{app:▶ Full}“, öffne den Reiter „{app:Algorithm}“ und schalte „{app:Steer in reverse}“ ein. Probier es langsam, auf freiem, leerem Gelände."
+ },
+ "steer-speed": {
+  "ask": [
+   "Ab welcher Geschwindigkeit lenkt er?",
+   "Höchsttempo für die Lenkautomatik",
+   "Wenn ich schneller fahre, schaltet er ab",
+   "Ich krieche und er lässt sich nicht einschalten",
+   "Mindesttempo für den Autopilot",
+   "Bei zwanzig km/h steigt er aus",
+   "Zu langsam zum Lenken",
+   "Die obere Geschwindigkeitsgrenze anheben",
+   "Wie schnell darf ich mit Lenkautomatik fahren?"
+  ],
+  "answer": "Drück in „{app:Auto Steer Configuration}“ links auf „{app:▶ Full}“ und öffne „{app:Speed Limits}“: dort stehen Mindest- und Höchsttempo. Außerhalb davon lässt er los. Stell das obere nicht höher, als deine Arbeit es braucht."
+ },
+ "rtk-bridge": {
+  "ask": [
+   "Kurzen RTK-Ausfall überbrücken",
+   "Er soll weitermachen, wenn RTK kurz weg ist",
+   "Neben den Bäumen geht RTK verloren",
+   "Unter der Baumreihe weiterlenken",
+   "Die Korrektur fällt ein paar Sekunden aus, er soll weiterfahren",
+   "Kurze Signalaussetzer überstehen",
+   "Am Waldrand verschwindet der Fix",
+   "Genauigkeit halten, wenn das Signal kurz wegbleibt",
+   "Funkloch am Wald, kommt er da drüber?"
+  ],
+  "answer": "In „{app:Auto Steer Configuration}“ links, Reiter „{app:Smart features}“, gibt es „{app:RTK bridge}“: kurze Zeit führt sie die Position allein weiter. Wie lange und wie genau, stellst du dort ein. Ab Werk ist sie aus."
+ },
+ "pass-gap": {
+  "ask": [
+   "Zwischen zwei Bahnen ist eine Lücke",
+   "Die Bahnen überlappen, obwohl die Breite stimmt",
+   "Eine Seite ist breiter als die andere",
+   "Zwischen meinen Reihen bleiben Streifen stehen",
+   "Hin und zurück ist der Abstand verschieden",
+   "Jeder zweite Anschluss ist schlecht",
+   "Meine Anschlussfahrten passen nicht",
+   "Auf einer Seite schmal, auf der anderen breit",
+   "Den Anschluss zwischen Nachbarbahnen messen"
+  ],
+  "answer": "Nimm „{app:Track gap wizard}“ unter {app:Tools} links neben der Karte. Du fährst dieselbe Linie mit Lenkautomatik hin und zurück und misst, wie weit du von deiner Marke weg bist. Dann korrigiert er den Seitenversatz der Antenne."
+ },
+ "implement-line": {
+  "ask": [
+   "Das gezogene Gerät schneidet die Kurve",
+   "Das Gerät folgt der Linie nicht",
+   "Am Hang rutscht das Anbaugerät ab",
+   "Der Anhänger läuft in der Kurve innen",
+   "Traktor passt, aber die Drille hinten läuft weg",
+   "Am Berg driftet die Sämaschine nach unten",
+   "Die gezogene Maschine auf der Spur halten",
+   "Der Pflug zieht aus der Reihe",
+   "Nach dem Gerät lenken, nicht nach dem Traktor"
+  ],
+  "answer": "Für gezogene Geräte: „{app:Auto Steer Configuration}“, Reiter „{app:Smart features}“, „{app:Trailed implement on the line}“ einschalten. Dann fährt der Traktor so, dass das Gerät auf der Linie bleibt. Darunter stellst du ein, wie weit es am Hang rutscht."
+ },
+ "learn-field": {
+  "ask": [
+   "Er läuft immer an derselben Stelle weg",
+   "Sich die Hangneigung vom Feld merken",
+   "Die schlechten Stellen vom Acker lernen",
+   "Wieder dieselbe Stelle, da rutscht er immer",
+   "Er sollte langsam wissen, wo der Boden zieht",
+   "Weiche Stellen einprägen",
+   "Mit jeder Überfahrt auf dem Schlag besser werden",
+   "Da ist eine Senke, wo er jede Runde abweicht",
+   "Er soll sich merken, wo er daneben lag"
+  ],
+  "answer": "Schalte in „{app:Auto Steer Configuration}“ links, Reiter „{app:Smart features}“, „{app:Learn the field}“ ein. Er merkt sich, wo der Traktor von der Linie lief, und lenkt beim nächsten Mal rechtzeitig dagegen. Er lernt nur mit RTK."
+ },
+ "grey-buttons": {
+  "ask": [
+   "Die Knöpfe sind grau",
+   "Ich kann auf der Karte nichts drücken",
+   "Dieser Bildschirm schaut nur zu",
+   "Das Menü ist ausgegraut, nix antippbar",
+   "Jemand anderes hat die Steuerung",
+   "Ich will von diesem Display aus bedienen",
+   "Nur-Ansicht-Modus",
+   "Er lässt mich kein Symbol antippen",
+   "Das Kommando vom anderen Bildschirm übernehmen"
+  ],
+  "answer": "Ein anderer Bildschirm hat die Steuerung: nur einer kann die Maschine bedienen. Tipp oben auf der Karte das erste Zeichen an und wähle „{app:Full access}“. Dann tipp auf dem steuernden Bildschirm auf „{app:Allow}“."
+ },
+ "fix-kinds": {
+  "ask": [
+   "Was bedeuten RTK Fix und Float?",
+   "Wie genau ist die Position?",
+   "Was heißt Single?",
+   "Fix, Float, DGPS, was ist das alles?",
+   "Reicht Float zum Drillen?",
+   "Wie viele Zentimeter liege ich daneben?",
+   "Erklär die Genauigkeitsstufen",
+   "Was ist der Unterschied zwischen Fix und Float?",
+   "Welche Präzision hab ich gerade?"
+  ],
+  "answer": "RTK Fix ist auf etwa zwei Zentimeter genau. Float rechnet sich noch ein: einige Dezimeter. Ohne Korrektur liegt er einen Meter oder mehr daneben. Das Zeichen oben auf der Karte zeigt, was du gerade hast."
+ },
+ "ntrip-setup": {
+  "ask": [
+   "NTRIP-Daten eingeben",
+   "Korrekturdienst einrichten",
+   "Wo tippe ich Caster und Mountpoint ein?",
+   "Ich hab ein RTK-Abo gekauft, wo kommt das rein?",
+   "Referenzstation hinzufügen",
+   "NTRIP-Profil anlegen",
+   "Welcher Mountpoint ist der richtige für mich?",
+   "Serveradresse und Port für die Korrekturdaten",
+   "Der Nachbar hat mir seine Basisdaten gegeben, wohin damit?"
+  ],
+  "answer": "Öffne links neben der Karte {app:Network IO}, dann {app:NTRIP} und „{app:NTRIP Profiles}“. Leg ein neues an, mit Adresse, Name und Passwort von deinem Dienst. „{app:Find mount points}“ zeigt, was du wählen kannst."
+ },
+ "ntrip-login": {
+  "ask": [
+   "NTRIP meldet falsches Passwort",
+   "Der Korrekturdienst lehnt die Anmeldung ab",
+   "Login abgelehnt",
+   "Der Caster weist Benutzername oder Passwort zurück",
+   "401 unauthorized",
+   "Er nimmt mein RTK-Konto nicht an",
+   "Mountpoint unbekannt",
+   "Mein Abo ist bezahlt, aber ich komm nicht rein",
+   "Prüf meine Zugangsdaten für die Korrektur"
+  ],
+  "answer": "Name, Passwort oder Mountpoint stimmt nicht. Berichtige das im Profil: {app:Network IO} links neben der Karte, {app:NTRIP}, „{app:NTRIP Profiles}“. „{app:Test Connection}“ sagt sofort, ob es passt."
+ },
+ "ntrip-second": {
+  "ask": [
+   "Ein zweiter Korrekturdienst",
+   "Was, wenn mein NTRIP-Dienst ausfällt?",
+   "Reserve für die Korrektur",
+   "Auf eine andere Basis wechseln, wenn diese ausfällt",
+   "Ersatz-Caster",
+   "Ich hab zwei RTK-Abos, gehen beide?",
+   "Der Anbieter hatte Störung, ich will was in der Hinterhand",
+   "Auf die Ausweichstation umschalten",
+   "Fällt der erste aus, nimm den anderen"
+  ],
+  "answer": "Im Profil unter „{app:NTRIP Profiles}“ kannst du einen zweiten Dienst eintragen. Gewechselt wird von Hand oder von selbst, wenn der erste ausfällt. Zurück geht es nur, wenn du es willst."
+ },
+ "map-shifted": {
+  "ask": [
+   "Die alten Linien sind verschoben",
+   "Die Karte liegt ein paar Zentimeter daneben",
+   "Die Feldgrenze ist nicht dort, wo sie gestern war",
+   "Alles sitzt etwas weiter drüben als letztes Jahr",
+   "Die Spuren von gestern passen heute nicht",
+   "Bearbeitete Fläche und Grenze sind gewandert",
+   "Das ganze Feld ist zur Seite gesprungen",
+   "Drift, ich muss die Position korrigieren",
+   "Das Feld wieder auf die echte Kante ausrichten"
+  ],
+  "answer": "Öffne links neben der Karte „{app:Field Tools}“, dann „{app:Offset Fix}“: du verschiebst alles Zentimeter um Zentimeter. Schau zuerst, ob du denselben Korrekturdienst nutzt wie beim Anlegen des Felds."
+ },
+ "wrong-heading": {
+  "ask": [
+   "Der Traktor auf der Karte schaut falsch herum",
+   "Der Pfeil dreht sich im Stand",
+   "Die Fahrtrichtung stimmt nicht",
+   "Der kleine Schlepper zeigt nach hinten",
+   "Er kreiselt auf der Karte, wenn ich stehe",
+   "Er meint, ich fahre rückwärts",
+   "Norden ist Süden, die Richtung steht auf dem Kopf",
+   "Die Kompassrichtung springt herum",
+   "Das Symbol steht quer, obwohl ich geradeaus fahre"
+  ],
+  "answer": "Mit einer Antenne ist die Richtung erst nach ein paar Metern Fahrt bekannt. Bei zwei Antennen prüf den Richtungsversatz: {app:Vehicle & Tool} links, „{app:Configure Vehicle…}“, Seite GPS."
+ },
+ "rtk-off-time": {
+  "ask": [
+   "Lenkung geht aus, wenn RTK weg ist",
+   "Wie lange lenkt er ohne RTK?",
+   "Alarm bei RTK-Verlust",
+   "Nach wie viel Sekunden ohne Fix lässt er los",
+   "Kein Fix, kein Lenken, kann ich das ändern?",
+   "Warn mich, wenn der Fix wegfällt",
+   "Autopilot abschalten, wenn die Genauigkeit weg ist",
+   "Auf Float soll er nicht lenken",
+   "Ein Piepton, wenn die Korrektur ausfällt"
+  ],
+  "answer": "Das stellst du links neben der Karte ein: {app:Vehicle & Tool}, „{app:Configure Vehicle…}“, Seite GPS: nach wie vielen Sekunden ohne RTK die Lenkautomatik ausgeht und ob ein Alarm ertönt."
+ },
+ "simulator": {
+  "ask": [
+   "Simulator ausschalten",
+   "Der Traktor fährt von allein auf der Karte",
+   "Ohne Traktor üben",
+   "Er bewegt sich, obwohl ich parke",
+   "Demomodus",
+   "Ich sitz in der Küche und will es ausprobieren",
+   "Zu Hause mit dem Programm herumspielen",
+   "Ein falscher Traktor kurvt über den Bildschirm",
+   "Sim einschalten"
+  ],
+  "answer": "Tipp auf der Leiste des Simulators auf {app:SIM}: das schaltet ihn ein und aus. Die Leiste zeigst und versteckst du mit „{app:Simulator}“ im Menü oben links auf der Karte. Solange er an ist, zeigt die Karte nicht den echten Traktor."
+ },
+ "satellites": {
+  "ask": [
+   "Wie viele Satelliten sind da?",
+   "Wo sehe ich die GPS-Daten?",
+   "Alter der Korrektur",
+   "Zeig mir den HDOP",
+   "Anzahl der Sats in Sicht",
+   "Wie frisch sind die Korrekturdaten?",
+   "Details zum Empfang",
+   "Signalqualität vom Empfänger",
+   "Höhe und Koordinaten von hier"
+  ],
+  "answer": "Tipp oben auf der Karte auf das GPS-Zeichen: dort stehen Satelliten, Genauigkeit und das Alter der Korrektur. Ein Alter über etwa zehn Sekunden heißt, dass die Korrektur nicht ankommt."
+ },
+ "antenna": {
+  "ask": [
+   "Position der Antenne einstellen",
+   "Antennenhöhe",
+   "Ich hab die GPS-Antenne versetzt",
+   "Der Pilz auf dem Dach wurde umgesetzt",
+   "Wie hoch sitzt der Empfänger über dem Boden?",
+   "Die Antenne ist nicht mittig auf der Kabine",
+   "Abstand von der Antenne zur Hinterachse",
+   "Die Kuppel sitzt jetzt auf der Motorhaube",
+   "Antennenversatz eingeben"
+  ],
+  "answer": "Links neben der Karte: {app:Vehicle & Tool}, „{app:Configure Vehicle…}“, Seite {app:Antenna}. Miss die Höhe über dem Boden, den Abstand zur Hinterachse und zur Mitte. Eine falsche Höhe gibt Fehler am Hang."
+ },
+ "curve": {
+  "ask": [
+   "Eine Kurvenlinie aufzeichnen",
+   "Spurführung in der Biegung",
+   "Einer Kurve statt einer Geraden folgen",
+   "Mein Feld ist krumm wie eine Banane",
+   "Krumme Reihen, keine geraden",
+   "Am Bach entlangfahren, der sich schlängelt",
+   "Eine gebogene Spur speichern",
+   "Die Straßenseite ist nicht gerade, ich will die Form übernehmen",
+   "Wie nehme ich eine Kurve auf?"
+  ],
+  "answer": "Tipp unten auf der Karte auf den AB-Knopf, wähle „{app:Quick AB Line}“ und dort „{app:Curve}“. Fahr den Bogen vom Anfang bis zum Ende und schließ ihn ab."
+ },
+ "choose-line": {
+  "ask": [
+   "Andere Linie wählen",
+   "Eine gespeicherte Linie wieder benutzen",
+   "Welche AB-Linie ist aktiv?",
+   "Ich hab hier drei Linien, nimm die zweite",
+   "Die Spur vom letzten Jahr aus der Liste holen",
+   "Nächste Spur bitte",
+   "Er folgt der falschen Linie",
+   "Wo sind meine gespeicherten Spuren?",
+   "Auf die Linie für die andere Richtung wechseln"
+  ],
+  "answer": "Tipp unten auf der Karte auf den AB-Knopf und öffne die Spurliste: tipp die gewünschte an. „{app:Next track}“ am rechten Rand wechselt zur nächsten."
+ },
+ "delete-line": {
+  "ask": [
+   "AB-Linie löschen",
+   "Führungslinie umbenennen",
+   "Alte Linien entfernen",
+   "Zu viele Spuren, ein paar weg damit",
+   "Der Linie einen Namen geben",
+   "Eine Führungsspur rauswerfen",
+   "Diese Kurve ausradieren",
+   "Die Spurliste aufräumen",
+   "Die Linie heißt komisch, das will ich ändern"
+  ],
+  "answer": "Tipp unten auf der Karte auf den AB-Knopf und öffne die Spurliste. Wähle die Linie: dort kannst du sie umbenennen oder löschen. Eine gelöschte Linie kommt nicht zurück."
+ },
+ "nudge": {
+  "ask": [
+   "Die Linie ein Stück verschieben",
+   "AB-Linie seitlich versetzen",
+   "Die Linie soll durch den Traktor gehen",
+   "Spur fünf Zentimeter nach rechts schieben",
+   "Die Linie liegt knapp neben meiner alten Fahrspur",
+   "Hol die Linie zu mir",
+   "Auf den Traktor einrasten",
+   "Die Spur mit den Pfeilen nachstellen",
+   "Eine Handbreit rüberschieben"
+  ],
+  "answer": "Tipp unten auf der Karte auf den AB-Knopf: mit den Pfeilen dort schiebst du die Linie seitlich. „{app:Snap line to pivot}“ bringt sie dahin, wo der Traktor steht."
+ },
+ "auto-track": {
+  "ask": [
+   "Die nächstgelegene Linie selbst wählen",
+   "Linien automatisch wechseln",
+   "Er soll die Linie finden, an der ich stehe",
+   "Immer die Spur nehmen, die am nächsten ist",
+   "Ich will nicht jedes Mal die Linie auswählen",
+   "Beim Einbiegen auf die richtige Spur springen",
+   "Automatische Spurwahl",
+   "Erkennen, in welcher Reihe ich bin",
+   "Clever zwischen meinen Spuren umschalten"
+  ],
+  "answer": "Tipp am rechten Kartenrand auf „{app:Auto track}“: dann nimmt er selbst die nächste Linie. Den Knopf gibt es nur bei zwei oder mehr Linien, wenn eine gewählt und „{app:Contour}“ aus ist."
+ },
+ "contour": {
+  "ask": [
+   "Am Rand vom schon Bearbeiteten entlangfahren",
+   "Meiner letzten Bahn nachfahren",
+   "Konturfahrt",
+   "Keine Linie, einfach neben dem Fertigen her",
+   "Die Form der vorigen Runde übernehmen",
+   "An der gepflügten Kante kleben",
+   "Rundum immer mir selbst nachfahren",
+   "Das Feld ist ganz krumm, nach meiner eigenen Spur fahren",
+   "Neben dem gedrillten Streifen bleiben"
+  ],
+  "answer": "Tipp am rechten Kartenrand auf {app:Contour}. Dann folgt er dem Rand deiner bearbeiteten Fläche, ohne AB-Linie. Gut für Felder mit krummen Rändern."
+ },
+ "headland": {
+  "ask": [
+   "Vorgewende anlegen",
+   "Breite vom Vorgewende einstellen",
+   "An den Enden Platz zum Wenden lassen",
+   "Den Wendebereich markieren",
+   "An jedem Ende zwei Spritzenbreiten",
+   "Wo mache ich die Endstreifen?",
+   "Ich will eine Außenrunde von 24 Metern",
+   "Vorgewende nur an den kurzen Seiten",
+   "Die Zone festlegen, in der ich drehe"
+  ],
+  "answer": "Das Feld braucht zuerst eine Grenze. Öffne links neben der Karte „{app:Field Tools}“, „{app:Field Builder}“, Seite {app:Headland}, und leg eins an: ums ganze Feld oder nur an den Enden."
+ },
+ "headland-sections": {
+  "ask": [
+   "Teilbreiten im Vorgewende aus",
+   "Er spritzt beim Wenden",
+   "Das Vorgewende zum Schluss bearbeiten",
+   "Das Gestänge an den Enden abschalten",
+   "Im Wendestreifen noch nicht säen",
+   "Zu lassen, bis ich aus dem Vorgewende raus bin",
+   "Die Düsen bleiben in der Endzone offen",
+   "Die Außenrunden mach ich zuletzt, noch nicht spritzen",
+   "Teilbreiten im Vorgewende erlauben oder sperren"
+  ],
+  "answer": "„{app:Section control in headland}“ unten auf der Karte legt fest, ob die Teilbreiten dort arbeiten dürfen. Das Vorgewende selbst muss angelegt und eingeschaltet sein."
+ },
+ "flag": {
+  "ask": [
+   "Einen Stein auf der Karte markieren",
+   "Fähnchen setzen",
+   "Eine schlechte Stelle im Feld merken",
+   "Hier liegt ein dicker Brocken, notier das",
+   "Eine Nadel an diesen Ort stecken",
+   "Nasse Stelle, die will ich wiederfinden",
+   "Die Disteln kennzeichnen",
+   "Marker ablegen",
+   "Diese Position als Punkt speichern"
+  ],
+  "answer": "Tipp unten auf der Karte auf die Fahne und wähle „{app:Place Flag Here}“, für eine andere Stelle „{app:Place Flag on Map}“. „{app:Flag List}“ zeigt alle, dort löschst du sie auch."
+ },
+ "tramlines": {
+  "ask": [
+   "Fahrgassen anlegen",
+   "Gassen für die Spritze einrichten",
+   "Beim Säen Fahrspuren freilassen",
+   "Spuren fürs spätere Spritzen",
+   "Zwei Reihen für die Reifen abschalten",
+   "Jede vierte Bahn eine Fahrgasse",
+   "Wo laufen später die Spritzenräder?",
+   "Die Gassen im Weizen planen",
+   "Fahrgassenabstand 24 Meter"
+  ],
+  "answer": "Du brauchst zuerst eine Linie. Öffne links neben der Karte „{app:Field Tools}“, „{app:Field Builder}“, Seite {app:Tram}. Dort stellst du die Spritzenbreite ein und wie viele Bahnen."
+ },
+ "no-turn": {
+  "ask": [
+   "Er wendet nicht",
+   "Er sagt, kein Platz zum Wenden",
+   "Die Wendung wird abgelehnt",
+   "Nicht genug Raum, meckert er am Reihenende",
+   "Warum will er hier nicht drehen?",
+   "Der Wendepfeil bleibt rot",
+   "An diesem Ende wird keine Wendeschleife gezeichnet",
+   "In der Feldecke wendet er nicht",
+   "Wenden unmöglich, was nun?"
+  ],
+  "answer": "Die nächste Bahn braucht an diesem Ende genug Platz, die Wendung auch. In {app:Vehicle & Tool}, „{app:Configure Tool…}“, Seite {app:U-Turn}, schafft ein kleinerer Radius oder Grenzabstand Raum. Passt nichts, wende von Hand."
+ },
+ "turn-size": {
+  "ask": [
+   "Die Wendung weiter machen",
+   "Wenderadius einstellen",
+   "Die Kehre ist zu eng für mein Gerät",
+   "Die Deichsel stößt beim Drehen an den Reifen",
+   "Größerer Bogen am Reihenende",
+   "Er biegt zu scharf ein",
+   "Wie weit vor dem Rand fängt er an zu drehen?",
+   "So eng kommt mein Traktor nicht rum",
+   "Sanftere Schleife bitte"
+  ],
+  "answer": "Öffne links neben der Karte {app:Vehicle & Tool}, „{app:Configure Tool…}“, Seite {app:U-Turn}. Dort sind der Radius, der Abstand zur Grenze und das gerade Stück nach der Wendung."
+ },
+ "skip-rows": {
+  "ask": [
+   "Beim Wenden Reihen überspringen",
+   "In jede zweite Bahn einfahren",
+   "Eine Spur auslassen",
+   "Zwei Reihen auslassen, damit ich mehr Platz zum Drehen habe",
+   "Über die Nachbarbahn springen",
+   "Jede zweite Spur, den Rest später",
+   "Überspring-Zähler",
+   "Komm nicht direkt in die nächste Reihe, eine weiter",
+   "Beetfahren mit ausgelassenen Bahnen"
+  ],
+  "answer": "Bei gewählter Linie legt ein Knopf unten auf der Karte fest, wie viele Reihen ausgelassen werden. Der daneben ändert die Folge: einfach, abwechselnd oder Bearbeitetes überspringen. Einfach holt die ausgelassenen Reihen nicht nach."
+ },
+ "turn-by-hand": {
+  "ask": [
+   "Jetzt nach links wenden",
+   "Kehre auf Knopfdruck",
+   "Die Wendung selbst starten",
+   "Hier rechts rumschwenken",
+   "Ich will sagen, wann er dreht",
+   "Vor dem Ende umdrehen, da ist ein nasses Loch",
+   "Gelber Pfeil zum Wenden",
+   "Manuell wenden",
+   "Sofort kehrtmachen"
+  ],
+  "answer": "Tipp bei laufender Lenkautomatik auf der Karte den gelben Pfeil links oder rechts an: der Traktor wendet sofort, also schau dich vorher um. Fehlen die Pfeile, schalte {app:U-Turn} ein: „{app:Screen & Alerts}“, „{app:Buttons & Sounds}“."
+ },
+ "recorded-path": {
+  "ask": [
+   "Meinen Weg aufnehmen und nochmal abfahren",
+   "Denselben Pfad wiederholen",
+   "Einen Weg aufzeichnen",
+   "Ihm eine Route beibringen und abspielen lassen",
+   "Jedes Mal dieselbe Bahn zum Silo fahren",
+   "Meine Fahrt wiedergeben",
+   "Die Strecke durch die Obstanlage speichern",
+   "Diese Tour merken",
+   "Genau da langfahren, wo ich vorher war"
+  ],
+  "answer": "Bei offenem Feld: „{app:Field Tools}“, „{app:Recorded Path}“, fahren, während er aufnimmt, dann speichern. Später unter „{app:Playback}“ wählen, starten und Lenkautomatik ein. Der Traktor lenkt dann selbst dorthin: pass auf den Weg auf."
+ },
+ "obstacle": {
+  "ask": [
+   "Im Feld steht ein Mast",
+   "Eine Insel ins Feld zeichnen",
+   "Um den Teich herum Teilbreiten aus",
+   "Strommast mitten drin",
+   "Mitten auf dem Schlag steht eine Baumgruppe",
+   "Ein Loch aus dem Feld ausschneiden",
+   "Um einen Brunnen muss ich herumfahren",
+   "Innengrenze",
+   "Den Sumpf in der Mitte nicht spritzen"
+  ],
+  "answer": "Öffne bei vorhandener Grenze links „{app:Field Tools}“, dann {app:Boundary}. Fahr um das Hindernis oder zeichne es. Darin gehen die Teilbreiten aus. Herumlenken musst du selbst."
+ },
+ "pivot-field": {
+  "ask": [
+   "Spurführung im Kreis",
+   "Feld mit Kreisberegnung",
+   "Linien rund um die Mitte eines Kreises",
+   "Rundes Feld mit Regner",
+   "Kreisförmige Spuren",
+   "Wir beregnen mit einem Pivot",
+   "Immer rundherum um einen Mittelpunkt",
+   "Ringe statt gerader Reihen",
+   "Der Beregnungsarm macht Radspuren, denen folgen"
+  ],
+  "answer": "Tipp unten auf der Karte auf den AB-Knopf, dann auf „{app:Quick AB Line}“. Unter „{app:Water Pivot}“ fährst du ein Stück des Kreises oder gibst die Position der Mitte ein."
+ },
+ "easy-drive": {
+  "ask": [
+   "Gerade fahren, ohne ein Feld anzulegen",
+   "Nur für heute schnell eine Spurführung",
+   "Sofort losfahren, ohne zu speichern",
+   "Nur eine Linie, sonst nichts",
+   "Ich helf dem Nachbarn aus, nichts speichern",
+   "Das ganze Einrichten überspringen und los",
+   "Nur eine halbe Stunde Lichtbalken",
+   "Kurzer Auftrag ohne Namen",
+   "Einfachmodus, Breite eintippen und los"
+  ],
+  "answer": "Schließ zuerst das offene Feld. Öffne links „{app:Field Operations}“, dann „{app:Easy Drive}“. Gib die Arbeitsbreite ein und fahr los. Beim Schließen wird nichts davon behalten."
+ },
+ "line-from-edge": {
+  "ask": [
+   "Eine Linie entlang vom Feldrand",
+   "AB-Linie aus der Grenze erzeugen",
+   "Parallel zur längsten Seite",
+   "Reihen längs der langen Hecke",
+   "Die Feldkante als Führung nehmen",
+   "Richtung von der Seite des Schlags übernehmen",
+   "Spur am Zaun, aus dem Umriss erzeugt",
+   "Führungslinie für jede Seite",
+   "Der Form vom Umfang folgen"
+  ],
+  "answer": "Tipp unten auf der Karte auf den AB-Knopf, dann auf „{app:Quick AB Line}“. Unter „{app:From Field Boundary}“ macht er eine Linie aus der längsten Kante, aus allen Kanten oder eine Kurve entlang der Grenze."
+ },
+ "clear-coverage": {
+  "ask": [
+   "Die eingefärbte Fläche löschen",
+   "Das Feld nochmal von vorn anfangen",
+   "Bedeckung löschen",
+   "Das Grüne wegwischen",
+   "Alles gilt als erledigt, ich will es aber nochmal machen",
+   "Zweite Spritzung, die Karte muss leer sein",
+   "Bearbeitete Fläche zurücksetzen",
+   "Die Farbe vom Feld entfernen",
+   "Vergiss, was ich hier gefahren bin"
+  ],
+  "answer": "Öffne links neben der Karte „{app:Field Tools}“, dann „{app:Delete Applied Area}“. Das lässt sich nicht rückgängig machen. Für eine neue Arbeit lieber einen neuen Auftrag starten: dann bleibt der alte."
+ },
+ "overlap": {
+  "ask": [
+   "Überlappung einstellen",
+   "Die Bahnen sollen zehn Zentimeter überlappen",
+   "Absichtlich eine Lücke zwischen den Bahnen lassen",
+   "Die Fahrten sollen sich ein bisschen überdecken",
+   "Fünf Zentimeter in die letzte Bahn hinein",
+   "Sicherheitszugabe, damit nichts stehen bleibt",
+   "Reihen etwas enger zusammen",
+   "Wie weit fahre ich über den Nachbarstreifen?",
+   "Spurabstand schmaler als die Gerätebreite"
+  ],
+  "answer": "Öffne links neben der Karte {app:Vehicle & Tool}, „{app:Configure Tool…}“, Seite {app:Tool}, dort „{app:Offset}“. Unter „{app:Overlap / gap}“ tippst du ein, wie viel, und ob Überlappung oder Lücke."
+ },
+ "section-timing": {
+  "ask": [
+   "Die Teilbreiten schalten zu spät",
+   "Er öffnet die Düsen zu früh",
+   "Unbearbeiteter Streifen am Vorgewende",
+   "Das Gestänge geht erst zu, wenn ich über den Rand bin",
+   "Die Saat beginnt einen Meter hinter der Linie",
+   "Verzögerung der Ventile",
+   "Vorausschau einstellen",
+   "Er öffnet, wenn ich schon im Bestand bin",
+   "Ein- und Ausschaltzeiten der Drille"
+  ],
+  "answer": "Öffne links {app:Vehicle & Tool}, „{app:Configure Tool…}“, Seite {app:Tool}, dort {app:Timing}. Ein größeres „{app:Look ahead on (s)}“ öffnet früher, ein größeres „{app:Look ahead off (s)}“ schließt früher."
+ },
+ "section-setup": {
+  "ask": [
+   "Wie viele Teilbreiten hat meine Spritze?",
+   "Breite jeder Teilbreite einstellen",
+   "Das Gestänge in Sektionen teilen",
+   "Mein Balken hat sieben Teile zu drei Metern",
+   "Anzahl der Teilbreiten",
+   "Die Spritze aufteilen",
+   "Die äußeren Teile sind schmaler als die mittleren",
+   "Achtreihige Sämaschine, jede Reihe einzeln",
+   "Wie füge ich mehr Teilbreiten hinzu?"
+  ],
+  "answer": "Öffne links neben der Karte {app:Vehicle & Tool}, „{app:Configure Tool…}“, Seite {app:Tool}, dort {app:Sections}. Gib die Anzahl und die Breite jeder einzelnen ein. Die Summe ist die Arbeitsbreite."
+ },
+ "one-section": {
+  "ask": [
+   "Eine Teilbreite von Hand abschalten",
+   "Nur die linke Seite vom Gestänge zumachen",
+   "Teilbreiten von Hand",
+   "Die letzte Düsengruppe am Graben schließen",
+   "Den rechten Flügel auslassen",
+   "Ich will die Teile an- und ausklicken",
+   "Handbetrieb fürs Gestänge",
+   "Die halbe Spritze ausschalten",
+   "Ein Teil muss zu bleiben"
+  ],
+  "answer": "Tipp unten auf der Karte auf den Knopf der Teilbreite: er wechselt zwischen aus, automatisch und an. „{app:Manual sections}“ am rechten Rand schaltet alle von Hand."
+ },
+ "area-done": {
+  "ask": [
+   "Wie viele Hektar hab ich schon?",
+   "Wie viel ist vom Feld noch übrig?",
+   "Wann bin ich fertig?",
+   "Wie groß ist die Fläche bisher?",
+   "Wie groß ist der Rest?",
+   "Restzeit auf diesem Feld",
+   "Lohnt es, den Rest noch heute anzufangen?",
+   "Prozent erledigt",
+   "Bearbeitete Fläche anzeigen"
+  ],
+  "answer": "Tipp oben auf der Karte auf die Zeile mit den Zahlen: dort stehen bearbeitete und restliche Fläche, Überlappung und Restzeit. Für vergangene Tage gibt es die Seite {os:m-worklog}."
+ },
+ "hydraulic": {
+  "ask": [
+   "Gerät am Vorgewende ausheben",
+   "Automatische Hubwerksteuerung",
+   "Das Gerät hebt nicht von selbst",
+   "Den Pflug am Reihenende allein hochnehmen",
+   "Dreipunkt automatisch rauf und runter",
+   "Beim Wiedereinfahren absenken",
+   "Der Kraftheber reagiert nicht",
+   "Er soll den Grubber vor dem Wenden anheben",
+   "Hubzeiten einstellen"
+  ],
+  "answer": "Dafür braucht es das Maschinenmodul und ein eingeschaltetes Vorgewende. Die Hydraulik ist in {app:Vehicle & Tool}, „{app:Configure Tool…}“, Seite {app:Machine}, mit Zeiten. Dann bewegt sich das Gerät beim Fahren von selbst: probier es, wenn niemand in der Nähe ist."
+ },
+ "isobus": {
+  "ask": [
+   "ISOBUS-Gerät anschließen",
+   "Task Controller über ISOBUS",
+   "Das Gerät wird am CAN-Bus nicht gesehen",
+   "Die Spritze über die grüne runde Steckdose steuern",
+   "Die Presse hat ISOBUS, geht die hier?",
+   "CAN-Adapter anstecken",
+   "Universal-Terminal, TC, Teilbreitenschaltung über CAN",
+   "Der Düngerstreuer ist eingesteckt, taucht aber nicht auf",
+   "ISOBUS starten"
+  ],
+  "answer": "Steck den CAN-Adapter ein. Öffne dann links {app:Network IO}, {app:ISOBUS}, wähle den Adapter und drück auf Start. Die Seite {os:m-test} zeigt, ob der Adapter gefunden wurde und ob jemand antwortet."
+ },
+ "hard-edge": {
+  "ask": [
+   "Beim Wenden schwenkt das Gerät über den Zaun",
+   "Das Gerät im Feld halten",
+   "Am Rand ist ein Graben",
+   "Das Gestänge trifft beim Drehen die Bäume",
+   "Die Drille darf nicht über die Grenze ragen",
+   "Da ist eine Mauer, mit dem Heck Abstand halten",
+   "Hinten schwenkt es in Nachbars Frucht",
+   "Harte Grenze",
+   "Nichts darf über den Rand hinausreichen"
+  ],
+  "answer": "Öffne links „{app:Field Tools}“, {app:Boundary}, und markier die Grenze als hart: dann bleibt das Gerät beim Wenden drinnen. Mit breitem Gerät gibt es dann weniger automatische Wendungen."
+ },
+ "aerial": {
+  "ask": [
+   "Satellitenbild anzeigen",
+   "Auf der Karte ist kein Luftbild",
+   "Foto von oben unter dem Feld",
+   "Ich will Bäume und Straßen sehen wie bei Google Maps",
+   "Hintergrundfoto",
+   "Bing-Bilder unter meinen Linien",
+   "Die Karte ist nur ein Raster, zeig echtes Gelände",
+   "Bilder einschalten",
+   "Orthofoto von meinem Schlag"
+  ],
+  "answer": "Tipp links neben der Karte auf das Bildschirm-Symbol, dann auf „{app:Screen & Alerts}“, und schalte {app:Aerial Imagery} ein. Beim ersten Mal braucht es Internet und ein Feld mit Grenze. Danach bleibt es auf dem Gerät."
+ },
+ "new-field": {
+  "ask": [
+   "Neues Feld anlegen",
+   "Zum ersten Mal auf einem Feld anfangen",
+   "Hier ein Feld erstellen",
+   "Ich hab Land gepachtet, ins Programm damit",
+   "Einen Schlag hinzufügen",
+   "Dieses Stück steht noch nicht in der Liste",
+   "Zum ersten Mal hier, wie fange ich an?",
+   "Dem Acker einen Namen geben und starten",
+   "Eine weitere Parzelle erfassen"
+  ],
+  "answer": "Stell dich aufs Feld. Öffne links neben der Karte „{app:Field Operations}“, dann „{app:New Field}“, und tipp einen Namen ein. Danach nimm die Grenze auf und mach eine Linie."
+ },
+ "open-field": {
+  "ask": [
+   "Ein Feld öffnen",
+   "Auf einem gespeicherten Feld arbeiten",
+   "Wo sind meine Felder?",
+   "Den großen Schlag am Fluss laden",
+   "Ein Feld aus der Liste aussuchen",
+   "Ich bin wieder auf schon eingemessenem Land",
+   "Auftrag beginnen",
+   "Die Liste meiner Schläge zeigen",
+   "Auf welchem Feld stehe ich? Mach es auf"
+  ],
+  "answer": "Öffne links neben der Karte „{app:Field Operations}“, dann {app:Fields}. Tipp das Feld an und drück „{app:Start a job on this field}“: dann wird deine Arbeit gespeichert."
+ },
+ "go-on": {
+  "ask": [
+   "Weitermachen, wo ich gestern aufgehört habe",
+   "Die letzte Arbeit fortsetzen",
+   "Auf demselben Feld weitermachen",
+   "Vom gestrigen Abend aufnehmen",
+   "Es hat geregnet, jetzt will ich den Rest fertig machen",
+   "Fortsetzen",
+   "Den halb fertigen Auftrag wiederholen",
+   "Dieselbe Arbeit wie vor dem Mittag",
+   "Die Bedeckung von gestern neu laden"
+  ],
+  "answer": "Öffne links neben der Karte „{app:Field Operations}“, dann „{app:Resume Last Job}“. Ältere Arbeiten stehen unter {app:Jobs}: antippen, und es geht weiter."
+ },
+ "close-field": {
+  "ask": [
+   "Feld schließen",
+   "Ich bin mit dem Feld fertig",
+   "Arbeit speichern",
+   "Hier fertig, weiter zum nächsten",
+   "Dieses Feld verlassen",
+   "Speichert er, was ich gemacht habe?",
+   "Auftrag beenden",
+   "Sauber aus dem Schlag raus",
+   "Wie mache ich auf dem Feld Schluss?"
+  ],
+  "answer": "Öffne links neben der Karte „{app:Field Operations}“ und drück {app:Close}. Die Arbeit speichert sich beim Fahren von selbst. Fragt er nach ungespeicherter Bedeckung, wähle „{app:Save to Job}“."
+ },
+ "delete-field": {
+  "ask": [
+   "Ein Feld löschen",
+   "Alte Felder entfernen",
+   "Zu viele Felder in der Liste",
+   "Das Land bewirtschafte ich nicht mehr, raus damit",
+   "Meine Schlagliste ausmisten",
+   "Das Testfeld loswerden",
+   "Eine Parzelle ausradieren",
+   "Felder vom letzten Jahr wegwerfen",
+   "Ein Feld vom Terminal nehmen"
+  ],
+  "answer": "Markier auf der Seite {os:m-fields} die Felder und drück „{os:fi-del}“. Ist das Feld offen, schließ es zuerst. Unter „{os:fi-kept}“ kannst du es eine Zeit lang zurückholen."
+ },
+ "kml": {
+  "ask": [
+   "KML-Datei laden",
+   "Aus Google Earth ein Feld machen",
+   "Feld aus einer ISO-XML-Datei",
+   "Ich hab den Schlag am PC gezeichnet, wie kommt er rein?",
+   "Vom Büro hab ich die Feldform als Datei bekommen",
+   "Aus dem Förderantrag importieren",
+   "Aus einer KML ein Feld erzeugen",
+   "ISOXML aus meiner Ackerschlagkartei importieren",
+   "TASKDATA-Ordner"
+  ],
+  "answer": "Kopier die Datei auf einen Stick und steck ihn ein. Wähle auf der Seite {os:m-fields} „{os:fi-stick}“ und kopier sie. Dann links neben der Karte: „{app:Field Operations}“, „{app:From KML}“ oder „{app:From ISO-XML}“."
+ },
+ "fields-to-stick": {
+  "ask": [
+   "Meine Felder auf einen USB-Stick kopieren",
+   "Die Felder auf den Computer mitnehmen",
+   "Nur die Felder sichern",
+   "Schläge exportieren",
+   "Ich brauch die Felddateien am PC",
+   "Die Felder aus dem Tablet rausholen",
+   "Ein paar Felder auf den Stick ziehen",
+   "Dem Lohnunternehmer die Flächen auf Stick geben",
+   "Die Felder rausschreiben"
+  ],
+  "answer": "Steck einen Stick ein. Markier auf der Seite {os:m-fields} die Felder und drück „{os:fi-out}“. Warte, bis da steht, dass du den Stick abziehen kannst."
+ },
+ "send-field": {
+  "ask": [
+   "Ein Feld an einen anderen Traktor schicken",
+   "Feld ohne Stick kopieren",
+   "Ein Feld vom anderen Terminal holen",
+   "Diesen Schlag an das Gerät vom Bruder geben",
+   "Übertragung zwischen zwei Terminals über WiFi",
+   "Der andere Fahrer braucht das Feld auch",
+   "Eine Fläche von der zweiten Kiste empfangen",
+   "Feld mit Code teilen",
+   "Das Feld rüber zum Spritzentraktor funken"
+  ],
+  "answer": "Beide müssen im selben WiFi sein. Öffne auf dem Empfänger die Seite {os:m-fields} und drück „{os:sh-get}“: er zeigt einen Code. Markier auf dem anderen das Feld, drück „{os:sh-send}“ und tipp den Code ein."
+ },
+ "agshare": {
+  "ask": [
+   "Feld zu AgShare hochladen",
+   "Felder aus dem Internet herunterladen",
+   "Was ist AgShare?",
+   "Mein Feld in die Cloud legen",
+   "Felder online, wo melde ich mich an?",
+   "AgShare-Schlüssel eingeben",
+   "Felder mit anderen Landwirten im Netz teilen",
+   "Einen Schlag aus der Cloud holen",
+   "API-Key für die Feld-Webseite"
+  ],
+  "answer": "AgShare ist ein Ort für Felder im Internet. In dieser Programmversion ist er abgeschaltet, es gibt also keine Knöpfe dafür. Bring Felder per Stick oder WiFi auf andere Geräte: Seite {os:m-fields}."
+ },
+ "work-log": {
+  "ask": [
+   "Wo sehe ich, was ich an welchem Tag gemacht habe?",
+   "Stunden und Hektar der letzten Woche",
+   "Eine Excel-Tabelle meiner Arbeit machen",
+   "Was hab ich am Dienstag gemacht?",
+   "Tagebuch meiner Aufträge",
+   "Ich brauche eine Liste für die Rechnung",
+   "Nachweis fürs Amt, wann hab ich welches Feld gespritzt?",
+   "Summe für den Monat",
+   "Stunden in eine Tabelle exportieren"
+  ],
+  "answer": "Die Seite {os:m-worklog} zeigt es Tag für Tag: Feld, Maschine, Stunden und Hektar. Es schreibt sich von selbst, solange ein Auftrag offen ist. „{os:wl-save}“ macht eine Tabelle für Excel."
+ },
+ "auto-copy": {
+  "ask": [
+   "Die Felder von selbst kopieren",
+   "Automatische Sicherung auf Stick",
+   "Einen Stick zum Speichern drinlassen",
+   "Ich vergess das Sichern immer, mach du das",
+   "Stündlich auf den Stick kopieren",
+   "Die ganze Saison einen Stick stecken lassen",
+   "Geplantes Speichern meiner Schläge",
+   "Wird der Stick von allein beschrieben?",
+   "Regelmäßige Kopien, ohne dass ich was tue"
+  ],
+  "answer": "Schalte auf der Seite {os:m-usb} „{os:us-auto}“ ein. Ein Stick, der stecken bleibt, bekommt jede Stunde eine neue Kopie. Zieh ihn nicht ab, während der kleine Stick links blinkt."
+ },
+ "vehicle-setup": {
+  "ask": [
+   "Einen neuen Traktor einrichten",
+   "Radstand eingeben",
+   "Maße von meinem Traktor",
+   "Ich hab einen größeren Schlepper gekauft, wo eintragen?",
+   "Abstand zwischen Vorder- und Hinterachse",
+   "Spurweite der Räder",
+   "Fahrzeug hinzufügen",
+   "Knicklenker oder Mähdrescher, wo wähle ich das?",
+   "Die Abmessungen von meinem Fendt"
+  ],
+  "answer": "Öffne links neben der Karte {app:Vehicle & Tool}, dann „{app:Configure Vehicle…}“. Gib Radstand, Spurweite und den Platz der Antenne ein. Miss nach, rate nicht: die Lenkung rechnet damit."
+ },
+ "change-tool": {
+  "ask": [
+   "Auf ein anderes gespeichertes Gerät wechseln",
    "Ich hab ein anderes Gerät angehängt",
-   "Wie richte ich ein neues Anbaugerät ein?"
-  ]
+   "Einstellungen der Spritze laden",
+   "Zwischen zwei Traktoren umschalten",
+   "Heute spritzen, gestern gedrillt, Profil tauschen",
+   "Die Egge aus der Liste nehmen",
+   "Die alte Sämaschine ist wieder dran, ihre Werte holen",
+   "Das Profil vom anderen Schlepper nehmen",
+   "Lade Ausgewähltes",
+   "Er meint noch, das Mähwerk wäre dran"
+  ],
+  "answer": "Öffne links neben der Karte {app:Vehicle & Tool}. Tipp in den Listen den Traktor und das Gerät an, die du willst, und drück dann „{app:Load Selected}“."
+ },
+ "tools-to-stick": {
+  "ask": [
+   "Die Einstellungen meiner Geräte auf Stick kopieren",
+   "Traktoreinstellungen auf ein anderes Terminal mitnehmen",
+   "Fahrzeuge und Anbaugeräte auf USB-Stick",
+   "Meine Maschinenprofile exportieren",
+   "Gleiche Drille an zwei Traktoren, wie nehme ich die Werte mit?",
+   "Die Lenkwerte auf den Stick ziehen",
+   "Fahrzeugprofil importieren",
+   "Einem Freund meine Gerätedatei geben",
+   "Profile von einer Kiste zur nächsten tragen"
+  ],
+  "answer": "Steck einen Stick ein und öffne „{os:m-usb}“: dort ist „{os:vt-title}“. Hast du die Einstellungen eines anderen Traktors geladen, prüf vor der Fahrt die Maße und die Lenkung."
+ },
+ "tool-offset": {
+  "ask": [
+   "Das Gerät hängt nicht in der Mitte",
+   "Mähwerk ist nach rechts versetzt",
+   "Mein Anbaugerät arbeitet einseitig",
+   "Der Mulcher steht rechts raus",
+   "Seitlich versetzt hinter dem Traktor",
+   "Seitenmähwerk, wie sag ich ihm das?",
+   "Der Pflug sitzt außermittig",
+   "Einen halben Meter weiter links als der Traktor",
+   "Asymmetrisches Gerät"
+  ],
+  "answer": "Öffne links neben der Karte {app:Vehicle & Tool}, „{app:Configure Tool…}“, Seite {app:Tool}, dort „{app:Offset}“. Gib ein, wie weit seine Mitte von der Traktormitte entfernt ist und zu welcher Seite."
+ },
+ "hitch": {
+  "ask": [
+   "Die Farbe liegt hinter oder vor dem Gerät",
+   "Gezogenes Gerät einrichten",
+   "Länge der Deichsel",
+   "Die Bedeckung erscheint zu weit vorne",
+   "Angebaut oder gezogen, wo wähle ich das?",
+   "Abstand von der Kupplung zu den Zinken",
+   "Die Fläche hinkt meiner Drille hinterher",
+   "Frontgerät",
+   "Säwagen hinter der Sämaschine gezogen"
+  ],
+  "answer": "In {app:Vehicle & Tool}, „{app:Configure Tool…}“ wähle {app:Type}, dann „{app:Hitch}“. Gezogen: gib die Länge vom Zugbolzen zu den Rädern ein, bei {app:Pivot} die von den Rädern zum Arbeitspunkt. Angebaut: bis zum Arbeitspunkt."
+ },
+ "wifi-fails": {
+  "ask": [
+   "Das WiFi verbindet nicht",
+   "Falsches WiFi-Passwort",
+   "Mein Netz steht nicht in der Liste",
+   "Bei meinem Router heißt es ständig, der Schlüssel sei falsch",
+   "Er findet meinen Router nicht",
+   "Er versucht sich zu verbinden und gibt auf",
+   "Das Funknetz bricht dauernd ab",
+   "Mein Hotspot taucht nicht auf",
+   "Versteckter Netzwerkname"
+  ],
+  "answer": "Prüf das Passwort: Groß- und Kleinschreibung zählt. Geh näher an Router oder Handy und drück „{os:wifi-scan}“. Ein Netz, das seinen Namen nicht zeigt, ist unter „{os:wifi-other}“."
+ },
+ "mobile": {
+  "ask": [
+   "Internet mit SIM-Karte",
+   "Das mobile Internet geht nicht",
+   "PIN der SIM-Karte eingeben",
+   "Datenkarte eingelegt, nichts passiert",
+   "4G-Modem",
+   "LTE-Stick im Tablet",
+   "Datentarif, wo stelle ich den APN ein?",
+   "Übers Mobilfunknetz online gehen",
+   "Wo kommt die SIM rein?"
+  ],
+  "answer": "Mit einem Modem im Gerät gibt es die Seite {os:m-mobile}: schalte es ein und gib die PIN der Karte ein, wenn er fragt. Fehlt die Seite im Menü, hat das System kein Modem gefunden."
+ },
+ "own-wifi": {
+  "ask": [
+   "Das Terminal soll ein eigenes WiFi aufmachen",
+   "Handy ohne Router benutzen",
+   "WiFi auf dem Feld fürs Tablet",
+   "Selber der Hotspot sein",
+   "Access Point erstellen",
+   "Kein Router in der Kabine, wie kommt mein Tablet rein?",
+   "Das Telefon direkt an diese Kiste lassen",
+   "Ein Funknetz vom Terminal aus senden",
+   "Zugangspunkt an, bitte"
+  ],
+  "answer": "Schalte auf der Seite {os:m-wifi} „{os:hs-title}“ ein. Die QR-Codes dort holen das Handy dazu. Solange hat die Maschine kein Internet über WiFi."
+ },
+ "cable-address": {
+  "ask": [
+   "Welche Adresse braucht das Terminal?",
+   "IP-Adresse einstellen",
+   "Die Module sind in einem anderen Bereich",
+   "Was ist 192.168.5?",
+   "Falsches Subnetz",
+   "Ethernet-Einstellungen",
+   "Die Netzwerknummer vom Gerät richten",
+   "LAN-Konfiguration für die Platinen",
+   "Feste IP für den Kabelanschluss"
+  ],
+  "answer": "Die Module nutzen meist 192.168.5.x, das Gerät dann 192.168.5.10. Drück auf der Seite {os:m-wired} unter {os:cc-title} auf {os:cc-go}: das sagt, ob die Adresse passt, und bietet an, sie zu ändern."
+ },
+ "loose-contact": {
+  "ask": [
+   "Ein Modul fällt ab und zu aus",
+   "Wackelkontakt im Kabel",
+   "Die Verbindung kommt und geht",
+   "Bei jedem Schlagloch verschwindet der Lenkkasten",
+   "Am Stecker wackeln, um den Fehler zu finden",
+   "Er verliert die Platine kurz und sie kommt wieder",
+   "Irgendwo ein schlechter Stecker",
+   "Kabelbruch, wie finde ich den?",
+   "Sporadischer Fehler in der Verkabelung"
+  ],
+  "answer": "Öffne auf der Seite {os:m-wired} „{os:cw-title}“. Steh still, drück „{os:cw-go}“ und bewege die Kabel nacheinander: wo der Kontakt wegbleibt, wird die Zeile rot und ein Ton erklingt."
+ },
+ "volume": {
+  "ask": [
+   "Lauter machen",
+   "Kein Ton",
+   "Das Piepen ist zu laut",
+   "Bei dem Motorlärm höre ich den Alarm nicht",
+   "Den Krach stumm schalten",
+   "Der Lautsprecher ist still",
+   "Das Gepiepe abstellen",
+   "Ton leiser drehen",
+   "Welche Warnungen machen Geräusche?"
+  ],
+  "answer": "Tipp unten links auf die Uhr: dort ist der Lautstärkeregler. Die Seite {os:m-test} spielt drei Probetöne. Welche Alarme klingen, wählst du unter dem Bildschirm-Symbol links neben der Karte: „{app:Screen & Alerts}“, „{app:Buttons & Sounds}“."
+ },
+ "size": {
+  "ask": [
+   "Alles ist zu klein",
+   "Größere Buchstaben und Knöpfe",
+   "Die Schrift ist zu groß",
+   "Ich brauch die Brille, um das zu lesen",
+   "Meine Finger sind zu dick für die Symbole",
+   "Den Text vergrößern",
+   "Skalierung der Anzeige",
+   "Die Schrift ist winzig",
+   "Die Menüs passen nicht auf den Schirm, verkleinern"
+  ],
+  "answer": "Ändere auf der Seite {os:m-screen} „{os:scale}“. Passt das Bild nicht, warte: ohne Antwort stellt es sich von selbst zurück."
+ },
+ "rotate": {
+  "ask": [
+   "Das Bild drehen",
+   "Der Bildschirm steht auf dem Kopf",
+   "Das Tablet hochkant benutzen",
+   "Hochformat statt Querformat",
+   "Ich hab das Tablet verkehrt herum montiert",
+   "Das Bild liegt auf der Seite",
+   "Die Anzeige auf den Kopf drehen",
+   "Ausrichtung ändern",
+   "Alles steht kopfüber"
+  ],
+  "answer": "Wähle auf der Seite {os:m-screen} unter „{os:rotate}“. Der Schirm wird kurz dunkel. Passt das Bild nicht, warte: es stellt sich von selbst zurück."
+ },
+ "night": {
+  "ask": [
+   "Dunkle Karte bei Nacht",
+   "Zwischen Tag und Nacht umschalten",
+   "Die Karte blendet im Dunkeln",
+   "Schwarzer Hintergrund, wenn die Sonne untergeht",
+   "Abends arbeiten, die weiße Karte tut in den Augen weh",
+   "Dunkelmodus",
+   "Tagfarben bitte",
+   "Bei Dämmerung das Thema wechseln",
+   "Nachtansicht"
+  ],
+  "answer": "Tipp links neben der Karte auf das Bildschirm-Symbol, dann „{app:Screen & Alerts}“: „{app:Day/Night Theme}“ wechselt sofort, „{app:Auto Day/Night}“ macht es selbst. Für die Helligkeit tipp unten links auf die Uhr."
+ },
+ "clock": {
+  "ask": [
+   "Die Uhr geht falsch",
+   "Uhrzeit einstellen",
+   "Das Datum stimmt nicht",
+   "Sie geht eine Stunde vor",
+   "Wie spät ist es auf dem Ding?",
+   "Sommerzeit, er hat nicht umgestellt",
+   "Er meint, es ist voriges Jahr",
+   "Stunden und Minuten anpassen",
+   "Die Zeit läuft nach"
+  ],
+  "answer": "Mit Internet stellt sie sich selbst; prüf nur auf der Seite {os:m-region}, ob die Zeitzone stimmt. Ohne Internet nimm dort „{os:ck-title}“. Mach das im Stand."
+ },
+ "frozen": {
+  "ask": [
+   "Der Bildschirm ist eingefroren",
+   "Das Programm hängt",
+   "Ich tippe und nichts passiert",
+   "Er steckt fest, das Bild bewegt sich nicht",
+   "Die App ist mir abgestürzt",
+   "Er reagiert nicht mehr",
+   "Die Anzeige steht, während ich fahre",
+   "Neustart erzwingen, er rührt sich nicht",
+   "Komplett aufgehängt"
+  ],
+  "answer": "Lenk von Hand. Ein eingefrorener Schirm startet nach etwa einer halben Minute neu, mit Lenkautomatik aus. Wenn nicht, halte an, öffne „{os:m-power}“ und drück „{os:pw-app}“, oder halte die Einschalttaste, bis das Gerät ausgeht."
+ },
+ "power-gone": {
+  "ask": [
+   "Herunterfahren, wenn die Zündung aus ist",
+   "Morgens ist die Batterie leer",
+   "Von selbst ausschalten",
+   "Wenn ich den Schlüssel ziehe, soll er schlafen gehen",
+   "Er bleibt die ganze Nacht in der Halle an",
+   "Er saugt über Nacht die Traktorbatterie leer",
+   "Nach dem Abstellen automatisch aus",
+   "Ein paar Minuten nach Motorstopp ausgehen",
+   "Ich vergess, ihn auszumachen"
+  ],
+  "answer": "Ein Gerät mit Akku kann sich einige Minuten nach Stromverlust selbst herunterfahren: Seite {os:m-power}, „{os:po-set}“. Es zählt am Schirm herunter, und du kannst es stoppen."
+ },
+ "battery": {
+  "ask": [
+   "Den Akku gesund halten",
+   "Nur bis 80 Prozent laden",
+   "Der Akku hält nicht lange",
+   "Er hängt immer am Strom, schadet das?",
+   "Das Laden begrenzen",
+   "Der Akku ist ausgelutscht",
+   "Wie fit ist die Zelle noch?",
+   "Ohne Ladegerät läuft er nur eine halbe Stunde",
+   "Den Tablet-Akku vor Überladen schützen"
+  ],
+  "answer": "Schalte auf der Seite {os:m-power} „{os:bc-set}“ ein, falls dein Gerät das kann. Die Seite {os:m-test} zeigt, wie gut der Akku noch ist."
+ },
+ "touch-test": {
+  "ask": [
+   "Der Touchscreen reagiert an einer Stelle nicht",
+   "Das Gerät testen",
+   "Geht auf diesem Tablet alles?",
+   "Eine Ecke vom Glas ist tot",
+   "Die Hardware prüfen",
+   "Gerade das Tablet gekauft, taugt es was?",
+   "Mein Finger wird da unten nicht erkannt",
+   "Lautsprecher, Tasten und Touch ausprobieren",
+   "Gerätediagnose"
+  ],
+  "answer": "Die Seite {os:m-test} prüft Touch, Ton, Tasten, Akku und was eingesteckt ist. Beim Touchscreen mal alles mit dem Finger grün: was dunkel bleibt, reagiert nicht."
+ },
+ "storage-full": {
+  "ask": [
+   "Der Speicher ist voll",
+   "Nicht genug Platz",
+   "Platz auf dem Gerät freimachen",
+   "Festplatte voll",
+   "Kein Raum für neue Felder",
+   "Wie viele Gigabyte sind frei?",
+   "Er meldet wenig Speicher",
+   "Was kann ich rauswerfen, um Platz zu schaffen?",
+   "Das Laufwerk läuft voll"
+  ],
+  "answer": "Kopier Felder, die du nicht brauchst, auf einen Stick und lösch sie dann auf der Seite {os:m-fields}. Wie viel frei ist, steht auf der Seite {os:m-service}."
+ },
+ "too-hot": {
+  "ask": [
+   "Das Gerät ist sehr heiß",
+   "In der Sonne wird er langsam",
+   "Das Tablet geht bei Hitze aus",
+   "Da kann man Spiegeleier drauf braten",
+   "Überhitzung",
+   "Er kocht hinter der Frontscheibe",
+   "Mittags ist er träge",
+   "Welche Temperatur hat er?",
+   "Im Sommer schaltet er sich in der Kabine ab"
+  ],
+  "answer": "Halte das Gerät aus der Sonne und die Lüftungsöffnungen frei. Ist es heiß, wird es langsam und kann sich ausschalten. Die Temperatur steht auf der Seite {os:m-service}."
+ },
+ "go-back": {
+  "ask": [
+   "Zurück zur alten Version",
+   "Die neue Version ist schlechter",
+   "Update rückgängig machen",
+   "Seit dem Update geht nichts richtig",
+   "Die vorige hat mir besser gefallen",
+   "Downgrade",
+   "Die Software von letzter Woche wieder drauf",
+   "Zurückrollen",
+   "Das Update hat es kaputt gemacht"
+  ],
+  "answer": "Wähle auf der Seite {os:m-update} unter „{os:up-back}“ entweder „{os:up-back-app}“ oder „{os:up-back-system}“. Felder und Einstellungen bleiben. Mach das im Stand."
+ },
+ "update-stick": {
+  "ask": [
+   "Update ohne Internet",
+   "Neue Version vom Stick installieren",
+   "Updatedatei auf USB",
+   "Am Hof gibt es kein Netz, wie mache ich das Upgrade?",
+   "Ich hab die Datei daheim am PC heruntergeladen",
+   "Offline-Update",
+   "Die Software auf dem Stick mitbringen",
+   "Per Speicherstick aktualisieren",
+   "Welche Datei kommt zum Updaten auf den Stick?"
+  ],
+  "answer": "Kopier die heruntergeladene Updatedatei am Computer auf einen Stick und steck ihn hier ein. Drück auf der Seite {os:m-update} auf „{os:up-usb}“. Mach das am Hof, nicht vor der Arbeit."
+ },
+ "pin": {
+  "ask": [
+   "Einstellungen mit PIN sperren",
+   "Ich hab die PIN vergessen",
+   "Sonst soll keiner was ändern",
+   "Mein Mitarbeiter fummelt dauernd an den Einstellungen",
+   "Menüs mit Passwort schützen",
+   "Kindersicherung",
+   "Ich weiß den Code nicht mehr",
+   "Fremde aus der Konfiguration raushalten",
+   "Änderungen durch den Fahrer blockieren"
+  ],
+  "answer": "Auf der Seite {os:m-service} gibt es „{os:pi-set}“. Die Einstellungen von Traktor und Lenkung sperrt das nicht. Eine vergessene PIN geht mit „{os:in-repair}“ vom Installationsstick weg; die Felder bleiben."
+ },
+ "what-happened": {
+  "ask": [
+   "Was ist gestern schiefgegangen?",
+   "Warum hat er neu gestartet?",
+   "Zeig die Störungen der letzten Tage",
+   "Fehlerliste",
+   "Mitten in der Arbeit ging er aus, wieso?",
+   "Verlauf der Probleme",
+   "War der Strom weg?",
+   "Die Alarme nachschauen",
+   "Vorgestern hat was nicht geklappt, sag mal"
+  ],
+  "answer": "Auf der Seite {os:m-service} zeigt die Liste „{os:fr-title}“ die letzten 14 Tage: Stromausfall, ein stehengebliebenes Programm, GPS, Korrektur oder ein Modul, das verstummt ist."
+ },
+ "fault-data": {
+  "ask": [
+   "Daten für einen Helfer speichern",
+   "Gerade stimmt etwas nicht",
+   "Eine Datei über den Fehler erstellen",
+   "Protokoll an den Entwickler schicken",
+   "Fehlerbericht",
+   "Er spinnt genau jetzt, notier das",
+   "Der Mechaniker will die Logdateien",
+   "Diagnosedaten auf Stick sammeln",
+   "Ein Problem melden"
+  ],
+  "answer": "Tipp unten links auf die Uhr, dann auf „{os:rc-mark}“: das merkt sich die Zeit. Speichere später auf der Seite {os:m-service} unter „{os:rc-title}“ die Datei auf Stick. Darin stehen die Orte, wo du gefahren bist."
+ },
+ "map-3d": {
+  "ask": [
+   "Karte in 3D zeigen",
+   "Das Feld von oben ansehen",
+   "Die Karte neigen",
+   "Ich will die Vogelperspektive",
+   "Flache Karte bitte",
+   "Perspektive wie im Auto-Navi",
+   "Weiter nach vorne sehen",
+   "2D-Ansicht",
+   "Der Horizont ist zu tief"
+  ],
+  "answer": "Tipp links neben der Karte auf das Bildschirm-Symbol, dann auf 3D. Die Pfeile dort neigen die Karte mehr oder weniger, 2D bringt die Sicht von oben zurück."
+ },
+ "zoom": {
+  "ask": [
+   "Karte größer machen",
+   "Rein- und rauszoomen",
+   "Norden soll oben sein",
+   "Ich sehe zu wenig vom Feld, weiter raus",
+   "Näher an den Traktor ran",
+   "Die Karte dreht sich ständig mit, halt sie fest",
+   "Mit zwei Fingern zoomen",
+   "Den ganzen Schlag auf einmal zeigen",
+   "Norden oben oder Fahrtrichtung oben"
+  ],
+  "answer": "Plus und Minus oben rechts machen die Karte größer und kleiner, zwei Finger auch. Unten rechts ändert der mittlere Knopf mit dem Buchstaben die Ansicht: H heißt Fahrtrichtung oben, N Norden oben."
+ },
+ "units": {
+  "ask": [
+   "Auf Meilen und Acre umstellen",
+   "Metrisch oder imperial",
+   "Meter und Hektar anzeigen",
+   "Er zeigt Fuß, ich will Zentimeter",
+   "Kilometer pro Stunde, nicht mph",
+   "Zoll",
+   "Wir rechnen hier in Acres",
+   "Das Maßsystem wechseln",
+   "Falsche Einheit beim Tempo"
+  ],
+  "answer": "Öffne das Menü oben links auf der Karte, dann „{app:App Settings}“. Wähle unter {app:Units} „{app:Metric}“ oder das andere."
+ },
+ "look": {
+  "ask": [
+   "Es sieht anders aus als AgOpenGPS",
+   "Anordnung der Knöpfe ändern",
+   "Die Knöpfe wieder wie früher",
+   "Ich war den alten Bildschirm gewohnt",
+   "Wo sind all meine Symbole hin?",
+   "Klassisches Layout",
+   "In dieser Anordnung finde ich nichts",
+   "Wie beim Windows-Programm machen",
+   "Auf das AgOpenWeb-Design umschalten"
+  ],
+  "answer": "Tipp links neben der Karte auf das Bildschirm-Symbol, dann „{app:Screen & Alerts}“: unter {app:Look} wählst du die Anordnung von AgOpenGPS oder die von AgOpenWeb. Die Knöpfe tun in beiden dasselbe."
+ },
+ "first-steps": {
+  "ask": [
+   "Was mache ich zuerst?",
+   "Das Terminal Schritt für Schritt einrichten",
+   "Ich bin neu hier",
+   "Frisch ausgepackt, wie fange ich an?",
+   "Anleitung für Anfänger",
+   "Noch nie Spurführung benutzt, hilf mir",
+   "Führ mich durch die ganze Einrichtung",
+   "Wo fange ich mit der Kiste an?",
+   "Erste Schritte"
+  ],
+  "answer": "Öffne „{os:m-ready}“ und drück „{os:gu-again}“. Das führt dich durch Sprache, WiFi, Kabel und Module, GPS und Korrektur und zeigt, ob alles geht."
+ },
+ "all-ready": {
+  "ask": [
+   "Ist alles bereit zur Arbeit?",
+   "Die Maschine vor dem Start checken",
+   "Welche Anzeige muss grün sein?",
+   "Kann ich losfahren?",
+   "Schneller Check am Morgen",
+   "Sind GPS, RTK und Platinen in Ordnung?",
+   "Status von allem",
+   "Was fehlt noch, bevor es losgeht?",
+   "Abfahrtskontrolle"
+  ],
+  "answer": "Öffne „{os:m-ready}“: GPS, Korrektur, Module, Internet und Strom stehen auf einer Seite. Tipp auf eine Zeile, die nicht grün ist, dann öffnet sich die passende Seite."
+ },
+ "road": {
+  "ask": [
+   "Zeig mir den Weg zum Feld",
+   "Navigation auf der Straße",
+   "Zu einer Adresse fahren",
+   "Wie komme ich zum Schlag im nächsten Dorf?",
+   "Navi",
+   "Führ mich nach Hause",
+   "Route zum Hof planen",
+   "Ich weiß nicht, wo das Land liegt, lots mich hin",
+   "Abbiegehinweise"
+  ],
+  "answer": "Schließ zuerst das Feld. Öffne links „{app:Field Operations}“, dann „{app:Road navigation}“: wähle ein gespeichertes Feld, eine Adresse oder einen Punkt auf der Karte. Tempo, Bremsen und Verkehr bleiben deine Sache."
+ },
+ "firmware": {
+  "ask": [
+   "Neue Firmware auf ein Modul schreiben",
+   "Die Lenkplatine aktualisieren",
+   "Den Teensy flashen",
+   "Die Platine neu programmieren",
+   "Die Elektronik braucht neueren Code",
+   "Kann ich hier eine Hex-Datei aufspielen?",
+   "Das AiO-Board upgraden",
+   "Software in den Lenkkasten laden",
+   "Den Arduino brennen"
+  ],
+  "answer": "Links: {app:Network IO}, „{app:Module configurator}“. „{app:Write over the network}“ geht, wenn das Modul schon solche Firmware hat; über USB braucht es einen Windows-PC. Steh still, Lenkautomatik aus, und schalte das Modul währenddessen nie aus."
+ },
+ "white-map": {
+  "ask": [
+   "Die Karte ist weiß oder leer",
+   "Ich sehe keine Karte",
+   "Nach dem Start ist das Bild schwarz",
+   "Nur eine leere Seite, wo das Feld sein sollte",
+   "Die Grafik ist kaputt",
+   "Es wird nichts gezeichnet",
+   "Nach dem Hochfahren bleibt es schwarz",
+   "Bildsalat, Streifen und Flackern",
+   "Sichere Grafik"
+  ],
+  "answer": "Starte zuerst das Gerät neu. Scheitern zwei Starts nacheinander, zeigt der nächste ein Menü: wähle dort die sichere Grafik, langsamer, aber sie zeichnet. Bleibt nur die Karte weiß, speichere „{os:rc-title}“ auf der Seite {os:m-service} für deinen Helfer."
+ },
+ "what-can-you": {
+  "ask": [
+   "Was kannst du?",
+   "Was darf ich dich fragen?",
+   "Wer bist du?",
+   "Hallo",
+   "Hilf mir",
+   "Bist du ein Roboter oder ein Mensch?",
+   "Wozu bist du gut?",
+   "Gib mir eine Beispielfrage",
+   "Kannst du für mich fahren oder nur reden?"
+  ],
+  "answer": "Ich kenne dieses Terminal: Lenkung, GPS, Linien, Felder, Netzwerke und Einstellungen. Ich erkläre und zeige, wo du tippen musst. Ich lenke, schalte oder ändere nie etwas."
  }
 }

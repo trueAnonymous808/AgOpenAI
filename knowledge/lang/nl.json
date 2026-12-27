@@ -1,0 +1,1724 @@
+{
+ "no-steer": {
+  "ask": [
+   "Waarom stuurt hij niet?",
+   "AutoSteer gaat niet aan",
+   "Het automatisch sturen sprong er zomaar uit",
+   "Ik druk op de stuurknop en er gebeurt niks",
+   "De stuurautomaat wil niet inschakelen",
+   "De besturing is dood, ik moet zelf het stuur vasthouden",
+   "Waarom neemt hij het stuur niet over?",
+   "De zelfsturing valt steeds uit",
+   "Hij wil het stuur niet pakken"
+  ],
+  "answer": "Ik kijk wat de machine nu meet."
+ },
+ "no-gps": {
+  "ask": [
+   "Geen GPS",
+   "Hij vindt de positie niet",
+   "Waar blijft het GPS-signaal?",
+   "Hij weet helemaal niet waar ik ben",
+   "Geen enkele satelliet",
+   "De ontvanger krijgt niks binnen",
+   "Er staat geen fix, de trekker is nergens",
+   "Geen lucht, geen signaal",
+   "Is de GPS-ontvanger kapot?"
+  ],
+  "answer": "Kijk of de antenne vrij zicht op de lucht heeft en of de kabel erin zit. Onder {os:cc-title} op de pagina {os:m-wired} zie je welke modules gehoord worden."
+ },
+ "no-ntrip": {
+  "ask": [
+   "Er is geen RTK-correctie",
+   "NTRIP maakt geen verbinding",
+   "Waarom alleen float en geen RTK fix?",
+   "Het correctiesignaal komt niet binnen",
+   "Hij blijft maar op float staan",
+   "Ik krijg geen correcties van het basisstation",
+   "Ik kom niet op de caster",
+   "RTK wil vanmorgen niet komen",
+   "NTRIP staat rood, er komt niks"
+  ],
+  "answer": "Voor de correctie is internet nodig: kijk eerst op „{os:m-ready}”. Open dan {app:Network IO} links van de kaart en tik op {app:NTRIP}: bovenaan staat wat er mis is."
+ },
+ "modules": {
+  "ask": [
+   "Een module geeft geen antwoord",
+   "De modules zijn niet groen",
+   "De stuurmodule is niet verbonden",
+   "Het stuurkastje praat niet met de tablet",
+   "De print in de cabine is dood",
+   "Hij ziet de elektronica niet",
+   "De machinemodule staat rood",
+   "Geen reactie van de regeleenheid",
+   "De Teensy wordt niet gevonden"
+  ],
+  "answer": "Kijk naar de stroom- en netwerkkabel van de module. Druk op de pagina {os:m-wired}, onder {os:cc-title}, op {os:cc-go}: je ziet wie er aan de kabel hangt, en hij biedt aan een verkeerd adres te herstellen."
+ },
+ "old-fields": {
+  "ask": [
+   "Hoe laad ik mijn oude velden?",
+   "Velden van een USB-stick kopiëren",
+   "Mijn percelen uit AgOpenGPS overzetten",
+   "Ik heb de velden van vorig jaar op een stick",
+   "Eerdere velden importeren",
+   "Velden van mijn oude tablet hierheen halen",
+   "Al mijn percelen staan op de stick, hoe lees ik die in?",
+   "Kan hij de map Fields van het Windows-programma lezen?",
+   "Ik wil niet alles opnieuw inmeten, ik heb ze al"
+  ],
+  "answer": "Steek de stick met de map Fields erin. Kies op de pagina {os:m-fields} voor „{os:fi-stick}”, vink de velden aan en druk op „{os:fi-in}”."
+ },
+ "wifi": {
+  "ask": [
+   "Hoe maak ik verbinding met WiFi?",
+   "Er is geen internet",
+   "De hotspot van mijn telefoon gebruiken",
+   "Dit ding op het thuisnetwerk zetten",
+   "Verbinden met een draadloos netwerk",
+   "Hoe kom ik online?",
+   "Het kastje aan de router op het erf hangen",
+   "Waar typ ik het WiFi-wachtwoord?",
+   "Internet via mijn mobieltje"
+  ],
+  "answer": "Tik op de pagina {os:m-wifi} jouw netwerk aan en typ het wachtwoord. Met de hotspot van een telefoon gaat het net zo."
+ },
+ "line": {
+  "ask": [
+   "Hoe maak ik een AB-lijn?",
+   "Nieuwe rijlijn",
+   "Punt A en punt B zetten",
+   "Ik heb een rechte lijn nodig om langs te rijden",
+   "Een vers spoor leggen",
+   "Waar zit de knop voor A en B?",
+   "Hoe begin ik mijn eerste werkgang recht?",
+   "Een geleidingslijn voor dit veld maken",
+   "Trek een lijn van hier naar de overkant"
+  ],
+  "answer": "Open eerst een veld. Tik dan onderaan op de AB-knop en kies „{app:Quick AB Line}”: rij van A naar B, of neem de richting waarin je staat."
+ },
+ "boundary": {
+  "ask": [
+   "Hoe neem ik de veldgrens op?",
+   "Rondom het veld rijden",
+   "De grens uit een KML-bestand laden",
+   "De omtrek van mijn land inmeten",
+   "De rand van het perceel vastleggen",
+   "Het veld opmeten door eromheen te rijden",
+   "Ik wil de omtrek intekenen",
+   "Hoe vertel ik hem waar mijn veld ophoudt?",
+   "De buitenrand vastleggen"
+  ],
+  "answer": "Tik met het veld open links op {app:Field Tools} en kies „{app:Boundary}”. Je kunt eromheen rijden, de grens op de kaart tekenen of een KML-bestand inladen."
+ },
+ "sections": {
+  "ask": [
+   "De secties schakelen niet",
+   "De sectiecontrole werkt niet",
+   "Hij spuit twee keer op dezelfde plek",
+   "De doppen gaan niet dicht waar ik al geweest ben",
+   "De spuitboom blijft de hele tijd open",
+   "Dubbele dosering op bewerkte grond",
+   "De spuit slaat niet vanzelf af",
+   "De zaaimachine zaait door over wat al klaar is",
+   "Het automatisch uitschakelen doet niks"
+  ],
+  "answer": "Kijk aan de rechterrand van de kaart: „{app:Auto sections}” moet aan staan, niet „{app:Manual sections}”. Ook de machinemodule moet gehoord worden: zie „{os:m-ready}”."
+ },
+ "u-turn": {
+  "ask": [
+   "Hoe zet ik automatisch keren aan?",
+   "Hij draait niet op de kopakker",
+   "Vanzelf omdraaien aan het eind van het veld",
+   "Aan het eind van de rij moet hij zelf rondzwaaien",
+   "Kopakkerdraai activeren",
+   "Laat hem het keren voor mij doen",
+   "De trekker rijdt rechtdoor in plaats van te keren",
+   "Auto keren aan",
+   "Vanzelf de volgende werkgang in komen"
+  ],
+  "answer": "Voor het keren zijn een veldgrens en een gekozen lijn nodig. Tik dan rechts van de kaart op „{app:U-Turn}” terwijl AutoSteer aan staat."
+ },
+ "brightness": {
+  "ask": [
+   "Het scherm is te donker",
+   "Helderheid aanpassen",
+   "Het beeld is 's nachts veel te fel",
+   "In de zon zie ik haast niks op het scherm",
+   "De achtergrondverlichting omlaag",
+   "Het verblindt me in de cabine, dim het",
+   "Het scherm lichter maken",
+   "De monitor is zo flauw",
+   "Waar zit de schuif voor het licht?"
+  ],
+  "answer": "Tik linksonder op de klok: daar zit de schuif voor de helderheid. Vanzelf bij dag en nacht: pagina {os:m-screen}."
+ },
+ "language": {
+  "ask": [
+   "Taal veranderen",
+   "Hoe stel ik een andere taal in?",
+   "De tijdzone klopt niet",
+   "Ik wil de menu's in het Hongaars",
+   "Hij praat Engels tegen me, ik snap er niks van",
+   "Overzetten op Nederlands",
+   "De teksten staan in een vreemde taal",
+   "We zitten in een ander land, tijdzone instellen",
+   "Kan hij mijn taal?"
+  ],
+  "answer": "Op de pagina {os:m-region} kies je de taal en de tijdzone. Het begeleidingsprogramma neemt dezelfde taal over."
+ },
+ "update": {
+  "ask": [
+   "Hoe werk ik het programma bij?",
+   "Is er een nieuwe versie?",
+   "De nieuwste software installeren",
+   "Is mijn software verouderd?",
+   "De laatste uitgave ophalen",
+   "Het systeem upgraden",
+   "Welke versie draai ik?",
+   "Zijn er nog verbeteringen te downloaden?",
+   "Het kastje up-to-date maken"
+  ],
+  "answer": "Druk op de pagina {os:m-update} op „{os:up-check}”. Doe het 's avonds op het erf, niet voor het werk; de vorige versie blijft op de machine staan."
+ },
+ "shut-down": {
+  "ask": [
+   "Hoe zet ik het apparaat uit?",
+   "De tablet afsluiten",
+   "De terminal herstarten",
+   "Dit ding uitzetten",
+   "Hoe sluit ik hem 's avonds af?",
+   "Rebooten",
+   "Kan ik gewoon de stekker eruit trekken?",
+   "Waar zit de uitknop?",
+   "Klaar voor vandaag, alles dicht"
+  ],
+  "answer": "Open „{os:m-power}”, of druk even op de aan-uitknop van het apparaat. Ook als de stroom ineens wegvalt, kan het systeem daartegen."
+ },
+ "phone": {
+  "ask": [
+   "De kaart op mijn telefoon zien",
+   "Meekijken op een tweede tablet",
+   "Een telefoon aan de terminal koppelen",
+   "Kan ik dit scherm op mijn mobiel zien?",
+   "Het beeld op een iPad spiegelen",
+   "Waar is de QR-code?",
+   "De trekker volgen vanaf mijn smartphone",
+   "De begeleiding in de browser van een ander apparaat openen",
+   "Een tweede scherm voor de bijrijder"
+  ],
+  "answer": "Tik linksonder op de klok, dan op „{os:ph-title}”: lees de QR-codes met de camera van je telefoon. Staat er geen code, zet daar „{os:share}” aan, maar alleen op je eigen WiFi."
+ },
+ "backup": {
+  "ask": [
+   "Hoe zet ik alles op een USB-stick?",
+   "Een back-up maken",
+   "Mijn instellingen meenemen naar een nieuw apparaat",
+   "Ik wil een volledige kopie voor als er iets stukgaat",
+   "Het hele systeem veiligstellen",
+   "Mijn gegevens van de stick terughalen",
+   "Ben ik alles kwijt als de tablet het begeeft?",
+   "Nieuwe terminal, hoe neem ik alles mee?",
+   "Alle instellingen archiveren"
+  ],
+  "answer": "Steek een stick erin en open „{os:m-usb}”. De volledige back-up neemt de velden en alle instellingen mee, maar niet de WiFi-wachtwoorden."
+ },
+ "deleted": {
+  "ask": [
+   "Ik heb per ongeluk een veld gewist",
+   "Een gewist veld terughalen",
+   "Mijn veld is verdwenen",
+   "O nee, het verkeerde perceel weggegooid",
+   "Wissen van een veld ongedaan maken",
+   "Eén van mijn velden staat niet meer in de lijst",
+   "Is er een prullenbak?",
+   "Veld weggegooid, is het nog te redden?",
+   "Verloren veld herstellen"
+  ],
+  "answer": "Open op de pagina {os:m-fields} „{os:fi-kept}”, kies het veld en druk op „{os:fi-back}”."
+ },
+ "together": {
+  "ask": [
+   "Twee trekkers op één veld",
+   "De andere machine op mijn kaart zien",
+   "Samenwerken met de trekker van de buurman",
+   "Mijn zoon zaait in hetzelfde veld, laat zien waar hij zit",
+   "Het bewerkte oppervlak delen tussen trekkers",
+   "Meerdere machines tegelijk aan het werk",
+   "We rijden met zijn tweeën, niet dubbel over elkaar",
+   "Koppelen met de andere trekker",
+   "Zien wat mijn collega al gespoten heeft"
+  ],
+  "answer": "Beide machines hebben internet nodig. Zet op de pagina {os:m-together} „{os:to-on}” aan; de ene toont een code, de andere typt die in. Dat hoeft maar één keer."
+ },
+ "remote": {
+  "ask": [
+   "Kan iemand me op afstand helpen?",
+   "Hulp op afstand",
+   "Een vriend op mijn scherm laten meekijken",
+   "Kan de dealer inloggen en even kijken?",
+   "Iemand moet vanaf kantoor mijn scherm bedienen",
+   "Zoiets als TeamViewer",
+   "Ik heb support nodig, kom op mijn terminal",
+   "Laat mijn maat het via internet oplossen",
+   "Een deskundige toegang tot mijn tablet geven"
+  ],
+  "answer": "Zet de machine eerst stil. Zet op de pagina {os:m-service} de hulp op afstand aan: er verschijnen een nummer en een wachtwoord, die geef je aan je helper door."
+ },
+ "tool-width": {
+  "ask": [
+   "De werkbreedte instellen",
+   "Hoe maak ik een nieuw werktuig aan?",
+   "Mijn cultivator is zes meter breed, waar vul ik dat in?",
+   "Werktuig toevoegen",
+   "Nieuwe zaaimachine gekocht, dat moet in het programma",
+   "De rijen liggen verkeerd, de machine is breder",
+   "De maat van de zaaimachine invoeren",
+   "Vandaag hangt er een andere eg achter"
+  ],
+  "answer": "Tik links van de kaart op {app:Vehicle & Tool}, dan op „{app:Configure Tool…}”. Stel daar de breedte en de secties in. Elk werktuig houdt zijn eigen waarden."
+ },
+ "weaves": {
+  "ask": [
+   "Hij slingert om de lijn",
+   "De trekker gaat als een slang links en rechts",
+   "Het sturen is te nerveus",
+   "Hij zigzagt het hele veld over",
+   "Het stuur schudt en rukt de hele tijd",
+   "Hij zwabbert, mijn rijen zien eruit als golven",
+   "Hij stuurt te veel door, heen en weer",
+   "De besturing is te agressief",
+   "Hij zwiert van links naar rechts als een dronkeman"
+  ],
+  "answer": "Maak in „{app:Auto Steer Configuration}” links, tabblad {app:Gain / PWM}, de „{app:Proportional Gain}” beetje bij beetje kleiner. Of zet op het tabblad „{app:Smart features}” „{app:Automatic tuning}” aan: dan gebeurt het tijdens het werk."
+ },
+ "slow-steer": {
+  "ask": [
+   "Hij komt te langzaam terug op de lijn",
+   "Het sturen is slap en te laat",
+   "Hij drijft af en corrigeert amper",
+   "Het duurt eeuwen voor hij weer op het spoor zit",
+   "De besturing is lui",
+   "Hij reageert te laat als hij wegloopt",
+   "Te zacht, er moet meer pit in",
+   "Hij trekt niet hard genoeg terug",
+   "Trage correctie"
+  ],
+  "answer": "Maak in „{app:Auto Steer Configuration}” links, tabblad {app:Gain / PWM}, de „{app:Proportional Gain}” beetje bij beetje groter. Of zet op het tabblad „{app:Smart features}” „{app:Automatic tuning}” aan: dan gebeurt het tijdens het werk."
+ },
+ "beside-line": {
+  "ask": [
+   "Hij rijdt altijd naast de lijn",
+   "Hij houdt steeds dezelfde afstand tot het spoor",
+   "Hij loopt tien centimeter opzij",
+   "Hij zit er altijd evenveel naast",
+   "Hij rijdt evenwijdig maar niet erop",
+   "Stuurt rustig, alleen een handbreed ernaast",
+   "Constant tien centimeter links van het spoor",
+   "Hij zit nooit goed op de lijn",
+   "Vaste afwijking naar één kant tijdens het sturen"
+  ],
+  "answer": "Meestal klopt het nulpunt van de rol of van de stuursensor niet. Rol: {app:Tools}, „{app:Roll Correction}”. Sensor, met de wielen recht: „{app:Auto Steer Configuration}”, „{app:Steering Sensor}”, „{app:Zero WAS}”."
+ },
+ "auto-tune": {
+  "ask": [
+   "Het sturen vanzelf laten afstellen",
+   "Automatisch afregelen van de besturing",
+   "Kan hij zelf leren mijn trekker te sturen?",
+   "Kan hij de versterking zelf bijstellen?",
+   "Ik snap die getallen niet, laat hem ze zelf zoeken",
+   "Zelflerende besturing",
+   "De beste waarden voor mijn trekker zoeken",
+   "Autotune",
+   "Hij moet beter worden hoe meer ik rij"
+  ],
+  "answer": "Open in „{app:Auto Steer Configuration}” links het tabblad „{app:Smart features}” en zet „{app:Automatic tuning}” aan. Hij leert tijdens het werk, in kleine stapjes, en draait terug wat slechter stuurt."
+ },
+ "steer-wizard": {
+  "ask": [
+   "AutoSteer voor het eerst instellen",
+   "Stuurwizard",
+   "De besturing kalibreren",
+   "De stuurset net ingebouwd, wat nu?",
+   "Begeleid me bij het inmeten van het stuur",
+   "Gloednieuwe installatie van de stuurautomaat",
+   "De besturing stap voor stap in gebruik nemen",
+   "Hoe leer ik hem de volle stuuruitslag?",
+   "Eerste instelling van het sturen"
+  ],
+  "answer": "Open links van de kaart {app:Tools}, dan „{app:Steer Wizard}”. Die leidt je stap voor stap, van de maten tot de stuurhoeksensor. Doe het op open, leeg terrein."
+ },
+ "motor-test": {
+  "ask": [
+   "Draait de stuurmotor?",
+   "De stuurmotor testen",
+   "De wielen vanaf het scherm bewegen",
+   "Leeft de motor op het stuur nog?",
+   "Het stuur proefweg links en rechts draaien",
+   "Vrij sturen",
+   "Het ventiel stilstaand uitproberen",
+   "Ik hoor geen motor, controleer het",
+   "Kan ik met de pijltjes laten sturen?"
+  ],
+  "answer": "Open in „{app:Auto Steer Configuration}” links „{app:▶ Full}” en druk op „{app:Free Drive}”: de wielen bewegen meteen! Sta stil, niemand mag erbij staan. De pijltjes draaien ze. Druk weer op „{app:Free Drive}” om te stoppen; het venster sluiten doet dat niet."
+ },
+ "roll-zero": {
+  "ask": [
+   "De rol op nul zetten",
+   "Hij denkt dat de trekker scheef staat terwijl hij vlak staat",
+   "Op een helling loopt hij opzij",
+   "De schuinstand klopt niet",
+   "Hij geeft twee graden scheef op vlak beton",
+   "De IMU waterpas zetten",
+   "De hellingsmeting kalibreren",
+   "Op de helling rijdt hij lager dan hij moet",
+   "De kantelsensor op nul zetten"
+  ],
+  "answer": "Open links van de kaart {app:Tools}, dan „{app:Roll Correction}”. Druk op vlakke grond op „{app:Zero Roll}”. Nauwkeuriger is „{app:Zero by turning round}”: je meet op dezelfde plek in beide richtingen."
+ },
+ "sensor-zero": {
+  "ask": [
+   "De stuurhoeksensor op nul zetten",
+   "De wielen staan recht maar hij toont een hoek",
+   "De WAS staat verkeerd",
+   "De hoeksensor leest fout",
+   "De wielsensor in het midden zetten",
+   "Hij geeft vijf graden terwijl ik kaarsrecht rij",
+   "WAS kalibreren, middenstand",
+   "De potmeter op de as is verschoven",
+   "Hem vertellen dat dit rechtuit is"
+  ],
+  "answer": "Rij rechtuit en stop. Druk in „{app:Auto Steer Configuration}”, tabblad „{app:Steering Sensor}”, op „{app:Zero WAS}”. „{app:Smart WAS}”, onder „{app:▶ Full}”, meet het nulpunt tijdens het werk: start het daar en druk aan het eind op „{app:Apply}”."
+ },
+ "steer-method": {
+  "ask": [
+   "Wat is Stanley en Pure Pursuit?",
+   "Welke manier van sturen moet ik kiezen?",
+   "Wat is MPC?",
+   "Verschil tussen Stanley en MPC",
+   "Welk stuuralgoritme is het beste?",
+   "Leg de hybride methode uit",
+   "Wat doet Pure Pursuit?",
+   "Veranderen hoe hij het spoor volgt",
+   "Moet ik de methode op automatisch laten staan?"
+  ],
+  "answer": "Dit zijn manieren om de lijn te volgen. „{app:Automatic}” kiest zelf. Je vindt ze links in „{app:Auto Steer Configuration}”, tabblad „{app:Smart features}”, onder „{app:Steering method}”. Rij na een wijziging eerst rustig."
+ },
+ "steer-off": {
+  "ask": [
+   "Hoe zet ik AutoSteer uit?",
+   "Het sturen stoppen",
+   "Ik wil met de hand sturen",
+   "Laat het stuur los",
+   "Ik wil het overnemen",
+   "De stuurautomaat loskoppelen",
+   "Geef me de controle over de trekker terug",
+   "Hoe kom ik in nood uit AutoSteer?",
+   "De besturing vrijgeven"
+  ],
+  "answer": "Tik rechts van de kaart op {app:AutoSteer}, of gebruik de schakelaar bij het stuur. Met een ingestelde sensor laat hij ook los als je aan het stuur draait. Probeer dit uit vóór het eerste werk."
+ },
+ "steer-reverse": {
+  "ask": [
+   "Sturen bij achteruitrijden",
+   "AutoSteer achteruit",
+   "Hij laat los als ik achteruit ga",
+   "Geleiding in de achteruit",
+   "De lijn vasthouden bij het terugrijden",
+   "Zodra ik de achteruit inschakel valt hij eruit",
+   "Kan hij ook achteruit sturen?",
+   "Ik steek de hoek in en hij stopt met sturen",
+   "De stuurautomaat bij het achteruitsteken"
+  ],
+  "answer": "Druk in „{app:Auto Steer Configuration}” links op „{app:▶ Full}”, open het tabblad „{app:Algorithm}” en zet „{app:Steer in reverse}” aan. Probeer het rustig, op open en leeg terrein."
+ },
+ "steer-speed": {
+  "ask": [
+   "Vanaf welke snelheid stuurt hij?",
+   "Hoogste snelheid voor AutoSteer",
+   "Hij slaat af als ik harder rij",
+   "Ik kruip vooruit en hij wil niet inschakelen",
+   "Minimumsnelheid voor de stuurautomaat",
+   "Bij twintig km/u valt hij eruit",
+   "Te langzaam om te sturen",
+   "De bovengrens van de snelheid verhogen",
+   "Hoe hard mag ik met AutoSteer?"
+  ],
+  "answer": "Druk in „{app:Auto Steer Configuration}” links op „{app:▶ Full}” en open „{app:Speed Limits}”: daar staan de laagste en hoogste snelheid. Daarbuiten laat hij los. Zet de bovenste niet hoger dan je werk vraagt."
+ },
+ "rtk-bridge": {
+  "ask": [
+   "Een korte uitval van RTK overbruggen",
+   "Hij moet doorgaan als RTK even weg is",
+   "Naast de bomen raak ik RTK kwijt",
+   "Onder de bomenrij blijven sturen",
+   "De correctie valt een paar seconden weg, hij moet doorrijden",
+   "Korte signaaluitval overleven",
+   "Bij het bos verdwijnt de fix",
+   "De nauwkeurigheid vasthouden als het signaal even hapert",
+   "Dode hoek bij het bosje, komt hij erlangs?"
+  ],
+  "answer": "In „{app:Auto Steer Configuration}” links, tabblad „{app:Smart features}”, zit „{app:RTK bridge}”: die houdt de positie korte tijd zelf bij. Hoe lang en hoe nauwkeurig stel je daar in. Standaard staat het uit."
+ },
+ "pass-gap": {
+  "ask": [
+   "Er zit een gat tussen twee werkgangen",
+   "De werkgangen overlappen terwijl de breedte klopt",
+   "De ene kant is breder dan de andere",
+   "Er blijven stroken staan tussen mijn rijen",
+   "Heen en terug is de afstand anders",
+   "Elke tweede aansluiting is slecht",
+   "Mijn werkgangen passen niet aan",
+   "Aan de ene kant smal, aan de andere breed",
+   "De aansluiting tussen naastliggende banen meten"
+  ],
+  "answer": "Gebruik „{app:Track gap wizard}”, onder {app:Tools} links van de kaart. Je rijdt dezelfde lijn heen en terug met AutoSteer en meet hoever je van je merkteken zit. Dan verbetert hij de zijdelingse positie van de antenne."
+ },
+ "implement-line": {
+  "ask": [
+   "Het getrokken werktuig snijdt de bocht af",
+   "Het werktuig volgt de lijn niet",
+   "Op de helling zakt het werktuig af",
+   "De aanhanger neemt de binnenbocht",
+   "De trekker gaat goed maar de zaaimachine erachter loopt weg",
+   "Op de berg drijft de poter naar beneden",
+   "De getrokken machine op het spoor houden",
+   "De ploeg trekt uit de rij",
+   "Sturen op het werktuig, niet op de trekker"
+  ],
+  "answer": "Voor een getrokken werktuig: „{app:Auto Steer Configuration}”, tabblad „{app:Smart features}”, zet „{app:Trailed implement on the line}” aan. De trekker rijdt dan zo dat het werktuig op de lijn blijft. Daaronder stel je in hoever het op een helling afzakt."
+ },
+ "learn-field": {
+  "ask": [
+   "Hij loopt elke keer op dezelfde plek weg",
+   "De helling van het veld onthouden",
+   "De slechte plekken van het veld leren",
+   "Weer die plek, daar glijdt hij altijd weg",
+   "Hij moet nu toch weten waar de grond trekt",
+   "De zachte plekken inprenten",
+   "Elke keer beter worden op dit land",
+   "Er zit een kuil waar hij elke ronde afwijkt",
+   "Laat hem onthouden waar het fout ging"
+  ],
+  "answer": "Zet in „{app:Auto Steer Configuration}” links, tabblad „{app:Smart features}”, „{app:Learn the field}” aan. Hij onthoudt waar de trekker van de lijn liep en stuurt de volgende keer op tijd tegen. Hij leert alleen met RTK."
+ },
+ "grey-buttons": {
+  "ask": [
+   "De knoppen zijn grijs",
+   "Ik kan niks indrukken op de kaart",
+   "Dit scherm kijkt alleen maar mee",
+   "Het menu is vaag, ik kan het niet aantikken",
+   "Iemand anders heeft de bediening",
+   "Ik wil vanaf dit scherm bedienen",
+   "Alleen-kijken-stand",
+   "Hij laat me geen enkel pictogram aanraken",
+   "De bediening van het andere scherm overnemen"
+  ],
+  "answer": "Een ander scherm heeft de bediening: er kan er maar één de machine besturen. Tik bovenaan de kaart op het eerste teken en kies „{app:Full access}”. Tik dan op „{app:Allow}” op het scherm dat de bediening heeft."
+ },
+ "fix-kinds": {
+  "ask": [
+   "Wat betekenen RTK fix en float?",
+   "Hoe nauwkeurig is de positie?",
+   "Wat betekent single?",
+   "Fix, float, DGPS, wat is dat allemaal?",
+   "Is float goed genoeg om te zaaien?",
+   "Hoeveel centimeter zit ik ernaast?",
+   "Leg de nauwkeurigheidsniveaus uit",
+   "Wat is het verschil tussen fix en float?",
+   "Welke precisie heb ik nu?"
+  ],
+  "answer": "RTK fix is tot op ongeveer twee centimeter nauwkeurig. Float is nog aan het rekenen: enkele decimeters. Zonder correctie zit hij er een meter of meer naast. Het teken bovenaan de kaart toont wat je hebt."
+ },
+ "ntrip-setup": {
+  "ask": [
+   "De NTRIP-gegevens invoeren",
+   "De correctiedienst instellen",
+   "Waar typ ik de caster en het mountpoint?",
+   "Ik heb een RTK-abonnement gekocht, waar vul ik het in?",
+   "Een basisstation toevoegen",
+   "Een NTRIP-profiel aanmaken",
+   "Welk mountpoint is voor mij het juiste?",
+   "Serveradres en poort voor de correcties",
+   "De buurman gaf me zijn basisgegevens, waar moeten die?"
+  ],
+  "answer": "Open links van de kaart {app:Network IO}, dan {app:NTRIP} en „{app:NTRIP Profiles}”. Maak een nieuw profiel met adres, naam en wachtwoord van je dienst. „{app:Find mount points}” laat zien wat je kunt kiezen."
+ },
+ "ntrip-login": {
+  "ask": [
+   "NTRIP zegt verkeerd wachtwoord",
+   "De correctiedienst weigert de aanmelding",
+   "Login geweigerd",
+   "Gebruikersnaam of wachtwoord afgewezen door de caster",
+   "401 unauthorized",
+   "Hij accepteert mijn RTK-account niet",
+   "Het mountpoint is onbekend",
+   "Mijn abonnement is betaald maar ik kom er niet in",
+   "Controleer mijn inloggegevens voor de correctie"
+  ],
+  "answer": "De naam, het wachtwoord of het mountpoint klopt niet. Verbeter het in het profiel: {app:Network IO} links van de kaart, {app:NTRIP}, „{app:NTRIP Profiles}”. „{app:Test Connection}” zegt meteen of het goed is."
+ },
+ "ntrip-second": {
+  "ask": [
+   "Een tweede correctiedienst",
+   "Wat als mijn NTRIP-dienst uitvalt?",
+   "Een reserve voor de correctie",
+   "Overschakelen op een andere basis als deze wegvalt",
+   "Reservecaster",
+   "Ik heb twee RTK-abonnementen, kan ik ze allebei gebruiken?",
+   "De aanbieder had storing, ik wil iets achter de hand",
+   "Omschakelen naar het reservestation",
+   "Valt de eerste weg, neem de andere"
+  ],
+  "answer": "In het profiel onder „{app:NTRIP Profiles}” kun je een tweede dienst invullen. Wisselen kan met de hand, of vanzelf als de eerste uitvalt. Terug gaat hij alleen als jij dat wilt."
+ },
+ "map-shifted": {
+  "ask": [
+   "De oude lijnen zijn verschoven",
+   "De kaart zit er een paar centimeter naast",
+   "De grens ligt niet waar hij gisteren lag",
+   "Alles zit een stuk verder opzij dan vorig jaar",
+   "De sporen van gisteren kloppen vandaag niet",
+   "Mijn bewerkte stuk en grens zijn opgeschoven",
+   "Het hele veld is opzij gesprongen",
+   "Drift, ik moet de positie corrigeren",
+   "Het veld weer op de echte rand leggen"
+  ],
+  "answer": "Open links van de kaart {app:Field Tools}, dan „{app:Offset Fix}”: je schuift alles centimeter voor centimeter. Kijk eerst of je dezelfde correctiedienst gebruikt als toen je het veld maakte."
+ },
+ "wrong-heading": {
+  "ask": [
+   "De trekker op de kaart kijkt de verkeerde kant op",
+   "De pijl draait rond terwijl ik stilsta",
+   "De rijrichting klopt niet",
+   "Het trekkertje wijst naar achteren",
+   "Hij tolt op de kaart als ik stop",
+   "Hij denkt dat ik achteruit rij",
+   "Noord is zuid, de richting staat op zijn kop",
+   "De kompasrichting springt alle kanten op",
+   "Het symbool staat dwars terwijl ik rechtdoor rij"
+  ],
+  "answer": "Met één antenne is de richting pas bekend na een paar meter rijden. Kijk bij twee antennes naar de koersafwijking: {app:Vehicle & Tool} links, „{app:Configure Vehicle…}”, pagina GPS."
+ },
+ "rtk-off-time": {
+  "ask": [
+   "AutoSteer gaat uit als RTK wegvalt",
+   "Hoe lang stuurt hij zonder RTK?",
+   "Alarm als RTK weg is",
+   "Na hoeveel seconden zonder fix laat hij los?",
+   "Geen fix, geen sturen, kan ik dat veranderen?",
+   "Waarschuw me als de fix wegvalt",
+   "De stuurautomaat stoppen als de nauwkeurigheid weg is",
+   "Hij mag niet op float sturen",
+   "Een piep als de correctie uitvalt"
+  ],
+  "answer": "Dat stel je in bij {app:Vehicle & Tool} links van de kaart, „{app:Configure Vehicle…}”, pagina GPS: na hoeveel seconden zonder RTK AutoSteer uitgaat, en of er een alarm klinkt."
+ },
+ "simulator": {
+  "ask": [
+   "De simulator uitzetten",
+   "De trekker rijdt vanzelf over de kaart",
+   "Oefenen zonder trekker",
+   "Hij beweegt terwijl ik geparkeerd sta",
+   "Demostand",
+   "Ik zit in de keuken en wil het uitproberen",
+   "Thuis met het programma spelen",
+   "Een neptrekker rijdt over het scherm",
+   "De sim aanzetten"
+  ],
+  "answer": "Tik op de balk van de simulator op {app:SIM}: dat zet hem aan en uit. De balk zelf toon en verberg je met „{app:Simulator}” in het menu linksboven op de kaart. Zolang hij aan is, toont de kaart niet de echte trekker."
+ },
+ "satellites": {
+  "ask": [
+   "Hoeveel satellieten zijn er?",
+   "Waar zie ik de GPS-gegevens?",
+   "Leeftijd van de correctie",
+   "Toon me de HDOP",
+   "Aantal sats in zicht",
+   "Hoe vers zijn de correctiegegevens?",
+   "Details van de ontvangst",
+   "Signaalkwaliteit van de ontvanger",
+   "Hoogte en coördinaten hier"
+  ],
+  "answer": "Tik bovenaan de kaart op het GPS-teken: daar staan satellieten, nauwkeurigheid en de leeftijd van de correctie. Een leeftijd boven zo'n tien seconden betekent dat de correctie niet aankomt."
+ },
+ "antenna": {
+  "ask": [
+   "De positie van de antenne instellen",
+   "Antennehoogte",
+   "Ik heb de GPS-antenne verplaatst",
+   "De paddenstoel op het dak is verzet",
+   "Hoe hoog zit de ontvanger boven de grond?",
+   "De antenne zit niet in het midden van de cabine",
+   "Afstand van de antenne tot de achteras",
+   "De koepel zit nu op de motorkap",
+   "De antenneverschuiving invoeren"
+  ],
+  "answer": "Links van de kaart: {app:Vehicle & Tool}, „{app:Configure Vehicle…}”, pagina {app:Antenna}. Meet de hoogte boven de grond, de afstand tot de achteras en tot het midden. Een verkeerde hoogte geeft fouten op hellingen."
+ },
+ "curve": {
+  "ask": [
+   "Een gebogen lijn opnemen",
+   "Geleiding in een bocht",
+   "Een curve volgen in plaats van een rechte lijn",
+   "Mijn veld is krom als een banaan",
+   "Kromme rijen, geen rechte",
+   "Langs de kronkelende beek rijden",
+   "Een gebogen spoor opslaan",
+   "De wegkant is niet recht, ik wil die vorm overnemen",
+   "Hoe neem ik een curve op?"
+  ],
+  "answer": "Tik onderaan de kaart op de AB-knop, kies „{app:Quick AB Line}” en daar „{app:Curve}”. Rij de bocht van begin tot eind en rond hem af."
+ },
+ "choose-line": {
+  "ask": [
+   "Een andere lijn kiezen",
+   "Een opgeslagen lijn weer gebruiken",
+   "Welke AB-lijn is actief?",
+   "Ik heb hier drie lijnen, neem de tweede",
+   "Het spoor van vorig jaar uit de lijst pakken",
+   "Volgend spoor graag",
+   "Hij volgt de verkeerde lijn",
+   "Waar zijn mijn opgeslagen sporen?",
+   "Wisselen naar de lijn voor de andere richting"
+  ],
+  "answer": "Tik onderaan de kaart op de AB-knop en open de lijst met sporen: tik het spoor aan dat je wilt. „{app:Next track}” aan de rechterrand gaat naar het volgende."
+ },
+ "delete-line": {
+  "ask": [
+   "Een AB-lijn wissen",
+   "Een rijlijn een andere naam geven",
+   "Oude lijnen verwijderen",
+   "Te veel sporen, een paar weg",
+   "De lijn een naam geven",
+   "Een geleidingsspoor weggooien",
+   "Deze curve uitgummen",
+   "De sporenlijst opruimen",
+   "De lijn heeft een rare naam, dat wil ik aanpassen"
+  ],
+  "answer": "Tik onderaan de kaart op de AB-knop en open de lijst met sporen. Kies de lijn: daar kun je hem hernoemen of wissen. Een gewiste lijn komt niet terug."
+ },
+ "nudge": {
+  "ask": [
+   "De lijn een stukje verschuiven",
+   "De AB-lijn opzij zetten",
+   "De lijn moet door de trekker lopen",
+   "Het spoor vijf centimeter naar rechts duwen",
+   "De lijn ligt net naast mijn oude wielspoor",
+   "Haal de lijn naar me toe",
+   "Vastklikken op de trekker",
+   "Het spoor met de pijltjes bijstellen",
+   "Een handbreed opschuiven"
+  ],
+  "answer": "Tik onderaan de kaart op de AB-knop: met de pijltjes daar schuif je de lijn opzij. „{app:Snap line to pivot}” brengt hem naar waar de trekker staat."
+ },
+ "auto-track": {
+  "ask": [
+   "Vanzelf de dichtstbijzijnde lijn kiezen",
+   "Automatisch van lijn wisselen",
+   "Hij moet de lijn vinden waar ik bij sta",
+   "Steeds het spoor pakken dat het dichtst ligt",
+   "Ik wil niet elke keer de lijn kiezen",
+   "Bij het indraaien op het goede spoor springen",
+   "Automatische spoorkeuze",
+   "Herkennen in welke rij ik zit",
+   "Slim wisselen tussen mijn sporen"
+  ],
+  "answer": "Tik rechts van de kaart op „{app:Auto track}”: dan neemt hij zelf de dichtstbijzijnde lijn. De knop is er alleen bij twee of meer lijnen, met één gekozen en „{app:Contour}” uit."
+ },
+ "contour": {
+  "ask": [
+   "De rand volgen van wat al gedaan is",
+   "Langs mijn vorige werkgang rijden",
+   "Contour rijden",
+   "Geen lijn, gewoon naast het bewerkte stuk blijven",
+   "De vorm van de vorige ronde overnemen",
+   "Strak langs de geploegde kant",
+   "Rondje na rondje mezelf volgen",
+   "Het veld is helemaal krom, op mijn eigen spoor rijden",
+   "Naast de gezaaide strook blijven"
+  ],
+  "answer": "Tik rechts van de kaart op „{app:Contour}”. Hij volgt dan de rand van wat je bewerkt hebt, zonder AB-lijn. Goed voor velden met kromme randen."
+ },
+ "headland": {
+  "ask": [
+   "Een kopakker maken",
+   "De breedte van de kopakker instellen",
+   "Ruimte laten om te keren aan de einden",
+   "Het draaigebied markeren",
+   "Twee spuitbreedtes aan elk eind",
+   "Waar maak ik de kopstroken?",
+   "Ik wil een buitenronde van 24 meter",
+   "Kopakker alleen aan de korte kanten",
+   "De zone vastleggen waar ik keer"
+  ],
+  "answer": "Het veld heeft eerst een grens nodig. Open links van de kaart {app:Field Tools}, „{app:Field Builder}”, pagina {app:Headland}, en voeg er een toe: rond het hele veld of alleen aan de einden."
+ },
+ "headland-sections": {
+  "ask": [
+   "Secties uit op de kopakker",
+   "Hij spuit tijdens het keren",
+   "De kopakker pas op het eind bewerken",
+   "De spuitboom dicht aan de einden",
+   "Nog niet zaaien in de draaistrook",
+   "Dicht houden tot ik van de kopakker af ben",
+   "De doppen blijven open in de eindzone",
+   "De buitenrondes doe ik als laatste, nog niet spuiten",
+   "Secties op de kopakker toestaan of blokkeren"
+  ],
+  "answer": "„{app:Section control in headland}” onderaan de kaart bepaalt of de secties daar mogen werken. De kopakker zelf moet gemaakt en ingeschakeld zijn."
+ },
+ "flag": {
+  "ask": [
+   "Een steen op de kaart markeren",
+   "Een vlag zetten",
+   "Een slechte plek in het veld onthouden",
+   "Hier ligt een grote kei, noteer dat",
+   "Een speld op deze plek prikken",
+   "Natte plek, die wil ik terugvinden",
+   "De distels markeren",
+   "Een merkteken neerzetten",
+   "Deze positie als punt opslaan"
+  ],
+  "answer": "Tik onderaan de kaart op de vlag en kies „{app:Place Flag Here}”, of „{app:Place Flag on Map}” voor een andere plek. „{app:Flag List}” toont ze allemaal, daar wis je ze ook."
+ },
+ "tramlines": {
+  "ask": [
+   "Spuitpaden maken",
+   "Sporen voor de spuit instellen",
+   "Bij het zaaien rijpaden openlaten",
+   "Banen voor het latere spuiten",
+   "Twee rijen uit voor de banden",
+   "Elke vierde werkgang een spuitspoor",
+   "Waar gaan de spuitwielen rijden?",
+   "De paden in de tarwe plannen",
+   "Spuitpaden om de 24 meter"
+  ],
+  "answer": "Je hebt eerst een lijn nodig. Open links van de kaart {app:Field Tools}, „{app:Field Builder}”, pagina {app:Tram}. Daar stel je de spuitbreedte in en het aantal werkgangen."
+ },
+ "no-turn": {
+  "ask": [
+   "Hij maakt geen keerbocht",
+   "Hij zegt dat er geen ruimte is om te keren",
+   "Het keren wordt geweigerd",
+   "Niet genoeg plek, klaagt hij aan het eind van de rij",
+   "Waarom wil hij hier niet draaien?",
+   "De keerpijl blijft rood",
+   "Aan dit eind wordt geen keerlus getekend",
+   "In de veldhoek keert hij niet",
+   "Keren onmogelijk, wat nu?"
+  ],
+  "answer": "De volgende werkgang heeft aan dit eind genoeg ruimte nodig, de bocht ook. In {app:Vehicle & Tool}, „{app:Configure Tool…}”, pagina {app:U-Turn}, geeft een kleinere straal of grensafstand meer plek. Past niets, keer met de hand."
+ },
+ "turn-size": {
+  "ask": [
+   "De keerbocht ruimer maken",
+   "De draaistraal instellen",
+   "De bocht is te krap voor mijn werktuig",
+   "De dissel raakt de band bij het omdraaien",
+   "Grotere cirkel aan het eind van de rij",
+   "Hij draait te scherp in",
+   "Hoe ver van de rand begint hij te draaien?",
+   "Zo kort kan mijn trekker niet draaien",
+   "Een flauwere lus graag"
+  ],
+  "answer": "Open links van de kaart {app:Vehicle & Tool}, „{app:Configure Tool…}”, pagina {app:U-Turn}. Daar staan de straal, de afstand tot de grens en het rechte stuk na de bocht."
+ },
+ "skip-rows": {
+  "ask": [
+   "Rijen overslaan bij het keren",
+   "Elke tweede werkgang in draaien",
+   "Eén werkgang overslaan",
+   "Twee rijen missen zodat ik meer ruimte heb om te keren",
+   "Over de naastliggende baan heen springen",
+   "Om het andere spoor, de rest later",
+   "Overslagteller",
+   "Ik kom niet direct in de volgende rij, een verder",
+   "Om en om werken"
+  ],
+  "answer": "Is er een lijn gekozen, dan bepaalt een knop onderaan de kaart hoeveel rijen hij overslaat. Die ernaast verandert de volgorde: gewoon, om en om, of bewerkte overslaan. Bij gewoon komt hij niet terug voor de overgeslagen rijen."
+ },
+ "turn-by-hand": {
+  "ask": [
+   "Nu naar links keren",
+   "Keerbocht met een druk op de knop",
+   "Zelf de draai starten",
+   "Hier rechtsom zwaaien",
+   "Ik wil zelf zeggen wanneer hij draait",
+   "Eerder omdraaien, er is een nat gat",
+   "Gele pijl om te keren",
+   "Met de hand een keerbocht doen",
+   "Meteen rechtsomkeert"
+  ],
+  "answer": "Tik met AutoSteer aan op de gele pijl links of rechts op de kaart: de trekker keert meteen, dus kijk eerst om je heen. Geen pijlen? Zet {app:U-Turn} aan in „{app:Screen & Alerts}”, onder „{app:Buttons & Sounds}”."
+ },
+ "recorded-path": {
+  "ask": [
+   "Mijn route opnemen en weer rijden",
+   "Hetzelfde pad herhalen",
+   "Een pad vastleggen",
+   "Hem een route leren en laten afspelen",
+   "Elke keer dezelfde baan naar de silo rijden",
+   "Mijn rit opnieuw afspelen",
+   "Het spoor door de boomgaard opslaan",
+   "Deze tocht onthouden",
+   "Precies daar rijden waar ik eerder reed"
+  ],
+  "answer": "Met het veld open: {app:Field Tools}, „{app:Recorded Path}”, rij terwijl hij opneemt en sla op. Kies het later onder „{app:Playback}”, start en zet AutoSteer aan. De trekker stuurt dan zelf naar het pad: let op de weg."
+ },
+ "obstacle": {
+  "ask": [
+   "Er staat een paal in het veld",
+   "Een eiland in het veld tekenen",
+   "Rond de sloot de secties uit",
+   "Een elektriciteitsmast in het midden",
+   "Er staat een bosje bomen in het perceel",
+   "Een gat uit het veld knippen",
+   "Ik moet om een put heen rijden",
+   "Binnengrens",
+   "Niet over het natte stuk in het midden spuiten"
+  ],
+  "answer": "Is er al een grens, open dan links {app:Field Tools}, dan „{app:Boundary}”. Rij om het obstakel heen of teken het. Daarbinnen gaan de secties uit. Er zelf omheen sturen moet jij."
+ },
+ "pivot-field": {
+  "ask": [
+   "Geleiding in een cirkel",
+   "Veld met een pivotberegening",
+   "Lijnen rond het midden van een cirkel",
+   "Rond veld met een sproeier",
+   "Cirkelvormige sporen",
+   "Wij beregenen met een pivot",
+   "Rondjes om een middelpunt",
+   "Ringen in plaats van rechte rijen",
+   "De beregeningsarm maakt wielsporen, die volgen"
+  ],
+  "answer": "Tik onderaan de kaart op de AB-knop, dan op „{app:Quick AB Line}”. Onder „{app:Water Pivot}” rij je een stuk van de cirkel, of typ je de positie van het midden."
+ },
+ "easy-drive": {
+  "ask": [
+   "Recht rijden zonder een veld te maken",
+   "Snel even geleiding alleen voor vandaag",
+   "Meteen beginnen, zonder op te slaan",
+   "Alleen een lijn, verder niks",
+   "Ik help de buurman, niks bewaren",
+   "Alle instellen overslaan en rijden",
+   "Een half uurtje alleen een lichtbalk",
+   "Tijdelijk klusje zonder naam",
+   "Simpele stand, breedte intypen en gaan"
+  ],
+  "answer": "Sluit eerst het open veld. Open links van de kaart „{app:Field Operations}”, dan „{app:Easy Drive}”. Typ de werkbreedte en rij. Bij het sluiten wordt er niets van bewaard."
+ },
+ "line-from-edge": {
+  "ask": [
+   "Een lijn langs de rand van het veld",
+   "De AB-lijn uit de grens maken",
+   "Evenwijdig aan de langste kant",
+   "Rijen mee met de lange heg",
+   "De grens als geleiding gebruiken",
+   "De richting van de zijkant van het perceel nemen",
+   "Spoor langs het hek, gemaakt uit de omtrek",
+   "Rijlijn voor elke kant",
+   "De vorm van de rand volgen"
+  ],
+  "answer": "Tik onderaan de kaart op de AB-knop, dan op „{app:Quick AB Line}”. Onder „{app:From Field Boundary}” maakt hij een lijn van de langste rand, van alle randen, of een curve langs de grens."
+ },
+ "clear-coverage": {
+  "ask": [
+   "Het ingekleurde vlak wissen",
+   "Opnieuw beginnen met het veld",
+   "De dekking wissen",
+   "Het groen wegvegen",
+   "Alles staat als klaar maar ik wil het nog eens doen",
+   "Tweede bespuiting, de kaart moet leeg zijn",
+   "Het bewerkte oppervlak resetten",
+   "De kleur van het veld halen",
+   "Vergeet wat ik hier gereden heb"
+  ],
+  "answer": "Open links van de kaart {app:Field Tools}, dan „{app:Delete Applied Area}”. Dat kun je niet terugdraaien. Voor nieuw werk kun je beter een nieuwe taak starten: dan blijft de oude bewaard."
+ },
+ "overlap": {
+  "ask": [
+   "De overlap instellen",
+   "De werkgangen moeten tien centimeter overlappen",
+   "Expres een gat tussen de werkgangen laten",
+   "De banen mogen een beetje over elkaar",
+   "Vijf centimeter in de vorige werkgang",
+   "Veiligheidsmarge zodat er niks overblijft",
+   "De rijen iets dichter op elkaar",
+   "Hoeveel rij ik over de buurstrook?",
+   "Smallere spoorafstand dan de machine"
+  ],
+  "answer": "Open links van de kaart {app:Vehicle & Tool}, „{app:Configure Tool…}”, pagina {app:Tool}, daar {app:Offset}. Onder „{app:Overlap / gap}” typ je hoeveel, en of het overlap of een gat is."
+ },
+ "section-timing": {
+  "ask": [
+   "De secties schakelen te laat",
+   "Hij doet de doppen te vroeg open",
+   "Onbewerkte strook op de kopakker",
+   "De spuitboom gaat pas dicht als ik over de rand ben",
+   "Het zaad begint een meter achter de lijn",
+   "Vertraging van de ventielen",
+   "De vooruitkijktijd instellen",
+   "Hij gaat open als ik al in het gewas zit",
+   "Aan- en uitschakeltijden van de zaaimachine"
+  ],
+  "answer": "Open links van de kaart {app:Vehicle & Tool}, „{app:Configure Tool…}”, pagina {app:Tool}, daar {app:Timing}. Een grotere „{app:Look ahead on (s)}” opent eerder, een grotere „{app:Look ahead off (s)}” sluit eerder."
+ },
+ "section-setup": {
+  "ask": [
+   "Hoeveel secties heeft mijn spuit?",
+   "De breedte van elke sectie instellen",
+   "De spuitboom in secties verdelen",
+   "Mijn boom heeft zeven delen van drie meter",
+   "Aantal secties",
+   "De spuit opdelen",
+   "De buitenste delen zijn smaller dan de middelste",
+   "Achtrijige zaaimachine, elke rij apart",
+   "Hoe voeg ik meer secties toe?"
+  ],
+  "answer": "Open links van de kaart {app:Vehicle & Tool}, „{app:Configure Tool…}”, pagina {app:Tool}, daar {app:Sections}. Typ hoeveel het er zijn en de breedte van elk. Samen is dat de werkbreedte."
+ },
+ "one-section": {
+  "ask": [
+   "Eén sectie met de hand uitzetten",
+   "Alleen de linkerkant van de spuitboom dicht",
+   "Secties met de hand",
+   "De laatste doppengroep langs de sloot dicht",
+   "De rechter vleugel uit laten",
+   "Ik wil de delen aan en uit kunnen klikken",
+   "Handbediening voor de boom",
+   "De halve spuit uitzetten",
+   "Eén deel moet dicht blijven"
+  ],
+  "answer": "Tik onderaan de kaart op de knop van de sectie: die wisselt tussen uit, automatisch en aan. „{app:Manual sections}” aan de rechterrand schakelt ze allemaal met de hand."
+ },
+ "area-done": {
+  "ask": [
+   "Hoeveel hectare heb ik gedaan?",
+   "Hoeveel van het veld is er nog over?",
+   "Wanneer ben ik klaar?",
+   "Hoe groot is het oppervlak tot nu toe?",
+   "Hoe groot is het stuk dat nog moet?",
+   "Resterende tijd op dit veld",
+   "Is het de moeite de rest vandaag nog te beginnen?",
+   "Percentage klaar",
+   "Het bewerkte oppervlak tonen"
+  ],
+  "answer": "Tik bovenaan de kaart op de regel met de cijfers: daar staan bewerkt en resterend oppervlak, overlap en resttijd. Voor eerdere dagen is er de pagina {os:m-worklog}."
+ },
+ "hydraulic": {
+  "ask": [
+   "Het werktuig heffen op de kopakker",
+   "Automatische hefbediening",
+   "Het werktuig gaat niet vanzelf omhoog",
+   "De ploeg aan het eind van de rij zelf laten lichten",
+   "Driepuntshef automatisch op en neer",
+   "Weer laten zakken als ik terug indraai",
+   "De hef reageert niet",
+   "Hij moet de cultivator optillen vóór het keren",
+   "De heftijden instellen"
+  ],
+  "answer": "Je hebt de machinemodule nodig en een ingeschakelde kopakker. De hef staat in {app:Vehicle & Tool}, „{app:Configure Tool…}”, pagina {app:Machine}, met de tijden. Dan beweegt het werktuig vanzelf tijdens het rijden: test met niemand in de buurt."
+ },
+ "isobus": {
+  "ask": [
+   "Een ISOBUS-werktuig aansluiten",
+   "Task controller via ISOBUS",
+   "Het werktuig wordt niet gezien op de CAN-bus",
+   "De spuit bedienen via de groene ronde stekker",
+   "De pers heeft ISOBUS, werkt die hier?",
+   "De CAN-adapter aansluiten",
+   "Universele terminal, TC, sectieschakeling via CAN",
+   "De kunstmeststrooier zit erin maar komt niet tevoorschijn",
+   "ISOBUS starten"
+  ],
+  "answer": "Steek de CAN-adapter erin. Open dan links van de kaart {app:Network IO}, {app:ISOBUS}, kies de adapter en druk op start. De pagina {os:m-test} laat zien of de adapter gevonden is en of er iemand antwoordt."
+ },
+ "hard-edge": {
+  "ask": [
+   "Het werktuig zwaait bij het keren over het hek",
+   "Het werktuig binnen het veld houden",
+   "Er ligt een sloot aan de rand",
+   "De spuitboom raakt de bomen bij het omdraaien",
+   "De zaaimachine mag niet over de grens uitsteken",
+   "Er staat een muur, achterkant op afstand houden",
+   "De achterkant zwaait in het gewas van de buurman",
+   "Harde grens",
+   "Niets mag voorbij de rand komen"
+  ],
+  "answer": "Open links van de kaart {app:Field Tools}, „{app:Boundary}”, en markeer de grens als hard: dan blijft het werktuig bij het keren binnen. Met een breed werktuig zijn er dan minder automatische bochten."
+ },
+ "aerial": {
+  "ask": [
+   "Het satellietbeeld tonen",
+   "Er staat geen luchtfoto op de kaart",
+   "Een foto van boven onder het veld",
+   "Ik wil bomen en wegen zien zoals op Google Maps",
+   "Achtergrondfoto",
+   "Bing-plaatjes onder mijn lijnen",
+   "De kaart is alleen een raster, toon echt land",
+   "Beelden aanzetten",
+   "Orthofoto van mijn perceel"
+  ],
+  "answer": "Tik links van de kaart op het schermpictogram, dan op „{app:Screen & Alerts}”, en zet {app:Aerial Imagery} aan. De eerste keer zijn internet en een veld met grens nodig. Daarna blijft het op het apparaat."
+ },
+ "new-field": {
+  "ask": [
+   "Een nieuw veld maken",
+   "Voor het eerst op een veld beginnen",
+   "Hier een veld aanmaken",
+   "Ik heb land gepacht, zet het in het programma",
+   "Een perceel toevoegen",
+   "Dit land staat nog niet in de lijst",
+   "Eerste keer hier, hoe begin ik?",
+   "Dit stuk land een naam geven en starten",
+   "Nog een kavel vastleggen"
+  ],
+  "answer": "Ga op het veld staan. Open links van de kaart „{app:Field Operations}”, dan „{app:New Field}”, en typ een naam. Neem daarna de grens op en maak een lijn."
+ },
+ "open-field": {
+  "ask": [
+   "Een veld openen",
+   "Op een opgeslagen veld gaan werken",
+   "Waar zijn mijn velden?",
+   "Het grote perceel bij de rivier laden",
+   "Een veld uit de lijst kiezen",
+   "Ik ben weer op land dat ik al ingemeten heb",
+   "Een taak beginnen",
+   "De lijst met mijn percelen tonen",
+   "Op welk veld sta ik? Open dat"
+  ],
+  "answer": "Open links van de kaart „{app:Field Operations}”, dan „{app:Fields}”. Tik het veld aan en druk op „{app:Start a job on this field}”: dan wordt je werk bewaard."
+ },
+ "go-on": {
+  "ask": [
+   "Verdergaan waar ik gisteren stopte",
+   "Het laatste werk voortzetten",
+   "Doorgaan op hetzelfde veld",
+   "Oppakken van gisteravond",
+   "Het heeft geregend, nu wil ik de rest afmaken",
+   "Hervatten",
+   "De half afgemaakte klus terughalen",
+   "Hetzelfde werk als voor de middag",
+   "De dekking van gisteren weer laden"
+  ],
+  "answer": "Open links van de kaart „{app:Field Operations}”, dan „{app:Resume Last Job}”. Ouder werk staat onder „{app:Jobs}”: tik het aan en het gaat verder."
+ },
+ "close-field": {
+  "ask": [
+   "Het veld sluiten",
+   "Ik ben klaar met het veld",
+   "Het werk opslaan",
+   "Hier klaar, door naar het volgende",
+   "Dit veld verlaten",
+   "Bewaart hij wat ik gedaan heb?",
+   "De taak beëindigen",
+   "Netjes van het perceel af",
+   "Hoe rond ik het af op het veld?"
+  ],
+  "answer": "Open links van de kaart „{app:Field Operations}” en druk op „{app:Close}”. Het werk wordt tijdens het rijden vanzelf opgeslagen. Vraagt hij naar niet-opgeslagen dekking, kies „{app:Save to Job}”."
+ },
+ "delete-field": {
+  "ask": [
+   "Een veld wissen",
+   "Oude velden weggooien",
+   "Te veel velden in de lijst",
+   "Dat land heb ik niet meer, haal het eruit",
+   "Mijn percelenlijst opruimen",
+   "Het testveld weg",
+   "Een kavel uitvegen",
+   "De velden van vorig seizoen weggooien",
+   "Een veld van de terminal halen"
+  ],
+  "answer": "Vink op de pagina {os:m-fields} de velden aan en druk op „{os:fi-del}”. Sluit het veld eerst als het open is. Onder „{os:fi-kept}” kun je het nog een tijdje terughalen."
+ },
+ "kml": {
+  "ask": [
+   "Een KML-bestand laden",
+   "Een veld maken uit Google Earth",
+   "Veld uit een ISO-XML-bestand",
+   "Ik tekende mijn perceel op de computer, hoe komt het erin?",
+   "Het kantoor gaf me de vorm van het land als bestand",
+   "Uit de perceelsopgave importeren",
+   "Van een KML een veld maken",
+   "ISOXML uit mijn teeltprogramma importeren",
+   "De map TASKDATA"
+  ],
+  "answer": "Kopieer het bestand op een stick en steek die erin. Kies op de pagina {os:m-fields} voor „{os:fi-stick}” en kopieer het. Dan links van de kaart: „{app:Field Operations}”, „{app:From KML}” of „{app:From ISO-XML}”."
+ },
+ "fields-to-stick": {
+  "ask": [
+   "Mijn velden naar een USB-stick kopiëren",
+   "De velden meenemen naar de computer",
+   "Alleen de velden bewaren",
+   "Percelen exporteren",
+   "Ik heb de veldbestanden op de pc nodig",
+   "De velden uit deze tablet halen",
+   "Een paar velden op een stick zetten",
+   "De loonwerker de percelen op stick geven",
+   "De velden wegschrijven"
+  ],
+  "answer": "Steek een stick erin. Vink op de pagina {os:m-fields} de velden aan en druk op „{os:fi-out}”. Wacht tot er staat dat je de stick eruit mag halen."
+ },
+ "send-field": {
+  "ask": [
+   "Een veld naar een andere trekker sturen",
+   "Een veld kopiëren zonder stick",
+   "Een veld van de andere terminal halen",
+   "Dit perceel aan het apparaat van mijn broer geven",
+   "Overzetten tussen twee terminals via WiFi",
+   "De andere chauffeur heeft dit veld ook nodig",
+   "Een perceel van het tweede kastje ontvangen",
+   "Een veld delen met een code",
+   "Het veld overseinen naar de spuittrekker"
+  ],
+  "answer": "Beide moeten op dezelfde WiFi zitten. Open op de ontvanger de pagina {os:m-fields} en druk op „{os:sh-get}”: hij toont een code. Vink op de andere het veld aan, druk op „{os:sh-send}” en typ de code."
+ },
+ "agshare": {
+  "ask": [
+   "Een veld naar AgShare uploaden",
+   "Velden van internet downloaden",
+   "Wat is AgShare?",
+   "Mijn veld in de cloud zetten",
+   "Velden online, waar log ik in?",
+   "De AgShare-sleutel invoeren",
+   "Velden delen met andere boeren op het web",
+   "Een perceel uit de cloud halen",
+   "API-sleutel voor de veldenwebsite"
+  ],
+  "answer": "AgShare is een plek op internet voor velden. In deze versie van het programma staat het uit, dus er zijn geen knoppen voor. Breng velden met een stick of via WiFi over: pagina {os:m-fields}."
+ },
+ "work-log": {
+  "ask": [
+   "Waar zie ik wat ik per dag heb gedaan?",
+   "Uren en hectares van vorige week",
+   "Een Excel-tabel van mijn werk maken",
+   "Wat heb ik dinsdag gedaan?",
+   "Dagboek van mijn klussen",
+   "Ik heb een lijst nodig voor de factuur",
+   "Bewijs voor de controle, wanneer spoot ik welk veld?",
+   "Totaal van de maand",
+   "De uren naar een spreadsheet exporteren"
+  ],
+  "answer": "De pagina {os:m-worklog} toont het per dag: veld, machine, uren en hectares. Het schrijft zichzelf zolang er een taak open is. „{os:wl-save}” maakt een tabel voor Excel."
+ },
+ "auto-copy": {
+  "ask": [
+   "De velden vanzelf kopiëren",
+   "Automatische back-up op een stick",
+   "Een stick erin laten om op te slaan",
+   "Ik vergeet altijd op te slaan, doe jij het maar",
+   "Elk uur op de stick kopiëren",
+   "Het hele seizoen een stick erin laten zitten",
+   "Gepland opslaan van mijn percelen",
+   "Wordt de stick vanzelf beschreven?",
+   "Regelmatige kopieën zonder dat ik iets doe"
+  ],
+  "answer": "Zet op de pagina {os:m-usb} „{os:us-auto}” aan. Een stick die erin blijft, krijgt elk uur een nieuwe kopie. Trek hem er niet uit terwijl het kleine stickje links knippert."
+ },
+ "vehicle-setup": {
+  "ask": [
+   "Een nieuwe trekker instellen",
+   "De wielbasis invoeren",
+   "De maten van mijn trekker",
+   "Ik kocht een grotere trekker, waar vul ik die in?",
+   "Afstand tussen voor- en achteras",
+   "Spoorbreedte van de wielen",
+   "Een voertuig toevoegen",
+   "Knikbesturing of maaidorser, waar kies ik dat?",
+   "De afmetingen van mijn Fendt"
+  ],
+  "answer": "Open links van de kaart {app:Vehicle & Tool}, dan „{app:Configure Vehicle…}”. Typ de wielbasis, de spoorbreedte en waar de antenne zit. Meet het, gok niet: de besturing rekent ermee."
+ },
+ "change-tool": {
+  "ask": [
+   "Overschakelen naar een ander opgeslagen werktuig",
+   "Ik heb een ander werktuig aangekoppeld",
+   "De instellingen van de spuit laden",
+   "Wisselen tussen twee trekkers",
+   "Vandaag spuiten, gisteren gezaaid, profiel omzetten",
+   "De eg uit de lijst kiezen",
+   "De oude zaaimachine zit er weer aan, haal zijn waarden op",
+   "Het profiel van de andere trekker gebruiken",
+   "Laad geselecteerde",
+   "Hij denkt nog dat de maaier eraan hangt"
+  ],
+  "answer": "Open links van de kaart {app:Vehicle & Tool}. Tik in de lijsten de trekker en het werktuig aan die je wilt, en druk op „{app:Load Selected}”."
+ },
+ "tools-to-stick": {
+  "ask": [
+   "De instellingen van mijn werktuigen op een stick zetten",
+   "De trekkerinstellingen meenemen naar een andere terminal",
+   "Voertuigen en werktuigen op een USB-stick",
+   "Mijn machineprofielen exporteren",
+   "Dezelfde zaaimachine op twee trekkers, hoe neem ik de waarden mee?",
+   "De stuurwaarden op een stick zetten",
+   "Een voertuigprofiel importeren",
+   "Mijn werktuigbestand aan een vriend geven",
+   "Profielen van het ene kastje naar het andere dragen"
+  ],
+  "answer": "Steek een stick erin en open „{os:m-usb}”: daar staat „{os:vt-title}”. Heb je de instellingen van een andere trekker geladen, controleer dan de maten en de besturing voor je gaat rijden."
+ },
+ "tool-offset": {
+  "ask": [
+   "Het werktuig zit niet in het midden",
+   "De maaier staat naar rechts verschoven",
+   "Mijn werktuig werkt naar één kant",
+   "De klepelmaaier steekt rechts uit",
+   "Opzij verschoven achter de trekker",
+   "Zijmaaier, hoe vertel ik hem dat?",
+   "De ploeg zit uit het midden",
+   "Een halve meter verder naar links dan de trekker",
+   "Asymmetrisch werktuig"
+  ],
+  "answer": "Open links van de kaart {app:Vehicle & Tool}, „{app:Configure Tool…}”, pagina {app:Tool}, daar {app:Offset}. Typ hoever het midden ervan van het midden van de trekker ligt, en naar welke kant."
+ },
+ "hitch": {
+  "ask": [
+   "De kleur loopt achter of voor het werktuig",
+   "Een getrokken werktuig instellen",
+   "De lengte van de dissel",
+   "De dekking verschijnt te ver vooraan",
+   "Gedragen of getrokken, waar kies ik dat?",
+   "Afstand van de trekhaak tot de tanden",
+   "De kleur blijft achter bij mijn zaaimachine",
+   "Werktuig in de fronthef",
+   "Zaaikar achter de zaaimachine"
+  ],
+  "answer": "In {app:Vehicle & Tool}, „{app:Configure Tool…}” kies je {app:Type}, dan „{app:Hitch}”. Getrokken: typ de lengte van trekpen tot wielen, en bij „{app:Pivot}” van de wielen tot waar het werkt. Gedragen: tot waar het werkt."
+ },
+ "wifi-fails": {
+  "ask": [
+   "De WiFi maakt geen verbinding",
+   "Verkeerd WiFi-wachtwoord",
+   "Mijn netwerk staat niet in de lijst",
+   "Hij zegt steeds dat de sleutel van mijn router fout is",
+   "Hij vindt mijn router niet",
+   "Hij probeert te verbinden en geeft het op",
+   "Het draadloze netwerk valt steeds weg",
+   "Mijn hotspot verschijnt niet",
+   "Verborgen netwerknaam"
+  ],
+  "answer": "Kijk naar het wachtwoord: hoofdletters en kleine letters tellen. Ga dichter bij de router of telefoon staan en druk op „{os:wifi-scan}”. Een netwerk dat zijn naam niet toont, staat onder „{os:wifi-other}”."
+ },
+ "mobile": {
+  "ask": [
+   "Internet met een simkaart",
+   "Het mobiele internet werkt niet",
+   "De pincode van de simkaart invoeren",
+   "Ik heb een datakaart erin, er gebeurt niks",
+   "4G-modem",
+   "LTE-stick in de tablet",
+   "Databundel, waar stel ik de APN in?",
+   "Online via het mobiele netwerk",
+   "Waar moet de sim in?"
+  ],
+  "answer": "Zit er een modem in het apparaat, dan is er de pagina {os:m-mobile}: zet hem aan en typ de pincode van de kaart als hij erom vraagt. Staat de pagina niet in het menu, dan vond het systeem geen modem."
+ },
+ "own-wifi": {
+  "ask": [
+   "De terminal moet zelf WiFi maken",
+   "Een telefoon gebruiken zonder router",
+   "WiFi op het veld voor de tablet",
+   "Zelf de hotspot zijn",
+   "Een toegangspunt maken",
+   "Geen router in de cabine, hoe komt mijn tablet erop?",
+   "De telefoon rechtstreeks op dit kastje laten",
+   "Een draadloos netwerk uitzenden vanaf de terminal",
+   "Accesspoint aan, graag"
+  ],
+  "answer": "Zet op de pagina {os:m-wifi} „{os:hs-title}” aan. De QR-codes daar halen de telefoon erbij. Zolang heeft de machine geen internet via WiFi."
+ },
+ "cable-address": {
+  "ask": [
+   "Welk adres heeft de terminal nodig?",
+   "Het IP-adres instellen",
+   "De modules zitten in een andere reeks",
+   "Wat is 192.168.5?",
+   "Verkeerd subnet",
+   "Ethernet-instellingen",
+   "Het netwerknummer van het kastje goedzetten",
+   "LAN-configuratie voor de printen",
+   "Vast IP voor de kabelpoort"
+  ],
+  "answer": "De modules gebruiken meestal 192.168.5.x, het apparaat dan 192.168.5.10. Druk op de pagina {os:m-wired}, onder {os:cc-title}, op {os:cc-go}: hij zegt of het adres past, en biedt aan het te wijzigen."
+ },
+ "loose-contact": {
+  "ask": [
+   "Een module valt af en toe weg",
+   "Los contact in de kabel",
+   "De verbinding komt en gaat",
+   "Bij een hobbel verdwijnt het stuurkastje",
+   "Aan de stekker wiebelen om de fout te vinden",
+   "Hij verliest de print even en dan is hij terug",
+   "Ergens een slechte stekker",
+   "Kabelbreuk, hoe vind ik die?",
+   "Af en toe een storing in de bedrading"
+  ],
+  "answer": "Open op de pagina {os:m-wired} „{os:cw-title}”. Sta stil, druk op „{os:cw-go}” en beweeg de kabels een voor een: waar het contact wegvalt, wordt de regel rood en klinkt er een toon."
+ },
+ "volume": {
+  "ask": [
+   "Harder zetten",
+   "Er is geen geluid",
+   "Het gepiep is te hard",
+   "Ik hoor het alarm niet boven de motor uit",
+   "Zet die herrie uit",
+   "De speaker is stil",
+   "Stop het piepen",
+   "Het geluid zachter",
+   "Welke waarschuwingen maken lawaai?"
+  ],
+  "answer": "Tik linksonder op de klok: daar zit de schuif voor het volume. De pagina {os:m-test} speelt drie tonen om te proberen. Welke alarmen klinken, kies je onder het schermpictogram links: „{app:Screen & Alerts}”, „{app:Buttons & Sounds}”."
+ },
+ "size": {
+  "ask": [
+   "Alles is te klein",
+   "Grotere letters en knoppen",
+   "De tekst is te groot",
+   "Ik heb mijn bril nodig om dit te lezen",
+   "Mijn vingers zijn te dik voor die pictogrammen",
+   "De tekst vergroten",
+   "De schaal van het beeld",
+   "Het lettertype is piepklein",
+   "De menu's passen niet op het scherm, maak ze kleiner"
+  ],
+  "answer": "Verander op de pagina {os:m-screen} „{os:scale}”. Is het beeld niet goed, wacht dan: zonder antwoord gaat het vanzelf terug."
+ },
+ "rotate": {
+  "ask": [
+   "Het beeld draaien",
+   "Het scherm staat ondersteboven",
+   "De tablet rechtop gebruiken",
+   "Staand in plaats van liggend",
+   "Ik heb de tablet verkeerd om gemonteerd",
+   "Het beeld ligt op zijn kant",
+   "De weergave omklappen",
+   "De stand veranderen",
+   "Alles staat op zijn kop"
+  ],
+  "answer": "Kies op de pagina {os:m-screen} onder „{os:rotate}”. Het scherm wordt even donker. Is het beeld niet goed, wacht dan: het gaat vanzelf terug."
+ },
+ "night": {
+  "ask": [
+   "Donkere kaart 's nachts",
+   "Wisselen tussen dag en nacht",
+   "De kaart verblindt in het donker",
+   "Zwarte achtergrond als de zon onder is",
+   "Laat werken, de witte kaart doet zeer aan mijn ogen",
+   "Donkere modus",
+   "Dagkleuren graag",
+   "Het thema omzetten bij schemer",
+   "Nachtstand"
+  ],
+  "answer": "Tik links van de kaart op het schermpictogram, dan op „{app:Screen & Alerts}”: „{app:Day/Night Theme}” wisselt meteen, „{app:Auto Day/Night}” doet het vanzelf. Voor de helderheid tik je linksonder op de klok."
+ },
+ "clock": {
+  "ask": [
+   "De klok loopt verkeerd",
+   "De tijd instellen",
+   "De datum klopt niet",
+   "Hij loopt een uur voor",
+   "Hoe laat is het op dit ding?",
+   "Zomertijd, hij is niet omgezet",
+   "Hij denkt dat het vorig jaar is",
+   "Uren en minuten aanpassen",
+   "De tijd loopt achter"
+  ],
+  "answer": "Met internet zet hij zichzelf; kijk alleen op de pagina {os:m-region} of de tijdzone klopt. Zonder internet gebruik je daar „{os:ck-title}”. Doe het stilstaand."
+ },
+ "frozen": {
+  "ask": [
+   "Het scherm is vastgelopen",
+   "Het programma hangt",
+   "Ik tik en er gebeurt niks",
+   "Hij zit vast, het beeld beweegt niet",
+   "De app is gecrasht",
+   "Hij reageert niet meer",
+   "Het beeld staat stil terwijl ik rij",
+   "Herstart forceren, hij doet niks",
+   "Helemaal op slot"
+  ],
+  "answer": "Stuur met de hand. Een vastgelopen scherm start na zo'n halve minuut vanzelf opnieuw, met AutoSteer uit. Zo niet, stop, open „{os:m-power}” en druk op „{os:pw-app}”, of houd de aan-uitknop vast tot het apparaat uitgaat."
+ },
+ "power-gone": {
+  "ask": [
+   "Afsluiten als het contact uit is",
+   "De accu is 's morgens leeg",
+   "Vanzelf uitschakelen",
+   "Als ik de sleutel eruit haal moet hij gaan slapen",
+   "Hij blijft de hele nacht aan in de schuur",
+   "Hij trekt 's nachts de trekkeraccu leeg",
+   "Na het parkeren automatisch uit",
+   "Een paar minuten na het stoppen van de motor uit",
+   "Ik vergeet hem uit te zetten"
+  ],
+  "answer": "Een apparaat met accu kan zichzelf een paar minuten na het wegvallen van de stroom afsluiten: pagina {os:m-power}, „{os:po-set}”. Hij telt af op het scherm, en je kunt het stoppen."
+ },
+ "battery": {
+  "ask": [
+   "De accu gezond houden",
+   "Maar tot 80 procent laden",
+   "De accu gaat niet lang mee",
+   "Hij zit altijd aan de stroom, is dat slecht?",
+   "Het laden begrenzen",
+   "De accu is versleten",
+   "Hoe gezond is de accu nog?",
+   "Zonder lader doet hij het maar een half uur",
+   "De accu van de tablet tegen overladen beschermen"
+  ],
+  "answer": "Zet op de pagina {os:m-power} „{os:bc-set}” aan, als je apparaat dat kan. De pagina {os:m-test} laat zien hoe goed de accu nog is."
+ },
+ "touch-test": {
+  "ask": [
+   "Het aanraakscherm reageert op één plek niet",
+   "Het apparaat testen",
+   "Werkt alles op deze tablet?",
+   "Een hoek van het glas is dood",
+   "De hardware controleren",
+   "Net deze tablet gekocht, is die goed?",
+   "Mijn vinger wordt daar onderin niet herkend",
+   "Speaker, knoppen en touch uitproberen",
+   "Diagnose van het apparaat"
+  ],
+  "answer": "De pagina {os:m-test} probeert touch, geluid, knoppen, accu en wat er aangesloten is. Kleur voor het aanraakscherm alles groen met je vinger: wat donker blijft, reageert niet."
+ },
+ "storage-full": {
+  "ask": [
+   "De opslag is vol",
+   "Niet genoeg ruimte",
+   "Ruimte vrijmaken op het apparaat",
+   "Schijf vol",
+   "Geen plek voor nieuwe velden",
+   "Hoeveel gigabyte is er vrij?",
+   "Hij meldt weinig geheugen",
+   "Wat kan ik weggooien voor meer plek?",
+   "De schijf raakt vol"
+  ],
+  "answer": "Kopieer velden die je niet nodig hebt op een stick en wis ze dan op de pagina {os:m-fields}. Hoeveel er vrij is, staat op de pagina {os:m-service}."
+ },
+ "too-hot": {
+  "ask": [
+   "Het apparaat is heel heet",
+   "In de zon wordt hij traag",
+   "De tablet valt uit bij hitte",
+   "Je kunt er een ei op bakken",
+   "Oververhitting",
+   "Hij staat te koken achter de voorruit",
+   "Midden op de dag is hij sloom",
+   "Wat is zijn temperatuur?",
+   "'s Zomers slaat hij vanzelf af in de cabine"
+  ],
+  "answer": "Houd het apparaat uit de zon en de ventilatieopeningen vrij. Is het heet, dan wordt het traag en kan het uitschakelen. De temperatuur staat op de pagina {os:m-service}."
+ },
+ "go-back": {
+  "ask": [
+   "Terug naar de oude versie",
+   "De nieuwe versie is slechter",
+   "De update ongedaan maken",
+   "Sinds de update werkt niks goed",
+   "De vorige beviel me beter",
+   "Downgraden",
+   "De software van vorige week er weer op",
+   "Terugdraaien",
+   "De update heeft het verpest"
+  ],
+  "answer": "Kies op de pagina {os:m-update}, onder „{os:up-back}”, „{os:up-back-app}” of „{os:up-back-system}”. Velden en instellingen blijven. Doe het stilstaand."
+ },
+ "update-stick": {
+  "ask": [
+   "Updaten zonder internet",
+   "De nieuwe versie van een stick installeren",
+   "Updatebestand op USB",
+   "Geen netwerk op mijn erf, hoe upgrade ik?",
+   "Ik heb het bestand thuis op de pc gedownload",
+   "Offline update",
+   "De software op een stick meenemen",
+   "Upgraden met een geheugenstick",
+   "Welk bestand moet op de stick om te updaten?"
+  ],
+  "answer": "Kopieer het gedownloade updatebestand op de computer naar een stick en steek die hier in. Druk op de pagina {os:m-update} op „{os:up-usb}”. Doe het op het erf, niet voor het werk."
+ },
+ "pin": {
+  "ask": [
+   "De instellingen met een pincode op slot",
+   "Ik ben de pincode vergeten",
+   "Niemand anders mag iets veranderen",
+   "Mijn medewerker zit steeds aan de instellingen",
+   "Menu's met wachtwoord beveiligen",
+   "Kinderslot",
+   "Ik weet de code niet meer",
+   "Vreemden buiten de instellingen houden",
+   "Wijzigingen door de chauffeur blokkeren"
+  ],
+  "answer": "Op de pagina {os:m-service} staat „{os:pi-set}”. De instellingen van trekker en besturing zijn daarmee niet op slot. Een vergeten pincode verdwijnt met „{os:in-repair}” van de installatiestick; de velden blijven."
+ },
+ "what-happened": {
+  "ask": [
+   "Wat ging er gisteren mis?",
+   "Waarom is hij herstart?",
+   "Toon de storingen van de laatste dagen",
+   "Lijst met fouten",
+   "Midden in de klus viel hij uit, hoe kan dat?",
+   "Geschiedenis van problemen",
+   "Was de stroom weg?",
+   "De alarmen terugkijken",
+   "Eergisteren lukte er iets niet, vertel"
+  ],
+  "answer": "Op de pagina {os:m-service} toont de lijst „{os:fr-title}” de laatste 14 dagen: stroomuitval, een gestopt programma, GPS, correctie of een module die stil werd."
+ },
+ "fault-data": {
+  "ask": [
+   "Gegevens bewaren voor iemand die helpt",
+   "Er klopt nu iets niet",
+   "Een bestand maken over de storing",
+   "Een logboek naar de ontwikkelaar sturen",
+   "Foutmelding doorgeven",
+   "Hij doet nu net raar, noteer dat",
+   "De monteur wil de logbestanden",
+   "Diagnosegegevens op een stick verzamelen",
+   "Een probleem melden"
+  ],
+  "answer": "Tik linksonder op de klok, dan op „{os:rc-mark}”: dat noteert de tijd. Sla later op de pagina {os:m-service} onder „{os:rc-title}” het bestand op een stick op. Daarin staan de plekken waar je reed."
+ },
+ "map-3d": {
+  "ask": [
+   "De kaart in 3D tonen",
+   "Het veld van bovenaf bekijken",
+   "De kaart kantelen",
+   "Ik wil een vogelperspectief",
+   "Een platte kaart graag",
+   "Perspectief zoals in een autonavigatie",
+   "Verder vooruit kunnen kijken",
+   "2D-weergave",
+   "De horizon staat te laag"
+  ],
+  "answer": "Tik links van de kaart op het schermpictogram, dan op 3D. De pijltjes daar kantelen de kaart meer of minder, 2D brengt het bovenaanzicht terug."
+ },
+ "zoom": {
+  "ask": [
+   "De kaart groter maken",
+   "In- en uitzoomen",
+   "Noord moet boven staan",
+   "Ik zie te weinig van het veld, verder uit",
+   "Dichter op de trekker",
+   "De kaart draait steeds mee, houd hem stil",
+   "Met twee vingers knijpen",
+   "Het hele perceel in één keer tonen",
+   "Noord boven of rijrichting boven"
+  ],
+  "answer": "Plus en min rechtsboven maken de kaart groter en kleiner; twee vingers doen dat ook. Rechtsonder wisselt de middelste knop, met de letter, de weergave: H is de rijrichting boven, N is noord boven."
+ },
+ "units": {
+  "ask": [
+   "Overzetten naar mijlen en acres",
+   "Metrisch of imperiaal",
+   "Meters en hectares tonen",
+   "Hij toont voeten, ik wil centimeters",
+   "Kilometer per uur, geen mph",
+   "Inches",
+   "Wij rekenen hier in acres",
+   "Het maatsysteem veranderen",
+   "Verkeerde eenheid voor de snelheid"
+  ],
+  "answer": "Open het menu linksboven op de kaart, dan „{app:App Settings}”. Kies onder {app:Units} voor „{app:Metric}” of het andere."
+ },
+ "look": {
+  "ask": [
+   "Het ziet er anders uit dan AgOpenGPS",
+   "De indeling van de knoppen veranderen",
+   "Zet de knoppen terug waar ze zaten",
+   "Ik was het oude scherm gewend",
+   "Waar zijn al mijn pictogrammen?",
+   "De klassieke indeling",
+   "Ik vind niks in deze opstelling",
+   "Maak het zoals het Windows-programma",
+   "Overschakelen naar het AgOpenWeb-ontwerp"
+  ],
+  "answer": "Tik links van de kaart op het schermpictogram, dan op „{app:Screen & Alerts}”: onder „{app:Look}” kies je de indeling van AgOpenGPS of die van AgOpenWeb. De knoppen doen in beide hetzelfde."
+ },
+ "first-steps": {
+  "ask": [
+   "Wat doe ik eerst?",
+   "De terminal stap voor stap instellen",
+   "Ik ben hier nieuw mee",
+   "Net uitgepakt, hoe begin ik?",
+   "Handleiding voor beginners",
+   "Nog nooit met GPS-geleiding gewerkt, help me",
+   "Loop de hele installatie met me door",
+   "Waar begin ik met dit kastje?",
+   "Aan de slag"
+  ],
+  "answer": "Open „{os:m-ready}” en druk op „{os:gu-again}”. Dat leidt je door taal, WiFi, kabel en modules, GPS en correctie, en laat zien of alles werkt."
+ },
+ "all-ready": {
+  "ask": [
+   "Is alles klaar om te werken?",
+   "De machine controleren voor ik begin",
+   "Welk lampje moet groen zijn?",
+   "Kan ik vertrekken?",
+   "Snelle controle 's morgens",
+   "Zijn GPS, RTK en printen allemaal goed?",
+   "De status van alles",
+   "Wat ontbreekt er nog voor ik kan gaan?",
+   "Controle vóór de start"
+  ],
+  "answer": "Open „{os:m-ready}”: GPS, correctie, modules, internet en stroom staan op één pagina. Tik op een regel die niet groen is, dan opent de pagina die helpt."
+ },
+ "road": {
+  "ask": [
+   "Wijs me de weg naar het veld",
+   "Navigatie op de weg",
+   "Naar een adres rijden",
+   "Hoe kom ik bij het perceel in het volgende dorp?",
+   "Navi",
+   "Breng me naar huis",
+   "Een route naar de boerderij plannen",
+   "Ik weet niet waar dat land ligt, loods me erheen",
+   "Afslag voor afslag aanwijzingen"
+  ],
+  "answer": "Sluit eerst het veld. Open links van de kaart „{app:Field Operations}”, dan „{app:Road navigation}”: kies een opgeslagen veld, een adres of een punt op de kaart. Snelheid, remmen en verkeer blijven voor jou."
+ },
+ "firmware": {
+  "ask": [
+   "Nieuwe firmware op een module zetten",
+   "De stuurprint bijwerken",
+   "De Teensy flashen",
+   "De print opnieuw programmeren",
+   "De elektronica heeft nieuwere code nodig",
+   "Kan ik hier een hex-bestand uploaden?",
+   "Het AiO-board upgraden",
+   "Software in het stuurkastje laden",
+   "De Arduino branden"
+  ],
+  "answer": "Links van de kaart: {app:Network IO}, „{app:Module configurator}”. „{app:Write over the network}” werkt als de module al zulke firmware heeft; via USB is een Windows-pc nodig. Sta stil, AutoSteer uit, en zet de module intussen nooit uit."
+ },
+ "white-map": {
+  "ask": [
+   "De kaart is wit of leeg",
+   "Ik zie geen kaart",
+   "Het beeld is zwart na het opstarten",
+   "Alleen een lege pagina waar het veld hoort te staan",
+   "De graphics zijn kapot",
+   "Er wordt niks getekend",
+   "Na het booten blijft het zwart",
+   "Het beeld is rommel, strepen en geflikker",
+   "Veilige graphics"
+  ],
+  "answer": "Herstart eerst het apparaat. Mislukken twee starts achter elkaar, dan toont de volgende een menu: kies daar de veilige graphics, trager, maar hij tekent. Blijft alleen de kaart wit, sla „{os:rc-title}” op de pagina {os:m-service} op voor je helper."
+ },
+ "what-can-you": {
+  "ask": [
+   "Wat kun je?",
+   "Wat mag ik je vragen?",
+   "Wie ben je?",
+   "Hallo",
+   "Help me",
+   "Ben je een robot of een mens?",
+   "Waar ben je goed voor?",
+   "Geef een voorbeeldvraag",
+   "Kun je voor me rijden of alleen praten?"
+  ],
+  "answer": "Ik ken deze terminal: sturen, GPS, lijnen, velden, netwerken en instellingen. Ik leg uit en wijs waar je moet tikken. Ik stuur, schakel of verander nooit iets."
+ }
+}

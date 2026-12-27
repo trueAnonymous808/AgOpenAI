@@ -6,7 +6,7 @@ from . import rules, search, texts
 PAGES = {"program", "ready", "wifi", "mobile", "wired", "screen", "region", "fields", "worklog", "usb", "together", "update", "service", "test", "power"}
 TOPICS = ("steering", "gps", "work", "fields", "vehicle", "networks", "machine", "help")
 SURE = 0.45         # one answer is shown at once only when it fits this well ...
-AHEAD = 1.5         # ... and so much better than the next. Otherwise the driver chooses.
+AHEAD = 2.0         # ... and so much better than the next. Otherwise the driver chooses.
 LONGEST = 300       # signs of a question
 
 

@@ -1,0 +1,1724 @@
+{
+ "no-steer": {
+  "ask": [
+   "Prečo to neriadi?",
+   "Autopilot sa nezapne",
+   "Automatické riadenie sa samo vyplo",
+   "Stlačím tlačidlo riadenia a volant nič",
+   "Autosteer nechce zabrať",
+   "Riadenie je mŕtve, volant musím držať sám",
+   "Prečo si to nezoberie volant?",
+   "Samoriadenie stále vypadáva",
+   "Volant si to nechce chytiť"
+  ],
+  "answer": "Pozriem sa, čo stroj práve teraz meria."
+ },
+ "no-gps": {
+  "ask": [
+   "Nie je GPS",
+   "Nevie nájsť polohu",
+   "Kde je signál GPS?",
+   "Vôbec nevie, kde som",
+   "Žiadne satelity",
+   "Prijímač nič nechytá",
+   "Píše bez fixu, traktor nikde",
+   "Stratili sme oblohu, niet signálu",
+   "Je GPS prijímač mŕtvy?"
+  ],
+  "answer": "Skontrolujte, či anténa vidí na oblohu a kábel je zapojený. {os:cc-title} na stránke {os:m-wired} ukáže, ktoré moduly počuť."
+ },
+ "no-ntrip": {
+  "ask": [
+   "Nejde korekcia RTK",
+   "NTRIP sa nepripojí",
+   "Prečo je len float a nie RTK fix?",
+   "Korekčný signál nechodí",
+   "Stále to visí na floate",
+   "Z referenčnej stanice mi nič nepríde",
+   "Nedá sa dostať na caster",
+   "RTK dnes ráno nenaskočí",
+   "NTRIP svieti načerveno, nič nejde"
+  ],
+  "answer": "Korekcia potrebuje internet: najprv sa pozrite na {os:m-ready}. Potom vľavo od mapy otvorte {app:Network IO} a ťuknite na {app:NTRIP}: nadpis tam povie, čo je zle."
+ },
+ "modules": {
+  "ask": [
+   "Modul neodpovedá",
+   "Moduly nesvietia nazeleno",
+   "Modul riadenia nie je pripojený",
+   "Krabička riadenia sa nebaví s tabletom",
+   "Doska v kabíne je mŕtva",
+   "Nevidí elektroniku",
+   "Modul stroja svieti načerveno",
+   "Riadiaca jednotka sa neozýva",
+   "Teensy to nenašlo"
+  ],
+  "answer": "Skontrolujte napájací a sieťový kábel modulu. Na stránke {os:m-wired}, v časti {os:cc-title}, stlačte {os:cc-go}: ukáže, čo je na kábli, a ponúkne opravu zlej adresy."
+ },
+ "old-fields": {
+  "ask": [
+   "Ako nahrať moje staré polia?",
+   "Skopírovať polia z kľúča",
+   "Preniesť polia z AgOpenGPS",
+   "Mám na kľúči vlaňajšie polia, dostaňte ich sem",
+   "Importovať moje predošlé polia",
+   "Prehodiť polia zo starého tabletu do tohto",
+   "Všetky parcely mám na USB, ako ich načítam?",
+   "Prečíta to priečinok Fields z programu pre Windows?",
+   "Nechcem polia merať odznova, už ich mám"
+  ],
+  "answer": "Zapojte kľúč s priečinkom Fields. Na stránke {os:m-fields} zvoľte {os:fi-stick}, označte polia a stlačte {os:fi-in}."
+ },
+ "wifi": {
+  "ask": [
+   "Ako sa pripojiť na WiFi?",
+   "Nejde internet",
+   "Použiť hotspot z mobilu",
+   "Dajte to do našej domácej siete",
+   "Pripojiť k bezdrôtovej sieti",
+   "Ako sa dostanem online?",
+   "Napojiť krabicu na router na družstve",
+   "Kde sa píše heslo k WiFi?",
+   "Zdieľať mu internet z telefónu"
+  ],
+  "answer": "Na stránke {os:m-wifi} ťuknite na svoju sieť a napíšte heslo. Hotspot z telefónu funguje rovnako."
+ },
+ "line": {
+  "ask": [
+   "Ako urobiť líniu AB?",
+   "Nová navádzacia línia",
+   "Nastaviť bod A a bod B",
+   "Potrebujem rovnú líniu na jazdenie",
+   "Založiť novú stopu",
+   "Kde je tlačidlo na A a B?",
+   "Ako začať prvú jazdu rovno?",
+   "Vytvoriť navádzanie pre toto pole",
+   "Nakresli mi čiaru odtiaľto na druhý koniec"
+  ],
+  "answer": "Najprv otvorte pole. Potom dole ťuknite na tlačidlo AB a zvoľte {app:Quick AB Line}: prejdite z A do B, alebo vezmite smer, v ktorom stojíte."
+ },
+ "boundary": {
+  "ask": [
+   "Ako nahrať hranicu poľa?",
+   "Obísť pole dookola po okraji",
+   "Nahrať hranicu zo súboru KML",
+   "Zamerať obrys pozemku",
+   "Vyznačiť medzu parcely",
+   "Zmerať pole objazdom",
+   "Chcem nakresliť obvod",
+   "Ako mu povedať, kde pole končí?",
+   "Zaznamenať vonkajší okraj"
+  ],
+  "answer": "Pri otvorenom poli ťuknite vľavo na {app:Field Tools} a zvoľte {app:Boundary}. Pole môžete objazdiť, nakresliť na mape alebo nahrať súbor KML."
+ },
+ "sections": {
+  "ask": [
+   "Sekcie sa neprepínajú",
+   "Ovládanie sekcií nefunguje",
+   "Strieka dvakrát na tom istom mieste",
+   "Trysky sa nezavrú tam, kde už bolo",
+   "Ramená sú stále otvorené",
+   "Dvojitá dávka na hotovom",
+   "Postrekovač sám nevypína",
+   "Sejačka seje ďalej po zasiatom",
+   "Automatické vypínanie nič nerobí"
+  ],
+  "answer": "Pozrite na pravý okraj mapy: zapnuté musí byť {app:Auto sections}, nie {app:Manual sections}. Počuť musí byť aj modul stroja: pozri {os:m-ready}."
+ },
+ "u-turn": {
+  "ask": [
+   "Ako zapnúť automatické otáčanie?",
+   "Na úvrati sa neotočí",
+   "Nech sa na konci poľa otočí sám",
+   "Aby sa sám stočil na konci riadku",
+   "Zapnúť otáčanie na úvrati",
+   "Nech otočky robí za mňa",
+   "Ide rovno ďalej namiesto otočenia",
+   "Auto otočka zapnúť",
+   "Nech sám nabehne do ďalšej jazdy"
+  ],
+  "answer": "Otočka potrebuje hranicu poľa a vybranú líniu. Potom pri zapnutom autopilotovi ťuknite na {app:U-Turn} na pravom okraji mapy."
+ },
+ "brightness": {
+  "ask": [
+   "Obrazovka je primálo jasná",
+   "Zmeniť jas",
+   "V noci displej svieti priveľmi",
+   "Na slnku na displej skoro nevidím",
+   "Stlmiť podsvietenie",
+   "V kabíne ma to oslepuje, stlm to",
+   "Zosvetliť obrazovku",
+   "Monitor sotva svieti",
+   "Kde je posuvník na svetlo?"
+  ],
+  "answer": "Ťuknite na hodiny vľavo dole: tam je posuvník jasu. Samočinne cez deň a v noci: stránka {os:m-screen}."
+ },
+ "language": {
+  "ask": [
+   "Zmeniť jazyk",
+   "Ako nastaviť iný jazyk?",
+   "Je zlé časové pásmo",
+   "Chcem ponuky po slovensky",
+   "Hovorí na mňa po anglicky, nerozumiem",
+   "Prepnúť do nemčiny",
+   "Nápisy sú v cudzej reči",
+   "Sme v inej krajine, nastaviť pásmo",
+   "Vie to po našom?"
+  ],
+  "answer": "Na stránke {os:m-region} vyberiete jazyk aj časové pásmo. Navádzací program prevezme ten istý jazyk."
+ },
+ "update": {
+  "ask": [
+   "Ako aktualizovať program?",
+   "Je nová verzia?",
+   "Nainštalovať najnovší softvér",
+   "Nie je môj program zastaraný?",
+   "Stiahnuť posledné vydanie",
+   "Povýšiť systém",
+   "Akú mám verziu?",
+   "Sú nejaké novinky na stiahnutie?",
+   "Osviežiť softvér v krabici"
+  ],
+  "answer": "Na stránke {os:m-update} stlačte {os:up-check}. Urobte to večer na dvore, nie pred prácou; predošlá verzia v zariadení ostane."
+ },
+ "shut-down": {
+  "ask": [
+   "Ako to vypnúť?",
+   "Vypnúť tablet",
+   "Reštartovať terminál",
+   "Zhasnúť túto vec",
+   "Ako to večer vypnúť?",
+   "Urobiť reštart",
+   "Môžem len vytiahnuť šnúru?",
+   "Kde je vypínač?",
+   "Na dnes koniec, všetko zavrieť"
+  ],
+  "answer": "Otvorte {os:m-power}, alebo krátko stlačte tlačidlo napájania. Ani náhly výpadok prúdu systému neublíži."
+ },
+ "phone": {
+  "ask": [
+   "Ukázať mapu v mobile",
+   "Sledovať navádzanie na druhom tablete",
+   "Pripojiť telefón k terminálu",
+   "Uvidím túto obrazovku na mobile?",
+   "Zrkadliť displej na iPad",
+   "Kde je QR kód?",
+   "Sledovať traktor z telefónu",
+   "Otvoriť navádzanie v prehliadači iného zariadenia",
+   "Druhý displej pre spolujazdca"
+  ],
+  "answer": "Ťuknite na hodiny vľavo dole, potom {os:ph-title}: QR kódy načítajte foťákom telefónu. Ak tam kód nie je, zapnite {os:share}, ale len na vlastnej WiFi."
+ },
+ "backup": {
+  "ask": [
+   "Ako uložiť všetko na USB kľúč?",
+   "Urobiť zálohu",
+   "Zobrať si nastavenia do nového stroja",
+   "Chcem úplnú kópiu, keby sa to pokazilo",
+   "Uložiť celý systém",
+   "Obnoviť dáta z kľúča",
+   "Keď tablet umrie, sú dáta v bezpečí?",
+   "Nový terminál, ako zobrať všetko so sebou?",
+   "Archivovať všetky nastavenia"
+  ],
+  "answer": "Zapojte kľúč a otvorte {os:m-usb}. Úplná záloha zoberie polia a všetky nastavenia, ale nie heslá k WiFi."
+ },
+ "deleted": {
+  "ask": [
+   "Omylom som vymazal pole",
+   "Obnoviť vymazané pole",
+   "Zmizlo mi pole",
+   "Jaj, vymazal som zlú parcelu",
+   "Vrátiť vymazanie poľa",
+   "Jedno pole v zozname chýba",
+   "Je tu nejaký kôš?",
+   "Vyhodil som pole, dá sa zachrániť?",
+   "Získať späť stratené pole"
+  ],
+  "answer": "Na stránke {os:m-fields} otvorte {os:fi-kept}, vyberte pole a stlačte {os:fi-back}."
+ },
+ "together": {
+  "ask": [
+   "Dva traktory na jednom poli",
+   "Vidieť druhý stroj na mojej mape",
+   "Pracovať spolu so susedovým traktorom",
+   "Syn seje na tom istom poli, ukážte mi, kde je",
+   "Zdieľať obrobenú plochu medzi traktormi",
+   "Viac strojov naraz",
+   "Sme tu dvaja, nech si nelezieme do práce",
+   "Spojiť sa s druhým traktorom",
+   "Vidieť, čo kolega už postriekal"
+  ],
+  "answer": "Oba stroje potrebujú internet. Na stránke {os:m-together} zapnite {os:to-on}; jeden ukáže kód, druhý ho napíše. Stačí to urobiť raz."
+ },
+ "remote": {
+  "ask": [
+   "Môže mi niekto pomôcť na diaľku?",
+   "Vzdialená pomoc",
+   "Nech sa kamarát pozrie na obrazovku",
+   "Môže sa predajca pripojiť a mrknúť na to?",
+   "Nech mi obrazovku z kancelárie niekto prevezme",
+   "Niečo ako TeamViewer",
+   "Potrebujem podporu, pripojte sa k terminálu",
+   "Nech mi to známy opraví cez internet",
+   "Dať odborníkovi prístup k tabletu"
+  ],
+  "answer": "Najprv zastavte stroj. Na stránke {os:m-service} zapnite vzdialenú pomoc: ukáže sa číslo a heslo, povedzte ich tomu, kto vám pomáha."
+ },
+ "tool-width": {
+  "ask": [
+   "Nastaviť pracovný záber",
+   "Ako nastaviť nový stroj?",
+   "Kultivátor má šesť metrov, kde to zadám?",
+   "Pridať náradie",
+   "Kúpil som novú sejačku, povedzte to programu",
+   "Jazdy nesedia, stroj je širší",
+   "Zadať rozmer sejačky",
+   "Dnes mám vzadu iné brány"
+  ],
+  "answer": "Vľavo od mapy ťuknite na {app:Vehicle & Tool}, potom {app:Configure Tool…}. Nastavte tam záber a sekcie. Každé náradie má vlastné hodnoty."
+ },
+ "weaves": {
+  "ask": [
+   "Vlní sa po línii",
+   "Traktor kľučkuje doľava a doprava",
+   "Riadenie je priveľmi nervózne",
+   "Ide cik cak cez celé pole",
+   "Volant sa stále trasie a myká",
+   "Kolíše sa, riadky sú ako vlny",
+   "Preťahuje to sem a tam",
+   "Riadenie je priveľmi agresívne",
+   "Motá sa zo strany na stranu ako opitý"
+  ],
+  "answer": "V okne {app:Auto Steer Configuration} vľavo od mapy, karta {app:Gain / PWM}, po troche znižujte {app:Proportional Gain}. Alebo na karte {app:Smart features} zapnite {app:Automatic tuning}: urobí to pri práci."
+ },
+ "slow-steer": {
+  "ask": [
+   "Na líniu sa vracia priveľmi pomaly",
+   "Riadenie je slabé a neskoré",
+   "Uchádza a skoro neopravuje",
+   "Trvá večnosť, kým sa vráti do stopy",
+   "Riadenie je lenivé",
+   "Reaguje neskoro, keď uhne",
+   "Priveľmi mäkké, chce to viac dôraznosti",
+   "Neťahá späť dosť silno",
+   "Ospalé opravy smeru"
+  ],
+  "answer": "V okne {app:Auto Steer Configuration} vľavo od mapy, karta {app:Gain / PWM}, po troche zvyšujte {app:Proportional Gain}. Alebo na karte {app:Smart features} zapnite {app:Automatic tuning}: urobí to pri práci."
+ },
+ "beside-line": {
+  "ask": [
+   "Jazdí stále vedľa línie",
+   "Drží od línie stálu vzdialenosť",
+   "Ide desať centimetrov bokom",
+   "Chýba stále rovnaký kus",
+   "Ide súbežne, ale nie po línii",
+   "Riadi pokojne, len o dlaň vedľa",
+   "Trvalo desať centimetrov vľavo od stopy",
+   "Nikdy nesadne priamo na líniu",
+   "Stály posun na jednu stranu"
+  ],
+  "answer": "Väčšinou je zlá nula náklonu alebo snímača riadenia. Náklon: {app:Tools}, {app:Roll Correction}. Snímač, s rovnými kolesami: {app:Auto Steer Configuration}, {app:Steering Sensor}, {app:Zero WAS}."
+ },
+ "auto-tune": {
+  "ask": [
+   "Nech si riadenie nastaví sám",
+   "Automatické ladenie riadenia",
+   "Naučí sa riadiť môj traktor?",
+   "Vie si sám upraviť zosilnenie?",
+   "Nerozumiem tým číslam, nech ich nájde sám",
+   "Samoučiace riadenie",
+   "Nájdi najlepšie hodnoty pre môj traktor",
+   "Autotune",
+   "Nech je čím ďalej lepší, ako jazdím"
+  ],
+  "answer": "V okne {app:Auto Steer Configuration} vľavo od mapy otvorte kartu {app:Smart features} a zapnite {app:Automatic tuning}. Učí sa pri práci, po malých krokoch, a čo riadi horšie, vráti späť."
+ },
+ "steer-wizard": {
+  "ask": [
+   "Prvé nastavenie autopilota",
+   "Sprievodca riadením",
+   "Kalibrácia riadenia",
+   "Práve som namontoval sadu, čo teraz?",
+   "Preveďte ma kalibráciou volantu",
+   "Úplne nová inštalácia autopilota",
+   "Spojazdniť riadenie krok za krokom",
+   "Ako ho naučiť plný rejd?",
+   "Úvodné nastavenie riadenia"
+  ],
+  "answer": "Vľavo od mapy otvorte {app:Tools}, potom „{app:Steer Wizard}“. Vedie vás krok za krokom, od rozmerov po snímač riadenia. Robte to na voľnom prázdnom mieste."
+ },
+ "motor-test": {
+  "ask": [
+   "Točí sa motor riadenia?",
+   "Vyskúšať motor volantu",
+   "Pohnúť kolesami z obrazovky",
+   "Žije motor na volante?",
+   "Skúšobne zatočiť doľava a doprava",
+   "Voľné riadenie na skúšku",
+   "Otestovať ventil na mieste",
+   "Motor nepočuť, skontrolujte ho",
+   "Dá sa točiť šípkami?"
+  ],
+  "answer": "V okne {app:Auto Steer Configuration} vľavo otvorte {app:▶ Full} a stlačte {app:Free Drive}: kolesá sa hneď pohnú! Stojte a nikto nesmie byť pri kolesách. Šípky ich natáčajú. Ukončíte ďalším stlačením {app:Free Drive}; zavretie okna to neukončí."
+ },
+ "roll-zero": {
+  "ask": [
+   "Vynulovať náklon",
+   "Myslí, že traktor stojí nakrivo, a stojí rovno",
+   "Na svahu ťahá do strany",
+   "Náklon nezodpovedá",
+   "Na rovnom betóne ukazuje dva stupne",
+   "Vyrovnať IMU",
+   "Skalibrovať sklon",
+   "Na kopci ide nižšie, než má",
+   "Nastaviť snímač náklonu na nulu"
+  ],
+  "answer": "Vľavo od mapy otvorte {app:Tools}, potom {app:Roll Correction}. Na rovine stlačte {app:Zero Roll}. Presnejšie je {app:Zero by turning round}: meriate na tom istom mieste v oboch smeroch."
+ },
+ "sensor-zero": {
+  "ask": [
+   "Vynulovať snímač riadenia",
+   "Kolesá sú rovno, a ukazuje uhol",
+   "WAS je mimo",
+   "Snímač uhla číta zle",
+   "Vycentrovať snímač kolies",
+   "Ukazuje päť stupňov, a idem rovno",
+   "Kalibrácia WAS, stredná poloha",
+   "Potenciometer na náprave sa posunul",
+   "Povedz mu, že toto je rovno"
+  ],
+  "answer": "Choďte rovno a zastavte. V okne {app:Auto Steer Configuration}, karta {app:Steering Sensor}, stlačte {app:Zero WAS}. {app:Smart WAS}, pod {app:▶ Full}, meria nulu pri práci: tam ho spustite a na konci stlačte {app:Apply}."
+ },
+ "steer-method": {
+  "ask": [
+   "Čo je Stanley a Pure Pursuit?",
+   "Ktorý spôsob riadenia zvoliť?",
+   "Čo je MPC?",
+   "Aký je rozdiel medzi Stanley a MPC?",
+   "Ktorý algoritmus je najlepší?",
+   "Vysvetliť hybridnú metódu",
+   "Čo robí Pure Pursuit?",
+   "Zmeniť, ako drží stopu",
+   "Nechať metódu na automate?"
+  ],
+  "answer": "To sú spôsoby, ako držať líniu. {app:Automatic} vyberá sám. Nájdete ich v okne {app:Auto Steer Configuration} vľavo od mapy, karta {app:Smart features}, pod {app:Steering method}. Po zmene choďte najprv pomaly."
+ },
+ "steer-off": {
+  "ask": [
+   "Ako vypnúť autopilota?",
+   "Zastaviť riadenie",
+   "Chcem riadiť rukami",
+   "Pusti volant",
+   "Chcem to prevziať",
+   "Odpojiť automatické riadenie",
+   "Vráť mi vládu nad traktorom",
+   "Ako z autosteeru v núdzi von?",
+   "Uvoľniť riadenie"
+  ],
+  "answer": "Ťuknite na {app:AutoSteer} na pravom okraji mapy, alebo použite spínač pri riadení. S nastaveným snímačom pustí aj pri otočení volantom. Vyskúšajte to pred prvou prácou."
+ },
+ "steer-reverse": {
+  "ask": [
+   "Riadenie pri cúvaní",
+   "Autopilot dozadu",
+   "Pustí, keď cúvam",
+   "Navádzanie na spiatočke",
+   "Držať líniu pri cúvaní",
+   "Vypadne, ako zaradím spiatočku",
+   "Vie riadiť dozadu?",
+   "Cúvam do rohu a prestane riadiť",
+   "Automatika pri cúvaní"
+  ],
+  "answer": "V okne {app:Auto Steer Configuration} vľavo od mapy stlačte {app:▶ Full}, otvorte kartu {app:Algorithm} a zapnite {app:Steer in reverse}. Skúšajte pomaly, na voľnom prázdnom mieste."
+ },
+ "steer-speed": {
+  "ask": [
+   "Od akej rýchlosti to riadi?",
+   "Najvyššia rýchlosť pre autopilota",
+   "Vypne sa, keď idem rýchlejšie",
+   "Plazím sa a nechce zabrať",
+   "Minimálna rýchlosť autopilota",
+   "Pri dvadsiatke vypadne",
+   "Priveľmi pomaly na to, aby riadil",
+   "Zdvihnúť hornú hranicu rýchlosti",
+   "Ako rýchlo môžem ísť s autosteerom?"
+  ],
+  "answer": "V okne {app:Auto Steer Configuration} vľavo od mapy stlačte {app:▶ Full} a otvorte {app:Speed Limits}: je tam najnižšia a najvyššia rýchlosť. Mimo nich pustí. Hornú nenastavujte vyššie, než práca vyžaduje."
+ },
+ "rtk-bridge": {
+  "ask": [
+   "Preklenúť krátky výpadok RTK",
+   "Nech ide ďalej, keď RTK na chvíľu zmizne",
+   "Pri stromoch sa stráca RTK",
+   "Riadiť ďalej popri stromoradí",
+   "Korekcia na pár sekúnd vypadne, nech pokračuje",
+   "Prežiť krátke výpadky signálu",
+   "Pri lese zmizne fix",
+   "Udržať presnosť, keď signál blikne",
+   "Mŕtvy kút pri lesíku, prejde cez to?"
+  ],
+  "answer": "V okne {app:Auto Steer Configuration} vľavo od mapy, karta {app:Smart features}, je {app:RTK bridge}: krátky čas vedie polohu ďalej sám. Ako dlho a ako presne, nastavíte tam. Z výroby je vypnutý."
+ },
+ "pass-gap": {
+  "ask": [
+   "Medzi jazdami ostáva medzera",
+   "Jazdy sa prekrývajú, hoci záber sedí",
+   "Na jednej strane je širšie ako na druhej",
+   "Medzi riadkami ostávajú pásy",
+   "Tam a späť je iný rozostup",
+   "Každý druhý spoj je zlý",
+   "Jazdy na seba nenadväzujú",
+   "Na jednej strane úzko, na druhej široko",
+   "Zmerať spoj susedných jázd"
+  ],
+  "answer": "Pomôže {app:Track gap wizard} v ponuke {app:Tools} vľavo od mapy. Tú istú líniu prejdite s autopilotom tam aj späť a zmerajte, ako ste ďaleko od značky. Potom opraví bočný posun antény."
+ },
+ "implement-line": {
+  "ask": [
+   "Ťahaný stroj reže zákrutu",
+   "Náradie nejde po línii",
+   "Stroj sa zošmykuje zo svahu",
+   "Príves ide po vnútri oblúka",
+   "Traktor ide dobre, ale sejačka za ním uteká",
+   "Na kopci sa sadzač znáša dole",
+   "Držať ťahaný stroj v stope",
+   "Pluh vybočuje z jazdy",
+   "Riadiť podľa náradia, nie podľa traktora"
+  ],
+  "answer": "Pre ťahané náradie: {app:Auto Steer Configuration}, karta {app:Smart features}, zapnite {app:Trailed implement on the line}. Traktor potom ide tak, aby náradie išlo po línii. Nižšie nastavíte, ako veľmi sa na svahu zošmykuje."
+ },
+ "learn-field": {
+  "ask": [
+   "Vždy ujde na tom istom mieste",
+   "Zapamätať si svah na poli",
+   "Nauč sa zlé miesta na poli",
+   "Zase to isté miesto, tam to vždy šmýka",
+   "Už by mal vedieť, kde to ťahá",
+   "Pamätať si mäkké fľaky",
+   "Každým prejazdom po tomto poli lepšie",
+   "Je tam dolík, kde zakaždým uhne",
+   "Nech si pamätá, kde to nevyšlo"
+  ],
+  "answer": "V okne {app:Auto Steer Configuration} vľavo, karta {app:Smart features}, zapnite {app:Learn the field}. Pamätá si, kde traktor zišiel z línie, a nabudúce to včas vyrovná. Učí sa len s RTK."
+ },
+ "grey-buttons": {
+  "ask": [
+   "Tlačidlá sú sivé",
+   "Na mape sa nedá nič stlačiť",
+   "Táto obrazovka len pozerá",
+   "Ponuka je vyblednutá, nedá sa ťuknúť",
+   "Ovládanie má niekto iný",
+   "Chcem ovládať z tohto displeja",
+   "Režim len na prezeranie",
+   "Žiadna ikona nereaguje na dotyk",
+   "Prevziať velenie od druhej obrazovky"
+  ],
+  "answer": "Ovládanie má iná obrazovka: stroju môže veliť len jedna. Ťuknite na prvú značku hore na mape a zvoľte {app:Full access}. Potom na obrazovke, ktorá velí, ťuknite na {app:Allow}."
+ },
+ "fix-kinds": {
+  "ask": [
+   "Čo znamená RTK fix a float?",
+   "Aká presná je poloha?",
+   "Čo znamená single?",
+   "Fix, float, DGPS, čo to všetko je?",
+   "Stačí float na sejbu?",
+   "O koľko centimetrov som mimo?",
+   "Vysvetliť stupne presnosti",
+   "Aký je rozdiel medzi fix a float?",
+   "Akú mám teraz presnosť?"
+  ],
+  "answer": "RTK fix je presný asi na dva centimetre. Float sa ešte ustaľuje: pár decimetrov. Bez korekcie je chyba meter aj viac. Čo máte, ukazuje značka hore na mape."
+ },
+ "ntrip-setup": {
+  "ask": [
+   "Zadať údaje NTRIP",
+   "Nastaviť službu korekcií",
+   "Kam napísať caster a mount point?",
+   "Kúpil som predplatné RTK, kam ho zadám?",
+   "Pridať referenčnú stanicu",
+   "Vytvoriť profil NTRIP",
+   "Ktorý mountpoint je pre mňa?",
+   "Adresa servera a port pre korekcie",
+   "Sused mi dal údaje svojej bázy, kam s nimi?"
+  ],
+  "answer": "Vľavo od mapy otvorte {app:Network IO}, potom {app:NTRIP} a {app:NTRIP Profiles}. Založte nový s adresou, menom a heslom od služby. {app:Find mount points} ukáže, z čoho vybrať."
+ },
+ "ntrip-login": {
+  "ask": [
+   "NTRIP hlási zlé heslo",
+   "Služba korekcií odmieta prihlásenie",
+   "Prihlásenie zamietnuté",
+   "Caster neberie meno ani heslo",
+   "Chyba 401 unauthorized",
+   "Neprijme môj účet RTK",
+   "Neznámy mount point",
+   "Predplatné zaplatené, a nepustí ma",
+   "Skontrolovať prihlásenie ku korekciám"
+  ],
+  "answer": "Meno, heslo alebo mount point nesedí. Opravte to v profile: {app:Network IO} vľavo od mapy, {app:NTRIP}, {app:NTRIP Profiles}. {app:Test Connection} hneď povie, či je to dobre."
+ },
+ "ntrip-second": {
+  "ask": [
+   "Druhá služba korekcií",
+   "Čo keď moja služba NTRIP zlyhá?",
+   "Záloha pre korekcie",
+   "Prepnúť na inú bázu, keď táto spadne",
+   "Záložný caster",
+   "Mám dve predplatné RTK, môžem obe?",
+   "Poskytovateľ mal výpadok, chcem rezervu",
+   "Prejsť na náhradnú bázu",
+   "Keď prvá skape, zobrať druhú"
+  ],
+  "answer": "V profile pod {app:NTRIP Profiles} môžete zadať druhú službu. Prepnúť sa dá ručne, alebo sama, keď prvá zlyhá. Späť sa vráti, až keď chcete vy."
+ },
+ "map-shifted": {
+  "ask": [
+   "Staré línie sú posunuté",
+   "Mapa je o pár centimetrov vedľa",
+   "Hranica nie je, kde bola včera",
+   "Všetko leží o kus ďalej ako vlani",
+   "Včerajšie stopy nesedia s dnešnými",
+   "Pokrytie aj hranica sa mi pohli",
+   "Celé pole uskočilo nabok",
+   "Drift, potrebujem opraviť polohu",
+   "Zrovnať pole so skutočnou medzou"
+  ],
+  "answer": "Vľavo od mapy otvorte {app:Field Tools}, potom {app:Offset Fix}: všetko posúvate po centimetri. Najprv skontrolujte, či máte tú istú službu korekcií ako pri zakladaní poľa."
+ },
+ "wrong-heading": {
+  "ask": [
+   "Traktor na mape pozerá zlým smerom",
+   "Šípka sa pri státí otáča",
+   "Smer je zlý",
+   "Traktorík je otočený dozadu",
+   "Na mape sa točí, keď zastanem",
+   "Myslí si, že cúvam",
+   "Sever je juh, je to hore nohami",
+   "Kompas skáče sem a tam",
+   "Ikona stojí bokom, a idem rovno"
+  ],
+  "answer": "S jednou anténou je smer známy až po pár metroch jazdy. S dvoma skontrolujte posun smeru: {app:Vehicle & Tool} vľavo, {app:Configure Vehicle…}, stránka GPS."
+ },
+ "rtk-off-time": {
+  "ask": [
+   "Po strate RTK sa autopilot vypne",
+   "Ako dlho riadi bez RTK?",
+   "Alarm, keď zmizne RTK",
+   "Po koľkých sekundách bez fixu pustí",
+   "Bez fixu neriadi, dá sa to zmeniť?",
+   "Upozorni ma, keď spadne fix",
+   "Vypnúť autopilota, keď nie je presnosť",
+   "Na floate nech neriadi",
+   "Pípnutie pri strate korekcie"
+  ],
+  "answer": "To sa nastavuje v ponuke {app:Vehicle & Tool} vľavo od mapy, {app:Configure Vehicle…}, stránka GPS: po koľkých sekundách bez RTK sa autopilot vypne a či zaznie alarm."
+ },
+ "simulator": {
+  "ask": [
+   "Vypnúť simulátor",
+   "Traktor jazdí po mape sám",
+   "Precvičiť si to bez traktora",
+   "Hýbe sa, aj keď stojím",
+   "Demo režim",
+   "Sedím v kuchyni a chcem to vyskúšať",
+   "Pohrať sa s programom doma",
+   "Po displeji jazdí falošný traktor",
+   "Zapnúť sim"
+  ],
+  "answer": "Ťuknite na {app:SIM} na lište simulátora: tým sa zapína a vypína. Lištu ukáže a skryje {app:Simulator} v ponuke vľavo hore na mape. Keď beží, mapa neukazuje skutočný traktor."
+ },
+ "satellites": {
+  "ask": [
+   "Koľko je satelitov?",
+   "Kde uvidím údaje GPS?",
+   "Vek korekcie",
+   "Ukáž mi HDOP",
+   "Počet viditeľných družíc",
+   "Aké čerstvé sú korekčné dáta?",
+   "Podrobnosti o príjme",
+   "Kvalita signálu prijímača",
+   "Nadmorská výška a súradnice tu"
+  ],
+  "answer": "Ťuknite na značku GPS hore na mape: tam sú satelity, presnosť a vek korekcie. Vek nad nejakých desať sekúnd znamená, že korekcia nechodí."
+ },
+ "antenna": {
+  "ask": [
+   "Nastaviť polohu antény",
+   "Výška antény",
+   "Presunul som anténu GPS",
+   "Hríb na streche je inde",
+   "Ako vysoko nad zemou je prijímač?",
+   "Anténa nie je v strede kabíny",
+   "Vzdialenosť od antény k zadnej náprave",
+   "Teraz mám čiapku na kapote",
+   "Zadať posun antény"
+  ],
+  "answer": "Vľavo od mapy: {app:Vehicle & Tool}, {app:Configure Vehicle…}, stránka {app:Antenna}. Zmerajte výšku nad zemou, vzdialenosť od zadnej nápravy a od stredu. Zlá výška robí chyby na svahu."
+ },
+ "curve": {
+  "ask": [
+   "Nahrať zakrivenú líniu",
+   "Navádzanie po oblúku",
+   "Ísť po krivke namiesto po priamke",
+   "Pole mám ako banán",
+   "Riadky nie sú rovné, ale krivé",
+   "Ísť popri kľukatom potoku",
+   "Uložiť ohnutú stopu",
+   "Pri ceste je to krivé, chcem to kopírovať",
+   "Ako nahrám oblúk?"
+  ],
+  "answer": "Dole na mape ťuknite na tlačidlo AB a zvoľte {app:Quick AB Line}, tam {app:Curve}. Prejdite oblúk od začiatku do konca a ukončite."
+ },
+ "choose-line": {
+  "ask": [
+   "Vybrať inú líniu",
+   "Znova použiť uloženú líniu",
+   "Ktorá línia AB je aktívna?",
+   "Mám tu tri línie, vezmi druhú",
+   "Zobrať zo zoznamu vlaňajšiu stopu",
+   "Ďalšiu stopu prosím",
+   "Ide po zlej línii",
+   "Kde mám uložené stopy?",
+   "Prepnúť na líniu pre druhý smer"
+  ],
+  "answer": "Dole na mape ťuknite na tlačidlo AB a otvorte zoznam stôp: ťuknite na tú, ktorú chcete. {app:Next track} na pravom okraji prepne na ďalšiu."
+ },
+ "delete-line": {
+  "ask": [
+   "Vymazať líniu AB",
+   "Premenovať navádzaciu líniu",
+   "Odstrániť staré línie",
+   "Priveľa stôp, pár ich vyhodiť",
+   "Pomenovať líniu",
+   "Zahodiť navádzaciu stopu",
+   "Zmazať túto krivku",
+   "Upratať zoznam stôp",
+   "Línia má blbé meno, zmeniť"
+  ],
+  "answer": "Dole na mape ťuknite na tlačidlo AB a otvorte zoznam stôp. Vyberte líniu: tam ju premenujete alebo vymažete. Vymazaná línia sa už nevráti."
+ },
+ "nudge": {
+  "ask": [
+   "Trochu posunúť líniu",
+   "Posunúť líniu AB nabok",
+   "Línia má ísť cez traktor",
+   "Stopu o päť centimetrov doprava",
+   "Línia je kúsok vedľa starých koľají",
+   "Pritiahni líniu ku mne",
+   "Prichytiť k traktoru",
+   "Opraviť stopu šípkami",
+   "Šupnúť ju o dlaň"
+  ],
+  "answer": "Dole na mape ťuknite na tlačidlo AB: tamojšími šípkami líniu posuniete nabok. {app:Snap line to pivot} ju prenesie tam, kde stojí traktor."
+ },
+ "auto-track": {
+  "ask": [
+   "Nech si sám berie najbližšiu líniu",
+   "Automatické prepínanie línií",
+   "Nech nájde líniu, pri ktorej stojím",
+   "Vybrať najbližšiu stopu",
+   "Nechcem líniu zakaždým vyberať",
+   "Skoč na správnu stopu, keď nabehnem",
+   "Auto stopa",
+   "Nech spozná, na ktorom riadku som",
+   "Múdre prepínanie medzi stopami"
+  ],
+  "answer": "Ťuknite na {app:Auto track} na pravom okraji mapy: sám berie najbližšiu líniu. Tlačidlo vidno len pri dvoch a viac líniách, s jednou vybranou a vypnutou funkciou {app:Contour}."
+ },
+ "contour": {
+  "ask": [
+   "Ísť popri už hotovom",
+   "Po stope minulej jazdy",
+   "Navádzanie podľa obrysu",
+   "Bez línie, len vedľa obrobeného",
+   "Kopírovať tvar predošlého kola",
+   "Držať sa oraného okraja",
+   "Jazdiť dookola sám za sebou",
+   "Pole je celé krivé, idem po svojej stope",
+   "Ostať vedľa zasiateho pásu"
+  ],
+  "answer": "Ťuknite na {app:Contour} na pravom okraji mapy. Potom ide popri okraji toho, čo už máte hotové, bez línie AB. Dobré na polia s krivými okrajmi."
+ },
+ "headland": {
+  "ask": [
+   "Urobiť úvrať",
+   "Nastaviť šírku úvrate",
+   "Nechať miesto na otáčanie na koncoch",
+   "Vyznačiť otáčací pás",
+   "Dva zábery postrekovača na každom konci",
+   "Kde vytvorím koncové pásy?",
+   "Chcem obvodový pás 24 metrov",
+   "Úvrať len na krátkych stranách",
+   "Určiť zónu, kde sa otáčam"
+  ],
+  "answer": "Pole musí mať najprv hranicu. Vľavo od mapy otvorte {app:Field Tools}, {app:Field Builder}, stránku {app:Headland}, a pridajte ju: okolo celého poľa alebo len na koncoch."
+ },
+ "headland-sections": {
+  "ask": [
+   "Sekcie vypnuté na úvrati",
+   "Strieka pri otáčaní",
+   "Obrobiť úvrať nakoniec",
+   "Na koncoch ramená zavrieť",
+   "Na otáčacom páse ešte nesiať",
+   "Nechaj zatvorené, kým nevyjdem z úvrate",
+   "V koncovej zóne ostávajú trysky otvorené",
+   "Obvod spravím nakoniec, teraz bez postreku",
+   "Povoliť alebo zakázať sekcie na úvrati"
+  ],
+  "answer": "{app:Section control in headland} dole na mape rozhoduje, či tam sekcie smú pracovať. Samotná úvrať musí byť vytvorená a zapnutá."
+ },
+ "flag": {
+  "ask": [
+   "Označiť kameň na mape",
+   "Postaviť vlajku",
+   "Zapamätať zlé miesto na poli",
+   "Je tu veľký kameň, poznačiť",
+   "Pichni sem špendlík",
+   "Mokré miesto, chcem ho potom nájsť",
+   "Označiť pichliač",
+   "Zapichni zástavku",
+   "Uložiť toto miesto ako bod"
+  ],
+  "answer": "Ťuknite na vlajku dole na mape a zvoľte {app:Place Flag Here}, alebo {app:Place Flag on Map} pre iné miesto. {app:Flag List} ich ukáže všetky a tam ich vymažete."
+ },
+ "tramlines": {
+  "ask": [
+   "Urobiť koľajové riadky",
+   "Nastaviť koľaje pre postrekovač",
+   "Nechať koľaje pri sejbe",
+   "Stopy pre neskoršie postreky",
+   "Zavrieť dva riadky pod kolesá",
+   "Každá štvrtá jazda koľajka",
+   "Kadiaľ pôjdu kolesá postrekovača?",
+   "Naplánovať stopy v pšenici",
+   "Rozostup koľajových riadkov 24 metrov"
+  ],
+  "answer": "Najprv potrebujete líniu. Vľavo od mapy otvorte {app:Field Tools}, {app:Field Builder}, stránku {app:Tram}. Tam nastavíte záber postrekovača a počet jázd."
+ },
+ "no-turn": {
+  "ask": [
+   "Nerobí otočku",
+   "Píše, že na otočenie nie je miesto",
+   "Otočka odmietnutá",
+   "Málo miesta, na konci riadku sa sťažuje",
+   "Prečo sa tu nechce otočiť?",
+   "Šípka otočky je stále červená",
+   "Na tomto konci sa otočka nevykreslí",
+   "V rohu poľa sa neotočí",
+   "Otočiť sa nedá, čo teraz?"
+  ],
+  "answer": "Ďalšia jazda aj otočka potrebujú na tom konci dosť miesta. V ponuke {app:Vehicle & Tool}, {app:Configure Tool…}, stránka {app:U-Turn}: menší polomer alebo menšia vzdialenosť od hranice dajú viac miesta. Kde sa to nezmestí, otočte ručne."
+ },
+ "turn-size": {
+  "ask": [
+   "Širšia otočka",
+   "Nastaviť polomer otáčania",
+   "Otočka je na moje náradie priostrá",
+   "Oje drie o pneumatiku pri otáčaní",
+   "Väčší oblúk na konci riadku",
+   "Zatáča priveľmi prudko",
+   "Ako ďaleko od okraja začne otáčať?",
+   "Môj traktor tak ostro nezatočí",
+   "Miernejšiu slučku prosím"
+  ],
+  "answer": "Vľavo od mapy otvorte {app:Vehicle & Tool}, {app:Configure Tool…}, stránku {app:U-Turn}. Je tam polomer, vzdialenosť od hranice a rovný úsek po otočke."
+ },
+ "skip-rows": {
+  "ask": [
+   "Vynechávať jazdy pri otáčaní",
+   "Nabiehať do každej druhej jazdy",
+   "Jednu jazdu preskočiť",
+   "Vynechaj dva riadky, nech mám miesto na otočenie",
+   "Preskočiť susednú jazdu",
+   "Ob jednu stopu a zvyšok potom",
+   "Počítadlo vynechávok",
+   "Do susednej sa nezmestím, zobrať o jednu ďalej",
+   "Striedavé jazdy"
+  ],
+  "answer": "Pri vybranej línii jedno tlačidlo dole na mape určuje, koľko jázd vynechá. Vedľajšie mení spôsob: obyčajný, striedavý, alebo s vynechaním hotového. Obyčajný sa po vynechané nevráti."
+ },
+ "turn-by-hand": {
+  "ask": [
+   "Otoč teraz doľava",
+   "Otočka na stlačenie tlačidla",
+   "Otočku spustím sám",
+   "Stoč sa tu doprava",
+   "Chcem sám povedať, kedy sa otočí",
+   "Otočiť pred koncom, je tam mokrá diera",
+   "Žltá šípka na otočenie",
+   "Urobiť ručnú otočku",
+   "Otočiť sa hneď"
+  ],
+  "answer": "Pri zapnutom autopilotovi ťuknite na mape na žltú šípku vľavo alebo vpravo: traktor sa otočí hneď, preto sa najprv obzrite. Ak šípky chýbajú, zapnite {app:U-Turn} v ponuke {app:Screen & Alerts}, pod {app:Buttons & Sounds}."
+ },
+ "recorded-path": {
+  "ask": [
+   "Nahrať cestu a prejsť ju znova",
+   "Opakovať tú istú trasu",
+   "Nahrať trasu",
+   "Naučiť ho cestu a nech ju prehrá",
+   "Každý deň tou istou cestou k silu",
+   "Prehratie mojej jazdy",
+   "Uložiť trasu cez sad",
+   "Zapamätaj si túto jazdu",
+   "Choď presne tade, kade predtým"
+  ],
+  "answer": "Pri otvorenom poli: {app:Field Tools}, {app:Recorded Path}, jazdite, kým nahráva, a uložte. Neskôr ju vyberte pod {app:Playback}, spustite a zapnite autopilota. Traktor po nej potom ide sám: strážte cestu."
+ },
+ "obstacle": {
+  "ask": [
+   "Na poli stojí stĺp",
+   "Nakresliť ostrov na poli",
+   "Nepúšťať sekcie okolo rybníčka",
+   "Uprostred je stožiar vedenia",
+   "Na parcele je skupina stromov",
+   "Vyrezať dieru z poľa",
+   "Studňa, ktorú musím obchádzať",
+   "Vnútorná hranica",
+   "Nestriekať cez mokraď uprostred"
+  ],
+  "answer": "Keď má pole hranicu, otvorte vľavo od mapy {app:Field Tools}, potom {app:Boundary}. Prekážku objazdite alebo nakreslite. Vnútri sa sekcie vypnú. Obchádzať ju musíte sami."
+ },
+ "pivot-field": {
+  "ask": [
+   "Navádzanie do kruhu",
+   "Pole s pivotovým zavlažovaním",
+   "Línie okolo stredu kruhu",
+   "Okrúhle pole so zavlažovačom",
+   "Kruhové stopy",
+   "Zavlažujeme pivotom",
+   "Jazdiť dookola okolo jedného bodu",
+   "Kruhy namiesto rovných riadkov",
+   "Zavlažovač robí koľaje, ísť po nich"
+  ],
+  "answer": "Dole na mape ťuknite na tlačidlo AB, potom {app:Quick AB Line}. Pod {app:Water Pivot} prejdite kus kruhu, alebo napíšte polohu stredu."
+ },
+ "easy-drive": {
+  "ask": [
+   "Ísť rovno bez zakladania poľa",
+   "Rýchle navádzanie len na dnes",
+   "Vyraziť hneď, bez ukladania",
+   "Chcem len líniu, nič viac",
+   "Pomáham susedovi, netreba nič ukladať",
+   "Preskočiť nastavovanie a ísť",
+   "Len svetelná lišta na pol hodiny",
+   "Dočasná robota bez mena",
+   "Jednoduchý režim, napísať záber a ísť"
+  ],
+  "answer": "Najprv zavrite otvorené pole. Vľavo od mapy otvorte „{app:Field Operations}“, potom {app:Easy Drive}. Napíšte pracovný záber a choďte. Po zavretí z toho nič neostane."
+ },
+ "line-from-edge": {
+  "ask": [
+   "Línia popri okraji poľa",
+   "Urobiť líniu AB z hranice",
+   "Rovnobežne s najdlhšou stranou",
+   "Riadky popri dlhej medzi",
+   "Použiť medzu ako navádzanie",
+   "Zobrať smer zo strany parcely",
+   "Stopa pri plote, z obrysu",
+   "Navádzacia línia pre každú stranu",
+   "Kopírovať tvar obvodu"
+  ],
+  "answer": "Dole na mape ťuknite na tlačidlo AB, potom {app:Quick AB Line}. Pod {app:From Field Boundary} urobí líniu z najdlhšej strany, zo všetkých strán, alebo krivku popri hranici."
+ },
+ "clear-coverage": {
+  "ask": [
+   "Vymazať vyfarbenú plochu",
+   "Začať pole od začiatku",
+   "Zmazať pokrytie",
+   "Zotrieť zelenú farbu",
+   "Ukazuje všetko hotové, a chcem to znova",
+   "Druhý postrek, mapa musí byť čistá",
+   "Vynulovať obrobenú plochu",
+   "Odstrániť farbu z poľa",
+   "Zabudni, čo som tu najazdil"
+  ],
+  "answer": "Vľavo od mapy otvorte {app:Field Tools}, potom {app:Delete Applied Area}. Nedá sa to vrátiť. Na novú prácu je lepšie založiť novú úlohu: stará potom ostane."
+ },
+ "overlap": {
+  "ask": [
+   "Nastaviť prekrytie",
+   "Jazdy sa majú prekrývať o desať centimetrov",
+   "Nechať medzi jazdami naschvál medzeru",
+   "Chcem, aby sa zábery trochu prekrývali",
+   "Zájsť päť centimetrov do minulej jazdy",
+   "Rezerva, nech nič neostane",
+   "Riadky kúsok tesnejšie",
+   "O koľko prechádzam susedný pás?",
+   "Rozostup užší ako šírka stroja"
+  ],
+  "answer": "Vľavo od mapy otvorte {app:Vehicle & Tool}, {app:Configure Tool…}, stránku {app:Tool}, tam {app:Offset}. Nižšie pri {app:Overlap / gap} napíšete koľko a či ide o prekrytie, alebo medzeru."
+ },
+ "section-timing": {
+  "ask": [
+   "Sekcie spínajú priveľmi neskoro",
+   "Trysky otvára priskoro",
+   "Na úvrati ostáva pás",
+   "Ramená sa zavrú až za hranicou",
+   "Osivo začína meter za čiarou",
+   "Oneskorenie ventilov",
+   "Nastaviť predstih",
+   "Otvorí, až keď som v poraste",
+   "Časy zapnutia a vypnutia sejačky"
+  ],
+  "answer": "Vľavo od mapy otvorte {app:Vehicle & Tool}, {app:Configure Tool…}, stránku {app:Tool}, tam {app:Timing}. Väčší {app:Look ahead on (s)} otvorí skôr, väčší {app:Look ahead off (s)} zavrie skôr."
+ },
+ "section-setup": {
+  "ask": [
+   "Koľko sekcií má môj postrekovač?",
+   "Nastaviť šírku každej sekcie",
+   "Rozdeliť ramená na sekcie",
+   "Ramená majú sedem dielov po troch metroch",
+   "Počet sekcií",
+   "Rozčleniť postrekovač",
+   "Krajné diely sú užšie ako prostredné",
+   "Osemriadková sejačka, každý riadok zvlášť",
+   "Ako pridať ďalšie sekcie?"
+  ],
+  "answer": "Vľavo od mapy otvorte {app:Vehicle & Tool}, {app:Configure Tool…}, stránku {app:Tool}, tam {app:Sections}. Napíšte, koľko ich je a aké sú široké. Spolu je to pracovný záber."
+ },
+ "one-section": {
+  "ask": [
+   "Jednu sekciu vypnúť ručne",
+   "Zavrieť len ľavú stranu ramien",
+   "Sekcie ručne",
+   "Zavri krajné trysky popri priekope",
+   "Pravé krídlo nechať vypnuté",
+   "Chcem diely zapínať a vypínať klikaním",
+   "Ručný režim ramien",
+   "Vypnúť pol postrekovača",
+   "Jeden diel musí ostať zatvorený"
+  ],
+  "answer": "Ťuknite na tlačidlo sekcie v rade dole na mape: prepína medzi vypnuté, automaticky a zapnuté. {app:Manual sections} na pravom okraji prepne všetky ručne."
+ },
+ "area-done": {
+  "ask": [
+   "Koľko hektárov mám hotových?",
+   "Koľko z poľa ostáva?",
+   "Kedy budem hotový?",
+   "Aká je zatiaľ výmera?",
+   "Koľko ešte musím spraviť?",
+   "Koľko času na tomto poli ostáva",
+   "Oplatí sa dnes začínať zvyšok?",
+   "Hotové v percentách",
+   "Ukázať obrobenú plochu"
+  ],
+  "answer": "Ťuknite na riadok s číslami hore na mape: je tam hotová a zostávajúca plocha, prekrytie a zostávajúci čas. Minulé dni sú na stránke {os:m-worklog}."
+ },
+ "hydraulic": {
+  "ask": [
+   "Dvíhať náradie na úvrati",
+   "Automatické dvíhanie hydrauliky",
+   "Náradie sa samo nedvíha",
+   "Nech sám vytiahne pluh na konci riadku",
+   "Trojbodový záves sám hore a dole",
+   "Znova spustiť, keď nabehnem späť",
+   "Dvíhanie nereaguje",
+   "Nech zdvihne kultivátor pred otočkou",
+   "Nastaviť časy dvíhania"
+  ],
+  "answer": "Potrebuje modul stroja a zapnutú úvrať. Dvíhanie s časmi je v ponuke {app:Vehicle & Tool}, {app:Configure Tool…}, stránka {app:Machine}. Náradie sa potom za jazdy hýbe samo: skúšajte, keď nikto nie je nablízku."
+ },
+ "isobus": {
+  "ask": [
+   "Pripojiť náradie ISOBUS",
+   "Task controller cez ISOBUS",
+   "Náradie na zbernici CAN nevidno",
+   "Ovládať postrekovač cez zelenú okrúhlu zásuvku",
+   "Lis má ISOBUS, bude tu fungovať?",
+   "Zapojiť adaptér CAN",
+   "Univerzálny terminál, TC, sekcie cez CAN",
+   "Rozmetadlo je zapojené, a neukáže sa",
+   "Spustiť ISOBUS"
+  ],
+  "answer": "Zapojte adaptér CAN. Potom vľavo od mapy otvorte {app:Network IO}, {app:ISOBUS}, vyberte adaptér a stlačte štart. Stránka {os:m-test} ukáže, či sa adaptér našiel a či niekto odpovedá."
+ },
+ "hard-edge": {
+  "ask": [
+   "Náradie sa pri otočke dostane za plot",
+   "Stroj musí ostať v poli",
+   "Na okraji je priekopa",
+   "Ramená pri otáčaní búchajú do stromov",
+   "Sejačka nesmie prečnievať cez hranicu",
+   "Je tam múr, zadok nech sa drží ďalej",
+   "Zadok zachádza susedovi do porastu",
+   "Pevná hranica",
+   "Nič nesmie presahovať okraj"
+  ],
+  "answer": "Vľavo od mapy otvorte {app:Field Tools}, {app:Boundary}, a označte hranicu ako pevnú: potom stroj pri otočke ostane vnútri. Pri širokom náradí bude automatických otočiek menej."
+ },
+ "aerial": {
+  "ask": [
+   "Zobraziť satelitnú snímku",
+   "Na mape nie je letecká snímka",
+   "Fotka zhora pod poľom",
+   "Chcem vidieť stromy a cesty ako v Google Maps",
+   "Fotka na pozadí",
+   "Obrázky z Bingu pod línie",
+   "Mapa je len mriežka, ukáž skutočnú zem",
+   "Zapnúť snímky",
+   "Ortofoto mojej parcely"
+  ],
+  "answer": "Ťuknite na obrázok obrazovky vľavo od mapy, potom {app:Screen & Alerts}, a zapnite {app:Aerial Imagery}. Prvýkrát treba internet a pole s hranicou. Potom ostane v zariadení."
+ },
+ "new-field": {
+  "ask": [
+   "Založiť nové pole",
+   "Prvýkrát na tomto poli",
+   "Vytvoriť tu pole",
+   "Prenajal som si pôdu, dať ju do programu",
+   "Pridať parcelu",
+   "Táto pôda ešte v zozname nie je",
+   "Som tu prvýkrát, ako začať?",
+   "Pomenovať kus a začať",
+   "Zapísať ďalší pozemok"
+  ],
+  "answer": "Postavte sa na pole. Vľavo od mapy otvorte „{app:Field Operations}“, potom {app:New Field}, a napíšte názov. Potom nahrajte hranicu a urobte líniu."
+ },
+ "open-field": {
+  "ask": [
+   "Otvoriť pole",
+   "Začať prácu na uloženom poli",
+   "Kde mám polia?",
+   "Nahrať veľký kus pri rieke",
+   "Vybrať pole zo zoznamu",
+   "Som späť na pôde, ktorú už mám zameranú",
+   "Začať prácu",
+   "Ukázať zoznam parciel",
+   "Otvoriť pole, na ktorom stojím"
+  ],
+  "answer": "Vľavo od mapy otvorte „{app:Field Operations}“, potom {app:Fields}. Ťuknite na pole a stlačte {app:Start a job on this field}: potom sa ukladá, čo spravíte."
+ },
+ "go-on": {
+  "ask": [
+   "Pokračovať, kde som včera skončil",
+   "Nadviazať na poslednú prácu",
+   "Ďalej na tom istom poli",
+   "Zobrať to od včerajšieho večera",
+   "Pršalo, teraz chcem dorobiť zvyšok",
+   "Pokračovať",
+   "Vrátiť rozrobenú prácu",
+   "Tá istá robota ako pred obedom",
+   "Nahrať včerajšie pokrytie"
+  ],
+  "answer": "Vľavo od mapy otvorte „{app:Field Operations}“, potom {app:Resume Last Job}. Staršia práca je pod {app:Jobs}: ťuknite na ňu a ide sa ďalej."
+ },
+ "close-field": {
+  "ask": [
+   "Zavrieť pole",
+   "S poľom som hotový",
+   "Uložiť prácu",
+   "Tu hotovo, idem na ďalšie",
+   "Odísť z tohto poľa",
+   "Ukladá to, čo som spravil?",
+   "Ukončiť úlohu",
+   "Poriadne opustiť parcelu",
+   "Ako to na poli zakončiť?"
+  ],
+  "answer": "Vľavo od mapy otvorte „{app:Field Operations}“ a stlačte {app:Close}. Práca sa ukladá sama za jazdy. Ak sa pýta na neuložené pokrytie, zvoľte „{app:Save to Job}“."
+ },
+ "delete-field": {
+  "ask": [
+   "Vymazať pole",
+   "Odstrániť staré polia",
+   "Priveľa polí v zozname",
+   "Tú pôdu už neobrábam, vyraď ju",
+   "Upratať zoznam parciel",
+   "Zbaviť sa skúšobného poľa",
+   "Zmazať pozemok",
+   "Vyhodiť polia z minulej sezóny",
+   "Odobrať pole z terminálu"
+  ],
+  "answer": "Na stránke {os:m-fields} označte polia a stlačte {os:fi-del}. Otvorené pole najprv zavrite. Pod {os:fi-kept} ich nejaký čas môžete vrátiť."
+ },
+ "kml": {
+  "ask": [
+   "Nahrať súbor KML",
+   "Urobiť pole z Google Earth",
+   "Pole zo súboru ISO-XML",
+   "Nakreslil som parcelu na počítači, ako ju sem dostať?",
+   "V kancelárii mi dali obrys pozemku ako súbor",
+   "Import z dotačnej mapy",
+   "Spraviť z KML pole",
+   "Nahrať ISOXML z farmárskeho programu",
+   "Priečinok TASKDATA"
+  ],
+  "answer": "Skopírujte súbor na kľúč a zapojte ho. Na stránke {os:m-fields} zvoľte {os:fi-stick} a skopírujte ho. Potom vľavo od mapy: „{app:Field Operations}“, {app:From KML} alebo {app:From ISO-XML}."
+ },
+ "fields-to-stick": {
+  "ask": [
+   "Skopírovať polia na USB kľúč",
+   "Zobrať polia do počítača",
+   "Uložiť len polia",
+   "Export parciel",
+   "Potrebujem súbory polí na PC",
+   "Dostať polia z tohto tabletu",
+   "Dať pár polí na USB",
+   "Odovzdať službám parcely na kľúči",
+   "Vypísať polia von"
+  ],
+  "answer": "Zapojte kľúč. Na stránke {os:m-fields} označte polia a stlačte {os:fi-out}. Počkajte, kým napíše, že môžete kľúč vytiahnuť."
+ },
+ "send-field": {
+  "ask": [
+   "Poslať pole do druhého traktora",
+   "Skopírovať pole bez kľúča",
+   "Zobrať pole z iného terminálu",
+   "Odovzdať parcelu na bratov terminál",
+   "Prenos medzi terminálmi cez WiFi",
+   "Druhý šofér to pole potrebuje tiež",
+   "Prijať parcelu z druhej krabice",
+   "Zdieľať pole kódom",
+   "Hodiť pole do traktora s postrekovačom"
+  ],
+  "answer": "Obe musia byť na tej istej WiFi. Na tom, čo prijíma, otvorte {os:m-fields} a stlačte {os:sh-get}: ukáže kód. Na druhom označte pole, stlačte {os:sh-send} a napíšte kód."
+ },
+ "agshare": {
+  "ask": [
+   "Nahrať pole na AgShare",
+   "Stiahnuť polia z internetu",
+   "Čo je AgShare?",
+   "Dať moje pole do cloudu",
+   "Polia na nete, kde sa prihlásiť?",
+   "Zadať kľúč AgShare",
+   "Zdieľať polia s inými roľníkmi na webe",
+   "Stiahnuť parcelu z cloudu",
+   "API kľúč pre web s poľami"
+  ],
+  "answer": "AgShare je miesto na internete pre polia. V tejto verzii programu je vypnuté, preto naň nie sú tlačidlá. Polia prenesiete USB kľúčom alebo cez WiFi: stránka {os:m-fields}."
+ },
+ "work-log": {
+  "ask": [
+   "Kde uvidím, čo som kedy robil?",
+   "Hodiny a hektáre za minulý týždeň",
+   "Spraviť tabuľku práce do Excelu",
+   "Čo som robil v utorok?",
+   "Denník mojich prác",
+   "Potrebujem súpis k faktúre",
+   "Evidencia pre úrady, kedy som ktoré pole striekal?",
+   "Súčet za mesiac",
+   "Vyviesť hodiny do tabuľky"
+  ],
+  "answer": "Stránka {os:m-worklog} to ukazuje deň po dni: pole, stroj, hodiny a hektáre. Píše sa sama, kým je úloha otvorená. {os:wl-save} spraví tabuľku pre Excel."
+ },
+ "auto-copy": {
+  "ask": [
+   "Nech kopíruje polia sám",
+   "Automatická záloha na kľúč",
+   "Nechať kľúč zastrčený na ukladanie",
+   "Stále zabúdam ukladať, rob to za mňa",
+   "Kópia na kľúč každú hodinu",
+   "Nechať kľúč v zásuvke celú sezónu",
+   "Ukladanie parciel podľa času",
+   "Zapisuje sa kľúč sám?",
+   "Pravidelné kópie bez mojej roboty"
+  ],
+  "answer": "Na stránke {os:m-usb} zapnite {os:us-auto}. Kľúč, ktorý ostane zastrčený, dostane každú hodinu novú kópiu. Nevyťahujte ho, kým vľavo bliká malý kľúč."
+ },
+ "vehicle-setup": {
+  "ask": [
+   "Nastaviť nový traktor",
+   "Zadať rázvor",
+   "Rozmery môjho traktora",
+   "Kúpil som väčší traktor, kam ho zadám?",
+   "Vzdialenosť medzi prednou a zadnou nápravou",
+   "Rozchod kolies",
+   "Pridať vozidlo",
+   "Kĺbový traktor alebo kombajn, kde vybrať?",
+   "Miery môjho Fendta"
+  ],
+  "answer": "Vľavo od mapy otvorte {app:Vehicle & Tool}, potom {app:Configure Vehicle…}. Napíšte rázvor, rozchod a kde je anténa. Odmerajte to, neodhadujte: riadenie od toho závisí."
+ },
+ "change-tool": {
+  "ask": [
+   "Prejsť na iné uložené náradie",
+   "Zapriahol som iné náradie",
+   "Načítať nastavenia postrekovača",
+   "Prepínať medzi dvoma traktormi",
+   "Dnes striekam, včera som sial, vymeniť profil",
+   "Vybrať brány zo zoznamu",
+   "Zapriahol som zas starú sejačku, vyvolaj jej hodnoty",
+   "Použiť profil druhého traktora",
+   "Načítať vybrané",
+   "Stále si myslí, že mám kosačku"
+  ],
+  "answer": "Vľavo od mapy otvorte {app:Vehicle & Tool}. V zoznamoch ťuknite na traktor a náradie, ktoré chcete, a stlačte {app:Load Selected}."
+ },
+ "tools-to-stick": {
+  "ask": [
+   "Skopírovať nastavenia náradia na kľúč",
+   "Preniesť nastavenia traktora do iného terminálu",
+   "Vozidlá a náradie na USB",
+   "Export profilov mojich strojov",
+   "Tá istá sejačka na dvoch traktoroch, ako preniesť hodnoty?",
+   "Dať hodnoty riadenia na kľúč",
+   "Importovať profil vozidla",
+   "Dať kamarátovi súbor s náradím",
+   "Prenášať profily z krabice do krabice"
+  ],
+  "answer": "Zapojte kľúč a otvorte {os:m-usb}: je tam {os:vt-title}. Po nahratí nastavení iného traktora skontrolujte pred jazdou rozmery a riadenie."
+ },
+ "tool-offset": {
+  "ask": [
+   "Náradie nie je v strede",
+   "Kosačka je posunutá doprava",
+   "Stroj pracuje do strany",
+   "Mulčovač vyčnieva vpravo",
+   "Za traktorom ide vyosené",
+   "Bočná kosačka, ako mu to povedať?",
+   "Pluh sedí mimo stredu",
+   "O pol metra viac doľava ako traktor",
+   "Nesúmerné náradie"
+  ],
+  "answer": "Vľavo od mapy otvorte {app:Vehicle & Tool}, {app:Configure Tool…}, stránku {app:Tool}, tam {app:Offset}. Napíšte, ako ďaleko je stred náradia od stredu traktora a na ktorú stranu."
+ },
+ "hitch": {
+  "ask": [
+   "Vyfarbená plocha je za alebo pred strojom",
+   "Nastaviť ťahané náradie",
+   "Dĺžka oja",
+   "Farba sa objavuje priveľmi vpredu",
+   "Nesené alebo ťahané, kde sa to volí?",
+   "Vzdialenosť od závesu k radličkám",
+   "Pokrytie sa za sejačkou oneskoruje",
+   "Náradie v prednom závese",
+   "Zásobník ťahaný za strojom"
+  ],
+  "answer": "V ponuke {app:Vehicle & Tool}, {app:Configure Tool…} zvoľte {app:Type}, potom {app:Hitch}. Ťahané: napíšte dĺžku od čapu po kolesá a pri {app:Pivot} od kolies po miesto práce. Nesené: po miesto práce."
+ },
+ "wifi-fails": {
+  "ask": [
+   "WiFi sa nepripojí",
+   "Zlé heslo k WiFi",
+   "Moja sieť v zozname nie je",
+   "Stále píše, že kľúč k routeru je zlý",
+   "Nevie nájsť môj router",
+   "Skúša sa pripojiť a vzdá to",
+   "Bezdrôt stále padá",
+   "Hotspot z mobilu sa neukáže",
+   "Skrytý názov siete"
+  ],
+  "answer": "Skontrolujte heslo: na malých a veľkých písmenách záleží. Priblížte sa k routeru alebo telefónu a stlačte {os:wifi-scan}. Sieť, ktorá neukazuje meno, je pod {os:wifi-other}."
+ },
+ "mobile": {
+  "ask": [
+   "Internet cez SIM kartu",
+   "Mobilný internet nejde",
+   "Zadať PIN SIM karty",
+   "Vložil som dátovú kartu a nič",
+   "Modem 4G",
+   "LTE modem v tablete",
+   "Dátový paušál, kde nastaviť APN?",
+   "Pripojiť sa cez mobilnú sieť",
+   "Kam patrí SIM?"
+  ],
+  "answer": "S modemom v zariadení je stránka {os:m-mobile}: zapnite ju a napíšte PIN karty, keď sa spýta. Ak stránka v ponuke nie je, systém žiadny modem nenašiel."
+ },
+ "own-wifi": {
+  "ask": [
+   "Nech si terminál spraví vlastnú WiFi",
+   "Telefón bez routera",
+   "WiFi na poli pre tablet",
+   "Buď sám hotspotom",
+   "Vytvoriť prístupový bod",
+   "V kabíne nie je router, ako sa tablet pripojí?",
+   "Nech sa telefón napojí priamo na krabicu",
+   "Vysielať bezdrôtovú sieť z terminálu",
+   "Zapnúť access point"
+  ],
+  "answer": "Na stránke {os:m-wifi} zapnite {os:hs-title}. Tamojšie QR kódy dostanú telefón do siete. Po ten čas zariadenie nemá internet cez WiFi."
+ },
+ "cable-address": {
+  "ask": [
+   "Akú adresu terminál potrebuje?",
+   "Nastaviť IP adresu",
+   "Moduly sú v inom rozsahu",
+   "Čo je 192.168.5?",
+   "Zlá podsieť",
+   "Nastavenia Ethernetu",
+   "Opraviť sieťové číslo krabice",
+   "Nastavenie LAN pre dosky",
+   "Pevná IP na káblovom porte"
+  ],
+  "answer": "Moduly väčšinou používajú 192.168.5.x, zariadenie potom 192.168.5.10. Na stránke {os:m-wired}, v časti {os:cc-title}, stlačte {os:cc-go}: povie, či adresa sedí, a ponúkne zmenu."
+ },
+ "loose-contact": {
+  "ask": [
+   "Modul občas vypadne",
+   "Voľný kontakt v kábli",
+   "Spojenie chvíľu ide a chvíľu nie",
+   "Na hrbole zmizne krabička riadenia",
+   "Krútiť konektorom a nájsť poruchu",
+   "Dosku na sekundu stratí a zas nájde",
+   "Niekde je zlý konektor",
+   "Prerušený drôt, ako ho nájsť?",
+   "Občasná porucha v kabeláži"
+  ],
+  "answer": "Na stránke {os:m-wired} otvorte {os:cw-title}. Stojte, stlačte {os:cw-go} a hýbte postupne káblami: kde sa kontakt stráca, riadok sčervenie a ozve sa tón."
+ },
+ "volume": {
+  "ask": [
+   "Zosilniť zvuk",
+   "Niet žiadneho zvuku",
+   "Pípanie je priveľmi hlasné",
+   "Cez motor nepočujem alarm",
+   "Stlmiť ten rámus",
+   "Reproduktor mlčí",
+   "Prestaň pípať",
+   "Stíšiť",
+   "Ktoré upozornenia robia zvuk?"
+  ],
+  "answer": "Ťuknite na hodiny vľavo dole: tam je posuvník hlasitosti. Stránka {os:m-test} zahrá tri tóny na skúšku. Ktoré alarmy hrajú: obrázok obrazovky vľavo od mapy, {app:Screen & Alerts}, {app:Buttons & Sounds}."
+ },
+ "size": {
+  "ask": [
+   "Všetko je primalé",
+   "Väčšie písmená a tlačidlá",
+   "Písmo je priveľké",
+   "Bez okuliarov to neprečítam",
+   "Na tie ikonky mám hrubé prsty",
+   "Zväčšiť text",
+   "Mierka displeja",
+   "Drobnučké písmo",
+   "Ponuky sa nezmestia na obrazovku, zmenšiť"
+  ],
+  "answer": "Na stránke {os:m-screen} zmeňte {os:scale}. Ak obraz nie je dobrý, počkajte: bez odpovede sa vráti sám."
+ },
+ "rotate": {
+  "ask": [
+   "Otočiť obraz",
+   "Obrazovka je hore nohami",
+   "Tablet na výšku",
+   "Na výšku namiesto na šírku",
+   "Tablet som namontoval naopak",
+   "Obraz leží na boku",
+   "Prevrátiť displej",
+   "Zmeniť orientáciu",
+   "Všetko stojí na hlave"
+  ],
+  "answer": "Na stránke {os:m-screen} vyberte pod {os:rotate}. Obrazovka na chvíľu zhasne. Ak obraz nie je dobrý, počkajte: vráti sa sám."
+ },
+ "night": {
+  "ask": [
+   "Tmavá mapa v noci",
+   "Prepnúť deň a noc",
+   "Mapa potme oslepuje",
+   "Po západe slnka čierne pozadie",
+   "Robím do noci, biela mapa bolí do očí",
+   "Tmavý režim",
+   "Denné farby prosím",
+   "Meniť vzhľad za súmraku",
+   "Nočná téma"
+  ],
+  "answer": "Ťuknite na obrázok obrazovky vľavo od mapy, potom {app:Screen & Alerts}: {app:Day/Night Theme} prepne hneď, {app:Auto Day/Night} to robí samo. Jas: ťuknite na hodiny vľavo dole."
+ },
+ "clock": {
+  "ask": [
+   "Hodiny idú zle",
+   "Nastaviť čas",
+   "Dátum nesedí",
+   "Je o hodinu vpredu",
+   "Koľko je na tejto veci hodín?",
+   "Letný čas sa neprestavil",
+   "Myslí si, že je vlani",
+   "Upraviť hodiny a minúty",
+   "Čas mešká"
+  ],
+  "answer": "S internetom sa nastavia samy; skontrolujte len časové pásmo na stránke {os:m-region}. Bez internetu tam použite {os:ck-title}. Robte to postojačky."
+ },
+ "frozen": {
+  "ask": [
+   "Obrazovka zamrzla",
+   "Program sa zasekol",
+   "Ťukám a nič sa nedeje",
+   "Zaseklo sa to, obraz sa nehýbe",
+   "Aplikácia mi spadla",
+   "Už nereaguje",
+   "Displej stojí, a ja idem",
+   "Vynútiť reštart, neodpovedá",
+   "Úplne to stuhlo"
+  ],
+  "answer": "Riaďte rukami. Zamrznutá obrazovka sa asi po pol minúte sama spustí znova, s vypnutým autopilotom. Ak nie, zastavte, otvorte {os:m-power} a stlačte {os:pw-app}, alebo podržte tlačidlo napájania, kým sa zariadenie nevypne."
+ },
+ "power-gone": {
+  "ask": [
+   "Vypnúť po vypnutí zapaľovania",
+   "Ráno je vybitá batéria",
+   "Nech sa vypne sám",
+   "Po vytiahnutí kľúčika nech ide spať",
+   "Svieti celú noc v garáži",
+   "Cez noc mi vyciciava traktorovú batériu",
+   "Automatické vypnutie po zaparkovaní",
+   "Vypnúť pár minút po zhasnutí motora",
+   "Zabúdam to vypnúť"
+  ],
+  "answer": "Zariadenie s batériou sa môže samo vypnúť pár minút po výpadku napájania: stránka {os:m-power}, {os:po-set}. Na obrazovke odpočítava a môžete to zastaviť."
+ },
+ "battery": {
+  "ask": [
+   "Šetriť batériu",
+   "Nabíjať len do 80 percent",
+   "Batéria dlho nevydrží",
+   "Je stále v nabíjačke, neškodí jej to?",
+   "Obmedziť nabíjanie",
+   "Akumulátor je opotrebovaný",
+   "Ako je na tom článok?",
+   "Bez nabíjačky beží pol hodiny",
+   "Chrániť batériu tabletu pred prebíjaním"
+  ],
+  "answer": "Na stránke {os:m-power} zapnite {os:bc-set}, ak to vaše zariadenie vie. Stránka {os:m-test} ukáže, aká dobrá batéria ešte je."
+ },
+ "touch-test": {
+  "ask": [
+   "Dotyk na jednom mieste nereaguje",
+   "Vyskúšať zariadenie",
+   "Funguje na tomto tablete všetko?",
+   "Jeden roh skla je mŕtvy",
+   "Skontrolovať hardvér",
+   "Práve som ten tablet kúpil, je v poriadku?",
+   "Tam dole prst nespozná",
+   "Vyskúšať reproduktor, tlačidlá a dotyk",
+   "Diagnostika prístroja"
+  ],
+  "answer": "Stránka {os:m-test} skúša dotyk, zvuk, tlačidlá, batériu a čo je zapojené. Dotykovú obrazovku prstom vyfarbite nazeleno: čo ostane tmavé, nereaguje."
+ },
+ "storage-full": {
+  "ask": [
+   "Úložisko je plné",
+   "Nie je dosť miesta",
+   "Uvoľniť miesto v zariadení",
+   "Plný disk",
+   "Na nové polia nie je miesto",
+   "Koľko gigabajtov je voľných?",
+   "Píše málo pamäte",
+   "Čo vyhodiť, aby bolo miesto?",
+   "Dochádza disk"
+  ],
+  "answer": "Polia, ktoré nepotrebujete, skopírujte na kľúč a potom ich vymažte na stránke {os:m-fields}. Koľko je voľného, stojí na stránke {os:m-service}."
+ },
+ "too-hot": {
+  "ask": [
+   "Zariadenie je veľmi horúce",
+   "Na slnku spomaľuje",
+   "Tablet sa v horúčave vypína",
+   "Dá sa na tom smažiť vajíčko",
+   "Prehriatie",
+   "Varí sa za sklom",
+   "Napoludnie sa sotva vlečie",
+   "Akú má teplotu?",
+   "V lete sa v kabíne sám vypne"
+  ],
+  "answer": "Chráňte ho pred slnkom a nechajte voľné vetracie otvory. Keď je horúce, spomalí a môže sa samo vypnúť. Teplota je na stránke {os:m-service}."
+ },
+ "go-back": {
+  "ask": [
+   "Vrátiť starú verziu",
+   "Nová verzia je horšia",
+   "Zrušiť aktualizáciu",
+   "Od aktualizácie nič nefunguje poriadne",
+   "Tá predošlá sa mi páčila viac",
+   "Prejsť na nižšiu verziu",
+   "Nahrať späť program z minulého týždňa",
+   "Vrátiť späť",
+   "Aktualizácia to pokazila"
+  ],
+  "answer": "Na stránke {os:m-update}, pod {os:up-back}, zvoľte {os:up-back-app} alebo {os:up-back-system}. Polia a nastavenia ostanú. Robte to postojačky."
+ },
+ "update-stick": {
+  "ask": [
+   "Aktualizácia bez internetu",
+   "Nainštalovať novú verziu z kľúča",
+   "Aktualizačný súbor na USB",
+   "Na dvore nie je sieť, ako aktualizovať?",
+   "Súbor som stiahol doma na počítači",
+   "Offline aktualizácia",
+   "Priniesť softvér na kľúči",
+   "Nahrať z USB disku",
+   "Ktorý súbor dať na kľúč na aktualizáciu?"
+  ],
+  "answer": "Stiahnutý aktualizačný súbor na počítači skopírujte na kľúč a zapojte ho sem. Na stránke {os:m-update} stlačte {os:up-usb}. Robte to na dvore, nie pred prácou."
+ },
+ "pin": {
+  "ask": [
+   "Zamknúť nastavenia PINom",
+   "Zabudol som PIN",
+   "Nikto iný nemá nič meniť",
+   "Zamestnanec stále vŕta v nastaveniach",
+   "Ponuky na heslo",
+   "Detský zámok",
+   "Nepamätám si kód",
+   "Cudzí nech sa do konfigurácie nedostanú",
+   "Zakázať šoférovi zmeny"
+  ],
+  "answer": "Na stránke {os:m-service} je {os:pi-set}. Nastavenia traktora a riadenia to nezamyká. Zabudnutý PIN odstráni {os:in-repair} z inštalačného kľúča; polia ostanú."
+ },
+ "what-happened": {
+  "ask": [
+   "Čo sa včera pokazilo?",
+   "Prečo sa to reštartovalo?",
+   "Ukázať poruchy za posledné dni",
+   "Zoznam chýb",
+   "Vyplo sa to uprostred roboty, prečo?",
+   "História problémov",
+   "Nevypadol prúd?",
+   "Pozrieť sa späť na alarmy",
+   "Predvčerom niečo zlyhalo, povedz čo"
+  ],
+  "answer": "Na stránke {os:m-service} zoznam {os:fr-title} ukazuje posledných 14 dní: výpadok napájania, zastavený program, GPS, korekciu alebo modul, ktorý stíchol."
+ },
+ "fault-data": {
+  "ask": [
+   "Uložiť dáta pre toho, kto mi pomáha",
+   "Práve teraz niečo nie je v poriadku",
+   "Spraviť súbor o poruche",
+   "Poslať log vývojárovi",
+   "Nahlásiť chybu",
+   "Teraz práve blbne, poznač to",
+   "Mechanik chce súbory s logmi",
+   "Stiahnuť diagnostiku na kľúč",
+   "Ohlásiť problém"
+  ],
+  "answer": "Ťuknite na hodiny vľavo dole, potom {os:rc-mark}: zapíše čas. Neskôr na stránke {os:m-service}, pod {os:rc-title}, uložte súbor na kľúč. Sú v ňom miesta, kade ste jazdili."
+ },
+ "map-3d": {
+  "ask": [
+   "Ukázať mapu v 3D",
+   "Pozrieť sa na pole zhora",
+   "Nakloniť mapu",
+   "Chcem pohľad z vtáčej perspektívy",
+   "Plochú mapu prosím",
+   "Perspektíva ako v autonavigácii",
+   "Vidieť ďalej pred seba",
+   "2D pohľad",
+   "Obzor je priveľmi nízko"
+  ],
+  "answer": "Ťuknite na obrázok obrazovky vľavo od mapy, potom 3D. Tamojšie šípky mapu nakláňajú viac alebo menej, 2D vráti pohľad zhora."
+ },
+ "zoom": {
+  "ask": [
+   "Zväčšiť mapu",
+   "Priblížiť a oddialiť",
+   "Sever má byť hore",
+   "Vidím z poľa málo, oddialiť",
+   "Bližšie k traktoru",
+   "Mapa sa so mnou stále točí, nech stojí",
+   "Roztiahnuť dvoma prstami",
+   "Ukázať celú parcelu naraz",
+   "Hore sever, alebo smer jazdy"
+  ],
+  "answer": "Plus a mínus vpravo hore na mape ju zväčšujú a zmenšujú; dva prsty tiež. Vpravo dole prostredné tlačidlo, to s písmenom, mení pohľad: H je hore smer jazdy, N je hore sever."
+ },
+ "units": {
+  "ask": [
+   "Prepnúť na míle a akre",
+   "Metrické, alebo imperiálne",
+   "Ukazovať metre a hektáre",
+   "Ukazuje stopy, chcem centimetre",
+   "Kilometre za hodinu, nie mph",
+   "Palce",
+   "Tu počítame v akroch",
+   "Zmeniť mernú sústavu",
+   "Zlá jednotka rýchlosti"
+  ],
+  "answer": "Otvorte ponuku vľavo hore na mape, potom „{app:App Settings}“. V časti {app:Units} zvoľte {app:Metric} alebo druhú možnosť."
+ },
+ "look": {
+  "ask": [
+   "Vyzerá to inak ako AgOpenGPS",
+   "Zmeniť rozloženie tlačidiel",
+   "Dajte tlačidlá tam, kde boli",
+   "Bol som zvyknutý na starú obrazovku",
+   "Kam zmizli všetky ikony?",
+   "Klasické rozloženie",
+   "V tomto usporiadaní nič nenájdem",
+   "Nech je to ako v programe pre Windows",
+   "Prepnúť na vzhľad AgOpenWeb"
+  ],
+  "answer": "Ťuknite na obrázok obrazovky vľavo od mapy, potom {app:Screen & Alerts}: pod {app:Look} vyberiete rozloženie AgOpenGPS, alebo AgOpenWeb. Tlačidlá v oboch robia to isté."
+ },
+ "first-steps": {
+  "ask": [
+   "Čo mám urobiť najprv?",
+   "Nastaviť terminál krok za krokom",
+   "Som v tom nový",
+   "Práve vybalené, ako začať?",
+   "Návod pre začiatočníkov",
+   "Nikdy som navádzanie nemal, pomôžte",
+   "Preveďte ma celým nastavením",
+   "Kde s tou krabicou začať?",
+   "Prvé kroky"
+  ],
+  "answer": "Otvorte {os:m-ready} a stlačte {os:gu-again}. Prevedie vás jazykom, WiFi, káblom a modulmi, GPS a korekciou a ukáže, či každá vec funguje."
+ },
+ "all-ready": {
+  "ask": [
+   "Je všetko pripravené na prácu?",
+   "Skontrolovať stroj pred štartom",
+   "Ktoré svetlo musí byť zelené?",
+   "Môžem vyraziť?",
+   "Rýchla ranná kontrola",
+   "Sú GPS, RTK a dosky v poriadku?",
+   "Stav všetkého",
+   "Čo ešte chýba, kým môžem ísť?",
+   "Kontrola pred robotou"
+  ],
+  "answer": "Otvorte {os:m-ready}: GPS, korekcia, moduly, internet a napájanie sú na jednej stránke. Ťuknite na riadok, ktorý nie je zelený, otvorí stránku s pomocou."
+ },
+ "road": {
+  "ask": [
+   "Ukázať cestu na pole",
+   "Navigácia po cestách",
+   "Dôjsť na adresu",
+   "Ako sa dostať na parcelu vo vedľajšej dedine?",
+   "Satelitná navigácia",
+   "Doveď ma domov",
+   "Naplánovať trasu na dvor",
+   "Neviem, kde ten pozemok je, veď ma",
+   "Navigácia odbočka po odbočke"
+  ],
+  "answer": "Najprv zavrite pole. Vľavo od mapy otvorte „{app:Field Operations}“, potom {app:Road navigation}: vyberte uložené pole, adresu alebo bod na mape. Rýchlosť, brzdy a premávka ostávajú na vás."
+ },
+ "firmware": {
+  "ask": [
+   "Nahrať nový firmvér do modulu",
+   "Aktualizovať dosku riadenia",
+   "Flashnúť Teensy",
+   "Preprogramovať dosku",
+   "Elektronika potrebuje novší kód",
+   "Môžem sem nahrať súbor hex?",
+   "Povýšiť dosku AiO",
+   "Nahrať softvér do krabičky riadenia",
+   "Vypáliť Arduino"
+  ],
+  "answer": "Vľavo od mapy: {app:Network IO}, {app:Module configurator}. {app:Write over the network} funguje, keď modul už taký firmvér má; cez USB treba PC s Windows. Stojte, autopilot vypnutý, a modul medzitým nikdy nevypínajte."
+ },
+ "white-map": {
+  "ask": [
+   "Mapa je biela alebo prázdna",
+   "Nevidím žiadnu mapu",
+   "Po štarte je čierny obraz",
+   "Len prázdna stránka, kde má byť pole",
+   "Grafika je rozbitá",
+   "Nič sa nekreslí",
+   "Po zapnutí ostane čierno",
+   "Na obraze nezmysly, pásy a blikanie",
+   "Bezpečná grafika"
+  ],
+  "answer": "Najprv zariadenie reštartujte. Po dvoch nevydarených štartoch ďalší ukáže ponuku: zvoľte tam bezpečnú grafiku, pomalšiu, ale kreslí. Ak ostane biela len mapa, uložte pre pomocníka {os:rc-title} na stránke {os:m-service}."
+ },
+ "what-can-you": {
+  "ask": [
+   "Čo vieš?",
+   "Na čo sa ťa môžem pýtať?",
+   "Kto si?",
+   "Ahoj",
+   "Pomôž mi",
+   "Si robot, alebo človek?",
+   "Na čo si dobrý?",
+   "Daj mi príklad otázky",
+   "Vieš riadiť za mňa, alebo len rozprávaš?"
+  ],
+  "answer": "Poznám tento terminál: riadenie, GPS, línie, polia, siete a nastavenia. Vysvetlím a ukážem, kam ťuknúť. Sám nikdy neriadim, nič nezapínam ani nemením."
+ }
+}

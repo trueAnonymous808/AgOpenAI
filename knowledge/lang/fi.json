@@ -1,0 +1,1724 @@
+{
+ "no-steer": {
+  "ask": [
+   "Miksi se ei ohjaa?",
+   "Automaattiohjaus ei mene päälle",
+   "Automatiikka kytkeytyi itsestään pois",
+   "Painan ohjausnappia, mutta ratti ei liiku",
+   "Autopilotti ei ota kiinni",
+   "Autosteer on ihan kuollut, pitää itse pitää ratista",
+   "Miksei se ota rattia haltuun?",
+   "Itseohjaus putoaa koko ajan pois",
+   "Se ei suostu tarttumaan rattiin"
+  ],
+  "answer": "Katson, mitä kone mittaa nyt."
+ },
+ "no-gps": {
+  "ask": [
+   "GPS puuttuu",
+   "Se ei löydä sijaintia",
+   "Missä GPS-signaali on?",
+   "Sillä ei ole aavistustakaan, missä olen",
+   "Ei yhtään satelliittia",
+   "Vastaanotin ei saa mitään",
+   "Lukee no fix, traktoria ei ole missään",
+   "Taivas hukassa, ei signaalia",
+   "Onko GPS-vastaanotin rikki?"
+  ],
+  "answer": "Katso, että antenni näkee taivaan ja sen johto on kiinni. Sivulla ”{os:m-wired}” kohta ”{os:cc-title}” näyttää, mitkä moduulit kuuluvat."
+ },
+ "no-ntrip": {
+  "ask": [
+   "RTK-korjaus puuttuu",
+   "NTRIP ei yhdistä",
+   "Miksi vain float eikä RTK fix?",
+   "Korjaussignaali ei tule perille",
+   "Pysyy ikuisesti floatilla",
+   "Tukiasemalta ei tule korjauksia",
+   "Casteriin ei saa yhteyttä",
+   "RTK ei nouse tänä aamuna",
+   "NTRIP on punaisella, mitään ei tule"
+  ],
+  "answer": "Korjaus vaatii netin: katso ensin ”{os:m-ready}”. Avaa sitten kartan vasemmalta ”{app:Network IO}” ja kosketa {app:NTRIP}: siellä otsikko kertoo, mikä on vialla."
+ },
+ "modules": {
+  "ask": [
+   "Moduuli ei vastaa",
+   "Moduulit eivät ole vihreällä",
+   "Ohjausmoduuli ei ole yhteydessä",
+   "Ohjausboksi ei juttele tabletin kanssa",
+   "Hytin piirilevy on kuollut",
+   "Se ei näe elektroniikkaa",
+   "Konelevy näkyy punaisena",
+   "Ohjainyksiköltä ei tule vastausta",
+   "Teensyä ei löydy"
+  ],
+  "answer": "Katso moduulin virta- ja verkkokaapeli. Sivulla ”{os:m-wired}” kohdassa ”{os:cc-title}” paina ”{os:cc-go}”: se näyttää, keitä kaapelissa on, ja tarjoutuu korjaamaan väärän osoitteen."
+ },
+ "old-fields": {
+  "ask": [
+   "Miten saan vanhat pellot sisään?",
+   "Kopioi pellot USB-tikulta",
+   "Tuo peltoni AgOpenGPS:stä",
+   "Viime vuoden pellot ovat muistitikulla, hae ne",
+   "Tuo aiemmat pellot",
+   "Siirrä pellot vanhasta tabletista tähän",
+   "Kaikki lohkoni ovat tikulla, miten luen ne sisään?",
+   "Osaako se lukea Windows-ohjelman Fields-kansion?",
+   "En halua mitata joka peltoa uudestaan, minulla on ne jo"
+  ],
+  "answer": "Laita kiinni tikku, jolla on Fields-kansio. Sivulla ”{os:m-fields}” valitse ”{os:fi-stick}”, merkitse pellot ja paina ”{os:fi-in}”."
+ },
+ "wifi": {
+  "ask": [
+   "Miten yhdistän WiFiin?",
+   "Nettiä ei ole",
+   "Käytä puhelimen nettijakoa",
+   "Laita tämä vehje kotiverkkoon",
+   "Liity langattomaan verkkoon",
+   "Miten pääsen nettiin?",
+   "Kytke boksi tilan reitittimeen",
+   "Mihin WiFi-salasana kirjoitetaan?",
+   "Jaa netti kännykästä tähän"
+  ],
+  "answer": "Sivulla ”{os:m-wifi}” kosketa omaa verkkoasi ja kirjoita sen salasana. Puhelimen nettijako toimii samalla tavalla."
+ },
+ "line": {
+  "ask": [
+   "Miten teen AB-linjan?",
+   "Uusi ajolinja",
+   "Aseta piste A ja piste B",
+   "Tarvitsen suoran linjan, jota ajaa",
+   "Tee tuore ura",
+   "Missä on A- ja B-nappi?",
+   "Miten saan ensimmäisen vedon suoraan?",
+   "Luo opastus tälle pellolle",
+   "Vedä minulle viiva tästä toiseen päähän"
+  ],
+  "answer": "Avaa ensin pelto. Kosketa sitten alhaalla AB-nappia ja valitse ”{app:Quick AB Line}”: aja A:sta B:hen tai ota suunta, johon nyt seisot."
+ },
+ "boundary": {
+  "ask": [
+   "Miten tallennan pellon rajan?",
+   "Aja pellon reunaa ympäri",
+   "Lataa raja KML-tiedostosta",
+   "Mittaa maani ääriviivat",
+   "Merkitse lohkon reunat",
+   "Mittaa pelto ajamalla se ympäri",
+   "Haluan piirtää rajan itse",
+   "Miten kerron, mihin peltoni loppuu?",
+   "Tallenna ulkoreuna"
+  ],
+  "answer": "Kun pelto on auki, kosketa vasemmalla ”{app:Field Tools}” ja valitse ”{app:Boundary}”. Voit ajaa ympäri, piirtää kartalle tai tuoda KML-tiedoston."
+ },
+ "sections": {
+  "ask": [
+   "Lohkot eivät kytkeydy",
+   "Lohko-ohjaus ei toimi",
+   "Ruiskuttaa samaan kohtaan kahdesti",
+   "Suuttimet eivät sulkeudu, missä olen jo käynyt",
+   "Puomi on koko ajan auki",
+   "Tupla-annos jo tehdylle maalle",
+   "Ruisku ei katkaise itsestään",
+   "Kylvökone kylvää tehdyn päälle",
+   "Automaattinen sulku ei tee mitään"
+  ],
+  "answer": "Katso kartan oikeaa reunaa: päällä pitää olla ”{app:Auto sections}” eikä ”{app:Manual sections}”. Myös konemoduulin pitää kuulua: katso ”{os:m-ready}”."
+ },
+ "u-turn": {
+  "ask": [
+   "Miten automaattinen U-käännös päälle?",
+   "Se ei käänny päisteessä",
+   "Käänny itse ympäri pellon päässä",
+   "Haluan, että se pyörähtää vaon päässä itse",
+   "Ota päistekäännökset käyttöön",
+   "Anna sen hoitaa kääntäminen",
+   "Traktori ajaa suoraan eikä käänny takaisin",
+   "Autokäännös päälle",
+   "Saa se tulemaan itse seuraavalle vedolle"
+  ],
+  "answer": "Käännös tarvitsee pellon rajan ja valitun linjan. Kosketa sitten kartan oikeassa reunassa ”{app:U-Turn}”, kun automaattiohjaus on päällä."
+ },
+ "brightness": {
+  "ask": [
+   "Näyttö on liian tumma",
+   "Muuta kirkkautta",
+   "Yöllä näyttö on liian kirkas",
+   "Auringossa näytöstä ei näe juuri mitään",
+   "Taustavaloa pienemmälle",
+   "Häikäisee hytissä, himmennä",
+   "Tee näytöstä vaaleampi",
+   "Monitori on tosi himmeä",
+   "Missä valon liukusäädin on?"
+  ],
+  "answer": "Kosketa kelloa vasemmassa alakulmassa: siellä on kirkkauden säädin. Jos haluat sen vaihtuvan itse päivällä ja yöllä: sivu ”{os:m-screen}”."
+ },
+ "language": {
+  "ask": [
+   "Vaihda kieli",
+   "Miten valitsen toisen kielen?",
+   "Aikavyöhyke on väärä",
+   "Haluan valikot suomeksi",
+   "Se puhuu englantia, en ymmärrä",
+   "Vaihda saksaksi",
+   "Tekstit ovat vieraalla kielellä",
+   "Olemme toisessa maassa, aseta aikavyöhyke",
+   "Osaako se puhua minun kieltäni?"
+  ],
+  "answer": "Sivulla ”{os:m-region}” valitset kielen ja aikavyöhykkeen. Ajo-opastusohjelma ottaa saman kielen."
+ },
+ "update": {
+  "ask": [
+   "Miten päivitän ohjelman?",
+   "Onko uutta versiota?",
+   "Asenna uusin ohjelmisto",
+   "Onko ohjelmani vanhentunut?",
+   "Hae viimeisin julkaisu",
+   "Päivitä järjestelmä",
+   "Mikä versio minulla pyörii?",
+   "Onko uusia parannuksia ladattavaksi?",
+   "Saata boksi ajan tasalle"
+  ],
+  "answer": "Sivulla ”{os:m-update}” paina ”{os:up-check}”. Tee se illalla pihassa, ei juuri ennen töitä; edellinen versio jää koneelle."
+ },
+ "shut-down": {
+  "ask": [
+   "Miten sammutan laitteen?",
+   "Sammuta tabletti",
+   "Käynnistä pääte uudelleen",
+   "Tämä vehje pois päältä",
+   "Miten ajan sen alas illalla?",
+   "Uudelleenkäynnistys",
+   "Voinko vain vetää töpselin irti?",
+   "Missä virtanappi on?",
+   "Päivä pulkassa, kaikki kiinni"
+  ],
+  "answer": "Avaa ”{os:m-power}” tai paina hetki laitteen virtanappia. Äkillinen virtakatkokaan ei vahingoita järjestelmää."
+ },
+ "phone": {
+  "ask": [
+   "Näytä kartta puhelimessa",
+   "Seuraa opastusta toisella tabletilla",
+   "Yhdistä puhelin päätteeseen",
+   "Näkyykö tämä ruutu kännykässä?",
+   "Peilaa näyttö iPadiin",
+   "Missä QR-koodi on?",
+   "Seuraa traktoria älypuhelimella",
+   "Avaa opastus toisen laitteen selaimessa",
+   "Toinen näyttö kyytiläiselle"
+  ],
+  "answer": "Kosketa kelloa vasemmalla alhaalla ja sitten ”{os:ph-title}”: lue QR-koodit puhelimen kameralla. Jos koodia ei ole, kytke siellä ”{os:share}”, mutta vain omassa WiFissä."
+ },
+ "backup": {
+  "ask": [
+   "Miten tallennan kaiken USB-tikulle?",
+   "Tee varmuuskopio",
+   "Vie asetukseni uuteen koneeseen",
+   "Haluan täyden kopion kaikesta rikkoutumisen varalta",
+   "Tallenna koko järjestelmä",
+   "Palauta tietoni tikulta",
+   "Jos tabletti hajoaa, ovatko tiedot turvassa?",
+   "Vaihdan uuteen päätteeseen, miten saan kaiken mukaan?",
+   "Arkistoi kaikki asetukset"
+  ],
+  "answer": "Laita tikku kiinni ja avaa ”{os:m-usb}”. Täysi varmuuskopio ottaa mukaan pellot ja kaikki asetukset, mutta ei WiFi-salasanoja."
+ },
+ "deleted": {
+  "ask": [
+   "Poistin pellon vahingossa",
+   "Hae poistettu pelto takaisin",
+   "Peltoni on kadonnut",
+   "Voi ei, pyyhin väärän lohkon",
+   "Peru pellon poisto",
+   "Yksi pelto puuttuu listalta",
+   "Onko roskakoria?",
+   "Heitin pellon pois, voiko sen pelastaa?",
+   "Palauta hukkunut pelto"
+  ],
+  "answer": "Sivulla ”{os:m-fields}” avaa ”{os:fi-kept}”, valitse pelto ja paina ”{os:fi-back}”."
+ },
+ "together": {
+  "ask": [
+   "Kaksi traktoria samalla pellolla",
+   "Näytä toinen kone kartallani",
+   "Teen töitä yhdessä naapurin traktorin kanssa",
+   "Poika kylvää samalla pellolla, näytä missä hän on",
+   "Jaa käsitelty alue traktorien kesken",
+   "Monta konetta yhtä aikaa töissä",
+   "Meitä on kaksi kuljettajaa, ettei ajeta päällekkäin",
+   "Linkitä toiseen traktoriin",
+   "Näytä, mitä kaveri on jo ruiskuttanut"
+  ],
+  "answer": "Molemmat koneet tarvitsevat netin. Sivulla ”{os:m-together}” kytke ”{os:to-on}”; toinen näyttää koodin ja toinen kirjoittaa sen. Se tarvitaan vain kerran."
+ },
+ "remote": {
+  "ask": [
+   "Voiko joku auttaa minua etänä?",
+   "Etätuki",
+   "Anna kaverin katsoa näyttöäni",
+   "Voiko myyjä kirjautua ja vilkaista?",
+   "Joku voisi ottaa näyttöni haltuun toimistolta",
+   "Jotain kuten TeamViewer",
+   "Tarvitsen tukea, ota yhteys päätteeseeni",
+   "Kaveri korjatkoon sen netin yli",
+   "Anna asiantuntijalle pääsy tablettiin"
+  ],
+  "answer": "Pysäytä ensin kone. Sivulla ”{os:m-service}” kytke etätuki päälle: näkyviin tulee numero ja salasana, kerro ne auttajalle."
+ },
+ "tool-width": {
+  "ask": [
+   "Aseta työleveys",
+   "Miten säädän uuden työkoneen?",
+   "Äkeeni on kuusi metriä leveä, mihin sen laitan?",
+   "Lisää työkone",
+   "Ostin uuden kylvökoneen, kerro ohjelmalle",
+   "Ajovälit ovat väärät, kone on sitä leveämpi",
+   "Syötä kylvökoneen mitta",
+   "Tänään perässä on eri äes"
+  ],
+  "answer": "Kosketa kartan vasemmalla ”{app:Vehicle & Tool}” ja sitten ”{app:Configure Tool…}”. Aseta siellä leveys ja lohkot. Jokainen työkone pitää omat arvonsa."
+ },
+ "weaves": {
+  "ask": [
+   "Se mutkittelee linjalla",
+   "Traktori kiemurtelee puolelta toiselle",
+   "Automaattiohjaus on liian hermostunut",
+   "Ajaa siksakkia koko pellon mitan",
+   "Ratti tärisee ja nykii koko ajan",
+   "Huojuu, vaot näyttävät aalloilta",
+   "Korjaa liikaa, edestakaisin",
+   "Ohjaus on liian aggressiivinen",
+   "Heiluu laidasta laitaan kuin humalainen"
+  ],
+  "answer": "Avaa vasemmalta ”{app:Auto Steer Configuration}”, välilehti ”{app:Gain / PWM}”, ja pienennä ”{app:Proportional Gain}” -arvoa vähän kerrallaan. Tai kytke välilehdellä ”{app:Smart features}” päälle ”{app:Automatic tuning}”: se tekee sen työn aikana."
+ },
+ "slow-steer": {
+  "ask": [
+   "Palaa linjalle liian hitaasti",
+   "Ohjaus on heikko ja myöhässä",
+   "Karkaa sivuun eikä juuri korjaa",
+   "Kestää ikuisuuden päästä takaisin uralle",
+   "Ohjaus on laiska",
+   "Reagoi liian myöhään, kun eksyy",
+   "Liian pehmeä, tarvitsee lisää puhtia",
+   "Ei vedä takaisin tarpeeksi kovaa",
+   "Vetelä korjaus"
+  ],
+  "answer": "Avaa vasemmalta ”{app:Auto Steer Configuration}”, välilehti ”{app:Gain / PWM}”, ja suurenna ”{app:Proportional Gain}” -arvoa vähän kerrallaan. Tai kytke välilehdellä ”{app:Smart features}” päälle ”{app:Automatic tuning}”: se tekee sen työn aikana."
+ },
+ "beside-line": {
+  "ask": [
+   "Ajaa aina linjan vierestä",
+   "Pitää koko ajan saman etäisyyden linjaan",
+   "Kulkee kymmenen senttiä sivussa",
+   "On aina yhtä paljon pielessä",
+   "Ajaa linjan suuntaisesti muttei sen päällä",
+   "Ohjaa tasaisesti, vain kämmenen verran sivussa",
+   "Pysyvästi kymmenen senttiä uran vasemmalla",
+   "Ei koskaan istu kunnolla linjalla",
+   "Ohjatessa jatkuva siirtymä yhteen suuntaan"
+  ],
+  "answer": "Yleensä kallistuksen tai ohjausanturin nolla on väärä. Kallistus: ”{app:Tools}”, ”{app:Roll Correction}”. Anturi, pyörät suorassa: ”{app:Auto Steer Configuration}”, ”{app:Steering Sensor}”, ”{app:Zero WAS}”."
+ },
+ "auto-tune": {
+  "ask": [
+   "Säädä ohjaus itse",
+   "Ohjauksen automaattiviritys",
+   "Osaako se oppia ohjaamaan traktoriani?",
+   "Voiko se säätää vahvistuksen itse?",
+   "En ymmärrä näitä lukuja, etsiköön ne itse",
+   "Itseoppiva ohjaus",
+   "Etsi traktorilleni parhaat arvot",
+   "Autotune",
+   "Sen pitäisi parantua mitä enemmän ajan"
+  ],
+  "answer": "Avaa vasemmalta ”{app:Auto Steer Configuration}”, välilehti ”{app:Smart features}”, ja kytke ”{app:Automatic tuning}”. Se oppii työn aikana pienin askelin ja peruu sen, mikä ohjaa huonommin."
+ },
+ "steer-wizard": {
+  "ask": [
+   "Ota automaattiohjaus käyttöön ensi kertaa",
+   "Ohjausvelho",
+   "Kalibroi ohjaus",
+   "Asensin juuri ohjaussarjan, mitä nyt?",
+   "Opasta ratin kalibroinnissa",
+   "Upouusi autopilottiasennus",
+   "Ota ohjaus käyttöön askel askeleelta",
+   "Miten opetan sille ratin ääriasennot?",
+   "Ohjauksen alkuasetukset"
+  ],
+  "answer": "Avaa kartan vasemmalta ”{app:Tools}” ja sitten ”{app:Steer Wizard}”. Se vie askel askeleelta mitoista ohjauskulma-anturiin. Tee se avoimella, tyhjällä maalla."
+ },
+ "motor-test": {
+  "ask": [
+   "Pyöriikö ohjausmoottori?",
+   "Testaa ohjausmoottori",
+   "Liikuta pyöriä näytöltä",
+   "Onko ratin moottori hengissä?",
+   "Käännä rattia kokeeksi vasemmalle ja oikealle",
+   "Vapaa ohjaus",
+   "Kokeile venttiiliä paikallaan",
+   "Moottoria ei kuulu, tarkista se",
+   "Saanko ratin liikkumaan nuolilla?"
+  ],
+  "answer": "Avaa vasemmalta ”{app:Auto Steer Configuration}”, ”{app:▶ Full}”, paina ”{app:Free Drive}”: pyörät liikkuvat heti! Seiso paikallasi, ketään ei saa olla lähellä. Nuolet kääntävät. Lopeta painamalla ”{app:Free Drive}” uudestaan; ikkunan sulkeminen ei lopeta."
+ },
+ "roll-zero": {
+  "ask": [
+   "Nollaa kallistus",
+   "Luulee traktoria kallelleen, vaikka se on vaakasuorassa",
+   "Rinteessä valuu sivuun",
+   "Kallistus on väärin",
+   "Näyttää kaksi astetta kallistusta tasaisella betonilla",
+   "Vaaita IMU",
+   "Kalibroi kallistuskulma",
+   "Mäen kyljessä ajaa alempaa kuin pitäisi",
+   "Aseta kallistusanturi nollaan"
+  ],
+  "answer": "Avaa vasemmalta ”{app:Tools}” ja ”{app:Roll Correction}”. Tasaisella maalla paina ”{app:Zero Roll}”. Tarkempi on ”{app:Zero by turning round}”: mittaat samassa kohdassa molempiin suuntiin."
+ },
+ "sensor-zero": {
+  "ask": [
+   "Nollaa ohjauskulma-anturi",
+   "Pyörät ovat suorassa, mutta näyttää kulmaa",
+   "WAS on pielessä",
+   "Kulma-anturi näyttää väärin",
+   "Keskitä rattianturi",
+   "Näyttää viittä astetta, vaikka ajan ihan suoraan",
+   "WAS-kalibrointi, keskiasento",
+   "Akselin potentiometri on siirtynyt",
+   "Kerro sille, että tämä on suoraan"
+  ],
+  "answer": "Aja suoraan ja pysähdy. Avaa ”{app:Auto Steer Configuration}”, välilehti ”{app:Steering Sensor}”, paina ”{app:Zero WAS}”. ”{app:Smart WAS}” (”{app:▶ Full}”) mittaa nollan työn aikana: käynnistä se siellä ja paina lopuksi ”{app:Apply}”."
+ },
+ "steer-method": {
+  "ask": [
+   "Mikä on Stanley ja Pure Pursuit?",
+   "Minkä ohjaustavan valitsen?",
+   "Mikä on MPC?",
+   "Mitä eroa on Stanleyllä ja MPC:llä?",
+   "Mikä ohjausalgoritmi on paras?",
+   "Selitä hybridimenetelmä",
+   "Mitä Pure Pursuit tekee?",
+   "Muuta tapaa, jolla se seuraa uraa",
+   "Jätänkö menetelmän automaattiselle?"
+  ],
+  "answer": "Ne ovat tapoja seurata linjaa. ”{app:Automatic}” valitsee itse. Ne löytyvät vasemmalta: ”{app:Auto Steer Configuration}”, välilehti ”{app:Smart features}”, ”{app:Steering method}”. Aja muutoksen jälkeen aluksi hitaasti."
+ },
+ "steer-off": {
+  "ask": [
+   "Miten saan automaattiohjauksen pois?",
+   "Lopeta ohjaaminen",
+   "Haluan ohjata käsin",
+   "Päästä irti ratista",
+   "Haluan ottaa ohjat itse",
+   "Irrota autopilotti",
+   "Anna traktorin hallinta takaisin",
+   "Miten pääsen hätätilanteessa pois automaattiohjauksesta?",
+   "Vapauta ratti"
+  ],
+  "answer": "Kosketa kartan oikeassa reunassa ”{app:AutoSteer}” tai käytä ratin luona olevaa kytkintä. Jos anturi on säädetty, se päästää irti myös rattia kääntäessä. Kokeile tämä ennen ensimmäistä työtä."
+ },
+ "steer-reverse": {
+  "ask": [
+   "Ohjaus peruuttaessa",
+   "Automaattiohjaus pakilla",
+   "Päästää irti, kun peruutan",
+   "Opastus peruutusvaihteella",
+   "Pidä linja myös takaperin",
+   "Putoaa pois heti, kun laitan pakin",
+   "Osaako se ohjata takaperin?",
+   "Peruutan nurkkaan ja se lopettaa ohjaamisen",
+   "Autopilotti peruuttaessa"
+  ],
+  "answer": "Avaa vasemmalta ”{app:Auto Steer Configuration}”, ”{app:▶ Full}”, välilehti ”{app:Algorithm}”, ja kytke ”{app:Steer in reverse}”. Kokeile hitaasti, avoimella ja tyhjällä maalla."
+ },
+ "steer-speed": {
+  "ask": [
+   "Mistä nopeudesta se alkaa ohjata?",
+   "Automaattiohjauksen suurin nopeus",
+   "Kytkeytyy pois, kun ajan kovempaa",
+   "Matelen hiljaa eikä se ota kiinni",
+   "Autopilotin pienin nopeus",
+   "Kahdessakympissä se putoaa pois",
+   "Liian hidas ohjattavaksi",
+   "Nosta ylänopeusrajaa",
+   "Kuinka kovaa saa ajaa automaattiohjauksella?"
+  ],
+  "answer": "Avaa vasemmalta ”{app:Auto Steer Configuration}”, ”{app:▶ Full}” ja ”{app:Speed Limits}”: siellä ovat pienin ja suurin nopeus. Niiden ulkopuolella se päästää irti. Älä aseta ylärajaa suuremmaksi kuin työ vaatii."
+ },
+ "rtk-bridge": {
+  "ask": [
+   "Ylitä lyhyt RTK-katko",
+   "Sen pitäisi jatkaa, kun RTK häviää hetkeksi",
+   "RTK katoaa puiden vieressä",
+   "Ohjaa edelleen puurivin alla",
+   "Korjaus katkeaa pariksi sekunniksi, sen pitäisi jatkaa",
+   "Selviä lyhyistä signaalikatkoista",
+   "Metsän reunassa fix häviää",
+   "Pidä tarkkuus, kun signaali välähtää pois",
+   "Katvepaikka metsikön luona, pääseekö siitä yli?"
+  ],
+  "answer": "Vasemmalla ”{app:Auto Steer Configuration}”, välilehdellä ”{app:Smart features}” on ”{app:RTK bridge}”: hetken aikaa se kantaa sijaintia itse. Kesto ja tarkkuus asetetaan siellä. Oletuksena se on pois."
+ },
+ "pass-gap": {
+  "ask": [
+   "Vetojen väliin jää rako",
+   "Vedot menevät päällekkäin, vaikka leveys on oikein",
+   "Toinen puoli on leveämpi kuin toinen",
+   "Vakojen väliin jää kaistoja",
+   "Edestakaisin ajaessa väli on erilainen",
+   "Joka toinen sauma on huono",
+   "Vetoni eivät osu yhteen",
+   "Toiselta puolelta kapea, toiselta leveä",
+   "Mittaa vierekkäisten vetojen sauma"
+  ],
+  "answer": "Käytä ”{app:Track gap wizard}” -toimintoa vasemmalla kohdassa ”{app:Tools}”. Ajat saman linjan edestakaisin automaattiohjauksella ja mittaat etäisyyden merkkiisi. Sitten se korjaa antennin sivusiirtymän."
+ },
+ "implement-line": {
+  "ask": [
+   "Hinattava kone oikaisee mutkassa",
+   "Työkone ei seuraa linjaa",
+   "Kone valuu rinteessä alaspäin",
+   "Kärry menee kaarteessa sisäpuolelta",
+   "Traktori on linjalla, mutta kylvökone perässä karkaa",
+   "Mäessä istutuskone valuu alas",
+   "Pidä vedettävä kone uralla",
+   "Aura vetää pois vaolta",
+   "Ohjaa koneen mukaan, älä traktorin"
+  ],
+  "answer": "Hinattavalle koneelle: ”{app:Auto Steer Configuration}”, välilehti ”{app:Smart features}”, kytke ”{app:Trailed implement on the line}”. Traktori ajaa niin, että kone pysyy linjalla. Sen alla asetat, paljonko kone valuu rinteessä."
+ },
+ "learn-field": {
+  "ask": [
+   "Karkaa aina samassa kohdassa",
+   "Muista pellon rinne",
+   "Opettele pellon huonot kohdat",
+   "Taas sama paikka, siinä se aina lipsuu",
+   "Sen pitäisi jo tietää, missä maa vetää",
+   "Paina pehmeät kohdat mieleen",
+   "Parane joka vedolla tällä maalla",
+   "Siellä on notko, jossa se harhailee joka kierros",
+   "Anna sen muistaa, missä meni vikaan"
+  ],
+  "answer": "Avaa vasemmalta ”{app:Auto Steer Configuration}”, välilehti ”{app:Smart features}”, ja kytke ”{app:Learn the field}”. Se muistaa, missä traktori karkasi linjalta, ja ohjaa ensi vedolla ajoissa vastaan. Se oppii vain RTK:lla."
+ },
+ "grey-buttons": {
+  "ask": [
+   "Napit ovat harmaina",
+   "Kartalla ei voi painaa mitään",
+   "Tämä näyttö vain katselee",
+   "Valikko on haalea, en voi koskea siihen",
+   "Ohjaus on jollain muulla",
+   "Haluan käyttää konetta tältä näytöltä",
+   "Pelkkä katselutila",
+   "Se ei anna koskea yhteenkään kuvakkeeseen",
+   "Ota komento toiselta näytöltä"
+  ],
+  "answer": "Toisella näytöllä on komento: vain yksi voi ohjata konetta. Kosketa kartan yläreunan ensimmäistä merkkiä ja valitse ”{app:Full access}”. Kosketa sitten komentavalla näytöllä ”{app:Allow}”."
+ },
+ "fix-kinds": {
+  "ask": [
+   "Mitä RTK fix ja float tarkoittavat?",
+   "Kuinka tarkka sijainti on?",
+   "Mitä single tarkoittaa?",
+   "Fix, float, DGPS, mitä nämä ovat?",
+   "Riittääkö float kylvöön?",
+   "Monta senttiä heitän?",
+   "Selitä tarkkuustasot",
+   "Mitä eroa on fixillä ja floatilla?",
+   "Mikä tarkkuus minulla nyt on?"
+  ],
+  "answer": "RTK fix on noin kahden sentin tarkka. Float hakeutuu vielä: joitakin kymmeniä senttejä. Ilman korjausta heitto on metri tai enemmän. Kartan yläreunan merkki näyttää, mikä sinulla on."
+ },
+ "ntrip-setup": {
+  "ask": [
+   "Syötä NTRIP-tiedot",
+   "Ota korjauspalvelu käyttöön",
+   "Mihin kirjoitan casterin ja liitäntäpisteen?",
+   "Ostin RTK-tilauksen, mihin se syötetään?",
+   "Lisää tukiasema",
+   "Luo NTRIP-profiili",
+   "Mikä liitäntäpiste sopii minulle?",
+   "Korjauspalvelimen osoite ja portti",
+   "Naapuri antoi tukiasemansa tiedot, mihin ne laitetaan?"
+  ],
+  "answer": "Avaa vasemmalta ”{app:Network IO}”, {app:NTRIP} ja ”{app:NTRIP Profiles}”. Tee uusi profiili palvelusi osoitteella, tunnuksella ja salasanalla. ”{app:Find mount points}” näyttää vaihtoehdot."
+ },
+ "ntrip-login": {
+  "ask": [
+   "NTRIP sanoo väärä salasana",
+   "Korjauspalvelu ei päästä sisään",
+   "Kirjautuminen hylättiin",
+   "Caster hylkää tunnuksen tai salasanan",
+   "401 unauthorized",
+   "Se ei hyväksy RTK-tiliäni",
+   "Liitäntäpistettä ei tunneta",
+   "Tilaus on maksettu, mutta sisään ei pääse",
+   "Tarkista korjauksen kirjautumistiedot"
+  ],
+  "answer": "Tunnus, salasana tai liitäntäpiste ei ole oikein. Korjaa se profiiliin: vasemmalta ”{app:Network IO}”, {app:NTRIP}, ”{app:NTRIP Profiles}”. ”{app:Test Connection}” kertoo heti, onko se kunnossa."
+ },
+ "ntrip-second": {
+  "ask": [
+   "Toinen korjauspalvelu",
+   "Entä jos NTRIP-palveluni kaatuu?",
+   "Korjaukselle varavaihtoehto",
+   "Vaihda toiseen tukiasemaan, kun tämä putoaa",
+   "Varacaster",
+   "Minulla on kaksi RTK-tilausta, voiko käyttää molempia?",
+   "Palveluntarjoajalla oli katko, haluan varalle toisen",
+   "Siirry vara-asemalle",
+   "Jos ensimmäinen kuolee, ota toinen"
+  ],
+  "answer": "Kohdassa ”{app:NTRIP Profiles}” voit lisätä profiiliin toisen palvelun. Vaihdon voi tehdä käsin, tai se tapahtuu itse, kun ensimmäinen pettää. Takaisin palataan vain kun haluat."
+ },
+ "map-shifted": {
+  "ask": [
+   "Vanhat linjat ovat siirtyneet",
+   "Kartta heittää muutaman sentin",
+   "Pellon raja ei ole siinä missä eilen",
+   "Kaikki on vähän sivummalla kuin viime vuonna",
+   "Eiliset urat eivät täsmää tänään",
+   "Käsitelty alue ja raja ovat liikahtaneet",
+   "Koko pelto on hypännyt sivuun",
+   "Ryömintä, sijaintia pitää korjata",
+   "Kohdista pelto taas oikeaan reunaan"
+  ],
+  "answer": "Avaa vasemmalta ”{app:Field Tools}” ja ”{app:Offset Fix}”: siirrät kaikkea sentin kerrallaan. Katso ensin, käytätkö samaa korjauspalvelua kuin peltoa tehdessä."
+ },
+ "wrong-heading": {
+  "ask": [
+   "Traktori kartalla katsoo väärään suuntaan",
+   "Nuoli pyörii paikallaan seistessä",
+   "Ajosuunta on väärä",
+   "Pikkutraktori osoittaa taaksepäin",
+   "Pyörii kartalla, kun pysähdyn",
+   "Luulee minun peruuttavan",
+   "Pohjoinen on etelässä, suunta nurinpäin",
+   "Kompassisuunta pomppii",
+   "Merkki on sivuttain, vaikka ajan suoraan"
+  ],
+  "answer": "Yhdellä antennilla suunta selviää vasta muutaman metrin ajon jälkeen. Kahdella antennilla katso suunnan siirtymä: vasemmalta ”{app:Vehicle & Tool}”, ”{app:Configure Vehicle…}”, sivu GPS."
+ },
+ "rtk-off-time": {
+  "ask": [
+   "Automaattiohjaus sammuu, kun RTK katoaa",
+   "Kauanko se ohjaa ilman RTK:ta?",
+   "Hälytys, kun RTK häviää",
+   "Monenko sekunnin päästä se päästää irti ilman fixiä?",
+   "Ei fixiä, ei ohjausta, voiko sen muuttaa?",
+   "Varoita, kun fix putoaa",
+   "Autopilotti pois, kun tarkkuus häviää",
+   "Floatilla sen ei pitäisi ohjata",
+   "Piippaus, kun korjaus katoaa"
+  ],
+  "answer": "Se asetetaan vasemmalta: ”{app:Vehicle & Tool}”, ”{app:Configure Vehicle…}”, sivu GPS: monenko RTK:ttoman sekunnin jälkeen automaattiohjaus menee pois ja kuuluuko hälytys."
+ },
+ "simulator": {
+  "ask": [
+   "Simulaattori pois päältä",
+   "Traktori ajaa kartalla itsekseen",
+   "Harjoittele ilman traktoria",
+   "Se liikkuu, vaikka olen parkissa",
+   "Demotila",
+   "Istun keittiössä ja haluan kokeilla",
+   "Leiki ohjelmalla kotona",
+   "Valetraktori ajelee näytöllä",
+   "Simu päälle"
+  ],
+  "answer": "Kosketa simulaattorin palkissa ”{app:SIM}”: se kytkee päälle ja pois. Itse palkin näyttää ja piilottaa ”{app:Simulator}” kartan vasemman yläkulman valikossa. Kun se on päällä, kartta ei näytä oikeaa traktoria."
+ },
+ "satellites": {
+  "ask": [
+   "Montako satelliittia näkyy?",
+   "Missä näen GPS-tiedot?",
+   "Korjauksen ikä",
+   "Näytä HDOP",
+   "Satelliittien määrä näkyvissä",
+   "Kuinka tuoretta korjausdata on?",
+   "Vastaanoton tarkemmat tiedot",
+   "Vastaanottimen signaalin laatu",
+   "Korkeus ja koordinaatit tässä"
+  ],
+  "answer": "Kosketa kartan yläreunan GPS-merkkiä: siellä ovat satelliitit, tarkkuus ja korjauksen ikä. Jos ikä on yli kymmenisen sekuntia, korjaus ei tule perille."
+ },
+ "antenna": {
+  "ask": [
+   "Aseta antennin paikka",
+   "Antennin korkeus",
+   "Siirsin GPS-antennia",
+   "Katon sieni siirrettiin",
+   "Kuinka korkealla vastaanotin on maasta?",
+   "Antenni ei ole hytin keskellä",
+   "Etäisyys antennista taka-akseliin",
+   "Laitoin kupolin nyt konepellille",
+   "Syötä antennin siirtymä"
+  ],
+  "answer": "Vasemmalta: ”{app:Vehicle & Tool}”, ”{app:Configure Vehicle…}”, sivu ”{app:Antenna}”. Mittaa korkeus maasta, etäisyys taka-akselista ja keskilinjasta. Väärä korkeus tekee virheitä rinteissä."
+ },
+ "curve": {
+  "ask": [
+   "Tallenna käyrä linja",
+   "Opastus mutkaa pitkin",
+   "Seuraa kaarta suoran sijaan",
+   "Peltoni on banaanin muotoinen",
+   "Mutkaiset vaot, ei suorat",
+   "Aja kiemurtelevan puron vartta",
+   "Tallenna kaareva ura",
+   "Tien puolen reuna ei ole suora, haluan kopioida sen muodon",
+   "Miten tallennan käyrän?"
+  ],
+  "answer": "Kosketa kartan alareunan AB-nappia, valitse ”{app:Quick AB Line}” ja siellä ”{app:Curve}”. Aja mutka alusta loppuun ja lopeta."
+ },
+ "choose-line": {
+  "ask": [
+   "Valitse toinen linja",
+   "Käytä tallennettua linjaa uudestaan",
+   "Mikä AB-linja on käytössä?",
+   "Täällä on kolme linjaa, ota toinen",
+   "Poimi listalta viimevuotinen ura",
+   "Seuraava ura, kiitos",
+   "Se seuraa väärää linjaa",
+   "Missä tallennetut urani ovat?",
+   "Vaihda toisen suunnan linjaan"
+  ],
+  "answer": "Kosketa kartan alareunan AB-nappia ja avaa ajolinjojen lista: kosketa haluamaasi. Oikean reunan ”{app:Next track}” vaihtaa seuraavaan."
+ },
+ "delete-line": {
+  "ask": [
+   "Poista AB-linja",
+   "Nimeä ajolinja uudelleen",
+   "Siivoa vanhat linjat",
+   "Uria on liikaa, heitä osa pois",
+   "Anna linjalle nimi",
+   "Heitä ohjausura pois",
+   "Pyyhi tämä käyrä",
+   "Järjestä uralista siistiksi",
+   "Linjalla on hölmö nimi, vaihda se"
+  ],
+  "answer": "Kosketa kartan alareunan AB-nappia ja avaa ajolinjojen lista. Valitse linja: siellä voit nimetä sen uudelleen tai poistaa. Poistettu linja ei palaa."
+ },
+ "nudge": {
+  "ask": [
+   "Siirrä linjaa vähän",
+   "Siirrä AB-linjaa sivulle",
+   "Linjan pitäisi kulkea traktorin kohdalta",
+   "Tönäise uraa viisi senttiä oikealle",
+   "Linja on vähän sivussa vanhoista pyöränjäljistä",
+   "Tuo linja minun luokse",
+   "Napsauta linja traktoriin",
+   "Korjaa uraa nuolilla",
+   "Liu'uta sitä kämmenen verran"
+  ],
+  "answer": "Kosketa kartan alareunan AB-nappia: siellä nuolilla siirrät linjaa sivusuunnassa. ”{app:Snap line to pivot}” tuo sen traktorin kohdalle."
+ },
+ "auto-track": {
+  "ask": [
+   "Valitse lähin linja itse",
+   "Vaihda linjoja automaattisesti",
+   "Sen pitäisi löytää linja, jonka kohdalla seison",
+   "Ota se ura, joka on lähinnä",
+   "En jaksa valita linjaa joka kerta",
+   "Hyppää oikealle uralle, kun käännyn sisään",
+   "Automaattinen linjanvalinta päälle",
+   "Tunnista, millä vaolla olen",
+   "Fiksu vaihto urieni välillä"
+  ],
+  "answer": "Kosketa kartan oikeassa reunassa ”{app:Auto track}”: se ottaa lähimmän linjan itse. Nappi näkyy vain, kun linjoja on vähintään kaksi, yksi valittuna ja ”{app:Contour}” pois."
+ },
+ "contour": {
+  "ask": [
+   "Seuraa jo tehdyn reunaa",
+   "Aja edellisen vedon mukaan",
+   "Kontuuriopastus",
+   "Ei linjaa, aja vain tehdyn maan vierestä",
+   "Kopioi edellisen kierroksen muoto",
+   "Pysy kynnetyn reunassa kiinni",
+   "Aja kierros kierrokselta omia jälkiä",
+   "Pelto on ihan vino, ajan oman jäljen mukaan",
+   "Pysy kylvetyn kaistan vieressä"
+  ],
+  "answer": "Kosketa kartan oikeassa reunassa ”{app:Contour}”. Silloin se seuraa tekemäsi työn reunaa ilman AB-linjaa. Hyvä mutkareunaisilla pelloilla."
+ },
+ "headland": {
+  "ask": [
+   "Tee päiste",
+   "Aseta päisteen leveys",
+   "Jätä päihin tilaa kääntyä",
+   "Merkitse kääntöalue",
+   "Kaksi ruiskun leveyttä kumpaankin päähän",
+   "Missä teen päätykaistat?",
+   "Haluan 24 metrin ulkokierroksen",
+   "Päiste vain lyhyille sivuille",
+   "Määritä alue, jossa käännyn"
+  ],
+  "answer": "Pellolla pitää olla ensin raja. Avaa vasemmalta ”{app:Field Tools}”, ”{app:Field Builder}”, sivu ”{app:Headland}”, ja lisää päiste: koko pellon ympäri tai vain päihin."
+ },
+ "headland-sections": {
+  "ask": [
+   "Lohkot kiinni päisteessä",
+   "Ruiskuttaa kääntyessä",
+   "Tee päiste lopuksi",
+   "Sulje puomi pellon päissä",
+   "Älä vielä kylvä kääntökaistalle",
+   "Pidä kiinni, kunnes olen pois päisteestä",
+   "Suuttimet jäävät auki päätyalueella",
+   "Teen ulkokierrokset viimeisenä, pidä ne ruiskuttamatta",
+   "Salli tai estä lohkot päisteessä"
+  ],
+  "answer": "Kartan alareunan ”{app:Section control in headland}” päättää, saavatko lohkot toimia siellä. Itse päisteen pitää olla tehty ja kytketty päälle."
+ },
+ "flag": {
+  "ask": [
+   "Merkitse kivi kartalle",
+   "Laita lippu",
+   "Paina huono kohta mieleen pellolla",
+   "Tässä on iso kivi, kirjaa se",
+   "Tökkää merkki tähän paikkaan",
+   "Märkä kohta, haluan löytää sen uudestaan",
+   "Merkitse ohdakkeet",
+   "Pudota merkki",
+   "Tallenna tämä paikka pisteeksi"
+  ],
+  "answer": "Kosketa kartan alareunan lippua ja valitse ”{app:Place Flag Here}” tai muuhun kohtaan ”{app:Place Flag on Map}”. ”{app:Flag List}” näyttää kaikki, ja siellä voit poistaa niitä."
+ },
+ "tramlines": {
+  "ask": [
+   "Tee ajourat",
+   "Valmistele ruiskun ajourat",
+   "Jätä kylvössä pyörien urat",
+   "Kaistat myöhempää ruiskutusta varten",
+   "Sulje kaksi riviä renkaita varten",
+   "Joka neljäs veto ajouraksi",
+   "Mistä ruiskun pyörät tulevat kulkemaan?",
+   "Suunnittele urat vehnään",
+   "Ajourien väli 24 metriä"
+  ],
+  "answer": "Ensin tarvitaan linja. Avaa vasemmalta ”{app:Field Tools}”, ”{app:Field Builder}”, sivu ”{app:Tram}”. Siellä asetat ruiskun leveyden ja vetojen määrän."
+ },
+ "no-turn": {
+  "ask": [
+   "Se ei tee U-käännöstä",
+   "Sanoo, ettei käännökselle ole tilaa",
+   "U-käännös hylätään",
+   "Ei mahdu, se valittaa vaon päässä",
+   "Miksi se kieltäytyy kääntymästä tässä?",
+   "Kääntönuoli pysyy punaisena",
+   "Automaattikäännöstä ei piirry tähän päähän",
+   "Se ei käänny pellon nurkassa",
+   "Käännös mahdoton, mitä nyt?"
+  ],
+  "answer": "Tässä päässä pitää olla tilaa sekä seuraavalle vedolle että käännökselle. ”{app:Vehicle & Tool}”, ”{app:Configure Tool…}”, sivu ”{app:U-Turn}”: pienempi säde tai pienempi etäisyys rajasta antaa tilaa. Jos ei mahdu, käännä käsin."
+ },
+ "turn-size": {
+  "ask": [
+   "Tee käännöksestä leveämpi",
+   "Aseta kääntösäde",
+   "U-käännös on koneelleni liian jyrkkä",
+   "Vetoaisa osuu renkaaseen kääntyessä",
+   "Isompi kaari vaon päässä",
+   "Kääntyy liian terävästi",
+   "Kuinka kaukana reunasta se alkaa kääntyä?",
+   "Traktorini ei käänny noin ahtaasti",
+   "Loivempi lenkki, kiitos"
+  ],
+  "answer": "Avaa vasemmalta ”{app:Vehicle & Tool}”, ”{app:Configure Tool…}”, sivu ”{app:U-Turn}”. Siellä ovat säde, etäisyys rajasta ja suora pätkä käännöksen jälkeen."
+ },
+ "skip-rows": {
+  "ask": [
+   "Jätä käännöksessä rivejä väliin",
+   "Käänny joka toiselle vedolle",
+   "Yksi veto väliin",
+   "Kaksi riviä väliin, että on enemmän tilaa kiertää",
+   "Hyppää viereisen vedon yli",
+   "Joka toinen ura, loput täytän myöhemmin",
+   "Väliin jätettävien määrä",
+   "Viereiselle riville ei pääse suoraan, mene yksi edemmäs",
+   "Vuorottelevat vedot"
+  ],
+  "answer": "Kun linja on valittu, yksi kartan alareunan nappi asettaa, montako riviä jää väliin. Viereinen vaihtaa järjestyksen: tavallinen, vuorotteleva tai jo tehtyjen ohitus. Tavallinen ei palaa väliin jääneille riveille."
+ },
+ "turn-by-hand": {
+  "ask": [
+   "Käänny nyt vasemmalle",
+   "U-käännös napin painalluksella",
+   "Aloita käännös itse",
+   "Pyörähdä tässä oikealle",
+   "Haluan itse sanoa, milloin kääntyy",
+   "Käänny ennen loppua, edessä on märkä kuoppa",
+   "Keltainen kääntönuoli",
+   "Tee käsikäännös",
+   "Ympäri heti"
+  ],
+  "answer": "Kun automaattiohjaus on päällä, kosketa kartalla keltaista nuolta vasemmalle tai oikealle: traktori kääntyy heti, joten katso ensin ympärille! Jos nuolia ei ole, kytke ”{app:U-Turn}”: ”{app:Screen & Alerts}”, ”{app:Buttons & Sounds}”."
+ },
+ "recorded-path": {
+  "ask": [
+   "Tallenna reittini ja aja se uudestaan",
+   "Toista sama reitti",
+   "Nauhoita polku",
+   "Opeta sille reitti ja anna sen toistaa",
+   "Aja joka kerta sama kaista siilolle",
+   "Ajoni toisto",
+   "Tallenna reitti, jonka ajoin hedelmätarhan läpi",
+   "Paina tämä matka mieleen",
+   "Mene tismalleen sinne, missä kävin"
+  ],
+  "answer": "Pelto auki: ”{app:Field Tools}”, ”{app:Recorded Path}”, aja tallennuksen aikana ja tallenna. Myöhemmin valitse se kohdasta ”{app:Playback}”, käynnistä ja kytke automaattiohjaus. Traktori ohjaa silloin itse polulle: seuraa reittiä."
+ },
+ "obstacle": {
+  "ask": [
+   "Pellolla on tolppa",
+   "Piirrä saareke peltoon",
+   "Pidä lohkot kiinni lammen ympärillä",
+   "Sähköpylväs keskellä peltoa",
+   "Lohkon sisällä on puuryhmä",
+   "Leikkaa peltoon reikä",
+   "Kaivo, joka pitää kiertää",
+   "Sisäraja",
+   "Älä ruiskuta keskellä olevaa suota"
+  ],
+  "answer": "Kun raja on olemassa, avaa vasemmalta ”{app:Field Tools}” ja ”{app:Boundary}”. Aja esteen ympäri tai piirrä se. Lohkot sulkeutuvat sen sisällä. Kierrä este itse."
+ },
+ "pivot-field": {
+  "ask": [
+   "Opastus ympyrässä",
+   "Pelto, jolla on keskipistesadetin",
+   "Linjat ympyrän keskipisteen ympärille",
+   "Pyöreä pelto ja sadetin",
+   "Ympyrän muotoiset urat",
+   "Kastelemme pivot-sadettimella",
+   "Aja ympyrää keskipisteen ympäri",
+   "Renkaat suorien rivien sijaan",
+   "Sadetin jättää urat, seuraa niitä"
+  ],
+  "answer": "Kosketa kartan alareunan AB-nappia ja ”{app:Quick AB Line}”. Kohdassa ”{app:Water Pivot}” ajat osan ympyrästä tai kirjoitat keskipisteen sijainnin."
+ },
+ "easy-drive": {
+  "ask": [
+   "Aja suoraan tekemättä peltoa",
+   "Pikaopastus vain täksi päiväksi",
+   "Aloita heti ilman tallennusta",
+   "Haluan vain linjan, en muuta",
+   "Autan naapuria, mitään ei tarvitse tallentaa",
+   "Ohita säädöt ja menoksi",
+   "Pelkkä valopalkki puoleksi tunniksi",
+   "Tilapäinen työ ilman nimeä",
+   "Yksinkertainen tila, leveys sisään ja menoksi"
+  ],
+  "answer": "Sulje ensin avoin pelto. Avaa vasemmalta ”{app:Field Operations}” ja ”{app:Easy Drive}”. Kirjoita työleveys ja aja. Siitä ei jää mitään, kun suljet sen."
+ },
+ "line-from-edge": {
+  "ask": [
+   "Linja pellon reunaa pitkin",
+   "Tee AB-linja pellon rajasta",
+   "Pisimmän sivun suuntaisesti",
+   "Rivit pitkän pensasaidan mukaan",
+   "Käytä rajaa ajolinjana",
+   "Ota suunta lohkon sivusta",
+   "Ura aidan viereen ääriviivasta",
+   "Ajolinja joka sivulle",
+   "Seuraa ääriviivan muotoa"
+  ],
+  "answer": "Kosketa kartan alareunan AB-nappia ja ”{app:Quick AB Line}”. Kohta ”{app:From Field Boundary}” tekee linjan pisimmästä reunasta, kaikista reunoista tai käyrän rajaa pitkin."
+ },
+ "clear-coverage": {
+  "ask": [
+   "Tyhjennä maalattu alue",
+   "Aloita pelto alusta uudestaan",
+   "Poista peitto",
+   "Pyyhi vihreä väri pois",
+   "Näyttää kaiken tehtynä, mutta haluan tehdä uudestaan",
+   "Toinen ruiskutus, kartan pitää olla puhdas",
+   "Nollaa käsitelty alue",
+   "Ota maali pois pellolta",
+   "Unohda, mitä täällä ajoin"
+  ],
+  "answer": "Avaa vasemmalta ”{app:Field Tools}” ja ”{app:Delete Applied Area}”. Sitä ei voi perua. Uutta työtä varten on parempi aloittaa uusi tehtävä: silloin vanha säilyy."
+ },
+ "overlap": {
+  "ask": [
+   "Aseta limitys",
+   "Vetojen pitäisi mennä kymmenen senttiä päällekkäin",
+   "Jätä tahallaan rako vetojen väliin",
+   "Haluan, että vedot menevät hieman limittäin",
+   "Mene viisi senttiä edellisen vedon päälle",
+   "Varmuusvara, ettei mitään jää väliin",
+   "Rivit vähän tiiviimmin",
+   "Paljonko ajan viereisen kaistan päälle?",
+   "Kapeampi väli kuin koneen leveys"
+  ],
+  "answer": "Avaa vasemmalta ”{app:Vehicle & Tool}”, ”{app:Configure Tool…}”, sivu ”{app:Tool}”, kohta ”{app:Offset}”. Kohdan ”{app:Overlap / gap}” alle kirjoitat paljonko ja onko se limitys vai rako."
+ },
+ "section-timing": {
+  "ask": [
+   "Lohkot kytkeytyvät liian myöhään",
+   "Avaa suuttimet liian aikaisin",
+   "Päisteeseen jää tekemätön kaistale",
+   "Puomi sulkeutuu vasta, kun olen reunan yli",
+   "Kylvö alkaa metrin linjan takaa",
+   "Venttiilien viive",
+   "Aseta ennakointi",
+   "Avautuu, kun olen jo kasvustossa",
+   "Kylvökoneen päälle- ja poiskytkentäajat"
+  ],
+  "answer": "Avaa vasemmalta ”{app:Vehicle & Tool}”, ”{app:Configure Tool…}”, sivu ”{app:Tool}”, ”{app:Timing}”. Isompi ”{app:Look ahead on (s)}” avaa aiemmin, isompi ”{app:Look ahead off (s)}” sulkee aiemmin."
+ },
+ "section-setup": {
+  "ask": [
+   "Montako lohkoa ruiskussani on?",
+   "Aseta joka lohkon leveys",
+   "Jaa puomi lohkoihin",
+   "Puomissani on seitsemän kolmen metrin osaa",
+   "Lohkojen määrä",
+   "Pilko ruisku osiin",
+   "Uloimmat osat ovat keskimmäisiä kapeampia",
+   "Kahdeksanrivinen kylvökone, joka rivi erikseen",
+   "Miten lisään lohkoja?"
+  ],
+  "answer": "Avaa vasemmalta ”{app:Vehicle & Tool}”, ”{app:Configure Tool…}”, sivu ”{app:Tool}”, ”{app:Sections}”. Kirjoita, montako niitä on ja kunkin leveys. Yhteensä tulee työleveys."
+ },
+ "one-section": {
+  "ask": [
+   "Kytke yksi lohko käsin pois",
+   "Sulje vain puomin vasen puoli",
+   "Lohkot käsin",
+   "Sulje viimeinen suutinryhmä ojan vieressä",
+   "Jätä oikea siipi pois",
+   "Haluan klikata osia päälle ja pois",
+   "Puomin käsitila",
+   "Puoli ruiskua pois",
+   "Yhden osan pitää pysyä kiinni"
+  ],
+  "answer": "Kosketa lohkon nappia kartan alareunan rivissä: se vaihtuu pois, automaatin ja päällä välillä. Oikean reunan ”{app:Manual sections}” kytkee kaikki käsin."
+ },
+ "area-done": {
+  "ask": [
+   "Montako hehtaaria olen tehnyt?",
+   "Paljonko peltoa on jäljellä?",
+   "Milloin olen valmis?",
+   "Mikä on ala tähän mennessä?",
+   "Kuinka iso pala on vielä tekemättä?",
+   "Jäljellä oleva aika tällä pellolla",
+   "Kannattaako loppuja aloittaa tänään?",
+   "Montako prosenttia on valmista",
+   "Näytä käsitelty alue"
+  ],
+  "answer": "Kosketa kartan yläreunan lukuriviä: siellä ovat tehty ja jäljellä oleva ala, limitys ja jäljellä oleva aika. Menneille päiville on sivu ”{os:m-worklog}”."
+ },
+ "hydraulic": {
+  "ask": [
+   "Nosta työkone päisteessä",
+   "Automaattinen nostolaite",
+   "Työkone ei nouse itsestään",
+   "Nosta aura vaon päässä itse",
+   "Kolmipistenostin ylös ja alas automaattisesti",
+   "Laske taas, kun tulen takaisin",
+   "Nostolaite ei reagoi",
+   "Sen pitäisi nostaa äes ennen kääntymistä",
+   "Aseta nostoajat"
+  ],
+  "answer": "Tarvitaan konemoduuli ja päälle kytketty päiste. Nosto ja sen ajat: ”{app:Vehicle & Tool}”, ”{app:Configure Tool…}”, sivu ”{app:Machine}”. Sitten työkone liikkuu ajaessa itse: kokeile, kun ketään ei ole lähellä!"
+ },
+ "isobus": {
+  "ask": [
+   "Liitä ISOBUS-työkone",
+   "Tehtäväohjain ISOBUSin kautta",
+   "Työkonetta ei näy CAN-väylässä",
+   "Ohjaa ruiskua vihreän pyöreän pistokkeen kautta",
+   "Paalaimessa on ISOBUS, toimiiko se tässä?",
+   "Kytke CAN-sovitin",
+   "Universaalipääte, TC, lohko-ohjaus CAN:n kautta",
+   "Lannoitteenlevitin on kiinni mutta ei näy",
+   "Käynnistä ISOBUS"
+  ],
+  "answer": "Kytke CAN-sovitin. Avaa sitten vasemmalta ”{app:Network IO}”, {app:ISOBUS}, valitse sovitin ja paina käynnistä. Sivu ”{os:m-test}” näyttää, löytyikö sovitin ja vastaako kukaan."
+ },
+ "hard-edge": {
+  "ask": [
+   "Kone heilahtaa aidan yli käännöksessä",
+   "Pidä työkone pellon sisällä",
+   "Reunassa on oja",
+   "Puomi osuu puihin kääntyessä",
+   "Älä anna kylvökoneen törröttää rajan yli",
+   "Siellä on muuri, pidä takapää irti",
+   "Takaosa menee naapurin viljan puolelle",
+   "Kova raja",
+   "Mikään ei saa ylittää reunaa"
+  ],
+  "answer": "Avaa vasemmalta ”{app:Field Tools}”, ”{app:Boundary}”, ja merkitse raja kovaksi: silloin kone pysyy käännöksessä sisäpuolella. Leveällä koneella automaattikäännöksiä on silloin vähemmän."
+ },
+ "aerial": {
+  "ask": [
+   "Näytä satelliittikuva",
+   "Kartalla ei ole ilmakuvaa",
+   "Ylhäältä otettu kuva pellon alle",
+   "Haluan nähdä puut ja tiet kuten Google Mapsissa",
+   "Taustakuva",
+   "Bingin kuvat linjojeni alle",
+   "Kartta on pelkkää ruudukkoa, näytä oikea maa",
+   "Kytke kuvat päälle",
+   "Lohkoni ortokuva"
+  ],
+  "answer": "Kosketa vasemmalla näytön kuvaketta, sitten ”{app:Screen & Alerts}”, ja kytke ”{app:Aerial Imagery}”. Ensimmäisellä kerralla tarvitaan netti ja pelto, jolla on raja. Sen jälkeen kuva on koneella."
+ },
+ "new-field": {
+  "ask": [
+   "Tee uusi pelto",
+   "Aloita pellolla ensimmäistä kertaa",
+   "Luo pelto tähän",
+   "Vuokrasin maata, laita se ohjelmaan",
+   "Lisää lohko",
+   "Tätä maata ei ole vielä listalla",
+   "Ensimmäistä kertaa täällä, miten aloitan?",
+   "Anna tälle maalle nimi ja aloita",
+   "Rekisteröi vielä yksi palsta"
+  ],
+  "answer": "Seiso pellolla. Avaa vasemmalta ”{app:Field Operations}” ja ”{app:New Field}”, ja kirjoita nimi. Tallenna sitten raja ja tee linja."
+ },
+ "open-field": {
+  "ask": [
+   "Avaa pelto",
+   "Aloita työ tallennetulla pellolla",
+   "Missä peltoni ovat?",
+   "Lataa se iso joenvarren lohko",
+   "Valitse pelto listalta",
+   "Olen taas maalla, jonka mittasin aiemmin",
+   "Aloita tehtävä",
+   "Näytä lohkojeni lista",
+   "Millä pellolla olen? Avaa se"
+  ],
+  "answer": "Avaa vasemmalta ”{app:Field Operations}” ja ”{app:Fields}”. Kosketa peltoa ja paina ”{app:Start a job on this field}”: silloin tehty työ säilyy."
+ },
+ "go-on": {
+  "ask": [
+   "Jatka siitä, mihin eilen jäin",
+   "Jatka viimeistä työtä",
+   "Jatka samaa peltoa",
+   "Ota eilisillasta kiinni",
+   "Sade keskeytti, nyt haluan tehdä loput",
+   "Jatka",
+   "Tuo takaisin kesken jäänyt työ",
+   "Sama työ kuin ennen ruokaa",
+   "Lataa eilinen peitto"
+  ],
+  "answer": "Avaa vasemmalta ”{app:Field Operations}” ja ”{app:Resume Last Job}”. Vanhempi työ on kohdassa ”{app:Jobs}”: kosketa sitä, niin se jatkuu."
+ },
+ "close-field": {
+  "ask": [
+   "Sulje pelto",
+   "Pelto on valmis",
+   "Tallenna työ",
+   "Tässä valmista, seuraavalle",
+   "Poistu tältä pellolta",
+   "Tallentaako se, mitä tein?",
+   "Päätä tehtävä",
+   "Poistu lohkolta kunnolla",
+   "Miten lopettelen pellolla?"
+  ],
+  "answer": "Avaa vasemmalta ”{app:Field Operations}” ja paina ”{app:Close}”. Työ tallentuu itse ajaessa. Jos se kysyy tallentamattomasta peitosta, valitse ”{app:Save to Job}”."
+ },
+ "delete-field": {
+  "ask": [
+   "Poista pelto",
+   "Siivoa vanhat pellot",
+   "Listalla on liikaa peltoja",
+   "En viljele sitä maata enää, ota pois",
+   "Järjestä lohkolista",
+   "Hankkiudu eroon koepellosta",
+   "Pyyhi palsta",
+   "Heitä viime kauden pellot pois",
+   "Pudota pelto päätteeltä"
+  ],
+  "answer": "Sivulla ”{os:m-fields}” merkitse pellot ja paina ”{os:fi-del}”. Sulje pelto ensin, jos se on auki. Kohdasta ”{os:fi-kept}” sen saa vielä jonkin aikaa takaisin."
+ },
+ "kml": {
+  "ask": [
+   "Lataa KML-tiedosto",
+   "Tee pelto Google Earthista",
+   "Pelto ISO-XML-tiedostosta",
+   "Piirsin lohkon tietokoneella, miten se saadaan sisään?",
+   "Toimistolta annettiin maan muoto tiedostona",
+   "Tuo tukihaun kartalta",
+   "Muuta KML pelloksi",
+   "Tuo ISOXML tilaohjelmastani",
+   "TASKDATA-kansio"
+  ],
+  "answer": "Kopioi tiedosto tikulle ja laita tikku kiinni. Sivulla ”{os:m-fields}” valitse ”{os:fi-stick}” ja kopioi. Sitten kartan vasemmalta: ”{app:Field Operations}”, ”{app:From KML}” tai ”{app:From ISO-XML}”."
+ },
+ "fields-to-stick": {
+  "ask": [
+   "Kopioi peltoni USB-tikulle",
+   "Vie pellot tietokoneelleni",
+   "Tallenna vain pellot",
+   "Vie lohkot ulos",
+   "Tarvitsen peltotiedostot tietokoneelle",
+   "Saa pellot ulos tästä tabletista",
+   "Laita pari peltoa muistitikulle",
+   "Anna urakoitsijalle lohkot tikulla",
+   "Kirjoita pellot ulos"
+  ],
+  "answer": "Laita tikku kiinni. Sivulla ”{os:m-fields}” merkitse pellot ja paina ”{os:fi-out}”. Odota, kunnes se sanoo, että tikun voi ottaa pois."
+ },
+ "send-field": {
+  "ask": [
+   "Lähetä pelto toiseen traktoriin",
+   "Kopioi pelto ilman tikkua",
+   "Hae pelto toiselta päätteeltä",
+   "Anna tämä lohko veljen päätteelle",
+   "Siirto kahden päätteen välillä WiFillä",
+   "Toinenkin kuljettaja tarvitsee tämän pellon",
+   "Vastaanota lohko toiselta boksilta",
+   "Jaa pelto koodilla",
+   "Heitä pelto ruiskutraktorille"
+  ],
+  "answer": "Molempien pitää olla samassa WiFissä. Vastaanottajassa avaa ”{os:m-fields}” ja paina ”{os:sh-get}”: näkyy koodi. Toisessa merkitse pelto, paina ”{os:sh-send}” ja kirjoita koodi."
+ },
+ "agshare": {
+  "ask": [
+   "Lataa pelto AgShareen",
+   "Lataa peltoja netistä",
+   "Mikä AgShare on?",
+   "Laita peltoni pilveen",
+   "Pellot netissä, mistä kirjaudun?",
+   "Syötä AgShare-avain",
+   "Jaa peltoja netissä muiden viljelijöiden kanssa",
+   "Hae lohko pilvestä",
+   "Peltosivuston API-avain"
+  ],
+  "answer": "AgShare on peltojen paikka netissä. Tässä ohjelman versiossa se on pois käytöstä, joten sille ei ole nappeja. Vie pellot toiseen koneeseen tikulla tai WiFillä: sivu ”{os:m-fields}”."
+ },
+ "work-log": {
+  "ask": [
+   "Missä näen, mitä olen tehnyt minäkin päivänä?",
+   "Viime viikon tunnit ja hehtaarit",
+   "Tee töistäni Excel-taulukko",
+   "Mitä tein tiistaina?",
+   "Töideni päiväkirja",
+   "Tarvitsen listan laskua varten",
+   "Selvitys viranomaisille, milloin ruiskutin mitäkin peltoa?",
+   "Kuukauden yhteensä",
+   "Vie tunnit taulukkoon"
+  ],
+  "answer": "Sivu ”{os:m-worklog}” näyttää päivittäin: pelto, kone, tunnit ja hehtaarit. Se täyttyy itse, kun tehtävä on auki. ”{os:wl-save}” tekee taulukon Exceliin."
+ },
+ "auto-copy": {
+  "ask": [
+   "Kopioi pellot itsestään",
+   "Automaattinen varmistus tikulle",
+   "Jätä tikku kiinni tallennusta varten",
+   "Unohdan aina tallentaa, tee se puolestani",
+   "Kopio muistitikulle tunnin välein",
+   "Pidä tikku kiinni koko kauden",
+   "Lohkojen ajastettu tallennus",
+   "Kirjoitetaanko tikulle itsestään?",
+   "Säännölliset kopiot ilman että teen mitään"
+  ],
+  "answer": "Sivulla ”{os:m-usb}” kytke ”{os:us-auto}”. Kiinni jätetty tikku saa uuden kopion tunnin välein. Älä vedä sitä irti, kun pieni tikku vasemmalla vilkkuu."
+ },
+ "vehicle-setup": {
+  "ask": [
+   "Ota uusi traktori käyttöön",
+   "Syötä akseliväli",
+   "Traktorini mitat",
+   "Ostin isomman traktorin, mihin se syötetään?",
+   "Etu- ja taka-akselin väli",
+   "Pyörien raideleveys",
+   "Lisää ajoneuvo",
+   "Runko-ohjattu traktori vai puimuri, mistä valitaan?",
+   "Fendtini mitat"
+  ],
+  "answer": "Avaa vasemmalta ”{app:Vehicle & Tool}” ja ”{app:Configure Vehicle…}”. Kirjoita akseliväli, raideleveys ja antennin paikka. Mittaa ne, älä arvaa: ohjaus luottaa niihin."
+ },
+ "change-tool": {
+  "ask": [
+   "Vaihda toiseen tallennettuun koneeseen",
+   "Vaihdoin perään toisen koneen",
+   "Lataa ruiskun asetukset",
+   "Vaihto kahden traktorin välillä",
+   "Tänään ruiskutan, eilen kylvin, vaihda profiili",
+   "Poimi listalta äes",
+   "Laitoin vanhan kylvökoneen takaisin, hae sen arvot",
+   "Käytä toisen traktorin profiilia",
+   "Lataa valitut",
+   "Se luulee yhä, että niittokone on perässä"
+  ],
+  "answer": "Avaa vasemmalta ”{app:Vehicle & Tool}”. Kosketa listoista haluamaasi traktoria ja työkonetta, ja paina ”{app:Load Selected}”."
+ },
+ "tools-to-stick": {
+  "ask": [
+   "Kopioi työkoneiden asetukset tikulle",
+   "Vie traktorin asetukset toiselle päätteelle",
+   "Ajoneuvot ja työkoneet USB-tikulle",
+   "Vie koneprofiilit ulos",
+   "Sama kylvökone kahdella traktorilla, miten arvot siirretään?",
+   "Laita ohjausarvot muistitikulle",
+   "Tuo ajoneuvoprofiili",
+   "Anna kaverille työkonetiedostoni",
+   "Kanna profiilit boksista toiseen"
+  ],
+  "answer": "Laita tikku kiinni ja avaa ”{os:m-usb}”: siellä on ”{os:vt-title}”. Kun olet ladannut toisen traktorin asetukset, tarkista mitat ja ohjaus ennen ajoa."
+ },
+ "tool-offset": {
+  "ask": [
+   "Työkone ei ole keskellä",
+   "Niittokoneen siirtymä oikealle",
+   "Koneeni tekee töitä yhdellä sivulla",
+   "Murskain roikkuu oikealla ulkona",
+   "Siirretty sivuun traktorin takana",
+   "Sivuniittokone, miten kerron sen sille?",
+   "Aura istuu sivussa keskeltä",
+   "Puoli metriä traktoria vasemmammalla",
+   "Epäsymmetrinen työkone"
+  ],
+  "answer": "Avaa vasemmalta ”{app:Vehicle & Tool}”, ”{app:Configure Tool…}”, sivu ”{app:Tool}”, ”{app:Offset}”. Kirjoita, kuinka kaukana koneen keskikohta on traktorin keskeltä ja kummalla puolella."
+ },
+ "hitch": {
+  "ask": [
+   "Maalattu alue on koneen jäljessä tai edellä",
+   "Hinattavan koneen asetukset",
+   "Vetoaisan pituus",
+   "Väri ilmestyy liian eteen",
+   "Nostolaite vai hinattava, mistä valitsen?",
+   "Etäisyys kytkentäpisteestä piikkeihin",
+   "Peitto laahaa kylvökoneen perässä",
+   "Eteen kiinnitetty työkone",
+   "Väliin kytketty, ilmasäiliö kylvökoneen takana"
+  ],
+  "answer": "”{app:Vehicle & Tool}”, ”{app:Configure Tool…}”: valitse ”{app:Type}”, sitten ”{app:Hitch}”. Hinattava: pituus vetotapista pyöriin ja ”{app:Pivot}”-sivulla pyöristä työkohtaan. Nostolaitekone: työkohtaan asti."
+ },
+ "wifi-fails": {
+  "ask": [
+   "WiFi ei yhdistä",
+   "Väärä WiFi-salasana",
+   "Verkkoni ei ole listalla",
+   "Väittää koko ajan reitittimen avainta vääräksi",
+   "Ei löydä reititintäni",
+   "Yrittää liittyä ja luovuttaa",
+   "Langaton putoaa jatkuvasti",
+   "Puhelimen jakama verkko ei näy",
+   "Piilotetun verkon nimi"
+  ],
+  "answer": "Tarkista salasana: isot ja pienet kirjaimet merkitsevät. Mene lähemmäs reititintä tai puhelinta ja paina ”{os:wifi-scan}”. Nimensä piilottava verkko löytyy kohdasta ”{os:wifi-other}”."
+ },
+ "mobile": {
+  "ask": [
+   "Netti SIM-kortilla",
+   "Mobiilinetti ei toimi",
+   "Syötä SIM-kortin PIN",
+   "Laitoin datakortin, mitään ei tapahdu",
+   "4G-modeemi",
+   "LTE-tikku tabletissa",
+   "Dataliittymä, mihin APN laitetaan?",
+   "Nettiin matkapuhelinverkon kautta",
+   "Mihin SIM-kortti menee?"
+  ],
+  "answer": "Jos koneessa on modeemi, löytyy sivu ”{os:m-mobile}”: kytke se päälle ja anna kortin PIN, jos kysytään. Jos sivua ei ole valikossa, järjestelmä ei ole löytänyt modeemia."
+ },
+ "own-wifi": {
+  "ask": [
+   "Päätteen pitäisi tehdä oma WiFi",
+   "Käytä puhelinta ilman reititintä",
+   "WiFi pellolle tablettia varten",
+   "Ole itse tukiasema nettijaolle",
+   "Luo tukiasema",
+   "Hytissä ei ole reititintä, miten tablettini pääsee mukaan?",
+   "Anna puhelimen liittyä suoraan tähän boksiin",
+   "Jaa päätteestä langaton verkko",
+   "Yhteyspiste päälle, kiitos"
+  ],
+  "answer": "Sivulla ”{os:m-wifi}” kytke ”{os:hs-title}”. Siellä olevat QR-koodit tuovat puhelimen mukaan. Sillä välin koneella ei ole nettiä WiFin kautta."
+ },
+ "cable-address": {
+  "ask": [
+   "Minkä osoitteen pääte tarvitsee?",
+   "Aseta IP-osoite",
+   "Moduulit ovat eri osoitealueella",
+   "Mikä on 192.168.5?",
+   "Väärä aliverkko",
+   "Ethernet-asetukset",
+   "Korjaa boksin verkkonumero",
+   "Piirilevyjen lähiverkon asetukset",
+   "Kiinteä IP johtoporttiin"
+  ],
+  "answer": "Moduulit käyttävät yleensä osoitteita 192.168.5.x, kone silloin 192.168.5.10. Sivulla ”{os:m-wired}” kohdassa ”{os:cc-title}” paina ”{os:cc-go}”: se kertoo, sopiiko osoite, ja tarjoutuu muuttamaan sen."
+ },
+ "loose-contact": {
+  "ask": [
+   "Moduuli putoaa välillä pois",
+   "Kaapelissa on huono kontakti",
+   "Yhteys tulee ja menee",
+   "Töyssyssä ohjausboksi häviää",
+   "Heiluta pistoketta vian löytämiseksi",
+   "Kadottaa levyn sekunniksi ja saa takaisin",
+   "Jossain on huono liitin",
+   "Katkennut johto, miten sen löytää?",
+   "Satunnainen vika johdotuksessa"
+  ],
+  "answer": "Sivulla ”{os:m-wired}” avaa ”{os:cw-title}”. Seiso paikallasi, paina ”{os:cw-go}” ja liikuttele johtoja yksi kerrallaan: missä kontakti katkeaa, rivi muuttuu punaiseksi ja kuuluu ääni."
+ },
+ "volume": {
+  "ask": [
+   "Kovemmalle",
+   "Ääntä ei kuulu",
+   "Piippaus on liian kovaa",
+   "En kuule hälytystä moottorin yli",
+   "Hiljennä se meteli",
+   "Kaiutin on mykkä",
+   "Piippaus loppumaan",
+   "Ääntä pienemmälle",
+   "Mitkä varoitukset pitävät ääntä?"
+  ],
+  "answer": "Kosketa kelloa vasemmalla alhaalla: siellä on äänenvoimakkuuden säädin. Sivu ”{os:m-test}” soittaa kolme koeääntä. Hälytysäänet valitaan vasemman näyttökuvakkeen alta: ”{app:Screen & Alerts}”, ”{app:Buttons & Sounds}”."
+ },
+ "size": {
+  "ask": [
+   "Kaikki on liian pientä",
+   "Isommat kirjaimet ja napit",
+   "Teksti on liian suurta",
+   "Tarvitsen lasit, että voin lukea tätä",
+   "Sormeni ovat liian paksut näille kuvakkeille",
+   "Suurenna tekstiä",
+   "Näytön mittakaava",
+   "Fontti on pikkiriikkinen",
+   "Valikot eivät mahdu ruudulle, pienennä"
+  ],
+  "answer": "Sivulla ”{os:m-screen}” muuta ”{os:scale}”. Jos kuva ei ole hyvä, odota: ilman vastausta se palaa itse."
+ },
+ "rotate": {
+  "ask": [
+   "Käännä kuva",
+   "Näyttö on ylösalaisin",
+   "Käytä tablettia pystyssä",
+   "Pystykuva vaakakuvan sijaan",
+   "Asensin tabletin väärin päin",
+   "Kuva on kyljellään",
+   "Peilaa näyttö toisin päin",
+   "Muuta näytön suuntaa",
+   "Kaikki on päälaellaan"
+  ],
+  "answer": "Sivulla ”{os:m-screen}” valitse kohdasta ”{os:rotate}”. Näyttö pimenee hetkeksi. Jos kuva ei ole hyvä, odota: se palaa itse."
+ },
+ "night": {
+  "ask": [
+   "Tumma kartta yöllä",
+   "Vaihto päivän ja yön välillä",
+   "Kartta häikäisee pimeässä",
+   "Musta tausta, kun aurinko laskee",
+   "Teen myöhään töitä, valkoinen kartta sattuu silmiin",
+   "Tumma tila",
+   "Päivävärit, kiitos",
+   "Vaihda teema hämärässä",
+   "Yöteema"
+  ],
+  "answer": "Kosketa vasemmalla näytön kuvaketta, sitten ”{app:Screen & Alerts}”: ”{app:Day/Night Theme}” vaihtaa heti, ”{app:Auto Day/Night}” tekee sen itse. Kirkkautta varten kosketa kelloa vasemmalla alhaalla."
+ },
+ "clock": {
+  "ask": [
+   "Kello on väärässä",
+   "Aseta aika",
+   "Päivämäärä ei ole oikein",
+   "Se on tunnin edellä",
+   "Mitä kello on tässä vehkeessä?",
+   "Kesäaika ei vaihtunut itse",
+   "Luulee, että on viime vuosi",
+   "Säädä tunnit ja minuutit",
+   "Kello jätättää"
+  ],
+  "answer": "Netin kanssa se asettuu itse; katso vain, että aikavyöhyke on oikein sivulla ”{os:m-region}”. Ilman nettiä käytä siellä ”{os:ck-title}”. Tee se paikallaan seistessä."
+ },
+ "frozen": {
+  "ask": [
+   "Näyttö on jumissa",
+   "Ohjelma hirttää",
+   "Kosketan, mutta mitään ei tapahdu",
+   "Jumittaa, kuva ei liiku",
+   "Sovellus kaatui",
+   "Ei enää reagoi",
+   "Kuva seisoo, vaikka ajan",
+   "Pakota uudelleenkäynnistys, se ei vastaa",
+   "Täysin lukossa"
+  ],
+  "answer": "Ohjaa käsin. Jumiutunut näyttö käynnistyy noin puolen minuutin päästä itse uudelleen, automaattiohjaus pois. Jos ei, pysähdy, avaa ”{os:m-power}” ja paina ”{os:pw-app}” tai pidä virtanappia, kunnes laite sammuu."
+ },
+ "power-gone": {
+  "ask": [
+   "Sammu, kun virta-avain on pois",
+   "Akku on aamulla tyhjä",
+   "Sammu itsestään",
+   "Kun otan avaimen pois, sen pitäisi mennä nukkumaan",
+   "Se on päällä hallissa koko yön",
+   "Tyhjentää traktorin akun yön aikana",
+   "Automaattinen sammutus pysäköinnin jälkeen",
+   "Sammu muutaman minuutin päästä moottorin sammuttamisesta",
+   "Unohdan sammuttaa sen"
+  ],
+  "answer": "Akullinen laite voi sammua itse muutaman minuutin päästä virran katkeamisesta: sivu ”{os:m-power}”, ”{os:po-set}”. Näytöllä näkyy laskuri, ja voit pysäyttää sen."
+ },
+ "battery": {
+  "ask": [
+   "Pidä akku kunnossa",
+   "Lataa vain 80 prosenttiin",
+   "Akku ei kestä kauan",
+   "Se on aina piuhassa, onko se sille pahaksi?",
+   "Rajoita latausta",
+   "Akku on loppuun kulunut",
+   "Missä kunnossa akku on?",
+   "Kestää vain puoli tuntia ilman laturia",
+   "Suojaa tabletin akkua ylilataukselta"
+  ],
+  "answer": "Sivulla ”{os:m-power}” kytke ”{os:bc-set}”, jos laitteesi osaa sen. Sivu ”{os:m-test}” näyttää, missä kunnossa akku vielä on."
+ },
+ "touch-test": {
+  "ask": [
+   "Kosketusnäyttö ei vastaa yhdestä kohdasta",
+   "Testaa laite",
+   "Toimiiko tässä tabletissa kaikki?",
+   "Lasin yksi kulma on kuollut",
+   "Tarkista laitteisto",
+   "Ostin juuri tämän tabletin, onko se kunnossa?",
+   "Sormeani ei tunnisteta tuolta alhaalta",
+   "Kokeile kaiutinta, nappeja ja kosketusta",
+   "Laitteen diagnostiikka"
+  ],
+  "answer": "Sivu ”{os:m-test}” kokeilee kosketuksen, äänen, napit, akun ja kiinni olevat laitteet. Kosketusnäyttöä testatessa maalaa se sormella vihreäksi: tummaksi jäävä ei vastaa."
+ },
+ "storage-full": {
+  "ask": [
+   "Muisti on täynnä",
+   "Tila ei riitä",
+   "Vapauta tilaa laitteesta",
+   "Levy täynnä",
+   "Uusille pelloille ei ole tilaa",
+   "Montako gigaa on vapaana?",
+   "Sanoo, että muisti on vähissä",
+   "Mitä voin heittää pois, että saan tilaa?",
+   "Levytila loppuu"
+  ],
+  "answer": "Kopioi tarpeettomat pellot tikulle ja poista ne sivulla ”{os:m-fields}”. Vapaa tila näkyy sivulla ”{os:m-service}”."
+ },
+ "too-hot": {
+  "ask": [
+   "Laite on tosi kuuma",
+   "Hidastuu auringossa",
+   "Tabletti sammuu helteessä",
+   "Sen päällä voisi paistaa kananmunan",
+   "Ylikuumeneminen",
+   "Paistuu tuulilasin takana",
+   "On tahmea keskipäivällä",
+   "Mikä sen lämpötila on?",
+   "Kesällä sammuu hytissä itsekseen"
+  ],
+  "answer": "Pidä se poissa auringosta ja ilma-aukot vapaina. Kuumana se hidastuu ja voi sammua itse. Lämpötila näkyy sivulla ”{os:m-service}”."
+ },
+ "go-back": {
+  "ask": [
+   "Palaa vanhaan versioon",
+   "Uusi versio on huonompi",
+   "Peru päivitys",
+   "Päivityksen jälkeen mikään ei toimi kunnolla",
+   "Edellinen oli parempi",
+   "Vaihda vanhempaan",
+   "Laita viime viikon ohjelma takaisin",
+   "Kelaa takaisin",
+   "Päivitys rikkoi sen"
+  ],
+  "answer": "Sivulla ”{os:m-update}” kohdassa ”{os:up-back}” valitse ”{os:up-back-app}” tai ”{os:up-back-system}”. Pellot ja asetukset säilyvät. Tee se paikallaan seistessä."
+ },
+ "update-stick": {
+  "ask": [
+   "Päivitä ilman nettiä",
+   "Asenna uusi versio tikulta",
+   "Päivitystiedosto USB:llä",
+   "Pihassa ei ole verkkoa, miten päivitän?",
+   "Latasin tiedoston kotona tietokoneella",
+   "Offline-päivitys",
+   "Tuo ohjelmisto muistitikulla",
+   "Päivitys muistitikun avulla",
+   "Minkä tiedoston laitan tikulle päivitystä varten?"
+  ],
+  "answer": "Kopioi ladattu päivitystiedosto tietokoneella tikulle ja laita tikku tähän. Sivulla ”{os:m-update}” paina ”{os:up-usb}”. Tee se pihassa, ei juuri ennen töitä."
+ },
+ "pin": {
+  "ask": [
+   "Lukitse asetukset PIN-koodilla",
+   "Unohdin PIN-koodin",
+   "Kukaan muu ei saisi muuttaa mitään",
+   "Työntekijä räplää jatkuvasti asetuksia",
+   "Suojaa valikot salasanalla",
+   "Lapsilukko",
+   "En muista koodia",
+   "Pidä vieraat poissa asetuksista",
+   "Estä kuljettajan tekemät muutokset"
+  ],
+  "answer": "Sivulla ”{os:m-service}” on ”{os:pi-set}”. Se ei lukitse traktorin ja ohjauksen asetuksia. Unohtunut PIN poistuu asennustikun toiminnolla ”{os:in-repair}”; pellot säilyvät."
+ },
+ "what-happened": {
+  "ask": [
+   "Mikä meni eilen pieleen?",
+   "Miksi se käynnistyi uudelleen?",
+   "Näytä viime päivien viat",
+   "Virhelista",
+   "Sammui kesken työn, miten niin?",
+   "Ongelmien historia",
+   "Katkesiko virta?",
+   "Katso hälytyksiä jälkikäteen",
+   "Toissapäivänä jokin petti, kerro"
+  ],
+  "answer": "Sivulla ”{os:m-service}” lista ”{os:fr-title}” näyttää viimeiset 14 päivää: virtakatkon, pysähtyneen ohjelman sekä vaienneen GPS:n, korjauksen tai moduulin."
+ },
+ "fault-data": {
+  "ask": [
+   "Tallenna tiedot auttajalle",
+   "Jokin on juuri nyt pielessä",
+   "Tee viasta tiedosto",
+   "Lähetä kehittäjälle loki",
+   "Vikailmoitus",
+   "Temppuilee juuri nyt, merkitse se ylös",
+   "Mekaanikko haluaa lokitiedostot",
+   "Kerää diagnostiikka tikulle",
+   "Ilmoita ongelmasta"
+  ],
+  "answer": "Kosketa kelloa vasemmalla alhaalla ja sitten ”{os:rc-mark}”: se merkitsee ajan. Tallenna myöhemmin sivulla ”{os:m-service}” kohdassa ”{os:rc-title}” tiedosto tikulle. Siinä ovat paikat, joissa ajoit."
+ },
+ "map-3d": {
+  "ask": [
+   "Näytä kartta 3D:nä",
+   "Katso peltoa ylhäältä",
+   "Kallista karttaa",
+   "Haluan lintuperspektiivin",
+   "Litteä kartta, kiitos",
+   "Perspektiivi kuten auton navigaattorissa",
+   "Näe kauemmas eteen",
+   "2D-näkymä",
+   "Horisontti on liian alhaalla"
+  ],
+  "answer": "Kosketa vasemmalla näytön kuvaketta, sitten 3D. Siellä olevat nuolet kallistavat karttaa enemmän tai vähemmän, 2D palauttaa näkymän ylhäältä."
+ },
+ "zoom": {
+  "ask": [
+   "Tee kartta isommaksi",
+   "Zoomaa lähemmäs ja kauemmas",
+   "Pohjoisen pitäisi olla ylhäällä",
+   "Näen pellosta liian vähän, mene kauemmas",
+   "Tuo traktori lähemmäs",
+   "Kartta pyörii mukanani, pidä se paikallaan",
+   "Nipistys kahdella sormella",
+   "Näytä koko lohko kerralla",
+   "Pohjoinen vai ajosuunta ylös"
+  ],
+  "answer": "Kartan oikean yläkulman plus ja miinus suurentavat ja pienentävät; kaksi sormeakin käy. Oikealla alhaalla keskimmäinen nappi, jossa on kirjain, vaihtaa näkymän: H on ajosuunta ylhäällä, N on pohjoinen ylhäällä."
+ },
+ "units": {
+  "ask": [
+   "Vaihda mailit ja eekkerit",
+   "Metrinen vai brittiläinen",
+   "Näytä metrit ja hehtaarit",
+   "Näyttää jalkoja, haluan senttejä",
+   "Kilometrit tunnissa, ei mailit",
+   "Tuumat",
+   "Meillä lasketaan eekkereissä",
+   "Vaihda mittajärjestelmä",
+   "Nopeuden yksikkö on väärä"
+  ],
+  "answer": "Avaa kartan vasemman yläkulman valikko ja ”{app:App Settings}”. Kohdassa ”{app:Units}” valitse ”{app:Metric}” tai toinen."
+ },
+ "look": {
+  "ask": [
+   "Näyttää erilaiselta kuin AgOpenGPS",
+   "Muuta nappien sijoittelua",
+   "Laita napit sinne, missä ne olivat",
+   "Olin tottunut vanhaan näyttöön",
+   "Mihin kaikki kuvakkeeni menivät?",
+   "Klassinen asettelu",
+   "En löydä tästä järjestyksestä mitään",
+   "Tee kuin Windows-ohjelmassa",
+   "Vaihda AgOpenWebin ulkoasuun"
+  ],
+  "answer": "Kosketa vasemmalla näytön kuvaketta, sitten ”{app:Screen & Alerts}”: kohdassa ”{app:Look}” valitset AgOpenGPS:n tai AgOpenWebin asettelun. Napit tekevät molemmissa saman."
+ },
+ "first-steps": {
+  "ask": [
+   "Mitä teen ensin?",
+   "Säädä pääte askel askeleelta",
+   "Olen ihan uusi tässä",
+   "Purin juuri paketista, miten aloitan?",
+   "Aloittelijan opas",
+   "En ole koskaan käyttänyt opastusta, auta",
+   "Vie minut koko käyttöönoton läpi",
+   "Mistä tämän boksin kanssa aloitetaan?",
+   "Alkuun pääseminen"
+  ],
+  "answer": "Avaa ”{os:m-ready}” ja paina ”{os:gu-again}”. Se vie läpi kielen, WiFin, kaapelin ja moduulit, GPS:n ja korjauksen ja näyttää, toimiiko kukin."
+ },
+ "all-ready": {
+  "ask": [
+   "Onko kaikki valmista töihin?",
+   "Tarkista kone ennen aloitusta",
+   "Minkä valon pitää olla vihreä?",
+   "Voiko lähteä?",
+   "Pikatarkistus aamulla",
+   "Ovatko GPS, RTK ja levyt kunnossa?",
+   "Kaiken tila",
+   "Mitä vielä puuttuu ennen lähtöä?",
+   "Lähtöä edeltävä tarkistus"
+  ],
+  "answer": "Avaa ”{os:m-ready}”: GPS, korjaus, moduulit, netti ja virta ovat samalla sivulla. Kosketa riviä, joka ei ole vihreä, niin aukeaa sivu, joka auttaa."
+ },
+ "road": {
+  "ask": [
+   "Näytä tie pellolle",
+   "Navigointi maantiellä",
+   "Aja osoitteeseen",
+   "Miten pääsen naapurikylän lohkolle?",
+   "Navi",
+   "Opasta minut kotiin",
+   "Reittisuunnittelu tilalle",
+   "En tiedä, missä se maa on, vie minut",
+   "Käännös käännökseltä -ohjeet"
+  ],
+  "answer": "Sulje ensin pelto. Avaa vasemmalta ”{app:Field Operations}” ja ”{app:Road navigation}”: valitse tallennettu pelto, osoite tai kohta kartalta. Nopeus, jarrut ja liikenne jäävät sinulle."
+ },
+ "firmware": {
+  "ask": [
+   "Kirjoita moduuliin uusi laiteohjelmisto",
+   "Päivitä ohjauskortti",
+   "Flashaa Teensy",
+   "Ohjelmoi levy uudestaan",
+   "Elektroniikka tarvitsee uudemman koodin",
+   "Voiko tässä ladata hex-tiedoston?",
+   "Päivitä AiO-kortti",
+   "Lataa ohjelmisto ohjausboksiin",
+   "Polta Arduino"
+  ],
+  "answer": "Vasemmalta: ”{app:Network IO}”, ”{app:Module configurator}”. ”{app:Write over the network}” toimii, kun moduulissa on jo sellainen ohjelmisto; USB:n kautta tarvitaan Windows-tietokone. Seiso paikallasi, automaattiohjaus pois, äläkä sammuta moduulia kesken!"
+ },
+ "white-map": {
+  "ask": [
+   "Kartta on valkoinen tai tyhjä",
+   "Karttaa ei näy",
+   "Kuva on käynnistyksen jälkeen musta",
+   "Pellon paikalla vain tyhjä sivu",
+   "Grafiikka on rikki",
+   "Mitään ei piirry",
+   "Jää mustaksi buutin jälkeen",
+   "Kuva on sotkua, raitoja ja välkettä",
+   "Turvallinen grafiikka"
+  ],
+  "answer": "Käynnistä ensin laite uudelleen. Kun kaksi käynnistystä peräkkäin epäonnistuu, seuraava näyttää valikon: valitse turvallinen grafiikka, hitaampi mutta piirtää. Jos vain kartta jää valkoiseksi, tallenna auttajalle sivulla ”{os:m-service}” ”{os:rc-title}”."
+ },
+ "what-can-you": {
+  "ask": [
+   "Mitä osaat?",
+   "Mitä voin kysyä sinulta?",
+   "Kuka olet?",
+   "Hei",
+   "Auta minua",
+   "Oletko robotti vai ihminen?",
+   "Mihin sinusta on hyötyä?",
+   "Anna esimerkkikysymys",
+   "Osaatko ajaa puolestani vai vain jutella?"
+  ],
+  "answer": "Tunnen tämän päätteen: ohjauksen, GPS:n, linjat, pellot, verkot ja asetukset. Selitän ja näytän, mihin koskea. En koskaan ohjaa, kytke tai muuta mitään."
+ }
+}
