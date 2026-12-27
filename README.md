@@ -13,7 +13,7 @@ in your own language. It explains and shows. It never steers, switches or change
 | Understanding speech | Measured with made voices and made noise: [TRIAL.md](docs/TRIAL.md) |
 | The "?" and its panel | Work in the browser with a made-up machine; not yet in AgOpenOS |
 | The part on the internet, reading aloud | Not begun |
-| Built into AgOpenOS | Not begun; how it would be: [AGOPENOS.md](docs/AGOPENOS.md) |
+| Built into AgOpenOS | On a trial branch, in no release. In a virtual machine every check of it passes (2026-12-27, `.github/workflows/trial.yml`); not yet tried on a real terminal. How it is done: [AGOPENOS.md](docs/AGOPENOS.md) |
 
 No native speaker has checked the texts. Nothing has been tried in a real cab.
 
