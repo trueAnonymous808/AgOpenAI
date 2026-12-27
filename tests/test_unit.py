@@ -12,7 +12,7 @@ import unittest
 TOP = pathlib.Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(TOP / "service"), str(TOP / "trial")]
 import score  # noqa: E402
-from aoa import search, texts  # noqa: E402
+from aoa import rules, search, texts  # noqa: E402
 try:
     import noise  # the trial needs numpy, the product does not
 except ImportError:
@@ -64,6 +64,8 @@ class Knowledge(unittest.TestCase):
             for i, e in texts.load(KNOW, lang).items():
                 if "answer" in e:
                     self.assertIsNotNone(texts.fill(e["answer"], own, app), (lang, i, texts.marks(e["answer"])))
+            for code, text in (texts.read(KNOW / f"why/{lang}.json") if (KNOW / f"why/{lang}.json").exists() else {}).items():
+                self.assertIsNotNone(texts.fill(text, own, app), (lang, code))
 
 
 class Questions(unittest.TestCase):
@@ -82,6 +84,49 @@ class Texts(unittest.TestCase):
         self.assertEqual(texts.fill("Open {os:a}, then {app:Go on…}.", {"a": "Fields"}, {"Go on…": "Weiter…"}), "Open Fields, then Weiter.")
         self.assertIsNone(texts.fill("Open {os:gone}.", {}, {}))
         self.assertEqual(texts.load(KNOW, "xx"), {})
+
+
+class Rules(unittest.TestCase):
+    ON = {"app": True, "operator": True, "steer": True, "line": True, "lost": False, "fix": 4, "modules": {"steer": True}}
+    OFF = ON | {"steer": False}
+
+    def test_each_reason(self):
+        on, off = self.ON, self.OFF
+        for state, code in (
+                (None, "program"), ({}, "program"), (off | {"app": False}, "program"), (off | {"operator": False, "line": False}, "not-operator"),
+                (on, "steers"), (on | {"sim": True}, "simulator"), (on | {"modules": {"steer": False}, "idle": True}, "module-silent"), (on | {"idle": True}, "module-idle"),
+                (off | {"line": False, "said": "AutoSteer disengaged - RTK fix lost", "ago": 5}, "no-line"),
+                (off | {"said": "AutoSteer disengaged - RTK fix lost", "ago": 5, "fix": 5}, "rtk-lost"),
+                (off | {"said": "AutoSteer disengaged - RTK fix lost", "ago": 5}, "rtk-back"),
+                (off | {"said": "AutoSteer disengaged - RTK fix lost", "ago": 601}, "press"),
+                (off | {"said": "AutoSteer disengaged - no line to follow", "ago": 5}, "press"),
+                (off | {"said": "AutoSteer off: no GPS/guidance update for over 1 s", "ago": 5}, "gps-lost"),
+                (off | {"said": "AutoSteer is off while the steer wizard is open", "ago": 1}, "wizard"),
+                (off | {"said": "AutoSteer off: steer module stopped steering (switch, button or kickout), pressure sensor 80% (trip point 70%)", "ago": 1}, "module-off"),
+                (off | {"said": "AutoSteer disengaged - above maximum steering speed (25.0 km/h)", "ago": 1}, "too-fast"),
+                (off | {"said": "something new", "ago": 1, "lost": True}, "gps-lost"), (off | {"modules": {"steer": False}}, "module-silent"), (off | {"modules": None}, "press"),
+                ({"app": True}, "unknown")):
+            self.assertEqual(rules.steering(state), code, state)
+
+    def test_a_receiver_without_rtk_steers(self):
+        self.assertEqual(rules.steering(self.ON | {"fix": 1}), "steers")
+        self.assertEqual(rules.steering(self.OFF | {"fix": 1}), "press")
+
+    def test_every_code_has_its_text(self):
+        for path in (KNOW / "why").glob("*.json"):
+            why = texts.read(path)
+            self.assertEqual(set(why), rules.CODES, path.name)
+            for code, text in why.items():
+                self.assertLess(len(text), 330, code)
+
+    @unittest.skipUnless(APP_UI.exists(), "AgOpenWeb is not beside this folder")
+    def test_the_program_still_says_so(self):
+        shared = TOP.parent / "AgOpenWeb/Shared"
+        source = "".join(p.read_text(encoding="utf-8-sig") for d in ("AgOpenWeb.ViewModels", "AgOpenWeb.Services/Pipeline", "AgOpenWeb.Services/Navigation", "AgOpenWeb.Models/Configuration")
+                         for p in (shared / d).rglob("*.cs") if "obj" not in p.parts).casefold()
+        for code, parts in rules.SAID:
+            for part in parts:
+                self.assertIn(part, source, code)
 
 
 class Search(unittest.TestCase):

@@ -1,0 +1,59 @@
+"""Why it does not steer: worked out from what the program's page tells, in the program's own order. No model, no guess.
+
+state (what is not known is left out, or None):
+  app       the program answers                    operator  this screen commands the machine
+  steer     AutoSteer is on                        idle      it is on, but the module says that it does not steer
+  line      a line, curve or contour to follow     lost      no position
+  fix       4 is RTK                               had_rtk   there was an RTK fix since the start
+  sim       the simulator drives                   modules   {"steer": heard, "machine": ..., "imu": ...}
+  said      the program's last message about AutoSteer, in English as the program has it
+  ago       seconds since then
+"""
+# The beginning, or a part, of the program's messages (MainViewModel, GpsPipelineService, AutoSteerRules in AgOpenWeb).
+SAID = (
+    ("line-end", ("past end of curve", "end of the recorded path")),
+    ("no-line", ("no active track", "no line to follow", "no contour strip", "contour off", "track changed")),
+    ("wizard", ("steer wizard",)),
+    ("settings", ("overlap must be less", "min steer speed must")),
+    ("antennas", ("dual antenna", "dual heading")),
+    ("rtk-lost", ("rtk fix lost", "no rtk fix")),
+    ("gps-lost", ("no gps/guidance update",)),
+    ("too-fast", ("above maximum steering speed", "faster than 15 km/h")),
+    ("too-slow", ("below minimum steering speed",)),
+    ("module-off", ("steer module stopped steering",)),
+)
+RECENT = 600        # a reason older than ten minutes says nothing about now
+
+
+def code_of(said):
+    said = (said or "").casefold()
+    return next((code for code, parts in SAID if any(p in said for p in parts)), None)
+
+
+def steering(state):
+    """The code of the answer; every code has a text in knowledge/why/."""
+    s = state or {}
+    if not s.get("app"):
+        return "program"
+    if s.get("operator") is False:
+        return "not-operator"
+    silent = (s.get("modules") or {}).get("steer") is False
+    if s.get("steer"):
+        if s.get("sim"):
+            return "simulator"
+        return "module-silent" if silent else "module-idle" if s.get("idle") else "steers"
+    if s.get("line") is False:
+        return "no-line"
+    ago = s.get("ago")
+    code = code_of(s.get("said")) if ago is not None and 0 <= ago <= RECENT else None
+    # What it said about the line is over when there is a line now.
+    if code and not (code in ("no-line", "line-end") and s.get("line")):
+        return "rtk-back" if code == "rtk-lost" and s.get("fix") == 4 else code
+    if s.get("lost"):
+        return "gps-lost"
+    if silent:
+        return "module-silent"
+    return "press" if s.get("line") else "unknown"
+
+
+CODES = {c for c, _ in SAID} | {"program", "not-operator", "simulator", "module-silent", "module-idle", "steers", "rtk-back", "press", "unknown"}
