@@ -1,0 +1,62 @@
+# The helper inside AgOpenOS, in a virtual machine. By hand only. What is built here stays here: no image is kept,
+# only pictures and logs of the trial.
+name: Trial in AgOpenOS
+on:
+  workflow_dispatch:
+    inputs:
+      os_ref:
+        description: AgOpenOS branch or commit that can include the helper
+        default: ask
+      app_ref:
+        description: AgOpenWeb commit
+        required: true
+permissions:
+  contents: read
+jobs:
+  trial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: os
+    steps:
+      - name: Is there a virtual machine here at all?
+        working-directory: .
+        run: ls -l /dev/kvm && nproc && free -h && df -h /
+      - uses: actions/checkout@v4
+        with: { repository: trueAnonymous808/AgOpenOS, ref: '${{ inputs.os_ref }}', path: os }
+      - uses: actions/checkout@v4
+        with: { repository: trueAnonymous808/AgOpenWeb, ref: '${{ inputs.app_ref }}', path: os/work/agopenweb }
+      - uses: actions/checkout@v4
+        with: { path: os/work/agopenai }
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 10.0.x }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: python3 -m unittest tests.test_unit.Ask tests.test_unit.Together tests.test_unit.ProgramLanguage -v
+      - run: bash build/publish-app.sh work/agopenweb out/app
+      - name: Build the image, signed with a key for this run only
+        run: |
+          bash build/in-docker.sh --app out/app --ask work/agopenai --version trial --repo trueAnonymous808/AgOpenOS
+          sudo chown -R "$USER" out keys
+      - name: Virtual machine tools
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends qemu-system-x86 ovmf zbar-tools mtools dosfstools
+          sudo chmod 666 /dev/kvm
+      - name: Try it
+        run: |
+          set -o pipefail; mkdir -p out/vm
+          python3 tests/vm/run.py --scenario ask --image out/agopenos-trial.img.gz --app out/agopenos-program-trial.aowapp \
+            --key keys/update.key --out out/vm/ask 2>&1 | tee out/vm/ask.log && fail=0 || fail=1
+          cat out/vm/ask/result.md >> "$GITHUB_STEP_SUMMARY" || true
+          exit $fail
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vm-records-ask
+          retention-days: 5
+          path: |
+            os/out/vm/*.log
+            os/out/vm/*/*.png
+            os/out/vm/*/*.log
+            os/out/vm/*/result.md
