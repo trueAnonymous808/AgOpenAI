@@ -1,0 +1,125 @@
+'use strict';
+/* The panel behind the "?". It knows nothing of AgOpenOS: whoever puts it on a page says how.
+
+   const ask = AgOpenAI.mount({
+     box,                      // the element it lies over, such as AgOpenOS's <main>
+     button,                   // the "?"
+     call: async request => answer,    // to the service; throws when there is no answer
+     lang: () => 'hu', rtl: () => false,
+     state: () => ({...}),     // see service/aoa/rules.py
+     page: name => {},         // opens a page: 'program', 'wifi', ...
+   });
+   ask.close();                // for example when the machine shuts down
+
+   Text goes in as text everywhere, never as markup. */
+const AgOpenAI = (() => {
+  // The terminal's keyboard has a to z. The search does not mind missing accents, but other alphabets need letters of their own.
+  const LATIN = ['1234567890', 'qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
+  const LETTERS = {
+    ru: ['1234567890', 'йцукенгшщзхъ', 'фывапролджэ', 'ячсмитьбюё'],
+    uk: ['1234567890', 'йцукенгшщзхї', 'фівапролджє', 'ячсмитьбюґ'],
+    bg: ['1234567890', 'явертъуиопш', 'асдфгхйклщ', 'зьцжбнмчю'],
+    ur: ['ا آ ب پ ت ٹ ث ج چ ح خ', 'د ڈ ذ ر ڑ ز ژ س ش ص ض', 'ط ظ ع غ ف ق ک گ ل م ن', 'ں و ؤ ہ ھ ء ئ ی ے'],
+    ta: ['அ ஆ இ ஈ உ ஊ எ ஏ ஐ ஒ ஓ ஔ', 'க ங ச ஞ ட ண த ந ப ம ய ர', 'ல வ ழ ள ற ன ஜ ஷ ஸ ஹ ஃ', 'ா ி ீ ு ூ ெ ே ை ொ ோ ௌ ்'],
+    gu: ['અ આ ઇ ઈ ઉ ઊ ઋ એ ઐ ઓ ઔ', 'ક ખ ગ ઘ ચ છ જ ઝ ટ ઠ ડ ઢ', 'ણ ત થ દ ધ ન પ ફ બ ભ મ', 'ય ર લ વ શ ષ સ હ ળ ઃ ઁ', 'ા િ ી ુ ૂ ૃ ે ૈ ો ૌ ં ્'],
+  };
+  // These need more than keys: one touches a question there.
+  const NO_KEYS = ['ja', 'zh-Hans'];
+
+  function h(tag, attrs, ...kids) {
+    const [name, ...classes] = tag.split('.'), el = document.createElement(name);
+    if (classes.length) el.className = classes.join(' ');
+    if (name === 'button') el.type = 'button';
+    for (const k in attrs || {}) k.startsWith('on') ? el.addEventListener(k.slice(2), attrs[k]) : el.setAttribute(k, attrs[k]);
+    el.append(...kids.flat().filter(k => k !== null && k !== undefined));
+    return el;
+  }
+  const words = parts => parts.map(([text, name]) => name ? h('em', null, text) : text);
+  const lens = () => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS(s.namespaceURI, 'path');
+    s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('style', 'width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round');
+    p.setAttribute('d', 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 21 21'); s.append(p); return s; };
+
+  function mount({ box, button, call, lang, rtl, state, page }) {
+    let text = {}, first = null, turn = 0;       // turn: an answer that comes after the next question is dropped
+    const title = h('b'), body = h('div.aoa-body'), close = h('button.aoa-x', { onclick: shut }, '✕');
+    const input = h('input', { type: 'search', maxlength: 300, autocomplete: 'off', spellcheck: 'false' });
+    const go = h('button', { onclick: find }, lens()), row = h('div.aoa-ask', null, input, go);
+    const panel = h('section', { id: 'aoa-panel', hidden: '' }, h('div.aoa-head', null, title, close), row, body);
+    const note = h('div', { id: 'aoa-note', hidden: '', role: 'status' }), keys = h('div', { id: 'aoa-keys', hidden: '', dir: 'ltr' });
+    box.append(panel, note); document.body.append(keys);
+
+    async function get(request, show) {
+      const mine = ++turn;
+      let answer = null;
+      try { answer = await call({ ...request, lang: lang(), state: state() || {} }); if (!answer || answer.error) throw answer; }
+      catch { if (mine === turn) body.replaceChildren(h('p', null, text.failed || 'The helper does not answer now.'), first ? back() : ''); return; }
+      if (mine === turn) { show(answer); body.scrollTop = 0; }
+    }
+    const question = q => h('button.aoa-q', { onclick: () => get({ do: 'answer', id: q.id }, a => answer(a.answer, [])) }, q.ask);
+    const back = () => h('button.aoa-q', { onclick: start }, '‹ ' + (text.back || ''));
+
+    function start() { turn++; if (first) draw(); body.scrollTop = 0; }
+    function draw() {
+      body.replaceChildren(h('h2', null, text.often), ...first.now.map(question), h('h2', null, text.all),
+        ...first.topics.map(({ topic, all }) => {
+          const list = h('div', { hidden: '' }, all.map(question));
+          return [h('button.aoa-q', { 'aria-expanded': 'false', onclick: e => { list.hidden = !list.hidden; e.currentTarget.classList.toggle('on', !list.hidden); e.currentTarget.setAttribute('aria-expanded', !list.hidden); } }, text[topic]), list];
+        }).flat());
+    }
+    function answer(a, others) {
+      body.replaceChildren(h('div.aoa-a', { role: 'status' }, h('b', null, a.ask), h('p', null, words(a.parts)),
+        h('button.aoa-main', { onclick: () => follow(a) }, text.show)),
+        ...(others.length ? [h('h2', null, text.other), ...others.map(question)] : []), back());
+    }
+    function find() {
+      const asked = input.value.trim();
+      input.blur(); keys.hidden = true;
+      if (!asked) return start();
+      get({ do: 'find', text: asked }, a => {
+        if (a.answer) return answer(a.answer, a.hits);
+        body.replaceChildren(...(a.hits.length ? [h('h2', null, text.meant), ...a.hits.map(question)] : [h('p', null, text.none)]), back());
+      });
+    }
+    // The page that helps, with the answer still to be read, and its buttons not covered.
+    function follow(a) {
+      shut();
+      note.replaceChildren(h('p', null, words(a.parts)), h('button.aoa-x', { onclick: () => { note.hidden = true; }, 'aria-label': text.close }, '✕'));
+      note.hidden = false;
+      page(a.page);
+    }
+
+    function type(c) {
+      const a = input.selectionStart, b = input.selectionEnd;
+      if (c === null) input.setRangeText('', a === b ? Math.max(0, a - 1) : a, b, 'end');
+      else if (input.value.length < 300) input.setRangeText(c, a, b, 'end');
+    }
+    function board() {
+      const rows = LETTERS[lang()] || LATIN, key = (label, act, cls) => h('button' + (cls || ''), { onpointerdown: e => { e.preventDefault(); act(); } }, label);
+      const split = r => r.includes(' ') ? r.split(' ') : [...r];
+      keys.className = rows.length > 4 ? 'many' : '';
+      // A vowel sign alone needs something to sit on.
+      keys.replaceChildren(...rows.map(r => h('div', null, split(r).map(c => key(/^\p{M}$/u.test(c) ? '◌' + c : c, () => type(c))))),
+        h('div', null, key('⌫', () => type(null), '.wide'), key(' ', () => type(' '), '.space'), key('?', () => type('?')), key('✓', find, '.wide.ok')));
+      keys.hidden = false;
+    }
+    input.addEventListener('focus', board);
+    input.addEventListener('blur', () => { keys.hidden = true; });
+    input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) find(); });
+
+    function open() {
+      note.hidden = true; panel.hidden = false; button.setAttribute('aria-expanded', 'true');
+      panel.dir = note.dir = rtl() ? 'rtl' : 'ltr';
+      input.value = ''; row.hidden = NO_KEYS.includes(lang()); row.style.display = row.hidden ? 'none' : '';
+      first = null; body.replaceChildren();
+      get({ do: 'open' }, a => {
+        first = a; text = a.panel; title.textContent = text.title; input.placeholder = text.type;
+        go.setAttribute('aria-label', text.go); close.setAttribute('aria-label', text.close); button.setAttribute('aria-label', text.title);
+        draw();
+      });
+    }
+    function shut() { turn++; input.blur(); keys.hidden = true; panel.hidden = true; button.setAttribute('aria-expanded', 'false'); }
+    button.addEventListener('click', () => panel.hidden ? open() : shut());
+    return { open, close() { shut(); note.hidden = true; } };
+  }
+  return { mount };
+})();

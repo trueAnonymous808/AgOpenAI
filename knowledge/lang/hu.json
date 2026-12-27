@@ -158,5 +158,829 @@
    "Hogyan veszek fel új eszközt?"
   ],
   "answer": "A térkép bal szélén bökj erre: „{app:Vehicle & Tool}”, majd „{app:Configure Tool…}”. Ott add meg a szélességet és a szakaszokat. Minden munkagép megtartja a saját értékeit."
+ },
+ "weaves": {
+  "ask": [
+   "Kígyózik a vonalon",
+   "Ide-oda rángatja a kormányt",
+   "Túl ideges a robotkormány"
+  ],
+  "answer": "Nyisd meg a térkép bal szélén ezt: „{app:Auto Steer Configuration}”, és vedd lejjebb kicsiket lépve ezt: „{app:Proportional Gain}”. Vagy kapcsold be ott ezt: „{app:Automatic tuning}”. Munka közben magától beállítja."
+ },
+ "slow-steer": {
+  "ask": [
+   "Lassan tér vissza a vonalra",
+   "Gyengén és késve kormányoz",
+   "Lemegy a vonalról és alig javít"
+  ],
+  "answer": "Nyisd meg a térkép bal szélén ezt: „{app:Auto Steer Configuration}”, és vedd feljebb kicsiket lépve ezt: „{app:Proportional Gain}”. Vagy kapcsold be ott ezt: „{app:Automatic tuning}”. Munka közben magától megteszi."
+ },
+ "beside-line": {
+  "ask": [
+   "Mindig a vonal mellett megy",
+   "Állandóan ugyanannyival félremegy",
+   "Tíz centivel arrébb viszi a traktort"
+  ],
+  "answer": "Többnyire a dőlés vagy a kormányszög-érzékelő nullpontja rossz. A térkép bal szélén: „{app:Tools}”, majd „{app:Roll Correction}”. Az érzékelőt egyenesen álló kerékkel nullázd itt: „{app:Auto Steer Configuration}”, „{app:Zero WAS}”."
+ },
+ "auto-tune": {
+  "ask": [
+   "Állítsa be magától a kormányzást",
+   "Automata hangolás",
+   "Meg tudja tanulni a traktorom kormányzását?"
+  ],
+  "answer": "Nyisd meg a térkép bal szélén ezt: „{app:Auto Steer Configuration}”, és kapcsold be ezt: „{app:Automatic tuning}”. Munka közben tanul, kis lépésekben, és visszavonja, ami rosszabbul kormányoz."
+ },
+ "steer-wizard": {
+  "ask": [
+   "Az automata kormányzás első beállítása",
+   "Kormányzás varázsló",
+   "Kormány kalibrálása"
+  ],
+  "answer": "A térkép bal szélén nyisd meg ezt: „{app:Tools}”, majd „{app:Steer Wizard}”. Lépésről lépésre végigvezet, a méretektől a kormányszög-érzékelőig. Nyílt, üres helyen csináld."
+ },
+ "motor-test": {
+  "ask": [
+   "Forog a kormánymotor?",
+   "Kormánymotor kipróbálása",
+   "Kerekek mozgatása a képernyőről"
+  ],
+  "answer": "A térkép bal szélén ebben: „{app:Auto Steer Configuration}” nyomd meg ezt: „{app:Free Drive}”, majd a balra és jobbra nyilat. A kerék azonnal mozdul: állj a géppel, és senki ne legyen a kerekeknél."
+ },
+ "roll-zero": {
+  "ask": [
+   "Dőlés nullázása",
+   "Azt hiszi, dől a traktor, pedig vízszintesen áll",
+   "Lejtőn félremegy"
+  ],
+  "answer": "A térkép bal szélén: „{app:Tools}”, majd „{app:Roll Correction}”. Vízszintes helyen nyomd meg ezt: „{app:Zero Roll}”. Pontosabb ez: „{app:Zero by turning round}”. Ott ugyanazon a helyen mindkét irányból mérsz."
+ },
+ "sensor-zero": {
+  "ask": [
+   "Kormányszög-érzékelő nullázása",
+   "Egyenesen áll a kerék, mégis szöget mutat",
+   "Elállítódott a szögszenzor"
+  ],
+  "answer": "Menj egyenesen, és állj meg. Aztán a térkép bal szélén ebben: „{app:Auto Steer Configuration}” nyomd meg ezt: „{app:Zero WAS}”. Az ottani „{app:Smart WAS}” munka közben magától megtalálja a nullpontot."
+ },
+ "steer-method": {
+  "ask": [
+   "Mi az a Stanley és a Pure Pursuit?",
+   "Melyik kormányzási módot válasszam?",
+   "Mi az az MPC?"
+  ],
+  "answer": "Ezek a vonalkövetés módjai. Az „{app:Automatic}” magától választ közülük. A térkép bal szélén ebben vannak: „{app:Auto Steer Configuration}”, ez alatt: „{app:Steering method}”. Váltás után először lassan menj."
+ },
+ "steer-off": {
+  "ask": [
+   "Hogyan kapcsolom ki a robotkormányt?",
+   "Állítsd le a kormányzást",
+   "Kézzel akarok kormányozni"
+  ],
+  "answer": "Bökj a térkép jobb szélén erre: „{app:AutoSteer}”, vagy használd a kormány kapcsolóját. Ha van beállított érzékelő, akkor is elenged, ha elforgatod a kormányt. Az első munka előtt próbáld ki."
+ },
+ "steer-reverse": {
+  "ask": [
+   "Kormányozzon tolatáskor is",
+   "Automata kormányzás hátramenetben",
+   "Tolatáskor elengedi"
+  ],
+  "answer": "A térkép bal szélén ebben: „{app:Auto Steer Configuration}” van egy kapcsoló: „{app:Steer in reverse}”. Lassan próbáld ki, nyílt, üres helyen."
+ },
+ "steer-speed": {
+  "ask": [
+   "Milyen sebességtől kormányoz?",
+   "Az automata kormányzás legnagyobb sebessége",
+   "Kikapcsol, ha gyorsabban megyek"
+  ],
+  "answer": "Két határ van beállítva a térkép bal szélén ebben: „{app:Auto Steer Configuration}”: „{app:Min steer speed}” és „{app:Max steer speed}”. Ezeken kívül elenged. A felsőt ne állítsd nagyobbra, mint ami a munkához kell."
+ },
+ "rtk-bridge": {
+  "ask": [
+   "Rövid RTK-kiesés áthidalása",
+   "Menjen tovább, ha egy pillanatra elmegy az RTK",
+   "A fák mellett elveszik az RTK"
+  ],
+  "answer": "A térkép bal szélén ebben: „{app:Auto Steer Configuration}” van ez: „{app:RTK bridge}”. Rövid ideig magától továbbviszi a pozíciót. Hogy meddig és mekkora hibáig, ott állítod be. Alapból ki van kapcsolva."
+ },
+ "pass-gap": {
+  "ask": [
+   "Kimarad egy sáv két sor között",
+   "Rámegy az előző sorra, pedig jó a szélesség",
+   "Az egyik oldalon nagyobb a hézag"
+  ],
+  "answer": "Használd ezt: „{app:Track gap wizard}”, a térkép bal szélén ezen belül: „{app:Tools}”. Mindkét oldalon megméred a hézagot, és kiszámolja, melyik eltolás rossz."
+ },
+ "implement-line": {
+  "ask": [
+   "A vontatott gép levágja a kanyart",
+   "A munkagép nem a vonalon megy",
+   "Lejtőn lecsúszik a munkagép"
+  ],
+  "answer": "A térkép bal szélén ebben: „{app:Auto Steer Configuration}” kapcsold be ezt: „{app:Trailed implement on the line}”. Így a traktor úgy megy, hogy a gép maradjon a vonalon. Alatta állítod be, mennyit csúszik lejtőn."
+ },
+ "learn-field": {
+  "ask": [
+   "Mindig ugyanott megy le a vonalról",
+   "Jegyezze meg a tábla lejtőjét",
+   "Tanulja meg a tábla rossz helyeit"
+  ],
+  "answer": "A térkép bal szélén ebben: „{app:Auto Steer Configuration}” kapcsold be ezt: „{app:Learn the field}”. Megjegyzi, hol tért le a traktor a vonalról, és legközelebb időben ellenkormányoz. Csak RTK mellett tanul."
+ },
+ "grey-buttons": {
+  "ask": [
+   "Szürkék a gombok",
+   "Nem tudok semmit megnyomni a térképen",
+   "Ez a képernyő csak néz"
+  ],
+  "answer": "Egy másik képernyőnél van az irányítás: egyszerre csak egy vezérelheti a gépet. Bökj a térkép tetején az első jelre, az mutatja, kinél van, és vedd át ott."
+ },
+ "fix-kinds": {
+  "ask": [
+   "Mit jelent az RTK fix és a float?",
+   "Mennyire pontos a pozíció?",
+   "Mit jelent, hogy single?"
+  ],
+  "answer": "Az RTK fix nagyjából két centire pontos. A float még csak beállóban van: néhány deci. Korrekció nélkül egy méter vagy több is lehet a hiba. A térkép tetején lévő jel mutatja, melyik van most."
+ },
+ "ntrip-setup": {
+  "ask": [
+   "NTRIP adatok beírása",
+   "Korrekciós szolgáltatás beállítása",
+   "Hova írom a caster címét és a mount pointot?"
+  ],
+  "answer": "A térkép bal szélén: „{app:Network IO}”, majd „{app:NTRIP Settings}” és „{app:NTRIP Profiles}”. Vegyél fel egy újat a szolgáltatódtól kapott címmel, névvel és jelszóval. A „{app:Find mount points}” megmutatja, miből választhatsz."
+ },
+ "ntrip-login": {
+  "ask": [
+   "Rossz jelszót ír az NTRIP",
+   "Nem enged be a korrekciós szolgáltató",
+   "Bejelentkezés elutasítva"
+  ],
+  "answer": "Nem jó a név, a jelszó vagy a mount point. Javítsd a profilban: a térkép bal szélén „{app:Network IO}”, „{app:NTRIP Settings}”, „{app:NTRIP Profiles}”. A „{app:Test Connection}” azonnal megmondja, jó-e."
+ },
+ "ntrip-second": {
+  "ask": [
+   "Második korrekciós szolgáltató",
+   "Mi van, ha leáll az NTRIP szolgáltatóm?",
+   "Tartalék korrekció"
+  ],
+  "answer": "A profilban, itt: „{app:NTRIP Profiles}”, megadhatsz egy második szolgáltatót is. Átválthatsz kézzel, vagy magától vált, ha az első kiesik. Vissza csak akkor vált, ha te akarod."
+ },
+ "map-shifted": {
+  "ask": [
+   "Elcsúsztak a régi vonalak",
+   "Pár centivel arrébb van a térkép",
+   "Nem ott van a határ, ahol tegnap"
+  ],
+  "answer": "A térkép bal szélén: „{app:Field Tools}”, majd „{app:Offset Fix}”. Ott centinként tolhatod el. Előbb nézd meg, hogy ugyanazt a korrekciós szolgáltatást használod-e, mint a tábla felvételekor."
+ },
+ "wrong-heading": {
+  "ask": [
+   "Rossz irányba néz a traktor a térképen",
+   "Állás közben forog a nyíl",
+   "Rossz az irány"
+  ],
+  "answer": "Egy antennával csak pár méter haladás után tudja az irányt. Két antennánál nézd meg az irány eltolását: a térkép bal szélén „{app:Vehicle & Tool}”, „{app:Configure Vehicle…}”, GPS oldal."
+ },
+ "rtk-off-time": {
+  "ask": [
+   "RTK nélkül kikapcsol a kormányzás",
+   "Meddig kormányoz RTK nélkül?",
+   "Riasztás, ha elveszik az RTK"
+  ],
+  "answer": "Ezt itt állítod be: a térkép bal szélén „{app:Vehicle & Tool}”, „{app:Configure Vehicle…}”, GPS oldal. Hány másodperc RTK nélkül kapcsoljon ki a kormányzás, és szóljon-e a riasztás."
+ },
+ "simulator": {
+  "ask": [
+   "Szimulátor kikapcsolása",
+   "Magától megy a traktor a térképen",
+   "Gyakorlás traktor nélkül"
+  ],
+  "answer": "Nyisd meg a térkép bal felső sarkában a menüt, és bökj erre: „{app:Simulator}”. Ezzel be és ki is kapcsolod. Amíg be van kapcsolva, a térkép nem az igazi traktort mutatja."
+ },
+ "satellites": {
+  "ask": [
+   "Hány műhold van?",
+   "Hol látom a GPS adatait?",
+   "A korrekció kora"
+  ],
+  "answer": "Bökj a térkép tetején a GPS jelére: ott vannak a műholdak, a pontosság és a korrekció kora. Ha a kora több tíz másodperc, akkor nem érkezik a korrekció."
+ },
+ "antenna": {
+  "ask": [
+   "Antenna helyének beállítása",
+   "Antenna magassága",
+   "Áthelyeztem a GPS antennát"
+  ],
+  "answer": "A térkép bal szélén: „{app:Vehicle & Tool}”, majd „{app:Configure Vehicle…}”. Mérd meg a talajtól mért magasságot, a távolságot a hátsó tengelytől és a középvonaltól. A rossz magasság lejtőn hibát okoz."
+ },
+ "curve": {
+  "ask": [
+   "Görbe vonal felvétele",
+   "Vezetés íves soron",
+   "Kanyargós vonalat kövessen, ne egyenest"
+  ],
+  "answer": "Bökj a térkép alján az AB gombra, válaszd ezt: „{app:Quick AB Line}”, ott pedig ezt: „{app:Curve}”. Menj végig az íven az elejétől a végéig, és zárd le."
+ },
+ "choose-line": {
+  "ask": [
+   "Másik vonal kiválasztása",
+   "Mentett vonal újra használata",
+   "Melyik AB vonal aktív?"
+  ],
+  "answer": "Bökj a térkép alján az AB gombra, nyisd meg a vonalak listáját, és bökj arra, amelyik kell. A jobb szélen ez vált a következőre: „{app:Next track}”."
+ },
+ "delete-line": {
+  "ask": [
+   "AB vonal törlése",
+   "Vonal átnevezése",
+   "Régi vonalak eltüntetése"
+  ],
+  "answer": "Bökj a térkép alján az AB gombra, és nyisd meg a vonalak listáját. Válaszd ki a vonalat: ott átnevezheted vagy törölheted. A törölt vonal nem jön vissza."
+ },
+ "nudge": {
+  "ask": [
+   "Vonal eltolása egy kicsit",
+   "AB vonal arrébb húzása",
+   "A vonal a traktornál legyen"
+  ],
+  "answer": "Bökj a térkép alján az AB gombra: az ottani nyilakkal oldalra tolod a vonalat. Ez pedig oda hozza, ahol a traktor áll: „{app:Snap line to pivot}”."
+ },
+ "auto-track": {
+  "ask": [
+   "Válassza magától a legközelebbi vonalat",
+   "Automatikus vonalváltás",
+   "Találja meg, melyik vonalnál állok"
+  ],
+  "answer": "Bökj a térkép jobb szélén erre: „{app:Auto track}”. Ezután magától a traktorhoz legközelebbi vonalat veszi. Ha nincs ott a gomb, itt kapcsolható be: „{app:Screen & Alerts}”."
+ },
+ "contour": {
+  "ask": [
+   "Kövesse a már megművelt rész szélét",
+   "Menjen az előző sorom mellett",
+   "Kontúr követés"
+  ],
+  "answer": "Bökj a térkép jobb szélén erre: „{app:Contour}”. Ezután a már megművelt rész szélét követi, AB vonal nélkül. Görbe szélű táblán jó."
+ },
+ "headland": {
+  "ask": [
+   "Forgó létrehozása",
+   "Forgó szélességének beállítása",
+   "Hely a fordulásnak a tábla végén"
+  ],
+  "answer": "Előbb legyen határa a táblának. A térkép bal szélén: „{app:Field Tools}”, „{app:Field Builder}”, „{app:Headland}” oldal, és ott adj hozzá egyet: körben, vagy csak a táblavégekre."
+ },
+ "headland-sections": {
+  "ask": [
+   "Szakaszok ki a forgóban",
+   "Forduláskor is permetez",
+   "A forgót a végén művelem meg"
+  ],
+  "answer": "A térkép alján ez dönti el, dolgozhatnak-e ott a szakaszok: „{app:Section control in headland}”. Előbb legyen megrajzolva és bekapcsolva a forgó."
+ },
+ "flag": {
+  "ask": [
+   "Kő megjelölése a térképen",
+   "Zászló lerakása",
+   "Jegyezzen meg egy rossz helyet a táblán"
+  ],
+  "answer": "Bökj a térkép alján a zászlóra, és válaszd ezt: „{app:Place Flag Here}”, vagy máshova ezt: „{app:Place Flag on Map}”. Mindet itt látod és törlöd: „{app:Flag List}”."
+ },
+ "tramlines": {
+  "ask": [
+   "Művelőút készítése",
+   "Nyom a permetezőnek",
+   "Hagyjon keréknyomot vetéskor"
+  ],
+  "answer": "Előbb legyen vonal. A térkép bal szélén: „{app:Field Tools}”, „{app:Field Builder}”, „{app:Tram}” oldal. Ott adod meg a permetező szélességét és a menetek számát."
+ },
+ "no-turn": {
+  "ask": [
+   "Nem csinál fordulót",
+   "Azt írja, nincs hely a forduláshoz",
+   "Nem engedi a fordulást"
+  ],
+  "answer": "A következő sornak és a fordulónak is elég hely kell. Itt: „{app:Vehicle & Tool}”, „{app:Configure Tool…}”, „{app:U-Turn}” oldal, a kisebb sugár vagy a határtól mért kisebb távolság több helyet ad. Ahol így sem fér el, fordulj kézzel."
+ },
+ "turn-size": {
+  "ask": [
+   "Nagyobb ívben forduljon",
+   "Fordulási sugár beállítása",
+   "Túl szűk a forduló a munkagépnek"
+  ],
+  "answer": "A térkép bal szélén: „{app:Vehicle & Tool}”, „{app:Configure Tool…}”, „{app:U-Turn}” oldal. Ott van a sugár, a határtól mért távolság és a forduló utáni egyenes szakasz."
+ },
+ "skip-rows": {
+  "ask": [
+   "Sorok kihagyása forduláskor",
+   "Minden második sorba forduljon",
+   "Hagyjon ki egy sort"
+  ],
+  "answer": "A térkép alján két gomb szolgál erre: az egyik bekapcsolja a kihagyást, a másik számolja, hány sort hagyjon ki. A kihagyottakat visszafelé műveled meg."
+ },
+ "turn-by-hand": {
+  "ask": [
+   "Forduljon most balra",
+   "Forduló gombnyomásra",
+   "Én indítsam a fordulást"
+  ],
+  "answer": "Bekapcsolt kormányzásnál bökj a térképen a balra vagy jobbra mutató sárga nyílra. Ha nincsenek ott a nyilak, itt kapcsolod be: „{app:Screen & Alerts}”."
+ },
+ "recorded-path": {
+  "ask": [
+   "Vegye fel az utat, és menjen rajta újra",
+   "Ugyanaz az út ismétlése",
+   "Útvonal rögzítése"
+  ],
+  "answer": "Nyitott táblánál a térkép bal szélén: „{app:Field Tools}”, majd „{app:Recorded Path}”. Menet közben felveszed, elmented, később a listából indítod."
+ },
+ "obstacle": {
+  "ask": [
+   "Oszlop van a táblában",
+   "Sziget a táblán belül",
+   "Tó körül ne dolgozzon"
+  ],
+  "answer": "Ha már van határ, nyisd meg a térkép bal szélén ezt: „{app:Field Tools}”, majd „{app:Boundary}”. Járd körbe az akadályt, vagy rajzold meg. Azon belül kikapcsolnak a szakaszok. Kikerülni neked kell."
+ },
+ "pivot-field": {
+  "ask": [
+   "Vezetés körben",
+   "Körforgós öntözőjű tábla",
+   "Vonalak a kör közepe körül"
+  ],
+  "answer": "Bökj a térkép alján az AB gombra, majd erre: „{app:Quick AB Line}”. Ez alatt: „{app:Water Pivot}” végigmész a kör egy részén, vagy beírod a közepének a helyét."
+ },
+ "easy-drive": {
+  "ask": [
+   "Egyenesen menni tábla nélkül",
+   "Gyors vezetés csak mára",
+   "Azonnal indulnék, mentés nélkül"
+  ],
+  "answer": "A térkép bal szélén: „{app:Field Operations}”, majd „{app:Easy Drive}”. Írd be a munkaszélességet, és indulhatsz. Bezáráskor semmi nem marad meg belőle."
+ },
+ "line-from-edge": {
+  "ask": [
+   "Vonal a tábla széle mentén",
+   "AB vonal a határból",
+   "A leghosszabb oldallal párhuzamosan"
+  ],
+  "answer": "Bökj a térkép alján az AB gombra, majd erre: „{app:Quick AB Line}”. Ez alatt: „{app:From Field Boundary}” a leghosszabb oldalból, minden oldalból vagy a határ ívéből csinál vonalat."
+ },
+ "clear-coverage": {
+  "ask": [
+   "Festés törlése",
+   "Tábla kezdése elölről",
+   "Megművelt terület törlése a térképről"
+  ],
+  "answer": "A térkép bal szélén: „{app:Field Tools}”, majd „{app:Delete Applied Area}”. Nem vonható vissza. Új munkához inkább új munkát indíts a táblán, akkor a régi is megmarad."
+ },
+ "overlap": {
+  "ask": [
+   "Átfedés beállítása",
+   "Tíz centit fedjenek át a sorok",
+   "Szándékos hézag a sorok között"
+  ],
+  "answer": "A térkép bal szélén: „{app:Vehicle & Tool}”, „{app:Configure Tool…}”, „{app:Tool}” oldal, ott „{app:Offset}”. Ennél: „{app:Overlap / gap}” írod be, mennyi legyen, és hogy átfedés vagy hézag."
+ },
+ "section-timing": {
+  "ask": [
+   "Késve kapcsolnak a szakaszok",
+   "Túl korán nyitja a szórófejeket",
+   "Kimarad egy csík a forgónál"
+  ],
+  "answer": "A térkép bal szélén: „{app:Vehicle & Tool}”, „{app:Configure Tool…}”, „{app:Tool}” oldal, ott „{app:Timing}”. Nagyobb „{app:Look ahead on (s)}” korábban nyit, nagyobb „{app:Look ahead off (s)}” korábban zár."
+ },
+ "section-setup": {
+  "ask": [
+   "Hány szakaszos a permetezőm?",
+   "Szakaszok szélességének beállítása",
+   "A keret felosztása szakaszokra"
+  ],
+  "answer": "A térkép bal szélén: „{app:Vehicle & Tool}”, „{app:Configure Tool…}”, „{app:Tool}” oldal, ott „{app:Sections}”. Írd be, hány van, és mindegyik szélességét. Az összegük a munkaszélesség."
+ },
+ "one-section": {
+  "ask": [
+   "Egy szakasz kikapcsolása kézzel",
+   "Csak a keret bal oldalát zárnám",
+   "Szakaszok kézi kapcsolása"
+  ],
+  "answer": "Bökj a térkép alján a szakasz gombjára: a ki, az automata és a be között vált. A jobb szélen ez mindet kézire teszi: „{app:Manual sections}”."
+ },
+ "area-done": {
+  "ask": [
+   "Hány hektárt csináltam meg?",
+   "Mennyi van még hátra a táblából?",
+   "Mikor leszek kész?"
+  ],
+  "answer": "Bökj a térkép tetején a számokat mutató sorra: ott a megművelt és a hátralévő terület, az átfedés és a hátralévő idő. A korábbi napok itt vannak: „{os:m-worklog}”."
+ },
+ "hydraulic": {
+  "ask": [
+   "Emelje ki a munkagépet a forgóban",
+   "Automatikus hidraulikus emelés",
+   "Nem emel magától a munkagép"
+  ],
+  "answer": "Gépmodul és forgó kell hozzá. Itt kapcsolod be: a térkép bal szélén „{app:Vehicle & Tool}”, „{app:Configure Tool…}”, „{app:Machine}” oldal, az emelés és süllyesztés idejével. Úgy próbáld ki, hogy senki nincs a gép közelében."
+ },
+ "isobus": {
+  "ask": [
+   "ISOBUS munkagép csatlakoztatása",
+   "Task controller ISOBUS-on",
+   "Nem látja a gépet a CAN buszon"
+  ],
+  "answer": "Dugd be a CAN adaptert. Aztán a térkép bal szélén: „{app:Network IO}”, „{app:ISOBUS}”, válaszd ki az adaptert, és indítsd el. A „{os:m-test}” oldal megmutatja, megvan-e az adapter, és válaszol-e valaki."
+ },
+ "hard-edge": {
+  "ask": [
+   "Forduláskor kicsap a gép a kerítésen túlra",
+   "A munkagép maradjon a táblán belül",
+   "Árok van a tábla szélén"
+  ],
+  "answer": "A térkép bal szélén: „{app:Field Tools}”, „{app:Boundary}”, és jelöld keménynek a határt. Így forduláskor a munkagép is bent marad. Széles géppel ilyenkor kevesebb automata forduló fér el."
+ },
+ "aerial": {
+  "ask": [
+   "Műholdkép mutatása",
+   "Nincs légi felvétel a térképen",
+   "Fénykép a tábla alatt"
+  ],
+  "answer": "A térkép bal szélén nyisd meg ezt: „{app:Screen & Alerts}”, és kapcsold be ezt: „{app:Aerial Imagery}”. Először internet kell hozzá, és olyan tábla, aminek van határa. Utána a gépen marad."
+ },
+ "new-field": {
+  "ask": [
+   "Új tábla létrehozása",
+   "Először vagyok ezen a táblán",
+   "Tábla felvétele itt"
+  ],
+  "answer": "Állj a táblára. A térkép bal szélén: „{app:Field Operations}”, majd „{app:New Field}”, és írj be egy nevet. Utána vedd fel a határt, és csinálj egy vonalat."
+ },
+ "open-field": {
+  "ask": [
+   "Tábla megnyitása",
+   "Munka kezdése egy mentett táblán",
+   "Hol vannak a tábláim?"
+  ],
+  "answer": "A térkép bal szélén: „{app:Field Operations}”, majd „{app:Fields}”. Bökj a táblára, és nyomd meg ezt: „{app:Start a job on this field}”. Így megmarad, amit megművelsz."
+ },
+ "go-on": {
+  "ask": [
+   "Folytatás onnan, ahol tegnap abbahagytam",
+   "Utolsó munka folytatása",
+   "Ugyanaz a tábla tovább"
+  ],
+  "answer": "A térkép bal szélén: „{app:Field Operations}”, majd „{app:Resume Last Job}”. A régebbi munkák itt vannak: „{app:Jobs}”. Bökj rá, és folytatódik."
+ },
+ "close-field": {
+  "ask": [
+   "Tábla bezárása",
+   "Kész vagyok a táblával",
+   "Munka mentése"
+  ],
+  "answer": "A térkép bal szélén: „{app:Field Operations}”, majd „{app:Close}”. A munka menet közben magától mentődik. Ha nem mentett festésre kérdez rá, válaszd ezt: „{app:Save to Job}”."
+ },
+ "delete-field": {
+  "ask": [
+   "Tábla törlése",
+   "Régi táblák eltávolítása",
+   "Túl sok tábla van a listában"
+  ],
+  "answer": "A „{os:m-fields}” oldalon jelöld ki a táblákat, és nyomd meg ezt: „{os:fi-del}”. Ha nyitva van, előbb zárd be. Innen egy ideig még visszahozhatod: „{os:fi-kept}”."
+ },
+ "kml": {
+  "ask": [
+   "KML fájl betöltése",
+   "Tábla a Google Earth-ből",
+   "Tábla ISO-XML fájlból"
+  ],
+  "answer": "Másold a fájlt pendrive-ra, és dugd be. A „{os:m-fields}” oldalon válaszd ezt: „{os:fi-stick}”, és másold át. Aztán a térkép bal szélén: „{app:Field Operations}”, majd „{app:From KML}” vagy „{app:From ISO-XML}”."
+ },
+ "fields-to-stick": {
+  "ask": [
+   "Tábláim másolása pendrive-ra",
+   "Táblák átvitele a számítógépre",
+   "Csak a táblák mentése"
+  ],
+  "answer": "Dugj be egy pendrive-ot. A „{os:m-fields}” oldalon jelöld ki a táblákat, és nyomd meg ezt: „{os:fi-out}”. Várd meg, amíg kiírja, hogy kihúzhatod."
+ },
+ "send-field": {
+  "ask": [
+   "Tábla átküldése a másik traktorra",
+   "Tábla másolása pendrive nélkül",
+   "Tábla áthozása a másik gépről"
+  ],
+  "answer": "Mindkettő ugyanazon a WiFin legyen. Amelyik kapja, azon a „{os:m-fields}” oldalon: „{os:sh-get}”. Kiír egy kódot. A másikon jelöld ki a táblát, nyomd meg ezt: „{os:sh-send}”, és írd be a kódot."
+ },
+ "agshare": {
+  "ask": [
+   "Tábla feltöltése az AgShare-re",
+   "Táblák letöltése az internetről",
+   "Mi az az AgShare?"
+  ],
+  "answer": "Az AgShare ingyenes internetes tárhely tábláknak. A térkép bal szélén ebben van: „{app:Field Operations}”. Ott a feltöltés, a letöltés és a kulcs. A kulcsot az AgShare-fiókodban kapod."
+ },
+ "work-log": {
+  "ask": [
+   "Hol látom, melyik nap mit csináltam?",
+   "Múlt heti órák és hektárok",
+   "Excel táblázat a munkáimról"
+  ],
+  "answer": "A „{os:m-worklog}” oldal naponként mutatja: tábla, gép, óra, hektár. Magától íródik, amíg nyitva van egy munka. Ez Excel táblázatot készít: „{os:wl-save}”."
+ },
+ "auto-copy": {
+  "ask": [
+   "Másolja magától a táblákat",
+   "Automatikus mentés pendrive-ra",
+   "Bent hagynék egy pendrive-ot mentésnek"
+  ],
+  "answer": "A „{os:m-usb}” oldalon kapcsold be ezt: „{os:us-auto}”. A bent hagyott pendrive óránként kap új másolatot. Ne húzd ki, amíg bal oldalt villog a kis pendrive."
+ },
+ "vehicle-setup": {
+  "ask": [
+   "Új traktor beállítása",
+   "Tengelytáv megadása",
+   "A traktorom méretei"
+  ],
+  "answer": "A térkép bal szélén: „{app:Vehicle & Tool}”, majd „{app:Configure Vehicle…}”. Írd be a tengelytávot, a nyomtávot és az antenna helyét. Mérd meg, ne becsüld: a kormányzás ezekkel számol."
+ },
+ "change-tool": {
+  "ask": [
+   "Váltás másik mentett munkagépre",
+   "Permetező beállításainak betöltése",
+   "Váltás két traktor között"
+  ],
+  "answer": "A térkép bal szélén nyisd meg ezt: „{app:Vehicle & Tool}”. Bökj a listákban a megfelelő traktorra és munkagépre, majd nyomd meg ezt: „{app:Load Selected}”."
+ },
+ "tools-to-stick": {
+  "ask": [
+   "Munkagépeim beállításai pendrive-ra",
+   "Traktor beállításainak átvitele másik gépre",
+   "Járművek és munkagépek pendrive-on"
+  ],
+  "answer": "Dugj be egy pendrive-ot, és nyisd meg a „{os:m-usb}” oldalt: ott van ez: „{os:vt-title}”. Ha másik traktor beállításait töltöd be, indulás előtt ellenőrizd a méreteket és a kormányzást."
+ },
+ "tool-offset": {
+  "ask": [
+   "Nem középen van a munkagép",
+   "A kasza jobbra van eltolva",
+   "Oldalra dolgozik a gépem"
+  ],
+  "answer": "A térkép bal szélén: „{app:Vehicle & Tool}”, „{app:Configure Tool…}”, „{app:Tool}” oldal, ott „{app:Offset}”. Írd be, milyen messze van a közepe a traktor közepétől, és melyik oldalra."
+ },
+ "hitch": {
+  "ask": [
+   "Előrébb vagy hátrébb fest, mint ahol a gép van",
+   "Vontatott munkagép beállítása",
+   "Vonórúd hossza"
+  ],
+  "answer": "A térkép bal szélén: „{app:Vehicle & Tool}”, „{app:Configure Tool…}”, „{app:Tool}” oldal. Itt választod ki, hogyan van felkötve: „{app:Type}”, a hosszakat pedig itt írod be: „{app:Hitch}”. A vonóponttól mérj addig, ahol dolgozik."
+ },
+ "wifi-fails": {
+  "ask": [
+   "Nem csatlakozik a WiFire",
+   "Rossz a WiFi jelszó",
+   "Nincs a listában a hálózatom"
+  ],
+  "answer": "Nézd meg a jelszót: a kis- és nagybetű számít. Menj közelebb a routerhez vagy a telefonhoz, és nyomd meg ezt: „{os:wifi-scan}”. A rejtett hálózat itt van: „{os:wifi-other}”."
+ },
+ "mobile": {
+  "ask": [
+   "Internet SIM kártyával",
+   "Nem megy a mobilnet",
+   "SIM kártya PIN kódja"
+  ],
+  "answer": "Ha van modem a gépben, van egy ilyen oldal: „{os:m-mobile}”. Kapcsold be, és írd be a kártya PIN kódját, ha kéri. Ha nincs ott a menüben, a rendszer nem talált modemet."
+ },
+ "own-wifi": {
+  "ask": [
+   "A gép csináljon saját WiFit",
+   "Telefon használata router nélkül",
+   "WiFi a földön a táblagépnek"
+  ],
+  "answer": "A „{os:m-wifi}” oldalon kapcsold be ezt: „{os:hs-title}”. Az ottani QR-kódokkal csatlakozik a telefon. Közben a gépnek nincs WiFin internete."
+ },
+ "cable-address": {
+  "ask": [
+   "Milyen cím kell a gépnek?",
+   "IP-cím beállítása",
+   "Más tartományban vannak a modulok"
+  ],
+  "answer": "A modulok többnyire 192.168.5.x címet használnak, a gép ilyenkor 192.168.5.10. A „{os:m-wired}” oldalon a „{os:cc-title}” megmondja, jó-e, és egy nyomással kijavítja."
+ },
+ "loose-contact": {
+  "ask": [
+   "Néha kiesik egy modul",
+   "Kontakthibás a kábel",
+   "Hol van kapcsolat, hol nincs"
+  ],
+  "answer": "A „{os:m-wired}” oldalon nyisd meg ezt: „{os:cw-title}”. Állj a géppel, nyomd meg ezt: „{os:cw-go}”, és mozgasd sorban a kábeleket. Ahol megszakad, ott piros lesz a sor, és hang szól."
+ },
+ "volume": {
+  "ask": [
+   "Legyen hangosabb",
+   "Nincs hang",
+   "Túl hangos a csipogás"
+  ],
+  "answer": "Bökj bal alul az órára: ott a hangerő csúszkája. A „{os:m-test}” oldal három próbahangot játszik le. Hogy mi szóljon, itt választod ki a térkép bal szélén: „{app:Screen & Alerts}”."
+ },
+ "size": {
+  "ask": [
+   "Minden túl kicsi",
+   "Nagyobb betűk és gombok",
+   "Túl nagy az írás"
+  ],
+  "answer": "A „{os:m-screen}” oldalon állítsd át ezt: „{os:scale}”. Ha nem jó a kép, várj: válasz nélkül magától visszaáll."
+ },
+ "rotate": {
+  "ask": [
+   "Kép elforgatása",
+   "Fejjel lefelé van a képernyő",
+   "Állítva használnám a táblagépet"
+  ],
+  "answer": "A „{os:m-screen}” oldalon válassz itt: „{os:rotate}”. A képernyő egy pillanatra elsötétül. Ha nem jó a kép, várj: magától visszaáll."
+ },
+ "night": {
+  "ask": [
+   "Sötét térkép éjszakára",
+   "Váltás nappali és éjszakai mód között",
+   "Éjjel vakít a térkép"
+  ],
+  "answer": "A térkép bal szélén nyisd meg ezt: „{app:Screen & Alerts}”. Ez azonnal vált: „{app:Day/Night Theme}”, ez pedig magától: „{app:Auto Day/Night}”. A fényerőhöz bökj bal alul az órára."
+ },
+ "clock": {
+  "ask": [
+   "Rosszul jár az óra",
+   "Idő beállítása",
+   "Nem jó a dátum"
+  ],
+  "answer": "Internettel magától beáll, csak az időzóna legyen jó a „{os:m-region}” oldalon. Internet nélkül ott ezt használd: „{os:ck-title}”. Állj közben a géppel."
+ },
+ "frozen": {
+  "ask": [
+   "Lefagyott a képernyő",
+   "Beragadt a program",
+   "Nem történik semmi, ha hozzáérek"
+  ],
+  "answer": "Kormányozz kézzel. A lefagyott képernyő kb. fél perc múlva magától újraindul, kikapcsolt kormányzással. Ha nem, állj meg, és itt: „{os:m-power}” nyomd meg ezt: „{os:pw-app}”, vagy tartsd nyomva a bekapcsológombot, amíg kikapcsol."
+ },
+ "power-gone": {
+  "ask": [
+   "Kapcsoljon ki, ha leveszem a gyújtást",
+   "Reggelre lemerül az akkumulátora",
+   "Magától kapcsoljon ki"
+  ],
+  "answer": "Az akkumulátoros gép pár perccel az áram elvétele után magától leállhat: „{os:m-power}” oldal, „{os:po-set}”. A képernyőn visszaszámol, és megállíthatod."
+ },
+ "battery": {
+  "ask": [
+   "Kímélje az akkumulátort",
+   "Csak 80 százalékig töltsön",
+   "Nem bírja sokáig az akkumulátor"
+  ],
+  "answer": "A „{os:m-power}” oldalon kapcsold be ezt: „{os:bc-set}”, ha tudja a géped. A „{os:m-test}” oldal megmutatja, milyen állapotú az akkumulátor."
+ },
+ "touch-test": {
+  "ask": [
+   "Egy helyen nem reagál az érintőképernyő",
+   "Gép kipróbálása",
+   "Minden működik ezen a táblagépen?"
+  ],
+  "answer": "A „{os:m-test}” oldal kipróbálja az érintést, a hangot, a gombokat, az akkumulátort és amit bedugtál. Az érintőképernyőt fesd zöldre az ujjaddal: ami sötét marad, az nem reagál."
+ },
+ "storage-full": {
+  "ask": [
+   "Megtelt a tárhely",
+   "Nincs elég hely",
+   "Hely felszabadítása a gépen"
+  ],
+  "answer": "Másold pendrive-ra a már nem kellő táblákat, aztán töröld őket a „{os:m-fields}” oldalon. A szabad hely a „{os:m-service}” oldalon látszik."
+ },
+ "too-hot": {
+  "ask": [
+   "Nagyon forró a gép",
+   "Lelassul a napon",
+   "Melegben kikapcsol a táblagép"
+  ],
+  "answer": "Ne érje a nap, és maradjanak szabadon a szellőzői. Forrón lelassul, és ki is kapcsolhat. A hőmérséklet a „{os:m-service}” oldalon látszik."
+ },
+ "go-back": {
+  "ask": [
+   "Vissza a régi verzióra",
+   "Rosszabb az új verzió",
+   "Frissítés visszavonása"
+  ],
+  "answer": "A „{os:m-update}” oldalon nyomd meg ezt: „{os:up-back}”. A táblák és a beállítások maradnak. Állj közben a géppel."
+ },
+ "update-stick": {
+  "ask": [
+   "Frissítés internet nélkül",
+   "Új verzió telepítése pendrive-ról",
+   "Frissítő fájl pendrive-on"
+  ],
+  "answer": "Számítógépen másold pendrive-ra a letöltött frissítést, és dugd be ide. A „{os:m-update}” oldalon nyomd meg ezt: „{os:up-usb}”. Otthon csináld, ne munka előtt."
+ },
+ "pin": {
+  "ask": [
+   "Beállítások zárolása PIN-kóddal",
+   "Elfelejtettem a PIN-kódot",
+   "Más ne állítgassa el"
+  ],
+  "answer": "A „{os:m-service}” oldalon van ez: „{os:pi-set}”. A traktor és a kormányzás beállításait nem zárja. Az elfelejtett PIN a telepítő pendrive-ról indított „{os:in-repair}” után tűnik el, a táblák maradnak."
+ },
+ "what-happened": {
+  "ask": [
+   "Mi volt a baj tegnap?",
+   "Miért indult újra?",
+   "Az elmúlt napok hibái"
+  ],
+  "answer": "A „{os:m-service}” oldalon ez a lista: „{os:fr-title}” az elmúlt 14 napot mutatja: áramszünet, leállt program, elnémult GPS, korrekció vagy modul."
+ },
+ "fault-data": {
+  "ask": [
+   "Adatok mentése annak, aki segít",
+   "Most valami nem jó",
+   "Fájl készítése a hibáról"
+  ],
+  "answer": "Bökj bal alul az órára, majd erre: „{os:rc-mark}”. Megjegyzi az időt. Később a „{os:m-service}” oldalon, itt: „{os:rc-title}”, mentsd pendrive-ra a fájlt. Benne van az is, merre jártál."
+ },
+ "map-3d": {
+  "ask": [
+   "Térkép 3D-ben",
+   "Tábla nézete felülről",
+   "Térkép döntése"
+  ],
+  "answer": "Bökj a térkép bal szélén a képernyő jelére, majd a 3D-re. Az ottani nyilakkal jobban vagy kevésbé döntheted, a 2D visszahozza a felülnézetet."
+ },
+ "zoom": {
+  "ask": [
+   "Térkép nagyítása",
+   "Nagyítás és kicsinyítés",
+   "Észak legyen felül"
+  ],
+  "answer": "A térkép jobb alsó sarkában lévő gombok nagyítanak és kicsinyítenek; két ujjal is megy. A középső vált nézetet: a haladási irány legyen felül, vagy észak."
+ },
+ "units": {
+  "ask": [
+   "Váltás mérföldre és acre-re",
+   "Metrikus vagy angolszász",
+   "Métert és hektárt mutasson"
+  ],
+  "answer": "Nyisd meg a térkép bal felső sarkában a menüt, majd ezt: „{app:App Settings}”. Itt: „{app:Units}” válaszd ezt: „{app:Metric}”, vagy a másikat."
+ },
+ "look": {
+  "ask": [
+   "Másképp néz ki, mint az AgOpenGPS",
+   "Gombok elrendezésének cseréje",
+   "Legyenek a gombok a régi helyükön"
+  ],
+  "answer": "A térkép bal szélén nyisd meg ezt: „{app:Screen & Alerts}”. Itt: „{app:Look}” választasz az AgOpenGPS és az AgOpenWeb elrendezése között. A gombok mindkettőben ugyanazt csinálják."
+ },
+ "first-steps": {
+  "ask": [
+   "Mit csináljak először?",
+   "Beállítás lépésről lépésre",
+   "Kezdő vagyok"
+  ],
+  "answer": "Nyisd meg a „{os:m-ready}” oldalt, és nyomd meg ezt: „{os:gu-again}”. Végigvezet a nyelven, a WiFin, a kábelen és a modulokon, a GPS-en és a korrekción, és megmutatja, melyik működik."
+ },
+ "all-ready": {
+  "ask": [
+   "Minden kész a munkához?",
+   "Gép ellenőrzése indulás előtt",
+   "Minek kell zöldnek lennie?"
+  ],
+  "answer": "Nyisd meg a „{os:m-ready}” oldalt: egy helyen van a GPS, a korrekció, a modulok, az internet és az áram. Bökj arra a sorra, ami nem zöld: megnyitja azt az oldalt, ami segít."
+ },
+ "road": {
+  "ask": [
+   "Vezess a táblához",
+   "Navigáció az úton",
+   "Odamenni egy címre"
+  ],
+  "answer": "Előbb zárd be a táblát. A térkép bal szélén: „{app:Field Operations}”, majd „{app:Road navigation}”. Válassz mentett táblát, címet vagy pontot a térképen. A sebesség, a fék és a forgalom a te dolgod."
+ },
+ "firmware": {
+  "ask": [
+   "Új firmware a modulra",
+   "Kormánymodul frissítése",
+   "Teensy égetése"
+  ],
+  "answer": "Ezt maga az AgOpenOS nem tudja, windowsos számítógép kell hozzá. Ne munka előtt csináld: ha megszakad a frissítés, a modul nem kormányoz."
+ },
+ "white-map": {
+  "ask": [
+   "Fehér vagy üres a térkép",
+   "Nem látok térképet",
+   "Indítás után fekete a kép"
+  ],
+  "answer": "Előbb indítsd újra a gépet. Ha úgy marad, az indító menüben válaszd a „safe graphics” sort: lassabb, de rajzol. Ez a menü három sikertelen indítás után magától megjelenik."
+ },
+ "what-can-you": {
+  "ask": [
+   "Mit tudsz?",
+   "Mit kérdezhetek tőled?",
+   "Ki vagy te?"
+  ],
+  "answer": "Ezt a gépet ismerem: a kormányzást, a GPS-t, a vonalakat, a táblákat, a hálózatokat és a beállításokat. Elmagyarázom és megmutatom, hova bökj. Én sosem kormányzok, nem kapcsolok és nem állítok át semmit."
  }
 }

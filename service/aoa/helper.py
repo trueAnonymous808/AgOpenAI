@@ -1,0 +1,122 @@
+"""Answers from the machine itself: no internet, no model. The page asks, this looks up."""
+import os
+
+from . import rules, search, texts
+
+PAGES = {"program", "ready", "wifi", "mobile", "wired", "screen", "region", "fields", "worklog", "usb", "together", "update", "service", "test", "power"}
+TOPICS = ("steering", "gps", "work", "fields", "vehicle", "networks", "machine", "help")
+SURE = 0.45         # one answer is shown at once only when it fits this well ...
+AHEAD = 1.5         # ... and so much better than the next. Otherwise the driver chooses.
+LONGEST = 300       # signs of a question
+
+
+class Refused(Exception):
+    pass
+
+
+class Helper:
+    """knowledge: this repository's folder; os_ui: AgOpenOS's pages; app_i18n: the guidance program's languages."""
+
+    def __init__(self, knowledge, os_ui, app_i18n):
+        self.folder, self.os_ui, self.app_i18n = knowledge, os_ui, app_i18n
+        self.entries = texts.read(os.path.join(knowledge, "entries.json"))
+        self.kept = {}
+
+    def _stamp(self):
+        # The guidance program can be updated while this runs: then its names are read again.
+        out = []
+        for folder in (self.os_ui, self.app_i18n):
+            try:
+                out.append((os.stat(folder).st_mtime_ns, os.stat(os.path.join(folder, "en.json" if folder == self.app_i18n else "i18n.js")).st_mtime_ns))
+            except OSError:
+                out.append(None)
+        return out
+
+    def _language(self, lang):
+        if not isinstance(lang, str) or not lang.replace("-", "").isalnum() or len(lang) > 8:
+            lang = "en"
+        stamp = self._stamp()
+        if (kept := self.kept.get(lang)) and kept["stamp"] == stamp:
+            return kept
+        know, english = texts.load(self.folder, lang), texts.load(self.folder, "en")
+        own, app = texts.os_names(self.os_ui, lang), texts.app_names(self.app_i18n, lang)
+        shown = {}
+        for e in self.entries:
+            text = know.get(e["id"]) or {}
+            if "answer" not in text:
+                text = english[e["id"]] | {"ask": text.get("ask") or english[e["id"]]["ask"]}
+            # An answer that names a button which is not there is not given.
+            if filled := texts.parts(text["answer"], own, app):
+                shown[e["id"]] = e | {"ask": text["ask"], "parts": filled}
+        why = self._read("why", lang)
+        kept = {"stamp": stamp, "shown": shown, "why": {c: p for c, x in why.items() if (p := texts.parts(x, own, app))},
+                "panel": self._read("panel", "en") | self._read("panel", lang), "index": search.Index({i: e["ask"] for i, e in shown.items()})}
+        # One language in memory: a machine speaks one, and a change is rare.
+        self.kept = {lang: kept}
+        return kept
+
+    def _read(self, folder, lang):
+        for code in (lang, "en"):
+            try:
+                return texts.read(os.path.join(self.folder, folder, code + ".json"))
+            except FileNotFoundError:
+                pass
+        return {}
+
+    def ask(self, req):
+        """One request of the page, one answer. {"do": "open" | "find" | "answer", "lang": ..., "state": {...}, "text" | "id": ...}"""
+        do, k = req.get("do"), self._language(req.get("lang"))
+        state = req.get("state") if isinstance(req.get("state"), dict) else {}
+        if do == "open":
+            topics = {t: [] for t in TOPICS}
+            for e in k["shown"].values():
+                topics[e["topic"]].append(self._title(e))
+            return {"panel": k["panel"], "now": [self._title(k["shown"][i]) for i in self.now(state) if i in k["shown"]][:3],
+                    "topics": [{"topic": t, "all": all_} for t, all_ in topics.items() if all_]}
+        if do == "answer":
+            if req.get("id") not in k["shown"]:
+                raise Refused("unknown")
+            return {"answer": self._answer(k, req["id"], state)}
+        if do == "find":
+            text = req.get("text")
+            if not isinstance(text, str) or not text.strip():
+                raise Refused("empty")
+            hits = k["index"].find(text[:LONGEST])
+            out = {"hits": [self._title(k["shown"][i]) for i, _ in hits]}
+            if hits and hits[0][1] >= SURE and (len(hits) == 1 or hits[0][1] >= AHEAD * hits[1][1]):
+                out |= {"answer": self._answer(k, hits[0][0], state), "hits": out["hits"][1:]}
+            return out
+        raise Refused("unknown")
+
+    @staticmethod
+    def _title(e):
+        return {"id": e["id"], "ask": e["ask"][0]}
+
+    @staticmethod
+    def _answer(k, i, state):
+        e = k["shown"][i]
+        out = Helper._title(e)
+        filled = e["parts"]
+        if i == "no-steer":
+            code = rules.steering(state)
+            filled = k["why"].get(code) or k["why"].get("unknown") or filled
+            out["code"] = code
+        return out | {"parts": filled, "page": e["page"] if e["page"] in PAGES else "program"}
+
+    @staticmethod
+    def now(state):
+        """The questions that fit the machine at this moment, then those that are asked most."""
+        s, out = state, []
+        if s.get("sim"):
+            out.append("simulator")
+        elif s.get("lost"):
+            out.append("no-gps")
+        elif s.get("ntrip") and s.get("data") is False:
+            out.append("no-ntrip")
+        if False in (s.get("modules") or {}).values() and not s.get("sim"):
+            out.append("modules")
+        if s.get("operator") is False:
+            out.insert(0, "grey-buttons")
+        if s.get("steer") is False or s.get("idle"):
+            out.append("no-steer")
+        return list(dict.fromkeys(out + ["no-steer", "line", "open-field", "all-ready"]))
