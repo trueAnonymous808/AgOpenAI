@@ -102,8 +102,6 @@ the cab, instead of 96. That is without the voice in the background; how well on
 
 ## Does it disturb the steering?
 
-Measured with Supertonic 3, which works twice as hard as a Piper voice.
-
 `node tests/panel.mjs --steering <rig>`, as in [PLAN-MIND.md](PLAN-MIND.md): the guidance program's own steering code keeps to the clock, two hundred rounds a second for a minute, on some of the
 economical cores alone, and one answer after the other is read aloud without any pause.
 
@@ -112,14 +110,20 @@ economical cores alone, and one answer after the other is read aloud without any
 | Four economical cores, the steering alone | 1 | 0 | 11 ms |
 | beside the page, nobody asks | 1 | 0 | 10 ms |
 | the helper asked without a pause | 0 | 0 | 9 ms |
-| **reading aloud without a pause** | **6** | **0** | **20 ms** |
+| **reading aloud without a pause**, Supertonic 3 | **6** | **0** | **20 ms** |
+| **the same**, Berta of Piper | **0** | **0** | **4 ms** |
 | Two economical cores, the steering alone | 13 | 0 | 18 ms |
 | beside the page, nobody asks | 11 | 0 | 19 ms |
 | the helper asked without a pause | 42 | 0 | 29 ms |
-| **reading aloud without a pause** | **171** | **0** | **29 ms** |
+| **reading aloud without a pause**, Supertonic 3 | **171** | **0** | **29 ms** |
+| **the same**, Berta of Piper | **0** | **0** | **7 ms** |
 
-With four such cores the steering does not notice it. With two, one round of 70 comes more than 10 ms late while it speaks, none more than 29 ms, and that is more than a typed question does there. It speaks
-without falling behind on both: 0.43 and 0.48 of the time that a sentence lasts. That holds as long as the steering goes before the others, see there.
+With four such cores the steering does not notice it. With two, one round of 70 comes more than 10 ms late while Supertonic 3 speaks, none more than 29 ms, and that is more than a typed question does there.
+Beside a Piper voice none does. Both speak without falling behind: Supertonic 3 needs 0.43 and 0.48 of the time that a sentence lasts, Berta 0.24 and 0.29. That holds as long as the steering goes before the
+others, see there.
+
+Berta was measured on another evening, with other work on the computer. In that run typed questions without a pause disturbed two cores more than in the table: 35 rounds more than 10 ms late, 13 of them more
+than 50 ms, 111 ms at most. Whether that was the other work is not known.
 
 ## Not known
 
