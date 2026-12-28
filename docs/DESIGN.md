@@ -40,7 +40,7 @@ A **?** button in the strip at the left, on every page. It opens a panel over th
 ```
 +----------------------------------+
 |  Ask                           X |
-|  [ (mic)  Hold and speak ]       |
+|  [ (mic)  Touch and speak ]      |
 |  [ type here ...           ] [>] |
 |  Why does it not steer?          |
 |  No correction (NTRIP)?          |
@@ -53,8 +53,9 @@ A **?** button in the strip at the left, on every page. It opens a panel over th
 +----------------------------------+
 ```
 
-1. **Hold and speak**, 15 seconds at most. Recording stops when the button is let go. The button is only there with a microphone, with
-   internet, and in a language where the trial below was good enough.
+1. **Touch and speak**, 15 seconds at most. Recording stops by itself when the question is over, or with another touch. The button is only there with a microphone,
+   and in a language that the machine or the internet hears well enough. Or **call it by its name**, "Agronika", without any touch, where the machine hears by itself
+   and the driver has switched that on: [PLAN-NAME.md](PLAN-NAME.md).
 2. **Type**. It works without internet. The terminal's on-screen keyboard has the letters a to z only, so the panel brings letters of its own
    for Bulgarian, Russian, Ukrainian, Gujarati, Tamil and Urdu. Japanese and Chinese need more than a keyboard: there one speaks or
    touches a ready question.
@@ -219,9 +220,14 @@ machine for strong tablets.
 ## What the program found out by itself
 
 Added on 28 December, as the owner wished: the helper is not only for questions. The guidance program already measures the tractor and tunes its steering; the helper
-tells it in plain words and shows by a silent dot that there is something to look at (`service/aoa/findings.py`). What it does **not** do: speak without being asked, work
-out a diagnosis of its own, or change a setting. Learning stays with the program's tuning, which goes in small steps and takes back what was worse.
-Later, perhaps: a button that sets what is suggested. That needs a change in AgOpenWeb.
+tells it in plain words and shows by a silent dot that there is something to look at (`service/aoa/findings.py`). It does not speak without being asked. Learning by itself stays
+with the program's tuning, which goes in small steps and takes back what was worse.
+
+## What it finds out itself
+
+Added the same day, with the owner's goal ([PLAN-MIND.md](PLAN-MIND.md)): asked why the tractor weaves, it looks at how it drove and names the likeliest cause (`service/aoa/steer.py`,
+[steer/README.md](../steer/README.md)). Where settings are at fault it proposes better ones, with what it expects of them. **It sets them only when the driver touches the button for it**,
+only five of them, within the program's own limits, and offers to put the old ones back when it did not help. This is the one exception to "it never changes anything" above.
 
 ## Tests
 

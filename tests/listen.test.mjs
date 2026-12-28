@@ -1,0 +1,52 @@
+// The page's listener counts the same as the one that was taught, keeps up easily, and does not mind in what pieces the sound comes.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { test } from 'node:test';
+const { Listener, Bell, unpack } = createRequire(import.meta.url)('../ui/listen.js');
+const from = process.env.LISTEN || new URL('.', import.meta.url).pathname.replace(/^\/(\w:)/, '$1');
+const bin = Buffer.from(JSON.parse(readFileSync(process.env.LISTEN ? `${from}/agronika.json` : new URL('../ui/agronika.json', import.meta.url), 'utf8')).net, 'base64');
+const net = () => unpack(Uint8Array.from(bin).buffer);
+const { sound, name, numbers } = JSON.parse(readFileSync(`${from}/listen.json`, 'utf8'));
+const raw = Buffer.from(sound, 'base64'), x = Float32Array.from({ length: raw.length / 2 }, (_, i) => raw.readInt16LE(2 * i) / 32768);
+
+test('the same numbers as in Python', () => {
+  const got = new Listener(net()).hear(x);
+  assert.equal(got.length, numbers.length);
+  const off = Math.max(...got.flatMap((v, i) => v.map((n, k) => Math.abs(n - numbers[i][k]))));
+  assert.ok(off < 0.05, `off by ${off}`);
+});
+
+test('in small pieces the same, and after a reset again', () => {
+  const ear = new Listener(net()), whole = ear.hear(x), pieces = [];
+  ear.reset();
+  for (let i = 0, n = 1; i < x.length; i += n, n = n * 7 % 1501 + 1) pieces.push(...ear.hear(x.subarray(i, i + n)));
+  assert.deepEqual(pieces, whole);
+});
+
+test('silence and a sound that is far too loud give numbers', () => {
+  const ear = new Listener(net());
+  for (const v of [...ear.hear(new Float32Array(32000)), ...ear.hear(new Float32Array(32000).fill(1)), ...ear.hear(Float32Array.from({ length: 32000 }, (_, i) => i % 2 ? 1 : -1))]) assert.ok(v.every(Number.isFinite));
+});
+
+test('it hears the call where the name ends', () => {
+  const it = net(), bell = new Bell(it.limit), quiet = new Float32Array(16000).map(() => (Math.random() - 0.5) / 500), at = [];
+  new Listener(it).hear(Float32Array.from([...quiet, ...x, ...quiet])).forEach(([n], i) => { if (bell.ring(n)) at.push(i * 0.032 - 1 - name / 16000); });
+  assert.equal(at.length, 1);
+  assert.ok(Math.abs(at[0]) < 0.5, `${at[0]} s after the name`);
+});
+
+test('one call counts once', () => {
+  const bell = new Bell(1), times = [...Array(200).keys()].filter(i => bell.ring(i >= 20 && i < 40 || i === 90 || i >= 120 && i < 130 ? 3 : -5));
+  assert.deepEqual(times, [21, 121]);
+});
+
+test('another file is not taken for the network', () => { assert.throws(() => unpack(new ArrayBuffer(64))); });
+
+test('a second of sound takes a small part of a second', () => {
+  const ear = new Listener(net()), long = new Float32Array(16000 * 20).map(() => Math.random() / 10);
+  ear.hear(long);
+  const start = process.cpuUsage(); ear.hear(long); const { user } = process.cpuUsage(start);
+  console.log(`      ${(user / 200000).toFixed(2)} % of a core`);
+  assert.ok(user < 20e6 * 0.05);
+});

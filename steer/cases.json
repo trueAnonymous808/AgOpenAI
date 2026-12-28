@@ -1,0 +1,31 @@
+// Sound tractors, then one fault or one wrong setting each. What is not named is a sound tractor (Cases.cs).
+[
+  {"name": "sound-imu"},
+  {"name": "sound-dual", "imu": {"kind": "dual"}},
+  {"name": "sound-none", "imu": {"kind": "none"}},
+  {"name": "sound-slope", "ground": {"slopeDeg": 8}},
+  {"name": "sound-speeds", "speedKmh": [[0, 5], [80, 5], [100, 12], [240, 12]]},
+
+  {"name": "play-3", "motor": {"playDeg": 3}},
+  {"name": "play-3-behind-sensor", "motor": {"playDeg": 3}, "sensor": {"atMotor": true}},
+  {"name": "motor-fast", "motor": {"degSPerPwm": 0.25}},
+  {"name": "motor-stiff", "motor": {"friction": 45}},
+  {"name": "motor-inverted", "motor": {"inverted": true}},
+  {"name": "motor-dead-100s", "motor": {"deadFrom": 100}},
+
+  {"name": "sensor-zero-2", "sensor": {"zeroDeg": 2}},
+  {"name": "sensor-inverted", "sensor": {"inverted": true}},
+  {"name": "sensor-stuck-100s", "sensor": {"stuckFrom": 100}},
+  {"name": "sensor-jumps", "sensor": {"jumpsPerMin": 6, "jumpDeg": 8}},
+
+  {"name": "roll-zero-2", "imu": {"rollZeroDeg": 2}},
+  {"name": "roll-inverted-slope", "imu": {"rollInverted": true}, "ground": {"slopeDeg": 8}},
+  {"name": "gps-float", "gps": {"fix": [[0, 4], [60, 5], [160, 4]]}},
+  {"name": "gps-jumps", "gps": {"jumpsPerMin": 4, "jumpM": 0.15}},
+
+  {"name": "gain-low", "settings": {"autosteer.proportionalGain": 2}},
+  {"name": "gain-high", "settings": {"autosteer.proportionalGain": 200}},
+  {"name": "counts-wrong", "settings": {"autosteer.countsPerDegree": 60}},
+  {"name": "look-ahead-short", "settings": {"autosteer.steerResponseHold": 1}},
+  {"name": "look-ahead-long", "settings": {"autosteer.steerResponseHold": 8}}
+]

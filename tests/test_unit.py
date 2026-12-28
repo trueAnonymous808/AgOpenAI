@@ -22,7 +22,7 @@ import unittest
 TOP = pathlib.Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(TOP / "service"), str(TOP / "trial")]
 import score  # noqa: E402
-from aoa import cloud, findings, helper, local, name, rules, search, serve, texts  # noqa: E402
+from aoa import cloud, findings, helper, local, name, rules, search, serve, steer, texts  # noqa: E402
 try:
     import noise  # the trial needs numpy, the product does not
 except ImportError:
@@ -58,6 +58,10 @@ class Knowledge(unittest.TestCase):
             self.assertTrue(all(t.strip() == t and t for t in panel.values()), lang)
             self.assertLess(len(panel["say"]), 32, lang)        # it stands on a button
             self.assertIn("Cloudflare", panel["consent"], lang)
+            self.assertLess(len(panel["name"]), 48, lang)       # these, too
+            self.assertLess(len(panel["name-off"]), 48, lang)
+            if lang in ("de", "en", "hu", "pl", "uk", "ro", "tr"):      # it is called by the name that the machine finds again
+                self.assertEqual([name.called(re.split("[:：]", panel["name"])[-1]), "“" in panel["name-why"] or "„" in panel["name-why"] or "«" in panel["name-why"]], ["", True], lang)
             # Serbian is written in Latin letters here, as in both programs.
             self.assertEqual(bool(re.search("[\u0400-\u04ff]", " ".join(panel.values()))), lang in ("bg", "ru", "uk"), lang)
             for i, e in know.items():
@@ -101,6 +105,63 @@ class Questions(unittest.TestCase):
 
     def test_every_language_of_the_trial_has_a_voice(self):
         self.assertEqual(set(texts.read(TOP / "trial/questions.json")), set(texts.read(TOP / "trial/downloads.json")["voices"]))
+
+
+class Meant(unittest.TestCase):
+    """What the page's network understood, and what the helper makes of it."""
+    @classmethod
+    def setUpClass(cls):
+        cls.h = helper.Helper(str(KNOW), str(TOP / "none"), str(TOP / "none"))
+
+    def setUp(self):
+        self.k = {"shown": {i: {"id": i, "ask": [i], "page": "program", "en": False, "parts": [["x", False]]} for i in IDS}, "why": {}, "app": {}}
+
+    def meant(self, sure, **more):
+        return self.h._meant(self.k, {"sure": sure} | more, {})
+
+    def test_clear(self):
+        a = self.meant([["weaves", 0.8], ["slow-steer", 0.1], ["unknown", 0.05], ["wifi", 0.01]])
+        self.assertEqual((a["answer"]["id"], [t["id"] for t in a["hits"]]), ("weaves", ["slow-steer"]))
+
+    def test_not_clear(self):
+        a = self.meant([["weaves", 0.4], ["slow-steer", 0.3], ["more", 0.2], ["beside-line", 0.05]])
+        self.assertNotIn("answer", a)
+        self.assertEqual([t["id"] for t in a["hits"]], ["weaves", "slow-steer", "beside-line"])
+
+    def test_does_not_know(self):
+        a = self.meant([["unknown", 0.6], ["battery", 0.2], ["wifi", 0.01]])
+        self.assertNotIn("answer", a)
+        self.assertEqual((a["hits"], [t["id"] for t in a["near"]]), ([], ["battery"]))
+        # "It did not help" with nothing before it means nothing.
+        self.assertNotIn("answer", self.meant([["more", 0.9]]))
+        self.assertNotIn("answer", self.meant([["same", 0.9]], after="no such entry"))
+
+    def test_same_again(self):
+        a = self.meant([["same", 0.9], ["wifi", 0.05]], after="weaves")
+        self.assertEqual((a["answer"]["id"], a["again"]), ("weaves", True))
+
+    def test_what_else(self):
+        """Each time something else, until there is nothing left; then it says so."""
+        shown, now = ["no-gps"], "no-gps"
+        for _ in range(40):
+            a = self.meant([["more", 0.9]], after=now, shown=shown)
+            if "answer" not in a:
+                break
+            now = a["answer"]["id"]
+            self.assertNotIn(now, shown)
+            shown.append(now)
+        self.assertNotIn("answer", a)
+        self.assertEqual(shown[1], "satellites")
+        self.assertIn("remote", shown)
+
+    def test_old_search_without_it(self):
+        for bad in (None, [], "x", [["weaves"]], [["weaves", "much"]], {"a": 1}):
+            self.assertIsNone(self.meant(bad), bad)
+
+    def test_next(self):
+        for i, all_ in texts.read(KNOW / "next.json").items():
+            self.assertLessEqual({i, *all_}, set(IDS))
+            self.assertNotIn(i, all_)
 
 
 class Texts(unittest.TestCase):
@@ -379,7 +440,7 @@ class SpokenHere(unittest.TestCase):
         self.model, self.where = self.folder / "model.bin", self.folder / "speech.json"
         self.model.write_bytes(b"x")
         self.does("print('  Miért nem kormányoz\\n a traktor? ')")
-        strong, local.strong = local.strong, lambda: self.enough
+        strong, local.strong = local.strong, lambda spare=1: self.enough or not spare
         self.enough = True
         self.addCleanup(setattr, local, "strong", strong)
         self.settings()
@@ -412,6 +473,37 @@ class SpokenHere(unittest.TestCase):
         self.assertEqual((args[:3], args[4:6], size), (["-np", "-ng", "-t"], ["-m", str(self.model)], len(self.SOUND)))
         self.assertIn(args[3], ("1", "2"))
         self.assertFalse(os.path.exists(args[-1]))
+
+    def test_called_by_its_name(self):
+        self.does("print('Hej, Agronica, miért nem kormányoz a traktor?')")
+        a = self.ask(called=True, state={"app": True, "line": False})
+        self.assertEqual((a["called"], a["heard"], a["answer"]["code"]), (True, "Miért nem kormányoz a traktor?", "no-line"))
+        a = self.ask()              # the button was touched, and it is called by its name all the same
+        self.assertEqual(("called" in a, a["heard"]), (False, "Miért nem kormányoz a traktor?"))
+        self.does("print('Agronika!')")
+        self.assertEqual(self.ask(called=True), {"called": True})
+        self.assertEqual(self.ask()["heard"], "Agronika!")
+        for other in ("A gróf mondta, hogy holnap esni fog.", ""):       # nothing of it is given back
+            self.does(f"print({other!r})")
+            self.assertEqual(self.ask(called=True), {"called": False})
+        self.does("sys.exit(3)")
+        self.assertEqual(self.ask(called=True), {"sorry": "failed"})
+        # Where the machine does not hear by itself, a call is not even looked at, whatever it was recorded as.
+        self.enough = False
+        for sound in (self.SOUND, cloud.WEBM + b"x"):
+            self.assertEqual(self.ask(called=True, sound=base64.b64encode(sound).decode()), {"error": "unknown"})
+        self.assertEqual(self.ask(called=True, lang="tr", sound=base64.b64encode(cloud.WEBM + b"x").decode()), {"error": "unknown"})
+
+    def test_too_little_memory_is_told(self):
+        self.settings(address="")
+        self.assertNotIn("deaf", self.ask(do="open"))
+        self.enough = False
+        a = self.ask(do="open")
+        self.assertEqual((a["speak"], a["deaf"]), (None, "memory"))
+        self.assertNotIn("deaf", self.ask(do="open", lang="ta"))        # it would not hear it with more, either
+        self.settings()             # the internet hears it: nothing to tell
+        a = self.ask(do="open")
+        self.assertEqual((a["speak"], "deaf" in a), ("far", False))
 
     def test_a_recording_for_the_machine_never_goes_out(self):
         self.enough = False         # memory got short after the page had been told "here"
@@ -453,6 +545,7 @@ class Strong(unittest.TestCase):
                 cpu.write_text(flags)
                 memory.write_text(f"MemTotal: 4000000 kB\nMemFree: 100 kB\nMemAvailable:   {free} kB\n")
                 self.assertEqual(local.strong(str(cpu), str(memory)), enough, (flags, free))
+                self.assertEqual(local.strong(str(cpu), str(memory), 0), " avx2" in flags, (flags, free))
 
 
 class Rules(unittest.TestCase):
@@ -623,6 +716,104 @@ class Findings(unittest.TestCase):
         self.assertIn('"Starting value {start}, suggested {new}"', tuner)
         self.assertIn('Say("Implement: {name}', tuner)
         self.assertIn(r'ToString("HH:mm", CultureInfo.InvariantCulture) + "\t"', tuner)
+
+
+@unittest.skipUnless(OS_UI.exists() and APP_UI.exists(), "AgOpenOS and AgOpenWeb are not beside this folder")
+class Drove(unittest.TestCase):
+    """What is wrong with the steering, and what would serve it better, from how it drove."""
+    @classmethod
+    def setUpClass(cls):
+        cls.h = helper.Helper(str(KNOW), str(OS_UI), str(APP_UI))
+        cls.judge, cls.adviser = steer.Judge(KNOW / "steer.json"), steer.Adviser(KNOW / "advise.json")
+        # The sums of tests/drive.json, a tractor whose gain is far too high, as ui/drive.js makes them (tests/drive.test.mjs).
+        cls.sums = json.loads((TOP / "tests/sums.json").read_text(encoding="utf-8"))
+
+    def ask(self, i="weaves", lang="en", drive=None, **state):
+        return serve.answer(self.h, json.dumps({"do": "answer", "id": i, "lang": lang, "state": {"app": True} | state, "drive": {"sums": self.sums} if drive is None else drive}).encode())["answer"]
+
+    def test_the_cause(self):
+        causes = self.judge.causes(self.sums)
+        self.assertEqual(causes[0][0], "gain-high")
+        self.assertAlmostEqual(sum(p for _, p in causes), 1)
+        self.assertEqual({c for c, _ in causes}, set(steer.CAUSES))
+
+    def test_better_settings_stay_within_their_limits(self):
+        new, stays = self.adviser.propose(self.sums, "gain-high")
+        self.assertLess(stays, 1 - steer.WORTH)
+        self.assertLessEqual(new["gain"][1], new["gain"][0])
+        for sums in (self.sums, self.sums | {"gain": 20}, self.sums | {"gain": 0.1, "minPwm": 0.1}, self.sums | {"hold": 10}, self.sums | {"hold": 1}):
+            for cause in (None, *steer.CAUSES):
+                for n, (was, is_) in self.adviser.propose(sums, cause)[0].items():
+                    _, _, low, high, places = steer.SETS[n]
+                    self.assertTrue(low <= is_ <= high and is_ == round(is_, places) and is_ != was, (n, was, is_))
+        self.assertEqual(self.adviser.propose({}), ({}, 1.0))              # what is set is not known: nothing is proposed
+
+    def test_the_answer(self):
+        a = self.ask()
+        self.assertEqual((a["code"], a["cause"], a["list"][0][0]), ("drove", "gain-high", "bad"))
+        self.assertIn("swing back and forth", a["list"][0][1])
+        self.assertEqual(sorted(a["set"]), ["all", "off", "say"])
+        self.assertIn("proportionalGain", [n for n, *_ in a["set"]["all"]])
+        self.assertRegex(a["set"]["say"], r"\d+ cm")
+        self.assertRegex(self.ask(inches=True)["set"]["say"], r"\d+ in")
+        self.assertTrue(a["parts"])
+        for i in ("slow-steer", "beside-line", "tractor-check", "what-to-set"):
+            self.assertEqual(self.ask(i)["cause"], "gain-high", i)
+        for i in ("no-gps", "open-field"):
+            self.assertNotIn("cause", self.ask(i))
+
+    def test_together_with_the_tractor_check(self):
+        a = self.ask("tractor-check", checks=Findings.PLAY)
+        self.assertEqual(a["code"], "drove" if "cause" in a and len(a["list"]) > 1 else None)
+        self.assertIn("2.4°", a["list"][-1][1])
+
+    def test_the_wheels_did_not_obey(self):
+        a = self.ask("no-steer", steer=False, line=True, operator=True, modules={"steer": True}, fix=4, ago=5, said="AutoSteer off: steering runaway: the wheels turned away from the steer angle (at 12.1°, asked for -3.0°).")
+        self.assertEqual((a["code"], a["parts"]), ("wheels", []))
+        self.assertTrue(a["lead"] and a["list"])
+        self.assertNotIn("set", a)                  # first it must be right again
+
+    def test_too_little_seen_or_nothing(self):
+        for drive in ({"sums": None}, {"sums": {}}, {"sums": {"seconds": "x"}}, {"sums": {"seconds": 1e999}}, {"sums": {str(n): 1 for n in range(500)} | {"seconds": 5}}, {"sums": [1]}):
+            self.assertEqual(self.ask(drive=drive)["code"], "drove-little", drive)
+        for drive in ({}, [], "x", 5):
+            self.assertNotIn("code", self.ask(drive=drive), drive)
+        self.assertNotIn("cause", self.ask(sim=True))
+
+    def test_did_it_help(self):
+        off = self.ask()["set"]["off"]
+        for before, mark, back in ((off * 2, "good", False), (off / 2, "look", True)):
+            a = self.ask(drive={"sums": self.sums, "before": before})
+            self.assertEqual((a["list"][0][0], a["back"]), (mark, back))
+            self.assertRegex(a["list"][0][1], r"\d+ cm.*\d+ cm")
+            self.assertEqual("set" in a, not back)      # first what made it worse is put back
+        self.assertNotIn("back", self.ask(drive={"sums": self.sums, "before": "x"}))
+
+    def test_every_language_has_the_words(self):
+        for lang in LANGS:
+            a = self.ask(lang=lang)
+            text = " ".join([a["set"]["say"], *(line for _, line in a["list"]), *(name for _, name, *_ in a["set"]["all"]), "".join(t for t, _ in a["lead"])])
+            self.assertNotRegex(text, "[{}]", lang)
+            if lang != "en":
+                self.assertNotRegex(text, "swing back|I would try|I looked at", lang)
+            panel = json.loads((KNOW / "panel" / (lang + ".json")).read_text(encoding="utf-8"))
+            for n in ("set-better", "set-worse"):
+                self.assertEqual(sorted(re.findall("{.*?}", panel[n])), ["{from}", "{to}"], lang)
+
+    def test_the_program_still_has_the_settings(self):
+        shared = TOP.parent / "AgOpenWeb/Shared"
+        names = (shared / "AgOpenWeb.RemoteServer/wwwroot/js/setting-names.js").read_text(encoding="utf-8-sig")
+        english = json.loads((APP_UI / "en.json").read_text(encoding="utf-8-sig"))
+        for name, label, *_ in steer.SETS.values():
+            self.assertIn(f"  {name}: ", names)
+            self.assertIn(label, english)
+
+    def test_it_is_quick(self):
+        start = time.perf_counter()
+        for _ in range(5):
+            self.judge.causes(self.sums)
+            self.adviser.propose(self.sums)
+        self.assertLess((time.perf_counter() - start) / 5, 0.5)
 
 
 class Search(unittest.TestCase):

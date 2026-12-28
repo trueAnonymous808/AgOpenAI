@@ -9,7 +9,7 @@ What asking **by voice** needs besides is the last chapter; nothing of that is b
 |---|---|
 | `service/aoa/` | `/usr/lib/aow/aoa/` |
 | `knowledge/` without anything else | `/usr/share/aow/aoa/` |
-| `ui/ask.js`, `ui/ask.css` | `/usr/share/aow/ui/` (served as `/ui/ask.js`, `/ui/ask.css` like the others) |
+| `ui/ask.js`, `ui/ask.css`; `ui/drive.js` for how it steers; `ui/mind.js`, `ui/mind.bin` for free questions; and for speaking `ui/listen.js`, `ui/agronika.json` | `/usr/share/aow/ui/` (served as `/ui/ask.js` and so on, like the others; `mind.*` and the last two are fetched from beside `ask.js`, only when the panel or the microphone is opened) |
 
 Python's own library is enough. AgOpenOS names one commit of this repository in its build, as it does for AgOpenWeb.
 
@@ -147,6 +147,46 @@ The page asks `state()` every three seconds for the dot; that costs no request.
 
 Send `checks` even when it is empty: empty means that nothing was measured yet, as on a new installation, and the helper then says so. Without the key it says nothing about it.
 
+### How the tractor steers (not in a release yet)
+
+With `ui/drive.js` before `ask.js` the helper looks at how AutoSteer drove in the last five minutes. "Why does it weave?" is then answered with the likeliest cause, worked out by small
+networks that were taught with invented tractors under the program's own steering code ([steer/CAUSES.md](../steer/CAUSES.md)), and, where settings help, with better ones.
+Asked before, nothing is said, no dot, no sound. **Nothing is set unless the driver touches the button _Set it_**, and then _Put the old values back_ stands there as long as it did not get better.
+
+The program's page gathers what it draws anyway, ten times a second, and hands it over with the sign of life, every two seconds:
+
+```js
+const drove = [];
+setInterval(() => {
+  if (typeof tick === 'undefined' || !tick || !tick.op) return;
+  const o = tick.op, on = o.autoSteer && !o.moduleNotSteering && !o.executing && !o.contour;
+  drove.push([performance.now() / 1000, on ? 1 : 0, o.passNumber, tick.crossTrackError, tick.chartSetSteer, tick.chartActualSteer, tick.chartPwm, tick.roll, tick.chartImuHeading, tick.chartGpsHeading,
+    tick.pose.speed * 3.6, tick.fix]);
+  if (drove.length > 30) drove.shift();
+}, 100);
+// in ready(): drove: drove.splice(0), and what is set and learnt now:
+...(config && config.autosteer ? (a => ({ tuned10: { gain: a.proportionalGain, minPwm: a.minPwm, maxPwm: a.maxPwm, hold: a.steerResponseHold, integral: a.integralGain,
+  wheelbase: config.vehicle.wheelbase, offset: a.learntOffset, dead: a.learntDeadTime, rate: a.learntTurnRate, centre: a.learntCentreCm } }))(config.autosteer) : {})
+```
+
+`tick.pose.speed` is in m/s, headings and angles in degrees, the distance to the line in metres. No position is among it, and it stays in the page: only sums of it, some 180 numbers without a place or a name,
+go to the service on the machine, and only together with a question. In the terminal's page:
+
+```js
+const DROVE = ['t', 'engaged', 'line', 'xte', 'asked', 'actual', 'pwm', 'roll', 'imu', 'gps', 'speed', 'fix'];
+// at each sign of life:
+for (const s of ready.drove || []) helper.drive(Object.fromEntries(DROVE.map((n, i) => [n, s[i]])));
+// in mount({...}):
+tuned: () => told.tuned10,
+apply: async all => {
+  if (!told.operator) throw 'no control';       // the panel then says that it did not work
+  frame.contentWindow.postMessage({ set: all }, new URL(PROGRAM).origin);
+},
+```
+
+and in the program's page, only for these five and only with numbers: `transport.send('config.set|autosteer.' + name + ':' + value)` for `proportionalGain`, `minPwm`, `maxPwm`, `steerResponseHold`, `integralGain`.
+Leave out `apply` and the panel shows the proposal without the button. `drove`, `tuned10` and the like must not be written into any log. The files besides: `knowledge/steer.json` and `knowledge/advise.json`.
+
 ## To try before it is given to anyone
 
 1. The page of a terminal in a virtual machine: open, type, touch, "Show me", all with the simulator on, 1280 × 800 and 800 × 1280, Hungarian, Urdu, Chinese.
@@ -180,5 +220,22 @@ The first one can be built in without the second: then the service stays without
 The recording lies in the machine's memory while it is being heard and is gone afterwards. What goes out on the second way: the recording (WebM/Opus, 4 KB a second), the
 language, a number of chance that is new every day. No position, no names, no state. As with every web server, Cloudflare sees the internet address it comes from.
 
-To try: with a microphone and without; the button let go at once; no internet; the network slow; little memory; and above all **the steering loop's worst gap while the
+### Called by its name
+
+"Agronika, why does it not steer?", without a touch ([PLAN-NAME.md](PLAN-NAME.md)). It comes with the first way and needs nothing more in the image than the two files above. Only where the
+machine hears by itself the panel offers it, and it is off until the driver says *Yes*; kept in `localStorage` as `aoa-name`, or by `may('name')` and `allow(yes, 'name')`.
+From then on the page keeps the microphone open, a small green microphone stands at the "?", and a very small network in the browser's sound thread waits for the word. What it takes
+for its name goes to the service as `{"do": "hear", "called": true, ...}`; the service answers `{"called": false}` when the recogniser did not find the name, and the page then shows nothing.
+
+`state()` may say `deaf`, and then the microphone is closed until it is gone again (the page looks every three seconds):
+
+| `deaf` | When | What the panel says |
+|---|---|---|
+| `"steering"` | AutoSteer is on, **if** the measurement below shows that hearing disturbs the steering on this machine | That it does not listen while the tractor steers itself |
+| `"memory"` | Too little memory is free. Where only the service notices it, it says so itself | That there is too little memory |
+| `"locked"` | The screen is locked, or shows something else than the guidance | Nothing |
+
+With the "?" out of sight (`display: none`) it can not be called either.
+
+To try: with a microphone and without; touched twice; no internet; the network slow; little memory; and above all **the steering loop's worst gap while the
 machine is hearing**, on 2 and on 4 cores. The recogniser uses two threads at most, with the service's small share of the processor.

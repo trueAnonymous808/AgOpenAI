@@ -4,8 +4,9 @@
 
 ## How it works
 
-1. **A listener in the page** (`ui/name.js`, a worker beside the page): a very small network that knows one word only. It keeps the last two seconds of sound in memory and nothing
-   else. It may be mistaken now and then, but it should miss little.
+1. **A listener in the page** (`ui/listen.js`, beside the page's own work; its numbers are in `ui/agronika.json`): a very small network that knows one word only. It keeps the last two
+   seconds of sound in memory and nothing else. It may be mistaken now and then, but it should miss little. It also tells whether somebody speaks, so that the end of a question is
+   noticed in a noisy cab, too.
 2. When it thinks that the name was said, the "?" lights up and the page records until the driver is silent, 15 seconds at most, with the two seconds before it.
 3. **The machine's recogniser** writes the sentence down, and `service/aoa/name.py` looks whether the name really stands at its beginning. If not, the recording is dropped and nothing
    is shown. If it does, what stands behind the name is looked up like any question, and the panel opens with the answer.
@@ -21,6 +22,7 @@ Touching the microphone button once does the same as the name. The button is no 
 - The helper still says nothing unless it was asked, and it opens nothing when the name was not found in the text.
 - The steering comes first: AgOpenOS measures it. Where the listener or the recogniser disturbs it, it does not run while AutoSteer is on, and the panel says so (`"steering"`); the same
   where too little memory is free (`"memory"`).
+- The microphone button lights up when the first sound has arrived, not when it is touched: from then on nothing is lost.
 
 ## Measured: the second look (28 December)
 
@@ -41,9 +43,9 @@ words such as "hranica" and "grafika". These would also have to deceive the list
 | What | From where | Size |
 |---|---|---|
 | Teaching program | PyTorch for the processor, from PyPI | 132 MB and small helpers |
-| The name, in many voices | Piper: the English voice with 904 speakers that is here already, and voices of the other languages, each only if its own licence allows it | about 1.9 GB |
-| People who say other things | FLEURS, read sentences in all 33 languages, CC-BY-4.0: the first 60 MB of each language | about 2.0 GB |
-| Cab noise | made (`trial/noise.py`), until there is a recording of a real cab | - |
+| The name, in many voices | Piper: 21 voices of 17 languages, one of them with 109 speakers, each only if its own licence allows it ([listener/README.md](../listener/README.md)) | 1.6 GB |
+| People who say other things | FLEURS, read sentences in 32 languages, CC-BY-4.0: the first 40 MB of each for teaching, 20 MB of other people for measuring | 1.9 GB |
+| Cab noise | made (`listener/sound.py`; for measuring another one, `trial/noise.py`), until there is a recording of a real cab | - |
 
 - Voices and speakers that it is tested with are never among those it is taught with, and neither are the FLEURS speakers.
 - Not used: the ready features of openWakeWord and what is taught with them, because their data are for non-commercial use only.

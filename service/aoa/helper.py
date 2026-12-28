@@ -6,13 +6,18 @@ import secrets
 import threading
 import time
 
-from . import cloud, findings, local, rules, search, texts
+from . import cloud, findings, local, name, rules, search, steer, texts
 
 PAGES = {"program", "ready", "wifi", "mobile", "wired", "screen", "region", "fields", "worklog", "usb", "together", "update", "service", "test", "power"}
 TOPICS = ("steering", "gps", "work", "fields", "vehicle", "networks", "machine", "help")
 SURE = 0.45         # one answer is shown at once only when it fits this well ...
 AHEAD = 2.0         # ... and so much better than the next. Otherwise the driver chooses.
 LONGEST = 300       # signs of a question
+# What the network in the page (mind/, ui/mind.js) understood: the share of the likeliest meaning from which it is answered at once,
+# and from which another one is named beside it.
+CLEAR, ALSO = 0.5, 0.05
+# The questions that are answered from the way the tractor drove, when the page tells it.
+DROVE = {"weaves", "slow-steer", "beside-line", "tractor-check", "what-to-set"}
 
 
 class Refused(Exception):
@@ -27,7 +32,8 @@ class Helper:
     def __init__(self, knowledge, os_ui, app_i18n, speech=None):
         self.folder, self.os_ui, self.app_i18n = knowledge, os_ui, app_i18n
         self.entries = texts.read(os.path.join(knowledge, "entries.json"))
-        self.kept = {}
+        self.next = texts.read(os.path.join(knowledge, "next.json"))           # what to look at when an answer did not help
+        self.kept, self.thinks = {}, None
         self.spoken = texts.read(os.path.join(knowledge, "speech.json"))       # heard well enough in the trial
         self.speech, self.day = speech, (None, "")
         self.lock, self.hearing = threading.Lock(), threading.Lock()
@@ -48,10 +54,19 @@ class Helper:
             return "far", address
         return None, None
 
+    def _short(self, lang):
+        """The machine could hear this language, but has too little memory free for it now."""
+        try:
+            with_ = texts.read(self.speech) if self.speech else {}
+            return lang in self.spoken["here"] and local.short(with_.get("program"), with_.get("model"))
+        except (OSError, ValueError, AttributeError):
+            return False
+
     def _hear(self, req):
         lang, sound = req.get("lang"), req.get("sound")
         way, to = self._way(lang)
-        if not way:
+        # What a listener that may be mistaken has picked up in the cab never goes out.
+        if not way or req.get("called") and way != "here":
             raise Refused("unknown")
         try:
             sound = base64.b64decode(sound, validate=True)
@@ -126,10 +141,18 @@ class Helper:
             heard = self._hear(req)         # seconds, so the others are not kept waiting
         except cloud.Away as e:
             return {"sorry": str(e)}
+        rest = name.called(heard) if heard else None
+        if req.get("called"):         # called by its name, or so it seemed: nothing of what else was said is given back
+            if rest is None:
+                return {"called": False}
+            if not rest:
+                return {"called": True}
         if not heard:
             return {"sorry": "nothing"}
+        if rest and (req.get("called") or name.place(heard)[0] <= 1):
+            heard = rest[0].upper() + rest[1:]
         with self.lock:
-            return {"heard": heard[:LONGEST]} | self._answered(req | {"do": "find", "text": heard})
+            return ({"called": True} if req.get("called") else {}) | {"heard": heard[:LONGEST]} | self._answered(req | {"do": "find", "text": heard})
 
     def _answered(self, req):
         do, k = req.get("do"), self._language(req.get("lang"))
@@ -138,30 +161,57 @@ class Helper:
             topics = {t: [] for t in TOPICS}
             for e in k["shown"].values():
                 topics[e["topic"]].append(self._title(e))
-            return {"panel": k["panel"], "speak": self._way(req.get("lang"))[0], "now": [self._title(k["shown"][i]) for i in self.now(state) if i in k["shown"]][:3],
+            speak = self._way(req.get("lang"))[0]
+            return {"panel": k["panel"], "speak": speak} | ({} if speak or not self._short(req.get("lang")) else {"deaf": "memory"}) | {"now": [self._title(k["shown"][i]) for i in self.now(state) if i in k["shown"]][:3],
                     "topics": [{"topic": t, "all": all_} for t, all_ in topics.items() if all_]}
         if do == "answer":
             if not isinstance(req.get("id"), str) or req["id"] not in k["shown"]:
                 raise Refused("unknown")
-            return {"answer": self._answer(k, req["id"], state)}
+            return {"answer": self._answer(k, req["id"], state, req.get("drive"))}
         if do == "find":
             text = req.get("text")
             if not isinstance(text, str) or not text.strip():
                 raise Refused("empty")
+            if meant := self._meant(k, req, state):
+                return meant
             hits = k["index"].find(text[:LONGEST])
             out = {"hits": [self._title(k["shown"][i]) for i, _ in hits]}
             if hits and hits[0][1] >= SURE and (len(hits) == 1 or hits[0][1] >= AHEAD * hits[1][1]):
-                out |= {"answer": self._answer(k, hits[0][0], state), "hits": out["hits"][1:]}
+                out |= {"answer": self._answer(k, hits[0][0], state, req.get("drive")), "hits": out["hits"][1:]}
             return out
         raise Refused("unknown")
+
+    def _meant(self, k, req, state):
+        """The answer to what the network understood; None without it. sure: [[meaning, share], ...], the likeliest first; after: the entry that was
+        read before; shown: those that were already given for this trouble."""
+        try:
+            sure = [(str(i), float(p)) for i, p in req["sure"]][:6]
+            likeliest, share = sure[0]
+        except (KeyError, TypeError, ValueError, IndexError):
+            return None
+        after, given = req.get("after"), req.get("shown")
+        after = after if isinstance(after, str) and after in k["shown"] else None
+        given = {i for i in given if isinstance(i, str)} if isinstance(given, list) else set()
+        entries = [(i, p) for i, p in sure if i in k["shown"]]
+        title = lambda all_: [self._title(k["shown"][i]) for i in all_][:3]
+        if likeliest == "same" and after:
+            return {"answer": self._answer(k, after, state, req.get("drive")), "hits": [], "again": True}
+        if likeliest == "more" and after:
+            left = [i for i in dict.fromkeys(self.next.get(after, []) + ["remote"]) if i in k["shown"] and i not in given and i != after]
+            return {"answer": self._answer(k, left[0], state, req.get("drive")), "hits": title(left[1:]), "more": True} if left else {"hits": []}
+        if likeliest in k["shown"]:
+            if share >= CLEAR:
+                return {"answer": self._answer(k, likeliest, state, req.get("drive")), "hits": title([i for i, p in entries[1:] if p >= ALSO])}
+            return {"hits": title([i for i, _ in entries])}
+        # It is nothing that it knows: said plainly, and only what comes near is named.
+        return {"hits": [], "near": title([i for i, p in entries if p >= ALSO])}
 
     @staticmethod
     def _title(e):
         # "en": it is in English although the page is not, so the page can not know which way it runs.
         return {"id": e["id"], "ask": e["ask"][0]} | ({"en": True} if e["en"] else {})
 
-    @staticmethod
-    def _answer(k, i, state):
+    def _answer(self, k, i, state, drive=None):
         e = k["shown"][i]
         out = Helper._title(e)
         filled = e["parts"]
@@ -173,7 +223,52 @@ class Helper:
         elif found := findings.tell(i, state, {c: "".join(t for t, _ in p) for c, p in k["why"].items()}, k["app"]):
             code, lines = found
             out |= {"code": code, "lead": k["why"].get(code, []), "list": lines}
+        # How it drove comes before that: it was measured just now.
+        if (i in DROVE or out.get("code") == "wheels") and not state.get("sim") and (drove := self._drove(k, drive, state)):
+            if i == "no-steer":
+                out |= {"lead": filled, "list": drove["list"]}
+                filled = []
+            else:
+                out |= drove | {"list": drove["list"] + out.get("list", [])}
         return out | {"parts": filled, "page": e["page"] if e["page"] in PAGES else "program"}
+
+    def _drove(self, k, drive, state):
+        """What the networks make of the last minutes that AutoSteer drove; None when the page tells nothing of them."""
+        if not isinstance(drive, dict) or "sums" not in drive or "drove" not in k["why"]:
+            return None
+        if self.thinks is None:         # half a megabyte each, read at the first such question
+            try:
+                self.thinks = steer.Judge(os.path.join(self.folder, "steer.json")), steer.Adviser(os.path.join(self.folder, "advise.json"))
+            except FileNotFoundError:
+                return None
+        judge, adviser = self.thinks
+        say = lambda code: "".join(t for t, _ in k["why"].get(code, []))
+        far = lambda cm: f"\u2066{max(1, round(cm / 2.54))} in\u2069" if state.get("inches") else f"\u2066{max(1, round(cm))} cm\u2069"
+        filled = lambda text, before, after: text.replace("{from}", far(before)).replace("{to}", far(after))
+        sums = steer.clean(drive)
+        if sums is None:
+            return {"code": "drove-little", "lead": k["why"]["drove-little"], "list": []}
+        sums = steer.with_checks(sums, findings.checks(state))
+        causes = judge.causes(sums)
+        sure, off = causes[0][1] >= steer.SURE, max(0.0, 10 ** sums.get("off", -1) - 0.1)
+        both = lambda c: say("is-" + c) + " " + say("do-" + c)
+        others = [c for c, p in causes[1:4] if p >= steer.MAYBE and c != "fine"]
+        first = causes[0][0]
+        lines = [["good" if first == "fine" else "bad", both(first)]] + [["look", say("may-be") + " " + say("is-" + c)] for c in others] if sure else \
+                [["look", both(c)] for c in [first, *others]]
+        out = {"code": "drove" if sure else "drove-unsure", "cause": first, "lead": k["why"]["drove" if sure else "drove-unsure"], "list": lines}
+        # Did it help, what was set after the last question?
+        before = drive.get("before")
+        if type(before) in (int, float) and 0 < before < 1000 and sums["seconds"] >= 40:
+            better = off < 0.95 * before
+            out["list"] = [["good" if better else "look", filled(k["panel"]["set-better" if better else "set-worse"], before, off)]] + out["list"]
+            out["back"] = not better
+        if first in steer.SETTING and off >= steer.LEAST and not out.get("back"):
+            new, stays = adviser.propose(sums, first)
+            if new and 1 - stays >= steer.WORTH:
+                out["set"] = {"say": filled(say("advise"), off, off * stays), "off": off,
+                              "all": [[steer.SETS[n][0], k["app"].get(steer.SETS[n][1], steer.SETS[n][1]), was, is_] for n, (was, is_) in new.items()]}
+        return out
 
     @staticmethod
     def now(state):

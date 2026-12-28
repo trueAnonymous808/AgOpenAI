@@ -11,20 +11,29 @@ SPARE = 700 * 1024          # KB of memory that must be free
 WAIT = 25
 
 
-def strong(cpu="/proc/cpuinfo", memory="/proc/meminfo"):
+def strong(cpu="/proc/cpuinfo", memory="/proc/meminfo", spare=SPARE):
     """Enough of a machine for it, at this moment. Where one can not look (a demo on Windows), yes."""
     try:
         with open(cpu) as f:
             if " avx2" not in f.read():
                 return False
         with open(memory) as f:
-            return next(int(line.split()[1]) for line in f if line.startswith("MemAvailable:")) >= SPARE
+            return next(int(line.split()[1]) for line in f if line.startswith("MemAvailable:")) >= spare
     except (OSError, ValueError, StopIteration):
         return True
 
 
+def there(program, model):
+    return all(isinstance(p, str) and os.path.isfile(p) for p in (program, model))
+
+
 def ready(program, model):
-    return all(isinstance(p, str) and os.path.isfile(p) for p in (program, model)) and strong()
+    return there(program, model) and strong()
+
+
+def short(program, model):
+    """All is there, and only the memory is short."""
+    return there(program, model) and not strong() and strong(spare=0)
 
 
 def hear(program, model, sound, wait=WAIT):

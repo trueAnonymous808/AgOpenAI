@@ -1,6 +1,7 @@
 # Plan of step 3: asking by voice
 
 **Goal:** hold a button, speak, get the ready answer, in every language that is heard well enough. See [DESIGN.md](DESIGN.md).
+The button is not held any more since the helper has a name: one touch starts it, silence ends it ([PLAN-NAME.md](PLAN-NAME.md)).
 
 **Smaller than the design, on purpose.** The Worker only turns the recording into text. The answer is looked up on the machine, with the search that
 the [trial](TRIAL.md) measured. So the state of the machine is not sent, the Worker needs no knowledge and no version of it, and it never has to be

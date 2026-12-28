@@ -6,14 +6,19 @@
 .aoa-button { position:relative; }
 .aoa-button.aoa-news::after { content:""; position:absolute; top:-5px; inset-inline-end:-5px; width:14px; height:14px; border-radius:50%; background:#f2a33a; border:2px solid var(--panel,#161b24); }
 .aoa-button[aria-expanded=true] { background:var(--accent,#2f7fd1) !important; }
-#aoa-panel[hidden],#aoa-note[hidden],#aoa-keys[hidden],.aoa-ask[hidden],.aoa-mic[hidden] { display:none; }
+#aoa-panel[hidden],#aoa-note[hidden],#aoa-keys[hidden],.aoa-ask[hidden],.aoa-mic[hidden],.aoa-calls[hidden],.aoa-quiet[hidden] { display:none; }
 .aoa-head { display:flex; align-items:center; gap:8px; padding:8px 8px 8px 18px; border-bottom:1px solid var(--line,#2a3550); }
 [dir=rtl] .aoa-head,.aoa-head[dir=rtl] { padding:8px 18px 8px 8px; }
 .aoa-head b { flex:1; font-size:22px; font-weight:600; }
 .aoa-x { flex:none; width:56px; height:56px; border:0; border-radius:8px; background:var(--raised,#1b2333); font-size:24px; line-height:1; }
 .aoa-mic { flex:none; display:flex; align-items:center; justify-content:center; gap:12px; min-height:72px; margin:12px 12px 0; padding:8px 16px; color:#fff; font-size:20px; font-weight:600; line-height:1.2;
-  border:0; border-radius:8px; background:var(--accent,#2f7fd1); touch-action:none; user-select:none; }
-.aoa-mic.on { background:#b3261e; }
+  border:0; border-radius:8px; background:var(--accent,#2f7fd1); }
+.aoa-mic.on,.aoa-button.aoa-hears { background:#b3261e !important; }
+.aoa-q.aoa-calls { flex:none; width:auto; margin:8px 12px 0; }
+.aoa-quiet { margin:12px 16px 0; font-size:18px; line-height:1.4; color:var(--muted,#9fb3cc); }
+/* The microphone is open for the name. */
+.aoa-ear { display:none; position:absolute; bottom:-7px; inset-inline-end:-7px; width:20px; height:20px; padding:2px; border-radius:50%; background:var(--panel,#161b24); fill:none; stroke:#7bd88f; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+.aoa-ear.on { display:block; }
 .aoa-ask { display:flex; gap:8px; padding:12px; }
 .aoa-ask input { flex:1; min-width:0; height:56px; padding:0 14px; color:inherit; background:var(--bg,#0f1115); border:1px solid var(--line,#2a3550); border-radius:8px; user-select:text; }
 .aoa-ask input:focus { outline:2px solid var(--accent,#2f7fd1); }

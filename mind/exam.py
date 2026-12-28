@@ -1,0 +1,59 @@
+"""The exam: questions that no lesson holds.   python mind/exam.py old | <name of a taught network>
+
+asked    the first answer is the right one (or one that the exam calls just as right)
+unknown  nothing in the helper answers it: it says so
+follow   a second question that leans on the first: another entry, more, or the same again"""
+import collections
+import pathlib
+import sys
+
+from lessons import IDS, KNOW, LANGS, TOP, exam, lessons, title
+
+plain = lambda s: "".join(c for c in s.casefold() if c.isalnum())
+
+
+def rows():
+    """[(kind, language, what stood before, what is said, the right ones)], without what a lesson says word for word."""
+    seen = collections.defaultdict(set)
+    for _, say, _, lang in lessons():
+        seen[lang].add(plain(say))
+    out = []
+    for lang in LANGS:
+        d = exam(lang)
+        out += [("asked", lang, "", a["say"], {i, *a["also"]}) for i, a in d["asked"].items()]
+        out += [("unknown", lang, "", s, {"unknown"}) for s in d["unknown"]]
+        out += [("follow", lang, title(lang, f["after"]), f["say"], {f["want"]}) for f in d["follow"]]
+    return [r for r in out if plain(r[3]) not in seen[r[1]]], out
+
+
+def show(all_, got):
+    """got: for each row the ids in their order, the likeliest first."""
+    by = collections.defaultdict(lambda: collections.defaultdict(list))
+    three = []
+    for (kind, lang, _, _, right), order in zip(all_, got):
+        by[kind][lang].append(order[0] in right)
+        if kind == "asked":
+            three.append(any(i in right for i in order[:3]))
+    share = lambda v: 100 * sum(v) / len(v)
+    for kind, langs in by.items():
+        flat = [x for v in langs.values() for x in v]
+        least = sorted((round(share(v)), lang) for lang, v in langs.items())
+        print(f"{kind:8} {share(flat):.1f} % of {len(flat)}" + (f", one of three {share(three):.1f} %" if kind == "asked" else ""), "| least", least[:8], f"| under 90: {sum(n < 90 for n, _ in least)}")
+
+
+if __name__ == "__main__":
+    use, whole = rows()
+    print(f"{len(whole)} in the exam, {len(whole) - len(use)} of them stand in the lessons too and are left out")
+    if sys.argv[1] == "old":
+        sys.path.insert(0, str(TOP / "service"))
+        from aoa import search, texts
+        index = {lang: search.Index({i: e["ask"] for i, e in texts.load(KNOW, lang).items()}) for lang in LANGS}
+        use = [r for r in use if r[0] == "asked"]
+        show(use, [[i for i, _ in index[lang].find(say)] or ["unknown"] for _, lang, _, say, _ in use])
+    else:
+        from lessons import CLASSES
+        from teach import numbers, taught
+        m, tok, _ = taught(sys.argv[1])
+        p = numbers(m, tok, [(b, s) for _, _, b, s, _ in use])
+        order = p.argsort(1, descending=True)[:, :4].tolist()
+        show(use, [[CLASSES[n] for n in o] for o in order])
