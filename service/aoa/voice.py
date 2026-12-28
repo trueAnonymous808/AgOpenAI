@@ -141,12 +141,12 @@ def number(digits):
 
 
 class Piper:
-    def __init__(self, runtime, folder, say, who, espeak, data):
+    def __init__(self, runtime, folder, say, who, espeak, data, letters):
         files = os.listdir(folder)
         name = next(f for f in files if f.endswith(".onnx"))
         with open(os.path.join(folder, name + ".json"), encoding="utf-8") as f:
             self.about = json.load(f)
-        self.runtime, self.who = runtime, who
+        self.runtime, self.who, self.newer = runtime, who, letters
         self.words = None
         if "lexicon.txt" in files:
             with open(os.path.join(folder, "lexicon.txt"), encoding="utf-8") as f:
@@ -154,12 +154,17 @@ class Piper:
             self.longest = max(map(len, self.words))
         else:
             self.sounds = Sounds(espeak, data, say or self.about["espeak"]["voice"])
+            # The newer voices learnt some pairs of vowels, as in "now", as one sound with a number of its own.
+            self.signs = re.compile("|".join(["".join(pair) for pair in self.about.get("vowel_clusters", [])] + ["."]))
         self.net = runtime.net(os.path.join(folder, name))
 
     def letters(self, text):
         """What the network knows numbers for, one after the other, and "_" between them: after every phonetic letter, but in Chinese after every syllable."""
         if self.words is None:
-            return "_" + "".join(x + "_" for x in self.sounds.write(text) if x in self.about["phoneme_id_map"])
+            text = self.sounds.write(text)
+            for old, new in self.newer:
+                text = re.sub(old, new, text)
+            return ["_"] + [y for x in self.signs.findall(text) if x in self.about["phoneme_id_map"] for y in (x, "_")]
         text = re.sub("[A-Za-z]", lambda m: SPELT[m[0].upper()], re.sub(r"\d+(?:\.\d+)?", lambda m: number(m[0]), text))
         out, at = [], 0
         while at < len(text):
@@ -248,11 +253,12 @@ def wav(samples, rate):
     return b"RIFF" + struct.pack("<I", 36 + len(data)) + b"WAVEfmt " + struct.pack("<IHHIIHH", 16, 1, 1, rate, 2 * rate, 2, 16) + b"data" + struct.pack("<I", len(data)) + data
 
 
-def load(folder, say=None, who=0, threads=1, runtime=None, espeak=None, data=None):
+def load(folder, say=None, who=0, threads=1, runtime=None, espeak=None, data=None, letters=()):
+    """letters: patterns and what stands for them, for a voice that learnt from a newer eSpeak NG than the one here, which writes some sounds in another way."""
     with_ = Runtime(runtime or RUNTIME, threads)
     if os.path.exists(os.path.join(folder, "vector_estimator.int8.onnx")):
         return Supertonic(with_, folder, say, who)
-    return Piper(with_, folder, say, who, espeak or ESPEAK, data)
+    return Piper(with_, folder, say, who, espeak or ESPEAK, data, letters)
 
 
 def main(about):

@@ -26,11 +26,20 @@ BREAKS = re.compile(r"(?<=[,;:،؛])\s+|(?<=[，；：、])")
 
 
 def plain(text):
-    """Without the signs that are for the eye only: the voices stumble over them."""
+    """Without the signs that are for the eye only: the voices stumble over them, or say their names."""
     text = re.sub("[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]", "", text)
     text = re.sub("[„“”\"«»‹›「」『』《》]|(?<!\\w)['‚‘’]|['‘’](?!\\w)", "", text).replace("’", "'")
+    text = re.sub(r"\s*\)(?=\s*\w)", ", ", re.sub(r"\s*\(\s*", ", ", re.sub(r"…|\.{3}", ".", re.sub("[\u25a0-\u27bf\ufe0f]", "", text)))).replace(")", "")
     text = re.sub(r"\s+/\s+|\s*→\s*|\s+[-–—]\s+", ", ", re.sub(r"(?<=\w)[-–](?=\s)|(?<=\S)/(?=\S)", " ", text))
     return re.sub(r"[^\S\n]+", " ", re.sub(r"\s+([,.;:!?])", r"\1", text)).strip()
+
+
+def spoken(text, words):
+    """Shortened words and foreign names as people say them (knowledge/spoken.json), a short ending with them: {"RTK": "ertéká"} makes "RTK-val" "ertékával"."""
+    if not words:
+        return text
+    keys = "|".join(f"[{k[0].upper()}{k[0]}]{re.escape(k[1:])}" if k[0].islower() else re.escape(k) for k in sorted(words, key=len, reverse=True))
+    return re.sub(rf"(?<![A-Za-z\u00c0-\u024f\d])({keys})(?![A-Z\d])(?:-(?=[^\W\d_]{{1,3}}(?!\w)))?", lambda m: words.get(m[1]) or words[m[1][0].lower() + m[1][1:]], text)
 
 
 def size(text):
@@ -48,18 +57,18 @@ def cut(part):
     yield part
 
 
-def sentences(text):
-    """The text in pieces, each of which is said in one go."""
+def sentences(text, words=None, first=FIRST):
+    """The text in pieces, each of which is said in one go. first: how long the first may be."""
     out = []
-    for s in ENDS.split(plain(text)):
+    for s in ENDS.split(spoken(plain(text), words)):
         s = s.strip()
         if not re.search(r"\w", s):
             continue
         if not re.search(r"[.!?:…؟۔।。！？：]$", s):
             s += "."
         piece = ""
-        for part in [p for b in BREAKS.split(s) for p in cut(b)] if size(s) > (PIECE if out else FIRST) else [s]:
-            if piece and size(piece) + size(part) >= (PIECE if out else FIRST):
+        for part in [p for b in BREAKS.split(s) for p in cut(b)] if size(s) > (PIECE if out else first) else [s]:
+            if piece and size(piece) + size(part) >= (PIECE if out else first):
                 out.append(piece)
                 piece = ""
             piece = f"{piece} {part}".strip()

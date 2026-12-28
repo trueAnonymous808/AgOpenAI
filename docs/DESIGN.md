@@ -162,7 +162,7 @@ When it does not answer in 15 seconds, is used up or is out of reach: the best r
 
 ### Voice
 
-Made by the machine itself, by a process that is started for an answer and ended after it. One voice speaks 27 languages (145 MB), six languages have one of their own (21 to 77 MB).
+Made by the machine itself, by a process that is started for an answer and ended after it. 22 languages have a voice of their own (21 to 77 MB), eleven share one (145 MB).
 They are fetched once, when the farmer wants it, from Hugging Face, in a version that is fixed and with a checked SHA-256, and their licences are shown. Which, why and how well: [PLAN-VOICE.md](PLAN-VOICE.md).
 
 ### Never in the way of the guidance

@@ -38,7 +38,7 @@ class Helper:
         self.kept, self.thinks = {}, None
         self.spoken = texts.read(os.path.join(knowledge, "speech.json"))       # heard well enough in the trial
         self.speech, self.day = speech, (None, "")
-        self.voices, self.reader = texts.read(os.path.join(knowledge, "voices.json")), aloud.Reader()
+        self.voices, self.spelling, self.reader = texts.read(os.path.join(knowledge, "voices.json")), texts.read(os.path.join(knowledge, "spoken.json")), aloud.Reader()
         self.lock, self.hearing = threading.Lock(), threading.Lock()
 
     def _way(self, lang):
@@ -76,7 +76,7 @@ class Helper:
                 return None
         except (OSError, ValueError, TypeError, KeyError):
             return None
-        how = {"folder": folder, "say": voice["say"], "who": voice["who"]} | {k: with_[k] for k in ("runtime", "espeak", "data") if k in with_}
+        how = {"folder": folder, "say": voice["say"], "who": voice["who"], "letters": voice.get("letters", [])} | {k: with_[k] for k in ("runtime", "espeak", "data") if k in with_}
         return how if self.reader.has(how) or local.free(aloud.SPARE) else None
 
     def _say(self, req):
@@ -84,7 +84,9 @@ class Helper:
         text, at, how = req.get("text"), req.get("at"), self._voice(req.get("lang"))
         if not how or not isinstance(text, str) or type(at) is not int:
             raise Refused("unknown")
-        pieces = aloud.sentences(text[:aloud.LONGEST])
+        lang = req["lang"]
+        quick = self.voices["voices"][self.voices["languages"][lang]["voice"]].get("quick")         # it need not be cut to begin soon, and sounds better whole
+        pieces = aloud.sentences(text[:aloud.LONGEST], self.spelling.get(lang), aloud.PIECE if quick else aloud.FIRST)
         if not 0 <= at < len(pieces):
             return {"left": 0}
         if self.hearing.locked():

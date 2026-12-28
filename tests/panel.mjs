@@ -97,14 +97,15 @@ const hears = (...says) => folder => {
   writeFileSync(join(folder, 'model.bin'), 'x');
   return { program, model: join(folder, 'model.bin') };
 };
-const HU = JSON.parse(readFileSync(join(TOP, 'knowledge/panel/hu.json'), 'utf-8'));
+const HU = JSON.parse(readFileSync(join(TOP, 'knowledge/panel/hu.json'), 'utf-8')), VOICE = JSON.parse(readFileSync(join(TOP, 'knowledge/voices.json'), 'utf-8')).languages;
+const FETCHED = new Set(['hu', 'en', 'fr', 'bg', 'ur'].map(lang => VOICE[lang].voice));       // the voices that are there in these tests
 
 /* One browser with one recording, one demo, one cloud. */
 async function stage({ sound, model, here = {}, voices = false }, act) {
   const folder = mkdtempSync(join(tmpdir(), 'aoa-')), mic = join(folder, 'mic.wav'), where = join(folder, 'speech.json');
   writeFileSync(mic, sound);
   const far = await serve(model);
-  if (voices) for (const v of ['supertonic-3', 'ur_PK-aegis_female-medium']) mkdirSync(join(folder, v));
+  if (voices) for (const v of FETCHED) mkdirSync(join(folder, v));
   writeFileSync(where, JSON.stringify({ address: `http://127.0.0.1:${far.port}`, ...(typeof here === 'function' ? here(folder) : here), ...(voices ? { voices: folder } : {}) }));
   const demo = spawn(PYTHON, ['-X', 'utf8', join(TOP, voices ? 'tests/aloud_demo.py' : 'demo/demo.py'), '0', where], { stdio: ['ignore', 'pipe', 'inherit'] });
   let chrome;
@@ -112,7 +113,7 @@ async function stage({ sound, model, here = {}, voices = false }, act) {
     const url = await new Promise((yes, no) => { let all = ''; demo.stdout.on('data', d => { all += d; const m = /http:\/\/localhost:(\d+)/.exec(all); if (m) yes(`http://127.0.0.1:${m[1]}/`); }); demo.on('exit', () => no(Error('no demo'))); demo.on('error', no); });
     chrome = await browser(join(folder, 'profile'), mic);
     // What the driver agreed to earlier (kept) is there before the page starts.
-    await act({ far, where, open: (lang, kept) => chrome.page(url + '?lang=' + lang, kept), chrome, said: () => { try { return readFileSync(join(folder, 'supertonic-3/said'), 'utf-8').trim().split('\n'); } catch { return []; } }, got: n => { try { return readFileSync(join(folder, `got${n}.wav`)); } catch { return null; } } });
+    await act({ far, where, open: (lang, kept) => chrome.page(url + '?lang=' + lang, kept), chrome, said: () => { try { return readFileSync(join(folder, VOICE.hu.voice, 'said'), 'utf-8').trim().split('\n'); } catch { return []; } }, got: n => { try { return readFileSync(join(folder, `got${n}.wav`)); } catch { return null; } } });
   } catch (e) { e.stack += '\n   ' + await chrome?.state(); throw e; } finally {
     await chrome?.end(); demo.kill(); await far.end().catch(() => {});
     // The browser may hold its files a little longer. That is no fault of the page, and must not hide one.
@@ -133,7 +134,7 @@ const speak = async (p, ms) => { await p.click(MIC); await until('listening', ()
 // Every stream that the page opens is remembered, so that one can see whether it was closed; left: how many are open right after the page has done all that opening one takes.
 const WATCH = `() => { window.streams = []; const add = AudioWorklet.prototype.addModule;
   AudioWorklet.prototype.addModule = async function (...a) { await add.apply(this, a); setTimeout(() => { window.left = streams.filter(s => s.getTracks().some(t => t.readyState === 'live')).length; }); }; const real = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
-  navigator.mediaDevices.getUserMedia = async c => { await window.late; if (window.forbidden) throw new DOMException('no', 'NotAllowedError'); const s = await real(c); streams.push(s); return s; }; }`;
+  navigator.mediaDevices.getUserMedia = async c => { window.since = performance.now(); await window.late; if (window.forbidden) throw new DOMException('no', 'NotAllowedError'); const s = await real(c); streams.push(s); return s; }; }`;
 const closed = p => p.js(`() => streams.every(s => s.getTracks().every(t => t.readyState === 'ended'))`);
 
 // What the page plays: how long each piece is, how loud it was told to be, and whether the last sound was ended.
@@ -152,7 +153,7 @@ const CASES = {
         await p.click('.aoa-body .aoa-q');
         await p.at('.aoa-main');
         const say = await p.js(`() => { const b = document.querySelector('.aoa-say'), a = document.querySelector('.aoa-a').getBoundingClientRect(), r = b?.getBoundingClientRect(); return b && [b.innerText, r.left >= a.left && r.right <= a.right, b.scrollWidth <= b.clientWidth + 1]; }`);
-        const known = ['no', 'gu', 'ta', 'vi', 'zh-Hans'].includes(lang) ? null : [JSON.parse(readFileSync(join(TOP, `knowledge/panel/${lang}.json`), 'utf-8')).read, true, true];
+        const known = !FETCHED.has(VOICE[lang].voice) ? null : [JSON.parse(readFileSync(join(TOP, `knowledge/panel/${lang}.json`), 'utf-8')).read, true, true];
         assert.deepEqual(say, known, lang);
         if (['fr', 'bg', 'ur'].includes(lang)) { await p.click('.aoa-say'); await until('on', () => p.js(`() => !!document.querySelector('.aoa-say.on')`)); await p.picture('reads-' + lang); }
       }
@@ -174,7 +175,7 @@ const CASES = {
       const text = await p.js(`() => [...document.querySelectorAll('.aoa-a > p')].map(e => e.innerText).join(' ')`);
       await until('the second sentence', async () => await plays(p) > 1);
       const words = s => s.replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-      assert.ok(words(text).startsWith(words(said().slice(0, 2).join(' '))), `${text}\n${said()}`);
+      assert.ok(words(text).startsWith(words(said().slice(0, 2).join(' ').replaceAll('ábé', 'AB'))), `${text}\n${said()}`);
       const [[a, long], [b]] = await p.js('() => plays');
       assert.ok(b >= a + long, 'one after the other');
       await p.picture('reads-hu');
@@ -221,9 +222,9 @@ const CASES = {
       assert.ok(!(await p.text()).includes(HU.stop));
       await p.click(MIC); await p.click('.aoa-main:not(.aoa-no)');
       await until('listening', () => listens(p));
-      const start = Date.now();
       await until('answer', async () => (await p.text()).includes('Miért nem kormányoz a traktor?') && p.js(`() => !!document.querySelector('.aoa-a')`));
-      const took = Date.now() - start - ASKED.length / 16;         // it noticed by itself that the question was over
+      // It noticed by itself that the question was over. The recording begins when the page opens the microphone; a slow machine sees "listening" much later.
+      const took = await p.js('() => performance.now() - since') - 2000 - ASKED.length / 16;
       assert.ok(took > 300 && took < 8000, `${took} ms after the question`);
       await p.picture('answer-hu');
       assert.ok(await closed(p));
@@ -618,7 +619,8 @@ async function steering(rig, seconds = 60, only = '') {
 
 /* The voice's own process, as the service starts it. Told: how long it took for the length of what it said. */
 async function reading(act, much) {
-  const E = process.env, about = { folder: join(WORK, 'voices-aloud/supertonic-3'), say: 'hu', who: 0, threads: 2, ...(E.AOA_RUNTIME ? { runtime: E.AOA_RUNTIME, espeak: E.AOA_ESPEAK, data: E.AOA_DATA } : {}) };
+  const E = process.env, voice = VOICE[E.AOA_SAY || 'hu'];
+  const about = { folder: join(WORK, 'voices-aloud', voice.voice), say: voice.say, who: voice.who, letters: voice.letters ?? [], threads: 2, ...(E.AOA_RUNTIME ? { runtime: E.AOA_RUNTIME, espeak: E.AOA_ESPEAK, data: E.AOA_DATA } : {}) };
   const p = spawn(PYTHON, ['-m', 'aoa.voice', JSON.stringify(about)], { cwd: join(TOP, 'service'), stdio: ['pipe', 'pipe', 'inherit'] }); setPriority(p.pid, much);
   const lines = ['A fordulóhoz határ és kiválasztott vonal kell.', 'Utána a térkép jobb szélén kapcsold be ezt: Automata forduló, bekapcsolt kormányzás mellett.'];
   let on = true, got = Buffer.alloc(0), n = 0, took = 0, long = 0, start = 0; const each = [];

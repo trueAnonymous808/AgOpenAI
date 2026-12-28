@@ -8,6 +8,7 @@ import ctypes
 import json
 import os
 import pathlib
+import re
 import struct
 import sys
 import tempfile
@@ -41,8 +42,19 @@ class Pieces(unittest.TestCase):
                            ("the driver's Network E/S", ["the driver's Network E S."]),
                            ("first line\nsecond line", ["first line.", "second line."]),
                            ("先看作业前检查。再点NTRIP。", ["先看作业前检查。", "再点NTRIP。"]),
-                           ("2.4 bar", ["2.4 bar."]), (" … \n ! ", []), ("", [])):
+                           ("2.4 bar", ["2.4 bar."]), (" … \n ! ", []), ("", []),
+                           ("One moment…", ["One moment."]), ("Touch ▶ and wait...", ["Touch and wait."]), ("Gain (left) is 80%.", ["Gain, left, is 80%."]), ("It works (since May).", ["It works, since May."])):
             self.assertEqual(aloud.sentences(text), said)
+
+    def test_foreign_names_as_they_are_said(self):
+        words = {"AB": "ábé", "RTK": "ertéká", "WiFi": "vifi", "ISO": "izo", "ISO-XML": "izo iksz em el", "pendrive": "pendrájv"}
+        for text, said in (("az AB gomb", "az ábé gomb."), ("RTK-val, WiFin, WiFihez", "ertékával, vifin, vifihez."), ("RTK-áthidalás", "ertéká-áthidalás."), ("ISO-XML-ből", "izo iksz em elből."),
+                           ("ABC, xAB, AB2, ISOBUS", "ABC, xAB, AB2, ISOBUS."), ("Pendrive: pendrive-ot, pendrive-ról", "pendrájv: pendrájvot, pendrájvról."), ("„AB”", "ábé."), ("をABで", "をábéで."), ("ab rtk wifi", "ab rtk wifi.")):
+            self.assertEqual(aloud.sentences(text, words), [said])
+
+    def test_a_quick_voice_says_the_first_sentence_whole(self):
+        text = "Look whether the antenna sees the sky, and whether its cable is plugged in, and whether the light is on."
+        self.assertEqual((len(aloud.sentences(text)), aloud.sentences(text, first=aloud.PIECE)), (2, [text]))
 
     def test_long_ones_are_cut_and_nothing_is_lost(self):
         for text in ("one two three, " * 30, "word " * 200, "x" * 700, "左边，" * 200, "左边" * 200, "word " * 40 + "左边、" * 40):
@@ -70,16 +82,31 @@ class Chinese(unittest.TestCase):
 
 
 class Voices(unittest.TestCase):
-    """knowledge/voices.json"""
+    """knowledge/voices.json, and the pronunciations beside it"""
     ALL = texts.read(KNOW / "voices.json")
 
     def test_every_language_has_its_voice(self):
         self.assertEqual(sorted(self.ALL["languages"]), sorted(p.stem for p in (KNOW / "lang").glob("*.json")))
         self.assertEqual({v["voice"] for v in self.ALL["languages"].values()}, set(self.ALL["voices"]))
 
+    def test_the_patterns_for_the_letters_are_patterns(self):
+        for lang, v in self.ALL["languages"].items():
+            for old, new in v.get("letters", []):
+                self.assertNotRegex(re.sub(old, new, "a"), r"\\", lang)
+
+    def test_every_language_says_the_names_its_own_way(self):
+        words = texts.read(KNOW / "spoken.json")
+        self.assertEqual(sorted(words), sorted(self.ALL["languages"]))
+        for lang, all_ in words.items():
+            for word, said in all_.items():
+                self.assertEqual((word, said), (word.strip(), said.strip()), lang)
+                self.assertTrue(word and said and word != said, (lang, word))
+                self.assertIn(said, aloud.sentences(word, all_)[0], (lang, word))
+
     def test_every_voice_can_be_fetched_and_checked(self):
         for name, v in self.ALL["voices"].items():
             self.assertTrue(v["licence"] and v["credit"], name)
+            self.assertIs(type(v["quick"]), bool, name)
             for f in v["files"]:
                 self.assertRegex(f["url"], "^https://", name)
                 self.assertRegex(f["sha256"], "^[0-9a-f]{64}$", name)
@@ -183,6 +210,15 @@ class Service(StandIn):
         self.assertEqual((self.ask(at=2), self.ask(at=-1), self.ask(text="...")), ({"left": 0},) * 3)
         self.assertEqual(self.ask(text="mute"), {"sorry": "failed"})
 
+    def test_the_voice_gets_what_the_lists_say(self):
+        text = "Az AB vonal kell hozzá, és a határ is, és a kiválasztott vonal is, meg még valami."
+        self.assertEqual(self.ask(text=text)["left"], 1)            # a slow voice: the first piece is cut to begin soon
+        self.h.voices["voices"]["v"]["quick"] = True
+        self.h.voices["languages"]["hu"]["letters"] = [["i", "iʲ"]]
+        a = self.ask(text=text)
+        self.assertEqual((base64.b64decode(a["sound"]).decode(), a["left"]), ("RIFF" + text.replace("AB", "ábé"), 0))
+        self.assertEqual(json.loads(self.h.reader.process.args[-1])["letters"], [["i", "iʲ"]])
+
     def test_what_is_no_request(self):
         for bad in ({"text": None}, {"text": ["x"]}, {"at": None}, {"at": "0"}, {"at": True}, {"at": 0.5}, {"lang": "de"}, {"lang": None}, {"lang": ["hu"]}):
             self.assertEqual(self.ask(**bad), {"error": "unknown"}, bad)
@@ -260,6 +296,14 @@ class Libraries(unittest.TestCase):
             samples, rate = v.say("Hello!")
             self.assertEqual(([int(x) for x in samples], rate), ([1, 0, 3, 0, 4, 0, 5, 0, 6, 0, 7, 0, 8, 0, 2], 22050))
         self.assertEqual(len(v.say("")[0]), 0)
+
+    def test_two_vowels_that_the_voice_learnt_as_one(self):
+        self.piper({"^": [1], "$": [2], "_": [0], "h": [3], "ə": [4], "l": [5], "o": [6], "ʊ": [7], "!": [8], "oʊ": [9]}, vowel_clusters=[["a", "ɪ"], ["o", "ʊ"]])
+        self.assertEqual([int(x) for x in voice.load(str(self.folder), **LIBS).say("Hello!")[0]], [1, 0, 3, 0, 4, 0, 5, 0, 9, 0, 8, 0, 2])
+
+    def test_letters_as_a_newer_espeak_writes_them(self):
+        self.piper({"^": [1], "$": [2], "_": [0], "h": [3], "ə": [4], "l": [5], "o": [6], "ʊ": [7], "!": [8], "ʲ": [9]})
+        self.assertEqual([int(x) for x in voice.load(str(self.folder), letters=[["(l)(?=ˈ?o)", "\\1ʲ"], ["ʊ", ""]], **LIBS).say("Hello!")[0]], [1, 0, 3, 0, 4, 0, 5, 0, 9, 0, 6, 0, 8, 0, 2])
 
     def test_words_of_other_languages_and_signs(self):
         self.piper({"^": [1], "$": [2], "_": [0]})
