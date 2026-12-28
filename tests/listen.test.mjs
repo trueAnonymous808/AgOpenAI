@@ -70,18 +70,23 @@ test('whoever speaks as soon as the microphone opens is not cut off', () => {
 });
 
 // Many a microphone gives nothing, or next to nothing, for a moment after it is opened. The room that came then was taken for speech, and the question was over before anybody spoke.
+let seed = 7; const room = (s, loud) => Float32Array.from({ length: 16000 * s }, () => ((seed = seed * 48271 % 2147483647) / 1073741823.5 - 1) * loud), nothing = s => new Float32Array(16000 * s);
+const begins = { 'at once': () => [], ...Object.fromEntries([0.02, 0.05, 0.1, 0.3, 0.5, 1, 2].map(s => [`${s} s of nothing`, () => [nothing(s)]])),
+  'half a second that is hardly anything': loud => [room(0.5, loud / 100)], 'a bit and then a gap': loud => [room(0.02, loud), nothing(0.3)] };
+
 test('a microphone that begins with nothing does not end the question before it is asked', () => {
-  let seed = 7; const room = (s, loud) => Float32Array.from({ length: 16000 * s }, () => ((seed = seed * 48271 % 2147483647) / 1073741823.5 - 1) * loud), nothing = s => new Float32Array(16000 * s);
-  const begins = { 'at once': () => [], ...Object.fromEntries([0.02, 0.05, 0.1, 0.3, 0.5, 1, 2].map(s => [`${s} s of nothing`, () => [nothing(s)]])),
-    'half a second that is hardly anything': loud => [room(0.5, loud / 100)], 'a bit and then a gap': loud => [room(0.02, loud), nothing(0.3)] };
   for (const [what, before] of Object.entries(begins)) for (const loud of [0.001, 0.01]) {
-    const ear = new Listener(net()), bell = new Bell(net().limit), spoken = sounds => sounds.flatMap(s => ear.hear(s)).filter(([, voice]) => voice > 0).length;
-    ear.settle();
+    const ear = new Listener(net()), spoken = sounds => { ear.settle(); ear.asked = true; return sounds.flatMap(s => ear.hear(s)).filter(([, voice]) => voice > 0).length; };
     const none = spoken([...before(loud), room(1.5, loud)]);
     assert.ok(none < 5, `${what}, a room of ${loud}: ${none} times speech`);
-    ear.settle();
     assert.ok(spoken([...before(loud), x.subarray(name)]) > 20, `${what}: what is said right behind it is not heard`);
-    ear.settle();
-    assert.equal([...before(loud), x].flatMap(s => ear.hear(s)).filter(([n]) => bell.ring(n)).length, 1, `${what}: the call right behind it is not heard`);
+  }
+});
+
+// The name comes out of the silence, too, and what is loud there is the name itself: beginning anew cost its first part. Of 77 calls behind three seconds of nothing 67 were heard, without it 74.
+test('while it waits for the name nothing begins anew', () => {
+  for (const [what, before] of Object.entries(begins)) {
+    const sounds = [...before(0.01), x], as = opens => { const ear = new Listener(net()); ear.settle(); if (!opens) ear.opens = 0; return sounds.flatMap(s => ear.hear(s)); };
+    assert.deepEqual(as(true), as(false), what);
   }
 });

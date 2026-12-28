@@ -179,7 +179,7 @@ const AgOpenAI = (() => {
           net ||= Uint8Array.from(atob((await (await fetch(new URL('agronika.json', HERE))).json()).net), c => c.charCodeAt(0)).buffer;
           e.sound = new AudioContext({ sampleRate: RATE, latencyHint: 'playback' });
           await e.sound.audioWorklet.addModule(new URL('listen.js', HERE));
-          e.node = new AudioWorkletNode(e.sound, 'aoa-listen', { numberOfOutputs: 0, processorOptions: { net } });
+          e.node = new AudioWorkletNode(e.sound, 'aoa-listen', { numberOfOutputs: 0, processorOptions: { net, asked: !!talk } });
           e.node.port.onmessage = m => { if (ear === e) hears(m.data); };
           e.stream.getTracks()[0].onended = () => { if (ear !== e) return; release(true); hush(e); ear = null; look(); };     // pulled out: what there is counts
           e.sound.createMediaStreamSource(e.stream).connect(e.node);

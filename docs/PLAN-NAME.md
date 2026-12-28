@@ -85,5 +85,7 @@ Other people opened it 0.8 times in an hour; the listener woke the recogniser 30
   in the loud cab were over before they were asked: the noise sounds a little like speech now and then. Now 0 and 4, because the short silence ends a question only after plain speech, and
   after anything less it takes three seconds. Chosen with Hungarian, German, Ukrainian and English, confirmed with Polish, Romanian, Turkish, Chinese and Tamil. In a still room none was lost.
 - A microphone that gives nothing, or next to nothing, for a moment after it is opened: the room that came then was taken for speech. Of 144 questions behind such a beginning 86 were lost, now 2.
+  This is only for a question after a touch. While it waited for the name, too, the same rule cost calls with a microphone that gives real zeros where nobody speaks, as some laptops' do: of 222 calls by
+  a Hungarian, a German and a Ukrainian voice 189 were heard behind eight seconds of zeros and 176 with zeros between the words, without the rule 208 and 207. Found in AgOpenOS; no release had it.
 
 **Can not be known before a real cab:** the microphone's place, the radio, several people talking, a real diesel.

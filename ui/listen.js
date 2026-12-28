@@ -42,7 +42,7 @@ class Listener {
     this.reset();
   }
   reset() {
-    this.opens = 0;
+    this.opens = 0; this.asked = false;
     this.left = new Float32Array(FRAME); this.has = 0; this.slow = null; this.odd = 0;
     this.past = new Float32Array(BANDS * FIRST); this.at = 0;
     this.rings = this.net.blocks.map(b => ({ size: (KERNEL - 1) * b.step + 1, at: 0, data: new Float32Array(((KERNEL - 1) * b.step + 1) * this.wide) }));
@@ -56,7 +56,8 @@ class Listener {
     this.begin();
   }
   /* Many a microphone gives nothing, or next to nothing, for a moment after it is opened, and some a gap behind the first bit. Measured against that the room that comes then is loud: it was
-     taken for speech, and the question was over before anybody had spoken. So in the first second, until somebody speaks, it begins anew when the sound arrives only then. */
+     taken for speech, and the question was over before anybody had spoken. So in the first second, until somebody speaks, it begins anew when the sound arrives only then.
+     asked: the driver touched the button. While it only waits for the name nothing begins anew: there what comes out of the silence is the name, and its first part would be lost. */
   begin() {
     [this.past, ...this.rings.map(r => r.data)].forEach((x, i) => x.set(this.still[i]));
     [this.at, this.odd] = this.places; this.rings.forEach((r, i) => { r.at = this.places[2 + i]; });
@@ -64,15 +65,15 @@ class Listener {
   }
   arrives(e) {
     const all = x => x.reduce((sum, v) => sum + v), now = all(e);
-    if (now && !(this.slow && now > UP * all(this.slow))) { this.opens--; return false; }
-    this.begin();
-    return true;
+    if (this.asked && (!now || this.slow && now > UP * all(this.slow))) { this.begin(); return true; }
+    if (now) this.opens--;
+    return false;
   }
   /* What this sound completes, for every 32 ms: [the name has just ended, somebody speaks], each above 0 when it is more likely than not. */
   hear(sound) {
     const out = [];
     for (let i = 0; i < sound.length;) {
-      if (this.opens && !this.has && !sound[i]) { i++; continue; }
+      if (this.asked && this.opens && !this.has && !sound[i]) { i++; continue; }
       const some = Math.min(FRAME - this.has, sound.length - i);
       this.left.set(sound.subarray(i, i + some), this.has);
       this.has += some; i += some;
@@ -148,12 +149,12 @@ class Bell {
 
 if (typeof module === 'object') module.exports = { Listener, Bell, unpack };
 else registerProcessor('aoa-listen', class extends AudioWorkletProcessor {
-  constructor({ processorOptions: { net } }) {
+  constructor({ processorOptions: { net, asked } }) {
     super();
     const numbers = unpack(net);
-    this.ear = new Listener(numbers); this.ear.settle(); this.bell = new Bell(numbers.limit);
+    this.ear = new Listener(numbers); this.ear.settle(); this.ear.asked = !!asked; this.bell = new Bell(numbers.limit);
     this.past = new Float32Array(BEFORE); this.at = 0; this.part = new Float32Array(2 * HOP); this.has = 0; this.record = false; this.over = false; this.voice = -99;
-    this.port.onmessage = ({ data }) => { if ('record' in data) this.record = data.record; if (data.over) this.over = true; };
+    this.port.onmessage = ({ data }) => { if ('record' in data) this.record = this.ear.asked = data.record; if (data.over) this.over = true; };
   }
   process([[sound]]) {
     if (!sound) return !this.over;
