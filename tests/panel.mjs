@@ -133,7 +133,7 @@ const listens = p => p.js(`() => document.querySelector('.aoa-mic').classList.co
 const speak = async (p, ms) => { await p.click(MIC); await until('listening', () => listens(p)); await sleep(ms); if (await listens(p)) await p.click(MIC); };
 // Every stream that the page opens is remembered, so that one can see whether it was closed; heard: what the listener said of it, for a case that failed; left: how many are open right after the page has done all that opening one takes.
 const WATCH = `() => { window.streams = []; window.heard = []; const Node = AudioWorkletNode;
-  window.AudioWorkletNode = class extends Node { constructor(...a) { super(...a); this.port.addEventListener('message', ({ data: d }) => { heard.push([performance.now() - since, d.voice, Math.max(...d.sound) * 1000].map(Math.round).join('/')); }); } };
+  window.AudioWorkletNode = class extends Node { constructor(...a) { super(...a); this.port.addEventListener('message', ({ data: d }) => { heard.push([performance.now() - since, d.voice, Math.max(...d.sound) * 1000].map(n => Math.round(n * 10) / 10).join('/')); }); } };
   const add = AudioWorklet.prototype.addModule;
   AudioWorklet.prototype.addModule = async function (...a) { await add.apply(this, a); setTimeout(() => { window.left = streams.filter(s => s.getTracks().some(t => t.readyState === 'live')).length; }); }; const real = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
   navigator.mediaDevices.getUserMedia = async c => { window.since = performance.now(); await window.late; if (window.forbidden) throw new DOMException('no', 'NotAllowedError'); const s = await real(c); streams.push(s); return s; }; }`;
@@ -248,14 +248,17 @@ const CASES = {
       assert.equal(far.got.length, 1);
     });
   },
-  // As many a microphone begins: at first nothing, and then the room. That was taken for a question.
+  // As many a microphone begins: at first nothing, and then the room. That was taken for speech. (Together less than the six seconds that the page waits for a question, however quick it is.)
   async 'a microphone that gives nothing at first'() {
-    const sound = wav([...Array(16000 * 3).fill(0), ...still(3).map(v => v * 10), ...ASKED, ...still(20).map(v => v * 10)]);
+    const sound = wav([...Array(16000 * 2).fill(0), ...still(2).map(v => v * 10), ...ASKED, ...still(20).map(v => v * 10)]);
     await stage({ sound, model: async () => assert.fail('it went out'), here: hears('Miért nem kormányoz a traktor?') }, async ({ open, got }) => {
       const p = await open('hu');
+      await p.js(WATCH);
       await p.click('#st-ask');
       await p.click(MIC);
       await until('answer', async () => (await p.text()).includes('Miért nem kormányoz a traktor?') && p.js(`() => !!document.querySelector('.aoa-a')`));
+      const heard = (await p.js('() => heard')).map(h => h.split('/').map(Number)), before = heard.slice(0, heard.findIndex(([, , loud]) => loud > 50));
+      assert.ok(before.filter(([, voice]) => voice > 0).length < 5, `speech before the question; ms/voice/loudness: ${before.map(h => h.join('/')).join(' ')}`);
       const all = got(0), loud = Array.from({ length: (all.length - 44) / 2 }, (_, i) => Math.abs(all.readInt16LE(44 + 2 * i))), least = 32768 * 0.05;
       assert.ok(loud.filter(v => v > least).length > 1000, `the question is not in it: ${loud.length / 16} ms`);
     });
