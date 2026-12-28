@@ -443,6 +443,8 @@ class SpokenHere(unittest.TestCase):
         strong, local.strong = local.strong, lambda spare=1: self.enough or not spare
         self.enough = True
         self.addCleanup(setattr, local, "strong", strong)
+        self.addCleanup(setattr, helper, "BACK", helper.BACK)
+        helper.BACK = 0.3
         self.settings()
         self.h = helper.Helper(str(KNOW), str(OS_UI), str(APP_UI), str(self.where))
 
@@ -514,10 +516,29 @@ class SpokenHere(unittest.TestCase):
         a = self.ask(do="open")
         self.assertEqual((a["speak"], "deaf" in a), ("far", False))
 
+    def test_memory_that_got_short_since_the_page_was_opened(self):
+        # The voice has just been stopped, and what it held comes back a moment later.
+        looked, strong = [], local.strong
+        local.strong = lambda spare=1: not spare or looked.append(spare) or len(looked) > 6
+        try:
+            for address in ("", "http://127.0.0.1:9"):
+                looked.clear()
+                self.settings(address=address)
+                self.assertEqual(self.ask()["heard"], "Miért nem kormányoz a traktor?")
+        finally:
+            local.strong = strong
+        # It does not come back: said as it is, with a text that the page has in every language.
+        self.enough = False
+        self.settings(address="")
+        self.assertEqual(self.ask(), {"sorry": "deaf-memory"})
+        for lang in self.h.spoken["here"]:
+            self.assertIn("deaf-memory", self.ask(do="open", lang=lang)["panel"])
+        self.assertEqual(self.ask(lang="ta"), {"error": "unknown"})         # it would not hear it with more, either
+
     def test_a_recording_for_the_machine_never_goes_out(self):
         self.enough = False         # memory got short after the page had been told "here"
         self.assertEqual(self.ask(do="open")["speak"], "far")
-        self.assertEqual(self.ask(), {"error": "bad-request"})
+        self.assertEqual(self.ask(), {"sorry": "deaf-memory"})
         self.enough = True
         self.assertEqual(self.ask(sound=base64.b64encode(cloud.WEBM + b"x").decode()), {"error": "bad-request"})
 

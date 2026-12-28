@@ -251,7 +251,7 @@ helper knows, or the page shows nothing either. That is looked at in the page (`
 | `deaf` | When | What the panel says |
 |---|---|---|
 | `"steering"` | AutoSteer is on, **if** the measurement below shows that hearing disturbs the steering on this machine | That it does not listen while the tractor steers itself |
-| `"memory"` | Too little memory is free. Where only the service notices it, it says so itself | That there is too little memory |
+| `"memory"` | Too little memory is free. Where only the service notices it, it says so itself; also when it got short after the panel was opened, once it has given a voice that was just stopped a second to leave | That there is too little memory |
 | `"locked"` | The screen is locked, or shows something else than the guidance | Nothing |
 
 With the "?" out of sight (`display: none`) it can not be called either.

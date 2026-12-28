@@ -277,6 +277,15 @@ const CASES = {
       assert.equal((got(0).length - 44) / 2 / 512, HUM + THINKS + ASKS + DONE);       // the whole question, and no longer than after any other
     });
   },
+  async 'the memory got short: it says so'() {
+    await stage({ sound: QUESTION, model: async () => assert.fail('it went out'), here: hears('Miért nem kormányoz a traktor?') }, async ({ open }) => {
+      const p = await open('hu');
+      await p.js(`() => { const real = window.fetch; window.fetch = (to, how) => String(how?.body).includes('"hear"') ? Promise.resolve(new Response('{"sorry": "deaf-memory"}')) : real(to, how); }`);
+      await p.click('#st-ask');
+      await speak(p, 4000);
+      await until('the reason', async () => (await p.text()).includes(HU['deaf-memory']));
+    });
+  },
   async 'a microphone that comes later'() {
     await stage({ sound: NOTHING, model: async () => ({ text: '' }) }, async ({ open }) => {
       const p = await open('hu'), shown = () => p.js(`() => !document.querySelector('.aoa-mic').hidden`);

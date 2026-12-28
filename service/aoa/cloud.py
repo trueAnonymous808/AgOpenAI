@@ -11,7 +11,7 @@ WAIT = 15
 
 
 class Away(Exception):
-    """Why there is no text: "offline", "used-up" or "failed"."""
+    """Why there is no text: "offline", "used-up", "deaf-memory" or "failed"."""
 
 
 class _Stay(urllib.request.HTTPRedirectHandler):

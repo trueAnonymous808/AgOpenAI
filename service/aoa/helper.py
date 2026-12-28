@@ -14,6 +14,7 @@ TOPICS = ("steering", "gps", "work", "fields", "vehicle", "networks", "machine",
 SURE = 0.45         # one answer is shown at once only when it fits this well ...
 AHEAD = 2.0         # ... and so much better than the next. Otherwise the driver chooses.
 LONGEST = 300       # signs of a question
+BACK = 1.0          # seconds until the memory of a voice that was just stopped is surely back
 # What the network in the page (mind/, ui/mind.js) understood: the share of the likeliest meaning from which it is answered at once,
 # and from which another one is named beside it.
 CLEAR, ALSO = 0.5, 0.05
@@ -97,8 +98,17 @@ class Helper:
         lang, sound = req.get("lang"), req.get("sound")
         self.reader.stop()              # who asks wants to hear no more of the last answer, and there is not memory for both
         way, to = self._way(lang)
+        until = time.monotonic() + BACK
+        while way != "here" and (short := self._short(lang)) and time.monotonic() < until:
+            time.sleep(0.05)
+            way, to = self._way(lang)
         # What a listener that may be mistaken has picked up in the cab never goes out.
-        if not way or req.get("called") and way != "here":
+        if req.get("called") and way != "here":
+            raise Refused("unknown")
+        # Recorded for the machine itself, which can not now: the page has a text for that.
+        if way != "here" and short and isinstance(sound, str) and sound.startswith(base64.b64encode(b"RIF").decode()):
+            raise cloud.Away("deaf-memory")
+        if not way:
             raise Refused("unknown")
         try:
             sound = base64.b64decode(sound, validate=True)
