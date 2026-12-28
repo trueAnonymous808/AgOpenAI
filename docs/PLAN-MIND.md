@@ -23,3 +23,31 @@ count. What is chosen (a limit, a size, when to stop) is chosen with the older q
 Where a good human helper could rightly give another answer too, the writer named it beforehand, and it counts as right. The numbers are given with that and without.
 
 126 questions tell a share of 90 % to about five more or less. So a language at 88 may be as good as one at 92; the table shows them all.
+
+## Points 2 to 4: how it was taught, and how it did
+
+**What it is.** A network that reads 33 languages, eight layers deep, 44 MB, in a thread of its own in the page (`ui/mind.js`, plain JavaScript). It says for a sentence, together with the
+question that was answered before it, which of 129 things is meant: one of the 126 entries, "nothing that I know", "that did not help", or "say that again". So it chooses among checked answers
+and can not make one up.
+
+**What it learnt from.** 109,000 sentences that were written for it in all 33 languages ([WAYS.md](../mind/WAYS.md), [MORE.md](../mind/MORE.md)), with typing mistakes, missing accents and small
+letters put in on the way. It began as [multilingual-e5](https://huggingface.co/intfloat/multilingual-e5-small) (Microsoft, MIT), which knows the languages and nothing of tractors. Two bigger
+networks were taught first, one of 12 layers and twice as wide, one of 12 layers. The small one learnt the sentences, and from what the big ones made of them, and of as many sentences
+that were mixed from pieces. That last step made the difference:
+
+| Way | Asked, first answer right | Languages under 90 | Does not know, and says so | Second question |
+|---|---|---|---|---|
+| The search for words, as in 26.12.27.1 | 68.8 % | all 33 | - | - |
+| First: six layers, fewer lessons | 92.5 % | 6 | 78.0 % | 74.6 % |
+| **Now: eight layers, all lessons, mixed sentences** | **96.8 %** | **none**, the least is Lithuanian with 93 | **97.1 %** | **89.8 %** |
+
+The exam, as said above: 4,156 questions, 451 that nothing answers, 393 that lean on the answer before. It was counted once for each way. With one of three answers offered the right one is
+among them in 99.6 %. The exam is no copy of the lessons: of the 2,988 questions that share the fewest letters with any lesson 96.3 % are right, too. What was chosen (how readily it says that
+it does not know, from which share on it answers at once) was chosen with lessons that were kept back, on which it does worse than in the exam: 88, 91 and 85 %. They are the harder ones,
+written about what lies close together, and only one answer counts.
+
+**What the page does with it.** With a share of 50 % or more it answers at once and names what else may be meant; with less it asks "which do you mean?". Of what nothing answers 3 in 100 get a
+wrong answer at once.
+
+**What this does not tell.** All sentences, those of the exam too, were written by a program, not said by farmers; no native speaker has read them. Sentences as a recogniser writes them
+down in a loud cab are harder. A second question has 12 sentences in each language: Estonian, Finnish, Turkish and Brazilian Portuguese had 9 of 12 right.

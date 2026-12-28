@@ -72,7 +72,7 @@ class Scenes:
         """(sound, the last sample of the name or 0, whether somebody speaks at each number of the network)"""
         r, on = self.r, self.on
         t = lambda a: torch.as_tensor(np.asarray(a), device=on, dtype=torch.float32)
-        kind = r.choice(["name", "alike", "talk", "people", "hard", "nothing"], n, p=[0.40, 0.18, 0.06, 0.18, 0.11, 0.07])
+        kind = r.choice(["name", "alike", "talk", "people", "hard", "nothing"], n, p=[0.40, 0.17, 0.06, 0.15, 0.11, 0.11])
         made, one = np.isin(kind, ["name", "alike", "talk"]), torch.ones(n, device=on)
         # The made voices: which clip, how fast, where it ends.
         pick = np.zeros(n, int)
@@ -117,7 +117,7 @@ class Scenes:
         # The cab.
         where = torch.as_tensor(r.integers(0, self.noises.shape[1] - LONG, n), device=on)[:, None] + torch.arange(LONG, device=on)[None]
         cab = self.noises[torch.as_tensor(r.integers(0, len(self.noises), n), device=on)[:, None], where].float()
-        x = x + cab * (loud / 10 ** (t(self.u(-3, 28, n)) / 20) * t(r.random(n) < 0.9))[:, None]
+        x = x + cab * (loud / 10 ** (t(self.u(-3, 28, n)) / 20) * t(r.random(n) < 0.82))[:, None]
         which, at = self.talk(n)                            # the radio, or somebody on the phone
         radio = self.other.take(which, at, one)
         x = x + radio * (loud / level(radio).clamp(min=1e-3) / 10 ** (t(self.u(3, 20, n)) / 20) * t(r.random(n) < 0.2))[:, None]

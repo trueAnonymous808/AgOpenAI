@@ -1,4 +1,4 @@
-"""Packs a taught network for the page, every number in one byte.   python mind/pack.py <name>     writes ui/mind.bin"""
+"""Packs a taught network for the page, every number in one byte.   python mind/pack.py <name>     writes ui/mind.bin, and for the tests tests/mind.json: the page must count the same."""
 import json
 import struct
 import sys
@@ -6,7 +6,7 @@ import unicodedata
 
 import torch
 
-from lessons import TOP, Draw, lessons
+from lessons import AT, LEAN, TOP, Draw, lessons
 from model import BASE, WORK, pieces, reader
 
 SCRIPTS = {"LATIN", "CYRILLIC", "ARABIC", "TAMIL", "GUJARATI", "CJK", "HIRAGANA", "KATAKANA", "KATAKANA-HIRAGANA", "IDEOGRAPHIC", "COMBINING"}
@@ -69,5 +69,14 @@ def pack(net, classes, layers, keep, path, folder=BASE):
 
 if __name__ == "__main__":
     kept = torch.load(WORK / f"{sys.argv[1]}.pt", map_location="cpu")
+    kept["net"]["last.bias"][AT["unknown"]] += LEAN
     size = pack(kept["net"], kept["classes"], kept["layers"], kept["keep"], TOP / "ui" / "mind.bin")
     print(f"{len(kept['keep'])} pieces, {size / 1e6:.1f} MB")
+    from lessons import CLASSES, leant, older
+    from teach import numbers, taught
+    m, tok, _ = taught(sys.argv[1])
+    rows = older()[::40] + lessons(kept=True)[::90]
+    p = numbers(leant(m), tok, rows).exp()
+    told = [{"before": b or "", "say": s, "pieces": ids, "is": CLASSES[row.argmax()], "share": round(row.max().item(), 3)} for (b, s, *_), ids, row in zip(rows, pieces(tok, [r[1] for r in rows], [r[0] or "" for r in rows]), p)]
+    (TOP / "tests" / "mind.json").write_text("[\n" + ",\n".join(json.dumps(t, ensure_ascii=False, separators=(",", ":")) for t in told) + "\n]\n", encoding="utf-8", newline="\n")
+    print(len(told), "sentences for the tests")

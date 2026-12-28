@@ -62,7 +62,7 @@ def scale(x):
 
 def pack(net, limit):
     """The numbers in the order of unpack() in ui/listen.js, each layer with what evens it out already worked in."""
-    s, out = {k: v.double().numpy() for k, v in net.state_dict().items()}, [struct.pack("<IfI", 0x4E474131, limit, WIDE)]
+    s, out = {k: v.cpu().double().numpy() for k, v in net.state_dict().items()}, [struct.pack("<IfI", 0x4E474131, limit, WIDE)]
 
     def rows(w):
         for row in w.reshape(len(w), -1):

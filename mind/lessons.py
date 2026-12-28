@@ -12,6 +12,7 @@ IDS = [e["id"] for e in read(KNOW / "entries.json")]
 # What a sentence can mean: one of the entries, nothing that the helper knows, "that did not help", "say that again".
 CLASSES = IDS + ["unknown", "more", "same"]
 AT = {c: n for n, c in enumerate(CLASSES)}
+LEAN = 0.25         # so much more readily than it was taught it says that it does not know: chosen with the lessons that were kept back
 LANGS = sorted(p.stem for p in (KNOW / "lang").glob("*.json"))
 
 
@@ -46,6 +47,11 @@ def older():
 
 def exam(lang):
     return read(TOP / "mind" / "exam" / f"{lang}.json")
+
+
+def leant(net):
+    net.last.bias.data[AT["unknown"]] += LEAN
+    return net
 
 
 BARE = re.compile("[\u0300-\u036f]")

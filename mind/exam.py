@@ -51,9 +51,9 @@ if __name__ == "__main__":
         use = [r for r in use if r[0] == "asked"]
         show(use, [[i for i, _ in index[lang].find(say)] or ["unknown"] for _, lang, _, say, _ in use])
     else:
-        from lessons import CLASSES
+        from lessons import CLASSES, leant
         from teach import numbers, taught
         m, tok, _ = taught(sys.argv[1])
-        p = numbers(m, tok, [(b, s) for _, _, b, s, _ in use])
+        p = numbers(leant(m), tok, [(b, s) for _, _, b, s, _ in use])
         order = p.argsort(1, descending=True)[:, :4].tolist()
         show(use, [[CLASSES[n] for n in o] for o in order])

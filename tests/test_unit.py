@@ -891,6 +891,7 @@ class Name(unittest.TestCase):
         self.assertLess(sum(name.called(a) is not None for a in asks), len(asks) / 300)
 
 
+@unittest.skipUnless(noise, "numpy is not there")
 class Noise(unittest.TestCase):
     def test_distance(self):
         n = noise.cab(1, seed=1)

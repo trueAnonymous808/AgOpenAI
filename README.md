@@ -30,7 +30,7 @@ anything is written. `show hu` prints every answer with the real names in it.
 
 ## Tests
 
-`python -m unittest discover -s tests` (Python 3, nothing else needed; those of the made noise need `numpy`), `node --test tests/cloud.test.mjs tests/listen.test.mjs` and `node tests/panel.mjs` (Node 24, Chrome). With AgOpenOS and AgOpenWeb beside this folder
+`python -m unittest discover -s tests` (Python 3, nothing else needed; those of the made noise need `numpy`), `node --test tests/cloud.test.mjs tests/listen.test.mjs tests/drive.test.mjs tests/mind.test.mjs` and `node tests/panel.mjs` (Node 24, Chrome). With AgOpenOS and AgOpenWeb beside this folder
 the names of buttons and the program's messages are checked against them, too.
 
 Licence: Apache 2.0.

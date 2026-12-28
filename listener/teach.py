@@ -121,7 +121,7 @@ def loss(both, ends, spoken, sure):
     got = got[named]
     if sure:
         got = got.topk(int(len(got) * 0.95), largest=False).values
-    return got.mean() + zero.mean() + 0.3 * talk
+    return got.mean() + zero.mean() + 0.6 * talk
 
 
 def run_over(net, ears, clips):
