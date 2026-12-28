@@ -3,6 +3,21 @@
 Ready questions, typed questions and "Why does it not steer?" are in AgOpenOS since 26.12.27.1, much as it stands here.
 What asking **by voice** needs besides is the last chapter; nothing of that is built in yet.
 
+## From 26.12.27.1 to the next one
+
+Checked against AgOpenOS 37d6376. Naming a newer commit in `ASK_REF` is not enough: the panel would open and go on searching for words as before, and nobody would be told why.
+
+| Where | What changes | For |
+|---|---|---|
+| `.github/workflows/build.yml` | `ASK_REF`: 004da0f or later | all |
+| `build/build.sh` | Copies `ui/ask.js` and `ui/ask.css` only. `ui/drive.js`, `ui/mind.js`, `ui/mind.bin`, and for speaking `ui/listen.js`, `ui/agronika.json` as well | all |
+| `server.py`, `do_GET` | `/ui/` lets only js, css, json and svg through, so `mind.bin` is "not found". Add `bin` there and `application/octet-stream` in `TYPES` | free questions |
+| `server.py`, `file()` | `mind.bin` is 44 MB, is read whole, and is asked for again when the panel is opened after a pause (`no-store`). Better sent in pieces | free questions |
+| `app.js`, `helpful()` | `drive.js` before `ask.js`; in `mount` `tuned` and `apply`; the samples handed to `helper.drive()` | how it steers |
+| `build/agopenweb-aow-language.js` | `drove` and `tuned10` in `ready()`, and taking the five settings. `checks`, `tuned`, `held`, `tune`, `inches` are there already | how it steers |
+| `aow-ask.service` | Nothing for the first two. Speaking needs what the last chapter names | speaking |
+| `tests/vm/run.py` | "it needs little memory" (80 MB) can stay: 53 MB were measured on a laptop with the steering networks loaded, 66 MB after all 33 languages. New checks: a free question is answered by the network, a proposal is set only by a touch | all |
+
 ## What goes where
 
 | From here | On the terminal |
