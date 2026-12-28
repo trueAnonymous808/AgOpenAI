@@ -68,3 +68,20 @@ test('whoever speaks as soon as the microphone opens is not cut off', () => {
     assert.ok(spoke >= 5, `only ${spoke} numbers with speech`);          // enough for ui/ask.js to take it for a question
   }
 });
+
+// Many a microphone gives nothing, or next to nothing, for a moment after it is opened. The room that came then was taken for speech, and the question was over before anybody spoke.
+test('a microphone that begins with nothing does not end the question before it is asked', () => {
+  let seed = 7; const room = (s, loud) => Float32Array.from({ length: 16000 * s }, () => ((seed = seed * 48271 % 2147483647) / 1073741823.5 - 1) * loud), nothing = s => new Float32Array(16000 * s);
+  const begins = { 'at once': () => [], ...Object.fromEntries([0.02, 0.05, 0.1, 0.3, 0.5, 1, 2].map(s => [`${s} s of nothing`, () => [nothing(s)]])),
+    'half a second that is hardly anything': loud => [room(0.5, loud / 100)], 'a bit and then a gap': loud => [room(0.02, loud), nothing(0.3)] };
+  for (const [what, before] of Object.entries(begins)) for (const loud of [0.001, 0.01]) {
+    const ear = new Listener(net()), bell = new Bell(net().limit), spoken = sounds => sounds.flatMap(s => ear.hear(s)).filter(([, voice]) => voice > 0).length;
+    ear.settle();
+    const none = spoken([...before(loud), room(1.5, loud)]);
+    assert.ok(none < 5, `${what}, a room of ${loud}: ${none} times speech`);
+    ear.settle();
+    assert.ok(spoken([...before(loud), x.subarray(name)]) > 20, `${what}: what is said right behind it is not heard`);
+    ear.settle();
+    assert.equal([...before(loud), x].flatMap(s => ear.hear(s)).filter(([n]) => bell.ring(n)).length, 1, `${what}: the call right behind it is not heard`);
+  }
+});

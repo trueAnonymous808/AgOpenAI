@@ -7,7 +7,7 @@
              { over: true }                             the end
    from it:  { heard: sure, sound }                     the name has just ended; the two seconds until now, and from here on it records
              { sound, voice, sure }                     while it records, every 32 ms; voice above 0: somebody speaks; sure: how much it sounds like the name */
-const RATE = 16000, FRAME = 512, HOP = 256, BANDS = 40, SLOW = 0.04, EPS = 1e-5, GAIN = 0.9, BIAS = 2, ROOT = 0.5, KERNEL = 7, FIRST = 5, BEFORE = 2 * RATE;
+const RATE = 16000, FRAME = 512, HOP = 256, BANDS = 40, SLOW = 0.04, EPS = 1e-5, GAIN = 0.9, BIAS = 2, ROOT = 0.5, KERNEL = 7, FIRST = 5, BEFORE = 2 * RATE, OPENS = 62, UP = 10;
 
 /* The numbers of each layer in a fixed order, 16 bit each, behind a scale of 32 bit for each row (a row makes one number of the next layer). */
 function unpack(buffer) {
@@ -42,6 +42,7 @@ class Listener {
     this.reset();
   }
   reset() {
+    this.opens = 0;
     this.left = new Float32Array(FRAME); this.has = 0; this.slow = null; this.odd = 0;
     this.past = new Float32Array(BANDS * FIRST); this.at = 0;
     this.rings = this.net.blocks.map(b => ({ size: (KERNEL - 1) * b.step + 1, at: 0, data: new Float32Array(((KERNEL - 1) * b.step + 1) * this.wide) }));
@@ -51,20 +52,38 @@ class Listener {
   settle() {
     let n = 1;
     this.hear(Float32Array.from({ length: 2 * RATE }, () => ((n = n * 48271 % 2147483647) / 2147483647 - 0.5) / 50));
-    this.left.fill(0); this.has = 0; this.slow = null;
+    this.still = [this.past, ...this.rings.map(r => r.data)].map(x => x.slice()); this.places = [this.at, this.odd, ...this.rings.map(r => r.at)];
+    this.begin();
+  }
+  /* Many a microphone gives nothing, or next to nothing, for a moment after it is opened, and some a gap behind the first bit. Measured against that the room that comes then is loud: it was
+     taken for speech, and the question was over before anybody had spoken. So in the first second, until somebody speaks, it begins anew when the sound arrives only then. */
+  begin() {
+    [this.past, ...this.rings.map(r => r.data)].forEach((x, i) => x.set(this.still[i]));
+    [this.at, this.odd] = this.places; this.rings.forEach((r, i) => { r.at = this.places[2 + i]; });
+    this.has = 0; this.slow = null; this.opens = OPENS;
+  }
+  arrives(e) {
+    const all = x => x.reduce((sum, v) => sum + v), now = all(e);
+    if (now && !(this.slow && now > UP * all(this.slow))) { this.opens--; return false; }
+    this.begin();
+    return true;
   }
   /* What this sound completes, for every 32 ms: [the name has just ended, somebody speaks], each above 0 when it is more likely than not. */
   hear(sound) {
     const out = [];
     for (let i = 0; i < sound.length;) {
+      if (this.opens && !this.has && !sound[i]) { i++; continue; }
       const some = Math.min(FRAME - this.has, sound.length - i);
       this.left.set(sound.subarray(i, i + some), this.has);
       this.has += some; i += some;
       if (this.has < FRAME) break;
       const bands = this.frame();
+      if (!bands) continue;
       this.left.copyWithin(0, HOP); this.has = FRAME - HOP;
       const n = this.step(bands);
-      if (n !== null) out.push(n);
+      if (n === null) continue;
+      if (n[1] > 0) this.opens = 0;             // somebody speaks: what is quiet from now on is between the words
+      out.push(n);
     }
     return out;
   }
@@ -80,6 +99,7 @@ class Listener {
     }
     for (let i = 0; i <= FRAME / 2; i++) power[i] = re[i] * re[i] + im[i] * im[i];
     const e = Float64Array.from(this.bands, ([from, w]) => { let sum = 0; for (let i = 0; i < w.length; i++) sum += w[i] * power[from + i]; return sum; });
+    if (this.opens && this.arrives(e)) return null;
     if (!this.slow) this.slow = Float64Array.from(e);
     return Float32Array.from(e, (now, b) => { const slow = this.slow[b] += SLOW * (now - this.slow[b]); return (now / (EPS + slow) ** GAIN + BIAS) ** ROOT - BIAS ** ROOT; });
   }

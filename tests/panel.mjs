@@ -131,8 +131,10 @@ const MIC = '.aoa-mic';
 const listens = p => p.js(`() => document.querySelector('.aoa-mic').classList.contains('on')`);
 // Touched, spoken, and touched again: then it does not wait for the silence.
 const speak = async (p, ms) => { await p.click(MIC); await until('listening', () => listens(p)); await sleep(ms); if (await listens(p)) await p.click(MIC); };
-// Every stream that the page opens is remembered, so that one can see whether it was closed; left: how many are open right after the page has done all that opening one takes.
-const WATCH = `() => { window.streams = []; const add = AudioWorklet.prototype.addModule;
+// Every stream that the page opens is remembered, so that one can see whether it was closed; heard: what the listener said of it, for a case that failed; left: how many are open right after the page has done all that opening one takes.
+const WATCH = `() => { window.streams = []; window.heard = []; const Node = AudioWorkletNode;
+  window.AudioWorkletNode = class extends Node { constructor(...a) { super(...a); this.port.addEventListener('message', ({ data: d }) => { heard.push([performance.now() - since, d.voice, Math.max(...d.sound) * 1000].map(Math.round).join('/')); }); } };
+  const add = AudioWorklet.prototype.addModule;
   AudioWorklet.prototype.addModule = async function (...a) { await add.apply(this, a); setTimeout(() => { window.left = streams.filter(s => s.getTracks().some(t => t.readyState === 'live')).length; }); }; const real = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
   navigator.mediaDevices.getUserMedia = async c => { window.since = performance.now(); await window.late; if (window.forbidden) throw new DOMException('no', 'NotAllowedError'); const s = await real(c); streams.push(s); return s; }; }`;
 const closed = p => p.js(`() => streams.every(s => s.getTracks().every(t => t.readyState === 'ended'))`);
@@ -225,7 +227,7 @@ const CASES = {
       await until('answer', async () => (await p.text()).includes('Miért nem kormányoz a traktor?') && p.js(`() => !!document.querySelector('.aoa-a')`));
       // It noticed by itself that the question was over. The recording begins when the page opens the microphone; a slow machine sees "listening" much later.
       const took = await p.js('() => performance.now() - since') - 2000 - ASKED.length / 16;
-      assert.ok(took > 300 && took < 8000, `${took} ms after the question`);
+      assert.ok(took > 300 && took < 8000, `${took} ms after the question; ms/voice/loudness: ${await p.js(`() => heard.join(' ')`)}`);
       await p.picture('answer-hu');
       assert.ok(await closed(p));
       assert.equal(far.got.length, 1);
@@ -244,6 +246,18 @@ const CASES = {
       await p.click(MIC);
       await until('asked again', async () => (await p.text()).includes(HU.consent));
       assert.equal(far.got.length, 1);
+    });
+  },
+  // As many a microphone begins: at first nothing, and then the room. That was taken for a question.
+  async 'a microphone that gives nothing at first'() {
+    const sound = wav([...Array(16000 * 3).fill(0), ...still(3).map(v => v * 10), ...ASKED, ...still(20).map(v => v * 10)]);
+    await stage({ sound, model: async () => assert.fail('it went out'), here: hears('Miért nem kormányoz a traktor?') }, async ({ open, got }) => {
+      const p = await open('hu');
+      await p.click('#st-ask');
+      await p.click(MIC);
+      await until('answer', async () => (await p.text()).includes('Miért nem kormányoz a traktor?') && p.js(`() => !!document.querySelector('.aoa-a')`));
+      const all = got(0), loud = Array.from({ length: (all.length - 44) / 2 }, (_, i) => Math.abs(all.readInt16LE(44 + 2 * i))), least = 32768 * 0.05;
+      assert.ok(loud.filter(v => v > least).length > 1000, `the question is not in it: ${loud.length / 16} ms`);
     });
   },
   async 'a microphone that comes later'() {
