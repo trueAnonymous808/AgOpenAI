@@ -200,6 +200,8 @@ apply: async all => {
 ```
 
 and in the program's page, only for these five and only with numbers: `transport.send('config.set|autosteer.' + name + ':' + value)` for `proportionalGain`, `minPwm`, `maxPwm`, `steerResponseHold`, `integralGain`.
+Behind the last of them `transport.send('autosteer.sendSave')`, as the program's own window does it: only that sends the values to the steer module (PGN 252 and 251) and keeps them in the profile.
+Without it the module may go on with the old gain, and the change may be gone after the next start. The same when the old values are put back.
 Leave out `apply` and the panel shows the proposal without the button. `drove`, `tuned10` and the like must not be written into any log. The files besides: `knowledge/steer.json` and `knowledge/advise.json`.
 
 ## To try before it is given to anyone
