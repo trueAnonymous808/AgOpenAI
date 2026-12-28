@@ -97,7 +97,8 @@ async function stage({ sound, model, here = {} }, act) {
 
 const TONE = wav(Array.from({ length: 16000 * 20 }, (_, i) => 0.3 * Math.sin(i / 6) * Math.sin(i / 2000)));
 const MIC = '.aoa-mic';
-const hold = async (p, ms) => { await p.down(MIC); await until('listening', () => p.js(`() => document.querySelector('.aoa-mic').classList.contains('on')`)); await sleep(ms); await p.up(MIC); };
+// Gives back how long it was held: a busy computer takes longer than it was told.
+const hold = async (p, ms) => { const start = Date.now(); await p.down(MIC); await until('listening', () => p.js(`() => document.querySelector('.aoa-mic').classList.contains('on')`)); await sleep(ms); await p.up(MIC); return Date.now() - start; };
 // Every stream that the page opens is remembered, so that one can see whether it was closed.
 const WATCH = `() => { window.streams = []; const real = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
   navigator.mediaDevices.getUserMedia = async c => { if (window.late) await new Promise(r => setTimeout(r, window.late)); if (window.forbidden) throw new DOMException('no', 'NotAllowedError'); const s = await real(c); streams.push(s); return s; }; }`;
@@ -119,14 +120,14 @@ const CASES = {
       assert.ok(!(await p.text()).includes(HU.stop));
       await p.click(MIC); await p.click('.aoa-main:not(.aoa-no)');
       await until('hint', async () => (await p.text()).includes(HU.hold));
-      await hold(p, 1500);
+      const held = await hold(p, 1500);
       await until('answer', async () => (await p.text()).includes('Miért nem kormányoz a traktor?') && p.js(`() => !!document.querySelector('.aoa-a')`));
       await p.picture('answer-hu');
       assert.ok(await closed(p));
       assert.equal(far.got.length, 1);
       const { headers, url, body } = far.got[0];
       assert.equal(url, '/v1/hear');
-      assert.ok(body.length > 1500 && body.length < 12000, body.length);
+      assert.ok(body.length > 1500 && body.length < 12000 + (held - 1500) * 6, `${body.length} bytes, held ${held} ms`);
       // What goes out: the sound, the language, a number. Nothing of the machine, its state or its page.
       assert.deepEqual(Object.keys(headers).sort(), ['accept-encoding', 'connection', 'content-length', 'content-type', 'host', 'user-agent', 'x-day', 'x-lang']);
       assert.equal(headers['x-lang'] + headers['user-agent'] + headers['content-type'], 'huAgOpenAIaudio/webm');
@@ -153,6 +154,8 @@ const CASES = {
       await until('the button', shown);
       await p.js(`() => { window.none = true; navigator.mediaDevices.dispatchEvent(new Event('devicechange')); }`);
       await until('no button', async () => !await shown());
+      await p.js(`() => { window.none = false; }`);                // and the browser says nothing of it
+      await until('the button again', shown);
     });
   },
   async 'touches, closing, a forbidden microphone, no internet'() {
@@ -205,11 +208,14 @@ const CASES = {
       const p = await open('de');
       await p.js(`() => localStorage.setItem('aoa-speech', 'yes')`);
       await p.click('#st-ask');
-      await p.down(MIC);
-      const start = Date.now();
-      await until('the end by itself', () => far.got.length, 25000);
-      assert.ok(Date.now() - start > 14500 && Date.now() - start < 18500, Date.now() - start);
-      assert.ok(far.got[0].body.length < 70000, far.got[0].body.length);
+      const on = () => p.js(`() => document.querySelector('.aoa-mic').classList.contains('on')`);
+      await p.down(MIC); await until('listening', on);
+      const start = Date.now();                                    // from here on: a busy computer opens its microphone slowly
+      await until('the end by itself', async () => !await on(), 25000);
+      const took = Date.now() - start;
+      assert.ok(took > 14000 && took < 18500, `${took} ms`);
+      await until('sent', () => far.got.length);
+      assert.ok(far.got[0].body.length < 70000, `${far.got[0].body.length} bytes`);
       const q = await open('ta');
       await q.click('#st-ask');
       await until('list', async () => (await q.text()).length > 20); await sleep(300);
@@ -229,14 +235,14 @@ const CASES = {
       const p = await open('hu');
       await p.js(WATCH);
       await p.click('#st-ask');
-      await hold(p, 2000);                                         // at once: nothing leaves, so nothing is asked
+      const held = await hold(p, 2000);                            // at once: nothing leaves, so nothing is asked
       await until('answer', () => p.js(`() => !!document.querySelector('.aoa-a')`));
       assert.ok((await p.text()).startsWith('Miért nem kormányoz a traktor?'));
       assert.equal(far.got.length, 0); assert.ok(await closed(p));
       const got = readFileSync(join(where, '..', 'got.wav')), samples = new Int16Array(got.buffer.slice(got.byteOffset + 44, got.byteOffset + got.length));
       assert.equal(got.toString('latin1', 0, 4) + got.toString('latin1', 8, 16), 'RIFFWAVEfmt ');
       assert.deepEqual([got.readUInt16LE(20), got.readUInt16LE(22), got.readUInt32LE(24), got.readUInt16LE(34), got.readUInt32LE(40), got.readUInt32LE(4)], [1, 1, 16000, 16, got.length - 44, got.length - 8]);
-      assert.ok(samples.length > 1.8 * 16000 && samples.length < 3.2 * 16000, samples.length);
+      assert.ok(samples.length > 1.8 * 16000 && samples.length < (held + 1200) * 16, `${samples.length} samples, held ${held} ms`);
       assert.ok(samples.reduce((most, x) => Math.max(most, Math.abs(x)), 0) > 3000);
       await p.click('.aoa-body .aoa-q:last-child');
       await until('list', async () => (await p.text()).includes(HU.often));

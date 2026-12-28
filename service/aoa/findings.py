@@ -2,7 +2,8 @@
 The program measures and learns; this only tells it. Nothing is worked out anew here, and nothing is set.
 
 state, as the program's page has it (OperatorText in AgOpenWeb; what is not known is left out):
-  checks    the tractor check: a line each of state, name, detail, advice, with tabs. State 0 is still measured, 1 good, 2 worth a look, 3 wrong
+  checks    the tractor check: a line each of state, name, detail, advice, with tabs. State 0 is still measured, 1 good, 2 worth a look, 3 wrong.
+            Empty: nothing was measured yet, as on a new installation
   tune      automatic tuning is on             tuned     its changes, the newest first: a line each of "HH:mm", tab, text
   held      what it would set, but its limits leave to the driver, a line each
   inches    lengths are shown in inches
@@ -46,6 +47,12 @@ def checks(state):
     return [(int(r[0]), *r[1:]) for r in rows if len(r) == 4 and r[0] in ("0", "1", "2", "3") and r[1]]
 
 
+def unmeasured(state):
+    """The program tells, but there is no result yet. Not a word then that could be read as "all is well"."""
+    rows = checks(state)
+    return all(r[0] == 0 for r in rows) if rows else state.get("checks") == ""
+
+
 def bad(state):
     return sorted((r for r in checks(state) if r[0] >= 2), key=lambda r: -r[0])
 
@@ -64,7 +71,7 @@ def tell(question, state, why, app):
     if question == "tractor-check":
         rows, wrong = checks(state), bad(state)
         if not rows:
-            return None
+            return ("find-learns", []) if unmeasured(state) else None
         lines = [["bad" if r[0] == 3 else "look", f"{word(r[3] or r[1])} ({name(r)}: {word(r[2])})"] for r in wrong]
         for mark, is_, title in (("good", 1, "good"), ("wait", 0, "measured")):
             if names := [name(r) for r in rows if r[0] == is_]:
@@ -78,8 +85,8 @@ def tell(question, state, why, app):
             return "tune-did", [["", f"{at[:5]}  {word(text)}"] for at, text in changes[:MOST]]
         return "tune-none" if state["tune"] else "tune-off", []
     if question == "what-to-set":
-        if not {"tune", "held"} & state.keys() and not checks(state):
+        if not {"tune", "held"} & state.keys() and not checks(state) and not unmeasured(state):
             return None
         lines = [["look", word(r[3])] for r in bad(state) if r[1] in SETTINGS and r[3]] + [["look", word(line)] for line in held(state)]
-        return "set-some" if lines else "set-none", lines
+        return "set-some" if lines else "find-learns" if unmeasured(state) else "set-none", lines
     return None

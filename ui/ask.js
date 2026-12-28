@@ -75,7 +75,8 @@ const AgOpenAI = (() => {
       try { return MediaRecorder.isTypeSupported(KIND) && (await navigator.mediaDevices.enumerateDevices()).some(d => d.kind === 'audioinput'); } catch { return false; }
     }
     // Plugged in or pulled out while the panel is open, or found only now by a browser that has just started.
-    navigator.mediaDevices?.addEventListener('devicechange', async () => { const a = first, is = await hasMic(); if (first && first === a && !talk) mic.hidden = !(ears && is); });
+    async function look() { const a = first, is = !!ears && await hasMic(); if (first && first === a && !talk) mic.hidden = !is; }
+    navigator.mediaDevices?.addEventListener('devicechange', look);
     function light(on) { mic.classList.toggle('on', on); label.textContent = text[on ? 'listen' : 'say']; }
     function consent() {
       tell('consent', h('button.aoa-main', { onclick: () => { allow(true); tell('hold'); } }, text.yes), h('button.aoa-main.aoa-no', { onclick: () => { allow(false); start(); } }, text.no));
@@ -231,7 +232,8 @@ const AgOpenAI = (() => {
       if (!panel.hidden) now.forEach(n => seen.add(n));
       button.classList.toggle('aoa-news', now.some(n => !seen.has(n)));
     }
-    setInterval(dot, 3000);
+    // A busy machine's browser may find its microphone late, and does not always tell: looked for again while the panel is open without it.
+    setInterval(() => { dot(); if (!panel.hidden && ears && mic.hidden) look(); }, 3000);
     button.classList.add('aoa-button');
     button.addEventListener('click', () => panel.hidden ? open() : shut());
     return { open, close() { shut(); note.hidden = true; } };

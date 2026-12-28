@@ -551,6 +551,17 @@ class Findings(unittest.TestCase):
         self.assertEqual(self.ask("tractor-check", checks=self.WAITS)[0], "find-learns")
         self.assertEqual(self.ask("tractor-check", checks=self.PLAY, sim=True), ("find-sim", []))
 
+    def test_a_new_installation(self):
+        # What AgOpenOS sent in its trial in a virtual machine. Nothing was measured, and that is said: not that all is well.
+        new = {"tune": False, "checks": "", "tuned": "", "held": "", "inches": False}
+        for state in (new, new | {"tune": True}, new | {"checks": self.WAITS}):
+            self.assertEqual(self.ask("tractor-check", **state)[0], "find-learns")
+            self.assertEqual(self.ask("what-to-set", **state)[0], "find-learns")
+        self.assertEqual(self.ask("what-learnt", **new)[0], "tune-off")
+        self.assertEqual(self.ask("what-to-set", **new | {"checks": self.GOOD})[0], "set-none")
+        self.assertEqual(self.ask("what-to-set", **new | {"held": self.HELD})[0], "set-some")
+        self.assertEqual([q["id"] for q in serve.answer(self.h, json.dumps({"do": "open", "lang": "en", "state": new}).encode())["now"] if q["id"] in ("tractor-check", "what-to-set")], [])
+
     def test_what_it_changed_by_itself(self):
         self.assertEqual(self.ask("what-learnt", tune=True, tuned=self.LOG), ("tune-did", [
             ["", "14:05  Roll zero (0.10° → 0.35°) Passes both ways disagree: the zero is off"], ["", "13:20  New starting values"]]))      # no name of an implement
@@ -582,7 +593,7 @@ class Findings(unittest.TestCase):
 
     def test_a_program_that_does_not_tell(self):
         for i in ("tractor-check", "what-learnt", "what-to-set"):
-            for state in ({}, {"checks": "", "tuned": ""}, {"checks": 5, "tune": "x", "held": None}, {"checks": "x\ty\n9\t\t\t\n\t\t\t"}, {"checks": self.PLAY + "x" * findings.LONGEST}):
+            for state in ({}, {"tuned": ""}, {"checks": 5, "tune": "x", "held": None}, {"checks": "x\ty\n9\t\t\t\n\t\t\t"}, {"checks": self.PLAY + "x" * findings.LONGEST}):
                 self.assertEqual(self.ask(i, **state), (None, None), (i, state))
 
     def test_every_language_has_the_words(self):

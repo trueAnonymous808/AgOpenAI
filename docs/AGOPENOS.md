@@ -145,6 +145,8 @@ nothing over the map, and nothing is set: the helper only reads. Six more values
 service puts them into the driver's language with the program's own translations. Without these values the three answers only say where it stands in the program.
 The page asks `state()` every three seconds for the dot; that costs no request.
 
+Send `checks` even when it is empty: empty means that nothing was measured yet, as on a new installation, and the helper then says so. Without the key it says nothing about it.
+
 ## To try before it is given to anyone
 
 1. The page of a terminal in a virtual machine: open, type, touch, "Show me", all with the simulator on, 1280 × 800 and 800 × 1280, Hungarian, Urdu, Chinese.
