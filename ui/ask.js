@@ -47,7 +47,7 @@ const AgOpenAI = (() => {
   const LENS = 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 21 21';
   const SOUND = 'M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11', QUIET = 'M7 7h10v10H7z';
   const MIC = 'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4M9 21h6';
-  const RATE = 16000, LONGEST = 15 * RATE, DONE = 28, PATIENT = 190, SPOKE = 5, LATER = 12;     // numbers of 32 ms: silent after the question, silent before it, a word; how sure it is of the name still grows
+  const RATE = 16000, LONGEST = 15 * RATE, DONE = 28, UNSURE = 95, PATIENT = 190, SPOKE = 5, PLAIN = 3, LATER = 12;     // numbers of 32 ms: silent after the question, after what may have been the cab's noise, before it; a word, and how plain it has to be; how sure it is of the name still grows
   const CLEAR = 0;                               // so sure it has to be of the name while it reads aloud: its own voice is in the microphone, too (docs/PLAN-VOICE.md)
   const PAUSE = 0.25, SOFT = 0.15;                // s between two sentences; how loud it reads on while it is not sure whether it was called
   const PATIENCE = 4000, KEEP = 600000;           // ms for working out what is meant; how long that stays ready with the panel closed
@@ -217,7 +217,7 @@ const AgOpenAI = (() => {
       if (talk) return release(true);
       silent(); input.blur();
       if (ears === 'far' && may() !== true) return choice('consent', () => { allow(true); start(); press(); }, () => { allow(false); start(); });
-      const mine = talk = { parts: [], count: 0, still: 0, spoke: 0 };
+      const mine = talk = { parts: [], count: 0, still: 0, spoke: 0, plain: 0 };
       turn++;                                    // an answer on its way is not wanted any more
       try {
         await listen();
@@ -231,7 +231,7 @@ const AgOpenAI = (() => {
         if (talk) return;
         // Not while the button is out of sight: then the screen is locked, or shows something else.
         if (asking || !waits() || !inSight()) return record(false);
-        talk = { name: true, sure: m.heard, parts: [m.sound], count: m.sound.length, still: 0, spoke: SPOKE, faint: !!reading };
+        talk = { name: true, sure: m.heard, parts: [m.sound], count: m.sound.length, still: 0, spoke: SPOKE, plain: SPOKE, faint: !!reading };
         if (!talk.faint) called();
       } else if (talk) {
         if (!talk.parts.length && !talk.faint) light(true);
@@ -240,8 +240,8 @@ const AgOpenAI = (() => {
         if (talk.faint) {
           if (talk.sure > CLEAR) called(); else if (talk.parts.length > LATER) { talk = null; return record(false); }
         }
-        if (m.voice > 0) { talk.still = 0; talk.spoke++; } else talk.still++;
-        if (talk.count >= LONGEST || talk.still >= (talk.spoke >= SPOKE ? DONE : PATIENT)) release(true);
+        if (m.voice > 0) { talk.still = 0; talk.spoke++; if (m.voice > PLAIN) talk.plain++; } else talk.still++;
+        if (talk.count >= LONGEST || talk.still >= (talk.plain >= SPOKE ? DONE : talk.spoke >= SPOKE ? UNSURE : PATIENT)) release(true);
       } else asking?.more.push(m);
     }
     function called() { talk.faint = false; button.classList.add('aoa-hears'); light(true); softly(true); }
@@ -279,7 +279,7 @@ const AgOpenAI = (() => {
       if (!a?.called || !waits() || !inSight()) { softly(false); record(false); return rest(); }
       silent();
       if (a.heard) { record(false); rest(); return panel.hidden ? open(() => heard(a)) : (turn++, heard(a)); }
-      talk = { parts: [], count: 0, still: 0, spoke: 0 };        // the name alone: now the question
+      talk = { parts: [], count: 0, still: 0, spoke: 0, plain: 0 };        // the name alone: now the question
       if (panel.hidden) open(); else { start(); light(true); }
       mine.more.forEach(m => { if (talk) hears(m); });
     }

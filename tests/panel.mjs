@@ -260,6 +260,20 @@ const CASES = {
       assert.ok(loud.filter(v => v > least).length > 1000, `the question is not in it: ${loud.length / 16} ms`);
     });
   },
+  // The cab's noise sounds a little like speech now and then. Whoever thinks for a moment before asking was cut off by that.
+  async 'the question is not over before it is asked, though the cab hums'() {
+    await stage({ sound: NOTHING, model: async () => assert.fail('it went out'), here: hears('Miért nem kormányoz a traktor?') }, async ({ open, got }) => {
+      const p = await open('hu'), HUM = 8, THINKS = 60, ASKS = 30, DONE = 28;
+      // In place of the listener: what it says of such a while, every number at once.
+      await p.js(`(...parts) => { const Node = AudioWorkletNode; window.AudioWorkletNode = class extends Node { constructor(...a) { super(...a); const port = { postMessage: d => { if (d.record)
+        parts.forEach(([many, voice, loud]) => { for (let i = 0; i < many; i++) port.onmessage({ data: { sound: new Float32Array(512).fill(loud), voice, sure: -99 } }); }); } }; Object.defineProperty(this, 'port', { value: port }); } }; }`,
+      [HUM, 1, 0.01], [THINKS, -2, 0.01], [ASKS, 5, 0.2], [400, -3, 0.01]);
+      await p.click('#st-ask');
+      await p.click(MIC);
+      await until('answer', async () => (await p.text()).includes('Miért nem kormányoz a traktor?') && p.js(`() => !!document.querySelector('.aoa-a')`));
+      assert.equal((got(0).length - 44) / 2 / 512, HUM + THINKS + ASKS + DONE);       // the whole question, and no longer than after any other
+    });
+  },
   async 'a microphone that comes later'() {
     await stage({ sound: NOTHING, model: async () => ({ text: '' }) }, async ({ open }) => {
       const p = await open('hu'), shown = () => p.js(`() => !document.querySelector('.aoa-mic').hidden`);

@@ -81,5 +81,9 @@ Other people opened it 0.8 times in an hour; the listener woke the recogniser 30
 - It takes 2 % of one core of a laptop.
 - The microphone opened by a touch: whoever spoke at once was not noticed in 37 of 130 questions in the cab, because the listener had nothing behind it yet. It now starts as if it had
   listened to a still room for two seconds; since then all 780 such questions were noticed, and none was cut off.
+- A pause between the touch and the question was not measured then, and it mattered. Asked at once, or half a second, 1.5 or 4 seconds later, 99 of 360 questions in the cab and 116 of 360
+  in the loud cab were over before they were asked: the noise sounds a little like speech now and then. Now 0 and 4, because the short silence ends a question only after plain speech, and
+  after anything less it takes three seconds. Chosen with Hungarian, German, Ukrainian and English, confirmed with Polish, Romanian, Turkish, Chinese and Tamil. In a still room none was lost.
+- A microphone that gives nothing, or next to nothing, for a moment after it is opened: the room that came then was taken for speech. Of 144 questions behind such a beginning 86 were lost, now 2.
 
 **Can not be known before a real cab:** the microphone's place, the radio, several people talking, a real diesel.
