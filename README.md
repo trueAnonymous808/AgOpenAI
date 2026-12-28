@@ -1,14 +1,17 @@
 # AgOpenAI
 
 A helper for the farmer on the terminal of [AgOpenOS](https://github.com/trueAnonymous808/AgOpenOS): touch a ready question or type your own,
-in your own language. It explains and shows. It never steers, switches or changes a setting.
+in your own language. It explains and shows. It never steers or switches anything, and changes a setting of the steering only when you touch the button for it.
 
-**It is in AgOpenOS since [26.12.27.1](https://github.com/trueAnonymous808/AgOpenOS/releases/tag/v26.12.27.1), behind the "?" at the left.** It works without internet. Asking aloud is written, but not in AgOpenOS yet: [DESIGN.md](docs/DESIGN.md).
+**It is in AgOpenOS since [26.12.27.1](https://github.com/trueAnonymous808/AgOpenOS/releases/tag/v26.12.27.1), behind the "?" at the left.** It works without internet. What was made since then (free questions, asking aloud, its name, what is wrong with the steering) is written, but not in AgOpenOS yet: [DESIGN.md](docs/DESIGN.md).
 
 | Part | State |
 |---|---|
 | Ready questions | 126, in all 33 languages of AgOpenOS. The English answers are checked against the source of both programs; every name of a button comes from them |
-| Finding the answer without internet | Works. In nine of ten questions the right one is among the three it offers; Tamil and Brazilian Portuguese are weaker: [TRIAL.md](docs/TRIAL.md) |
+| Finding the answer without internet | In AgOpenOS: looks for the words; in nine of ten questions the right answer is among the three it offers: [TRIAL.md](docs/TRIAL.md) |
+| Understanding free words | Written, in no release: a network of our own teaching in the page. The first answer is right in 97 of 100 questions that it had never seen, in no language in less than 93; it keeps the conversation (90 of 100 second questions) and says when it does not know (97 of 100): [PLAN-MIND.md](docs/PLAN-MIND.md) |
+| "Why does the tractor weave?" | Written, in no release: from how the tractor drove it tells which of 20 causes is the likeliest (56 of 57 made-up faults) and proposes better settings (113 of 117 made-up tractors were nearer to the line with them). In the simulator only: [steer/README.md](steer/README.md) |
+| Called by its name, "Agronika" | Written, in no release, and off until the driver switches it on: in made cab noise it answers 97 of 100 calls in Hungarian and English, 89 in German, 100 in Polish, 90 in Ukrainian; other people open it less than once in an hour of talk. Made voices only: [PLAN-NAME.md](docs/PLAN-NAME.md) |
 | "Why does it not steer?" | Looks at what the program says at that moment. Tested with made-up states and in a virtual machine |
 | What the tractor check and the self-tuning found | Written, in no release: three questions tell it in the driver's language, and a silent dot on the "?" shows that there is something new. It sets nothing. Tested with made-up findings only |
 | Asking by voice | Written, in no release: touch a button and speak. On the machine itself, without internet, in 5 languages; with the internet 2 more, and weak machines. Tried on a laptop with made voices only; a tablet, a real microphone, a real cab and Cloudflare are untried: [TRIAL.md](docs/TRIAL.md), [AGOPENOS.md](docs/AGOPENOS.md) |

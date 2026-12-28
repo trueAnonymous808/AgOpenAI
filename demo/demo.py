@@ -56,6 +56,7 @@ if __name__ == "__main__":
     if not (OS_UI.exists() and APP_I18N.exists()):
         sys.exit("AgOpenOS and AgOpenWeb must lie beside this folder: the names of the buttons are read from them.")
     Handler.helper = Helper(str(TOP / "knowledge"), str(OS_UI), str(APP_I18N), *sys.argv[2:3])
+    ThreadingHTTPServer.request_queue_size = 64       # a browser asks for all files at once; with the usual 5 one was refused now and then on a busy computer
     with ThreadingHTTPServer(("127.0.0.1", port), Handler) as server:
         print(f"http://localhost:{server.server_port}", flush=True)
         server.serve_forever()

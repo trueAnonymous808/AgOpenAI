@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { test } from 'node:test';
+import { runInNewContext } from 'node:vm';
 const { Listener, Bell, unpack } = createRequire(import.meta.url)('../ui/listen.js');
 const from = process.env.LISTEN || new URL('.', import.meta.url).pathname.replace(/^\/(\w:)/, '$1');
 const bin = Buffer.from(JSON.parse(readFileSync(process.env.LISTEN ? `${from}/agronika.json` : new URL('../ui/agronika.json', import.meta.url), 'utf8')).net, 'base64');
@@ -49,4 +50,21 @@ test('a second of sound takes a small part of a second', () => {
   const start = process.cpuUsage(); ear.hear(long); const { user } = process.cpuUsage(start);
   console.log(`      ${(user / 200000).toFixed(2)} % of a core`);
   assert.ok(user < 20e6 * 0.05);
+});
+
+test('whoever speaks as soon as the microphone opens is not cut off', () => {
+  let Made;
+  runInNewContext(readFileSync(new URL('../ui/listen.js', import.meta.url), 'utf8'), { AudioWorkletProcessor: class { port = { postMessage: m => this.got.push(m) }; got = []; }, registerProcessor: (_, made) => { Made = made; } });
+  const asked = x.slice(name);
+  for (const from of [0, 9000, 22000]) for (const loud of [1, 0.05]) {
+    const ear = new Made({ processorOptions: { net: Uint8Array.from(bin).buffer } });
+    ear.port.onmessage({ data: { record: true } });
+    for (let i = from; i + 128 <= asked.length; i += 128) ear.process([[asked.slice(i, i + 128).map(v => v * loud)]]);
+    let still = 0, spoke = 0;
+    for (const { voice } of ear.got.filter(m => !('heard' in m))) {          // as in ui/ask.js
+      if (voice > 0) { still = 0; spoke++; } else still++;
+      assert.ok(still < (spoke >= 5 ? 28 : 190), `from ${from}, ${loud} as loud: silent for ${still}`);
+    }
+    assert.ok(spoke >= 5, `only ${spoke} numbers with speech`);          // enough for ui/ask.js to take it for a question
+  }
 });

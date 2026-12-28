@@ -2,7 +2,7 @@
 
   trial/work/gpu/Scripts/python listener/teach.py [steps] [net.pt]      writes trial/work/listener/net.pt
 
-AOA_WIDE=128 teaches another width."""
+AOA_WIDE=96 teaches another width, AOA_STEPS=1,1,2,2,4 other layers; the programs that measure need the same."""
 import json
 import multiprocessing as mp
 import os
@@ -63,14 +63,14 @@ def unpack(path):
 
 
 def kept(path):
-    return path.with_name(path.name.removesuffix(".tar.gz") + ".npy")
+    return path.with_name(f"{path.name.removesuffix('.tar.gz')}.{path.stat().st_size // 1_000_000}.npy")          # another one when more of the archive was fetched
 
 
 def people(use):
     """{language: [clips]}. Unpacked once, then kept as plain numbers."""
     paths = sorted((WORK / "people").glob(f"*.{use}.tar.gz"))
     if new := [p for p in paths if not kept(p).exists()]:
-        with mp.Pool(min(len(new), max(1, os.cpu_count() // 2))) as pool:
+        with mp.Pool(min(len(new), 4)) as pool:
             pool.map(unpack, new, 1)
     return {p.name.split(".")[0]: cut(kept(p)) for p in paths}
 

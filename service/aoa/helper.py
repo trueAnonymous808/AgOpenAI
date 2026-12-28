@@ -1,6 +1,7 @@
 """Answers from the machine itself: no internet, no model. The page asks, this looks up. What is spoken becomes text on the
 machine (local.py), or, where it can not and the driver agrees, on the internet (cloud.py)."""
 import base64
+import math
 import os
 import secrets
 import threading
@@ -141,7 +142,11 @@ class Helper:
             heard = self._hear(req)         # seconds, so the others are not kept waiting
         except cloud.Away as e:
             return {"sorry": str(e)}
-        rest = name.called(heard) if heard else None
+        need, sure = 0, req.get("sure")
+        if req.get("called") and isinstance(sure, (int, float)) and math.isfinite(sure):
+            rest, need = name.look(heard, sure) if heard else (None, 1)
+        else:
+            rest = name.called(heard) if heard else None
         if req.get("called"):         # called by its name, or so it seemed: nothing of what else was said is given back
             if rest is None:
                 return {"called": False}
@@ -152,7 +157,7 @@ class Helper:
         if rest and (req.get("called") or name.place(heard)[0] <= 1):
             heard = rest[0].upper() + rest[1:]
         with self.lock:
-            return ({"called": True} if req.get("called") else {}) | {"heard": heard[:LONGEST]} | self._answered(req | {"do": "find", "text": heard})
+            return ({"called": True, "need": need} if req.get("called") else {}) | {"heard": heard[:LONGEST]} | self._answered(req | {"do": "find", "text": heard})
 
     def _answered(self, req):
         do, k = req.get("do"), self._language(req.get("lang"))

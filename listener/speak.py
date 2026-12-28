@@ -171,7 +171,8 @@ def mixed(job):
     for person in range(part, MIXED, parts):
         a, b = r.sample(voices, 2)
         w = r.random()
-        style = (a * w + b * (1 - w)).astype(np.float32)
+        rows = min(len(a), len(b))              # one of them is two rows longer
+        style = (a[:rows] * w + b[:rows] * (1 - w)).astype(np.float32)
         lang = r.choice(["en-us", "es", "it", "pt-br", "fr"])
         for n in range(30):
             read = r.choice(OFTEN)

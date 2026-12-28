@@ -18,8 +18,8 @@ some question or does not find something, he could talk to it", "in any language
 
 **Not goals**
 
-- Steering, sections, settings: it never changes anything. It explains, shows and opens pages.
-- No speaking by itself, no warnings aloud, no wake word, no log of service work, no fault report.
+- Steering and sections: it never touches them. A setting of the steering it proposes may be put in, but only by the driver's own touch, and one touch puts the old one back.
+- No speaking by itself, no warnings aloud, no log of service work, no fault report.
 - No general chat. Questions that have nothing to do with the terminal get a friendly "I only know this terminal".
 - No firmware, agronomy, spraying doses or road law.
 
@@ -98,8 +98,10 @@ translated at all: the answer holds a mark for the name, and the machine fills i
 language of the terminal. So the answer names what stands on the screen, also after a program update and also when somebody asks in
 another language. An entry whose name does not exist in the installed program is not shown. The nightly build warns of it and does not stop.
 
-Without internet a typed question is matched on the machine: letters without accents, the beginnings of words, and for
-languages without spaces between words, groups of letters. It shows up to three hits to choose from, never a single guess that may be wrong.
+What a question in the driver's own words means is worked out on the machine by a small network of its own ([PLAN-MIND.md](PLAN-MIND.md)). It was taught for this, runs in the page, and
+chooses among the ready answers: so it can choose wrongly, but not make anything up. When it is sure it answers; when it is not it offers up to three to choose from; when it knows of nothing
+it says so. It keeps what was asked and answered before in mind, so "and if that does not help?" works, too. Where the page can not run it, or it takes too long, the question is matched as
+before: letters without accents, the beginnings of words, and for languages without spaces between words, groups of letters.
 
 ### What is wrong now
 
@@ -227,7 +229,7 @@ with the program's tuning, which goes in small steps and takes back what was wor
 
 Added the same day, with the owner's goal ([PLAN-MIND.md](PLAN-MIND.md)): asked why the tractor weaves, it looks at how it drove and names the likeliest cause (`service/aoa/steer.py`,
 [steer/README.md](../steer/README.md)). Where settings are at fault it proposes better ones, with what it expects of them. **It sets them only when the driver touches the button for it**,
-only five of them, within the program's own limits, and offers to put the old ones back when it did not help. This is the one exception to "it never changes anything" above.
+only five of them, within the program's own limits, and offers to put the old ones back when it did not help. Nothing else is ever changed by it.
 
 ## Tests
 

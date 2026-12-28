@@ -49,5 +49,57 @@ written about what lies close together, and only one answer counts.
 **What the page does with it.** With a share of 50 % or more it answers at once and names what else may be meant; with less it asks "which do you mean?". Of what nothing answers 3 in 100 get a
 wrong answer at once.
 
+**Said aloud.** The questions of the [trial of speech](TRIAL.md), 20 in each language, each said in five ways by made voices in the noise of a cab at work, as the machine's own recogniser wrote them down with its
+mistakes in them. Of 100, the first answer is right (the search before, now), and the right one is among three:
+
+| | Hungarian | English | German | Polish | Ukrainian | Romanian |
+|---|---|---|---|---|---|---|
+| The search for words, first answer | 75 | 82 | 61 | 77 | 71 | 54 |
+| **The network, first answer** | **87** | **98** | **96** | **98** | **89** | **81** |
+| The network, among three | 94 | 100 | 99 | 99 | 95 | 93 |
+| In a loud old cab, first answer | 63 | 93 | 45 | 89 | 71 | 45 |
+
+What is missing in the loud old cab the recogniser did not understand. "The clock is wrong" counts as right with the answer about the clock, too, which there was not yet when the questions were written.
+
 **What this does not tell.** All sentences, those of the exam too, were written by a program, not said by farmers; no native speaker has read them. Sentences as a recogniser writes them
 down in a loud cab are harder. A second question has 12 sentences in each language: Estonian, Finnish, Turkish and Brazilian Portuguese had 9 of 12 right.
+
+## Point 1: its name
+
+Of 100 calls in cab noise it answers 97 in Hungarian, 97 in English, **89 in German**, 100 in Polish and 90 in Ukrainian, and other people open it 0.7 times in an hour in which they talk without a
+pause. So German misses the nine of ten by one, in a second count of other calls by three. The way there and the numbers: [PLAN-NAME.md](PLAN-NAME.md).
+
+## Points 5 and 6: the steering
+
+**What it is.** The page sums up how the tractor drove (`ui/drive.js`: some 180 numbers, none of them a place or a name). Small networks in plain Python (`service/aoa/steer.py`) tell from them
+which of 20 causes is the likeliest, and which settings would hold the line better. They were taught with invented tractors under the guidance program's own steering code
+([steer/RIG.md](../steer/RIG.md), [steer/README.md](../steer/README.md)).
+
+| | Goal | Measured |
+|---|---|---|
+| Finds the fault | 45 of 50 | **56 of 57** in the third exam, and 90 of 95 in the second, each counted once |
+| Leaves a sound tractor alone | - | 37 of 40 in the third exam; 8 of 15 in the second, before the lessons were made anew |
+| Proposes settings that hold the line better | A smaller distance in the simulator | 117 of 200 new tractors got a proposal; **113 were nearer to the line with it**, 1 clearly further off; in the middle 6.1 cm before, 2.3 cm after |
+| How long it takes | 3 seconds | 9 ms for the cause, 69 ms for the settings |
+
+Nothing is set without the driver's touch, and one touch puts the old settings back.
+
+## Point 7: quick, and out of the way
+
+`node tests/panel.mjs --steering <rig>`: the guidance program's own steering code keeps to the clock, a hundred rounds a second for two minutes, while the helper is asked without a pause, listens
+for its name, and the recogniser writes down a sentence every ten seconds. Everything ran on so many processors (threads) of a laptop. As on the terminal the steering goes before the others.
+
+| | Rounds more than 10 ms late, of 12,100 | More than 50 ms | The latest | Typed question to answer |
+|---|---|---|---|---|
+| Four processors, the steering alone | 1 | 0 | 10 ms | |
+| beside the page, nobody asks | 2 | 0 | 15 ms | |
+| **the helper asked without a pause** | **2** | **0** | **13 ms** | 0.4 to 1.1 s, all within 2.1 |
+| Two processors, the steering alone | 30 | 0 | 27 ms | |
+| beside the page, nobody asks | 75 | 0 | 39 ms | |
+| **the helper asked without a pause** | **36** | **5** | **74 ms** | 0.5 s, all within 2.3 |
+
+- With four processors nothing can be measured. With two, five rounds in two minutes came later than without it: there the page can stop listening while AutoSteer is on (`deaf`, [AGOPENOS.md](AGOPENOS.md)).
+- **Without going first** the steering was disturbed on four processors, too: 28 rounds more than 50 ms late instead of 2. So `CPUWeight` and `Nice` of the two services must stay as they are.
+  Windows is stricter about who goes first than Linux is; the real terminal has to show it.
+- Asked aloud, writing down the sentence comes on top: 0.7 s on the whole laptop, 1 to 4 s on four processors and 2.6 s on two for half of the sentences. So on a weak machine an answer to
+  a spoken question can take longer than the three seconds. Once, with other programs at work, it took 40 s; the service gives up after 25.

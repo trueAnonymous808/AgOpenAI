@@ -5,19 +5,20 @@
 
    to it:    { record: true | false }                   give the sound, or no more
              { over: true }                             the end
-   from it:  { heard: 0..1, sound }                     the name has just ended; the two seconds until now, and from here on it records
-             { sound, voice }                           while it records, every 32 ms; voice above 0: somebody speaks */
-const RATE = 16000, FRAME = 512, HOP = 256, BANDS = 40, SLOW = 0.04, EPS = 1e-5, GAIN = 0.9, BIAS = 2, ROOT = 0.5, KERNEL = 7, FIRST = 5, STEPS = [1, 1, 2, 2, 4], BEFORE = 2 * RATE;
+   from it:  { heard: sure, sound }                     the name has just ended; the two seconds until now, and from here on it records
+             { sound, voice, sure }                     while it records, every 32 ms; voice above 0: somebody speaks; sure: how much it sounds like the name */
+const RATE = 16000, FRAME = 512, HOP = 256, BANDS = 40, SLOW = 0.04, EPS = 1e-5, GAIN = 0.9, BIAS = 2, ROOT = 0.5, KERNEL = 7, FIRST = 5, BEFORE = 2 * RATE;
 
 /* The numbers of each layer in a fixed order, 16 bit each, behind a scale of 32 bit for each row (a row makes one number of the next layer). */
 function unpack(buffer) {
   const v = new DataView(buffer);
-  if (v.getUint32(0, true) !== 0x4e474131) throw Error('not a listener');       // "1AGN"
-  let at = 12;
+  if (v.getUint32(0, true) !== 0x4e474132) throw Error('not a listener');       // "2AGN"
+  const steps = Array.from({ length: v.getUint32(12, true) }, (_, i) => v.getUint32(16 + 4 * i, true));
+  let at = 16 + 4 * steps.length;
   const limit = v.getFloat32(4, true), WIDE = v.getUint32(8, true);
   const rows = (n, each) => { const out = new Float32Array(n * each); for (let r = 0; r < n; r++) { const scale = v.getFloat32(at, true); at += 4; for (let i = 0; i < each; i++, at += 2) out[r * each + i] = v.getInt16(at, true) * scale; } return out; };
   const plain = n => { const out = new Float32Array(n); for (let i = 0; i < n; i++, at += 4) out[i] = v.getFloat32(at, true); return out; };
-  const net = { limit, wide: WIDE, first: rows(WIDE, BANDS * FIRST), firstBias: plain(WIDE), blocks: STEPS.map(step => ({ step, time: rows(WIDE, KERNEL), mix: rows(WIDE, WIDE), bias: plain(WIDE) })), last: rows(2, WIDE), lastBias: plain(2) };
+  const net = { limit, wide: WIDE, first: rows(WIDE, BANDS * FIRST), firstBias: plain(WIDE), blocks: steps.map(step => ({ step, time: rows(WIDE, KERNEL), mix: rows(WIDE, WIDE), bias: plain(WIDE) })), last: rows(2, WIDE), lastBias: plain(2) };
   if (at !== buffer.byteLength) throw Error('not a listener');
   return net;
 }
@@ -44,6 +45,13 @@ class Listener {
     this.left = new Float32Array(FRAME); this.has = 0; this.slow = null; this.odd = 0;
     this.past = new Float32Array(BANDS * FIRST); this.at = 0;
     this.rings = this.net.blocks.map(b => ({ size: (KERNEL - 1) * b.step + 1, at: 0, data: new Float32Array(((KERNEL - 1) * b.step + 1) * this.wide) }));
+  }
+  /* As if it had listened to a still room for two seconds. With nothing behind it, it does not notice who speaks as soon as the microphone opens: of 130 such questions in the cab's
+     noise 37 counted as silence, and in a still room one in ten was cut off. With this none. */
+  settle() {
+    let n = 1;
+    this.hear(Float32Array.from({ length: 2 * RATE }, () => ((n = n * 48271 % 2147483647) / 2147483647 - 0.5) / 50));
+    this.left.fill(0); this.has = 0; this.slow = null;
   }
   /* What this sound completes, for every 32 ms: [the name has just ended, somebody speaks], each above 0 when it is more likely than not. */
   hear(sound) {
@@ -107,9 +115,9 @@ class Listener {
 
 /* The name was said when two numbers one after the other are above the limit; then it rests, so that one call counts once. */
 class Bell {
-  constructor(limit) { this.limit = limit; this.before = -99; this.rest = 0; }
+  constructor(limit) { this.limit = limit; this.before = this.now = -99; this.rest = 0; }
   ring(n) {
-    const both = Math.min(n, this.before);
+    const both = this.now = Math.min(n, this.before);
     this.before = n;
     if (this.rest > 0) { this.rest--; return false; }
     if (both <= this.limit) return false;
@@ -123,7 +131,7 @@ else registerProcessor('aoa-listen', class extends AudioWorkletProcessor {
   constructor({ processorOptions: { net } }) {
     super();
     const numbers = unpack(net);
-    this.ear = new Listener(numbers); this.bell = new Bell(numbers.limit);
+    this.ear = new Listener(numbers); this.ear.settle(); this.bell = new Bell(numbers.limit);
     this.past = new Float32Array(BEFORE); this.at = 0; this.part = new Float32Array(2 * HOP); this.has = 0; this.record = false; this.over = false; this.voice = -99;
     this.port.onmessage = ({ data }) => { if ('record' in data) this.record = data.record; if (data.over) this.over = true; };
   }
@@ -135,10 +143,10 @@ else registerProcessor('aoa-listen', class extends AudioWorkletProcessor {
       this.voice = voice;
       if (this.bell.ring(name) && !this.record) {
         this.record = true; this.has = 0;
-        this.port.postMessage({ heard: 1 / (1 + Math.exp(-name)), sound: Float32Array.from(this.past, (_, i) => this.past[(this.at + i) % BEFORE]) });
+        this.port.postMessage({ heard: this.bell.now, sound: Float32Array.from(this.past, (_, i) => this.past[(this.at + i) % BEFORE]) });
       }
     }
-    if (this.has === this.part.length) { if (this.record) this.port.postMessage({ sound: this.part.slice(), voice: this.voice }); this.has = 0; }
+    if (this.has === this.part.length) { if (this.record) this.port.postMessage({ sound: this.part.slice(), voice: this.voice, sure: this.bell.now }); this.has = 0; }
     return !this.over;
   }
 });

@@ -1,6 +1,6 @@
 """How well the taught network hears, with voices, people and a cab noise that it was not taught with. Writes ui/agronika.json, which the page needs.
 
-  trial/work/gpu/Scripts/python listener/measure.py [another net.pt]
+  trial/work/gpu/Scripts/python listener/measure.py [another net.pt] [another limit]
 
 Calls that a made voice could not say so that anybody understands them count against the listener, too. What the machine's recogniser understands in a still room
 (listener/heard.py) is therefore told beside it: it has to understand the call as well, or nothing opens."""
@@ -15,7 +15,7 @@ import zlib
 import numpy as np
 import torch
 from scenes import Ears
-from sound import FRAME, HOP, RATE, TICK, WIDE, Net
+from sound import FRAME, HOP, RATE, STEPS, TICK, WIDE, Net
 
 TOP = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(TOP / "trial"))
@@ -26,7 +26,9 @@ LEVELS = {"quiet": None, "cab": 8, "loud": 0}
 REST = 45
 DONE = 28
 FIRST = ("hu", "en", "de", "pl", "uk")         # the languages that the machine hears by itself, and that are measured well enough
-WAKES = 2.0         # mistakes in an hour of other people's talk that are borne: the recogniser looks at each of them again
+LIMIT = -4.5        # above it the listener wakes. It is low: listener/whole.py showed that the recogniser and what is asked sort out nearly all that it wakes for by mistake
+
+HUSH = 2.7          # so sure it has to be that somebody speaks. At 0 the cab's noise counted for speech in 44 % of the time, and 40 of 100 questions seemed to go on; so it is 1 or 2
 
 
 def rings(n, limit):
@@ -62,7 +64,7 @@ def scale(x):
 
 def pack(net, limit):
     """The numbers in the order of unpack() in ui/listen.js, each layer with what evens it out already worked in."""
-    s, out = {k: v.cpu().double().numpy() for k, v in net.state_dict().items()}, [struct.pack("<IfI", 0x4E474131, limit, WIDE)]
+    s, out = {k: v.cpu().double().numpy() for k, v in net.state_dict().items()}, [struct.pack(f"<IfII{len(STEPS)}I", 0x4E474132, limit, WIDE, len(STEPS), *STEPS)]
 
     def rows(w):
         for row in w.reshape(len(w), -1):
@@ -86,6 +88,7 @@ class Hears:
     def __init__(self, path):
         self.net, self.ears, self.cab = Net().to(HERE), Ears().to(HERE), np.array(noise.cab(12, seed=5), np.float32)
         self.net.load_state_dict(torch.load(path, map_location=HERE))
+        self.net.last.bias.data[1] -= HUSH
         self.net.eval()
 
     def __call__(self, sounds):
@@ -148,19 +151,18 @@ def write(hear, limit, berta):
     (TOP / "tests" / "listen.json").write_text(json.dumps({"sound": base64.b64encode(x.astype("<i2").tobytes()).decode(), "name": len(clip), "numbers": [[round(float(v), 3) for v in n] for n in out.T]}), encoding="utf-8")
 
 
-def main(path):
+def main(path, limit=LIMIT):
     hear, voices_ = Hears(path), said("test")
     peaks = collections.defaultdict(list)
     told, voices, over = (collections.defaultdict(collections.Counter) for _ in range(3))
-    # How often it wakes in an hour. The limit is chosen with half of the languages, and told of the other half.
+    # How often it wakes in an hour, for each limit with half of the languages
     heard = {g: listen(hear, clips, g) for g, clips in people("test").items()}
     hours, talk = {g: h for g, (h, _) in heard.items()}, {n: {g: t[n] for g, (_, t) in heard.items()} for n in LEVELS}
     langs = sorted(hours)
     often = lambda limit, some, name: sum(len(rings(talk[name][g], limit)) for g in some) / sum(hours[g] for g in some)
     choose = langs[::2]
     at = lambda wakes: next(v for v in np.arange(-8, 12, 0.05) if max(often(v, choose, n) for n in LEVELS) <= wakes)
-    limit = at(WAKES)
-    print(f"limit {limit:.2f}; wakes in an hour, languages that it was not chosen with ({sum(hours[g] for g in langs[1::2]):.1f} h):", {n: round(often(limit, langs[1::2], n), 1) for n in LEVELS})
+    print(f"limit {limit:.2f}; wakes in an hour of other people's talk ({sum(hours.values()):.1f} h):", {n: round(often(limit, langs, n), 1) for n in LEVELS})
     print("most:", sorted(((round(len(rings(talk["cab"][g], limit)) / hours[g], 1), g) for g in langs), reverse=True)[:6])
     print("nobody speaks, still room and cab from soft to loud: wakes in an hour, share of the time that it takes for speech:",
           ", ".join(f"{len(rings(n[0], limit)) / sec * 3600:.0f} and {100 * (n[1] > 0).mean():.1f} %" for sec, n in (alone(hear, i) for i in range(4))))
@@ -188,4 +190,4 @@ def main(path):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else WORK / "net.pt")
+    main(sys.argv[1] if len(sys.argv) > 1 else WORK / "net.pt", *map(float, sys.argv[2:]))

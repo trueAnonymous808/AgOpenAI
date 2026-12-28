@@ -5,13 +5,13 @@ and then: the machine's recogniser looks at every call again. Why and how well: 
 
 | Program | What it does |
 |---|---|
-| `get.py` | Fetches the voices and the read sentences, about 4.2 GB, into `trial/work/listener`; `check.py` looks whether all of it is what `downloads.json` names |
+| `get.py` | Fetches the voices and the read sentences, about 8 GB, into `trial/work/listener`; `check.py` looks whether all of it is what `downloads.json` names |
 | `speak.py` | Has the made voices say the name in the ways of 28 languages, words that are like it, and sentences |
 | `sound.py` | The network, how sound becomes numbers, and the made cab noise |
 | `heard.py` | Asks the machine's recogniser which of the made calls it understands in a still room. What it does not was garbled when it was made, and is not taught |
 | `scenes.py`, `teach.py` | Make up what the microphone could hear, and teach it, on the graphics card |
 | `measure.py` | Measures it with voices, people and a cab noise that it was not taught with, and writes `ui/agronika.json` for the page and `tests/listen.json` for the tests |
-| `whole.py` | Measures the whole way of a call: the listener wakes, the recogniser writes down what was said, the name is looked for in it. This is what the driver notices |
+| `whole.py` | Measures the whole way of a call: the listener wakes, the recogniser writes down what was said, the second look decides. This is what the driver notices. `choose` looks for the rule of that second look |
 
 Needed besides Python 3: `numpy`, `torch`, `onnxruntime`, `piper-tts`, and the voices of the trial (`trial/downloads.json`). A graphics card with 8 GB is enough.
 

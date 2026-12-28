@@ -25,7 +25,7 @@ def main(use):
         to = WORK / "said" / "heard" / f"{voice}.json"
         if to.exists():
             continue
-        out, order = {}, np.random.default_rng(1).permutation(len(kinds["name"]))[:MOST * 3 if use == "teach" else 600].tolist()       # the same first ones as in measure.py
+        out, order = {}, np.random.default_rng(1).permutation(len(kinds["name"]))[:None if voice == "kokoro_mixed" else MOST * 3 if use == "teach" else 600].tolist()       # the same first ones as in measure.py
         with tempfile.TemporaryDirectory() as folder:
             for i in order:
                 with wave.open(f"{folder}/{i}.wav", "wb") as w:

@@ -8,8 +8,10 @@
    seconds of sound in memory and nothing else. It may be mistaken now and then, but it should miss little. It also tells whether somebody speaks, so that the end of a question is
    noticed in a noisy cab, too.
 2. When it thinks that the name was said, the "?" lights up and the page records until the driver is silent, 15 seconds at most, with the two seconds before it.
-3. **The machine's recogniser** writes the sentence down, and `service/aoa/name.py` looks whether the name really stands at its beginning. If not, the recording is dropped and nothing
-   is shown. If it does, what stands behind the name is looked up like any question, and the panel opens with the answer.
+3. **The machine's recogniser** writes the sentence down, and `service/aoa/name.py` looks at it a second time. Three things count together: how near to the name the beginning of the
+   sentence is, how sure the listener was, and how clearly the rest is a question that the helper knows (`ui/mind.js`). In the noise the recogniser makes "Hey a kamika" of the name, but
+   people who talk of something else hardly ever ask how to load a field. If it is not enough, the recording is dropped and nothing is shown. If it is, what stands behind the name is
+   answered like any question, and the panel opens with it.
 4. The name alone opens the panel and listens for the question.
 
 Touching the microphone button once does the same as the name. The button is no longer held.
@@ -24,7 +26,7 @@ Touching the microphone button once does the same as the name. The button is no 
   where too little memory is free (`"memory"`).
 - The microphone button lights up when the first sound has arrived, not when it is touched: from then on nothing is lost.
 
-## Measured: the second look (28 December)
+## Measured first: the name in the text alone (28 December)
 
 `trial/name.py`: four questions, five ways of speaking each, with "Hey Agronika" before them, by made voices and made cab noise, heard by the recogniser of the tablet.
 
@@ -37,21 +39,45 @@ Touching the microphone button once does the same as the name. The button is no 
 
 In 52,528 other sentences (what the recogniser wrote down of the trial's questions, and the ready questions and answers in 33 languages) the name was "found" 96 times, most often in
 words such as "hranica" and "grafika". These would also have to deceive the listener first. The limit was chosen on these same sentences, so it is a little flattered.
+The text alone was not enough: see below.
 
 ## The listener: how it is taught
 
 | What | From where | Size |
 |---|---|---|
-| Teaching program | PyTorch for the processor, from PyPI | 132 MB and small helpers |
-| The name, in many voices | Piper: 21 voices of 17 languages, one of them with 109 speakers, each only if its own licence allows it ([listener/README.md](../listener/README.md)) | 1.6 GB |
-| People who say other things | FLEURS, read sentences in 32 languages, CC-BY-4.0: the first 40 MB of each for teaching, 20 MB of other people for measuring | 1.9 GB |
+| Teaching program | PyTorch for the graphics card, from pytorch.org | 2.5 GB and small helpers |
+| The name, in many voices | Piper: 21 voices of 17 languages, one of them with 109 speakers, and 160 mixed voices of Kokoro, each only if its own licence allows it ([listener/README.md](../listener/README.md)) | 2 GB |
+| People who say other things | FLEURS, read sentences in 32 languages, CC-BY-4.0: the first 90 MB of each for teaching, 100 MB of other people for measuring | 6 GB |
 | Cab noise | made (`listener/sound.py`; for measuring another one, `trial/noise.py`), until there is a recording of a real cab | - |
 
 - Voices and speakers that it is tested with are never among those it is taught with, and neither are the FLEURS speakers.
 - Not used: the ready features of openWakeWord and what is taught with them, because their data are for non-commercial use only.
 - It runs in plain JavaScript, tested with Node on the same sounds as in Python. No library, no server.
 
-**It is good enough when**, in the cab's noise, it misses at most one call in ten in every language that the machine hears, and wakes the recogniser by mistake at most twice in an hour of
-other speech; after the second look less than once in ten hours. And when it needs less than 3 % of one core of the tablet.
+**It is good enough when**, in the cab's noise, nine of ten calls are answered in every language that the machine hears, and the helper opens at most twice in an hour in which other people
+talk without a pause. And when it needs less than 3 % of one core of the tablet.
+
+## Measured: the whole way (28 December)
+
+`listener/whole.py`: "Hey Agronika" and a question, 100 for each language, said by voices that nothing was taught with, in cab noise that nothing was taught with; the listener in the page,
+the recogniser of the tablet, the second look. And 17.9 hours of other people in 32 languages, in the same noise.
+
+| Of 100 calls answered | hu | en | de | pl | uk |
+|---|---|---|---|---|---|
+| Quiet | 100 | 98 | 90 | 100 | 86 |
+| **Cab** (speech 8 dB over the noise) | **97** | **97** | **89** | **100** | **90** |
+| Loud old cab (as loud as the speech) | 79 | 65 | 64 | 100 | 91 |
+
+Other people opened it 0.7 times in an hour; the listener woke the recogniser 30 times in that hour, and nothing was shown for the other 29.
+
+- The rule and the limit were chosen with other calls (those gave 96, 93, 86, 100 and 91 in the cab, and 1.0 an hour); the talk is the same both times. **German is just below the nine of
+  ten**: of 200 calls 88 % were answered. Seven in a hundred are not noticed, and five more are written down so badly that neither the name nor the question is left.
+- "Hey Agronika" is heard better than the name alone: of the calls in the cab that the listener missed most had nothing before the name.
+- The end of the question is noticed within 2 seconds in 96 of 100 in the cab, and 2 are cut off. In the loud cab it is late in 19 of 100.
+- The first, smaller listener (74,000 numbers, now 309,000) with the name in the text alone: 78, 72, 67, 95 and 92.
+- One voice for each language, but for English, is little: another German may be heard better or worse.
+- It takes 2 % of one core of a laptop.
+- The microphone opened by a touch: whoever spoke at once was not noticed in 37 of 130 questions in the cab, because the listener had nothing behind it yet. It now starts as if it had
+  listened to a still room for two seconds; since then all 780 such questions were noticed, and none was cut off.
 
 **Can not be known before a real cab:** the microphone's place, the radio, several people talking, a real diesel.

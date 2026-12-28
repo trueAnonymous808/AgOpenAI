@@ -17,13 +17,21 @@ WIDE, NETS, ROUNDS = 96, 4, 60
 
 
 def harm(one, sound):
-    """Whether the fault does anything that somebody could notice, compared with the same tractor without it."""
+    """What the fault does, compared with the same tractor without it: 0 nothing that anybody could notice, 1 hardly anything, 2 clearly something."""
     a, b = one["sums"], sound["sums"]
     if one["offs"] or one["rms"] is None:
-        return True
-    worse = one["rms"] > sound["rms"] * 1.25 + 0.003 or abs(one["mean"] - sound["mean"]) > 0.025
-    wheels = 10 ** a["behind"] > 1.3 * 10 ** b["behind"] + 0.02 or abs(a["learntOffset"] - b["learntOffset"]) > 1 or a["jump"] > b["jump"] + 0.3 or a["frozen"] > b["frozen"] + 0.3
-    return worse or wheels or a["rtk"] < b["rtk"] - 0.2
+        return 2
+    behind = 10 ** a["behind"], 10 ** b["behind"]
+
+    def more_than(times, cm, aside, wheels, zero, jump):
+        return (one["rms"] > sound["rms"] * times + cm / 100 or abs(one["mean"] - sound["mean"]) > aside / 100 or behind[0] > 1.3 * behind[1] + wheels
+                or abs(a["learntOffset"] - b["learntOffset"]) > zero or a["jump"] > b["jump"] + jump or a["frozen"] > b["frozen"] + 0.3 or a["rtk"] < b["rtk"] - 0.2)
+    return 2 if more_than(1.4, 0.5, 2.5, 0.6, 1, 0.45) else 1 if more_than(1.2, 0.3, 1.5, 0.2, 0.7, 0.3) else 0
+
+
+def holds(d):
+    """Whether somebody would call it sound: it stays on the line, and its wheels do not swing."""
+    return d["sums"] and not d["offs"] and d["rms"] is not None and d["rms"] < 0.055 and abs(d["mean"]) < 0.02 and 10 ** d["sums"]["behind"] < 2
 
 
 def read(folder):
@@ -36,20 +44,29 @@ def read(folder):
             tractors[int(t[1:])][int(k)] = d | {"cause": cause, "sums": d["sums"] and more(d["sums"])}
     names, x, y, who, left = None, [], [], [], collections.Counter()
     for t, all_ in tractors.items():
-        sound = all_.get(0)
-        if not sound or not sound["sums"] or sound["offs"] or sound["rms"] is None or sound["rms"] > 0.09:
-            left["the sound one is not sound"] += 1
-            continue
-        for d in all_.values():
+        for k, d in all_.items():
+            sound = all_.get(1 if k > 4 else 0)         # steer/make.py: the same tractor without the fault
+            cause = d["cause"]
             if not d["sums"]:
-                left["too little seen"] += 1
-            elif d["cause"] != "fine" and not harm(d, sound):
-                left["does no harm: " + d["cause"]] += 1
-            else:
-                names = names or list(d["sums"])
-                x.append([d["sums"].get(n, 0) for n in names])
-                y.append(CAUSES.index(d["cause"]))
-                who.append(t)
+                left["too little seen: " + cause] += 1
+                continue
+            if cause in ("fine", "nearly"):
+                if not holds(d):
+                    left["not sound"] += 1
+                    continue
+                cause = "fine"
+            elif not sound or not holds(sound):
+                left["the sound one is not sound"] += 1
+                continue
+            elif (much := harm(d, sound)) < 2:
+                if much or not holds(d):
+                    left["hardly any harm: " + cause] += 1
+                    continue
+                cause = "fine"                          # what does nothing is no fault to anybody
+            names = names or list(d["sums"])
+            x.append([d["sums"].get(n, 0) for n in names])
+            y.append(CAUSES.index(cause))
+            who.append(t)
     return names, np.array(x, np.float32), np.array(y), np.array(who), left
 
 

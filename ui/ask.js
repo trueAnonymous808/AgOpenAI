@@ -46,7 +46,7 @@ const AgOpenAI = (() => {
     s.setAttribute('viewBox', '0 0 24 24'); p.setAttribute('d', d); s.append(p); return s; };
   const LENS = 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 21 21';
   const MIC = 'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4M9 21h6';
-  const RATE = 16000, LONGEST = 15 * RATE, DONE = 28, PATIENT = 190, SPOKE = 5;     // numbers of 32 ms: silent after the question, silent before it, a word
+  const RATE = 16000, LONGEST = 15 * RATE, DONE = 28, PATIENT = 190, SPOKE = 5, LATER = 12;     // numbers of 32 ms: silent after the question, silent before it, a word; how sure it is of the name still grows
   const PATIENCE = 4000, KEEP = 600000;           // ms for working out what is meant; how long that stays ready with the panel closed
   const KIND = 'audio/webm;codecs=opus', HERE = document.currentScript?.src || location.href;       // listen.js and agronika.json lie beside this file
   // What the driver has agreed to: 'speech', the internet may hear the question; 'name', the microphone may stay open for the name.
@@ -184,11 +184,12 @@ const AgOpenAI = (() => {
         if (talk) return;
         // Not while the button is out of sight: then the screen is locked, or shows something else.
         if (asking || !waits() || !inSight()) return record(false);
-        talk = { name: true, parts: [m.sound], count: m.sound.length, still: 0, spoke: SPOKE };
+        talk = { name: true, sure: m.heard, parts: [m.sound], count: m.sound.length, still: 0, spoke: SPOKE };
         button.classList.add('aoa-hears'); light(true);
       } else if (talk) {
         if (!talk.parts.length) light(true);
         talk.parts.push(m.sound); talk.count += m.sound.length;
+        if (talk.name && talk.parts.length <= LATER) talk.sure = Math.max(talk.sure, m.sure);
         if (m.voice > 0) { talk.still = 0; talk.spoke++; } else talk.still++;
         if (talk.count >= LONGEST || talk.still >= (talk.spoke >= SPOKE ? DONE : PATIENT)) release(true);
       } else asking?.more.push(m);
@@ -212,10 +213,16 @@ const AgOpenAI = (() => {
       coded(sound).then(text64 => { if (asked === turn && !panel.hidden && !talk) get({ do: 'hear', sound: text64 }, heard); }, () => { if (asked === turn) tell('nothing'); });
     }
     /* The listener thinks that it was called. The machine's recogniser looks whether that is so; if not, nothing is shown at all. */
+    // The name was hardly to be heard: then only a question that the helper knows opens it, not what somebody says to somebody else.
+    async function known(a) {
+      wake(); clearTimeout(leave); if (panel.hidden) leave = setTimeout(sleep, KEEP);
+      a.sure = await means(a.heard);
+      return !!a.sure && a.need <= Math.max(0, ...a.sure.filter(([what]) => !['unknown', 'more', 'same'].includes(what)).map(([, share]) => share));
+    }
     async function named(mine) {
       asking = mine; mine.more = [];             // what is said meanwhile is not lost
       let a = null;
-      try { a = await call({ do: 'hear', called: true, sound: await coded(wav(mine.parts)), lang: lang(), state: state() || {} }); } catch { /* not sure, so nothing */ }
+      try { a = await call({ do: 'hear', called: true, sure: mine.sure, sound: await coded(wav(mine.parts)), lang: lang(), state: state() || {} }); if (a?.need && !await known(a)) a = null; } catch { a = null; /* not sure, so nothing */ }
       asking = null;
       if (talk) return;                          // the button was touched in between
       if (!a?.called || !waits() || !inSight()) { record(false); return rest(); }
@@ -241,7 +248,7 @@ const AgOpenAI = (() => {
       const mine = turn, put = b => { found(b); body.prepend(h('p.aoa-heard', { dir: 'auto' }, a.heard)); };
       if (!mind) return put(a);
       // The words are there: now what they mean. If that fails, what the service found by the words stays.
-      means(a.heard).then(sure => { if (mine === turn) sure ? get({ do: 'find', text: a.heard, sure, ...(last ? { after: last.id, shown: last.shown } : {}) }, put) : put(a); });
+      (a.sure ? Promise.resolve(a.sure) : means(a.heard)).then(sure => { if (mine === turn) sure ? get({ do: 'find', text: a.heard, sure, ...(last ? { after: last.id, shown: last.shown } : {}) }, put) : put(a); });
     }
 
     const question = q => h('button.aoa-q', { ...way(q), onclick: () => get({ do: 'answer', id: q.id }, a => answer(a.answer, [])) }, q.ask);

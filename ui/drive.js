@@ -5,6 +5,7 @@
 const Drive = (() => {
   const HZ = 10, KEEP = 300 * HZ, SETTLE = 4 * HZ, LEAST = 8 * HZ, LONG = 256;         // 5 minutes; the first seconds on a line are looked at by themselves; what a judgement needs
   const NAMES = ['xte', 'asked', 'actual', 'pwm', 'roll', 'imu', 'gps', 'speed', 'fix'];
+  const PLAYS = [0, 0.7, 1.4, 2.1, 3, 4, 5.5, 7.5, 10];
   const RAD = Math.PI / 180, turned = d => ((d + 540) % 360) - 180;
   const BANDS = [[1, 1], [2, 2], [3, 3], [4, 5], [6, 7], [8, 11], [12, 15], [16, 23], [24, 31], [32, 47], [48, 63], [64, 127]];      // parts of a 25.6 s look: 25.6 s ... 0.2 s
 
@@ -35,7 +36,7 @@ const Drive = (() => {
       let over = 0, wrong = 0, quick = 0, slow = 0, first = 0, far = 0;
       for (const r of this.runs) {
         const n = Math.min(SETTLE, r.actual.length);
-        if (n < 4) continue;
+        if (n < 2) continue;
         const from = r.actual[0], way = Math.sign(r.asked[Math.min(2, n - 1)] - from);
         let most = 0;
         first++;
@@ -54,7 +55,7 @@ const Drive = (() => {
        {offset, dead, rate, centre}. off: why AutoSteer went off by itself the last time, "wheels" and the like; then little is enough. */
     sums(set, off = '') {
       const runs = this.runs.map(r => Object.fromEntries(NAMES.map(n => [n, r[n].slice(SETTLE)]))).filter(r => r.xte.length >= 5 * HZ);
-      if (runs.reduce((n, r) => n + r.xte.length, 0) < LEAST && !(off && this.count > 5)) return null;
+      if (runs.reduce((n, r) => n + r.xte.length, 0) < LEAST && !(off && this.count > 1)) return null;
       const out = {}, all = n => runs.flatMap(r => r[n]), put = (name, x) => { out[name] = Number.isFinite(x) ? x : 0; };
       this.start(put);
       for (const [name, word] of Object.entries(OFF)) put(name, off.includes(word) ? 1 : 0);
@@ -137,6 +138,23 @@ const Drive = (() => {
           if (s < 0.7 || Math.abs(w) < 1.5 || !Number.isFinite(turn)) continue;
           large[0] += w * Math.atan(turn * RAD * base / s) / RAD; large[1] += w * w;
         }
+        // Play that the sensor does not see: the wheels stay where they are until the sensor has come that far back. Which width of it explains best how the tractor turns?
+        let none = 0, least = Infinity, width = 0;
+        for (const play of PLAYS) {
+          const a = [], b = [];
+          for (const r of runs) {
+            let w = r.actual[0];
+            const wheels = r.actual.map(x => w = Number.isFinite(x) ? Math.min(x + play / 2, Math.max(x - play / 2, w)) : w);
+            for (let i = HZ; i < r[head].length; i++) {
+              const s = r.speed[i] / 3.6, turn = turned(r[head][i] - r[head][i - HZ]);
+              if (s >= 0.7 && Number.isFinite(turn)) { a.push(mean(wheels.slice(i - HZ, i))); b.push(Math.atan(turn * RAD * base / s) / RAD); }
+            }
+          }
+          const p = pairs(a, b), left = Math.sqrt(Math.max(0, p.b - (p.a > 1e-9 ? Math.max(0, p.ab) ** 2 / p.a : 0))) + 0.02;
+          if (!play) none = left;
+          if (left < least) { least = left; width = play; }
+        }
+        put(name + 'Play', width); put(name + 'PlayTells', does.length ? Math.log10(none / least) * 10 : 0);
         put(name + 'Large', large[1] ? large[0] / large[1] : by); put(name + 'LargeHas', Math.log10(large[1] + 1));
       }
       // The two headings against each other: noise, and a slow run away.

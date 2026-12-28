@@ -11,8 +11,9 @@ from torch import nn
 
 RATE, FRAME, HOP, BANDS = 16000, 512, 256, 40
 SLOW, EPS, GAIN, BIAS, ROOT = 0.04, 1e-5, 0.9, 2.0, 0.5
-KERNEL, FIRST, STEPS = 7, 5, (1, 1, 2, 2, 4)
-WIDE = int(os.environ.get("AOA_WIDE", 96))
+KERNEL, FIRST = 7, 5
+STEPS = tuple(map(int, os.environ.get("AOA_STEPS", "1,1,2,2,4,1,2").split(",")))         # how far apart the moments are that each layer looks at
+WIDE = int(os.environ.get("AOA_WIDE", 192))
 TICK = 2 * HOP / RATE       # seconds between two numbers
 
 

@@ -225,7 +225,9 @@ language, a number of chance that is new every day. No position, no names, no st
 "Agronika, why does it not steer?", without a touch ([PLAN-NAME.md](PLAN-NAME.md)). It comes with the first way and needs nothing more in the image than the two files above. Only where the
 machine hears by itself the panel offers it, and it is off until the driver says *Yes*; kept in `localStorage` as `aoa-name`, or by `may('name')` and `allow(yes, 'name')`.
 From then on the page keeps the microphone open, a small green microphone stands at the "?", and a very small network in the browser's sound thread waits for the word. What it takes
-for its name goes to the service as `{"do": "hear", "called": true, ...}`; the service answers `{"called": false}` when the recogniser did not find the name, and the page then shows nothing.
+for its name goes to the service as `{"do": "hear", "called": true, "sure": 1.7, ...}`; the service answers `{"called": false}` when the recogniser wrote down nothing like the name, and the
+page then shows nothing. In the noise the name is often written down badly ("Hey a kamika"). Then the answer has a `need`, from 0 to 1: so clearly must what was said be a question that the
+helper knows, or the page shows nothing either. That is looked at in the page (`ui/mind.js`), which is why the text comes back to it; it goes nowhere else and is dropped.
 
 `state()` may say `deaf`, and then the microphone is closed until it is gone again (the page looks every three seconds):
 

@@ -13,7 +13,7 @@ import assert from 'node:assert/strict';
 import { execFile, spawn } from 'node:child_process';
 import { existsSync, globSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import http from 'node:http';
-import { tmpdir } from 'node:os';
+import { constants, setPriority, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
@@ -511,27 +511,30 @@ async function sent(langs) {
   });
 }
 
-/* Does the helper disturb the steering? The guidance program's own steering code (steer/RIG.md) keeps to the clock, a hundred rounds a second, first alone and then while the helper is
-   asked without a pause, with the listener on, and the recogniser writes something down every ten seconds. Told: how late the rounds began, and how long an answer took.
+/* Does the helper disturb the steering? The guidance program's own steering code (steer/RIG.md) keeps to the clock, a hundred rounds a second: first alone, then beside the page with nobody
+   asking, then while the helper is asked without a pause, with the listener on, and the recogniser writes something down every ten seconds. As on the terminal the steering goes before the
+   others when the processor is busy (CPUWeight there), and the recogniser behind them (Nice). Told: how late the rounds began, and how long an answer took.
    On few cores (Windows):  start /affinity 3 /wait node tests/panel.mjs --steering <rig> [seconds]   */
 async function steering(rig, seconds = 60) {
   const folder = mkdtempSync(join(tmpdir(), 'aoa-s-')), program = globSync(join(WORK, 'whisper/**/parakeet-cli.exe'))[0], model = globSync(join(WORK, 'tablet/*.bin'))[0];
   writeFileSync(join(folder, 'cases.json'), JSON.stringify([{ name: 'clock', seconds: Number(seconds) }]));
   writeFileSync(join(folder, 'asked.wav'), wav(ASKED));
-  const drives = async name => { await run(rig, [join(folder, 'cases.json'), join(folder, name)], { env: { ...process.env, RIG_CLOCK: '1' } }); return JSON.parse(readFileSync(join(folder, name, 'clock.json'), 'utf-8')).keptTime; };
+  const at = (going, much) => { setPriority(going.child.pid, much); return going; }, { PRIORITY_ABOVE_NORMAL: BEFORE, PRIORITY_BELOW_NORMAL: BEHIND } = constants.priority;
+  const drives = async name => { await at(run(rig, [join(folder, 'cases.json'), join(folder, name)], { env: { ...process.env, RIG_CLOCK: '1' } }), BEFORE); return JSON.parse(readFileSync(join(folder, name, 'clock.json'), 'utf-8')).keptTime; };
   const say = (name, k) => console.log(`${name}: ${k.steps} rounds, late (ms) half ${k.late[0]}, 99 % ${k.late[1]}, 99.9 % ${k.late[2]}, most ${k.late[3]}; more than 10 ms late ${k.over10}, more than 50 ms ${k.over50}`);
-  say('alone          ', await drives('alone'));
+  say('alone                       ', await drives('alone'));
   await stage({ sound: wav([...still(3), ...still(20)]), model: async () => assert.fail('it went out'), here: { program, model } }, async ({ open }) => {
     const p = await open('hu', { 'aoa-name': 'yes' }), took = [], heard = [];
     await p.click('#st-ask'); await p.js(`() => drive()`);
+    say('beside the page, not asked  ', await drives('beside'));
     let on = true;
     const words = ['imbolyog a vonalon', 'miért nem kormányoz a traktor, pedig bekapcsoltam?', 'és ha az sem segít?', 'hogyan töltöm be a régi tábláimat?', 'ki nyeri a bajnokságot?', 'mondd el még egyszer'];
     const asks = (async () => { for (let n = 0; on; n++) {
       took.push(await p.js(`async t => { const b = document.querySelector('.aoa-body'), i = document.querySelector('.aoa-ask input'); b.replaceChildren(); i.value = t; const s = performance.now(); document.querySelector('.aoa-ask button').click();
         while (b.innerText.length < 20) { if (performance.now() - s > 20000) return 20000; await new Promise(r => setTimeout(r, 10)); } return performance.now() - s; }`, words[n % words.length]));
       await sleep(300); } })();
-    const hearing = (async () => { while (on) { const s = Date.now(); await run(program, ['-np', '-ng', '-t', '2', '-m', model, join(folder, 'asked.wav')]); heard.push(Date.now() - s); await sleep(Math.max(0, 10000 - (Date.now() - s))); } })();
-    say('with the helper', await drives('helped'));
+    const hearing = (async () => { while (on) { const s = Date.now(); await at(run(program, ['-np', '-ng', '-t', '2', '-m', model, join(folder, 'asked.wav')]), BEHIND); heard.push(Date.now() - s); await sleep(Math.max(0, 10000 - (Date.now() - s))); } })();
+    say('asked without a pause       ', await drives('helped'));
     on = false; await Promise.all([asks, hearing]);
     const of = (all, share) => Math.round(all.sort((a, b) => a - b)[Math.min(all.length - 1, Math.floor(share * all.length))]);
     console.log(`${took.length} answers: half within ${of(took, 0.5)} ms, 95 % within ${of(took, 0.95)}, all within ${of(took, 1)}; ${heard.length} times written down what was said: half within ${of(heard, 0.5)} ms, all within ${of(heard, 1)}`);

@@ -486,6 +486,15 @@ class SpokenHere(unittest.TestCase):
         for other in ("A gróf mondta, hogy holnap esni fog.", ""):       # nothing of it is given back
             self.does(f"print({other!r})")
             self.assertEqual(self.ask(called=True), {"called": False})
+        # With how sure the listener in the page was: it is told how clearly the rest has to be a question that the helper knows.
+        self.does("print('Hé a kamika, miért nem kormányoz a traktor?')")
+        a = self.ask(called=True, sure=0.5)
+        self.assertTrue(a["called"] and 0 < a["need"] < 1 and "miért nem kormányoz" in a["heard"].lower(), a)
+        self.assertEqual(self.ask(called=True), {"called": False})
+        self.does("print('A gróf mondta, hogy holnap esni fog.')")          # a little like the name: the page looks whether it is a question, and lets it be
+        self.assertGreaterEqual(self.ask(called=True, sure=0)["need"], 0.5)
+        self.does("print('Ich will alles sichern.')")               # nothing in it is like the name
+        self.assertEqual(self.ask(called=True, sure=0), {"called": False})
         self.does("sys.exit(3)")
         self.assertEqual(self.ask(called=True), {"sorry": "failed"})
         # Where the machine does not hear by itself, a call is not even looked at, whatever it was recorded as.
@@ -885,6 +894,20 @@ class Name(unittest.TestCase):
         for text in ("", "?", "12", "Miért nem kormányoz a traktor?", "Hey Siri, how are you?", "Hey Google", "Ich will alles sichern", "Не рулит трактор", "日本語", "இது",
                      "So how do I save it all, Agronika?"):      # the name comes first
             self.assertIsNone(name.called(text), text)
+
+    def test_three_things_count_together(self):
+        q = "miért nem kormányoz a traktor?"
+        self.assertEqual(name.look("Hé, Agronika! " + q, 0), (q, 0))                     # plainly the name: nothing else is needed
+        self.assertEqual(name.look("Agronika.", 0), ("", 0))
+        rest, need = name.look("Hey a kamika, " + q, 0.5)                                # badly written down: it has to be a question that the helper knows
+        self.assertTrue(q in rest and 0 < need < 1, (rest, need))
+        self.assertGreater(need, name.look("Hey a kamika, " + q, 3)[1])                  # the surer the listener was, the less
+        for text, sure in ((q, 0), ("", 9), ("...", 9), ("Holnap esni fog, azt mondta a szomszéd.", 0)):
+            self.assertIsNone(name.look(text, sure)[0], text)
+        self.assertEqual(name.look("Hé a kamika", 1e9), name.look("Hé a kamika", 99))    # whatever the page says, it stays a number
+        self.assertGreater(name.look("Ich will alles sichern.", 99)[1], 0)                # however sure it was
+        for far in range(9):
+            self.assertLessEqual(name.needs(far, 1), name.needs(far + 1, 1))
 
     def test_hardly_ever_in_the_ready_questions(self):
         asks = [a for f in (KNOW / "lang").glob("*.json") for e in json.loads(f.read_text(encoding="utf-8")).values() for a in e["ask"]]
