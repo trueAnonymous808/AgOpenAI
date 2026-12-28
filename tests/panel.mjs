@@ -129,9 +129,10 @@ const MIC = '.aoa-mic';
 const listens = p => p.js(`() => document.querySelector('.aoa-mic').classList.contains('on')`);
 // Touched, spoken, and touched again: then it does not wait for the silence.
 const speak = async (p, ms) => { await p.click(MIC); await until('listening', () => listens(p)); await sleep(ms); if (await listens(p)) await p.click(MIC); };
-// Every stream that the page opens is remembered, so that one can see whether it was closed.
-const WATCH = `() => { window.streams = []; const real = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
-  navigator.mediaDevices.getUserMedia = async c => { if (window.late) await new Promise(r => setTimeout(r, window.late)); if (window.forbidden) throw new DOMException('no', 'NotAllowedError'); const s = await real(c); streams.push(s); return s; }; }`;
+// Every stream that the page opens is remembered, so that one can see whether it was closed; left: how many are open right after the page has done all that opening one takes.
+const WATCH = `() => { window.streams = []; const add = AudioWorklet.prototype.addModule;
+  AudioWorklet.prototype.addModule = async function (...a) { await add.apply(this, a); setTimeout(() => { window.left = streams.filter(s => s.getTracks().some(t => t.readyState === 'live')).length; }); }; const real = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+  navigator.mediaDevices.getUserMedia = async c => { await window.late; if (window.forbidden) throw new DOMException('no', 'NotAllowedError'); const s = await real(c); streams.push(s); return s; }; }`;
 const closed = p => p.js(`() => streams.every(s => s.getTracks().every(t => t.readyState === 'ended'))`);
 
 const CASES = {
@@ -199,11 +200,12 @@ const CASES = {
       await p.js(`() => localStorage.setItem('aoa-speech', 'yes')`);
       await p.click('#st-ask');
       const shows = (what, text) => until(what, async () => (await p.text()).includes(text));
-      await p.js('() => { window.late = 600; }');
+      await p.js('() => { window.late = new Promise(r => { window.come = r; }); }');
       await p.click(MIC); await sleep(150); await p.click(MIC);   // touched again before the microphone is ready
       await shows('too early', HU.nothing);
-      await sleep(1500);
-      assert.ok(await closed(p)); assert.ok(!await listens(p));
+      await p.js('() => come()');                                  // now it comes, however long the machine takes for it, and is closed at once: not by the look every three seconds
+      await until('the late microphone', () => p.js('() => window.left !== undefined'));
+      assert.deepEqual(await p.js('() => [streams.length, left]'), [1, 0]); assert.ok(!await listens(p));
       await p.js('() => { window.late = 0; window.forbidden = true; }');
       await p.click(MIC);
       await shows('forbidden', HU.nomic);
