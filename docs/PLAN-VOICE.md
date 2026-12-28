@@ -88,13 +88,13 @@ economical cores alone, and one answer after the other is read aloud without any
 | beside the page, nobody asks | 1 | 0 | 10 ms |
 | the helper asked without a pause | 0 | 0 | 9 ms |
 | **reading aloud without a pause** | **6** | **0** | **20 ms** |
-| Two economical cores, the steering alone | 1 | 0 | 14 ms |
-| beside the page, nobody asks | 28 | 0 | 31 ms |
-| the helper asked without a pause | 2150 | 0 | 31 ms |
-| **reading aloud without a pause** | **918** | **0** | **14 ms** |
+| Two economical cores, the steering alone | 13 | 0 | 18 ms |
+| beside the page, nobody asks | 11 | 0 | 19 ms |
+| the helper asked without a pause | 42 | 0 | 29 ms |
+| **reading aloud without a pause** | **171** | **0** | **29 ms** |
 
-With four such cores the steering does not notice it. With two, one round of 13 comes 10 to 14 ms later while it speaks: less than what a typed question does there. That holds as long as the
-steering goes before the others, see there.
+With four such cores the steering does not notice it. With two, one round of 70 comes more than 10 ms late while it speaks, none more than 29 ms, and that is more than a typed question does there. It speaks
+without falling behind on both: 0.43 and 0.48 of the time that a sentence lasts. That holds as long as the steering goes before the others, see there.
 
 ## Not known
 

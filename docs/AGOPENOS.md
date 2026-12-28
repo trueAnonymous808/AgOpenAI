@@ -1,22 +1,19 @@
 # How AgOpenOS includes it
 
-Ready questions, typed questions and "Why does it not steer?" are in AgOpenOS since 26.12.27.1, much as it stands here.
-What asking **by voice** needs besides is the last chapter; nothing of that is built in yet.
+Ready questions and "Why does it not steer?" are in AgOpenOS since 26.12.27.1. Since 26.12.28.1 (this repository at 92d7518) also free questions, what the program found out about the tractor,
+"Why does it weave?" and setting better values by a touch. **Not in it yet: asking by voice, its name, and reading aloud**, the last chapters here.
 
-## From 26.12.27.1 to the next one
+## What the next release needs for speaking
 
-Checked against AgOpenOS 37d6376. Naming a newer commit in `ASK_REF` is not enough: the panel would open and go on searching for words as before, and nobody would be told why.
+Naming a newer commit in `ASK_REF` is not enough: everything goes on as before, and nobody is told why.
 
 | Where | What changes | For |
 |---|---|---|
-| `.github/workflows/build.yml` | `ASK_REF`: 004da0f or later | all |
-| `build/build.sh` | Copies `ui/ask.js` and `ui/ask.css` only. `ui/drive.js`, `ui/mind.js`, `ui/mind.bin`, and for speaking `ui/listen.js`, `ui/agronika.json` as well | all |
-| `server.py`, `do_GET` | `/ui/` lets only js, css, json and svg through, so `mind.bin` is "not found". Add `bin` there and `application/octet-stream` in `TYPES` | free questions |
-| `server.py`, `file()` | `mind.bin` is 44 MB, is read whole, and is asked for again when the panel is opened after a pause (`no-store`). Better sent in pieces | free questions |
-| `app.js`, `helpful()` | `drive.js` before `ask.js`; in `mount` `tuned` and `apply`; the samples handed to `helper.drive()` | how it steers |
-| `build/agopenweb-aow-language.js` | `drove` and `tuned10` in `ready()`, and taking the five settings. `checks`, `tuned`, `held`, `tune`, `inches` are there already | how it steers |
-| `aow-ask.service` | Nothing for the first two. Speaking needs what "Asking by voice" names, being answered aloud what "Reading aloud" names; without a voice fetched there is nothing to do | speaking |
-| `tests/vm/run.py` | "it needs little memory" (80 MB) can stay: 53 MB were measured on a laptop with the steering networks loaded, 66 MB after all 33 languages. New checks: a free question is answered by the network, a proposal is set only by a touch | all |
+| `.github/workflows/build.yml` | `ASK_REF`: the commit that brings reading aloud, or later | both |
+| `build/build.sh` | Copies `ask.js`, `ask.css`, `drive.js`, `mind.js` and `mind.bin`. `ui/listen.js` and `ui/agronika.json` as well | asking by voice, the name |
+| `server.py` | Lets `open`, `find` and `answer` through. `hear` and `say` as well | `hear` for asking, `say` for reading aloud |
+| `aow-ask.service` | `MemoryMax=128M` is too little for either, and `/data/speech` has to be readable | both |
+| the rest | "Asking by voice" and "Reading aloud" below | |
 
 ## What goes where
 
@@ -136,7 +133,7 @@ The program goes on being drawn beside the panel: opening it must **not** count 
 a field or a line; the filter lets only those about steering through, and the service looks for fixed parts of them and never gives them back.
 `publish-app.sh` should check that these names are still there, as it does for the others.
 
-### What it found out about the tractor (not in a release yet)
+### What it found out about the tractor (since 26.12.28.1)
 
 The program checks the tractor and tunes its own steering while one works, but tells it only in a tab of the steering settings. Three questions tell it here
 ("Is the tractor's steering in order?", "What did the steering learn today?", "What should I set?"), and a dot on the "?" shows that there is something new. No sound,
@@ -162,7 +159,7 @@ The page asks `state()` every three seconds for the dot; that costs no request.
 
 Send `checks` even when it is empty: empty means that nothing was measured yet, as on a new installation, and the helper then says so. Without the key it says nothing about it.
 
-### How the tractor steers (not in a release yet)
+### How the tractor steers (since 26.12.28.1)
 
 With `ui/drive.js` before `ask.js` the helper looks at how AutoSteer drove in the last five minutes. "Why does it weave?" is then answered with the likeliest cause, worked out by small
 networks that were taught with invented tractors under the program's own steering code ([steer/CAUSES.md](../steer/CAUSES.md)), and, where settings help, with better ones.
@@ -202,6 +199,9 @@ apply: async all => {
 and in the program's page, only for these five and only with numbers: `transport.send('config.set|autosteer.' + name + ':' + value)` for `proportionalGain`, `minPwm`, `maxPwm`, `steerResponseHold`, `integralGain`.
 Behind the last of them `transport.send('autosteer.sendSave')`, as the program's own window does it: only that sends the values to the steer module (PGN 252 and 251) and keeps them in the profile.
 Without it the module may go on with the old gain, and the change may be gone after the next start. The same when the old values are put back.
+This is the shortest way. AgOpenOS 26.12.28.1 does more, and so should others: a value counts as set only when the program tells it back. There `apply(all)` resolves when it did, and rejects after 4 s at the
+latest. A wish that reaches the program's page more than 2 s after the touch is not carried out any more, and a second one while the first is running is rejected at once. A link that has just broken swallows
+what is sent, and without this the panel would say "set" all the same. `ask.js` only waits for the promise.
 Leave out `apply` and the panel shows the proposal without the button. `drove`, `tuned10` and the like must not be written into any log. The files besides: `knowledge/steer.json` and `knowledge/advise.json`.
 
 ## To try before it is given to anyone

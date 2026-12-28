@@ -586,18 +586,19 @@ async function sent(langs) {
    asking, then while the helper is asked without a pause, with the listener on, and the recogniser writes something down every ten seconds, and at last while an answer is read aloud without
    a pause (the voices in trial/work/voices-aloud, trial/voices.py; AOA_RUNTIME, AOA_ESPEAK and AOA_DATA as in tests/test_voice.py). As on the terminal the steering goes before the
    others when the processor is busy (CPUWeight there), and the recogniser behind them (Nice). Told: how late the rounds began, and how long an answer took.
-   On few cores (Windows):  start /affinity 3 /wait node tests/panel.mjs --steering <rig> [seconds]   */
-async function steering(rig, seconds = 60) {
+   On few cores (Windows):  start /affinity 3 /wait node tests/panel.mjs --steering <rig> [seconds] [read: only the reading aloud]   */
+async function steering(rig, seconds = 60, only = '') {
   const folder = mkdtempSync(join(tmpdir(), 'aoa-s-')), program = globSync(join(WORK, 'whisper/**/parakeet-cli.exe'))[0], model = globSync(join(WORK, 'tablet/*.bin'))[0];
   writeFileSync(join(folder, 'cases.json'), JSON.stringify([{ name: 'clock', seconds: Number(seconds) }]));
   writeFileSync(join(folder, 'asked.wav'), wav(ASKED));
   const at = (going, much) => { setPriority(going.child.pid, much); return going; }, { PRIORITY_ABOVE_NORMAL: BEFORE, PRIORITY_BELOW_NORMAL: BEHIND } = constants.priority;
   const drives = async name => { await at(run(rig, [join(folder, 'cases.json'), join(folder, name)], { env: { ...process.env, RIG_CLOCK: '1' } }), BEFORE); return JSON.parse(readFileSync(join(folder, name, 'clock.json'), 'utf-8')).keptTime; };
   const say = (name, k) => console.log(`${name}: ${k.steps} rounds, late (ms) half ${k.late[0]}, 99 % ${k.late[1]}, 99.9 % ${k.late[2]}, most ${k.late[3]}; more than 10 ms late ${k.over10}, more than 50 ms ${k.over50}`);
-  say('alone                       ', await drives('alone'));
+  if (!only) say('alone                       ', await drives('alone'));
   await stage({ sound: wav([...still(3), ...still(20)]), model: async () => assert.fail('it went out'), here: { program, model } }, async ({ open }) => {
     const p = await open('hu', { 'aoa-name': 'yes' }), took = [], heard = [];
     await p.click('#st-ask'); await p.js(`() => drive()`);
+    if (only) return reading(async () => say('reading aloud without pause ', await drives('read')), BEHIND);
     say('beside the page, not asked  ', await drives('beside'));
     let on = true;
     const words = ['imbolyog a vonalon', 'miért nem kormányoz a traktor, pedig bekapcsoltam?', 'és ha az sem segít?', 'hogyan töltöm be a régi tábláimat?', 'ki nyeri a bajnokságot?', 'mondd el még egyszer'];
@@ -620,14 +621,15 @@ async function reading(act, much) {
   const E = process.env, about = { folder: join(WORK, 'voices-aloud/supertonic-3'), say: 'hu', who: 0, threads: 2, ...(E.AOA_RUNTIME ? { runtime: E.AOA_RUNTIME, espeak: E.AOA_ESPEAK, data: E.AOA_DATA } : {}) };
   const p = spawn(PYTHON, ['-m', 'aoa.voice', JSON.stringify(about)], { cwd: join(TOP, 'service'), stdio: ['pipe', 'pipe', 'inherit'] }); setPriority(p.pid, much);
   const lines = ['A fordulóhoz határ és kiválasztott vonal kell.', 'Utána a térkép jobb szélén kapcsold be ezt: Automata forduló, bekapcsolt kormányzás mellett.'];
-  let on = true, got = Buffer.alloc(0), n = 0, took = 0, long = 0, start = 0;
+  let on = true, got = Buffer.alloc(0), n = 0, took = 0, long = 0, start = 0; const each = [];
   const next = () => { start = Date.now(); if (on) p.stdin.write(lines[n++ % 2] + '\n'); };
   p.stdout.on('data', d => { got = Buffer.concat([got, d]); if (got.length < 4 || got.length < 4 + got.readUInt32LE(0)) return;
-    if (n > 1) { took += Date.now() - start; long += (got.readUInt32LE(0) - 44) / 44.1; } got = Buffer.alloc(0); next(); });
+    each.push(Date.now() - start); if (n > 1) { took += Date.now() - start; long += (got.readUInt32LE(0) - 44) / 44.1; } got = Buffer.alloc(0); next(); });
   next();
   await act(); on = false; p.kill();
-  assert.ok(n > 5, 'it read nothing');
-  console.log(`${n} sentences read, each in ${(took / long).toFixed(2)} of the time that it lasts`);
+  // Without this the line above tells nothing: a voice that says nothing disturbs nobody.
+  console.log(`${each.length} sentences read, each in ${(took / long).toFixed(2)} of the time that it lasts; ms: ${each.join(' ')}`);
+  assert.ok(each.length > 5, 'too few sentences: this is not beside a voice that reads aloud');
 }
 
 const [, , how, ...rest] = process.argv;
