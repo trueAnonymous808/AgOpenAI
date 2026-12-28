@@ -64,13 +64,15 @@ the recogniser of the tablet, the second look. And 17.9 hours of other people in
 
 | Of 100 calls answered | hu | en | de | pl | uk |
 |---|---|---|---|---|---|
-| Quiet | 100 | 98 | 90 | 100 | 86 |
-| **Cab** (speech 8 dB over the noise) | **97** | **97** | **89** | **100** | **90** |
-| Loud old cab (as loud as the speech) | 79 | 65 | 64 | 100 | 91 |
+| Quiet | 100 | 97 | 90 | 100 | 86 |
+| **Cab** (speech 8 dB over the noise) | **95** | **95** | **89** | **100** | **90** |
+| Loud old cab (as loud as the speech) | 76 | 63 | 64 | 100 | 91 |
 
-Other people opened it 0.7 times in an hour; the listener woke the recogniser 30 times in that hour, and nothing was shown for the other 29.
+Other people opened it 0.8 times in an hour; the listener woke the recogniser 30 times in that hour, and nothing was shown for the other 29.
 
-- The rule and the limit were chosen with other calls (those gave 96, 93, 86, 100 and 91 in the cab, and 1.0 an hour); the talk is the same both times. **German is just below the nine of
+- The second look also asks how clearly it is a question that the helper knows, so the numbers move with the network that understands. With the one before (without the lessons that ask why)
+  Hungarian and English had 97 in the cab, and other people opened it 0.7 times in an hour.
+- The rule and the limit were chosen with other calls (those give 97, 93, 86, 100 and 91 in the cab, and 1.2 an hour); the talk is the same both times. **German is just below the nine of
   ten**: of 200 calls 88 % were answered. Seven in a hundred are not noticed, and five more are written down so badly that neither the name nor the question is left.
 - "Hey Agronika" is heard better than the name alone: of the calls in the cab that the listener missed most had nothing before the name.
 - The end of the question is noticed within 2 seconds in 96 of 100 in the cab, and 2 are cut off. In the loud cab it is late in 19 of 100.

@@ -35,7 +35,7 @@ CALLS = {"hu": ["Hé, Agronika!", "Hej Agronika,", "Hé Agronika,", "Agronika!",
          "de": ["Hey Agronika,", "Hallo Agronika,", "He, Agronika!", "Agronika,", "Hey, Agronika!"], "pl": ["Hej Agronika,", "Hej, Agronika!", "Agronika,", "Hej Agronika!", "Halo, Agronika,"],
          "uk": ["Гей, Агроніка!", "Агроніка,", "Привіт, Агроніка,", "Гей Агроніка,", "Агроніка!"]}
 EACH = 100
-MIND = "mind3"          # the network that understands, as mind/teach.py left it: ui/mind.bin is made of it
+MIND = "mind4"          # the network that understands, as mind/teach.py left it: ui/mind.bin is made of it
 BEFORE = 2 * RATE       # what the page keeps from before it woke
 LATER = 12              # numbers of the listener after it woke that still count for how sure it is, as in ui/ask.js: 0.4 s
 

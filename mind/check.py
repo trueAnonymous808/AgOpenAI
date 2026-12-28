@@ -53,7 +53,22 @@ def further(lang, taught):
     return ["more: " + x for x in say + follows(d["follow"], 150)], set(new) | set(map(plain, d["unknown"]))
 
 
+def reasons(lang, taught):
+    """mind/why: sentences that ask why (mind/WHY.md)."""
+    d, say = read(TOP / "mind" / "why" / f"{lang}.json"), []
+    if len(d["asked"]) != 45 or set(d["asked"]) - set(IDS):
+        say.append(f"{len(d['asked'])} ids, unknown {sorted(set(d['asked']) - set(IDS))}")
+    say += [f"{i}: {len(all_)}" for i, all_ in d["asked"].items() if len(set(map(plain, all_))) != (6 if i in ("weaves", "slow-steer", "beside-line", "no-steer") else 3)]
+    new = [plain(a) for all_ in d["asked"].values() for a in all_] + [plain(a) for a in d["unknown"]]
+    if twice := [a for a, n in collections.Counter(new).items() if n > 1]:
+        say.append(f"{len(twice)} twice, such as {twice[0]}")
+    if old := [a for a in new if a in taught]:
+        say.append(f"{len(old)} are there already")
+    return ["why: " + x for x in say + ([f"{len(d['unknown'])} that nothing answers"] if len(d["unknown"]) != 20 else [])], set(new)
+
+
 def main(folder):
+    why = read(folder / "why.json") if (folder / "why.json").exists() else {}
     for lang in LANGS:
         say, taught = [], {plain(a) for e in read(KNOW / "lang" / f"{lang}.json").values() for a in e["ask"]}
         if (TOP / "mind" / "ways" / f"{lang}.json").exists():
@@ -67,6 +82,17 @@ def main(folder):
             taught |= new
         else:
             say.append("no further lessons yet")
+        if (TOP / "mind" / "why" / f"{lang}.json").exists():
+            wrong, new = reasons(lang, taught)
+            say += wrong
+            taught |= new
+        else:
+            say.append("no lessons that ask why yet")
+        if d := why.get(lang):
+            if len(d["asked"]) != 45 or len(d["unknown"]) != 10 or ({i for a in d["asked"].values() for i in a["also"]} | set(d["asked"])) - set(IDS):
+                say.append("the exam that asks why is not whole")
+            if same := [a["say"] for a in d["asked"].values() if plain(a["say"]) in taught]:
+                say.append(f"{len(same)} of the exam that asks why stand in the lessons")
         if (folder / f"{lang}.json").exists():
             d = read(folder / f"{lang}.json")
             if set(d["asked"]) != set(IDS) or len(d["unknown"]) != 14:

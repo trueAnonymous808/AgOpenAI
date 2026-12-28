@@ -29,14 +29,14 @@ def lessons(langs=LANGS, most=99, kept=False):
     for lang in langs:
         for i, e in read(KNOW / "lang" / f"{lang}.json").items():
             out += [] if kept else [(None, a, AT[i], lang) for a in e["ask"]]
-        for folder in ("ways", "more"):
+        for folder, one in (("ways", 5), ("more", 5), ("why", 2)):          # one: which of the sentences is kept back
             if not (path := TOP / "mind" / folder / f"{lang}.json").exists():
                 continue
             more = read(path)
             for k, (i, all_) in enumerate(more["asked"].items()):
-                out += [(None, a, AT[i], lang) for n, a in enumerate(all_[:most]) if (n == 5 and k % 10 == ord(lang[0]) % 10) == kept]
+                out += [(None, a, AT[i], lang) for n, a in enumerate(all_[:most]) if (n == one and k % 10 == ord(lang[0]) % 10) == kept]
             out += [(None, a, AT["unknown"], lang) for a in use(more["unknown"])]
-            out += [(title(lang, f["after"]), f["say"], AT[f["want"]], lang) for f in use(more["follow"], 3)]
+            out += [(title(lang, f["after"]), f["say"], AT[f["want"]], lang) for f in use(more.get("follow", []), 3)]
     return out
 
 

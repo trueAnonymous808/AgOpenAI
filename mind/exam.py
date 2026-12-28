@@ -2,12 +2,13 @@
 
 asked    the first answer is the right one (or one that the exam calls just as right)
 unknown  nothing in the helper answers it: it says so
-follow   a second question that leans on the first: another entry, more, or the same again"""
+follow   a second question that leans on the first: another entry, more, or the same again
+why      asks for the reason of a trouble (exam/why.json, written later: see WHY.md); why-not: so, too, but nothing answers it"""
 import collections
 import pathlib
 import sys
 
-from lessons import IDS, KNOW, LANGS, TOP, exam, lessons, title
+from lessons import IDS, KNOW, LANGS, TOP, exam, lessons, read, title
 
 plain = lambda s: "".join(c for c in s.casefold() if c.isalnum())
 
@@ -17,28 +18,29 @@ def rows():
     seen = collections.defaultdict(set)
     for _, say, _, lang in lessons():
         seen[lang].add(plain(say))
-    out = []
+    out, why = [], read(p) if (p := TOP / "mind" / "exam" / "why.json").exists() else {}
     for lang in LANGS:
         d = exam(lang)
         out += [("asked", lang, "", a["say"], {i, *a["also"]}) for i, a in d["asked"].items()]
         out += [("unknown", lang, "", s, {"unknown"}) for s in d["unknown"]]
         out += [("follow", lang, title(lang, f["after"]), f["say"], {f["want"]}) for f in d["follow"]]
+        if d := why.get(lang):
+            out += [("why", lang, "", a["say"], {i, *a["also"]}) for i, a in d["asked"].items()] + [("why-not", lang, "", s, {"unknown"}) for s in d["unknown"]]
     return [r for r in out if plain(r[3]) not in seen[r[1]]], out
 
 
 def show(all_, got):
     """got: for each row the ids in their order, the likeliest first."""
     by = collections.defaultdict(lambda: collections.defaultdict(list))
-    three = []
+    three = collections.defaultdict(list)
     for (kind, lang, _, _, right), order in zip(all_, got):
         by[kind][lang].append(order[0] in right)
-        if kind == "asked":
-            three.append(any(i in right for i in order[:3]))
+        three[kind].append(any(i in right for i in order[:3]))
     share = lambda v: 100 * sum(v) / len(v)
     for kind, langs in by.items():
         flat = [x for v in langs.values() for x in v]
         least = sorted((round(share(v)), lang) for lang, v in langs.items())
-        print(f"{kind:8} {share(flat):.1f} % of {len(flat)}" + (f", one of three {share(three):.1f} %" if kind == "asked" else ""), "| least", least[:8], f"| under 90: {sum(n < 90 for n, _ in least)}")
+        print(f"{kind:8} {share(flat):.1f} % of {len(flat)}" + (f", one of three {share(three[kind]):.1f} %" if kind in ("asked", "why") else ""), "| least", least[:8], f"| under 90: {sum(n < 90 for n, _ in least)}")
 
 
 if __name__ == "__main__":
