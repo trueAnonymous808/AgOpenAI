@@ -162,15 +162,13 @@ When it does not answer in 15 seconds, is used up or is out of reach: the best r
 
 ### Voice
 
-Piper (GPL-3.0-or-later) as a program of its own, started for one answer and ended after it. A voice is 63 to 77 MB: fetched once, only when the
-farmer switches on reading aloud, from the releases of this repository, with its licence card and a checked SHA-256. Only voices whose
-licence allows free passing on. As read on 27 December: none for Croatian; not allowed or unclear for Serbian,
-Turkish, Danish, Russian and Chinese; Ukrainian and European Portuguese not checked. There the answer is text only, until a free voice is found.
+Made by the machine itself, by a process that is started for an answer and ended after it. One voice speaks 27 languages (145 MB), six languages have one of their own (21 to 77 MB).
+They are fetched once, when the farmer wants it, from Hugging Face, in a version that is fixed and with a checked SHA-256, and their licences are shown. Which, why and how well: [PLAN-VOICE.md](PLAN-VOICE.md).
 
 ### Never in the way of the guidance
 
 The service runs with the lowest processor share (`CPUWeight=10`, guidance has 400; `Nice=19`), 120 MB of memory at most, the voice
-500 MB at most and with one thread. Below 700 MB of free memory it does not read aloud; on a machine with 2 GB that
+260 MB at most and with two threads. With less than 450 MB free it does not read aloud; on a machine with 2 GB that
 may be always, and the answer is then text. It is ended first when memory is short. If it dies, only the panel
 says so. AgOpenOS's own test on a weak machine must pass with questions being asked, and again
 with 4 GB, the least the guide asks for, with an answer being read aloud: the steering must not wait.
@@ -212,7 +210,7 @@ machine for strong tablets.
 
 ## What AgOpenOS has to change
 
-- Take the release of this repository into the image: service, knowledge, panel, Piper.
+- Take the release of this repository into the image: service, knowledge, panel, and the two packages for the voice.
 - `server.py`: pass `/api/ask` on, with room for the recording (today a request may have 64 KB).
 - The strip gets the **?** button; the page tells the service the state.
 - Chromium's rules: the microphone only for `http://localhost:5180`. Today it is blocked everywhere.

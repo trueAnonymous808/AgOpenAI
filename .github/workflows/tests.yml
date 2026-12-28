@@ -3,6 +3,21 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
+  # Reading aloud calls two libraries of Debian directly: here they are the ones that AgOpenOS has, and a voice is fetched and says something with them.
+  voice:
+    runs-on: ubuntu-latest
+    container: debian:trixie-slim
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: apt-get update -qq && apt-get install -qq -y --no-install-recommends python3 ca-certificates libonnxruntime1.21 libespeak-ng1
+      - run: python3 -m unittest tests.test_voice -v
+      - run: |
+          python3 trial/voices.py get voices hu no
+          python3 trial/voices.py say voices hu "A fordulóhoz határ és kiválasztott vonal kell. Utána a térkép jobb szélén kapcsold be ezt: Automata forduló."
+          python3 trial/voices.py say voices no "Svingen trenger en grense og en valgt linje."
+        env:
+          PYTHONIOENCODING: utf-8
   tests:
     runs-on: ubuntu-latest
     timeout-minutes: 10

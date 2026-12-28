@@ -1,5 +1,5 @@
 """Answers from the machine itself: no internet, no model. The page asks, this looks up. What is spoken becomes text on the
-machine (local.py), or, where it can not and the driver agrees, on the internet (cloud.py)."""
+machine (local.py), or, where it can not and the driver agrees, on the internet (cloud.py). An answer is read aloud by the machine (aloud.py)."""
 import base64
 import math
 import os
@@ -7,7 +7,7 @@ import secrets
 import threading
 import time
 
-from . import cloud, findings, local, name, rules, search, steer, texts
+from . import aloud, cloud, findings, local, name, rules, search, steer, texts
 
 PAGES = {"program", "ready", "wifi", "mobile", "wired", "screen", "region", "fields", "worklog", "usb", "together", "update", "service", "test", "power"}
 TOPICS = ("steering", "gps", "work", "fields", "vehicle", "networks", "machine", "help")
@@ -28,7 +28,8 @@ class Refused(Exception):
 class Helper:
     """knowledge: this repository's folder; os_ui: AgOpenOS's pages; app_i18n: the guidance program's languages;
     speech: a file {"program": ..., "model": ..., "address": "https://..."} of what turns speech into text on the machine and on the
-    internet. Either may be missing; without both nothing can be spoken."""
+    internet. Either may be missing; without both nothing can be spoken. "voices" in it is the folder of what reads aloud, a folder for each voice
+    of knowledge/voices.json; "runtime", "espeak" and "data" say where its libraries lie when that is not where Debian has them (voice.py)."""
 
     def __init__(self, knowledge, os_ui, app_i18n, speech=None):
         self.folder, self.os_ui, self.app_i18n = knowledge, os_ui, app_i18n
@@ -37,6 +38,7 @@ class Helper:
         self.kept, self.thinks = {}, None
         self.spoken = texts.read(os.path.join(knowledge, "speech.json"))       # heard well enough in the trial
         self.speech, self.day = speech, (None, "")
+        self.voices, self.reader = texts.read(os.path.join(knowledge, "voices.json")), aloud.Reader()
         self.lock, self.hearing = threading.Lock(), threading.Lock()
 
     def _way(self, lang):
@@ -49,7 +51,8 @@ class Helper:
         if not isinstance(lang, str):
             return None, None
         # The machine itself first: then nothing leaves it, and it needs no internet.
-        if lang in self.spoken["here"] and local.ready(*here):
+        # What the voice holds is given back before anything is heard.
+        if lang in self.spoken["here"] and local.ready(*here, self.reader.holds()):
             return "here", here
         if lang in self.spoken["far"] and cloud.usable(address):
             return "far", address
@@ -59,12 +62,38 @@ class Helper:
         """The machine could hear this language, but has too little memory free for it now."""
         try:
             with_ = texts.read(self.speech) if self.speech else {}
-            return lang in self.spoken["here"] and local.short(with_.get("program"), with_.get("model"))
+            return lang in self.spoken["here"] and local.short(with_.get("program"), with_.get("model"), self.reader.holds())
         except (OSError, ValueError, AttributeError):
             return False
 
+    def _voice(self, lang):
+        """What reads this language aloud, for voice.py; None when the driver has not fetched it, or there is too little memory now."""
+        try:
+            with_ = texts.read(self.speech) if self.speech else {}
+            voice = self.voices["languages"][lang]
+            folder = os.path.join(with_["voices"], voice["voice"])
+            if not aloud.there(folder, self.voices["voices"][voice["voice"]]["files"]):
+                return None
+        except (OSError, ValueError, TypeError, KeyError):
+            return None
+        how = {"folder": folder, "say": voice["say"], "who": voice["who"]} | {k: with_[k] for k in ("runtime", "espeak", "data") if k in with_}
+        return how if self.reader.has(how) or local.free(aloud.SPARE) else None
+
+    def _say(self, req):
+        """One sentence of a text as a WAV, and how many come after it."""
+        text, at, how = req.get("text"), req.get("at"), self._voice(req.get("lang"))
+        if not how or not isinstance(text, str) or type(at) is not int:
+            raise Refused("unknown")
+        pieces = aloud.sentences(text[:aloud.LONGEST])
+        if not 0 <= at < len(pieces):
+            return {"left": 0}
+        if self.hearing.locked():
+            raise cloud.Away("failed")      # the page asks once more when it knows what was said
+        return {"sound": base64.b64encode(self.reader.say(how, pieces[at])).decode(), "left": len(pieces) - at - 1}
+
     def _hear(self, req):
         lang, sound = req.get("lang"), req.get("sound")
+        self.reader.stop()              # who asks wants to hear no more of the last answer, and there is not memory for both
         way, to = self._way(lang)
         # What a listener that may be mistaken has picked up in the cab never goes out.
         if not way or req.get("called") and way != "here":
@@ -134,7 +163,12 @@ class Helper:
         return {}
 
     def ask(self, req):
-        """One request of the page, one answer. {"do": "open" | "find" | "hear" | "answer", "lang": ..., "state": {...}, "text" | "sound" | "id": ...}"""
+        """One request of the page, one answer. {"do": "open" | "find" | "hear" | "answer" | "say", "lang": ..., "state": {...}, "text" | "sound" | "id": ...}"""
+        if req.get("do") == "say":
+            try:
+                return self._say(req)
+            except cloud.Away as e:
+                return {"sorry": str(e)}
         if req.get("do") != "hear":
             with self.lock:
                 return self._answered(req)
@@ -156,6 +190,8 @@ class Helper:
             return {"sorry": "nothing"}
         if rest and (req.get("called") or name.place(heard)[0] <= 1):
             heard = rest[0].upper() + rest[1:]
+        if not need and (how := self._voice(req.get("lang"))):
+            self.reader.wake(how)       # its voice is ready when the answer is
         with self.lock:
             return ({"called": True, "need": need} if req.get("called") else {}) | {"heard": heard[:LONGEST]} | self._answered(req | {"do": "find", "text": heard})
 
@@ -167,7 +203,7 @@ class Helper:
             for e in k["shown"].values():
                 topics[e["topic"]].append(self._title(e))
             speak = self._way(req.get("lang"))[0]
-            return {"panel": k["panel"], "speak": speak} | ({} if speak or not self._short(req.get("lang")) else {"deaf": "memory"}) | {"now": [self._title(k["shown"][i]) for i in self.now(state) if i in k["shown"]][:3],
+            return {"panel": k["panel"], "speak": speak, "aloud": bool(self._voice(req.get("lang")))} | ({} if speak or not self._short(req.get("lang")) else {"deaf": "memory"}) | {"now": [self._title(k["shown"][i]) for i in self.now(state) if i in k["shown"]][:3],
                     "topics": [{"topic": t, "all": all_} for t, all_ in topics.items() if all_]}
         if do == "answer":
             if not isinstance(req.get("id"), str) or req["id"] not in k["shown"]:

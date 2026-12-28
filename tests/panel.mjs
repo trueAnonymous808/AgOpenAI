@@ -13,7 +13,7 @@ import assert from 'node:assert/strict';
 import { execFile, spawn } from 'node:child_process';
 import { existsSync, globSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import http from 'node:http';
-import { constants, setPriority, tmpdir } from 'node:os';
+import { availableParallelism, constants, setPriority, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
@@ -100,18 +100,19 @@ const hears = (...says) => folder => {
 const HU = JSON.parse(readFileSync(join(TOP, 'knowledge/panel/hu.json'), 'utf-8'));
 
 /* One browser with one recording, one demo, one cloud. */
-async function stage({ sound, model, here = {} }, act) {
+async function stage({ sound, model, here = {}, voices = false }, act) {
   const folder = mkdtempSync(join(tmpdir(), 'aoa-')), mic = join(folder, 'mic.wav'), where = join(folder, 'speech.json');
   writeFileSync(mic, sound);
   const far = await serve(model);
-  writeFileSync(where, JSON.stringify({ address: `http://127.0.0.1:${far.port}`, ...(typeof here === 'function' ? here(folder) : here) }));
-  const demo = spawn(PYTHON, ['-X', 'utf8', join(TOP, 'demo/demo.py'), '0', where], { stdio: ['ignore', 'pipe', 'inherit'] });
+  if (voices) for (const v of ['supertonic-3', 'ur_PK-aegis_female-medium']) mkdirSync(join(folder, v));
+  writeFileSync(where, JSON.stringify({ address: `http://127.0.0.1:${far.port}`, ...(typeof here === 'function' ? here(folder) : here), ...(voices ? { voices: folder } : {}) }));
+  const demo = spawn(PYTHON, ['-X', 'utf8', join(TOP, voices ? 'tests/aloud_demo.py' : 'demo/demo.py'), '0', where], { stdio: ['ignore', 'pipe', 'inherit'] });
   let chrome;
   try {
     const url = await new Promise((yes, no) => { let all = ''; demo.stdout.on('data', d => { all += d; const m = /http:\/\/localhost:(\d+)/.exec(all); if (m) yes(`http://127.0.0.1:${m[1]}/`); }); demo.on('exit', () => no(Error('no demo'))); demo.on('error', no); });
     chrome = await browser(join(folder, 'profile'), mic);
     // What the driver agreed to earlier (kept) is there before the page starts.
-    await act({ far, where, open: (lang, kept) => chrome.page(url + '?lang=' + lang, kept), chrome, got: n => { try { return readFileSync(join(folder, `got${n}.wav`)); } catch { return null; } } });
+    await act({ far, where, open: (lang, kept) => chrome.page(url + '?lang=' + lang, kept), chrome, said: () => { try { return readFileSync(join(folder, 'supertonic-3/said'), 'utf-8').trim().split('\n'); } catch { return []; } }, got: n => { try { return readFileSync(join(folder, `got${n}.wav`)); } catch { return null; } } });
   } catch (e) { e.stack += '\n   ' + await chrome?.state(); throw e; } finally {
     await chrome?.end(); demo.kill(); await far.end().catch(() => {});
     // The browser may hold its files a little longer. That is no fault of the page, and must not hide one.
@@ -135,7 +136,75 @@ const WATCH = `() => { window.streams = []; const add = AudioWorklet.prototype.a
   navigator.mediaDevices.getUserMedia = async c => { await window.late; if (window.forbidden) throw new DOMException('no', 'NotAllowedError'); const s = await real(c); streams.push(s); return s; }; }`;
 const closed = p => p.js(`() => streams.every(s => s.getTracks().every(t => t.readyState === 'ended'))`);
 
+// What the page plays: how long each piece is, how loud it was told to be, and whether the last sound was ended.
+const PLAYS = `() => { window.plays = []; window.loud = []; window.outs = []; const start = AudioBufferSourceNode.prototype.start, gain = AudioParam.prototype.setTargetAtTime, close = AudioContext.prototype.close;
+  AudioBufferSourceNode.prototype.start = function (at) { plays.push([at, this.buffer.duration]); outs.push(this.context); return start.call(this, at); };
+  AudioParam.prototype.setTargetAtTime = function (v, ...a) { loud.push(v); return gain.call(this, v, ...a); }; }`;
+const reads = p => p.js(`() => !!document.querySelector('.aoa-say.on')`), plays = p => p.js('() => plays.length'), ended = p => p.js(`() => outs.at(-1).state === 'closed'`);
+
 const CASES = {
+  async 'read aloud: the button in every language'() {
+    await stage({ sound: NOTHING, model: async () => ({ text: '' }), voices: true }, async ({ open }) => {
+      const p = await open('en');
+      for (const lang of await p.js('() => Object.keys(LANGS)')) {
+        await p.js(`l => { if (!document.querySelector('#aoa-panel').hidden) document.querySelector('#st-ask').click(); lang = l; draw(); document.querySelector('#st-ask').click(); }`, lang);
+        await until('list ' + lang, () => p.js(`() => document.querySelector('.aoa-body .aoa-q') && document.querySelector('.aoa-body h2')`));
+        await p.click('.aoa-body .aoa-q');
+        await p.at('.aoa-main');
+        const say = await p.js(`() => { const b = document.querySelector('.aoa-say'), a = document.querySelector('.aoa-a').getBoundingClientRect(), r = b?.getBoundingClientRect(); return b && [b.innerText, r.left >= a.left && r.right <= a.right, b.scrollWidth <= b.clientWidth + 1]; }`);
+        const known = ['no', 'gu', 'ta', 'vi', 'zh-Hans'].includes(lang) ? null : [JSON.parse(readFileSync(join(TOP, `knowledge/panel/${lang}.json`), 'utf-8')).read, true, true];
+        assert.deepEqual(say, known, lang);
+        if (['fr', 'bg', 'ur'].includes(lang)) { await p.click('.aoa-say'); await until('on', () => p.js(`() => !!document.querySelector('.aoa-say.on')`)); await p.picture('reads-' + lang); }
+      }
+    });
+  },
+  async 'read aloud: a spoken question by itself, a typed one at a touch, and a touch ends it'() {
+    await stage({ sound: QUESTION, model: async () => assert.fail('it went out'), here: hears('Miért nem kormányoz a traktor?'), voices: true }, async ({ open, said }) => {
+      const p = await open('hu');
+      await p.js(PLAYS);
+      await p.js(`() => { m.line = false; }`);
+      await p.click('#st-ask');
+      await p.js(`() => { document.querySelector('.aoa-ask input').value = 'Miért nem kormányoz a traktor?'; }`);
+      await p.click('.aoa-ask button');
+      await p.at('.aoa-say'); await sleep(700);
+      assert.deepEqual([said(), await plays(p), await reads(p)], [[], 0, false]);          // typed: not a sound
+      assert.equal(await p.js(`() => document.querySelector('.aoa-say').innerText`), HU.read);
+      await p.click('.aoa-say');
+      await until('it reads', () => plays(p)); assert.ok(await reads(p));
+      const text = await p.js(`() => [...document.querySelectorAll('.aoa-a > p')].map(e => e.innerText).join(' ')`);
+      await until('the second sentence', async () => await plays(p) > 1);
+      const words = s => s.replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+      assert.ok(words(text).startsWith(words(said().slice(0, 2).join(' '))), `${text}\n${said()}`);
+      const [[a, long], [b]] = await p.js('() => plays');
+      assert.ok(b >= a + long, 'one after the other');
+      await p.picture('reads-hu');
+      await p.click('.aoa-say');                                   // a touch, and it is quiet
+      assert.equal(await reads(p), false); await until('quiet', () => ended(p));
+      const before = await plays(p); await sleep(1500); assert.equal(await plays(p), before);
+      await p.click(MIC);                                          // asked aloud: answered aloud, without a touch
+      await until('it reads by itself', async () => await reads(p) && await plays(p) > before);
+      await p.click(MIC);                                          // the next question: it listens and is quiet
+      await until('listening', () => listens(p));
+      assert.equal(await reads(p), false); await until('quiet for the question', () => ended(p));
+      await until('the next answer', () => reads(p));
+      await p.click('#st-ask');                                    // the panel closes
+      await until('quiet with the panel closed', () => ended(p));
+      const q = await open('ta');                                  // no voice for it: no button
+      await q.click('#st-ask'); await q.click('.aoa-body .aoa-q');
+      await q.at('.aoa-main'); assert.equal(await q.js(`() => document.querySelector('.aoa-say')`), null);
+    });
+  },
+  async 'read aloud: nothing found, and somebody who only seems to call'() {
+    await stage({ sound: wav([...still(3), ...both, ...still(6), ...both, ...still(20)]), model: async () => assert.fail('it went out'), here: hears('Hej Agronika, árvíztűrő?', 'A gróf mondta, hogy esni fog.'), voices: true }, async ({ open, said, got }) => {
+      const p = await open('hu', { 'aoa-name': 'yes' });
+      await p.js(PLAYS);
+      await until('called and answered aloud', () => plays(p), 30000);
+      assert.ok(said()[0].length > 5 && HU.none.startsWith(said()[0]), said()[0]);
+      await until('softer while the machine looks', () => p.js('() => loud[0] < 0.5'), 30000);
+      await until('looked', () => got(1));
+      await until('and as loud as before', () => p.js('() => loud[1] === 1'));
+    });
+  },
   async 'consent, one touch, answer, and no more'() {
     await stage({ sound: QUESTION, model: async () => ({ text: 'Miért nem kormányoz a traktor?' }) }, async ({ far, open }) => {
       const p = await open('hu');
@@ -513,8 +582,9 @@ async function sent(langs) {
   });
 }
 
-/* Does the helper disturb the steering? The guidance program's own steering code (steer/RIG.md) keeps to the clock, a hundred rounds a second: first alone, then beside the page with nobody
-   asking, then while the helper is asked without a pause, with the listener on, and the recogniser writes something down every ten seconds. As on the terminal the steering goes before the
+/* Does the helper disturb the steering? The guidance program's own steering code (steer/RIG.md) keeps to the clock, two hundred rounds a second: first alone, then beside the page with nobody
+   asking, then while the helper is asked without a pause, with the listener on, and the recogniser writes something down every ten seconds, and at last while an answer is read aloud without
+   a pause (the voices in trial/work/voices-aloud, trial/voices.py; AOA_RUNTIME, AOA_ESPEAK and AOA_DATA as in tests/test_voice.py). As on the terminal the steering goes before the
    others when the processor is busy (CPUWeight there), and the recogniser behind them (Nice). Told: how late the rounds began, and how long an answer took.
    On few cores (Windows):  start /affinity 3 /wait node tests/panel.mjs --steering <rig> [seconds]   */
 async function steering(rig, seconds = 60) {
@@ -538,10 +608,26 @@ async function steering(rig, seconds = 60) {
     const hearing = (async () => { while (on) { const s = Date.now(); await at(run(program, ['-np', '-ng', '-t', '2', '-m', model, join(folder, 'asked.wav')]), BEHIND); heard.push(Date.now() - s); await sleep(Math.max(0, 10000 - (Date.now() - s))); } })();
     say('asked without a pause       ', await drives('helped'));
     on = false; await Promise.all([asks, hearing]);
+    await reading(async () => say('reading aloud without pause ', await drives('read')), BEHIND);
     const of = (all, share) => Math.round(all.sort((a, b) => a - b)[Math.min(all.length - 1, Math.floor(share * all.length))]);
     console.log(`${took.length} answers: half within ${of(took, 0.5)} ms, 95 % within ${of(took, 0.95)}, all within ${of(took, 1)}; ${heard.length} times written down what was said: half within ${of(heard, 0.5)} ms, all within ${of(heard, 1)}`);
   });
   rmSync(folder, { recursive: true, force: true });
+}
+
+/* The voice's own process, as the service starts it. Told: how long it took for the length of what it said. */
+async function reading(act, much) {
+  const E = process.env, about = { folder: join(WORK, 'voices-aloud/supertonic-3'), say: 'hu', who: 0, threads: 2, ...(E.AOA_RUNTIME ? { runtime: E.AOA_RUNTIME, espeak: E.AOA_ESPEAK, data: E.AOA_DATA } : {}) };
+  const p = spawn(PYTHON, ['-m', 'aoa.voice', JSON.stringify(about)], { cwd: join(TOP, 'service'), stdio: ['pipe', 'pipe', 'inherit'] }); setPriority(p.pid, much);
+  const lines = ['A fordulóhoz határ és kiválasztott vonal kell.', 'Utána a térkép jobb szélén kapcsold be ezt: Automata forduló, bekapcsolt kormányzás mellett.'];
+  let on = true, got = Buffer.alloc(0), n = 0, took = 0, long = 0, start = 0;
+  const next = () => { start = Date.now(); if (on) p.stdin.write(lines[n++ % 2] + '\n'); };
+  p.stdout.on('data', d => { got = Buffer.concat([got, d]); if (got.length < 4 || got.length < 4 + got.readUInt32LE(0)) return;
+    if (n > 1) { took += Date.now() - start; long += (got.readUInt32LE(0) - 44) / 44.1; } got = Buffer.alloc(0); next(); });
+  next();
+  await act(); on = false; p.kill();
+  assert.ok(n > 5, 'it read nothing');
+  console.log(`${n} sentences read, each in ${(took / long).toFixed(2)} of the time that it lasts`);
 }
 
 const [, , how, ...rest] = process.argv;
@@ -549,6 +635,9 @@ if (['--whisper', '--tablet'].includes(how)) for (const lang of rest) await whis
 else if (how === '--sent') await sent(rest);
 else if (how === '--steering') await steering(...rest);
 else {
-  const results = await Promise.all(Object.entries(CASES).filter(([name]) => !how || name.includes(how)).map(async ([name, act]) => { try { await act(); console.log('ok   ' + name); return true; } catch (e) { console.log(`FAIL ${name}\n${e.stack}`); return false; } }));
+  // Each case has a browser of its own. Too many at once, and the computer is so slow that a case misses what it waits for.
+  const todo = Object.entries(CASES).filter(([name]) => !how || name.includes(how)), results = [];
+  const one = async ([name, act]) => { try { await act(); console.log('ok   ' + name); return true; } catch (e) { console.log(`FAIL ${name}\n${e.stack}`); return false; } };
+  await Promise.all(Array.from({ length: Math.max(3, Math.floor(availableParallelism() / 3)) }, async () => { while (todo.length) results.push(await one(todo.shift())); }));
   if (!results.length || results.includes(false)) process.exitCode = 1;
 }

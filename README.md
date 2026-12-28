@@ -3,7 +3,7 @@
 A helper for the farmer on the terminal of [AgOpenOS](https://github.com/trueAnonymous808/AgOpenOS): touch a ready question or type your own,
 in your own language. It explains and shows. It never steers or switches anything, and changes a setting of the steering only when you touch the button for it.
 
-**It is in AgOpenOS since [26.12.27.1](https://github.com/trueAnonymous808/AgOpenOS/releases/tag/v26.12.27.1), behind the "?" at the left.** It works without internet. What was made since then (free questions, asking aloud, its name, what is wrong with the steering) is written, but not in AgOpenOS yet: [DESIGN.md](docs/DESIGN.md).
+**It is in AgOpenOS since [26.12.27.1](https://github.com/trueAnonymous808/AgOpenOS/releases/tag/v26.12.27.1), behind the "?" at the left.** It works without internet. What was made since then (free questions, asking aloud, being answered aloud, its name, what is wrong with the steering) is written, but not in AgOpenOS yet: [DESIGN.md](docs/DESIGN.md).
 
 | Part | State |
 |---|---|
@@ -16,7 +16,8 @@ in your own language. It explains and shows. It never steers or switches anythin
 | What the tractor check and the self-tuning found | Written, in no release: three questions tell it in the driver's language, and a silent dot on the "?" shows that there is something new. It sets nothing. Tested with made-up findings only |
 | Asking by voice | Written, in no release: touch a button and speak. On the machine itself, without internet, in 5 languages; with the internet 2 more, and weak machines. Tried on a laptop with made voices only; a tablet, a real microphone, a real cab and Cloudflare are untried: [TRIAL.md](docs/TRIAL.md), [AGOPENOS.md](docs/AGOPENOS.md) |
 | The "?" and its panel | Work in the browser with a made-up machine, and in AgOpenOS |
-| Free answers from the internet, reading aloud | Not begun |
+| Reading aloud | Written, in no release: a spoken question is answered aloud, any other at a touch, in all 33 languages, on the machine alone. A recogniser understands the made voices about as well as people. Not heard in a cab, nor by native speakers: [PLAN-VOICE.md](docs/PLAN-VOICE.md) |
+| Free answers from the internet | Not begun |
 | Built into AgOpenOS | Released in 26.12.27.1. In a virtual machine every check of it passes; not yet tried on a real terminal. How it is done: [AGOPENOS.md](docs/AGOPENOS.md) |
 
 No native speaker has checked the texts. Nothing has been tried in a real cab.
@@ -25,6 +26,9 @@ No native speaker has checked the texts. Nothing has been tried in a real cab.
 
 `python demo/demo.py` and http://localhost:5190/?lang=hu in a browser: a made-up machine to set by hand, and the "?" at the left. It is reached from this computer only.
 AgOpenOS and AgOpenWeb must be beside this folder: the names of the buttons come from them.
+
+For the voices: `python trial/voices.py get voices hu`, and a file `speech.json` with `{"voices": "voices"}`; then `python demo/demo.py 5190 speech.json`. It needs ONNX Runtime and eSpeak NG,
+on Debian the packages `libonnxruntime1.21` and `libespeak-ng1`; elsewhere `"runtime"`, `"espeak"` and `"data"` in the same file say where the two libraries and eSpeak NG's data are.
 
 ## Texts
 

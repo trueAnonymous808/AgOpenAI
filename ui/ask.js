@@ -45,8 +45,11 @@ const AgOpenAI = (() => {
   const drawn = d => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS(s.namespaceURI, 'path');
     s.setAttribute('viewBox', '0 0 24 24'); p.setAttribute('d', d); s.append(p); return s; };
   const LENS = 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 21 21';
+  const SOUND = 'M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11', QUIET = 'M7 7h10v10H7z';
   const MIC = 'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4M9 21h6';
   const RATE = 16000, LONGEST = 15 * RATE, DONE = 28, PATIENT = 190, SPOKE = 5, LATER = 12;     // numbers of 32 ms: silent after the question, silent before it, a word; how sure it is of the name still grows
+  const CLEAR = 0;                               // so sure it has to be of the name while it reads aloud: its own voice is in the microphone, too (docs/PLAN-VOICE.md)
+  const PAUSE = 0.25, SOFT = 0.15;                // s between two sentences; how loud it reads on while it is not sure whether it was called
   const PATIENCE = 4000, KEEP = 600000;           // ms for working out what is meant; how long that stays ready with the panel closed
   const KIND = 'audio/webm;codecs=opus', HERE = document.currentScript?.src || location.href;       // listen.js and agronika.json lie beside this file
   // What the driver has agreed to: 'speech', the internet may hear the question; 'name', the microphone may stay open for the name.
@@ -63,6 +66,7 @@ const AgOpenAI = (() => {
     sign.classList.add('aoa-ear');
     let talk = null, asking = null;              // the question that is being spoken; the call by name that the machine is looking at
     let ears = null, earsIn = null, short = null;      // who hears it: 'here' the machine itself, 'far' the internet; in which language; why nobody does now
+    let aloud = false, reading = null;           // the machine has a voice for this language; what is being read aloud
     const panel = h('section', { id: 'aoa-panel', hidden: '' }, h('div.aoa-head', null, title, close), mic, calls, quiet, row, body);
     const note = h('div', { id: 'aoa-note', hidden: '', role: 'status' }), keys = h('div', { id: 'aoa-keys', hidden: '', dir: 'ltr' });
     box.append(panel, note); document.body.append(keys);
@@ -81,6 +85,7 @@ const AgOpenAI = (() => {
     }
     async function get(request, show) {
       const mine = ++turn;
+      silent();
       let answer = null;
       try { answer = await call({ ...request, ...(['find', 'answer'].includes(request.do) ? sums() : {}), lang: lang(), state: state() || {} }); if (!answer || answer.error) throw answer; }
       catch { if (mine === turn) body.replaceChildren(h('p', null, text.failed || 'The helper does not answer now.'), first ? back() : ''); return; }
@@ -112,7 +117,48 @@ const AgOpenAI = (() => {
       const mine = ++turn, sure = await means(say);
       if (mine === turn) get({ do: 'find', text: say, ...(sure ? { sure } : {}), ...(last ? { after: last.id, shown: last.shown } : {}) }, show);
     }
-    const tell = (code, ...more) => { turn++; body.replaceChildren(h('p', { role: 'status' }, text[code]), ...more, back()); body.scrollTop = 0; };
+    /* Reading aloud. A question that was spoken is answered aloud, any other when the button at the answer is touched. Another touch ends it, and so do the next question
+       and closing the panel. Nothing else ever makes a sound. The service says one sentence after the other, so the first one is heard while the next is being made. */
+    async function read(said) {
+      silent();
+      if (!aloud || !said) return;
+      const mine = reading = { on: null };
+      sayer();
+      try {
+        const out = mine.on = new AudioContext(), loud = mine.loud = out.createGain(), even = out.createDynamicsCompressor();
+        loud.connect(even).connect(out.destination);
+        // A browser that lets no page make a sound before it was touched does not say so: it only never begins.
+        await Promise.race([out.resume(), new Promise((_, no) => setTimeout(no, 1500))]);
+        let next = 0, ended = null;
+        for (let at = 0, left = 1; left > 0; at++) {
+          const a = await call({ do: 'say', text: said, at, lang: lang() });
+          if (reading !== mine) return;
+          if (!a?.sound && asking) {             // somebody may have called: the machine listens to that first, and reads on when it was nothing
+            while (asking) await new Promise(r => setTimeout(r, 100));
+            if (reading !== mine) return;
+            at--; continue;
+          }
+          if (!a?.sound) break;
+          const part = out.createBufferSource();
+          part.buffer = await out.decodeAudioData(Uint8Array.from(atob(a.sound), c => c.charCodeAt(0)).buffer);
+          if (reading !== mine) return;
+          part.connect(loud); ended = new Promise(done => { part.onended = done; });
+          next = Math.max(next, out.currentTime + 0.05);
+          part.start(next);
+          next += part.buffer.duration + PAUSE;
+          left = a.left;
+        }
+        await ended;
+      } catch { /* the answer stands there to be read */ }
+      if (reading === mine) silent();
+    }
+    function silent() { reading?.on?.close().catch(() => {}); reading = null; sayer(); }
+    const softly = yes => reading?.loud?.gain.setTargetAtTime(yes ? SOFT : 1, reading.on.currentTime, 0.03);
+    function sayer() { const b = body.querySelector('.aoa-say'); if (b) { b.classList.toggle('on', !!reading); b.firstChild.replaceWith(drawn(reading ? QUIET : SOUND)); } }
+    // What there is to be read of an answer, a line for each piece.
+    const spelt = a => [...(a.lead?.length ? [a.lead.map(p => p[0]).join(''), ...a.list.map(l => l[1])] : []), ...(a.set ? [a.set.say, ...a.set.all.map(([, name, , is]) => `${name}: ${is}`)] : []), a.parts.map(p => p[0]).join('')].filter(Boolean).join('\n');
+    const offered = a => [a.hits.length ? text.meant : text.none, ...(a.hits.length ? a.hits : []).map(q => q.ask)].join('\n');
+    const tell = (code, ...more) => { turn++; silent(); body.replaceChildren(h('p', { role: 'status' }, text[code]), ...more, back()); body.scrollTop = 0; };
 
     /* Speaking. One touch, or the helper's name, starts it; silence ends it, or another touch. The microphone is open only that long. For the name it is open
        all the time, but only after the driver has said yes, and only where the machine hears by itself: then nothing that is said goes anywhere.
@@ -167,8 +213,9 @@ const AgOpenAI = (() => {
       choice('name-why', () => { allow(true, 'name'); start(); look(); }, start);
     }
     async function press() {
+      if (talk?.faint) { talk = null; record(false); }
       if (talk) return release(true);
-      input.blur();
+      silent(); input.blur();
       if (ears === 'far' && may() !== true) return choice('consent', () => { allow(true); start(); press(); }, () => { allow(false); start(); });
       const mine = talk = { parts: [], count: 0, still: 0, spoke: 0 };
       turn++;                                    // an answer on its way is not wanted any more
@@ -184,16 +231,20 @@ const AgOpenAI = (() => {
         if (talk) return;
         // Not while the button is out of sight: then the screen is locked, or shows something else.
         if (asking || !waits() || !inSight()) return record(false);
-        talk = { name: true, sure: m.heard, parts: [m.sound], count: m.sound.length, still: 0, spoke: SPOKE };
-        button.classList.add('aoa-hears'); light(true);
+        talk = { name: true, sure: m.heard, parts: [m.sound], count: m.sound.length, still: 0, spoke: SPOKE, faint: !!reading };
+        if (!talk.faint) called();
       } else if (talk) {
-        if (!talk.parts.length) light(true);
+        if (!talk.parts.length && !talk.faint) light(true);
         talk.parts.push(m.sound); talk.count += m.sound.length;
         if (talk.name && talk.parts.length <= LATER) talk.sure = Math.max(talk.sure, m.sure);
+        if (talk.faint) {
+          if (talk.sure > CLEAR) called(); else if (talk.parts.length > LATER) { talk = null; return record(false); }
+        }
         if (m.voice > 0) { talk.still = 0; talk.spoke++; } else talk.still++;
         if (talk.count >= LONGEST || talk.still >= (talk.spoke >= SPOKE ? DONE : PATIENT)) release(true);
       } else asking?.more.push(m);
     }
+    function called() { talk.faint = false; button.classList.add('aoa-hears'); light(true); softly(true); }
     function release(wanted) {
       const mine = talk;
       if (!mine) return;
@@ -225,7 +276,8 @@ const AgOpenAI = (() => {
       try { a = await call({ do: 'hear', called: true, sure: mine.sure, sound: await coded(wav(mine.parts)), lang: lang(), state: state() || {} }); if (a?.need && !await known(a)) a = null; } catch { a = null; /* not sure, so nothing */ }
       asking = null;
       if (talk) return;                          // the button was touched in between
-      if (!a?.called || !waits() || !inSight()) { record(false); return rest(); }
+      if (!a?.called || !waits() || !inSight()) { softly(false); record(false); return rest(); }
+      silent();
       if (a.heard) { record(false); rest(); return panel.hidden ? open(() => heard(a)) : (turn++, heard(a)); }
       talk = { parts: [], count: 0, still: 0, spoke: 0 };        // the name alone: now the question
       if (panel.hidden) open(); else { start(); light(true); }
@@ -243,9 +295,9 @@ const AgOpenAI = (() => {
     }
     function heard(a) {
       // Without the internet the ready questions are still there.
-      if (a.sorry) return tell(text[a.sorry] ? a.sorry : 'failed', ...(['offline', 'used-up'].includes(a.sorry) ? first.now.map(question) : []));
+      if (a.sorry) { const code = text[a.sorry] ? a.sorry : 'failed'; tell(code, ...(['offline', 'used-up'].includes(a.sorry) ? first.now.map(question) : [])); return read(text[code]); }
       input.value = a.heard;                     // to put right what was heard wrong
-      const mine = turn, put = b => { found(b); body.prepend(h('p.aoa-heard', { dir: 'auto' }, a.heard)); };
+      const mine = turn, put = b => { found(b); body.prepend(h('p.aoa-heard', { dir: 'auto' }, a.heard)); read(b.answer ? spelt(b.answer) : offered(b)); };
       if (!mind) return put(a);
       // The words are there: now what they mean. If that fails, what the service found by the words stays.
       (a.sure ? Promise.resolve(a.sure) : means(a.heard)).then(sure => { if (mine === turn) sure ? get({ do: 'find', text: a.heard, sure, ...(last ? { after: last.id, shown: last.shown } : {}) }, put) : put(a); });
@@ -254,7 +306,7 @@ const AgOpenAI = (() => {
     const question = q => h('button.aoa-q', { ...way(q), onclick: () => get({ do: 'answer', id: q.id }, a => answer(a.answer, [])) }, q.ask);
     const back = () => h('button.aoa-q', { onclick: start }, '‹ ' + (text.back || ''));
 
-    function start() { turn++; last = null; if (first) draw(); body.scrollTop = 0; }
+    function start() { turn++; silent(); last = null; if (first) draw(); body.scrollTop = 0; }
     function draw() {
       body.replaceChildren(h('h2', null, text.often), ...first.now.map(question), h('h2', null, text.all),
         ...first.topics.map(({ topic, all }) => {
@@ -268,7 +320,8 @@ const AgOpenAI = (() => {
       const arrow = ([, name, was, is]) => h('li', null, name + ': ', h('bdi', { dir: 'ltr' }, `${was} → ${is}`));
       const set = a.set ? [h('p', null, a.set.say), h('ul', null, a.set.all.map(arrow)), ...(apply ? [h('button.aoa-main', { onclick: () => put(a.set) }, text.set)] : [])] : [];
       body.replaceChildren(h('div.aoa-a', { role: 'status' }, h('b', way(a), a.ask), lead, set, ...(a.back && changed && apply ? [undo()] : []),
-        ...(a.parts.length ? [h('p' + (lead.length ? '.aoa-where' : ''), way(a), words(a.parts))] : []), h('button.aoa-main' + (set.length ? '.aoa-no' : ''), { onclick: () => follow(a) }, text.show)),
+        ...(a.parts.length ? [h('p' + (lead.length ? '.aoa-where' : ''), way(a), words(a.parts))] : []), h('button.aoa-main' + (set.length ? '.aoa-no' : ''), { onclick: () => follow(a) }, text.show),
+        ...(aloud ? [h('button.aoa-main.aoa-no.aoa-say', { onclick: () => reading ? silent() : read(spelt(a)) }, drawn(SOUND), text.read)] : [])),
         ...(others.length ? [h('h2', null, text.other), ...others.map(question)] : []), back());
     }
     // The driver touched it: now, and only now, something is set.
@@ -339,8 +392,8 @@ const AgOpenAI = (() => {
         if (!mic.hidden && mine === turn && !then) draw();
       });
     }
-    function knows(a) { text = a.panel; ears = a.speak || null; short = a.deaf || null; earsIn = lang(); }
-    function shut() { turn++; release(false); input.blur(); keys.hidden = true; panel.hidden = true; button.setAttribute('aria-expanded', 'false'); rest(); clearTimeout(leave); leave = setTimeout(sleep, KEEP); }
+    function knows(a) { text = a.panel; ears = a.speak || null; short = a.deaf || null; aloud = !!a.aloud; earsIn = lang(); }
+    function shut() { turn++; silent(); release(false); input.blur(); keys.hidden = true; panel.hidden = true; button.setAttribute('aria-expanded', 'false'); rest(); clearTimeout(leave); leave = setTimeout(sleep, KEEP); }
     /* The dot on the "?": the program found something on the tractor, or leaves something to be set, and the panel was not opened since.
        No sound and nothing over the map. What was measured good in between makes a dot again. */
     const seen = new Set();

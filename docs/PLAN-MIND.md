@@ -91,7 +91,7 @@ Nothing is set without the driver's touch, and one touch puts the old settings b
 
 ## Point 7: quick, and out of the way
 
-`node tests/panel.mjs --steering <rig>`: the guidance program's own steering code keeps to the clock, a hundred rounds a second for two minutes, while the helper is asked without a pause, listens
+`node tests/panel.mjs --steering <rig>`: the guidance program's own steering code keeps to the clock, two hundred rounds a second for a minute, while the helper is asked without a pause, listens
 for its name, and the recogniser writes down a sentence every ten seconds. Everything ran on so many processors (threads) of a laptop. As on the terminal the steering goes before the others.
 
 | | Rounds more than 10 ms late, of 12,100 | More than 50 ms | The latest | Typed question to answer |
@@ -103,7 +103,7 @@ for its name, and the recogniser writes down a sentence every ten seconds. Every
 | beside the page, nobody asks | 75 | 0 | 39 ms | |
 | **the helper asked without a pause** | **36** | **5** | **74 ms** | 0.5 s, all within 2.3 |
 
-- With four processors nothing can be measured. With two, five rounds in two minutes came later than without it: there the page can stop listening while AutoSteer is on (`deaf`, [AGOPENOS.md](AGOPENOS.md)).
+- With four processors nothing can be measured. With two, five rounds in a minute came later than without it: there the page can stop listening while AutoSteer is on (`deaf`, [AGOPENOS.md](AGOPENOS.md)).
 - **Without going first** the steering was disturbed on four processors, too: 28 rounds more than 50 ms late instead of 2. So `CPUWeight` and `Nice` of the two services must stay as they are.
   Windows is stricter about who goes first than Linux is; the real terminal has to show it.
 - Asked aloud, writing down the sentence comes on top: 0.7 s on the whole laptop, 1 to 4 s on four processors and 2.6 s on two for half of the sentences. So on a weak machine an answer to

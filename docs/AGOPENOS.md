@@ -15,7 +15,7 @@ Checked against AgOpenOS 37d6376. Naming a newer commit in `ASK_REF` is not enou
 | `server.py`, `file()` | `mind.bin` is 44 MB, is read whole, and is asked for again when the panel is opened after a pause (`no-store`). Better sent in pieces | free questions |
 | `app.js`, `helpful()` | `drive.js` before `ask.js`; in `mount` `tuned` and `apply`; the samples handed to `helper.drive()` | how it steers |
 | `build/agopenweb-aow-language.js` | `drove` and `tuned10` in `ready()`, and taking the five settings. `checks`, `tuned`, `held`, `tune`, `inches` are there already | how it steers |
-| `aow-ask.service` | Nothing for the first two. Speaking needs what the last chapter names | speaking |
+| `aow-ask.service` | Nothing for the first two. Speaking needs what "Asking by voice" names, being answered aloud what "Reading aloud" names; without a voice fetched there is nothing to do | speaking |
 | `tests/vm/run.py` | "it needs little memory" (80 MB) can stay: 53 MB were measured on a laptop with the steering networks loaded, 66 MB after all 33 languages. New checks: a free question is answered by the network, a proposal is set only by a touch | all |
 
 ## What goes where
@@ -258,3 +258,26 @@ With the "?" out of sight (`display: none`) it can not be called either.
 
 To try: with a microphone and without; touched twice; no internet; the network slow; little memory; and above all **the steering loop's worst gap while the
 machine is hearing**, on 2 and on 4 cores. The recogniser uses two threads at most, with the service's small share of the processor.
+
+## Reading aloud
+
+A question that was spoken is answered aloud, any other when *Read aloud* at the answer is touched; nothing else ever makes a sound ([PLAN-VOICE.md](PLAN-VOICE.md)). Until a voice is there
+everything stays as it is: no button, no sound. It needs no internet once the voice is fetched, and no program from elsewhere: the two libraries are packages of Debian trixie.
+It does not depend on "Asking by voice" above; with both, a spoken question gets a spoken answer.
+
+| Where | What changes |
+|---|---|
+| Image | The packages `libonnxruntime1.21` and `libespeak-ng1` (with `espeak-ng-data`, 24 MB). From this repository `service/aoa/aloud.py`, `service/aoa/voice.py` and `knowledge/voices.json` |
+| `speech.json` | `"voices": "/data/speech/voices"` beside what stands there for hearing; alone it is enough, too: `{"voices": "/data/speech/voices"}` |
+| *System* page, root helper | *Reading aloud: fetch (145 MB)* and *Remove*. `knowledge/voices.json` says which voice the language of the terminal has (`languages`) and which files it is made of (`voices`): each goes to `/data/speech/voices/<voice>/<name>`, after its size and SHA-256 were checked. Write to another name first and rename: a voice counts as there when all its files have their size. 27 languages share one voice; when the terminal is set to one of the other six, offer that one |
+| the same | Show `licence` and `credit` of the voice there. For Supertonic 3 the licence must be handed on with it: a link to it, or its text |
+| `aow-ask.service` | `BindReadOnlyPaths=-/data/speech` in place of making all of `/data` invisible, `MemoryMax=700M` as for hearing (never both at once: the voice ends before the recogniser starts). No network. The voice is a child of the service, so it has the same small share of the processor |
+| `server.py`, `ask()` | `"say"` as another word, 30 s for it instead of 8. An answer is one sentence as a WAV in base64, 900 KB at most; the 1 MB that is read back today is enough |
+| Chromium's rules | `"AutoplayAllowlist": ["http://localhost:5180"]`: after a call by name nobody has touched the screen, and without this Chromium may keep the page silent. If it does, the answer is only shown |
+| `app.js` | Nothing |
+
+What the service answers: `open` has `"aloud": true` when there is a voice for the language and memory for it. `{"do": "say", "lang": "hu", "text": "...", "at": 0}` gives `{"sound": "<WAV in base64>", "left": 2}`,
+the first sentence of the text and how many follow; `"at": 1` the next. `{"sorry": "failed"}` when it could not be said.
+
+To try: the volume beside a running engine; the warning tones of the program while it reads (they must come through as always); a touch while it reads; closing the panel; locking the screen
+(`helper.close()` ends it, too); a change of the language; too little memory; and **the steering loop's worst gap while it reads**, on 2 and on 4 cores.

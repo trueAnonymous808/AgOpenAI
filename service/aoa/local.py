@@ -11,29 +11,38 @@ SPARE = 700 * 1024          # KB of memory that must be free
 WAIT = 25
 
 
-def strong(cpu="/proc/cpuinfo", memory="/proc/meminfo", spare=SPARE):
-    """Enough of a machine for it, at this moment. Where one can not look (a demo on Windows), yes."""
+def free(spare, memory="/proc/meminfo"):
+    """So many KB of memory are free now. Where one can not look (a demo on Windows), yes."""
     try:
-        with open(cpu) as f:
-            if " avx2" not in f.read():
-                return False
         with open(memory) as f:
             return next(int(line.split()[1]) for line in f if line.startswith("MemAvailable:")) >= spare
     except (OSError, ValueError, StopIteration):
         return True
 
 
+def strong(cpu="/proc/cpuinfo", memory="/proc/meminfo", spare=SPARE):
+    """Enough of a machine for hearing, at this moment."""
+    try:
+        with open(cpu) as f:
+            if " avx2" not in f.read():
+                return False
+    except OSError:
+        return True
+    return free(spare, memory)
+
+
 def there(program, model):
     return all(isinstance(p, str) and os.path.isfile(p) for p in (program, model))
 
 
-def ready(program, model):
-    return there(program, model) and strong()
+def ready(program, model, back=0):
+    """back: KB that will be free again before anything is heard."""
+    return there(program, model) and strong(spare=SPARE - back)
 
 
-def short(program, model):
+def short(program, model, back=0):
     """All is there, and only the memory is short."""
-    return there(program, model) and not strong() and strong(spare=0)
+    return there(program, model) and not strong(spare=SPARE - back) and strong(spare=0)
 
 
 def hear(program, model, sound, wait=WAIT):
