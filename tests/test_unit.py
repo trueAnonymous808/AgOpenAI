@@ -778,6 +778,14 @@ class Drove(unittest.TestCase):
                     self.assertTrue(low <= is_ <= high and is_ == round(is_, places) and is_ != was, (n, was, is_))
         self.assertEqual(self.adviser.propose({}), ({}, 1.0))              # what is set is not known: nothing is proposed
 
+    def test_the_smallest_power_stays_well_below_the_greatest(self):
+        wants = steer.Adviser(KNOW / "advise.json")         # networks that want the smallest power as high as can be: the first layer is 20 - log2(new / now), the end of it that less 20
+        net = ([[0.0] * len(wants.names) + [0.0, -1.0, 0.0, 0.0, 0.0]], [20.0]), ([[1.0]], [0.0]), ([[1.0]], [-20.0])
+        wants.nets = [net, net]
+        for was, most, is_ in ((67, 100, None), (30, 100, 60), (30, 255, 75), (90, 80, None)):          # 67 of 100 became 107 of 100 once, and the tractor weaved
+            new = wants.propose(self.sums | {"minPwm": was / 10, "maxPwm": most / 100})[0]
+            self.assertEqual(new.get("minPwm"), is_ and (was, is_), (was, most))
+
     def test_the_answer(self):
         a = self.ask()
         self.assertEqual((a["code"], a["cause"], a["list"][0][0]), ("drove", "gain-high", "bad"))
@@ -819,9 +827,55 @@ class Drove(unittest.TestCase):
             self.assertEqual("set" in a, not back)      # first what made it worse is put back
         self.assertNotIn("back", self.ask(drive={"sums": self.sums, "before": "x"}))
 
+    HAND = {"beginMany": 6, "beginFrom": 41.2, "beginWheels": 9, "beginWay": 24.6, "beginOff": 22, "ownMany": 0, "ownFrom": 0, "ownWay": 0, "ownOff": 0}
+    OWN = HAND | {"beginMany": 1, "ownMany": 4, "ownFrom": 30, "ownWay": 21, "ownOff": 15}
+
+    def begins(self, more, i="slow-steer", **state):
+        return [line for mark, line in self.ask(i, drive={"sums": self.sums | more}, **state)["list"] if "\u2066" in line and mark == "look"]
+
+    def test_the_beginnings_of_the_passes(self):
+        line, = self.begins(self.HAND)
+        self.assertRegex(line, r"41 cm.*25 m\b.*Straighten the wheels.*leave")
+        self.assertRegex(self.begins(self.HAND, inches=True)[0], r"16 in.*81 ft")
+        line, = self.begins(self.HAND | {"beginWheels": 2})             # the wheels stood straight, but it was far beside the line
+        self.assertIn("closer to the line", line)
+        self.assertNotIn("Straighten", line)
+        line, = self.begins(self.OWN)                                   # the program turned: the driver has nothing to switch on there
+        self.assertRegex(line, r"30 cm.*21 m\b.*slower")
+        self.assertEqual(len(self.begins(self.HAND | {"ownMany": 3, "ownFrom": 30, "ownWay": 21, "ownOff": 15})), 2)
+        for good in ({"beginMany": 2}, {"beginOff": 5}, {"beginWheels": 1, "beginFrom": 8}, dict.fromkeys(self.HAND, 0)):
+            self.assertEqual(self.begins(self.HAND | good), [], good)
+        a = self.ask("no-steer", drive={"sums": self.sums | self.HAND}, steer=False, line=True, operator=True, modules={"steer": True}, fix=4, ago=5, said="AutoSteer off: steering runaway: the wheels turned away from the steer angle (at 12.1°, asked for -3.0°).")
+        self.assertNotIn("41 cm", str(a))                               # there something is broken: that alone is told
+
+    def test_a_sensor_zero_that_is_a_little_out_is_no_fault(self):
+        # The program learns it, and the tractor holds the line. Networks of its own are not needed for that: the angle that keeps the tractor straight is the zero.
+        judge = steer.Judge(KNOW / "steer.json")
+        judge.nets = [([[0.0] * len(judge.names)], [0.0]), ([[0.0]], [0.0]), ([[0.0]] * len(judge.told["causes"]), [9.0 if c == "sensor-zero" else 5.0 if c == "fine" else 0.0 for c in judge.told["causes"]])],
+        for angle, cause in ((8, "sensor-zero"), (-8, "sensor-zero"), (2.1, "sensor-zero"), (1.8, "fine"), (-1.1, "fine"), (0, "fine")):
+            causes = judge.causes(self.sums | {"askedBoth": angle})
+            self.assertEqual(causes[0][0], cause, angle)
+            self.assertAlmostEqual(sum(p for _, p in causes), 1)
+
+    def test_a_setting_that_the_method_does_not_use(self):
+        for method in ("methodStanley", "methodPlans"):
+            for sums in (self.sums, self.sums | {"hold": 10}, self.sums | {"hold": 1}):
+                sums = sums | {"methodPure": 0, method: 1}
+                causes = dict(self.judge.causes(sums))
+                self.assertEqual((causes["look-short"], causes["look-long"]), (0, 0))
+                self.assertAlmostEqual(sum(causes.values()), 1)
+                for cause in (None, *steer.CAUSES):
+                    self.assertNotIn("hold", self.adviser.propose(sums, cause)[0])
+
     def test_every_language_has_the_words(self):
         for lang in LANGS:
             a = self.ask(lang=lang)
+            for sums in (self.HAND, self.HAND | {"beginWheels": 0}, self.OWN):
+                line = "".join(self.begins(sums, lang=lang))
+                self.assertTrue(line, lang)
+                self.assertNotRegex(line, "[{}]", lang)
+                if lang != "en":
+                    self.assertNotRegex(line, "AutoSteer went on|Straighten|closer to|leave that|own U-turns", lang)
             text = " ".join([a["set"]["say"], *(line for _, line in a["list"]), *(name for _, name, *_ in a["set"]["all"]), "".join(t for t, _ in a["lead"])])
             self.assertNotRegex(text, "[{}]", lang)
             if lang != "en":

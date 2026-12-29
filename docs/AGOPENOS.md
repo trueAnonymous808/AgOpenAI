@@ -178,10 +178,17 @@ setInterval(() => {
 }, 100);
 // in ready(): drove: drove.splice(0), and what is set and learnt now:
 ...(config && config.autosteer ? (a => ({ tuned10: { gain: a.proportionalGain, minPwm: a.minPwm, maxPwm: a.maxPwm, hold: a.steerResponseHold, integral: a.integralGain,
-  wheelbase: config.vehicle.wheelbase, offset: a.learntOffset, dead: a.learntDeadTime, rate: a.learntTurnRate, centre: a.learntCentreCm } }))(config.autosteer) : {})
+  wheelbase: config.vehicle.wheelbase, offset: a.learntOffset, dead: a.learntDeadTime, rate: a.learntTurnRate, centre: a.learntCentreCm, method: a.steerMethod } }))(config.autosteer) : {})
 ```
 
-`tick.pose.speed` is in m/s, headings and angles in degrees, the distance to the line in metres. No position is among it, and it stays in the page: only sums of it, some 180 numbers without a place or a name,
+`method` is new (29 December): the steering method as the page has it, 0 pure pursuit, 1 Stanley, 2 to 6 the others. Without it everything works as before, but the helper may then speak of the look-ahead
+(`steerResponseHold`), which does nothing except under pure pursuit. The samples stay as they are. **During a U-turn that the program drives, `engaged` must stay 0 as above, and `chartPwm` must go on being handed over**:
+from the motor's work the helper sees that the program turned and not the driver.
+
+It also looks at the beginnings of the passes by themselves (the last twenty, 30 s each): how far beside the line and with how much turned wheels AutoSteer went on, and after how many metres the line was held. When that
+costs much, the answer says so with what helps: the wheels straight first, closer to the line, or slower in the program's own turns. Nothing has to be done for it.
+
+`tick.pose.speed` is in m/s, headings and angles in degrees, the distance to the line in metres. No position is among it, and it stays in the page: only sums of it, some 160 numbers without a place or a name,
 go to the service on the machine, and only together with a question. In the terminal's page:
 
 ```js

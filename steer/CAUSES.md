@@ -25,4 +25,12 @@ The causes that Agronika tells apart from what the page shows while AutoSteer dr
 | `rough` | The ground throws the tractor about; the steering answers well | `ground.rough` | drive slower |
 | `reversed` | The motor or the sensor is connected the wrong way round: AutoSteer goes off at once | `motor.inverted`, `sensor.inverted` | Invert Motor, Invert WAS |
 
+`look-short` and `look-long` exist only under pure pursuit (`steerMethod` 0): the other methods do not go by the look-ahead, so there the helper never names them and never proposes another one.
+
+`sensor-zero` begins at two degrees: the program learns the zero while it drives, and a sensor that is one degree out does nothing that anybody could measure on the line.
+
+`roll-inverted` can hardly be seen on the line. The tractor drives beside it by twice the antenna's height times the sine of the slope (0.7 m at 8 degrees), the same in both directions, and the page shows the line held.
+So the helper seldom names it, and rather says that it finds nothing wrong. What would show it is the compass right behind a U-turn on a slope: a tractor slides downhill a little, so its heading stands uphill of its course,
+and with an inverted roll it seems to be the other side. Only the program itself has both undisturbed.
+
 What the program shows about the state (no position, module silent, no line, not the operator, a message why it went off) is worked out by `service/aoa/rules.py`, not from measurements.

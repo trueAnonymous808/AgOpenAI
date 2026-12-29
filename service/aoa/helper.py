@@ -282,8 +282,16 @@ class Helper:
                 out |= {"lead": filled, "list": drove["list"]}
                 filled = []
             else:
-                out |= drove | {"list": drove["list"] + out.get("list", [])}
+                out |= drove | {"list": drove["list"] + self._begins(k, drive, state) + out.get("list", [])}
         return out | {"parts": filled, "page": e["page"] if e["page"] in PAGES else "program"}
+
+    @staticmethod
+    def _begins(k, drive, state):
+        """How the passes began, and what the driver may do about it: a line for those after a turn by hand, one for those after the program's own."""
+        far = lambda cm: f"{max(1, round(cm / 2.54))} in" if state.get("inches") else f"{max(1, round(cm))} cm"
+        way = lambda m: f"{max(1, round(m / 0.3048))} ft" if state.get("inches") else f"{max(1, round(m))} m"
+        return [["look", " ".join("".join(t for t, _ in k["why"].get(c, [])) for c in codes).replace("{from}", f"\u2066{far(cm)}\u2069").replace("{way}", f"\u2066{way(m)}\u2069")]
+                for codes, cm, m in steer.begins(steer.clean(drive) or {})]
 
     def _drove(self, k, drive, state):
         """What the networks make of the last minutes that AutoSteer drove; None when the page tells nothing of them."""

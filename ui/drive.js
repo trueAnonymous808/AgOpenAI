@@ -3,26 +3,33 @@
 'use strict';
 
 const Drive = (() => {
-  const HZ = 10, KEEP = 300 * HZ, SETTLE = 4 * HZ, LEAST = 8 * HZ, LONG = 256;         // 5 minutes; the first seconds on a line are looked at by themselves; what a judgement needs
+  const HZ = 10, KEEP = 300 * HZ, LEAST = 8 * HZ, LONG = 256;         // 5 minutes; what a judgement needs
+  const START = 4 * HZ, SETTLE = 10 * HZ;        // the first seconds on a line are looked at by themselves: so long a real tractor needs to come onto it
+  const BEGIN = 30 * HZ, BEGINS = 20;            // what is looked at of a beginning, and how many of them are kept
   const NAMES = ['xte', 'asked', 'actual', 'pwm', 'roll', 'imu', 'gps', 'speed', 'fix'];
   const PLAYS = [0, 0.7, 1.4, 2.1, 3, 4, 5.5, 7.5, 10];
   const RAD = Math.PI / 180, turned = d => ((d + 540) % 360) - 180;
   const BANDS = [[1, 1], [2, 2], [3, 3], [4, 5], [6, 7], [8, 11], [12, 15], [16, 23], [24, 31], [32, 47], [48, 63], [64, 127]];      // parts of a 25.6 s look: 25.6 s ... 0.2 s
 
   class Drive {
-    constructor() { this.runs = []; this.count = 0; this.at = null; }
+    constructor() { this.runs = []; this.count = 0; this.at = null; this.begins = []; this.moved = []; }
 
     // One look of the page: {t (s), engaged, line (which pass), xte (m), asked, actual (degrees), pwm, roll, imu, gps (headings, degrees), speed (km/h), fix}.
     add(s) {
       if (this.at !== null && s.t - this.at < 0.08) return;
       const gap = this.at === null || s.t - this.at > 0.5;
       this.at = s.t;
-      const drives = s.engaged && s.speed > 1;
+      const drives = s.engaged && s.speed > 1, begins = drives && !gap && !this.drove;
+      this.drove = drives;
+      // The program turns by itself: the motor works although it is not told as steering the line.
+      if (!drives) { this.moved.push(Math.abs(s.pwm) > 0 ? 1 : 0); if (this.moved.length > HZ) this.moved.shift(); }
       if (!drives || gap || s.line !== this.line) this.run = null;
       this.line = s.line;
       if (!drives) return;
       if (!this.run) this.runs.push(this.run = Object.fromEntries(NAMES.map(n => [n, []])));
       for (const n of NAMES) this.run[n].push(Number.isFinite(s[n]) ? s[n] : NaN);
+      if (begins) { this.run.begins = this.moved.length === HZ && mean(this.moved) >= 0.5 ? 'own' : 'begin'; this.moved = []; }
+      if (this.run.begins && this.run.xte.length === BEGIN) this.begin(this.run);
       if (++this.count > KEEP) {
         const old = this.runs[0];
         for (const n of NAMES) old[n].shift();
@@ -31,11 +38,23 @@ const Drive = (() => {
       }
     }
 
+    /* One time that AutoSteer went on, by the driver or behind a turn of the program: how far beside the line and how far over the wheels stood, against where they are later on, and how
+       many metres it took until the line was held for good. What is kept of it is a few numbers, so that they may be older than the five minutes. */
+    begin(r) {
+      const x = r.xte.map(v => v * 100), rest = middle(x.slice(BEGIN / 2)), at = x.findIndex(Number.isFinite), off = x.map(v => v - rest);
+      if (at < 0 || at > 5 || !Number.isFinite(rest)) return;
+      const holds = Math.max(5, 2 * spread(x.slice(BEGIN / 2)));
+      let last = -1;
+      for (let i = at; i + HZ <= BEGIN; i++) if (Math.abs(mean(off.slice(i, i + HZ))) > holds) last = i;
+      this.begins.push({ by: r.begins, From: Math.abs(off[at]), Wheels: Math.abs(mean(r.actual.slice(0, 3)) - middle(r.actual.slice(BEGIN / 2))), Way: r.speed.slice(0, last + 1).reduce((sum, v) => sum + (v || 0) / 3.6 / HZ, 0), Off: rms(off.slice(0, 10 * HZ)) });
+      if (this.begins.length > BEGINS) this.begins.shift();
+    }
+
     // The first seconds of each time that AutoSteer went on: there the wheels have the longest way to go.
     start(put) {
       let over = 0, wrong = 0, quick = 0, slow = 0, first = 0, far = 0;
       for (const r of this.runs) {
-        const n = Math.min(SETTLE, r.actual.length);
+        const n = Math.min(START, r.actual.length);
         if (n < 2) continue;
         const from = r.actual[0], way = Math.sign(r.asked[Math.min(2, n - 1)] - from);
         let most = 0;
@@ -51,13 +70,18 @@ const Drive = (() => {
       put('starts', first); put('startOver', over); put('startWrong', wrong); put('startQuick', quick); put('startWay', first ? slow / first : 0); put('startFar', far);
     }
 
-    /* The sums, or null as long as too little was driven. set: the settings that matter, {gain, minPwm, maxPwm, hold, integral, wheelbase}, and what the program has learnt,
-       {offset, dead, rate, centre}. off: why AutoSteer went off by itself the last time, "wheels" and the like; then little is enough. */
+    /* The sums, or null as long as too little was driven. set: the settings that matter, {gain, minPwm, maxPwm, hold, integral, wheelbase, method}, and what the program has learnt,
+       {offset, dead, rate, centre}. method: 0 pure pursuit, 1 Stanley, 2 to 4 those that plan ahead, 5 and 6 those that plan every step anew; the settings hold and integral matter to 0 only. off: why AutoSteer went off by itself the last time, "wheels" and the like; then little is enough. */
     sums(set, off = '') {
       const runs = this.runs.map(r => Object.fromEntries(NAMES.map(n => [n, r[n].slice(SETTLE)]))).filter(r => r.xte.length >= 5 * HZ);
       if (runs.reduce((n, r) => n + r.xte.length, 0) < LEAST && !(off && this.count > 1)) return null;
       const out = {}, all = n => runs.flatMap(r => r[n]), put = (name, x) => { out[name] = Number.isFinite(x) ? x : 0; };
       this.start(put);
+      for (const by of ['begin', 'own']) {
+        const all = this.begins.filter(b => b.by === by);
+        put(by + 'Many', all.length);
+        for (const n of ['From', 'Wheels', 'Way', 'Off']) put(by + n, middle(all.map(b => b[n])));
+      }
       for (const [name, word] of Object.entries(OFF)) put(name, off.includes(word) ? 1 : 0);
       const xte = all('xte').map(x => x * 100), asked = all('asked'), actual = all('actual'), speed = all('speed'), roll = all('roll'), pwm = all('pwm');
       const v = mean(speed) / 3.6, base = set.wheelbase || 2.8;
@@ -187,6 +211,8 @@ const Drive = (() => {
       }
       put('learntOffset', set.offset || 0); put('learntDead', set.dead || 0); put('learntRate', (set.rate || 0) / 10); put('learntCentre', set.centre || 0); put('integral', set.integral || 0);
       put('gain', (set.gain || 0) / 10); put('minPwm', (set.minPwm || 0) / 10); put('maxPwm', most / 100); put('hold', set.hold || 0);
+      const by = set.method;
+      put('methodPure', by === 0 ? 1 : 0); put('methodStanley', by === 1 ? 1 : 0); put('methodPlans', by >= 2 ? 1 : 0); put('methodChosen', by >= 5 ? 1 : 0);
       return out;
     }
   }

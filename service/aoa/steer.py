@@ -9,6 +9,10 @@ from . import texts
 SURE, MAYBE = 0.5, 0.15         # the share from which one cause is told as the likeliest; from which another is named beside it
 WORTH = 0.2                     # settings are proposed when they are expected to bring the tractor at least so much nearer to the line ...
 LEAST = 2.5                     # ... and it is at least so far off now (cm): below that there is little to be had
+MANY, BEGIN = 3, 6              # the beginnings of the passes are spoken of from so many on, when the tractor is so far off the line in their first ten seconds (cm)
+TURNED, BESIDE = 4, 15          # the wheels were still turned (degrees), the tractor was far beside the line (cm) when AutoSteer was switched on
+ZERO = 2                        # from so many degrees on a sensor's zero is called wrong
+ROOM = 0.6                      # the smallest power of the motor is never raised above this share of the greatest
 SETTING = {"gain-low", "gain-high", "min-pwm-low", "look-short", "look-long", "fine"}       # here settings help; what is broken is mended first
 # What may be proposed: the program's name, the text beside it on the screen, the limits, whole numbers or how many places.
 SETS = {"gain": ("proportionalGain", "Proportional Gain", 1, 200, 0), "minPwm": ("minPwm", "Minimum To Move (low PWM)", 1, 120, 0),
@@ -25,7 +29,7 @@ CHECKS = {"Range of the sensor": "Range", "Steer angle sensor zero": "Zero", "Ze
 # The judge's causes, and every text that this needs in knowledge/why/
 CAUSES = ("fine", "gain-low", "gain-high", "min-pwm-low", "motor-weak", "motor-dead", "look-short", "look-long", "play", "sensor-zero", "sensor-scale", "sensor-jumps", "sensor-stuck",
           "roll-zero", "roll-inverted", "gps-jumps", "no-rtk", "heading-bad", "rough", "reversed")
-CODES = {"drove", "drove-unsure", "drove-little", "may-be", "advise"} | {f"{a}-{c}" for a in ("is", "do") for c in CAUSES}
+CODES = {"drove", "drove-unsure", "drove-little", "may-be", "advise", "begin", "begin-wheels", "begin-near", "begin-room", "begin-own"} | {f"{a}-{c}" for a in ("is", "do") for c in CAUSES}
 
 
 def more(sums):
@@ -70,6 +74,11 @@ class Judge(Sums):
             top = max(out)
             e = [math.exp(v - top) for v in out]
             total = [t + v / sum(e) / len(self.nets) for t, v in zip(total, e)]
+        # What can not be, or does nothing: the look-ahead under a method that does not go by it, and a zero of the sensor so little out that the program has learnt it. That zero is the angle
+        # that keeps the tractor straight.
+        never = {*(() if follows(sums) else ("look-short", "look-long")), *(("sensor-zero",) if abs(sums.get("askedBoth", 0)) < ZERO else ())}
+        total = [0.0 if c in never else t for c, t in zip(self.told["causes"], total)]
+        total = [t / sum(total) for t in total]
         return sorted(zip(self.told["causes"], total), key=lambda v: -v[1])
 
 
@@ -99,17 +108,40 @@ class Adviser(Sums):
         for _ in range(3):
             before = least
             for n, steps in STEPS.items():
+                if n == "hold" and not follows(sums):
+                    continue
                 _, _, low, high, places = SETS[n]
                 for s in steps:
                     if n == only and (s - 1) * way < 0:
                         continue
                     new = best | {n: float(round(max(low, min(high, now[n] * s)), places))}
+                    # The motor needs room between its smallest and its greatest power to steer at all.
+                    if n == "minPwm" and new[n] > now[n] and new[n] > ROOM * now["maxPwm"]:
+                        continue
                     # A small change that promises next to nothing is left out.
                     if (e := expects(new)) < least - 0.03:
                         best, least = new, e
             if least > before - 0.01:
                 break
         return {n: (now[n], best[n]) for n in SETS if best[n] != now[n]}, math.exp(least)
+
+
+def follows(sums):
+    """Whether the steering method goes by the look-ahead (Steer Response): pure pursuit alone does. Where the page does not tell the method, it may be."""
+    return not (sums.get("methodStanley") or sums.get("methodPlans"))
+
+
+def begins(sums):
+    """What there is to tell of the beginnings of the passes: [(texts, cm beside the line, metres until it was held), ...]."""
+    much, out = lambda who: sums.get(who + "Many", 0) >= MANY and sums.get(who + "Off", 0) >= BEGIN, []
+    if much("begin"):
+        wheels, beside = sums.get("beginWheels", 0) >= TURNED, sums.get("beginFrom", 0) >= BESIDE
+        why = "begin-wheels" if wheels else "begin-near" if beside else None
+        if why:
+            out.append((("begin", why, "begin-room"), sums.get("beginFrom", 0), sums.get("beginWay", 0)))
+    if much("own"):
+        out.append((("begin-own",), sums.get("ownFrom", 0), sums.get("ownWay", 0)))
+    return out
 
 
 def clean(drive):

@@ -12,7 +12,7 @@ import sys
 import numpy as np
 import torch
 
-from teach import even, middle, more
+from teach import even, hide, middle, more
 
 SETS = ("gain", "minPwm", "hold", "maxPwm", "integral")     # as ui/drive.js names them
 WIDE, NETS, ROUNDS, LOST = 96, 4, 14, 0.4                   # LOST: metres off the line that count for a drive that could not be driven
@@ -23,6 +23,7 @@ def read(folder):
     for path in sorted(pathlib.Path(folder).glob("sets*.jsonl")):
         for line in path.open(encoding="utf-8"):
             d = json.loads(line)
+            hide(d["sums"], int(d["name"].split("-")[0][1:]))
             d["sums"] = d["sums"] and more(d["sums"])
             tractors[int(d["name"].split("-")[0][1:])].append(d)
     return tractors

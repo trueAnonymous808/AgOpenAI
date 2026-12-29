@@ -17,7 +17,8 @@ WIDE, NETS, ROUNDS = 96, 4, 60
 
 
 def harm(one, sound):
-    """What the fault does, compared with the same tractor without it: 0 nothing that anybody could notice, 1 hardly anything, 2 clearly something."""
+    """What the fault does, compared with the same tractor without it: 0 nothing that anybody could notice, 1 hardly anything, 2 clearly something. A sensor's zero that is one degree
+    out is learnt by the program and does nothing on the line: it is no fault."""
     a, b = one["sums"], sound["sums"]
     if one["offs"] or one["rms"] is None:
         return 2
@@ -26,12 +27,25 @@ def harm(one, sound):
     def more_than(times, cm, aside, wheels, zero, jump):
         return (one["rms"] > sound["rms"] * times + cm / 100 or abs(one["mean"] - sound["mean"]) > aside / 100 or behind[0] > 1.3 * behind[1] + wheels
                 or abs(a["learntOffset"] - b["learntOffset"]) > zero or a["jump"] > b["jump"] + jump or a["frozen"] > b["frozen"] + 0.3 or a["rtk"] < b["rtk"] - 0.2)
-    return 2 if more_than(1.4, 0.5, 2.5, 0.6, 1, 0.45) else 1 if more_than(1.2, 0.3, 1.5, 0.2, 0.7, 0.3) else 0
+    return 2 if more_than(1.4, 0.5, 2.5, 0.6, 2, 0.45) else 1 if more_than(1.2, 0.3, 1.5, 0.2, 1.5, 0.3) else 0
 
 
-def holds(d):
-    """Whether somebody would call it sound: it stays on the line, and its wheels do not swing."""
-    return d["sums"] and not d["offs"] and d["rms"] is not None and d["rms"] < 0.055 and abs(d["mean"]) < 0.02 and 10 ** d["sums"]["behind"] < 2
+def hide(sums, tractor):
+    """How the driver begins the passes says nothing of the tractor. And not every page tells which method steers: with every fifth tractor it is not known."""
+    for n in list(sums or ()):
+        if n.startswith(("begin", "own")):
+            del sums[n]
+        elif n.startswith("method") and tractor % 5 == 0:
+            sums[n] = 0
+
+
+def holds(d, best=None):
+    """Whether somebody would call it sound: it stays on the line, and its wheels do not swing. Under the methods that plan ahead the angle asked for moves so much by itself that the wheels of
+    every fourth sound tractor run more than 2 degrees behind it: there they may do so as far as those of the same tractor at its best."""
+    if not d["sums"] or d["offs"] or d["rms"] is None or d["rms"] >= 0.055 or abs(d["mean"]) >= 0.02:
+        return False
+    behind = 10 ** d["sums"]["behind"]
+    return behind < 2 or d is best or bool(best and best["sums"] and behind < 1.4 * 10 ** best["sums"]["behind"])
 
 
 def read(folder):
@@ -41,25 +55,26 @@ def read(folder):
         for line in path.open(encoding="utf-8"):
             d = json.loads(line)
             t, k, cause = d["name"].split("-", 2)
+            hide(d["sums"], int(t[1:]))
             tractors[int(t[1:])][int(k)] = d | {"cause": cause, "sums": d["sums"] and more(d["sums"])}
     names, x, y, who, left = None, [], [], [], collections.Counter()
     for t, all_ in tractors.items():
         for k, d in all_.items():
-            sound = all_.get(1 if k > 4 else 0)         # steer/make.py: the same tractor without the fault
+            best, sound = all_.get(0), all_.get(1 if k > 4 else 0)         # steer/make.py: the same tractor as sound as can be, and without the fault
             cause = d["cause"]
             if not d["sums"]:
                 left["too little seen: " + cause] += 1
                 continue
             if cause in ("fine", "nearly"):
-                if not holds(d):
+                if not holds(d, best):
                     left["not sound"] += 1
                     continue
                 cause = "fine"
-            elif not sound or not holds(sound):
+            elif not sound or not holds(sound, best):
                 left["the sound one is not sound"] += 1
                 continue
             elif (much := harm(d, sound)) < 2:
-                if much or not holds(d):
+                if much or not holds(d, best):
                     left["hardly any harm: " + cause] += 1
                     continue
                 cause = "fine"                          # what does nothing is no fault to anybody
@@ -94,6 +109,9 @@ def teach(x, y, rounds=ROUNDS):
     """Several networks; what they say is averaged."""
     out, many = [], torch.bincount(torch.from_numpy(y), minlength=len(CAUSES)).float()
     weight = (many.sum() / many.clamp(min=1)) ** 0.5
+    # The screen shows the line held with a roll that is counted the wrong way round, and there is hardly another sign of it: made to count as much as the others, it was seen in every
+    # fourth sound tractor on a slope. So it has to show itself clearly.
+    weight[CAUSES.index("roll-inverted")] = weight[CAUSES.index("fine")]
     for n in range(NETS):
         torch.manual_seed(n)
         net, r = Net(x.shape[1]), torch.Generator().manual_seed(n)

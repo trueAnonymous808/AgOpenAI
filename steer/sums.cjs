@@ -14,7 +14,7 @@ for (const file of fs.readdirSync(folder).filter(f => f.endsWith('.csv'))) {
       imu: num(c[n.imuHeading]), gps: num(c[n.gpsHeading]), speed: num(c[n.speed]), fix: num(c[n.fix]) });
   }
   const last = told.offByItself.at(-1), sums = d.sums({ gain: end.proportionalGain, minPwm: end.minPwm, maxPwm: end.maxPwm, hold: end.steerResponseHold, integral: end.integralGain, wheelbase: told.case.tractor.wheelbase,
-    offset: end.learntOffset, dead: end.learntDeadTime, rate: end.learntTurnRate, centre: end.learntCentreCm }, last ? last.why : '');
+    offset: end.learntOffset, dead: end.learntDeadTime, rate: end.learntTurnRate, centre: end.learntCentreCm, method: told.case.settings['autosteer.steerMethod'] ?? 0 }, last ? last.why : '');
   if (sums) for (const c of told.tractorCheck) { const v = CHECKS[c.name]; if (v) sums['check' + v] = [0.5, 0, 1, 1][+c.state] ?? 0.5; }
   fs.writeSync(out, JSON.stringify({ name: file.slice(0, -4), rms: told.trueXteRms, mean: told.trueXteMean, offs: told.offByItself.length, sums }) + '\n');
   if (clear) { fs.unlinkSync(at + '.csv'); fs.unlinkSync(at + '.json'); }

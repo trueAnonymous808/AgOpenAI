@@ -152,7 +152,8 @@ So **straight wheels come first**: closer to the line with the wheels still over
 the wheels within 5 degrees, 32 with them further over. The method matters little here, and the look-ahead (`steerResponseHold`) does nothing at all except under pure pursuit.
 
 **The program's own turns** end 1 to 5 cm beside the line on a sound tractor. The first one on a tractor that the program has not learnt yet may miss by 0.4 to 1.3 m (slow motor, less turning than the wheels show); from the
-third on it is 1 to 10 cm. Turning slower helps clearly, a larger radius hardly.
+third on it is 1 to 10 cm. Turning slower helps clearly, a larger radius hardly. The rig keeps its speed through the turn, which a driver would not: in AgOpenWeb's own field
+simulator, where the operator slows down to under 7 km/h there, the same first turns end 13 cm off on average.
 
 What is odd, and matters to whoever reads the numbers:
 

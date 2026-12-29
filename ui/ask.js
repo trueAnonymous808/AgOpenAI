@@ -11,7 +11,7 @@
      may: () => true, allow: yes => {},   // whether speech may go over the internet (null: not asked yet), and to keep the answer.
                                // Without them the browser keeps it.
      // With drive.js on the page, too, it can say what is wrong with the steering, and what would serve it better:
-     tuned: () => ({gain, minPwm, maxPwm, hold, integral, wheelbase, offset, dead, rate, centre}),       // what is set and learnt now, see drive.js
+     tuned: () => ({gain, minPwm, maxPwm, hold, integral, wheelbase, offset, dead, rate, centre, method}),       // what is set and learnt now, see drive.js
      apply: async all => {},   // sets {proportionalGain: 24, ...}; called only when the driver touches the button for it
    });
    ask.drive(sample);          // what the program draws, ten times a second: see add() in drive.js

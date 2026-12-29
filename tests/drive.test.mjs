@@ -47,3 +47,66 @@ test('five minutes are kept, no more, and it is quick', () => {
 test('no position is among it', () => {
   assert.deepEqual(Object.keys(drive(new Drive()).sums(tuned)).filter(n => /^lat(?!e|ency)|lon|east|north$|field|name/i.test(n)), []);
 });
+
+// A pass that begins `from` cm beside the line and comes onto it in `s` seconds, the wheels `over` degrees over at first; then it holds it, 2 cm to the side all along.
+const pass = (d, at, line, { from = 40, s = 8, over = 9, seconds = 60, speed = 7.2 } = {}) => {
+  for (let i = 0; i < 20; i++) d.add({ t: at + i / 10, engaged: 0, line, xte: from / 100, asked: 0, actual: 25, pwm: 0, roll: 0, imu: 0, gps: 0, speed, fix: 4 });
+  for (let i = 0; i < seconds * 10; i++) d.add({ t: at + 2 + i / 10, engaged: 1, line, xte: (2 + from * Math.max(0, 1 - i / 10 / s)) / 100, asked: 0, actual: 0.5 + over * Math.max(0, 1 - i / 20), pwm: 10, roll: 0, imu: 0, gps: 0, speed, fix: 4 });
+  return at + 2 + seconds;
+};
+const near = (a, b, by, what) => assert.ok(Math.abs(a - b) <= by, `${what}: ${a}, not ${b}`);
+
+test('the beginnings of the passes are told by themselves', () => {
+  const d = new Drive();
+  let at = 0;
+  for (let line = 1; line < 6; line++) at = pass(d, at, line, { from: line % 2 ? 40 : -40 });
+  const sums = d.sums(tuned);
+  assert.equal(sums.beginMany, 5);
+  near(sums.beginFrom, 40, 1, 'cm beside the line when it went on');
+  near(sums.beginWheels, 9, 0.5, 'degrees that the wheels stood over');
+  near(sums.beginWay, 14, 1.5, 'metres until it held the line');       // 5 cm are left after 7 of the 8 s, at 2 m/s
+  near(sums.beginOff, 21, 2, 'cm off in the first ten seconds');
+  assert.ok(sums.off < Math.log10(3), 'how it holds the line is told without them');
+});
+
+test('beginnings older than the five minutes are still known, the last twenty of them', () => {
+  const d = new Drive();
+  let at = 0;
+  for (let line = 1; line < 30; line++) at = pass(d, at, line, { from: line < 10 ? 100 : 20, seconds: 40 });
+  assert.equal(d.sums(tuned).beginMany, 20);
+  near(d.sums(tuned).beginFrom, 20, 1, 'only the last ones');
+});
+
+test('what is no beginning is not taken for one', () => {
+  const d = new Drive();
+  let at = pass(d, 0, 1);
+  const go = (from, line, seconds) => { for (let i = 0; i < seconds * 10; i++) d.add({ t: from + i / 10, engaged: 1, line, xte: 0.5, asked: 0, actual: 0, pwm: 10, roll: 0, imu: 0, gps: 0, speed: 7, fix: 4 }); return from + seconds; };
+  at = go(at, 2, 40);              // another line while it steers
+  at = go(at + 5, 2, 40);          // the page did not look for 5 s
+  assert.equal(d.sums(tuned).beginMany, 1);
+  at = pass(d, at, 3, { seconds: 12 });        // over before anybody can tell
+  assert.equal(d.sums(tuned).beginMany, 1);
+  assert.equal(drive(new Drive()).sums(tuned).beginMany, 0);
+});
+
+test('which method steers is told, as far as the page knows it', () => {
+  const by = method => { const s = drive(new Drive()).sums({ ...tuned, method }); return [s.methodPure, s.methodStanley, s.methodPlans, s.methodChosen]; };
+  assert.deepEqual([undefined, 0, 1, 2, 3, 4, 5, 6].map(by), [[0, 0, 0, 0], [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 1, 0], [0, 0, 1, 0], [0, 0, 1, 1], [0, 0, 1, 1]]);
+});
+
+test('a beginning behind the program\'s own U-turn is counted by itself', () => {
+  const d = new Drive();
+  let at = 0;
+  for (let line = 1; line < 5; line++) {
+    for (let i = 0; i < 80; i++) d.add({ t: at + i / 10, engaged: 0, line, xte: 2, asked: 20, actual: 19, pwm: i % 3 ? 60 : 0, roll: 0, imu: 0, gps: 0, speed: 6, fix: 4 });       // the motor turns the wheels although it is told as not engaged
+    at = pass(d, at + 8, line, { from: 25, over: 3 }) + 1;
+  }
+  assert.equal(d.sums(tuned).ownMany, 0);        // two seconds by hand lay between
+  const own = new Drive();
+  for (at = 0; own.begins.length < 4; at += 50) {
+    for (let i = 0; i < 480; i++) own.add({ t: at + i / 10, engaged: i > 80 ? 1 : 0, line: at, xte: i > 80 ? 0.25 * Math.max(0, 1 - (i - 80) / 60) : 2, asked: 20, actual: 19, pwm: i % 3 ? 60 : 0, roll: 0, imu: 0, gps: 0, speed: 6, fix: 4 });
+  }
+  const sums = own.sums(tuned);
+  assert.deepEqual([sums.ownMany, sums.beginMany], [4, 0]);
+  near(sums.ownFrom, 25, 1, 'cm beside the line at the end of the turn');
+});

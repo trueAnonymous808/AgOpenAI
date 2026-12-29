@@ -1,6 +1,7 @@
 """Counts the exam of the fault finder, and proves the adviser's settings on tractors that nobody was taught with.
 
-  python steer/exam.py faults <rig> <work folder> [exam3]      steer/exam3.json, or an earlier one: is the likeliest cause the right one?
+  python steer/exam.py faults <rig> <work folder> [exam3] [method]     steer/exam3.json, or an earlier one: is the likeliest cause the right one? With a number the program steers by
+                                                               that method (6 is Automatic), and the tractors are handed over as real drivers do it, or turn by themselves
   python steer/exam.py settings <rig> <work folder> [many] [first]   drives with what somebody had set, then the same tractor with what is proposed
   python steer/exam.py sample <rig> <work folder>              writes tests/drive.json: two minutes of a tractor whose gain is far too high, for the tests and the demo
 
@@ -30,9 +31,16 @@ def drive(rig, cases, folder, jobs=8, clear=True):
     return {d["name"]: d for d in map(json.loads, (folder / "sums.jsonl").read_text(encoding="utf-8").splitlines())}
 
 
-def faults(rig, work, which="exam3"):
+def faults(rig, work, which="exam3", method=None):
     judge, answers = steer.Judge(TOP / "knowledge" / "steer.json"), json.loads((TOP / "steer" / f"{which}-answers.json").read_text(encoding="utf-8"))
-    told = drive(rig, json.loads((TOP / "steer" / f"{which}.json").read_text(encoding="utf-8")), work)
+    cases = json.loads((TOP / "steer" / f"{which}.json").read_text(encoding="utf-8"))
+    if method is not None:
+        for c in cases:
+            c.setdefault("settings", {})["autosteer.steerMethod"] = int(method)
+            make.driven(c, random.Random(c["name"]))
+        if int(method):         # the look-ahead does nothing under the other methods: such a tractor is a sound one
+            answers = {n: a | {"also": [*a.get("also", []), "fine"]} if a["cause"] in ("look-short", "look-long") else a for n, a in answers.items()}
+    told = drive(rig, cases, work)
     right, second, sound, took, sure = 0, 0, [0, 0], [], [0, 0]
     for name, a in answers.items():
         start = time.perf_counter()
@@ -108,7 +116,8 @@ def sample(rig, work):
     short = lambda v, places: None if v == "" else round(float(v), places) if places else round(float(v))
     end = json.loads((work / "out" / (c["name"] + ".json")).read_text(encoding="utf-8"))["settingsAtEnd"]["autoSteer"]
     told = {"what": "Made by steer/exam.py sample: an invented tractor on an invented field, ten looks a second", "set": {steer.SETS[k][0]: end[steer.SETS[k][0]] for k in steer.SETS},
-            "learnt": {"wheelbase": c["tractor"]["wheelbase"], "offset": end["learntOffset"], "dead": end["learntDeadTime"], "rate": end["learntTurnRate"], "centre": end["learntCentreCm"]},
+            "learnt": {"wheelbase": c["tractor"]["wheelbase"], "offset": end["learntOffset"], "dead": end["learntDeadTime"], "rate": end["learntTurnRate"], "centre": end["learntCentreCm"],
+                       "method": c["settings"].get("autosteer.steerMethod", 0)},
             "names": list(names), "samples": [[short(row[of.get(k, k)], places) for k, places in names.items()] for row in rows]}
     (TOP / "tests" / "drive.json").write_text(json.dumps(told, separators=(",", ":")), encoding="utf-8")
     print("tests/drive.json", (TOP / "tests" / "drive.json").stat().st_size // 1000, "KB")

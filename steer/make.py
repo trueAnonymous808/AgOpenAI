@@ -38,7 +38,30 @@ def tractor(r):
     s["autosteer.steerResponseHold"] = round(r.uniform(2.2, 4), 1)
     if r.random() < 0.25:
         s["autosteer.integralGain"] = round(r.uniform(0.05, 0.4), 2)
+    # Which method steers: new vehicles start with 6, the older ones keep theirs. Taught with one method only, the fault finder was right with 93 of 97 of the exam's tractors under
+    # that one, and with 64 of 97 under method 6.
+    s["autosteer.steerMethod"] = r.choices([6, 4, 0, 2, 3, 5, 1], [40, 20, 18, 7, 6, 5, 4])[0]
+    driven(c, r)
     return c
+
+
+def driven(c, r):
+    """How the driver turns and hands over to AutoSteer. The figures are what the recordings of a real tractor show, in round numbers: most switch it on while the tractor still comes round."""
+    p, how, speed = c.setdefault("pass", {}), r.random(), c.get("speedKmh", 8)
+    if how < 0.15:          # the program turns by itself: it needs a field with an edge, and one speed
+        p.update(turns="own", length=max(150, p.get("length", 250)))
+        c["speedKmh"] = min(10, speed[0][1] if isinstance(speed, list) else speed)
+        return
+    p["starts"] = []
+    for _ in range(12):
+        side = r.choice([-1, 1])
+        if how < 0.4:       # straight, close to the line, the wheels straight
+            aside, askew, wheels = r.uniform(0, 0.2), r.uniform(-2, 2), r.uniform(-1.5, 1.5)
+        else:
+            aside = min(1.8, 0.45 * 2 ** r.gauss(0, 1.2))
+            askew = max(-30, min(8, r.gauss(-12 * aside, 3)))       # it comes towards the line ...
+            wheels = max(-20, min(20, r.gauss(-0.8 * askew, 5)))    # ... and the wheels are on their way back
+        p["starts"].append([round(side * aside, 2), round(side * askew, 1), round(side * wheels, 1)])
 
 
 strong = lambda r, low, high: low * (high / low) ** r.random()
@@ -124,7 +147,7 @@ def nearly(c, r):
     """The same tractor as it is in most yards: some things are not quite as they should be, and it steers well all the same. Whether it does is looked at in teach.py."""
     c = copy.deepcopy(c)
     s, m, w, g, i = c["settings"], c["motor"], c["sensor"], c["gps"], c["imu"]
-    for what in r.sample(["gain", "gain", "minPwm", "hold", "maxPwm", "sensor", "zero", "scale", "play", "imu", "roll", "gps", "rough", "slope"], r.randint(2, 5)):
+    for what in r.sample(["gain", "gain", "minPwm", "hold", "maxPwm", "sensor", "zero", "zero", "zero", "scale", "play", "imu", "roll", "gps", "rough", "slope"], r.randint(2, 5)):
         if what == "gain":
             s["autosteer.proportionalGain"] = min(200, max(1, round(strong(r, 0.9, 12) / m["degSPerPwm"])))
         elif what == "minPwm":
@@ -136,7 +159,7 @@ def nearly(c, r):
         elif what == "sensor":
             w["noiseDeg"] = round(strong(r, 0.05, 0.3), 2)
         elif what == "zero":
-            w["zeroDeg"] = round(r.uniform(-0.8, 0.8), 2)
+            w["zeroDeg"] = round(r.uniform(-1.5, 1.5), 2)      # up to there the program learns it, and nothing is seen of it
         elif what == "scale":
             w["scale"] = round(r.uniform(0.87, 1.14), 2)
         elif what == "play":
@@ -166,7 +189,7 @@ def settings(c, r):
          "autosteer.minPwm": min(100, max(1, round(good["autosteer.minPwm"] * times(far * 0.8)))),
          "autosteer.steerResponseHold": round(min(10, max(1, good["autosteer.steerResponseHold"] * times(far * 0.6))), 1),
          "autosteer.maxPwm": round(r.choice([good["autosteer.maxPwm"], r.uniform(90, 255)])),
-         "autosteer.integralGain": r.choice([0, 0, round(r.uniform(0.05, 0.6), 2)])}
+         "autosteer.integralGain": r.choice([0, 0, round(r.uniform(0.05, 0.6), 2)]), "autosteer.steerMethod": good["autosteer.steerMethod"]}
     return good if r.random() < 0.15 else s
 
 
