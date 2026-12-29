@@ -18,6 +18,9 @@ git -C "$from" rev-parse "$commit" > "$web/COMMIT"
 # tractor drives a hundred times faster. Only where the time comes from is changed, no figure and no rule.
 cp "$here/inprogram/RunWatch.cs" "$web/Shared/AgOpenWeb.Models/RunWatch.cs"
 cd "$web/Shared"
+# the search for U-turns in the run's time, as AgOpenWeb's own field trials have it
+sed -i 's|<InternalsVisibleTo Include="AgOpenWeb.Services.Tests" />|&<InternalsVisibleTo Include="rig" />|' AgOpenWeb.Services/AgOpenWeb.Services.csproj
+grep -q 'Include="rig"' AgOpenWeb.Services/AgOpenWeb.Services.csproj
 find AgOpenWeb.Models AgOpenWeb.Services AgOpenWeb.ViewModels AgOpenWeb.RemoteServer/SceneProjector.cs AgOpenWeb.RemoteWiring/RemoteServerWiring.cs -name '*.cs' \
   | grep -vE 'RunWatch.cs|/Timing/|/Threading/|/Ntrip|/Network/|/Serial/|/Configurator/|/Update/|/BugReport/|/Navigation/|/Planner/|TurnPlannerService|TaskController|UdpCommunication|FieldFileWriter|DriveRecorder' \
   | xargs sed -i -E \

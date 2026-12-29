@@ -51,15 +51,19 @@ Fixed step of 5 ms (200 Hz), all numbers of the case below. The page's numbers a
  "gps": {"hz": 10, "noiseM": 0.005, "wanderM": 0.008, "jumpsPerMin": 0, "jumpM": 0, "latencyS": 0.05, "fix": 4},
  "imu": {"kind": "imu", "noiseDeg": 0.05, "driftDegMin": 0, "rollZeroDeg": 0, "rollInverted": false},
  "ground": {"slopeDeg": 0, "slipDeg": 0.1, "rough": 0.3},
- "pass": {"length": 250, "width": 6},
+ "pass": {"length": 250, "width": 6, "turns": "hand", "starts": [[0.3, 2, 0]]},
  "settings": {}}
 ```
 
 `settings`: names of the page's command `config.set|<group>.<field>` with their values (`"autosteer.steerResponseHold": 2`), set in the way the page's command sets them. What is not
 named keeps the program's own default for a new installation, with sensible values for this tractor (wheelbase, antenna, counts per degree 100, zero 0).
 
+`pass.turns`: `hand`, the driver turns with AutoSteer off, or `own`, the program's own U-turns in a field with an edge 30 m beyond the passes' ends; the length is then the field's, and the speed must be
+one figure. `pass.starts`: how the tractor stands when AutoSteer goes on after a turn by hand, one after the other and then from the first again: metres right of the line, degrees askew to the right,
+degrees that the wheels stand over to the right.
+
 For each case `<folder>/<name>.csv` at 10 Hz with a header, as the page gets it (the same source as `TickDto` and `StatusBarDto` in `SceneProjector.cs`), then the truth:
-`t, engaged, xte, asked, actual, pwm, roll, imuHeading, gpsHeading, fixHeading, speed, fix, line, idle | trueXte, trueWheel, trueHeading, trueRoll`
+`t, engaged, xte, asked, actual, pwm, roll, imuHeading, gpsHeading, fixHeading, speed, fix, line, idle | trueXte, trueWheel, trueHeading, trueRoll, turning`
 (degrees, metres, km/h; `line` counts the passes; empty where the program has no value; `imuHeading` and `gpsHeading` are the page's two chart values).
 And `<folder>/<name>.json`: the settings at the start and at the end (all of `AutoSteerConfigDto`, with what it learnt and tuned by itself), the program's messages with their time, the last tractor check, whether AutoSteer went off
 by itself and when, and the root mean square and mean of `trueXte` without the first 10 seconds of every pass.
@@ -102,8 +106,10 @@ What goes further than the description above, or differs from it:
 - As in the firmware, the low PWM is 1.2 times the smallest PWM; the one in PGN 252 is not used. The firmware's own limits are there too: 50 degrees, 25 km/h, 750 ms without PGN 254, three bad
   readings in a row.
 - **The turn is driven**, by a driver's hand, in about 19 seconds at 8 km/h that count in `seconds`. Without an IMU the heading comes from the movement: a tractor put down facing the other way would seem to
-  drive backwards. The last 12 m go straight to 0.3 m right of the line and 2 degrees askew to the right; there AutoSteer goes on. In a turn `engaged` is 0, and `line`
+  drive backwards. The last 12 m go straight to where `pass.starts` wants the tractor, their last 3 m in a bow if the wheels are to stand over; there AutoSteer goes on. In a turn `engaged` is 0, and `line`
   and `trueXte` are those of the next pass already.
+- **The program's own U-turns** are looked for by its `TurnPlannerService`, here inside the loop and in the run's time, as AgOpenWeb's own field trials have it. While one is driven `turning` is 1 and `engaged` 0, as
+  AgOpenOS's page hands it over.
 - `t` begins when AutoSteer goes on for the first time. `xte` and `trueXte` are plus to the right of the line as it is driven; wheels to the right and leaning to the right are plus.
 - When AutoSteer goes off by itself, or the tractor is more than 3 m off the line (`takenOver`), the driver steers the rest of the pass by hand and tries again on the next.
 - `sensor.atMotor`: the sensor sits on the motor's side of the play. On float the receiver wanders 20 times, without a fix 150 times as far. A list of speeds is joined by straight
@@ -128,6 +134,25 @@ With AgOpenWeb `ea463432`, 240 s at 8 km/h, seed 1. All figures are of `trueXte`
 | look-ahead 1 / 8 (usual 3) | 0.9 / 7.1 cm | | 3.0 / 18.5 | | |
 
 The same list run twice, with 2 and with 3 cases at a time, gave the same 48 files byte for byte.
+
+### The beginnings of the passes
+
+With AgOpenWeb `59e7f167`, 29 December. The figures of a pass leave its first 10 seconds out, but on a real tractor they hold a quarter to two thirds of the whole squared distance from the line. What decides them is how
+the driver hands over. Distance from the line in the first 10 s (rms), method 6 (Automatic), 7.3 km/h; "as drivers do" are the round figures of real recordings: mostly while the tractor still comes round, 46 cm
+beside the line and with the wheels 9 degrees over in the middle.
+
+| AutoSteer goes on | sound | motor of 10 degrees/s | turns 0.6 of the wheels | as in most yards |
+|---|---|---|---|---|
+| as drivers do | 56 cm | 60 | 56 | 54 |
+| there, but with the wheels straight | 11 cm | 12 | 12 | 15 |
+| four times closer and straighter, but the wheels over | 35 cm | 41 | 36 | 39 |
+| close, straight, wheels straight | 2 cm | 2 | 2 | 3 |
+
+So **straight wheels come first**: closer to the line with the wheels still over, a slow motor or play lets the tractor swing up to a metre past it. The recordings show the same: 5 cm when all was straight, 13 to 15 with
+the wheels within 5 degrees, 32 with them further over. The method matters little here, and the look-ahead (`steerResponseHold`) does nothing at all except under pure pursuit.
+
+**The program's own turns** end 1 to 5 cm beside the line on a sound tractor. The first one on a tractor that the program has not learnt yet may miss by 0.4 to 1.3 m (slow motor, less turning than the wheels show); from the
+third on it is 1 to 10 cm. Turning slower helps clearly, a larger radius hardly.
 
 What is odd, and matters to whoever reads the numbers:
 

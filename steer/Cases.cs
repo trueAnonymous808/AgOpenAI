@@ -142,4 +142,8 @@ public sealed record PassSpec
 {
     public double Length { get; init; } = 250;
     public double Width { get; init; } = 6;
+    /// <summary>"hand": the driver turns, AutoSteer off. "own": the program's own U-turns, in a field with an edge; the length is then the field's.</summary>
+    public string Turns { get; init; } = "hand";
+    /// <summary>How the tractor stands when AutoSteer goes on after a turn by hand, one after the other: [metres right of the line, degrees askew to the right, degrees that the wheels stand over to the right].</summary>
+    public double[][] Starts { get; init; } = [[0.3, 2, 0]];
 }

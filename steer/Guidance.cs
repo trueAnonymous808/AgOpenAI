@@ -11,6 +11,8 @@ using AgOpenWeb.Services;
 using AgOpenWeb.Services.Interfaces;
 using AgOpenWeb.Services.Network;
 using AgOpenWeb.Services.Pipeline;
+using AgOpenWeb.Services.YouTurn;
+using AgOpenWeb.Services.YouTurn.Planner;
 using AgOpenWeb.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -30,6 +32,7 @@ public sealed class Guidance
     private readonly IAutoSteerService _steer;
     private readonly ManualSteerMachineLoop _control;
     private readonly ServiceProvider _services;
+    private readonly TurnPlannerService? _planner;
 
     public MainViewModel Vm { get; }
     public SceneProjector Page { get; }
@@ -39,7 +42,8 @@ public sealed class Guidance
     public event Action<string, string>? Told;
 
     /// <param name="folder">The run's own data folder: settings, profiles, fields.</param>
-    public Guidance(Loop loop, string folder)
+    /// <param name="turns">It drives its U-turns, too.</param>
+    public Guidance(Loop loop, string folder, bool turns = false)
     {
         _loop = loop;
         Environment.SetEnvironmentVariable(AppDataRoot.EnvVar, folder);
@@ -50,8 +54,12 @@ public sealed class Guidance
         var s = new ServiceCollection();
         s.AddLogging(b => { b.SetMinimumLevel(LogLevel.Error); b.AddProvider(new Errors(text => Told?.Invoke("error", text))); });
         s.AddBackendServices();
-        // no search for turns, no recorder and no road map: they have threads and connections of their own, and nobody turns here
-        s.RemoveAll<AgOpenWeb.Services.YouTurn.TurnPlannerService>();
+        // no recorder and no road map: they have threads and connections of their own
+        s.RemoveAll<TurnPlannerService>();
+        // The search for turns not on its own thread but step by step with the fixes, as slowly as on the weakest computer that the program is made for (AgOpenWeb's PlannerClock).
+        const double posesPerFix = SearchOptions.PiPosesPerSecond * 0.1;
+        if (turns) s.AddSingleton(p => new TurnPlannerService(p.GetRequiredService<ILogger<TurnPlannerService>>(), inline: true)
+        { FixesToAnswer = a => a is TurnAnswer t ? Math.Max(1, (int)Math.Ceiling(t.Report.Poses / posesPerFix)) : 1, FillPosesPerFix = posesPerFix });
         s.RemoveAll<AgOpenWeb.Services.Logging.DriveRecorder>();
         s.RemoveAll<AgOpenWeb.Services.Navigation.RoadNavigationService>();
         s.AddSingleton<IUdpCommunicationService>(Udp);
@@ -77,6 +85,7 @@ public sealed class Guidance
         _command = (Action<string, string>)typeof(RemoteServerHost).GetField("_commandHandler", BindingFlags.NonPublic | BindingFlags.Instance)!.GetValue(_server)!;
 
         _steer = sp.GetRequiredService<IAutoSteerService>();
+        _planner = sp.GetService<TurnPlannerService>();
         _control = sp.GetRequiredService<ManualSteerMachineLoop>();
         var fusion = sp.GetRequiredService<IGpsHeadingFusionService>();
         Page = new SceneProjector(sp.GetRequiredService<ApplicationState>(), sp.GetRequiredService<ISectionControlService>(), sp.GetRequiredService<IToolPositionService>(),
@@ -105,6 +114,7 @@ public sealed class Guidance
 
     public void Fix(string sentence)
     {
+        _planner?.NextFix();
         _steer.ProcessGpsDatagram(Encoding.ASCII.GetBytes(sentence), GpsSource.ModulePort);
         _loop.Pump();
     }

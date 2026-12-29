@@ -12,9 +12,9 @@ public sealed class World
     public const double Dt = 0.005;
     private const int StepsPerRow = 20;
     private const double Along = 30 * Math.PI / 180;       // the AB line's heading
-    private const double StartAsideM = 0.3, StartAskew = 2 * Math.PI / 180;
-    private const double LeadM = 12;                       // straight on by hand before AutoSteer goes on
+    private const double LeadM = 12, BowM = 3;             // straight on by hand before AutoSteer goes on; the last of it in a bow, if the wheels are to stand over
     private const double TakenOverM = 3;                   // further off than this, the driver takes the wheel
+    private const double EdgeM = 30;                       // the field's edge lies so far beyond the passes' ends
     private const double Settling = 10;                    // seconds of a pass that the figures leave out
 
     private readonly Case _case;
@@ -31,16 +31,18 @@ public sealed class World
     private readonly List<(double T, string Why)> _takenOver = new();
     private readonly List<(int Pass, double SincePass, double Xte)> _held = new();
     private readonly List<string> _noEffect = new();
-    private readonly StringBuilder _csv = new("t,engaged,xte,asked,actual,pwm,roll,imuHeading,gpsHeading,fixHeading,speed,fix,line,idle,trueXte,trueWheel,trueHeading,trueRoll\n");
+    private readonly StringBuilder _csv = new("t,engaged,xte,asked,actual,pwm,roll,imuHeading,gpsHeading,fixHeading,speed,fix,line,idle,trueXte,trueWheel,trueHeading,trueRoll,turning\n");
     private readonly int _stepsPerFix, _stepsPerLoop;
 
     private long _step, _zero = -1, _passStep;
     private int _pass;
-    private bool _drives, _engaged, _handsOn = true;
+    private bool _drives, _engaged, _handsOn = true, _turning;
     private List<Point> _path = new();
     private int _at;
 
     private readonly record struct Point(double E, double N, double Heading, double Curve);
+
+    private bool Own => _case.Pass.Turns == "own";
 
     /// <summary>Seconds since AutoSteer first went on; -1 before.</summary>
     private double T => _zero < 0 ? -1 : (_step - _zero) * Dt;
@@ -53,7 +55,7 @@ public sealed class World
         _tractor = new Tractor(c, Along + Math.PI / 2);    // the ground falls to the right of the first pass
         _receiver = new Receiver(c);
         _module = new Module(c);
-        _guidance = new Guidance(_loop, data);
+        _guidance = new Guidance(_loop, data, Own);
         _guidance.Told += Heard;
         _guidance.Udp.Sent += m => { if (_module.Take(m, T) is { } answer) _answers.Enqueue(answer); };
     }
@@ -167,13 +169,21 @@ public sealed class World
             }
     }
 
-    // the last metres by hand: straight to 0.3 m right of the pass's line, 2 degrees askew
+    // the last metres by hand, to where the case wants AutoSteer to go on: straight, and the last of them in the bow that the wheels stand in then
     private void Lead(int pass, double startForward, double metres)
     {
-        double heading = HeadingOf(pass), across = pass * _case.Pass.Width + (pass % 2 == 0 ? StartAsideM : -StartAsideM), up = pass % 2 == 0 ? startForward : -startForward;
-        double e = across * Math.Cos(Along) + up * Math.Sin(Along), n = -across * Math.Sin(Along) + up * Math.Cos(Along);
-        double askew = heading + StartAskew;
-        Follow(e - metres * Math.Sin(askew), n - metres * Math.Cos(askew), askew, (metres, 0));
+        var starts = _case.Pass.Starts;
+        double[] start = starts[pass % starts.Length];
+        double bow = start[2] == 0 ? 0 : Math.Min(BowM, metres), curve = Math.Tan(start[2] * Math.PI / 180) / _case.Tractor.Wheelbase;
+        double across = pass * _case.Pass.Width + (pass % 2 == 0 ? start[0] : -start[0]), up = pass % 2 == 0 ? startForward : -startForward;
+        double e = across * Math.Cos(Along) + up * Math.Sin(Along), n = -across * Math.Sin(Along) + up * Math.Cos(Along), askew = HeadingOf(pass) + start[1] * Math.PI / 180;
+        for (int i = 0; i < Math.Round(bow / 0.1); i++)
+        {
+            e -= 0.1 * Math.Sin(askew - curve * 0.05);
+            n -= 0.1 * Math.Cos(askew - curve * 0.05);
+            askew -= curve * 0.1;
+        }
+        Follow(e - (metres - bow) * Math.Sin(askew), n - (metres - bow) * Math.Cos(askew), askew, (metres - bow, 0), (bow, curve));
     }
 
     // round to the next pass by hand: out a little to the other side, then round
@@ -206,7 +216,7 @@ public sealed class World
             _offByItself.Add((T, _told.LastOrDefault(m => m.Kind is "failure" or "status").Text ?? ""));
             TakeWheel(1000);
         }
-        else if (Math.Abs(Aside(_pass)) > TakenOverM)
+        else if (!_turning && Math.Abs(Aside(_pass)) > TakenOverM)
         {
             _engaged = false;
             _takenOver.Add((T, FormattableString.Invariant($"{Aside(_pass):F1} m off the line")));
@@ -265,13 +275,15 @@ public sealed class World
         _guidance.Send("track.latLonAB", FormattableString.Invariant($"{a.Lat:F9},{a.Lon:F9},{b.Lat:F9},{b.Lon:F9}"));
         if (!vm.IsAutoSteerAvailable) _guidance.Send("track.activate", "0");
         Must(Until(() => vm.IsAutoSteerAvailable, 5), "the AB line is not in use");
+        if (Own) Edge();
         Run(1);
         var start = Settings();
         _drives = true;
         Until(() => PathDone && _step % StepsPerRow == 0, 60);
         _zero = _step;
 
-        for (_pass = 0; T < _case.Seconds; _pass++)
+        if (Own) OwnTurns();
+        else for (_pass = 0; T < _case.Seconds; _pass++)
         {
             if (_pass > 0)
             {
@@ -298,6 +310,53 @@ public sealed class World
         return Report(jsonFile, start);
     }
 
+    // The field's edge round the passes, and the program's U-turns switched on. The first pass lies along the left side, so the first turn goes to the right.
+    private void Edge()
+    {
+        var field = _guidance.Vm.State.Field.LocalPlane ?? throw new InvalidOperationException("the field has no place");
+        double w = _case.Pass.Width, across = (Math.Ceiling(_case.Seconds * _case.SpeedAt(0) / 3.6 / _case.Pass.Length) + 4) * w;
+        string Corner(double forward, double aside)
+        {
+            var p = Place(forward * Math.Sin(Along) + aside * Math.Cos(Along), forward * Math.Cos(Along) - aside * Math.Sin(Along));
+            var g = field.ConvertWgs84ToGeoCoord(new Wgs84(p.Lat, p.Lon));
+            return FormattableString.Invariant($"{g.Easting:F3},{g.Northing:F3}");
+        }
+        double from = -EdgeM, to = _case.Pass.Length + EdgeM;
+        _guidance.Send("boundary.fromMapPoints", string.Join(';', Corner(from, -w / 2), Corner(to, -w / 2), Corner(to, across), Corner(from, across)));
+        Must(Until(() => _guidance.Vm.State.Field.CurrentBoundary?.OuterBoundary != null, 10), "the field has no edge");
+        if (!_guidance.Vm.IsYouTurnEnabled) _guidance.Send("youturn.toggle");
+        Must(_guidance.Vm.IsYouTurnEnabled, "the U-turns did not go on");
+    }
+
+    // AutoSteer on from the first pass to the end; the program turns by itself. If it lets go on a pass, the driver holds the wheel for 3 seconds and tries again.
+    private void OwnTurns()
+    {
+        _pass = 0;
+        while (T < _case.Seconds)
+        {
+            _guidance.Send("autosteer.toggle");
+            _guidance.SayYes();
+            _engaged = _guidance.Vm.IsAutoSteerEngaged;
+            _handsOn = !_engaged;
+            _passStep = _step;
+            if (!_engaged) { _offByItself.Add((T, "did not go on: " + (_told.LastOrDefault().Text ?? ""))); return; }
+            while (T < _case.Seconds && _engaged)
+            {
+                Step();
+                bool turning = _guidance.Vm.State.YouTurn.IsExecuting;
+                if (_turning && !turning)
+                {
+                    _passStep = _step;
+                    if (Math.Cos(_tractor.Heading - HeadingOf(_pass)) < 0) { _offByItself.Add((T, "a turn ended the wrong way round")); return; }
+                }
+                if (turning && !_turning) _pass += 1;
+                _turning = turning;
+            }
+            if (_turning) return;
+            Run(3);
+        }
+    }
+
     // ---- what is written down ----
 
     private static string N(double v, string format) => double.IsFinite(v) ? v.ToString(format, CultureInfo.InvariantCulture) : "";
@@ -307,12 +366,12 @@ public sealed class World
         if (T > _case.Seconds) return;
         var tick = _guidance.Page.BuildTick(0);
         double aside = Aside(_pass), deg = 180 / Math.PI;
-        if (_engaged) _held.Add((_pass, (_step - _passStep) * Dt, aside));
-        _csv.AppendJoin(',', N(T, "F1"), tick.IsAutoSteerEngaged ? "1" : "0", tick.GuidanceActive ? N(tick.CrossTrackError, "F4") : "",
+        if (_engaged && !_turning) _held.Add((_pass, (_step - _passStep) * Dt, aside));
+        _csv.AppendJoin(',', N(T, "F1"), tick.IsAutoSteerEngaged && !_turning ? "1" : "0", tick.GuidanceActive ? N(tick.CrossTrackError, "F4") : "",
             N(tick.ChartSetSteer, "F2"), N(tick.ChartActualSteer, "F2"), N(tick.ChartPwm, "F0"), N(tick.Roll, "F2"),
             N(tick.ChartImuHeading, "F2"), N(tick.ChartGpsHeading, "F2"), N(tick.Pose.Heading * deg, "F2"), N(tick.Pose.Speed * 3.6, "F2"),
             tick.Fix.ToString(CultureInfo.InvariantCulture), (_pass + 1).ToString(CultureInfo.InvariantCulture), tick.IsAutoSteerEngaged && tick.ModuleNotSteering ? "1" : "0",
-            N(aside, "F4"), N(_tractor.Wheel, "F3"), N(((_tractor.Heading * deg) % 360 + 360) % 360, "F3"), N(_tractor.RollDeg, "F3")).Append('\n');
+            N(aside, "F4"), N(_tractor.Wheel, "F3"), N(((_tractor.Heading * deg) % 360 + 360) % 360, "F3"), N(_tractor.RollDeg, "F3"), _turning ? "1" : "0").Append('\n');
     }
 
     private object Settings()
