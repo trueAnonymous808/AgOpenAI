@@ -31,7 +31,7 @@ public sealed class World
     private readonly List<(double T, string Why)> _takenOver = new();
     private readonly List<(int Pass, double SincePass, double Xte)> _held = new();
     private readonly List<string> _noEffect = new();
-    private readonly StringBuilder _csv = new("t,engaged,xte,asked,actual,pwm,roll,imuHeading,gpsHeading,fixHeading,speed,fix,line,idle,trueXte,trueWheel,trueHeading,trueRoll,turning\n");
+    private readonly StringBuilder _csv = new("t,engaged,xte,asked,actual,pwm,roll,imuHeading,gpsHeading,fixHeading,speed,fix,line,idle,trueXte,trueWheel,trueHeading,trueRoll,turning,trueAlong\n");
     private readonly int _stepsPerFix, _stepsPerLoop;
 
     private long _step, _zero = -1, _passStep;
@@ -371,7 +371,8 @@ public sealed class World
             N(tick.ChartSetSteer, "F2"), N(tick.ChartActualSteer, "F2"), N(tick.ChartPwm, "F0"), N(tick.Roll, "F2"),
             N(tick.ChartImuHeading, "F2"), N(tick.ChartGpsHeading, "F2"), N(tick.Pose.Heading * deg, "F2"), N(tick.Pose.Speed * 3.6, "F2"),
             tick.Fix.ToString(CultureInfo.InvariantCulture), (_pass + 1).ToString(CultureInfo.InvariantCulture), tick.IsAutoSteerEngaged && tick.ModuleNotSteering ? "1" : "0",
-            N(aside, "F4"), N(_tractor.Wheel, "F3"), N(((_tractor.Heading * deg) % 360 + 360) % 360, "F3"), N(_tractor.RollDeg, "F3"), _turning ? "1" : "0").Append('\n');
+            N(aside, "F4"), N(_tractor.Wheel, "F3"), N(((_tractor.Heading * deg) % 360 + 360) % 360, "F3"), N(_tractor.RollDeg, "F3"), _turning ? "1" : "0",
+            N(_tractor.E * Math.Sin(Along) + _tractor.N * Math.Cos(Along), "F2")).Append('\n');
     }
 
     private object Settings()

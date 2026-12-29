@@ -63,8 +63,8 @@ one figure. `pass.starts`: how the tractor stands when AutoSteer goes on after a
 degrees that the wheels stand over to the right.
 
 For each case `<folder>/<name>.csv` at 10 Hz with a header, as the page gets it (the same source as `TickDto` and `StatusBarDto` in `SceneProjector.cs`), then the truth:
-`t, engaged, xte, asked, actual, pwm, roll, imuHeading, gpsHeading, fixHeading, speed, fix, line, idle | trueXte, trueWheel, trueHeading, trueRoll, turning`
-(degrees, metres, km/h; `line` counts the passes; empty where the program has no value; `imuHeading` and `gpsHeading` are the page's two chart values).
+`t, engaged, xte, asked, actual, pwm, roll, imuHeading, gpsHeading, fixHeading, speed, fix, line, idle | trueXte, trueWheel, trueHeading, trueRoll, turning, trueAlong`
+(degrees, metres, km/h; `trueAlong`: metres along the line's heading, the same way for all passes; `line` counts the passes; empty where the program has no value; `imuHeading` and `gpsHeading` are the page's two chart values).
 And `<folder>/<name>.json`: the settings at the start and at the end (all of `AutoSteerConfigDto`, with what it learnt and tuned by itself), the program's messages with their time, the last tractor check, whether AutoSteer went off
 by itself and when, and the root mean square and mean of `trueXte` without the first 10 seconds of every pass.
 

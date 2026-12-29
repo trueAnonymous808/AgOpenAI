@@ -12,6 +12,7 @@ says when it is not sure, names what else it may be, and sets nothing without th
 | `rig.csproj`, `*.cs` | The rig: AgOpenWeb's own guidance in one process with a simulated tractor, module, receiver and field. No network |
 | `make.py` | Invents tractors: sound ones, the same with small things that do no harm, with one thing wrong, with other settings |
 | `../ui/drive.js`, `sums.cjs` | What the page makes of a drive: some 160 numbers such as how far the wheels swing round the angle that was asked for. No position, no name. The rig's drives go through the same code |
+| `joints.py` | Whether a tape at the joints of three passes tells where the implement runs: invented tractors with a wrong implement's or antenna's place, roll zero or width drive, are measured as a driver would, with the tape's error, get what `../service/aoa/joints.py` proposes, and drive again |
 | `teach.py`, `advise.py` | Teach the two, and write `../knowledge/steer.json` and `../knowledge/advise.json`. With `--look` they only tell how well it goes with tractors that were kept back |
 | `again.py` | Drives the adviser's tractors again with what it proposes for them: a network that is asked for the best of a thousand settings finds those where it is mistaken, so it has to see what became of its proposals |
 | `exam.json`, `exam-answers.json` | 60 tractors with a known fault, written by somebody who did not see how the others are made. Counted once, then looked at: what was missed there made the lessons better, so it proves nothing any more |
@@ -46,6 +47,21 @@ What went wrong on the way, since it says what the lessons have to be like:
 
 All of it is the simulator. A real tractor has more than one thing wrong at a time, and faults that nobody thought of.
 
+## What a tape says of the joints
+
+An implement that runs beside the place that is set for it shows on no screen. The driver measures the joints left and right of the middle one of three passes; `joints.py` does the same with made-up tractors
+(implement, antenna and width mostly less than 12 cm off, half of them not at all, the roll's zero up to 1.5 degrees, with 1 cm of the tape's error), and `../service/aoa/joints.py` works it out.
+
+| | |
+|---|---|
+| How far off the reckoning is, 110 tractors: in 19 of 20 cases less than | 3.8 cm to the side at one place, 2.5 at two, 1.9 at three; for the distance of the passes 4.7, 3.4 and 2.4 |
+| The offset it proposed, other tractors that were driven again with it | 82 proposals, **76 made the joints more even**: the two halves of 46 and 36 from 11.5 to 1.6 cm and from 8.6 to 1.5 in the middle. Six made them up to 1.3 cm more uneven: tractors that steer so unsteadily that no three places tell much |
+| The overlap that it tells, but never sets | 41, of which 37 made the distance of the passes more even: from 4.7 to 0.7 cm and from 6.2 to 1.3. Three of the other four were good before and got 2 to 3.4 cm worse |
+| Places too different to say anything | 6 of 126 |
+
+A roll that is counted the wrong way round does not show so on an even slope: every pass lies beside to the same side, and the joints are even. Therefore the second card, which asks which side of the leaning tractor is lower.
+What the screen itself shows of a tractor that always runs beside the line happened in only two of these tractors; how that is counted is worked out and tested, but not driven.
+
 ## From nothing
 
 ```bash
@@ -59,5 +75,6 @@ python steer/again.py trial/work/rig/rig.exe trial/work/steer 15 24      # what 
 python steer/exam.py faults trial/work/rig/rig.exe trial/work/steer/exam exam5
 python steer/exam.py faults trial/work/rig/rig.exe trial/work/steer/exam exam3 6     # an earlier one, steered by Automatic
 python steer/exam.py settings trial/work/rig/rig.exe trial/work/steer/prove 300 931000
+python steer/joints.py trial/work/rig/rig.exe trial/work/joints 72 500     # the tape, 72 tractors from number 500 on, a minute and a half
 python steer/exam.py sample trial/work/rig/rig.exe trial/work/steer/sample && WRITE=1 node --test tests/drive.test.mjs
 ```

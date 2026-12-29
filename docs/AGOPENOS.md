@@ -211,6 +211,29 @@ latest. A wish that reaches the program's page more than 2 s after the touch is 
 what is sent, and without this the panel would say "set" all the same. `ask.js` only waits for the promise.
 Leave out `apply` and the panel shows the proposal without the button. `drove`, `tuned10` and the like must not be written into any log. The files besides: `knowledge/steer.json` and `knowledge/advise.json`.
 
+### What was measured with a tape
+
+No screen shows an implement that runs beside the place that is set, for the program believes it to be there. The joints of three neighbouring passes show it. The page has a card for them behind
+"There is a gap between two passes", and works out from the two numbers how far to the side the implement runs and how much too far apart the passes lie (`service/aoa/joints.py`). It needs three things more:
+
+1. `server.py` lets the request `tape` through, besides `open`, `find`, `answer`, `hear` and `say`.
+2. `mount({...})` gets what is set for the implement, in metres. **Without `tool` there is no card and no button**, and everything is as before:
+
+```js
+tool: () => told.tool,        // {offset: config.tool.offset, overlap: config.tool.overlap, turns: config.tool.isReversible}
+```
+
+3. `apply` gets `{'tool.offset': 0.04}`, alone, never together with settings of the steering, and only after a touch. Allow it from -25 to 25 (metres, + to the right), send `config.set|tool.offset:<m>` and then
+   `profile.save`, not `autosteer.sendSave`. As with the others it counts as set when the program tells it back. "Put the old values back" sends the old one the same way.
+
+**The program switches AutoSteer off when the implement's offset is changed** (`MainViewModel.SettingsUnderAutoSteer.cs`). With `steer: true` in the state the page therefore sets nothing and says that AutoSteer has to
+be switched off first. Refuse it in `apply` as well: the state may be two seconds old.
+
+The overlap is never set, only told: in a field already begun the passes still to come would move. The card takes what is said, too, in the languages that the machine hears by itself: "left twelve centimetres
+wider, right three narrower".
+
+"Check which way the roll is counted" lies behind three questions, once a sample with a `roll` has come. The samples must therefore go on while the tractor stands and AutoSteer is off, as they do above. It sets nothing.
+
 ## To try before it is given to anyone
 
 1. The page of a terminal in a virtual machine: open, type, touch, "Show me", all with the simulator on, 1280 × 800 and 800 × 1280, Hungarian, Urdu, Chinese.

@@ -48,6 +48,19 @@
 .aoa-body > p { margin:16px 4px; font-size:19px; line-height:1.45; }
 .aoa-heard { font-style:italic; color:var(--muted,#9fb3cc); }
 .aoa-stop { margin-top:16px; color:var(--muted,#9fb3cc); }
+/* The card for what was measured with a tape. */
+.aoa-card { display:block; margin:16px 4px 8px; font-size:20px; }
+.aoa-card ~ p { margin:12px 4px; font-size:18px; line-height:1.4; }
+.aoa-passes { display:block; width:100%; height:auto; max-width:330px; margin:12px auto; fill:var(--raised,#1b2333); stroke:var(--muted,#9fb3cc); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+.aoa-passes path + path { fill:none; } .aoa-passes .aoa-joint { stroke:#f2a33a; stroke-width:6; }
+.aoa-joint-row { margin:0 0 10px; padding:6px 4px; border-inline-start:4px solid transparent; } .aoa-joint-row.aoa-missing { border-color:#f2a33a; }
+.aoa-joint-row > span { display:block; margin-bottom:4px; font-size:17px; } .aoa-joint-row > div { display:flex; align-items:center; gap:6px; }
+.aoa-joint-row input { flex:none; width:76px; height:56px; padding:0 8px; font-size:22px; text-align:center; color:inherit; background:var(--bg,#0f1115); border:1px solid var(--line,#2a3550); border-radius:8px; user-select:text; }
+.aoa-joint-row input:focus { outline:2px solid var(--accent,#2f7fd1); }
+.aoa-way { flex:1 1 0; min-width:0; min-height:56px; padding:4px; font-size:17px; line-height:1.15; overflow-wrap:anywhere; color:inherit; background:var(--raised,#1b2333); border:2px solid var(--line,#2a3550); border-radius:8px; }
+.aoa-way[aria-pressed=true] { background:var(--accent,#2f7fd1); border-color:#fff; }
+.aoa-room { height:200px; } .aoa-joint-row input { scroll-margin:40px 0 210px; }
+.aoa-sides { display:flex; gap:10px; margin:0 0 16px; } .aoa-low { flex:1 1 0; min-width:0; min-height:88px; padding:6px 10px; overflow-wrap:anywhere; } .aoa-low:disabled { opacity:.35; }
 /* What is left of the panel after "Show me": the answer, so that one can follow it with the buttons in view. */
 #aoa-note { position:absolute; z-index:4; top:72px; left:50%; transform:translateX(-50%); width:min(560px,calc(100% - 24px)); display:flex; gap:10px; padding:12px 12px 12px 18px;
   background:var(--panel,#161b24); color:var(--text,#e7eef9); border:2px solid var(--accent,#2f7fd1); border-radius:12px; box-shadow:0 4px 24px rgba(0,0,0,.5); }

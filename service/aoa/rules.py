@@ -11,7 +11,7 @@ state (what is not known is left out, or None):
   ntrip     the correction is switched on          data      it arrives
 and what the program found out about the tractor: findings.py.
 """
-from . import findings, steer
+from . import findings, joints, steer
 
 KINDS = {"said": str, "ago": (int, float), "fix": int, "modules": dict} | findings.KINDS        # the others are true or false
 
@@ -76,4 +76,4 @@ def steering(state):
     return "press" if s.get("line") else "unknown"
 
 
-CODES = {c for c, _ in SAID} | {"program", "not-operator", "simulator", "module-silent", "module-idle", "steers", "rtk-back", "press", "unknown"} | findings.CODES | steer.CODES
+CODES = {c for c, _ in SAID} | {"program", "not-operator", "simulator", "module-silent", "module-idle", "steers", "rtk-back", "press", "unknown"} | findings.CODES | joints.CODES | steer.CODES

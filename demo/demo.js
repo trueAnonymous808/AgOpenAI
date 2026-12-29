@@ -14,6 +14,10 @@ const state = () => ({ app: m.app, operator: m.operator, steer: m.steer, idle: m
   held: m.suggests ? 'Roll zero\x1eStarting value {start}, suggested {new}\x1fstart=0.10°\x1fnew=1.90°' : '', ...(m.said ? { said: SAID[m.said], ago: 5 } : {}) });
 // How it steers: what is set, and a drive of the test rig (tests/drive.json) with a gain that is far too high.
 const set = {}; let drives = null, at = 0;
+const tool = { offset: 0, overlap: 0, turns: false };
+// How far it leans to the right, as the program reads it, while it stands.
+let leans = 0;
+setInterval(() => { if (leans) ask.drive({ t: at += 0.1, engaged: false, line: 0, speed: 0, pwm: 0, roll: leans }); }, 100);
 const tuned = () => ({ ...(drives?.learnt || {}), gain: set.proportionalGain, minPwm: set.minPwm, maxPwm: set.maxPwm, hold: set.steerResponseHold, integral: set.integralGain });
 async function drive() {
   drives = await (await fetch('/drive.json')).json();
@@ -29,7 +33,8 @@ function el(tag, props, ...kids) { const e = Object.assign(document.createElemen
 const ask = AgOpenAI.mount({
   box: document.querySelector('main'), button: $('st-ask'), lang: () => lang, rtl: () => RTL.includes(lang), state,
   call: async r => (await fetch('/api/ask', { method: 'POST', body: JSON.stringify(r) })).json(),
-  page: name => { page = name; draw(); }, tuned, apply: async all => { Object.assign(set, all); draw(); },
+  page: name => { page = name; draw(); }, tuned, tool: () => tool,
+  apply: async all => { for (const [n, v] of Object.entries(all)) n === 'tool.offset' ? (tool.offset = v, m.steer = false) : set[n] = v; draw(); },
 });
 function draw() {
   $('t1').textContent = STR.en['tab-program']; $('t2').textContent = STR.en['tab-system'];
@@ -40,7 +45,8 @@ function draw() {
   $('demo').replaceChildren(el('h1', { textContent: 'A made-up machine' }), el('p', { textContent: 'Set how it is, then press ? at the left. Open page: ' + page }), choose,
     ...Object.entries(LABELS).map(([k, label]) => el('label', { className: 'row' }, el('input', { type: 'checkbox', checked: m[k], onchange: e => { m[k] = e.target.checked; } }), el('span', { className: 'name', textContent: label }))),
     el('p', { textContent: 'The program said just now:' }), said,
-    el('p', { textContent: 'Steering: ' + (Object.entries(set).map(([n, v]) => n + ' ' + v).join(', ') || 'nothing driven yet') }), el('button', { id: 'drove', textContent: 'Drive two minutes', onclick: async () => { await drive(); draw(); } }));
+    el('p', { textContent: 'Steering: ' + (Object.entries(set).map(([n, v]) => n + ' ' + v).join(', ') || 'nothing driven yet') }), el('button', { id: 'drove', textContent: 'Drive two minutes', onclick: async () => { await drive(); draw(); } }),
+    el('p', { textContent: `Implement: ${tool.offset} m to the right, ${tool.overlap} m overlap. Leans to the right, degrees:` }), el('input', { id: 'leans', type: 'number', value: leans, onchange: e => { leans = +e.target.value; } }));
 }
 $('tab-program').onclick = () => { page = 'program'; draw(); };
 $('tab-system').onclick = () => { page = 'ready'; draw(); };

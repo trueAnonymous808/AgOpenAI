@@ -7,7 +7,7 @@ import secrets
 import threading
 import time
 
-from . import aloud, cloud, findings, local, name, rules, search, steer, texts
+from . import aloud, cloud, findings, joints, local, name, rules, said, search, steer, texts
 
 PAGES = {"program", "ready", "wifi", "mobile", "wired", "screen", "region", "fields", "worklog", "usb", "together", "update", "service", "test", "power"}
 TOPICS = ("steering", "gps", "work", "fields", "vehicle", "networks", "machine", "help")
@@ -20,6 +20,8 @@ BACK = 1.0          # seconds until the memory of a voice that was just stopped 
 CLEAR, ALSO = 0.5, 0.05
 # The questions that are answered from the way the tractor drove, when the page tells it.
 DROVE = {"weaves", "slow-steer", "beside-line", "tractor-check", "what-to-set"}
+LEANS = 3           # degrees that the program must read before anybody can say which side is lower
+OFFSET = 25         # m that the program takes as an implement's offset
 
 
 class Refused(Exception):
@@ -175,7 +177,7 @@ class Helper:
         return {}
 
     def ask(self, req):
-        """One request of the page, one answer. {"do": "open" | "find" | "hear" | "answer" | "say", "lang": ..., "state": {...}, "text" | "sound" | "id": ...}"""
+        """One request of the page, one answer. {"do": "open" | "find" | "hear" | "answer" | "say" | "tape", "lang": ..., "state": {...}, "text" | "sound" | "id": ...}"""
         if req.get("do") == "say":
             try:
                 return self._say(req)
@@ -232,7 +234,72 @@ class Helper:
             if hits and hits[0][1] >= SURE and (len(hits) == 1 or hits[0][1] >= AHEAD * hits[1][1]):
                 out |= {"answer": self._answer(k, hits[0][0], state, req.get("drive")), "hits": out["hits"][1:]}
             return out
+        if do == "tape":
+            return self._tape(k, req, state)
         raise Refused("unknown")
+
+    def _tape(self, k, req, state):
+        """What the driver measured outside, where no screen shows it. One of three:
+        said    a sentence with the two joints in it: see said.py
+        roll    what the program reads (degrees, + to the right), and low, the side that truly is lower: is it counted the right way round?
+        places  [[left, right], ...] in cm, see joints.py; tool {offset, overlap (m), turns}, what is set for the implement; before: what came out before the last change"""
+        if "said" in req:
+            return said.joints(req["said"][:LONGEST], req.get("lang"), bool(state.get("inches"))) if isinstance(req["said"], str) else {"joints": None}
+        why, about = lambda code: k["why"].get(code, []), "roll-zero" if "roll" in req else "pass-gap"
+        if about not in k["shown"] or not why("tape"):
+            raise Refused("unknown")
+        out = self._title(k["shown"][about]) | {"page": "program"}
+        if "roll" in req:
+            roll, low = req["roll"], req.get("low")
+            if type(roll) not in (int, float) or not LEANS <= abs(roll) <= 90 or low not in ("left", "right"):
+                raise Refused("unknown")
+            code = "lean-right" if (roll > 0) == (low == "right") else "lean-wrong"
+            return {"answer": out | {"code": code, "lead": why(code), "list": [], "parts": why("lean-do" if code == "lean-wrong" else "lean-sure")}}
+        if not (places := joints.clean(req.get("places"))):
+            raise Refused("unknown")
+        size = lambda cm: f"{abs(cm) / 2.54:.1f} in" if state.get("inches") else f"{abs(cm):.0f} cm"
+        far = lambda cm: f"\u2066{size(cm)}\u2069"
+        say = lambda code, **lengths: "".join(t for t, _ in why(code)).replace("{off}", lengths.get("off", "")).replace("{from}", lengths.get("from_", "")).replace("{to}", lengths.get("to", ""))
+        drive, tool = req.get("drive"), req.get("tool")
+        found = joints.reckon(places, steer.clean(drive) if isinstance(drive, dict) else None)
+        beside, wide, lines = found["beside"], found["wide"], []
+        out |= {"code": "tape", "lead": why("tape"), "list": lines, "parts": []}
+        if found["apart"]:
+            lines.append(["look", say("tape-differs")])
+            return {"answer": out}
+        before = req.get("before")
+        if worse := type(before) in (int, float) and abs(beside) > abs(before) + 1:
+            lines.append(["look", say("tape-worse")])
+            out["back"] = True
+        if beside:
+            lines.append(["bad", say("tape-right" if beside > 0 else "tape-left", off=far(beside))])
+        if found["screen"]:
+            lines.append(["look", say("tape-screen", off=far(found["screen"]))])
+        numbers = isinstance(tool, dict) and all(type(tool.get(n)) in (int, float) and abs(tool[n]) <= OFFSET for n in ("offset", "overlap"))
+        # The program itself doubts the antenna's place: the implement's offset must not make up for that.
+        antenna = [findings.say(r[3], k["app"], state.get("inches")) for r in findings.bad(state) if r[1] == "Antenna to the side" and r[3]] if beside else []
+        if antenna:
+            lines.append(["look", say("tape-first") + " " + antenna[0]])
+        if wide:
+            lines.append(["bad", say("tape-far" if wide > 0 else "tape-close", off=far(wide))])
+            if numbers:
+                new = 100 * tool["overlap"] + wide
+                word = k["app"].get("Overlap" if new > 0 else "Gap", "Overlap" if new > 0 else "Gap") + " " if round(new) else ""
+                lines.append(["look", say("tape-width", to=word + far(new))])
+            out["parts"] = k["shown"]["overlap"]["parts"] if "overlap" in k["shown"] else []
+        if not beside and not wide and not found["screen"]:
+            lines.append(["good", say("tape-good")])
+        if len(places) < joints.PLACES:
+            lines.append(["", say("tape-few", from_=far(joints.BESIDE[len(places) - 1]), to=far(joints.BESIDE[-1]))])
+        # A reversible plough's offset turns over with it: what is uneven there comes from the antenna. The program's own wizard finds the antenna's place.
+        if beside and (antenna or numbers and tool.get("turns")):
+            out["parts"] = k["shown"][about]["parts"]
+        elif beside and numbers and not worse:
+            was, is_ = tool["offset"], round(tool["offset"] + beside / 100, 3)
+            if abs(is_) <= OFFSET:
+                shown = lambda m: ("◄ " if m < -0.004 else "") + size(100 * m) + (" ►" if m > 0.004 else "")
+                out |= {"set": {"say": say("tape-set"), "all": [["tool.offset", k["app"].get("Tool offset", "Tool offset"), was, is_, shown(was), shown(is_)]], "tape": beside}, "parts": why("tape-roll")}
+        return {"answer": out}
 
     def _meant(self, k, req, state):
         """The answer to what the network understood; None without it. sure: [[meaning, share], ...], the likeliest first; after: the entry that was

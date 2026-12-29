@@ -13,6 +13,8 @@
      // With drive.js on the page, too, it can say what is wrong with the steering, and what would serve it better:
      tuned: () => ({gain, minPwm, maxPwm, hold, integral, wheelbase, offset, dead, rate, centre, method}),       // what is set and learnt now, see drive.js
      apply: async all => {},   // sets {proportionalGain: 24, ...}; called only when the driver touches the button for it
+     // With this, too, the driver can measure the joints of three passes with a tape, and it works out how far beside the implement runs; apply then gets {'tool.offset': 0.04} (m):
+     tool: () => ({offset, overlap, turns}),       // what is set for the implement (m, + to the right, + overlap), and whether it is a reversible plough
    });
    ask.drive(sample);          // what the program draws, ten times a second: see add() in drive.js
    ask.close();                // for example when the machine shuts down
@@ -47,6 +49,8 @@ const AgOpenAI = (() => {
   const LENS = 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 21 21';
   const SOUND = 'M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11', QUIET = 'M7 7h10v10H7z';
   const MIC = 'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4M9 21h6';
+  const STALE = 2 * 3600e3;                      // ms: older numbers of a tape are not this field's any more
+  const LEANS = 3;                               // degrees: from there on anybody can say which side is lower (service/aoa/helper.py)
   const RATE = 16000, LONGEST = 15 * RATE, DONE = 28, UNSURE = 95, PATIENT = 190, SPOKE = 5, PLAIN = 3, LATER = 12;     // numbers of 32 ms: silent after the question, after what may have been the cab's noise, before it; a word, and how plain it has to be; how sure it is of the name still grows
   const CLEAR = 0;                               // so sure it has to be of the name while it reads aloud: its own voice is in the microphone, too (docs/PLAN-VOICE.md)
   const PAUSE = 0.25, SOFT = 0.15;                // s between two sentences; how loud it reads on while it is not sure whether it was called
@@ -56,7 +60,7 @@ const AgOpenAI = (() => {
   const kept = { may(what = 'speech') { try { return { yes: true, no: false }[localStorage.getItem('aoa-' + what)] ?? null; } catch { return null; } },
     allow(yes, what = 'speech') { try { localStorage.setItem('aoa-' + what, yes ? 'yes' : 'no'); } catch { /* asked again next time */ } } };
 
-  function mount({ box, button, call, lang, rtl, state, page, may = kept.may, allow = kept.allow, tuned = () => ({}), apply }) {
+  function mount({ box, button, call, lang, rtl, state, page, may = kept.may, allow = kept.allow, tuned = () => ({}), apply, tool = null }) {
     let text = {}, first = null, turn = 0;       // turn: an answer that comes after the next question is dropped
     const title = h('b'), body = h('div.aoa-body'), close = h('button.aoa-x', { onclick: shut }, '✕');
     const input = h('input', { type: 'search', maxlength: 300, autocomplete: 'off', spellcheck: 'false' });
@@ -87,7 +91,7 @@ const AgOpenAI = (() => {
       const mine = ++turn;
       silent();
       let answer = null;
-      try { answer = await call({ ...request, ...(['find', 'answer'].includes(request.do) ? sums() : {}), lang: lang(), state: state() || {} }); if (!answer || answer.error) throw answer; }
+      try { answer = await call({ ...request, ...(['find', 'answer', 'tape'].includes(request.do) ? sums() : {}), lang: lang(), state: state() || {} }); if (!answer || answer.error) throw answer; }
       catch { if (mine === turn) body.replaceChildren(h('p', null, text.failed || 'The helper does not answer now.'), first ? back() : ''); return; }
       if (mine === turn) { show(answer); body.scrollTop = 0; }
     }
@@ -156,7 +160,8 @@ const AgOpenAI = (() => {
     const softly = yes => reading?.loud?.gain.setTargetAtTime(yes ? SOFT : 1, reading.on.currentTime, 0.03);
     function sayer() { const b = body.querySelector('.aoa-say'); if (b) { b.classList.toggle('on', !!reading); b.firstChild.replaceWith(drawn(reading ? QUIET : SOUND)); } }
     // What there is to be read of an answer, a line for each piece.
-    const spelt = a => [...(a.lead?.length ? [a.lead.map(p => p[0]).join(''), ...a.list.map(l => l[1])] : []), ...(a.set ? [a.set.say, ...a.set.all.map(([, name, , is]) => `${name}: ${is}`)] : []), a.parts.map(p => p[0]).join('')].filter(Boolean).join('\n');
+    const sided = s => String(s).replace(/^◄ (.*)|^(.*) ►$/, (_, left, right) => `${left || right}, ${text[left ? 'tape-left' : 'tape-right'].toLocaleLowerCase(lang())}`);
+    const spelt = a => [...(a.lead?.length ? [a.lead.map(p => p[0]).join(''), ...a.list.map(l => l[1])] : []), ...(a.set ? [a.set.say, ...a.set.all.map(([, name, , is, , shown]) => `${name}: ${shown ? sided(shown) : is}`)] : []), a.parts.map(p => p[0]).join('')].filter(Boolean).join('\n');
     const offered = a => [a.hits.length ? text.meant : text.none, ...(a.hits.length ? a.hits : []).map(q => q.ask)].join('\n');
     const tell = (code, ...more) => { turn++; silent(); body.replaceChildren(h('p', { role: 'status' }, text[code]), ...more, back()); body.scrollTop = 0; };
 
@@ -280,7 +285,7 @@ const AgOpenAI = (() => {
       silent();
       if (a.heard) { record(false); rest(); return panel.hidden ? open(() => heard(a)) : (turn++, heard(a)); }
       talk = { parts: [], count: 0, still: 0, spoke: 0, plain: 0 };        // the name alone: now the question
-      if (panel.hidden) open(); else { start(); light(true); }
+      if (panel.hidden) open(); else { if (!card) start(); light(true); }
       mine.more.forEach(m => { if (talk) hears(m); });
     }
     const coded = blob => new Promise((yes, no) => { const r = new FileReader(); r.onload = () => yes(r.result.split(',')[1]); r.onerror = no; r.readAsDataURL(blob); });
@@ -296,6 +301,11 @@ const AgOpenAI = (() => {
     function heard(a) {
       // Without the internet the ready questions are still there.
       if (a.sorry) { const code = text[a.sorry] ? a.sorry : 'failed'; tell(code, ...(['offline', 'used-up'].includes(a.sorry) ? first.now.map(question) : [])); return read(text[code]); }
+      // What was measured may be said, too: it goes to its place on the card. Anything else is a question.
+      if (filling && !a.asked) {
+        const mine = turn, on = b => { if (mine === turn) b?.joints ? into(b.joints, b.place) : heard({ ...a, asked: true }); };
+        return void call({ do: 'tape', said: a.heard, lang: lang(), state: state() || {} }).then(on, () => on(null));
+      }
       input.value = a.heard;                     // to put right what was heard wrong
       const mine = turn, put = b => { found(b); body.prepend(h('p.aoa-heard', { dir: 'auto' }, a.heard)); read(b.answer ? spelt(b.answer) : offered(b)); };
       if (!mind) return put(a);
@@ -304,9 +314,83 @@ const AgOpenAI = (() => {
     }
 
     const question = q => h('button.aoa-q', { ...way(q), onclick: () => get({ do: 'answer', id: q.id }, a => answer(a.answer, [])) }, q.ask);
-    const back = () => h('button.aoa-q', { onclick: start }, '‹ ' + (text.back || ''));
+    const back = (to = card || start) => h('button.aoa-q', { onclick: () => to() }, '‹ ' + (text.back || ''));
 
-    function start() { turn++; silent(); last = null; if (first) draw(); body.scrollTop = 0; }
+    /* What no screen shows is measured outside, with a tape: the joints on both sides of the middle one of three passes. The driver types the numbers or says them. */
+    let card = null;                             // tape or lean, as long as it, or what came of it, stands there
+    let filling = false;                         // the card itself stands there, not what came of it: then numbers that are said belong onto it
+    let taped = null;                            // what was set because of it: {before: cm to the side, old: {name: value}, now: value}
+    // Only as long as it is still what was set: with another implement, or when it was changed by hand, the old value is no use any more.
+    const again = () => { if (taped && !(Math.abs((tool() || {}).offset - taped.now) < 0.0005)) taped = null; return taped; };
+    const blank = () => [1, 2, 3].map(() => ({ left: { far: '', way: 0 }, right: { far: '', way: 0 } }));       // way: 1 wider, -1 narrower, 0 not said
+    let places = blank(), wrote = 0, set0 = '';      // when the last number was written, and what was set for the implement then
+    const inches = () => !!(state() || {}).inches, size = j => j.far.trim() === '' ? NaN : +j.far.replace(',', '.') * (inches() ? 2.54 : 1);
+    const right = j => { const cm = size(j); return cm >= 0 && cm <= 100 && (cm === 0 || j.way !== 0); };
+    const begun = p => !!(p.left.far || p.right.far), whole = p => right(p.left) && right(p.right);
+    const PASSES = 'M8 6h84v88H8zM108 6h84v88h-84zM208 6h84v88h-84z', ARROWS = 'M50 28v44M40 62l10 12 10-12M150 72V28M140 38l10-12 10 12M250 28v44M240 62l10 12 10-12';
+    function picture() {
+      const s = drawn(PASSES), a = drawn(ARROWS).firstChild, joints = drawn('M100 2v96M200 2v96').firstChild;
+      s.setAttribute('viewBox', '0 0 300 100'); s.setAttribute('class', 'aoa-passes'); s.setAttribute('aria-hidden', 'true'); joints.setAttribute('class', 'aoa-joint'); s.append(a, joints);
+      return s;
+    }
+    function tape(missing) {
+      turn++; silent(); card = tape; filling = true;
+      // Another implement, or another day: nothing old may stand there.
+      const now = JSON.stringify(tool() || {});
+      if (now !== set0 || Date.now() - wrote > STALE) places = blank();
+      set0 = now; wrote = Date.now();
+      const joint = (p, side) => {
+        const j = p[side], ways = [[1, 'wider'], [-1, 'narrower']].map(([way, name]) => h('button.aoa-way', { 'aria-pressed': String(j.way === way), onclick: () => { j.way = way; mark(); } }, text['tape-' + name]));
+        const far = h('input', { type: 'text', inputmode: 'decimal', maxlength: 5, autocomplete: 'off', 'aria-label': text['tape-' + side] });
+        far.value = j.far;
+        const line = h('div.aoa-joint-row', null, h('span', null, text['tape-' + side]), h('div', null, far, h('span', { dir: 'ltr' }, inches() ? 'in' : 'cm'), ...ways));
+        const mark = () => { ways.forEach((b, i) => b.setAttribute('aria-pressed', String(j.way === [1, -1][i]))); if (right(j)) line.classList.remove('aoa-missing'); };
+        far.addEventListener('input', () => { j.far = far.value = far.value.replace(/[^\d.,]/g, ''); wrote = Date.now(); mark(); });
+        far.addEventListener('focus', () => { typing = far; board(true); far.scrollIntoView({ block: 'nearest' }); });
+        far.addEventListener('blur', unboard);
+        far.addEventListener('keydown', e => { if (e.key === 'Enter') far.blur(); });
+        line.classList.toggle('aoa-missing', !!missing && !right(j) && (begun(p) || p === places[0]));
+        return line;
+      };
+      body.replaceChildren(h('b.aoa-card', null, text.tape), picture(), h('p', null, text['tape-how']),
+        ...places.flatMap((p, i) => [h('h2', null, text['tape-place'].replace('{n}', i + 1)), joint(p, 'left'), joint(p, 'right')]),
+        h('button.aoa-main', { onclick: count }, text['tape-count']), ...(places.some(begun) ? [h('button.aoa-main.aoa-no', { onclick: () => { places = blank(); tape(); } }, text['tape-anew'])] : []), ...(again() && apply ? [undo(taped)] : []), back(start), h('div.aoa-room'));      // room for the keys, there all the time: nothing may move under a finger
+      body.scrollTop = 0;
+      body.querySelector('.aoa-missing')?.scrollIntoView({ block: 'center' });
+    }
+    function count() {
+      const some = places.filter(begun);
+      if (!some.length || !some.every(whole)) return tape(true);
+      const cm = j => Math.round(10 * size(j)) / 10 * (j.way || 1);
+      get({ do: 'tape', places: some.map(p => [cm(p.left), cm(p.right)]), tool: tool(), ...(again() ? { before: taped.before } : {}) }, a => answer(a.answer, []));
+    }
+    // Said: {left: [12, 1], right: [3, -1]}. It goes to the place that was named, or to the first that is not whole, and is read back. All whole and none named: it is not known what for, so nothing changes.
+    function into(joints, place) {
+      const at = place ? place - 1 : places.findIndex(p => !whole(p)), p = places[at];
+      if (!p) return tape();
+      for (const side in joints) p[side] = { far: String(joints[side][0]), way: joints[side][1] };
+      tape(true);
+      const said = side => { const j = p[side]; return j.far && `${text['tape-' + side]}: ${j.far} ${inches() ? 'in' : 'cm'} ${j.way ? text[j.way > 0 ? 'tape-wider' : 'tape-narrower'] : ''}`; };
+      read([text['tape-place'].replace('{n}', at + 1), said('left'), said('right')].filter(Boolean).join('\n'));
+    }
+    /* Whether the roll is counted the right way round no drive tells: on an even slope every pass lies beside by the same. But whoever sits on a tractor that leans sees which side is lower. */
+    let roll = null, rolled = -1e9;              // degrees, + to the right, over about a second; when it came
+    const leans = () => performance.now() - rolled < 3000 && Math.abs(roll) >= LEANS;
+    function lean() {
+      turn++; silent(); card = lean; filling = false;
+      const side = low => h('button.aoa-main.aoa-low', { onclick: () => { if (leans()) get({ do: 'tape', roll: Math.round(10 * roll) / 10, low }, a => answer(a.answer, [])); } }, text['lean-' + low]);
+      body.replaceChildren(h('b.aoa-card', null, text.lean), h('p', null, text['lean-how']), h('p.aoa-little', { role: 'status' }, text['lean-little']), h('div.aoa-sides', { dir: 'ltr' }, side('left'), side('right')), back(start));
+      body.scrollTop = 0; tilt();
+    }
+    function tilt() {
+      const ok = leans(), little = body.querySelector('.aoa-little');
+      if (!little) return;
+      little.style.visibility = ok ? 'hidden' : ''; body.querySelectorAll('.aoa-low').forEach(b => { b.disabled = !ok; });
+    }
+    const measures = a => [...(tool && text.tape && a.id === 'pass-gap' && a.code !== 'tape' ? [h('button.aoa-q', { onclick: () => tape() }, text.tape)] : []),
+      ...(tool && text.lean && roll !== null && ['pass-gap', 'beside-line', 'roll-zero'].includes(a.id) && !/^lean/.test(a.code) ? [h('button.aoa-q', { onclick: lean }, text.lean)] : [])];
+
+    function start() { turn++; silent(); last = card = null; filling = false; if (first) draw(); body.scrollTop = 0; }
     function draw() {
       body.replaceChildren(h('h2', null, text.often), ...first.now.map(question), h('h2', null, text.all),
         ...first.topics.map(({ topic, all }) => {
@@ -315,25 +399,36 @@ const AgOpenAI = (() => {
         }).flat(), ...(!mic.hidden && ears === 'far' && may() ? [h('button.aoa-q.aoa-stop', { onclick: () => { allow(false); start(); } }, text.stop)] : []));
     }
     function answer(a, others, more) {
+      if (!/^(tape|lean)/.test(a.code)) card = null;
+      filling = false;
       last = { id: a.id, ask: a.ask, shown: more && last ? [...last.shown, a.id] : [a.id] };
       const lead = a.lead?.length ? [h('p', null, words(a.lead)), h('ul', null, a.list.map(([mark, line]) => h('li' + (mark ? '.aoa-' + mark : ''), { dir: 'auto' }, line)))] : [];
-      const arrow = ([, name, was, is]) => h('li', null, name + ': ', h('bdi', { dir: 'ltr' }, `${was} → ${is}`));
+      const arrow = ([, name, was, is, from = was, to = is]) => h('li', null, name + ': ', h('bdi', { dir: 'ltr' }, `${sided(from)} → ${sided(to)}`));
+      const old = a.code === 'tape' ? again() : changed;
       const set = a.set ? [h('p', null, a.set.say), h('ul', null, a.set.all.map(arrow)), ...(apply ? [h('button.aoa-main', { onclick: () => put(a.set) }, text.set)] : [])] : [];
-      body.replaceChildren(h('div.aoa-a', { role: 'status' }, h('b', way(a), a.ask), lead, set, ...(a.back && changed && apply ? [undo()] : []),
-        ...(a.parts.length ? [h('p' + (lead.length ? '.aoa-where' : ''), way(a), words(a.parts))] : []), h('button.aoa-main' + (set.length ? '.aoa-no' : ''), { onclick: () => follow(a) }, text.show),
-        ...(aloud ? [h('button.aoa-main.aoa-no.aoa-say', { onclick: () => reading ? silent() : read(spelt(a)) }, drawn(SOUND), text.read)] : [])),
+      const where = a.parts.length ? h('p' + (lead.length ? '.aoa-where' : ''), way(a), words(a.parts)) : null;       // with the tape: what has to be right first
+      const undone = a.back && old && apply ? undo(old) : null;
+      body.replaceChildren(h('div.aoa-a', { role: 'status' }, h('b', way(a), card ? text[card === tape ? 'tape' : 'lean'] : a.ask), lead,
+        ...(card === tape ? [where, set, undone] : [set, undone, where]), ...(a.parts.length || !card ? [h('button.aoa-main' + (set.length ? '.aoa-no' : ''), { onclick: () => follow(a) }, text.show)] : []),
+        ...(aloud ? [h('button.aoa-main.aoa-no.aoa-say', { onclick: () => reading ? silent() : read(spelt(a)) }, drawn(SOUND), text.read)] : [])), ...measures(a),
         ...(others.length ? [h('h2', null, text.other), ...others.map(question)] : []), back());
     }
+    const steers = () => !!(state() || {}).steer;
     // The driver touched it: now, and only now, something is set.
     async function put(set) {
       const all = Object.fromEntries(set.all.map(([n, , , is]) => [n, is])), old = Object.fromEntries(set.all.map(([n, , was]) => [n, was]));
+      // The program lets go of the steering when the implement is changed. That must not happen by surprise.
+      if ('tape' in set && steers()) return tell('tape-steers', h('button.aoa-main', { onclick: () => put(set) }, text.set));
       try { await apply(all); } catch { return tell('failed'); }
+      if ('tape' in set) { taped = { before: set.tape, old, now: all['tool.offset'] }; places = blank(); card = null; filling = false; return tell('tape-did', undo(taped)); }      // the new passes are measured anew
       changed = { before: set.off, old: { ...old, ...changed?.old } }; drove = new Drive(); at = -1e9;
-      tell('set-did', undo());
+      tell('set-did', undo(changed));
     }
-    const undo = () => h('button.aoa-main.aoa-no', { onclick: async () => {
-      try { await apply(changed.old); } catch { return tell('failed'); }
-      changed = null; drove = new Drive(); at = -1e9; start();
+    const undo = was => h('button.aoa-main.aoa-no', { onclick: async () => {
+      if (was === taped && steers()) return tell('tape-steers', undo(was));
+      try { await apply(was.old); } catch { return tell('failed', undo(was)); }
+      if (was === taped) { taped = null; places = blank(); } else { changed = null; drove = new Drive(); at = -1e9; }
+      start();
     } }, text['set-back']);
     function find() {
       const asked = input.value.trim();
@@ -345,6 +440,7 @@ const AgOpenAI = (() => {
     }
     function found(a) {
       if (a.answer) return answer(a.answer, a.hits, a.more);
+      card = null; filling = false;
       const near = a.hits.length ? a.hits : a.near || [];
       body.replaceChildren(...(a.hits.length ? [] : [h('p', { role: 'status' }, text.none)]), ...(near.length ? [h('h2', null, a.hits.length ? text.meant : text.other), ...near.map(question)] : []), back());
     }
@@ -356,26 +452,29 @@ const AgOpenAI = (() => {
       page(a.page);
     }
 
+    let typing = input;                          // where the keys write
     function type(c) {
-      const a = input.selectionStart, b = input.selectionEnd;
-      if (c === null) input.setRangeText('', a === b ? Math.max(0, a - 1) : a, b, 'end');
-      else if (input.value.length < 300) input.setRangeText(c, a, b, 'end');
+      const a = typing.selectionStart, b = typing.selectionEnd;
+      if (c === null) typing.setRangeText('', a === b ? Math.max(0, a - 1) : a, b, 'end');
+      else if (typing.value.length < typing.maxLength) typing.setRangeText(c, a, b, 'end');
+      typing.dispatchEvent(new Event('input'));
     }
-    function board() {
-      const rows = LETTERS[lang()] || LATIN, key = (label, act, cls) => h('button' + (cls || ''), { onpointerdown: e => { e.preventDefault(); act(); } }, label);
+    function board(digits) {
+      const rows = digits ? ['12345', '67890'] : LETTERS[lang()] || LATIN, key = (label, act, cls) => h('button' + (cls || ''), { onpointerdown: e => { e.preventDefault(); act(); } }, label);
       const split = r => r.includes(' ') ? r.split(' ') : [...r];
       keys.className = rows.length > 4 ? 'many' : '';
       // A vowel sign alone needs something to sit on.
       keys.replaceChildren(...rows.map(r => h('div', null, split(r).map(c => key(/^\p{M}$/u.test(c) ? '◌' + c : c, () => type(c))))),
-        h('div', null, key('⌫', () => type(null), '.wide'), key(' ', () => type(' '), '.space'), key('?', () => type('?')), key('✓', find, '.wide.ok')));
+        digits ? h('div', null, key('⌫', () => type(null), '.wide'), key(',', () => type(',')), key('✓', () => typing.blur(), '.wide.ok')) : h('div', null, key('⌫', () => type(null), '.wide'), key(' ', () => type(' '), '.space'), key('?', () => type('?')), key('✓', find, '.wide.ok')));
       keys.hidden = false;
     }
-    input.addEventListener('focus', board);
-    input.addEventListener('blur', () => { keys.hidden = true; });
+    const unboard = () => { keys.hidden = true; };
+    input.addEventListener('focus', () => { typing = input; board(); });
+    input.addEventListener('blur', unboard);
     input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) find(); });
 
     function open(then) {
-      note.hidden = true; panel.hidden = false; button.setAttribute('aria-expanded', 'true'); dot(); wake(); last = null;
+      note.hidden = true; panel.hidden = false; button.setAttribute('aria-expanded', 'true'); dot(); wake(); last = card = null; filling = false;
       panel.dir = note.dir = rtl() ? 'rtl' : 'ltr';
       input.value = ''; row.hidden = NO_KEYS.includes(lang()); mic.hidden = calls.hidden = quiet.hidden = true;
       first = null; body.replaceChildren(); load(then);
@@ -429,7 +528,13 @@ const AgOpenAI = (() => {
     addEventListener('pointerdown', () => { if (ear?.sound.state === 'suspended') ear.sound.resume(); });
     button.classList.add('aoa-button');
     button.addEventListener('click', () => panel.hidden ? open() : shut());
-    return { open: () => open(), drive(sample) { drove?.add(sample); }, close() { shut(); note.hidden = true; } };
+    return { open: () => open(), drive(sample) {
+      drove?.add(sample);
+      if (!Number.isFinite(sample.roll)) return;
+      const now = performance.now();
+      roll = roll === null || now - rolled > 1000 ? sample.roll : roll + (sample.roll - roll) * 0.1; rolled = now;
+      if (card === lean) tilt();
+    }, close() { shut(); note.hidden = true; } };
   }
   return { mount };
 })();

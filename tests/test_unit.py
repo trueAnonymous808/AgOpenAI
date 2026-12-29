@@ -22,7 +22,7 @@ import unittest
 TOP = pathlib.Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(TOP / "service"), str(TOP / "trial")]
 import score  # noqa: E402
-from aoa import cloud, findings, helper, local, name, rules, search, serve, steer, texts  # noqa: E402
+from aoa import cloud, findings, helper, joints, local, name, rules, search, serve, steer, texts  # noqa: E402
 try:
     import noise  # the trial needs numpy, the product does not
 except ImportError:
@@ -898,6 +898,126 @@ class Drove(unittest.TestCase):
             self.judge.causes(self.sums)
             self.adviser.propose(self.sums)
         self.assertLess((time.perf_counter() - start) / 5, 0.5)
+
+
+class Taped(unittest.TestCase):
+    """What the driver measured outside with a tape."""
+    TOOL = {"offset": 0.1, "overlap": 0, "turns": False}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.h = helper.Helper(str(KNOW), str(OS_UI), str(APP_UI))
+
+    def ask(self, lang="en", state=None, **more):
+        return serve.answer(self.h, json.dumps({"do": "tape", "lang": lang, "state": {"app": True} | (state or {})} | more).encode())
+
+    def told(self, *places, tool=TOOL, **more):
+        return self.ask(places=[list(p) for p in places], tool=tool, **more)["answer"]
+
+    def test_the_two_numbers_tell_two_things_apart(self):
+        # The implement e to the right in passes that are driven to and fro: the joint on the left gets 2 e wider, the other one 2 e narrower. Both wider: the passes lie too far apart.
+        for beside, wide in ((5, 0), (-7, 0), (0, 6), (0, -5), (4, -8), (-12, 9)):
+            found = joints.reckon([(wide + 2 * beside, wide - 2 * beside)] * 3)
+            self.assertEqual((found["beside"], found["wide"], found["apart"]), (beside, wide, False))
+
+    def test_so_little_is_not_told_as_sure(self):
+        for n, beside, wide in ((1, 3, 4), (2, 2, 3), (3, 1, 2)):
+            self.assertEqual([joints.reckon([(wide + 2 * beside, wide - 2 * beside)] * n)[k] for k in ("beside", "wide")], [0, 0])
+            self.assertEqual([joints.reckon([(wide + 1 + 2 * beside + 2, wide + 1 - 2 * beside - 2)] * n)[k] for k in ("beside", "wide")], [beside + 1, wide + 1])
+
+    def test_what_the_screen_shows_is_the_steering(self):
+        drove = {"bothWays": 3, "two": 1, "seconds": 200}
+        # What is set makes the joints more even now, and leaves them more even when the program has learnt the screen's part away: never more than there is with it or without it.
+        for left, by, beside in ((12, 3, 3), (12, -3, 6), (-12, -4, -2), (0, 4, 0), (4, 4, 0), (-4, 5, -2), (24, 2, 10)):
+            found = joints.reckon([(left, -left)] * 3, drove | {"bothWays": by})
+            self.assertEqual((found["beside"], found["screen"]), (beside, by), (left, by))
+        a = self.told((0, 0), (0, 0), (0, 0), drive={"sums": drove | {"bothWays": 4}})
+        self.assertNotIn("set", a)
+        self.assertEqual([m for m, _ in a["list"]], ["look"])
+        for sums in (None, {}, drove | {"two": 0}, drove | {"seconds": 20}, drove | {"bothWays": 0.4}):
+            self.assertEqual(joints.reckon([(12, -12)] * 3, sums)["screen"], 0)
+
+    def test_the_offset_is_proposed_and_nothing_else(self):
+        a = self.told((12, -12), (10, -10), (14, -14))
+        self.assertEqual([m for m, _ in a["list"]], ["bad"])
+        self.assertIn("6 cm", a["list"][0][1])
+        self.assertIn("right", a["list"][0][1])
+        self.assertEqual(a["set"]["all"], [["tool.offset", "Tool offset", 0.1, 0.16, "10 cm ►", "16 cm ►"]])
+        self.assertEqual(a["set"]["tape"], 6)
+        b = self.told((-24, 24), (-22, 22), (-26, 26))
+        self.assertEqual(b["set"]["all"][0][3:], [-0.02, "10 cm ►", "◄ 2 cm"])
+        self.assertNotIn("set", self.told((8, 8), (9, 9), (8, 8)))         # the width: in a field already begun the passes to come would move, so it is only told
+        self.assertIn("in", self.told((12, -12), (10, -10), (14, -14), state={"inches": True})["set"]["all"][0][4])
+
+    def test_when_no_offset_is_proposed(self):
+        right = (12, -12), (10, -10), (14, -14)
+        for tool in (None, {}, {"offset": "x", "overlap": 0}, {"offset": 24.98, "overlap": 0, "turns": False}, self.TOOL | {"turns": True}):
+            self.assertNotIn("set", self.told(*right, tool=tool), tool)
+        antenna = "3\tAntenna to the side\t{value}\x1fvalue:cm=9\tThe antenna seems to stand elsewhere than set. Measure it, or set the antenna offset to {offset}\x1foffset:cm=9"
+        self.assertNotIn("set", self.told(*right, state={"checks": antenna}))
+        a = self.told(*right, before=2)
+        self.assertTrue(a["back"])
+        self.assertNotIn("set", a)
+        self.assertIn("set", self.told(*right, before=9))
+        self.assertEqual([m for m, _ in self.told((20, -20), (1, 1), (-9, 9))["list"]], ["look"])
+        self.assertEqual([m for m, _ in self.told((1, 0), (0, 1), (0, 0))["list"]], ["good"])
+        for places in (((20, 20), (0, 0), (-20, -20)), ((30, 30), (0, 0), (0, 0))):                 # even on both sides, but not the same at every place
+            self.assertEqual([m for m, _ in self.told(*places)["list"]], ["look"])
+
+    def test_the_overlap_to_set(self):
+        for was, joint, said in ((0, 8, "Overlap .?8 cm"), (0, -8, "Gap .?8 cm"), (-0.05, 8, "Overlap .?3 cm"), (0.08, -8, ": .?0 cm")):
+            line = self.told(*[(joint, joint)] * 3, tool=self.TOOL | {"overlap": was})["list"][1][1]
+            self.assertRegex(line, said)
+
+    def test_which_way_the_roll_is_counted(self):
+        for roll, low, code in ((5, "right", "lean-right"), (-5, "left", "lean-right"), (5, "left", "lean-wrong"), (-5, "right", "lean-wrong")):
+            a = self.ask(roll=roll, low=low)["answer"]
+            self.assertEqual(a["code"], code)
+            self.assertEqual("Invert roll" in "".join(t for t, _ in a["parts"]), code == "lean-wrong")
+            self.assertIn("check once more", "".join(t for t, _ in a["parts"]))       # one look may deceive when the zero is far out
+            self.assertNotIn("set", a)
+
+    def test_what_is_no_measurement(self):
+        for places in (None, [], "x", [[1]], [[1, 2]] * 4, [[1, "2"]], [[1, 101]], [[True, 1]], [[1, None]], {"0": [1, 2]}):
+            self.assertIn("error", self.ask(places=places), places)
+        for roll, low in ((2, "left"), ("5", "left"), (5, "up"), (5, None), (None, "left"), (120, "left"), (True, "left")):
+            self.assertIn("error", self.ask(roll=roll, low=low), (roll, low))
+        self.assertIn("error", self.ask())
+        self.assertEqual(self.ask(said=7), {"joints": None})
+
+    def test_every_language_has_the_words(self):
+        english = json.loads((KNOW / "why/en.json").read_text(encoding="utf-8"))
+        for lang in LANGS:
+            texts = [self.told(*places, lang=lang, **more) for places, more in ((((12, -4),), {}), (((-30, -12), (-28, -14)), {"before": 2}), (((20, -20), (1, 1)), {}), (((0, 0),), {}))] + [
+                self.told((8, -8), lang=lang, drive={"sums": {"bothWays": 3, "two": 1, "seconds": 200}}), self.ask(lang, roll=5, low="left")["answer"], self.ask(lang, roll=5, low="right")["answer"]]
+            for a in texts:
+                text = " ".join([*(t for t, _ in a["lead"]), *(line for _, line in a["list"]), *(t for t, _ in a["parts"]), a.get("set", {}).get("say", "")])
+                self.assertNotRegex(text, "[{}]", lang)
+                self.assertTrue(text.strip())
+            why, panel = (json.loads((KNOW / d / (lang + ".json")).read_text(encoding="utf-8")) for d in ("why", "panel"))
+            for n in [n for n in english if n.startswith(("tape", "lean"))]:
+                self.assertEqual(sorted(re.findall("{.*?}", why[n])), sorted(re.findall("{.*?}", english[n])), (lang, n))
+                if lang != "en":
+                    self.assertNotEqual(why[n], english[n], (lang, n))
+            self.assertEqual(re.findall("{.*?}", panel["tape-place"]), ["{n}"], lang)
+
+    def test_the_program_still_has_the_setting(self):
+        wiring = (TOP.parent / "AgOpenWeb/Shared/AgOpenWeb.RemoteWiring/RemoteServerWiring.Helpers.cs").read_text(encoding="utf-8-sig")
+        self.assertIn('case "tool.offset"', wiring)
+        english = json.loads((APP_UI / "en.json").read_text(encoding="utf-8-sig"))
+        for name in ("Tool offset", "Overlap", "Gap"):
+            self.assertIn(name, english)
+
+    def test_said_aloud(self):
+        """tests/said.json: [language, what was said, what it is on the card or null, the place that was named]. Nothing may stand on the wrong side or the wrong way; what is not plain is left open."""
+        for lang, text, joints_, place in json.loads((TOP / "tests/said.json").read_text(encoding="utf-8")):
+            got = self.ask(lang, said=text)
+            self.assertEqual((got["joints"], got.get("place")), (joints_, place), text)
+
+    def test_said_in_the_unit_of_the_screen(self):
+        for lang, text, cm, inches in (("en", "left ten centimetres wider", 10, 3.9), ("en", "left ten inches wider", 25.4, 10), ("en", "left ten wider", 10, 10), ("hu", "Balra tíz centivel szélesebb", 10, 3.9), ("en", "left sixty inches wider", None, None)):
+            for state, far in (({}, cm), ({"inches": True}, inches)):
+                self.assertEqual(self.ask(lang, state=state, said=text)["joints"], far and {"left": [far, 1]}, (text, state))
 
 
 class Search(unittest.TestCase):

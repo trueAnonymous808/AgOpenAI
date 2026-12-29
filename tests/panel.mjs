@@ -549,6 +549,112 @@ const CASES = {
       await until('back again', async () => JSON.stringify(await has()) === JSON.stringify(before));
     });
   },
+  async 'a tape: typed, worked out, set at a touch, worse, and back again'() {
+    await stage({ sound: NOTHING, model: async () => ({ text: '' }) }, async ({ open }) => {
+      const p = await open('hu'), items = () => p.js(`() => [...document.querySelectorAll('.aoa-a li')].map(e => e.className)`), offset = () => p.js(`() => tool.offset`);
+      const button = (say, among = '.aoa-body button') => until(say, () => p.js(`(say, among) => { const b = [...document.querySelectorAll(among)].find(b => b.innerText === say); b?.click(); return !!b; }`, say, among));
+      const card = async () => { await p.js(`() => { const b = document.querySelector('#st-ask'); if (b.getAttribute('aria-expanded') !== 'true') b.click(); }`); await until('the lists', () => p.js(`() => !!document.querySelector('.aoa-body .aoa-q')`));
+        await p.js(`t => { document.querySelector('.aoa-ask input').value = t; }`, 'Minden második csatlakozósor rossz'); await p.click('.aoa-ask button'); await button(HU.tape); await p.at('.aoa-passes'); };
+      // The fields one after the other, with the keys on the screen; a joint that is narrower is given as a negative number.
+      const type = async all => { for (const [i, cm] of all.entries()) {
+        await p.click(`.aoa-body > :nth-child(${await p.js(`i => { const r = [...document.querySelectorAll('.aoa-joint-row')][i]; return [...r.parentNode.children].indexOf(r) + 1; }`, i)}) input`);
+        for (const c of [...String(Math.abs(cm))]) await until('key ' + c, () => p.js(`c => { const k = [...document.querySelectorAll('#aoa-keys button')].find(b => b.innerText === c); k?.dispatchEvent(new PointerEvent('pointerdown', { cancelable: true })); return !!k; }`, c));
+        if (cm) await p.js(`(i, n) => [...document.querySelectorAll('.aoa-joint-row')][i].querySelectorAll('.aoa-way')[n].click()`, i, cm < 0 ? 1 : 0);
+      } };
+      await p.js(`() => { window.fetched = []; const real = window.fetch; window.fetch = (u, o) => { if (o?.body) fetched.push(JSON.parse(o.body)); return real(u, o); }; }`);
+      await card();
+      await button(HU['tape-count']);                              // nothing was written yet: it shows where
+      assert.equal(await p.js(`() => document.querySelectorAll('.aoa-missing').length`), 2);
+      await type([12, -4, 10, -2, 13, -4]);
+      await p.picture('tape-keys-hu');
+      assert.equal(await p.js(`() => { const f = document.activeElement.getBoundingClientRect(), k = document.querySelector('#aoa-keys').getBoundingClientRect(); return f.bottom <= k.top; }`), true, 'the keys cover the field');
+      await p.js(`() => document.activeElement.blur()`);
+      await p.js(`() => { document.querySelector('.aoa-body').scrollTop = 0; }`); await p.picture('tape-hu');
+      await button(HU['tape-count']); await p.at('.aoa-a');
+      assert.deepEqual(await p.js(`() => { const { places, tool } = fetched.at(-1); return { places, tool }; }`), { places: [[12, -4], [10, -2], [13, -4]], tool: { offset: 0, overlap: 0, turns: false } });
+      assert.deepEqual(await items(), ['aoa-bad', 'aoa-bad', 'aoa-look', '']);
+      assert.equal(await offset(), 0);                             // nothing is set by itself
+      await p.picture('tape-answer-hu');
+      await button('‹ ' + HU.back);                                // what was typed still stands there
+      assert.equal(await p.js(`() => document.querySelector('.aoa-joint-row input').value`), '12');
+      await button(HU['tape-count']); await p.at('.aoa-a');
+      await button(HU.set);
+      await until('it was set', async () => (await p.text()).includes(HU['tape-did']));
+      assert.equal(await offset(), 0.04);
+      await card();
+      assert.equal(await p.js(`() => document.querySelector('.aoa-joint-row input').value`), '');
+      await type([20, -20]);                                       // left and right were mixed up: it got worse
+      await button(HU['tape-count']); await p.at('.aoa-a');
+      assert.equal(await p.js(`() => fetched.at(-1).before`), 4);
+      assert.equal((await items())[0], 'aoa-look');
+      await button(HU['set-back']);
+      await until('back again', async () => await offset() === 0);
+      // The way back stands on the card, too, but only as long as that value is still set: another implement must not get this one's.
+      await card(); await type([12, -4, 10, -2, 13, -4]); await button(HU['tape-count']); await p.at('.aoa-a');
+      await p.js(`() => { m.steer = true; }`);                     // the program would let go of the steering
+      await button(HU.set); await until('not while it steers', async () => (await p.text()).includes(HU['tape-steers']));
+      assert.equal(await offset(), 0);
+      await p.js(`() => { m.steer = false; }`); await button(HU.set);
+      await until('set', async () => await offset() === 0.04);
+      await card();
+      const back = () => p.js(`t => [...document.querySelectorAll('.aoa-body button')].some(b => b.innerText === t)`, HU['set-back']);
+      assert.ok(await back());
+      await type([5, -5]);
+      await p.js(`() => { ask.close(); tool.offset = 0.5; }`);
+      await card();
+      assert.ok(!await back());
+      assert.equal(await p.js(`() => document.querySelector('.aoa-joint-row input').value`), '');
+      await type([24, -24]); await button(HU['tape-count']); await p.at('.aoa-a');
+      assert.ok(!await p.js(`() => 'before' in fetched.at(-1)`));
+      assert.equal((await items())[0], 'aoa-bad');
+    });
+  },
+  async 'a tape: said, read back, and any other question is answered as ever'() {
+    await stage({ sound: QUESTION, model: async () => assert.fail('it went out'), here: hears('Bal oldalt tizenkét centi hézag, jobb oldalt három centi átfedés.', 'Miért nem kormányoz a traktor?'), voices: true }, async ({ open, said }) => {
+      const p = await open('hu');
+      await p.click('#st-ask'); await p.at('.aoa-body .aoa-q');
+      await p.js(`t => { document.querySelector('.aoa-ask input').value = t; }`, 'Minden második csatlakozósor rossz'); await p.click('.aoa-ask button');
+      await until('the button for it', () => p.js(`t => { const b = [...document.querySelectorAll('.aoa-body button')].find(b => b.innerText === t); b?.click(); return !!b; }`, HU.tape));
+      await p.at('.aoa-passes');
+      await p.click(MIC);
+      await until('what was said stands there', () => p.js(`() => document.querySelectorAll('.aoa-joint-row input')[1]?.value === '3'`));
+      assert.deepEqual(await p.js(`() => [...document.querySelectorAll('.aoa-joint-row')].slice(0, 2).map(r => [r.querySelector('input').value, r.querySelector('[aria-pressed=true]').innerText])`), [['12', HU['tape-wider']], ['3', HU['tape-narrower']]]);
+      await until('it reads it back', () => said().some(s => s.includes('12')));
+      await p.picture('tape-said-hu');
+      await p.click(MIC);
+      await until('the other question', async () => !!await p.js(`() => document.querySelector('.aoa-a')`));
+      assert.equal(await p.js(`() => document.querySelector('.aoa-heard').innerText`), 'Miért nem kormányoz a traktor?');
+      const q = await open('hu');                                  // the answer stands there, not the card: what is said now is a question, with a number or without
+      await q.js(`() => { window.fetched = []; const real = window.fetch; window.fetch = (u, o) => { if (o?.body) fetched.push(JSON.parse(o.body)); return real(u, o); }; }`);
+      await q.click('#st-ask'); await q.at('.aoa-body .aoa-q'); await q.click(MIC);
+      await until('answered', () => q.js(`() => !!document.querySelector('.aoa-heard')`));
+      assert.ok(!await q.js(`() => fetched.some(r => 'said' in r)`));
+    });
+  },
+  async 'which side is lower: only when it leans, and what comes of it'() {
+    await stage({ sound: NOTHING, model: async () => ({ text: '' }) }, async ({ open }) => {
+      const p = await open('hu'), off = () => p.js(`() => [...document.querySelectorAll('.aoa-low')].map(b => b.disabled)`);
+      const button = say => until(say, () => p.js(`say => { const b = [...document.querySelectorAll('.aoa-body button')].find(b => b.innerText === say); b?.click(); return !!b; }`, say));
+      const ask = async () => { await p.js(`t => { document.querySelector('.aoa-ask input').value = t; }`, 'Lejtőn félremegy'); await p.click('.aoa-ask button'); await until('answer', async () => (await p.js(`() => document.querySelector('.aoa-a b')?.innerText`)) !== undefined); };
+      await p.click('#st-ask'); await p.at('.aoa-body .aoa-q');
+      await ask();
+      assert.ok(!(await p.text()).includes(HU.lean));              // the page tells no roll
+      await p.js(`() => { leans = 1; }`); await sleep(500);
+      await ask(); await button(HU.lean);
+      assert.deepEqual(await off(), [true, true]);
+      await p.js(`() => { leans = 6; }`);
+      await until('it leans enough', async () => !(await off())[0]);
+      await p.picture('lean-hu');
+      await p.click('.aoa-low');                                   // the left is lower, the program says the right
+      await p.at('.aoa-a');
+      const wrong = await p.text(); assert.ok(wrong.includes('fordítva számolja'), wrong);
+      await p.picture('lean-wrong-hu');
+      await button('‹ ' + HU.back);
+      await until('the two sides', async () => (await off())[1] === false);
+      await p.js(`() => document.querySelectorAll('.aoa-low')[1].click()`);
+      await until('the right way', async () => (await p.text()).includes('jó irányba számolja'));
+    });
+  },
   async 'every language, 1280 x 800 and 800 x 1280'() {
     const langs = JSON.parse(readFileSync(join(TOP, 'knowledge/speech.json'), 'utf-8')).far;
     await stage({ sound: NOTHING, model: async () => ({ text: 'x' }) }, async ({ open }) => {
@@ -562,6 +668,35 @@ const CASES = {
           assert.deepEqual(wide, [], lang);
         }
         await p.picture('consent-' + lang);
+      }
+    });
+  },
+  // The card, what comes of it, and which side is lower, in every language on the narrow and the wide screen: nothing may be cut off, and no English may stand there.
+  async 'a tape in every language'() {
+    await stage({ sound: NOTHING, model: async () => ({ text: '' }) }, async ({ open }) => {
+      const p = await open('en'), cut = () => p.js(`() => [...document.querySelectorAll('#aoa-panel, #aoa-panel *')].filter(e => e.clientWidth && getComputedStyle(e).display !== 'inline' && (e.scrollWidth > e.clientWidth + 1 || e.tagName === 'BUTTON' && e.scrollHeight > e.clientHeight + 1)).map(e => e.className + ': ' + e.innerText)`);
+      const touch = say => until(say, () => p.js(`say => { const b = [...document.querySelectorAll('.aoa-body button')].find(b => b.innerText === say); b?.click(); return !!b; }`, say));
+      await p.js(`() => { leans = 5; }`);
+      for (const lang of await p.js('() => Object.keys(LANGS)')) {
+        const T = JSON.parse(readFileSync(join(TOP, `knowledge/panel/${lang}.json`), 'utf-8'));
+        await p.js(`l => { ask.close(); lang = l; draw(); }`, lang);
+        for (const [width, height] of [[1280, 800], [800, 1280]]) {
+          await p.to('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
+          if (width === 1280) { await p.click('#st-ask'); await until('list ' + lang, () => p.js(`() => !!document.querySelector('.aoa-body h2')`));
+            // The answer that the card belongs to is behind its topic.
+            await p.js(`async l => { const { topics } = await (await fetch('/api/ask', { method: 'POST', body: JSON.stringify({ do: 'open', lang: l, state: state() }) })).json(); window.gap = topics.flatMap(t => t.all).find(q => q.id === 'pass-gap').ask; }`, lang);
+            await p.js(`() => [...document.querySelectorAll('.aoa-body button')].find(b => b.innerText === gap || b.textContent === gap).click()`);
+            await touch(T.tape); }
+          assert.deepEqual(await cut(), [], lang + ' card');
+          if (width === 800) await p.picture('tape-' + lang);
+        }
+        await p.js(`() => [24, 4].forEach((cm, i) => { const r = document.querySelectorAll('.aoa-joint-row')[i], f = r.querySelector('input'); f.value = cm; f.dispatchEvent(new Event('input')); r.querySelectorAll('.aoa-way')[i].click(); })`);
+        await touch(T['tape-count']); await p.at('.aoa-a');
+        assert.equal(await p.js(`() => document.querySelectorAll('.aoa-a li').length`), 5, lang);
+        assert.deepEqual(await cut(), [], lang + ' answer');
+        await p.picture('tape-answer-' + lang);
+        await touch(T.lean); await p.at('.aoa-low');
+        assert.deepEqual(await cut(), [], lang + ' lean');
       }
     });
   },
