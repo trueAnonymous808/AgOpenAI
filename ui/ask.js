@@ -400,6 +400,9 @@ const AgOpenAI = (() => {
     const withName = (what, name) => what.replace('{name}', `\u2068${name || ''}\u2069`);
     function order(d, heard = '', spoken = false) { return d.sure && !(spoken && performance.now() - ended > LATE) ? doing(d, heard, spoken) : shall(d, heard, spoken); }
     async function shall(d, heard, spoken) {
+      // Not sure, and it is on already: what was said is more likely the opposite, "stop" and not "start".
+      const what = /^(\w+)-on$/.exec(d.id)?.[1], at = now();
+      if (!d.sure && what && at?.[what] && !(what === 'steer' && at.idle)) d = { id: BACK[d.id], cm: null };
       const mine = ++turn, say = filled(first.deeds[d.id].ask, d.cm ?? now()?.step), w = first.deeds.text;
       silent(); last = card = null; filling = false; pending = { id: d.id, cm: d.cm };
       const box = h('div.aoa-a.aoa-shall', { role: 'status' }, h('b', null, say), h('button.aoa-main', { onclick: () => doing(d, heard) }, w.do), h('button.aoa-main.aoa-no', { onclick: start }, text.no),

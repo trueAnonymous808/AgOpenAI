@@ -38,7 +38,8 @@ class Ways(unittest.TestCase):
             for deed, d in know["deeds"].items():
                 for way in (w for s in d["say"] for w in deeds.ways(s)):
                     got = DEEDS[lang].heard(way.replace("{n}", "5 " + know["cm"][0]))
-                    self.assertEqual(got, {"id": deed, "cm": 5.0 if "{n}" in way else None, "sure": True}, (lang, way))
+                    twin = deed in deeds.MOVES and any(w.startswith(deeds.TWIN) for w in search.words(way))         # "start" is what is heard for "stop"
+                    self.assertEqual(got, {"id": deed, "cm": 5.0 if "{n}" in way else None, "sure": not twin}, (lang, way))
 
     def test_no_way_twice(self):
         """One sentence for two things: the second would never be done."""
@@ -113,6 +114,14 @@ class Heard(unittest.TestCase):
     def test_a_small_mistake_is_asked_back(self):
         self.assertEqual(DEEDS["hu"].heard("Kapcsol be a kormányzást"), {"id": "steer-on", "cm": None, "sure": False})
         self.assertEqual(DEEDS["hu"].heard("Kapcsol ki a kormányzást"), {"id": "steer-off", "cm": None, "sure": True})      # off: nearly is enough
+
+    def test_start_is_asked_back(self):
+        """A driver said "stop steering", and it was written down as "Start steering."."""
+        for lang, text, deed, sure in (("en", "Start steering.", "steer-on", False), ("de", "Starte Lenkung", "steer-on", False), ("en", "Start auto turn", "turns-on", False),
+                                       ("en", "Stop steering.", "steer-off", True), ("en", "Switch the steering on.", "steer-on", True)):
+            got = DEEDS[lang].heard(text)
+            self.assertEqual((got or {}).get("id"), deed, text)
+            self.assertIs(got["sure"], sure, text)
 
     def test_heard_badly(self):
         """As a recogniser wrote it down: words run together, come apart, or sound alike. What starts the steering, a turn or the spraying is always asked back."""

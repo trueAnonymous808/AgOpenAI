@@ -2,6 +2,7 @@
 What was said does not leave the machine. It wants a processor with AVX2 and 480 MB of memory while it runs (docs/TRIAL.md)."""
 import contextlib
 import os
+import re
 import shutil
 import struct
 import subprocess
@@ -161,4 +162,5 @@ def hear(program, model, sound, wait=WAIT, tie=None):
                 done = written(command, model, path, max(0.1, until - time.monotonic()))        # it does not take the file so
         except (OSError, subprocess.SubprocessError):
             raise Away("failed") from None
-    return " ".join(done.decode("utf-8", "replace").split())
+    # It writes a number without the space before it: "right10 cm". "F9P" and "UM982" are names.
+    return re.sub(r"(?<=[^\W\d_]{3})(?=\d)", " ", " ".join(done.decode("utf-8", "replace").split()))

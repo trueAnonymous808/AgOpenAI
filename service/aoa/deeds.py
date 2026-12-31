@@ -19,6 +19,8 @@ ASKED, SHORT, SLIP = 6, 6, 2     # one sign in so many may be wrong when it is a
 SMALL = 3               # a word of so few signs has to be right
 LOOSE, ALIKE = 8, 0.3    # heard badly it may still be asked back: a sentence of so many signs, with no more than this share of them wrong
 LIGHT = {"line-left", "line-right", "line-here", "line-next", "line-before", "sections-off", "turns-off", "contour-off", "headland-on", "headland-off", "flag", "night", "day"}
+MOVES = {"steer-on", "sections-on", "turns-on"}
+TWIN = ("start", "\u0441\u0442\u0430\u0440\u0442")          # "stop steering" was written down as "Start steering.", more than once: with this word it is asked back
 PLAIN, APART = 12, 3     # one sign wrong in so many, and every other deed so much further away: these are done at once all the same. They start neither steering nor a turn nor spraying
 # "Not" makes the opposite of it. In Czech and its neighbours it is a part of the word, too, and there far enough away.
 NOT = {"bg": "не", "cs": "ne není", "da": "ikke", "de": "nicht kein keine", "en": "not don no never", "es": "no", "et": "ei ära mitte", "fi": "ei älä", "fr": "ne pas n", "gu": "નહીં ના ન", "hr": "ne nije nemoj", "hu": "ne nem",
@@ -185,7 +187,7 @@ class Deeds:
         asks = any(c in text for c in "?\uff1f\u061f")
         for kept, cm in tried:
             if way := self.ways.get("".join(kept)):
-                return {"id": way[0], "cm": cm, "sure": way[0] in OFF or not asks and not (cm and any(strange))}          # inches where all else is metric: heard wrong, more likely
+                return {"id": way[0], "cm": cm, "sure": way[0] in OFF or not asks and not (cm and any(strange)) and not (way[0] in MOVES and any(w.startswith(TWIN) for w in kept))}          # inches where all else is metric: heard wrong, more likely
         kept, cm = tried[-1]
         size = len("".join(kept))
         if asks or size < SHORT or len(found) > 1:

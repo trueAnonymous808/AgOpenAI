@@ -463,6 +463,10 @@ class SpokenHere(unittest.TestCase):
     def ask(self, **req):
         return serve.answer(self.h, json.dumps({"lang": "hu", "do": "hear", "sound": base64.b64encode(self.SOUND).decode()} | req).encode())
 
+    def test_a_number_stands_by_itself(self):
+        self.does("print(' Rakd jobb felé15 centit, F9P, UM982, line right10 cm')")
+        self.assertEqual(self.ask()["heard"], "Rakd jobb felé 15 centit, F9P, UM982, line right 10 cm")
+
     def test_it_hears_without_the_internet_and_keeps_nothing(self):
         opened, urlopen = [], cloud.OPEN.open
         cloud.OPEN.open = lambda *a, **k: opened.append(a)

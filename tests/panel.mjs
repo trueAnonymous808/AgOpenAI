@@ -98,7 +98,7 @@ const hears = (...says) => folder => {
   return { program, model: join(folder, 'model.bin') };
 };
 const HU = JSON.parse(readFileSync(join(TOP, 'knowledge/panel/hu.json'), 'utf-8')), VOICE = JSON.parse(readFileSync(join(TOP, 'knowledge/voices.json'), 'utf-8')).languages;
-const DEEDS = JSON.parse(readFileSync(join(TOP, 'knowledge/deeds/hu.json'), 'utf-8'));
+const [DEEDS, EN] = ['hu', 'en'].map(l => JSON.parse(readFileSync(join(TOP, `knowledge/deeds/${l}.json`), 'utf-8')));
 const done = (p, id, long = '', words = DEEDS) => until('done: ' + id, () => p.js(`t => document.querySelector('.aoa-did:not(.aoa-not) b')?.innerText === t`, words.deeds[id].did.replace('{n}', long)));
 // The button with this on it, touched.
 const button = async (p, words, kind = 'button') => { await until(words, () => p.js(`(t, k) => { document.querySelectorAll('.to-touch').forEach(e => e.classList.remove('to-touch')); const b = [...document.querySelectorAll('.aoa-body ' + k)].find(e => e.innerText.includes(t)); b?.classList.add('to-touch'); return !!b; }`, words, kind)); await p.click('.to-touch'); };
@@ -749,6 +749,19 @@ const CASES = {
       assert.ok(await ended(p), 'not while it speaks itself');
       await done(p, 'steer-on');
       assert.equal(await p.js('() => m.steer'), true); assert.ok(got(1).length > 44);
+    });
+  },
+  async 'a deed: "stop" heard as "start" while it steers: it asks whether to switch it off'() {
+    await stage({ sound: AGAIN, model: async () => assert.fail('it went out'), here: hears('Start steering.', 'Yes.') }, async ({ open }) => {
+      const p = await open('en');
+      await p.js('() => { m.steer = true; }');
+      await p.click('#st-ask'); await p.click(MIC);
+      await until('it asks', () => p.js(`() => !!document.querySelector('.aoa-shall')`));
+      assert.deepEqual(await p.js('() => sent'), []);
+      await until('it listens by itself', () => listens(p));
+      assert.equal(await p.js(`() => document.querySelector('.aoa-shall b').innerText`), EN.deeds['steer-off'].ask);
+      await done(p, 'steer-off', '', EN);
+      assert.equal(await p.js('() => m.steer'), false);
     });
   },
   async 'a deed: no, or nothing said, or something else, and nothing is done'() {
