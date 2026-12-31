@@ -89,7 +89,7 @@ const AgOpenAI = (() => {
     const field = h('canvas.aoa-field', { width: 880, height: 300, 'aria-hidden': 'true' });
     const panel = h('section', { id: 'aoa-panel', hidden: '' }, field, h('div.aoa-head', null, title, close), body, quiet, row, foot);
     const note = h('div', { id: 'aoa-note', hidden: '', role: 'status' }), keys = h('div', { id: 'aoa-keys', hidden: '', dir: 'ltr' });
-    function arrange() { const can = !NO_KEYS.includes(lang()); type_.hidden = !can || mic.hidden; row.hidden = !can || !(typed || mic.hidden); type_.classList.toggle('on', typed); }
+    function arrange() { const can = !NO_KEYS.includes(lang()); type_.hidden = !can || mic.hidden; row.hidden = !can || !(typed || mic.hidden); type_.classList.toggle('on', typed); panel.classList.remove('aoa-unsure'); }
     box.append(panel, note); document.body.append(keys);
 
     /* Its sign: the rows of a field, seen from the cab. They lie still, and bend with the voice while somebody speaks, a little while it thinks or reads aloud.
@@ -256,14 +256,22 @@ const AgOpenAI = (() => {
     }
     async function look() {
       const a = first, has = await hasMic(), is = !!ears && has;
+      had = has;
+      if (first && first === a) shown(is);           // before the microphone opens: that takes long
       if ((waits() || near()) && is && !ear && !talk) await listen().catch(() => {});
       rest();
-      if (first !== a || !first) return;
+    }
+    let had = true;                              // whether there was a microphone the last time
+    // By its name: it is offered where it can be, or can be ended.
+    function offer(is) {
+      calls.hidden = !(is && ears === 'here' && (!deaf() || may('name'))); calls.textContent = text[may('name') ? 'name-off' : 'name']; calls.classList.toggle('on', !!may('name'));
+    }
+    function shown(is) {
       const why = deaf();
       if (!talk) mic.hidden = !is || !!why;
       arrange();
       quiet.hidden = !text['deaf-' + why]; quiet.textContent = text['deaf-' + why] || '';
-      calls.hidden = !(is && ears === 'here' && (!why || may('name'))); calls.textContent = text[may('name') ? 'name-off' : 'name']; calls.classList.toggle('on', !!may('name'));
+      offer(is);
     }
     navigator.mediaDevices?.addEventListener('devicechange', look);
     function light(on) { mic.classList.toggle('on', on); label.textContent = text[on ? 'listen' : 'say']; live(); }
@@ -538,6 +546,7 @@ const AgOpenAI = (() => {
       ...(tool && text.lean && roll !== null && ['pass-gap', 'beside-line', 'roll-zero'].includes(a.id) && !/^lean/.test(a.code) ? [h('button.aoa-q', { onclick: lean }, text.lean)] : [])];
 
     function start() { turn++; silent(); last = card = pending = null; filling = false; if (first) draw(); body.scrollTop = 0; }
+    const stop = () => !mic.hidden && ears === 'far' && may() ? [h('button.aoa-q.aoa-stop', { onclick: () => { allow(false); start(); } }, text.stop)] : [];
     function draw() {
       const d = act && first.deeds, w = d && d.text, calling = !calls.hidden && may('name');
       shows = '';
@@ -546,7 +555,7 @@ const AgOpenAI = (() => {
         ...first.topics.map(({ topic, all }) => {
           const list = h('div', { hidden: '' }, all.map(question));
           return [h('button.aoa-q', { 'aria-expanded': 'false', onclick: e => { list.hidden = !list.hidden; e.currentTarget.classList.toggle('on', !list.hidden); e.currentTarget.setAttribute('aria-expanded', !list.hidden); } }, text[topic]), list];
-        }).flat(), ...(!mic.hidden && ears === 'far' && may() ? [h('button.aoa-q.aoa-stop', { onclick: () => { allow(false); start(); } }, text.stop)] : []), ...(calling ? [calls] : []));
+        }).flat(), ...stop(), ...(calling ? [calls] : []));
       tiles();
     }
     function answer(a, others, more) {
@@ -631,7 +640,7 @@ const AgOpenAI = (() => {
     function open(then) {
       note.hidden = true; panel.hidden = false; button.setAttribute('aria-expanded', 'true'); dot(); wake(); last = card = null; filling = false;
       panel.dir = note.dir = rtl() ? 'rtl' : 'ltr';
-      input.value = ''; typed = false; mic.hidden = calls.hidden = quiet.hidden = row.hidden = type_.hidden = true; rows(0);
+      input.value = ''; typed = false; mic.hidden = calls.hidden = quiet.hidden = row.hidden = type_.hidden = true; panel.classList.add('aoa-unsure'); rows(0);
       first = null; body.replaceChildren(); ready(); load(then);
     }
     function load(then) {
@@ -639,11 +648,13 @@ const AgOpenAI = (() => {
         const mine = turn;
         first = a; knows(a); light(!!talk); title.textContent = 'Agronika'; input.placeholder = text.type;
         go.setAttribute('aria-label', text.go); close.setAttribute('aria-label', text.close); type_.setAttribute('aria-label', text.type); button.setAttribute('aria-label', text.title);
+        offer(had);
         then ? then() : draw();
         await look();
         if (first !== a) return;
         if (talk) mic.hidden = false;
-        if (!mic.hidden && mine === turn && !then) draw();
+        // Only what comes last may still be added: a finger may be on its way, and nothing may move under it.
+        if (mine === turn && !then && !body.querySelector('.aoa-stop')) body.append(...stop());
       });
     }
     function knows(a) { text = a.panel; ears = a.speak || null; short = a.deaf || null; aloud = !!a.aloud; earsIn = lang(); }

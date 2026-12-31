@@ -808,6 +808,26 @@ const CASES = {
       await until('no program, no tiles', () => p.js(`() => !document.querySelector('.aoa-tile')`));
     });
   },
+  // It takes a moment until it is known whether there is a microphone, and longer until it is open. A finger may be on its way to the steering then: nothing may move under it.
+  async 'the menu stands still from the first moment'() {
+    await stage({ sound: NOTHING, model: async () => ({ text: '' }), here: hears('x') }, async ({ open }) => {
+      for (const [lang, kept] of [['hu', {}], ['hu', { 'aoa-spoken': 'yes' }], ['hu', { 'aoa-name': 'yes' }], ['tr', { 'aoa-speech': 'yes' }], ['ta', {}]]) {
+        const p = await open(lang, kept);
+        await p.js(`() => { const d = navigator.mediaDevices, all = d.enumerateDevices.bind(d), get = d.getUserMedia.bind(d); d.enumerateDevices = async () => { await new Promise(r => setTimeout(r, 400)); return all(); };
+          d.getUserMedia = async x => { await new Promise(r => setTimeout(r, 1500)); return get(x); }; }`);
+        await p.js(`() => { document.querySelector('#st-ask').click(); }`);
+        await until('menu', () => p.js(`() => !!document.querySelector('.aoa-tile')`));
+        const how = () => p.js(`() => { window.was ||= [...document.querySelectorAll('.aoa-tile, .aoa-body .aoa-q:not(.aoa-calls):not(.aoa-stop)')]; return [was.every(e => e.isConnected), was.map(e => Math.round(e.getBoundingClientRect().top)).join(), document.querySelector('.aoa-body').clientHeight]; }`);
+        const before = await how(), shown = () => p.js(`() => ['.aoa-mic', '.aoa-ask'].some(s => !document.querySelector(s).hidden)`);
+        assert.equal(await shown(), false, 'too late to see anything');
+        await until('known', shown, 1200);                                      // and not only when the microphone is open
+        await sleep(2000);
+        const after = await how(), what = `${lang} ${JSON.stringify(kept)}`;
+        assert.deepEqual(after.slice(0, 2), before.slice(0, 2), what);
+        assert.ok(after[2] >= before[2] - 2, `${what}, covered: ${before[2]} -> ${after[2]}`);
+      }
+    });
+  },
   async 'a deed that does not work: it says so, and why'() {
     await stage({ sound: NOTHING, model: async () => ({ text: '' }) }, async ({ open }) => {
       const p = await open('hu');

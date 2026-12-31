@@ -44,6 +44,8 @@
 .aoa-mic { flex:1; min-width:0; display:flex; align-items:center; justify-content:center; gap:14px; min-height:76px; padding:8px 20px; color:#1a1a12; font-size:21px; font-weight:600; line-height:1.2; border:0; border-radius:38px; background:var(--straw); }
 .aoa-mic.on { color:#fff; background:#b3261e !important; }
 .aoa-keyed { flex:none; width:76px; height:76px; display:grid; place-items:center; border:0; border-radius:50%; color:inherit; background:var(--raised,#1b2333); } .aoa-keyed.on { box-shadow:inset 0 0 0 2px var(--straw); }
+/* Until it is known whether there is a microphone the place for it is kept. */
+#aoa-panel.aoa-unsure .aoa-foot { display:flex; } .aoa-unsure .aoa-foot::before { content:""; height:76px; } .aoa-unsure .aoa-calls { visibility:hidden; }
 .aoa-ask { flex:none; display:flex; gap:10px; padding:12px 16px 16px; } .aoa-ask:not([hidden]) + .aoa-foot { padding-top:0; }
 .aoa-ask input { flex:1; min-width:0; height:60px; padding:0 18px; font-size:20px; color:inherit; background:var(--bg,#0f1115); border:1px solid var(--line,#2a3550); border-radius:30px; user-select:text; }
 .aoa-ask input:focus { outline:2px solid var(--straw); outline-offset:0; }
@@ -107,5 +109,5 @@
 #aoa-keys.many button { height:48px; }
 #aoa-keys .wide { flex:2 1 0; max-width:180px; } #aoa-keys .space { flex:6 1 0; max-width:none; } #aoa-keys .ok { background:var(--accent,#2f7fd1); }
 /* A low screen, or the keys over half of it: the sign gives way. */
-@media (max-height:700px) { .aoa-field { height:96px; } .aoa-head { margin-bottom:16px; } .aoa-mic,.aoa-keyed { min-height:64px; height:64px; } .aoa-keyed { width:64px; } .aoa-tile { min-height:72px; } }
+@media (max-height:700px) { .aoa-field { height:96px; } .aoa-unsure .aoa-foot::before { height:64px; } .aoa-head { margin-bottom:16px; } .aoa-mic,.aoa-keyed { min-height:64px; height:64px; } .aoa-keyed { width:64px; } .aoa-tile { min-height:72px; } }
 .aoa-typing .aoa-field { height:96px; } .aoa-typing .aoa-head { margin-bottom:8px; }
