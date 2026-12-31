@@ -119,7 +119,7 @@ runs on the tablet. Of 100 words that it wrote, so many nobody had said:
 Hungarian is far worse than the others. The recogniser guesses the language by itself, and in noise and echo it slips: Hungarian speech came out as English, Swedish, Finnish or in
 Cyrillic letters. It can not be told the language, but it can be held back from writing what the language does not write: `knowledge/tie/<language>.bin` has a number for each of
 its 8192 pieces of words, from how often they stand in 60,000 sentences of each language ([hear/tie.py](../hear/tie.py)), and the service changes them in the model on its way to
-the program (`service/aoa/local.py`). The file of the model stays as it is.
+the program (`service/aoa/local.py`). The file of the model stays as it is. What stands in the helper's own questions is held back a little at most: "RTK" and "CAN" are in no other sentence.
 
 36 of 100 is still poor. 30 pieces are few, the room is worked out, and these people read sentences about anything, not about guidance.
 
