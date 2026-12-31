@@ -1,0 +1,101 @@
+// What operates the guidance program (ui/deeds.js), against a stand-in that switches over as the program does: node --test tests/deeds.test.mjs
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+const Deeds = createRequire(import.meta.url)('../ui/deeds.js');
+
+// As AgOpenWeb does it: buttons switch over, and what is not possible is refused with a sentence.
+function program(how = {}) {
+  const m = { link: true, mine: true, line: true, slow: 60, sent: [], said: null, names: ['AB 1', 'AB 2'], at: 0, flags: 0, headland: true, deaf: false, tools: { headlandOn: false },
+    config: { autosteer: { nudgeDistance: 20 }, display: { isDayMode: true } }, ...how };
+  m.op = { autoSteer: false, autoSteerAvail: true, sectionAuto: false, sectionManual: false, youturn: false, contour: false, executing: false, nudgeOffset: 0, ...how.op };
+  const tell = text => { m.said = { text, at: performance.now() }; }, flip = (o, n) => { o[n] = !o[n]; };
+  const does = {
+    'autosteer.toggle': () => !m.op.autoSteer && !m.line ? tell('AutoSteer not available - no active track') : flip(m.op, 'autoSteer'),
+    'section.master': () => { flip(m.op, 'sectionAuto'); if (m.op.sectionAuto) m.op.sectionManual = false; },
+    'section.manual': () => { flip(m.op, 'sectionManual'); if (m.op.sectionManual) m.op.sectionAuto = false; },
+    'youturn.toggle': () => flip(m.op, 'youturn'), 'contour.toggle': () => flip(m.op, 'contour'),
+    'headland.toggle': () => m.headland ? flip(m.tools, 'headlandOn') : tell('No headland defined'),
+    'youturn.manualLeft': () => { m.op.executing = true; }, 'youturn.manualRight': () => { m.op.executing = true; },
+    'display.toggleTheme': () => flip(m.config.display, 'isDayMode'), 'flag.placeHere': () => { m.flags++; },
+    'track.snapPivot': () => { m.op.nudgeOffset += m.xte; m.xte = 0; },
+    'track.cycle': () => { m.at = (m.at + 1) % m.names.length; m.op.autoSteer = false; }, 'track.cycleBack': () => { m.at = (m.at + m.names.length - 1) % m.names.length; m.op.autoSteer = false; },
+  };
+  for (const [way, sign] of [['Left', -1], ['Right', 1]]) for (const [name, part] of [['nudge', 1], ['fineNudge', 0.25]])
+    does[`track.${name}${way}`] = () => { m.op.nudgeOffset += sign * part * m.config.autosteer.nudgeDistance / 100; };
+  m.xte = 0;
+  const deeds = Deeds.make({ send: c => { m.sent.push(c); assert.ok(does[c], c); if (!m.deaf) setTimeout(does[c], m.slow); }, linked: () => m.link, mine: () => m.mine, said: () => m.said, flags: () => m.flags,
+    tick: () => ({ op: m.op, tools: m.tools, activeTrackName: m.names[m.at], crossTrackError: m.xte }), config: () => m.config });
+  return Object.assign(m, deeds);
+}
+const all = (cases, act) => Promise.all(cases.map(async c => { try { await act(...c); } catch (e) { e.message = `${c[0]}: ${e.message}`; throw e; } }));
+
+test('each deed sends what the button sends, and is done when the program tells it back', () => all([
+  ['steer-on', {}, ['autosteer.toggle']], ['steer-off', { op: { autoSteer: true } }, ['autosteer.toggle']],
+  ['sections-on', {}, ['section.master']], ['sections-off', { op: { sectionAuto: true } }, ['section.master']], ['sections-off', { op: { sectionManual: true } }, ['section.manual']],
+  ['turns-on', {}, ['youturn.toggle']], ['turns-off', { op: { youturn: true } }, ['youturn.toggle']], ['turn-left', {}, ['youturn.manualLeft']], ['turn-right', {}, ['youturn.manualRight']],
+  ['contour-on', {}, ['contour.toggle']], ['contour-off', { op: { contour: true } }, ['contour.toggle']], ['headland-on', {}, ['headland.toggle']], ['headland-off', { tools: { headlandOn: true } }, ['headland.toggle']],
+  ['line-here', { xte: 0.31 }, ['track.snapPivot']], ['flag', {}, ['flag.placeHere']], ['night', {}, ['display.toggleTheme']],
+  ['day', { config: { autosteer: {}, display: { isDayMode: false } } }, ['display.toggleTheme']],
+], async (id, how, sent) => {
+  const m = program(how);
+  if (how.xte) m.xte = how.xte;
+  assert.deepEqual(await m.act(id), { done: true, was: false });
+  assert.deepEqual(m.sent, sent);
+}));
+
+test('what is so already is not switched over', () => all([
+  ['steer-on', { op: { autoSteer: true } }], ['steer-off', {}], ['sections-on', { op: { sectionAuto: true } }], ['sections-off', {}], ['turns-off', {}], ['contour-off', {}], ['headland-off', {}], ['day', {}], ['line-here', {}],
+], async (id, how) => {
+  const m = program(how);
+  assert.deepEqual(await m.act(id), { done: true, was: true });
+  assert.deepEqual(m.sent, []);
+}));
+
+test('the line goes by the step that is set, as near as it comes, and it says how far', () => all([
+  ['line-right', null, 20, ['track.nudgeRight']], ['line-right', 5, 5, ['track.fineNudgeRight']], ['line-left', 25, 25, ['track.nudgeLeft', 'track.fineNudgeLeft']],
+  ['line-left', 7, 5, ['track.fineNudgeLeft']], ['line-right', 1, 5, ['track.fineNudgeRight']],
+], async (id, cm, went, sent) => {
+  const m = program();
+  assert.deepEqual(await m.act(id, { cm }), { done: true, was: false, cm: went });
+  assert.deepEqual(m.sent, sent);
+  assert.ok(Math.abs(Math.abs(m.op.nudgeOffset) - went / 100) < 1e-9);
+}));
+
+test('the next line: its name, and that the steering went off because of it', async () => {
+  const m = program({ op: { autoSteer: true } });
+  assert.deepEqual(await m.act('line-next'), { done: true, was: false, name: 'AB 2', stopped: true });
+  assert.deepEqual(await m.act('line-before'), { done: true, was: false, name: 'AB 1' });
+});
+
+test('what does not work is never called done', () => all([
+  ['no line', { line: false }, 'steer-on', { done: false, why: 'failed', said: 'AutoSteer not available - no active track' }],
+  ['no headland', { headland: false }, 'headland-on', { done: false, why: 'failed', said: 'No headland defined' }],
+  ['the program is silent', { deaf: true }, 'steer-on', { done: false, why: 'failed' }],
+  ['one line only', { names: ['AB 1'] }, 'line-next', { done: false, why: 'failed' }],
+  ['another screen has the control', { mine: false }, 'steer-on', { done: false, why: 'control' }],
+  ['no program', { link: false }, 'steer-on', { done: false, why: 'link' }],
+], async (name, how, id, is) => {
+  const m = program(how);
+  assert.deepEqual(await m.act(id), is);
+  if (is.why !== 'failed') assert.deepEqual(m.sent, []);
+}));
+
+test('nothing that is not in the list, too late, too far, or twice at once', async () => {
+  const m = program();
+  for (const id of ['field.close', 'constructor', '__proto__', 'steer', 'steer-toggle', 'line-up', 'toString-on', '', null, 7, 'autosteer.toggle']) assert.equal((await m.act(id)).done, false, String(id));
+  for (const cm of [0, -5, 201, NaN, '20', Infinity]) assert.equal((await m.act('line-left', { cm })).done, false, String(cm));
+  assert.deepEqual(await m.act('steer-on', { until: Date.now() - 1 }), { done: false, why: 'late' });
+  assert.deepEqual(m.sent, []);
+  const both = await Promise.all([m.act('steer-on'), m.act('steer-on')]);
+  assert.deepEqual([both.map(r => r.done), m.sent, m.op.autoSteer], [[true, false], ['autosteer.toggle'], true]);
+  m.op.executing = true;
+  assert.equal((await m.act('turn-left')).done, false);                                    // it turns already
+});
+
+test('how things are now, for the tiles', () => {
+  const m = program({ op: { autoSteer: true, moduleNotSteering: true, sectionManual: true, nudgeOffset: -0.05 } });
+  assert.deepEqual(m.now(), { steer: true, sections: true, turns: false, contour: false, headland: false, able: true, idle: true, day: true, name: 'AB 1', off: -5, step: 20, mine: true });
+  m.link = false;
+  assert.equal(m.now(), null);
+});

@@ -1,0 +1,66 @@
+# Agronika operates the machine
+
+> 31 December 2026. The owner: "it should not only say it, it should interactively operate the machine and the program, too", and, asked whether what moves the machine should
+> start only at a touch or at a word as well: "it shall start at a word, too". This takes the place of "Steering and sections: it never touches them" in [DESIGN.md](DESIGN.md).
+
+## What it is for
+
+"Agronika, switch the steering on." "Five centimetres to the right." "Turn left." The hand stays where it is, and nobody looks for a button. The same by typing and by touch, in all
+33 languages.
+
+**It has failed if** something starts that nobody asked for; if it says "done" and it is not; or if it takes longer than the button.
+
+## What it can do
+
+| Deed | The program's own command | Way back |
+|---|---|---|
+| `steer-on`, `steer-off` | `autosteer.toggle` | the other one |
+| `sections-on`, `sections-off` | `section.master` (off: `section.manual`, too, if that is on) | the other one |
+| `turns-on`, `turns-off` | `youturn.toggle` | the other one |
+| `turn-left`, `turn-right` | `youturn.manualLeft`, `youturn.manualRight` | none |
+| `line-left`, `line-right`, with a length or the program's own step | `track.nudgeLeft`, `track.fineNudgeLeft` and so on | the same length the other way |
+| `line-here` | `track.snapPivot` | none |
+| `line-next`, `line-before` | `track.cycle`, `track.cycleBack` | the other one |
+| `contour-on`, `contour-off` | `contour.toggle` | the other one |
+| `headland-on`, `headland-off` | `headland.toggle` | the other one |
+| `flag` | `flag.placeHere` | none |
+| `night`, `day` | `display.toggleTheme` | the other one |
+
+Never: deleting anything, opening or closing a field, settings of the implement, updates, the network, switching the terminal off. They are not in the list, and what is not in the list does not
+exist for the program's page. "Stop" is not a deed either: it can not stop a tractor, and nobody may believe that it can.
+
+## Rules
+
+1. **Asked.** Only what the driver said after its name or after touching the button, typed, or touched. It never does or proposes anything by itself.
+2. **Sure, or it asks back.** A deed is taken only when the *whole* sentence is one of the ways to ask for it: every word counts, so "it does *not* switch the steering on" and "*how* do I switch the
+   steering on" are questions as ever. When it is nearly one, it asks: "Shall I switch the steering on?", and *Yes*, said or touched, does it. For "off" nearly is enough: that may never take a second try.
+3. **The program decides.** Agronika sends what the button sends, so every condition of the program holds (a line, the heading, the steer wizard). Only the screen that has the control can do it.
+4. **Done is what the program tells back.** Not sent, but so: only when the program's own state says that the steering is on, it says so. Within two seconds, or it says that it did not work, and why, in the
+   program's own words when it gave some. What came too late is not done any more.
+5. **Never the wrong way.** The program's buttons switch over. Agronika looks first how it is: what is on already stays on, and it says so.
+6. **A way back** stands on the card where there is one.
+7. **Aloud** only after a spoken word, as with answers.
+
+## Approaches
+
+| Way | For | Against |
+|---|---|---|
+| The network that understands questions (`mind.bin`) learns the deeds, too | Free words | It is sure of a wrong thing now and then. For an answer that does no harm; for the steering it would |
+| **The ways to ask are written down, and a sentence has to be one of them, but for small mistakes of hearing (taken)** | What starts something can be read and tested, in every language; nothing to teach; 1 ms | Whoever says it quite differently gets the answer to a question instead |
+| A large language model | Anything | Too big for a tablet, too slow, and it makes things up |
+
+## Parts
+
+| File | What |
+|---|---|
+| `knowledge/deeds/<language>.json` | For each deed the ways to say it, the question, and what is said when it is done; words that may be left out ("please"); yes and no; what is said when it did not work |
+| `service/aoa/deeds.py` | `Deeds(lang words).heard(text) -> {"id", "cm", "sure"} | None` |
+| `service/aoa/helper.py` | `find` and `hear` answer with `{"deed": {...}}` when it is one; `open` gives the menu |
+| `ui/deeds.js` | Runs in the **program's** page: the only place that sends commands. `Deeds.make({send, tick, config, mine, said}).act(id, cm, until) -> Promise<{done, was, why, said}>` |
+| `ui/ask.js`, `ui/ask.css` | The card, the way back, the menu, the new look |
+| AgOpenOS | Puts `deeds.js` into the program's page and carries the message there and the answer back: [AGOPENOS.md](AGOPENOS.md) |
+
+## The look
+
+A picture of it was shown to the owner on 31 December. Agronika's sign are the rows of a field; they bend while somebody speaks. The big button to speak lies at the bottom, under the thumb. Above it a tile for
+each thing that can be switched, with how it is *now*; a touch on it does the same as the word. The ready questions stay, one touch further.

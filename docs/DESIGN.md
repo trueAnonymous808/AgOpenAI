@@ -18,7 +18,8 @@ some question or does not find something, he could talk to it", "in any language
 
 **Not goals**
 
-- Steering and sections: it never touches them. A setting of the steering it proposes may be put in, but only by the driver's own touch, and one touch puts the old one back.
+- Doing anything by itself. Since 31 December it operates the steering, the sections and more, but only what the driver said or touched: [PLAN-DEEDS.md](PLAN-DEEDS.md). A setting of the steering it
+  proposes may be put in, but only by the driver's own touch, and one touch puts the old one back.
 - No speaking by itself, no warnings aloud, no log of service work, no fault report.
 - No general chat. Questions that have nothing to do with the terminal get a friendly "I only know this terminal".
 - No firmware, agronomy, spraying doses or road law.

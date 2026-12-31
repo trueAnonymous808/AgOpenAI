@@ -1,0 +1,92 @@
+'use strict';
+/* Does in the guidance program what the driver asked Agronika for. It runs in the program's own page, and is the only place that sends a command: what is not in the list below can not be done.
+   It sends what the program's button sends, so every condition of the program holds. It looks first how things are, since the buttons switch over, and it says "done" only when the program tells it back.
+
+   const deeds = AgronikaDeeds.make({
+     send: command => {},          // to the program, such as 'autosteer.toggle'
+     tick: () => tick,             // what the program drew last: {op: {...}, tools: {...}, activeTrackName, crossTrackError}
+     config: () => config,         // {autosteer: {nudgeDistance}, display: {isDayMode}}
+     flags: () => 3,               // how many there are; may be left out
+     linked: () => true,           // the program is there
+     mine: () => true,             // this screen has the control
+     said: () => ({text, at}),     // the last thing that the program told its driver, in the driver's language, and when (performance.now())
+   });
+   await deeds.act('steer-on', { cm, until })   // until: Date.now() after which it is not wanted any more
+      -> { done: true, was: false }             // was: it was so already, nothing was sent
+       | { done: false, why: 'control' | 'link' | 'late' | 'failed', said: 'AutoSteer not available - no active track' }
+      with, where it is so: name (the line that is chosen now), cm (how far the line was shifted), stopped: true (the steering went off because of it)
+   deeds.now()   -> how each thing is, for the tiles; null without the program
+
+   docs/PLAN-DEEDS.md says why it is as it is. */
+const AgronikaDeeds = (() => {
+  const WAIT = 2000, PLANS = 4000, LOOK = 50, MOST = 200, STEPS = 40;       // ms until the program has to have told it back; a turn is looked for first; between two looks; cm; so many touches of a button at most
+
+  function make({ send, tick, config, flags = () => null, linked, mine, said = () => null }) {
+    const op = () => tick()?.op || {}, tools = () => tick()?.tools || {};
+    // How it is, what makes it so, for each thing that is on or off.
+    const SWITCH = {
+      steer: { is: () => !!op().autoSteer, on: ['autosteer.toggle'], off: () => ['autosteer.toggle'] },
+      sections: { is: () => !!op().sectionAuto, any: () => !!(op().sectionAuto || op().sectionManual), on: ['section.master'], off: () => [op().sectionAuto ? 'section.master' : 'section.manual'] },
+      turns: { is: () => !!op().youturn, on: ['youturn.toggle'], off: () => ['youturn.toggle'] },
+      contour: { is: () => !!op().contour, on: ['contour.toggle'], off: () => ['contour.toggle'] },
+      headland: { is: () => !!tools().headlandOn, on: ['headland.toggle'], off: () => ['headland.toggle'] },
+    };
+    const day = () => !!config()?.display?.isDayMode, name = () => tick()?.activeTrackName || '', off = () => op().nudgeOffset || 0;
+
+    // The line goes by the step that is set in the program, or by a quarter of it: as near as these come.
+    function shift(side, cm) {
+      const step = config()?.autosteer?.nudgeDistance;
+      if (!(step > 0)) return null;
+      const way = side === 'left' ? 'Left' : 'Right', quarters = cm === null ? 4 : Math.max(1, Math.round(4 * cm / step)), whole = Math.floor(quarters / 4), rest = quarters % 4;
+      if (cm !== null && !(typeof cm === 'number' && cm > 0 && cm <= MOST) || whole + rest > STEPS) return null;
+      return { cm: quarters * step / 4, commands: [...Array(whole).fill('track.nudge' + way), ...Array(rest).fill('track.fineNudge' + way)] };
+    }
+    // What a deed is: {is: it is so already, commands, so: the program tells that it is done, more: what else is to be told}
+    function plan(id, cm) {
+      const [what, how] = id.split(/-(?=[a-z]+$)/), s = Object.hasOwn(SWITCH, what) && SWITCH[what];
+      if (s && how === 'on') return { is: s.is(), commands: s.on, so: s.is };
+      if (s && how === 'off') return { is: !(s.any || s.is)(), commands: s.off(), so: () => !(s.any || s.is)() };
+      if (id === 'night' || id === 'day') return { is: day() === (id === 'day'), commands: ['display.toggleTheme'], so: () => day() === (id === 'day') };
+      if (id === 'turn-left' || id === 'turn-right') return { is: false, commands: ['youturn.manual' + (how === 'left' ? 'Left' : 'Right')], so: () => !!op().executing, busy: !!op().executing, wait: PLANS };
+      if (id === 'line-left' || id === 'line-right') {
+        const to = shift(how, cm), was = off();
+        return to && { is: false, commands: to.commands, so: () => Math.abs(Math.abs(off() - was) - to.cm / 100) < 0.004, more: { cm: to.cm } };
+      }
+      if (id === 'line-here') { const was = off(), xte = tick()?.crossTrackError; return { is: Math.abs(xte) < 0.005, commands: ['track.snapPivot'], so: () => Math.abs(off() - was) > 0.0005 }; }
+      if (id === 'line-next' || id === 'line-before') { const was = name(); return { is: false, commands: [how === 'next' ? 'track.cycle' : 'track.cycleBack'], so: () => name() && name() !== was, name: true }; }
+      if (id === 'flag') { const was = flags(); return { is: false, commands: ['flag.placeHere'], so: () => was === null || flags() > was }; }
+      return null;
+    }
+
+    let busy = false;
+    async function act(id, { cm = null, until = Date.now() + WAIT } = {}) {
+      const no = (why, more) => ({ done: false, why, ...more });
+      if (!linked() || !tick()) return no('link');
+      if (!mine()) return no('control');
+      if (Date.now() > until) return no('late');
+      const p = typeof id === 'string' ? plan(id, cm) : null;
+      if (!p || busy || p.busy) return no('failed');
+      const steered = !!op().autoSteer, since = performance.now();
+      const end = more => ({ ...more, ...(p.more || {}), ...(p.name ? { name: name() } : {}), ...(steered && id !== 'steer-off' && !op().autoSteer ? { stopped: true } : {}) });
+      if (p.is) return end({ done: true, was: true });
+      busy = true;
+      try {
+        for (const c of p.commands) send(c);
+        while (performance.now() - since < (p.wait || WAIT)) {
+          await new Promise(r => setTimeout(r, LOOK));
+          if (p.so()) return end({ done: true, was: false });
+        }
+      } finally { busy = false; }
+      const s = said();
+      return no(linked() ? 'failed' : 'link', { ...(s && s.at >= since && s.text ? { said: String(s.text).slice(0, 300) } : {}), ...(steered && !op().autoSteer ? { stopped: true } : {}) });
+    }
+    function now() {
+      if (!linked() || !tick()) return null;
+      return { ...Object.fromEntries(Object.entries(SWITCH).map(([n, s]) => [n, (s.any || s.is)()])), able: !!op().autoSteerAvail, idle: !!(op().autoSteer && op().moduleNotSteering), day: day(), name: name(),
+        off: Math.round(100 * off()), step: config()?.autosteer?.nudgeDistance ?? null, mine: !!mine() };
+    }
+    return { act, now };
+  }
+  return { make };
+})();
+if (typeof module === 'object') module.exports = AgronikaDeeds;

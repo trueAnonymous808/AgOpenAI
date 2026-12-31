@@ -7,7 +7,7 @@ import secrets
 import threading
 import time
 
-from . import aloud, cloud, findings, joints, local, name, rules, said, search, steer, texts
+from . import aloud, cloud, deeds, findings, joints, local, name, rules, said, search, steer, texts
 
 PAGES = {"program", "ready", "wifi", "mobile", "wired", "screen", "region", "fields", "worklog", "usb", "together", "update", "service", "test", "power"}
 TOPICS = ("steering", "gps", "work", "fields", "vehicle", "networks", "machine", "help")
@@ -163,7 +163,8 @@ class Helper:
             if filled := texts.parts(text["answer"], own, app):
                 shown[e["id"]] = e | {"ask": text["ask"], "parts": filled, "en": fell and lang != "en"}
         why = self._read("why", lang)
-        kept = {"stamp": stamp, "shown": shown, "why": {c: p for c, x in why.items() if (p := texts.parts(x, own, app))}, "app": app,
+        orders = self._read("deeds", lang)
+        kept = {"stamp": stamp, "orders": orders, "deeds": deeds.Deeds(orders, lang), "shown": shown, "why": {c: p for c, x in why.items() if (p := texts.parts(x, own, app))}, "app": app,
                 "panel": self._read("panel", "en") | self._read("panel", lang), "index": search.Index({i: e["ask"] for i, e in shown.items()})}
         # One language in memory: a machine speaks one, and a change is rare.
         self.kept = {lang: kept}
@@ -208,7 +209,11 @@ class Helper:
         if not need and (how := self._voice(req.get("lang"))):
             self.reader.wake(how)       # its voice is ready when the answer is
         with self.lock:
-            return ({"called": True, "need": need} if req.get("called") else {}) | {"heard": heard[:LONGEST]} | self._answered(req | {"do": "find", "text": heard})
+            answer = self._answered(req | {"do": "find", "text": heard})
+        # Its name was hardly to be heard, but nobody says that to anybody else: so it asks back.
+        if need and "deed" in answer:
+            need, answer["deed"]["sure"] = 0, False
+        return ({"called": True, "need": need} if req.get("called") else {}) | {"heard": heard[:LONGEST]} | answer
 
     def _answered(self, req):
         do, k = req.get("do"), self._language(req.get("lang"))
@@ -219,7 +224,8 @@ class Helper:
                 topics[e["topic"]].append(self._title(e))
             speak = self._way(req.get("lang"))[0]
             return {"panel": k["panel"], "speak": speak, "aloud": bool(self._voice(req.get("lang")))} | ({} if speak or not self._short(req.get("lang")) else {"deaf": "memory"}) | {"now": [self._title(k["shown"][i]) for i in self.now(state) if i in k["shown"]][:3],
-                    "topics": [{"topic": t, "all": all_} for t, all_ in topics.items() if all_]}
+                    "topics": [{"topic": t, "all": all_} for t, all_ in topics.items() if all_]} | (
+                    {"deeds": {i: {n: x for n, x in deed.items() if n != "say"} for i, deed in k["orders"]["deeds"].items()} | {n: k["orders"][n] for n in ("tiles", "text")}} if req.get("act") is True else {})
         if do == "answer":
             if not isinstance(req.get("id"), str) or req["id"] not in k["shown"]:
                 raise Refused("unknown")
@@ -228,6 +234,8 @@ class Helper:
             text = req.get("text")
             if not isinstance(text, str) or not text.strip():
                 raise Refused("empty")
+            if deed := self._deed(k, req, state):
+                return deed
             if meant := self._meant(k, req, state):
                 return meant
             hits = k["index"].find(text[:LONGEST])
@@ -238,6 +246,19 @@ class Helper:
         if do == "tape":
             return self._tape(k, req, state)
         raise Refused("unknown")
+
+    @staticmethod
+    def _deed(k, req, state):
+        """What the driver wants done (deeds.py), or the answer to "Shall I ...?"; None when it is a question, or when the page can do nothing.
+        asked: the deed that the page has asked back, {"id", "cm"}. Nothing is done here: the page does it, and says what came of it."""
+        if req.get("act") is not True:
+            return None
+        asked = req.get("asked")
+        if isinstance(asked, dict) and asked.get("id") in deeds.ALL and (yes := k["deeds"].answer(req["text"])) is not None:
+            cm = asked.get("cm")
+            return {"deed": {"id": asked["id"], "cm": cm if type(cm) in (int, float) and 0 < cm <= deeds.MOST else None, "sure": True}} if yes else {"no": True}
+        found = k["deeds"].heard(req["text"], bool(state.get("inches")))
+        return {"deed": found} if found else None
 
     def _tape(self, k, req, state):
         """What the driver measured outside, where no screen shows it. One of three:
