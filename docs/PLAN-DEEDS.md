@@ -33,7 +33,9 @@ exist for the program's page. "Stop" is not a deed either: it can not stop a tra
 
 1. **Asked.** Only what the driver said after its name or after touching the button, typed, or touched. It never does or proposes anything by itself.
 2. **Sure, or it asks back.** A deed is taken only when the *whole* sentence is one of the ways to ask for it: every word counts, so "it does *not* switch the steering on" and "*how* do I switch the
-   steering on" are questions as ever. When it is nearly one, it asks: "Shall I switch the steering on?", and *Yes*, said or touched, does it. For switching the *steering* off nearly is enough: that may never take a second try.
+   steering on" are questions as ever. When it only sounds like one, it asks: "Shall I switch the steering on?", and *Yes*, said or touched, does it. "Sounds like": up to three signs in ten are wrong, no
+   other deed is as near, and a "not" is where a "not" belongs. For switching the *steering* off nearly is enough: that may never take a second try. One wrong sign in a sentence of twelve or more is let pass, too, for what
+   starts neither the steering nor a turn nor the spraying, when every other deed is more than three signs away; and a line is shifted unasked only when the length was heard with it. Inches where all else is metric are asked back.
 3. **The program decides.** Agronika sends what the button sends, so every condition of the program holds (a line, the heading, the steer wizard). Only the screen that has the control can do it.
 4. **Done is what the program tells back.** Not sent, but so: only when the program's own state says that the steering is on, it says so. Within two seconds (a turn at the headland is looked for first: four), or it says that it did not work, and why, in the
    program's own words when it gave some, or with the answer to the question that fits, such as "Why does it not steer?". What came too late is not done any more.
@@ -46,7 +48,7 @@ exist for the program's page. "Stop" is not a deed either: it can not stop a tra
 | Way | For | Against |
 |---|---|---|
 | The network that understands questions (`mind.bin`) learns the deeds, too | Free words | It is sure of a wrong thing now and then. For an answer that does no harm; for the steering it would |
-| **The ways to ask are written down, and a sentence has to be one of them, but for small mistakes of hearing (taken)** | What starts something can be read and tested, in every language; nothing to teach; 1 ms | Whoever says it quite differently gets the answer to a question instead |
+| **The ways to ask are written down, and a sentence has to be one of them; one that only sounds like it is asked back (taken)** | What starts something can be read and tested, in every language; nothing to teach; 2 to 5 ms | Whoever says it quite differently gets the answer to a question instead |
 | A large language model | Anything | Too big for a tablet, too slow, and it makes things up |
 
 ## Parts

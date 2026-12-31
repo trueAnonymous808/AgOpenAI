@@ -1,7 +1,7 @@
 """What the driver wants done, not known: "switch the steering on", "five centimetres to the right". See docs/PLAN-DEEDS.md.
 
 Something moves because of it, so nothing here guesses. A sentence is a deed when the whole of it is one of the ways to say it that stand in knowledge/deeds/<language>.json: every word counts, but
-for those that say nothing ("please"). When it is that but for a small mistake of hearing, it is asked back. Everything else is a question like any other.
+for those that say nothing ("please"). When it only sounds like one of them, and like no other as much, it is asked back. Everything else is a question like any other.
 
 In those files [a|b] stands for a or b, [|a] for a or nothing, and {n} for a length: "five centimetres", "5 cm"."""
 import itertools
@@ -17,6 +17,13 @@ MOST = 200              # cm: further than that nobody shifts a line by a word; 
 WORDS = 14              # a longer sentence is no order
 ASKED, SHORT, SLIP = 6, 6, 2     # one sign in so many may be wrong when it is asked back; a shorter one has to be right; so many when it is done at once
 SMALL = 3               # a word of so few signs has to be right
+LOOSE, ALIKE = 8, 0.3    # heard badly it may still be asked back: a sentence of so many signs, with no more than this share of them wrong
+LIGHT = {"line-left", "line-right", "line-here", "line-next", "line-before", "sections-off", "turns-off", "contour-off", "headland-on", "headland-off", "flag", "night", "day"}
+PLAIN, APART = 12, 3     # one sign wrong in so many, and every other deed so much further away: these are done at once all the same. They start neither steering nor a turn nor spraying
+# "Not" makes the opposite of it. In Czech and its neighbours it is a part of the word, too, and there far enough away.
+NOT = {"bg": "не", "cs": "ne není", "da": "ikke", "de": "nicht kein keine", "en": "not don no never", "es": "no", "et": "ei ära mitte", "fi": "ei älä", "fr": "ne pas n", "gu": "નહીં ના ન", "hr": "ne nije nemoj", "hu": "ne nem",
+       "it": "non", "lt": "ne", "lv": "ne nav", "nl": "niet geen", "no": "ikke", "pl": "nie", "pt": "não", "pt-BR": "não", "ro": "nu", "ru": "не", "sk": "nie ne", "sl": "ne ni", "sr": "ne nije nemoj", "sv": "inte",
+       "ta": "வேண்டாம் இல்லை", "tr": "değil", "uk": "не", "ur": "نہیں مت نہ", "vi": "không"}
 DENSE = ("ja", "zh-Hans")                # written without spaces
 LONG = "0n"              # stands for a length
 
@@ -53,16 +60,39 @@ def off(a, b, most):
     return min(row[-1], most + 1)
 
 
+def apart(a, places, long):
+    """off() for a sentence that is compared with a thousand others: places has a bit for each place of a sign in it, long is its length (Myers 1999)."""
+    all_ = (1 << long) - 1
+    more, less, far, last = all_, 0, long, 1 << (long - 1)
+    for c in a:
+        same = places.get(c, 0)
+        side = same | less
+        over = (((same & more) + more) ^ more) | same
+        up, down = less | ~(over | more) & all_, more & over
+        far += 1 if up & last else -1 if down & last else 0
+        up, down = (up << 1 | 1) & all_, down << 1 & all_
+        more, less = down | ~(side | up) & all_, up & side
+    return far
+
+
 class Deeds:
     def __init__(self, know, lang):
-        self.dense = lang in DENSE
+        self.dense, self.metric = lang in DENSE, lang != "en"
         self.drop = sorted({w for text in know.get("drop", []) for w in search.words(text)}, key=len, reverse=True)
-        self.ways = {}
+        self.nots = set(search.words(NOT.get(lang, "")))
+        self.ways, self.alike = {}, {}
         for deed in ALL:
             for text in know.get("deeds", {}).get(deed, {}).get("say", []):
                 for way in ways(text):
-                    kept = self._kept(search.words(way.replace("{n}", f" {LONG} ")))
-                    self.ways.setdefault("".join(kept), (deed, kept))
+                    # "AB" is written down as it sounds, too.
+                    for heard in [way] + [re.sub(r"\bAB\b", ab, way) for ab in know.get("ab", []) if "AB" in way]:
+                        kept = self._kept(search.words(heard.replace("{n}", f" {LONG} ")))
+                        self.ways.setdefault("".join(kept), (deed, kept))
+                        self.alike.setdefault("".join(kept).replace(LONG, ""), (deed, frozenset(self.nots.intersection(kept))))
+        self.near_by = {}                # the same by what is quickly looked at: which "not" and how many signs; and for each its different signs, as bits
+        self.bits = {c: 1 << i for i, c in enumerate(sorted({c for key in self.alike for c in key}))}
+        for key, (deed, nots) in self.alike.items():
+            self.near_by.setdefault((nots, len(key)), []).append((sum(self.bits[c] for c in set(key)), key, deed))
         self.answers = {w: yes for name, yes in (("yes", True), ("no", False)) for text in know.get(name, []) for w in ("".join(search.words(text)), "".join(self._kept(search.words(text)))) if w}
         joined = lambda w: " ".join(search.words(w))
         self.numbers = {joined(w): n for w, n in said.NUMBERS.get(lang, {}).items()}
@@ -114,15 +144,37 @@ class Deeds:
                 near[deed] = min(far, near.get(deed, far))
         return sorted((far, deed) for deed, far in near.items())
 
+    def _alike(self, kept):
+        """[(how many signs are wrong, deed), ...], the nearest first, of the whole sentence in one piece: heard badly, words run together or come apart.
+        Of the deeds after the first only those that matter: as near as the first, or nearer than APART."""
+        said, near = "".join(kept).replace(LONG, ""), {}
+        size, nots, places = len(said), frozenset(self.nots.intersection(kept)), {}
+        if self.dense or not LOOSE <= size:
+            return []
+        for i, c in enumerate(said):
+            places[c] = places.get(c, 0) | 1 << i
+        most = max(int(size * ALIKE), APART)
+        signs, others = sum(self.bits.get(c, 0) for c in places), sum(c not in self.bits for c in places)
+        for long in sorted(range(size - most, size + most + 1), key=lambda n: abs(n - size)):
+            for its, key, deed in self.near_by.get((nots, long), ()):
+                # Each sign that only one of the two has is a mistake at least: most need no closer look.
+                may = min(near.get(deed, most + 1), most + 1)
+                if abs(long - size) < may and bin(its & ~signs).count("1") < may and bin(signs & ~its).count("1") + others < may and (far := apart(key, places, size)) < may:
+                    near[deed] = far
+                    most = min(most, max(far, APART))
+        return sorted((far, deed) for deed, far in near.items() if far <= most)
+
     def heard(self, text, inches=False):
         """{"id": deed, "cm": how far or None, "sure": do it, or ask first}; None when it is no deed."""
-        words, found = search.words(re.sub(r"(?<=\d)[.,](?=\d)", "p", text)), []
+        words, found, strange, bare = search.words(re.sub(r"(?<=\d)[.,](?=\d)", "p", re.sub(r"(?<=[^\W\d_])(?=\d)", " ", text))), [], [], []
         if not words or len(words) > WORDS or len(text) > search.MOST:
             return None
 
         def length(m):
             unit = self.units.get(m[3], "in" if inches else "cm")
+            strange.append(unit == "in" and not inches and self.metric)
             found.append((float(m[1].replace("p", ".")) if m[1] else self.numbers[m[2]]) * (2.54 if unit == "in" else 1))
+            bare.append(not m[3])
             return f" {LONG} "
 
         # "One" is a number, and a small word like any other: "put a flag here".
@@ -133,13 +185,20 @@ class Deeds:
         asks = any(c in text for c in "?\uff1f\u061f")
         for kept, cm in tried:
             if way := self.ways.get("".join(kept)):
-                return {"id": way[0], "cm": cm, "sure": way[0] in OFF or not asks}
+                return {"id": way[0], "cm": cm, "sure": way[0] in OFF or not asks and not (cm and any(strange))}          # inches where all else is metric: heard wrong, more likely
         kept, cm = tried[-1]
         size = len("".join(kept))
         if asks or size < SHORT or len(found) > 1:
             return None
         order = self._near(kept, cm is not None, size // ASKED)
+        letting_go = bool(order) and order[0][1] in OFF and order[0][0] <= SLIP
+        # Heard badly, a number is one only with its centimetres: "five metres" is no order. "One" without them is the small word, and a number that is left over was lost.
+        alike = [] if found and bare[0] and found[0] != 1 or cm is None and any(c.isdigit() for w in kept for c in w) else self._alike(tried[0][0] if found and bare[0] else kept)
+        if not order and (order := [o for o in alike if o[0] <= size * ALIKE]) and bare == [True]:
+            cm = None
         if not order or len(order) > 1 and order[1][0] == order[0][0]:
             return None             # as near to "on" as to "off"
-        far, deed = order[0]
-        return {"id": deed, "cm": cm, "sure": deed in OFF and far <= SLIP}
+        deed = order[0][1]
+        # A length that was lost must not become the usual step, unasked.
+        plain = deed in LIGHT and (cm is not None and not any(strange) or not deed.startswith(("line-left", "line-right"))) and size >= PLAIN and alike and alike[0] == (1, deed) and (len(alike) < 2 or alike[1][0] > APART)
+        return {"id": deed, "cm": cm, "sure": letting_go or bool(plain)}

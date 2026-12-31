@@ -114,6 +114,15 @@ class Heard(unittest.TestCase):
         self.assertEqual(DEEDS["hu"].heard("Kapcsol be a kormányzást"), {"id": "steer-on", "cm": None, "sure": False})
         self.assertEqual(DEEDS["hu"].heard("Kapcsol ki a kormányzást"), {"id": "steer-off", "cm": None, "sure": True})      # off: nearly is enough
 
+    def test_heard_badly(self):
+        """As a recogniser wrote it down: words run together, come apart, or sound alike. What starts the steering, a turn or the spraying is always asked back."""
+        for lang, text, deed, cm, sure in (("hu", "Tűzle jelet.", "flag", None, False), ("hu", "Kapcsold kifordulóságot.", "headland-off", None, False), ("hu", "Csináj fordulót balra.", "turn-left", None, False), ("hu", "Következő abé vonal.", "line-next", None, True),
+                                           ("hu", "Kapcsolja beutomat a kormányzást.", "steer-on", None, False), ("en", "Move line right10 cm.", "line-right", 10, True), ("en", "bring a beadline here.", "line-here", None, False),
+                                           ("en", "Shift the line to the rigth", "line-right", None, False), ("de", "Schiebe CM rechts.", "line-right", None, False), ("pl", "Ślad dziesięć calem w prawo", "line-right", 25.4, False)):
+            self.assertEqual(DEEDS[lang].heard(text), {"id": deed, "cm": cm, "sure": sure}, text)
+        for lang, text in (("hu", "Nem kormányoz a traktor"), ("hu", "Ne kapcsold be a kormányzást"), ("hu", "Kikapcsolta a kormányzást"), ("en", "Do not switch the steering on"), ("de", "Schalte die Lenkung nicht ein")):
+            self.assertIsNone(DEEDS[lang].heard(text), text)
+
     def test_it_is_quick(self):
         for lang, d in DEEDS.items():
             began = time.perf_counter()
