@@ -14,7 +14,7 @@ git -C "$from" rev-parse "$commit" > "$web/COMMIT"
 
 # The page is for this computer only: nobody in the network can reach it, and the computer does not ask whether they may.
 sed -i 's/new TcpListener(IPAddress\.Any, /new TcpListener(IPAddress.Loopback, /' "$web/Shared/AgOpenWeb.RemoteServer/SimpleWebServer.cs"
-# Beside a program that runs here in earnest, which has 5174.
-sed -i 's/int port = 5174)/int port = 5291)/' "$web/Shared/AgOpenWeb.RemoteServer/RemoteServerHost.cs"
-grep -q 'int port = 5291)' "$web/Shared/AgOpenWeb.RemoteServer/RemoteServerHost.cs"
+# Beside a program that runs here in earnest, which has 5174, and beside other trials.
+sed -i 's/^\( *\)Port = port;/\1Port = port = int.Parse(Environment.GetEnvironmentVariable("REAL_PORT") ?? "5291", System.Globalization.CultureInfo.InvariantCulture);/' "$web/Shared/AgOpenWeb.RemoteServer/RemoteServerHost.cs"
+grep -q 'REAL_PORT' "$web/Shared/AgOpenWeb.RemoteServer/RemoteServerHost.cs"
 if grep -rn "IPAddress\.Any" "$web/Shared/AgOpenWeb.RemoteServer" --include=*.cs | grep -v "^\S*\s*//"; then echo "it would listen to the network" >&2; exit 1; fi

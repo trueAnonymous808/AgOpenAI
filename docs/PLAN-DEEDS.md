@@ -52,12 +52,20 @@ exist for the program's page. "Stop" is not a deed either: it can not stop a tra
 ## In the program itself
 
 `real/` starts AgOpenWeb's own code (26.12.31.3) with its own page and simulator, and a network in memory with a steering module in it: nothing reaches a real module. `node real/deeds.mjs` gives it every order in its own page.
-All 20 are done, most within 0.12 s, a turn within 0.4 s. On and off at once, 0 to 200 ms apart: it always ends off. What the made-up program had not shown, and is mended:
+All 20 are done, most within 0.12 s, a turn within 0.4 s. On and off at once, 0 to 200 ms apart: it always ends off. Orders at random, some of them two at once, at any speed (`SEED=5 STEPS=200 node real/deeds.mjs random`), are compared
+with what the program does half a second later. What the made-up program had not shown, and is mended:
 
 - **Undo after the turn** shifted the line the same way once more: "10 cm to the right", turned round, *Undo*, and it lay 20 cm off.
-- **Contour while it steers**: with nothing to follow the program ends the steering 30 to 85 ms after it says that contour is on. Five times of six it was not told that the steering is off. Now it looks 0.3 s longer.
+- **Contour while it steers**: with nothing to follow the program ends the steering 30 to 85 ms after it says that contour is on. Five times of six it was not told that the steering is off. Now it looks 0.6 s longer.
 - **A line that is not followed.** In contour mode the program hides its buttons for the line; the orders went through all the same, "done", and the line would have lain wrong when contour was off again. Now they are refused.
   "Bring the line here" said "done" when there was no line at all.
+- **Steering that does not stay on.** With contour on and nothing to follow the program takes the steering on, and drops it 0.1 s later (once 0.26 s). "The steering is on" was told, and nobody steered. Now it is told when it has
+  stayed on for 0.6 s; if not, that it did not work, and why: "no line, choose one" would have been of no use here, so there is a reason of its own, in every language.
+- **A quiet link.** The program calls its link quiet when nothing came for 0.8 s, and gives it up after 2.5 s. An order in between was refused at once, "steering off" as well. Now it waits, 1.5 s at most, for the next word of the
+  program, and not only for the link: the program lets go of the steering by itself after 1.5 s of silence, and a touch of the button by what stood there before would switch it on again.
+- **On, and off before anybody saw it**: the steering was off, as it should be, but for two seconds more every other order was refused.
+- **A refusal told late.** "Turn left" with the steering off is refused at once, and was told after four seconds. Now one second after the program's words. Not so for "steering on": that has its whole two seconds, so that it never comes
+  on after "it did not work".
 - **Steering on, and no module**: the program engages without one. Now it tells at once, with "the steering is on", that nothing is heard of the module.
 
 A curved line and circles round a pivot are shifted and undone as well. Not tried: a real tractor, a real module.

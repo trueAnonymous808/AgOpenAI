@@ -4,6 +4,7 @@ state (what is not known is left out, or None):
   app       the program answers                    operator  this screen commands the machine
   steer     AutoSteer is on                        idle      it is on, but the module says that it does not steer
   line      a line, curve or contour to follow     lost      no position
+  contour   contour mode is on (the panel adds it from what its tiles know)
   fix       4 is RTK                               had_rtk   there was an RTK fix since the start
   sim       the simulator drives                   modules   {"steer": heard, "machine": ..., "imu": ...}
   said      the program's last message about AutoSteer going off, in English as the program has it; none once it is on again
@@ -26,7 +27,8 @@ def clean(state):
 SAID = (
     ("wheels", ("steering runaway", "the wheels do not follow", "wheel angle sensor says")),
     ("line-end", ("past end of curve", "end of the recorded path")),
-    ("no-line", ("no active track", "no line to follow", "no contour strip", "contour off", "track changed")),
+    ("no-line", ("no active track", "no line to follow", "contour off", "track changed")),
+    ("no-strip", ("no contour strip",)),
     ("wizard", ("steer wizard",)),
     ("settings", ("overlap must be less", "min steer speed must")),
     ("antennas", ("dual antenna", "dual heading")),
@@ -64,12 +66,17 @@ def steering(state):
         return "module-silent" if silent else "module-idle" if s.get("idle") else "steers"
     if silent:
         return "module-silent"
-    if s.get("line") is False:
-        return "no-line"
     ago = s.get("ago")
     code = code_of(s.get("said"))
     if ago is None or ago < 0 or (ago > RECENT and code != "wheels"):
         code = None
+    # In contour mode no line is followed, so none is missing. Over when contour is off again.
+    if code == "no-strip":
+        if s.get("contour") is not False:
+            return code
+        code = None
+    if s.get("line") is False:
+        return "no-line"
     # "No line" is over when there is a line now. The end of a line is not: a curve stays chosen there.
     if code and not (code == "no-line" and s.get("line")):
         return "rtk-back" if code == "rtk-lost" and s.get("fix") == 4 else code

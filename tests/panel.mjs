@@ -820,6 +820,19 @@ const CASES = {
       await until('about contour', async () => (await p.text()).includes(ask[0]));
     });
   },
+  // With contour on and nothing worked beside the tractor the program drops the steering at once.
+  async 'a deed: the steering does not stay on, for contour has nothing to follow'() {
+    await stage({ sound: NOTHING, model: async () => ({ text: '' }) }, async ({ open }) => {
+      const p = await open('hu'), type = words => p.js(`t => { document.querySelector('.aoa-ask input').value = t; document.querySelector('.aoa-ask button').click(); }`, words);
+      await p.js('() => { op.contour = true; }');
+      await p.click('#st-ask'); await p.at('.aoa-tile');
+      await type('Kapcsold be a kormányzást'); await until('not done', () => p.js(`() => !!document.querySelector('.aoa-not')`));
+      const why = JSON.parse(readFileSync(join(TOP, 'knowledge/why/hu.json'), 'utf-8'))['no-strip'];
+      await until('and why', async () => (await p.text()).includes(why.slice(0, 40)));
+      assert.ok(!(await p.text()).includes(DEEDS.deeds['steer-on'].did));
+      await p.picture('strip-hu');
+    });
+  },
   // The button says "on". Nobody turns the wheel when nothing is heard of the module.
   async 'a deed: the steering is on, but its module is silent'() {
     await stage({ sound: NOTHING, model: async () => ({ text: '' }) }, async ({ open }) => {
@@ -854,12 +867,18 @@ const CASES = {
       const p = await open('hu'), T = DEEDS.tiles;
       await p.click('#st-ask'); await until('menu', () => p.js(`() => !!document.querySelector('.aoa-tile')`)); await p.at(MIC); await sleep(500);
       const steer = () => p.js(`t => [...document.querySelectorAll('.aoa-tile')].find(e => e.querySelector('b').innerText === t)?.querySelector('span').innerText`, T.steer);
+      // Timed in the page itself: from here 200 ms can be 400 on a busy computer.
+      const touches = async gap => { await sleep(450); await p.js(`gap => new Promise(yes => { const r = document.querySelector('.aoa-tile').getBoundingClientRect(), at = { clientX: r.x + r.width / 2, clientY: r.y + r.height / 2, bubbles: true, cancelable: true };
+        const touch = () => { const e = document.elementFromPoint(at.clientX, at.clientY); for (const t of ['pointerdown', 'pointerup']) e.dispatchEvent(new PointerEvent(t, at)); e.dispatchEvent(new MouseEvent('click', { ...at, detail: 1 })); };
+        touch(); setTimeout(() => { touch(); yes(); }, gap); })`, gap); await sleep(700); };
       for (const gap of [40, 200, 300]) for (const is of [true, false]) {                   // before the program has told it back, and after
         const before = await p.js('() => sent.length');
-        await p.click('.aoa-tile'); await p.click('.aoa-tile', gap);
-        await sleep(700);
+        await touches(gap);
         assert.deepEqual([await steer(), await p.js('() => sent.length') - before, await p.js('() => m.steer')], [is ? T.on : T.off, 1, is], `${gap} ms, ${is ? 'on' : 'off'}`);
       }
+      // On, and half a second later off: that is no slip, and it does not wait until the steering has proved to stay on.
+      const before = await p.js('() => sent.length'); await touches(500);
+      assert.deepEqual([await steer(), await p.js('() => sent.length') - before, await p.js('() => m.steer')], [T.off, 2, false], 'off soon after on');
       // A tile that opens two sides: the second touch meets what was not there yet.
       await button(p, T.turn, '.aoa-tile'); await p.click('.aoa-body .aoa-back'); await until('menu again', () => p.js(`() => !!document.querySelector('.aoa-tile')`)); await sleep(500);
       const twice = async (what, at) => { for (const [i, type] of ['mousePressed', 'mouseReleased', 'mousePressed', 'mouseReleased'].entries()) { if (i === 2) await sleep(150); await p.to('Input.dispatchMouseEvent', { type, x: at[0], y: at[1], button: 'left', buttons: type === 'mousePressed' ? 1 : 0, clickCount: 1 }); } };

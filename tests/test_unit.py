@@ -650,6 +650,10 @@ class Rules(unittest.TestCase):
                 (on | {"lost": True}, "gps-lost"), (off | {"line": False, "lost": True}, "gps-lost"),
                 (off | {"said": "AutoSteer disengaged - RTK fix lost", "ago": 599, "modules": {"steer": False}}, "module-silent"),
                 (off | {"said": "AutoSteer disengaged - RTK fix lost", "ago": 5, "lost": True}, "gps-lost"),
+                # Contour is on, and nothing worked lies beside the tractor: "choose a line" would be of no use. Over when contour is off again.
+                (off | {"said": "AutoSteer disengaged - no contour strip to follow", "ago": 1, "contour": True}, "no-strip"), (off | {"line": False, "said": "AutoSteer disengaged - no contour strip to follow", "ago": 1, "contour": True}, "no-strip"),
+                (off | {"said": "AutoSteer disengaged - no contour strip to follow", "ago": 1}, "no-strip"), (off | {"said": "AutoSteer disengaged - no contour strip to follow", "ago": 50, "contour": False}, "press"),
+                (off | {"line": False, "said": "AutoSteer disengaged - no contour strip to follow", "ago": 50, "contour": False}, "no-line"),
                 # The curve stays chosen at its end.
                 (off | {"said": "AutoSteer disengaged - past end of curve", "ago": 1}, "line-end"),
                 # The wheels did not obey: never "switch it on", however long ago.

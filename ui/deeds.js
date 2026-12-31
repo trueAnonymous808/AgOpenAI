@@ -20,7 +20,7 @@
 
    docs/PLAN-DEEDS.md says why it is as it is. */
 const AgronikaDeeds = (() => {
-  const WAIT = 2000, PLANS = 4000, LOOK = 50, SETTLE = 300, MOST = 200, STEPS = 40;       // ms until the program has to have told it back; a turn is looked for first; between two looks; until what was sent has had its effect; cm; so many touches of a button at most
+  const WAIT = 2000, PLANS = 4000, LOOK = 50, SETTLE = 300, HEARD = 1000, HOLDS = 600, MOST = 200, STEPS = 40;       // ms until the program has to have told it back; a turn is looked for first; between two looks; until what was sent has had its effect; after the program's words, then they were its no; so long the steering has to have stayed on; cm; so many touches of a button at most
 
   function make({ send, tick, config, flags = () => null, linked, mine, said = () => null }) {
     const op = () => tick()?.op || {}, tools = () => tick()?.tools || {};
@@ -70,28 +70,41 @@ const AgronikaDeeds = (() => {
       return null;
     }
 
-    let busy = null, sent = 0, leaving = null;    // the deed that is under way, and since when; the steering that is being switched off
+    let busy = null, sent = 0, leaving = null, left = -1, ends = null, offAt = -1;    // the deed that is under way, and since when; the steering that is being switched off, and when that was last sent; it may go off by itself now; when "off" was last asked for
     const look = () => new Promise(r => setTimeout(r, LOOK));
     /* Whoever wants the steering off sees that something is wrong: that waits for no other deed. But the button only switches over, so it is touched once, and not blindly:
        "on" that the program has not told back yet, or another line, which switches the steering off by itself, would make "on" of it. */
-    async function leave() {
+    /* The program calls its link quiet when nothing came for 0.8 s, and gives it up after 2.5 s: an order in between waits as long as it may. What stands there when the link is back is old until the next
+       word of the program: it may have let go of the steering meanwhile, and of the control, which it then gives back. */
+    async function reach(until) {
+      const old = tick(), here = () => linked() && tick() && tick() !== old;
+      while (Date.now() < until && !(here() && mine())) await look();
+      return here();
+    }
+    async function leave(until) {
+      if (!linked() || !tick()) { if (!await reach(until)) return { done: false, why: 'link' }; }
+      else if (mine() && Date.now() > until) return { done: false, why: 'late' };
       const steered = !!op().autoSteer, since = performance.now();
-      while (busy && performance.now() - since < WAIT && (busy === 'steer-on' ? !op().autoSteer : op().autoSteer && performance.now() - sent < SETTLE)) await look();
+      while (performance.now() - since < WAIT && (busy === 'steer-on' ? !op().autoSteer : (busy || ends) && op().autoSteer && performance.now() - sent < SETTLE)) await look();
       if (!linked() || !tick()) return { done: false, why: 'link' };
       if (!mine()) return { done: false, why: 'control' };
       if (!op().autoSteer) return { done: true, was: !steered };
       const p = plan('steer-off'), from = performance.now();
-      p.commands.forEach(send);
+      left = from; p.commands.forEach(send);
       while (performance.now() - from < WAIT) { await look(); if (p.so()) return { done: true, was: false }; }
       return refused(from);
     }
     const refused = (since, more) => { const s = said(); return { done: false, why: linked() ? 'failed' : 'link', ...(s && s.at >= since && s.text ? { said: String(s.text).slice(0, 300) } : {}), ...more }; };
     async function act(id, { cm = null, until = Date.now() + WAIT } = {}) {
       const no = (why, more) => ({ done: false, why, ...more });
-      if (!linked() || !tick()) return no('link');
+      const asked = performance.now();
+      if (id === 'steer-off') { offAt = asked; return leaving ||= leave(until).finally(() => { leaving = null; }); }
+      if (!linked() || !tick()) {
+        if (!await reach(until)) return no('link');
+        if (id === 'steer-on' && offAt >= asked) return no('failed');              // "off" was said after it
+      }
       if (!mine()) return no('control');
       if (Date.now() > until) return no('late');
-      if (id === 'steer-off') return leaving ||= leave().finally(() => { leaving = null; });
       const back = id === 'line-back';
       if (back && last) { id = undo(); cm = last.cm; }
       // In contour mode the line is not followed, and the program has no button for it then. Shifted all the same, it would lie wrong without a word when contour is off again.
@@ -102,18 +115,29 @@ const AgronikaDeeds = (() => {
       const end = more => ({ ...more, ...(p.more || {}), ...(p.name ? { name: name() } : {}), ...(back ? { id } : {}), ...(p.half && op().moduleNotSteering ? { idle: true } : {}), ...(steered && !op().autoSteer ? { stopped: true } : {}) });
       if (p.is) return end({ done: true, was: true });
       busy = id; sent = since;
+      let under = true;                             // it is still this deed that is under way
+      const free = () => { if (under) busy = null; under = false; };
       try {
         for (const c of p.commands) send(c);
         while (performance.now() - since < (p.wait || WAIT)) {
           await look();
-          if (!p.so()) continue;
+          if (id === 'steer-on' && left >= since) return end({ done: true, was: false });     // it was on, and the driver has switched it off since
+          if (!p.so()) {
+            // The program said something, and a second later it is still not so: that was its no. The steering has its whole time, so that it is never on after "it did not work".
+            const s = said();
+            if (id !== 'steer-on' && s?.text && s.at >= since && performance.now() - s.at > HEARD) break;
+            continue;
+          }
           if (p.side) last = { side: p.side, cm: p.more.cm, name: name(), off: off(), heading: heading() };
-          // Another line, or contour with nothing to follow, ends the steering, and that may show a moment later.
-          for (const at = performance.now(); steered && /^contour|^line-(next|before)/.test(id) && op().autoSteer && performance.now() - at < SETTLE;) await look();
+          // With nothing to follow, or too fast, the program drops the steering that it just took on; another line, or contour, ends it. Both show a moment later (measured: up to 0.26 s).
+          const holds = id === 'steer-on' || steered && /^contour|^line-(next|before)/.test(id);
+          if (holds) { free(); if (id !== 'steer-on') ends = id; }     // the program has done it: the next one need not wait for that
+          for (const at = performance.now(); holds && op().autoSteer && performance.now() - at < HOLDS;) await look();
+          if (id === 'steer-on' && !op().autoSteer && left < since) return refused(since);
           return end({ done: true, was: false });
         }
         if (p.half?.()) return end({ done: true, was: false });
-      } finally { busy = null; }
+      } finally { free(); if (ends === id) ends = null; }
       return refused(since, steered && !op().autoSteer ? { stopped: true } : {});
     }
     function now() {

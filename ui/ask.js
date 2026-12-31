@@ -138,7 +138,7 @@ const AgOpenAI = (() => {
       const mine = ++turn;
       silent();
       let answer = null;
-      try { answer = await call({ ...request, ...(['find', 'answer', 'tape'].includes(request.do) ? sums() : {}), ...(act && request.do === 'open' ? { act: true } : {}), lang: lang(), state: state() || {} }); if (!answer || answer.error) throw answer; }
+      try { answer = await call({ ...request, ...(['find', 'answer', 'tape'].includes(request.do) ? sums() : {}), ...(act && request.do === 'open' ? { act: true } : {}), lang: lang(), state: asItIs() }); if (!answer || answer.error) throw answer; }
       catch { if (mine === turn) body.replaceChildren(h('p', null, text.failed || 'The helper does not answer now.'), first ? back() : ''); arrange(); return; }
       if (mine === turn) { show(answer); body.scrollTop = 0; }
     }
@@ -349,7 +349,7 @@ const AgOpenAI = (() => {
     async function named(mine) {
       asking = mine; mine.more = [];             // what is said meanwhile is not lost
       let a = null;
-      try { a = await call({ do: 'hear', called: true, sure: mine.sure, sound: await coded(wav(mine.parts)), ...able(mine.asked), lang: lang(), state: state() || {} }); if (a?.need && !await known(a)) a = null; } catch { a = null; /* not sure, so nothing */ }
+      try { a = await call({ do: 'hear', called: true, sure: mine.sure, sound: await coded(wav(mine.parts)), ...able(mine.asked), lang: lang(), state: asItIs() }); if (a?.need && !await known(a)) a = null; } catch { a = null; /* not sure, so nothing */ }
       asking = null;
       if (talk) return;                          // the button was touched in between
       if (mine.asked && a?.deed && waiting() !== mine.asked) a.deed.sure = false;        // it was a yes to a question that is closed by now
@@ -388,7 +388,7 @@ const AgOpenAI = (() => {
       // What was measured may be said, too: it goes to its place on the card. Anything else is a question.
       if (filling && !a.asked) {
         const mine = turn, on = b => { if (mine === turn) b?.joints ? into(b.joints, b.place) : heard({ ...a, asked: true }); };
-        return void call({ do: 'tape', said: a.heard, lang: lang(), state: state() || {} }).then(on, () => on(null));
+        return void call({ do: 'tape', said: a.heard, lang: lang(), state: asItIs() }).then(on, () => on(null));
       }
       input.value = a.heard;                     // to put right what was heard wrong
       if (warm) ready();
@@ -406,6 +406,7 @@ const AgOpenAI = (() => {
     /* What the driver wants done. The service only says what it was; it is done by the program's page (deeds.js), and what is told here is what the program tells back. */
     let pending = null;                          // "Shall I ...?": as long as that stands there
     const waiting = () => !panel.hidden && body.querySelector('.aoa-shall') ? pending : null;
+    const asItIs = () => { const at = act && now(); return { ...(state() || {}), ...(at ? { contour: !!at.contour } : {}) }; };      // with what the tiles know, too
     const able = asked => act ? { act: true, ...(asked ? { asked } : {}) } : {};
     const long = cm => `\u2066${inches() ? +(cm / 2.54).toFixed(1) + ' in' : +cm.toFixed(1) + ' cm'}\u2069`;
     const filled = (what, cm, name) => cm > 0 ? what.replace('{n}', long(cm)) : what.replace(/[\s:：]*\{n\}/, '');
@@ -472,7 +473,7 @@ const AgOpenAI = (() => {
     /* The menu: a tile for each thing that can be done, with how it is now. A touch does the same as the word. */
     const SWITCHES = ['steer', 'sections', 'turns', 'contour', 'headland'];
     let shows = '';
-    const going = new Set();                     // the tiles that wait for the program
+    const going = new Map();                     // the tiles that wait for the program, and since when
     function tiles() {
       const box = body.querySelector('.aoa-tiles');
       if (!box || !act || !first?.deeds) return;
@@ -483,8 +484,8 @@ const AgOpenAI = (() => {
       const tile = (name, is, on, onclick, half) => h('button.aoa-tile' + (on ? '.on' : half ? '.aoa-half' : ''), { onclick, ...(s.mine === false ? { disabled: '' } : {}), ...(on === null ? {} : { 'aria-pressed': String(!!on) }) }, h('b', null, t[name]), h('span', null, h('bdi', null, is)));
       const flip = name => async e => {
         const at = now();
-        if (!at || going.has(name)) return;
-        going.add(name);
+        if (!at || going.has(name) && !(name === 'steer' && at.steer && performance.now() - going.get(name) > TWICE)) return;      // the steering that is on can be switched off at any moment
+        going.set(name, performance.now());
         try { await doing({ id: name === 'view' ? (at.day ? 'night' : 'day') : name + (at[name] ? '-off' : '-on') }, '', false, e.currentTarget); } finally { going.delete(name); }
       };
       const beside = s.off ? `${s.off < 0 ? '◄ ' : ''}${long(Math.abs(s.off))}${s.off > 0 ? ' ►' : ''}` : '';
@@ -719,7 +720,7 @@ const AgOpenAI = (() => {
       dot();
       if (panel.hidden && may('name') === true && (earsIn !== lang() || !ears) && Date.now() >= next) {
         next = Date.now() + 60000;
-        try { const a = await call({ do: 'open', lang: lang(), state: state() || {} }); if (a?.panel && panel.hidden) knows(a); } catch { next = 0; }
+        try { const a = await call({ do: 'open', lang: lang(), state: asItIs() }); if (a?.panel && panel.hidden) knows(a); } catch { next = 0; }
       }
       if (!panel.hidden || ear || may('name') === true) look();
     }

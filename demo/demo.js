@@ -2,7 +2,7 @@
 /* A made-up machine: what the terminal's page would tell the service is set here by hand. */
 const $ = id => document.getElementById(id), params = new URLSearchParams(location.search);
 let lang = LANGS[params.get('lang')] ? params.get('lang') : 'en', page = 'program';
-const SAID = { '': '', 'RTK lost': 'AutoSteer disengaged - RTK fix lost', 'Too fast': 'AutoSteer disengaged - above maximum steering speed (25.0 km/h)',
+const SAID = { '': '', 'RTK lost': 'AutoSteer disengaged - RTK fix lost', 'No strip': 'AutoSteer disengaged - no contour strip to follow', 'Too fast': 'AutoSteer disengaged - above maximum steering speed (25.0 km/h)',
   'Wheels the wrong way': 'AutoSteer off: steering runaway: the wheels turned away from the steer angle (at 12.1°, asked for -3.0°).',
   'Switch at the steering': 'AutoSteer off: steer module stopped steering (switch, button or kickout)' };
 const m = { app: true, operator: true, steer: false, line: true, lost: false, rtk: true, sim: false, ntrip: true, data: true, steerModule: true, idle: false, said: '', tune: true, found: false, changed: false, suggests: false, deaf: '' };
@@ -36,7 +36,7 @@ const names = ['AB 1', 'AB 2'], sent = []; let chosen = 0, flags = 0, heading = 
 const turnRound = () => { heading += Math.PI; op.nudgeOffset = -op.nudgeOffset; };
 const flip = (o, n) => () => { o[n] = !o[n]; }, shift = cm => () => { op.nudgeOffset += cm / 100; }, change = way => () => { chosen = (chosen + way + names.length) % names.length; m.steer = false; };
 const turn = () => { if (m.line) { op.executing = true; setTimeout(() => { op.executing = false; }, 4000); } };
-const COMMANDS = { 'autosteer.toggle': () => { m.steer = !m.steer && m.line && !m.lost; }, 'section.master': () => { flip(op, 'sectionAuto')(); op.sectionManual = false; }, 'section.manual': flip(op, 'sectionManual'), 'youturn.toggle': flip(op, 'youturn'),
+const COMMANDS = { 'autosteer.toggle': () => { m.steer = !m.steer && m.line && !m.lost; if (m.steer && op.contour) setTimeout(() => { m.steer = false; m.said = 'No strip'; draw(); }, 100); }, 'section.master': () => { flip(op, 'sectionAuto')(); op.sectionManual = false; }, 'section.manual': flip(op, 'sectionManual'), 'youturn.toggle': flip(op, 'youturn'),
   'contour.toggle': flip(op, 'contour'), 'headland.toggle': flip(tools, 'headlandOn'), 'youturn.manualLeft': turn, 'youturn.manualRight': turn, 'display.toggleTheme': flip(config.display, 'isDayMode'), 'flag.placeHere': () => { flags++; },
   'track.snapPivot': shift(3), 'track.cycle': change(1), 'track.cycleBack': change(-1), 'track.nudgeLeft': shift(-20), 'track.nudgeRight': shift(20), 'track.fineNudgeLeft': shift(-5), 'track.fineNudgeRight': shift(5) };
 const deeds = AgronikaDeeds.make({ send: c => { sent.push(c); setTimeout(() => { COMMANDS[c](); draw(); }, 120); }, linked: () => m.app, mine: () => m.operator, flags: () => flags, config: () => config,

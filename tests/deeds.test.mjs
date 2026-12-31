@@ -11,12 +11,13 @@ function program(how = {}) {
   m.op = { autoSteer: false, autoSteerAvail: true, sectionAuto: false, sectionManual: false, youturn: false, contour: false, executing: false, nudgeOffset: 0, ...how.op };
   const tell = text => { m.said = { text, at: performance.now() }; }, flip = (o, n) => { o[n] = !o[n]; };
   const does = {
-    'autosteer.toggle': () => !m.op.autoSteer && !m.line ? tell('AutoSteer not available - no active track') : flip(m.op, 'autoSteer'),
+    'autosteer.toggle': () => !m.op.autoSteer && !m.line ? tell('AutoSteer not available - no active track') : (flip(m.op, 'autoSteer'),
+      m.op.autoSteer && m.op.contour && m.strip === false && setTimeout(() => { m.op.autoSteer = false; tell('AutoSteer disengaged - no contour strip to follow'); }, 260)),
     'section.master': () => { flip(m.op, 'sectionAuto'); if (m.op.sectionAuto) m.op.sectionManual = false; },
     'section.manual': () => { flip(m.op, 'sectionManual'); if (m.op.sectionManual) m.op.sectionAuto = false; },
-    'youturn.toggle': () => flip(m.op, 'youturn'), 'contour.toggle': () => { flip(m.op, 'contour'); if (m.strip === false) setTimeout(() => { m.op.autoSteer = false; }, 80); },
+    'youturn.toggle': () => flip(m.op, 'youturn'), 'contour.toggle': () => { flip(m.op, 'contour'); if (m.strip === false) setTimeout(() => { m.op.autoSteer = false; }, m.drop || 80); },
     'headland.toggle': () => m.headland ? flip(m.tools, 'headlandOn') : tell('No headland defined'),
-    'youturn.manualLeft': () => { m.op.executing = m.room; }, 'youturn.manualRight': () => { m.op.executing = true; },
+    'youturn.manualLeft': () => { if (m.no) tell(m.no); else if (m.late) { tell('RTK lost'); setTimeout(() => { m.op.executing = true; }, m.late); } else m.op.executing = m.room; }, 'youturn.manualRight': () => { m.op.executing = true; },
     'display.toggleTheme': () => flip(m.config.display, 'isDayMode'), 'flag.placeHere': () => { m.flags++; },
     'track.snapPivot': () => { m.op.nudgeOffset += m.xte; m.xte = 0; },
     'track.cycle': () => { m.at = (m.at + 1) % m.names.length; m.op.autoSteer = false; }, 'track.cycleBack': () => { m.at = (m.at + m.names.length - 1) % m.names.length; m.op.autoSteer = false; },
@@ -26,7 +27,7 @@ function program(how = {}) {
   m.xte = 0; m.heading = 0.1;
   m.round = () => { m.heading += Math.PI; m.op.nudgeOffset = -m.op.nudgeOffset; };       // the program tells the offset as the driver sees it
   const deeds = Deeds.make({ send: c => { m.sent.push(c); assert.ok(does[c], c); if (!m.deaf) setTimeout(does[c], m.slow); }, linked: () => m.link, mine: () => m.mine, said: () => m.said, flags: () => m.flags,
-    tick: () => ({ op: m.op, tools: m.tools, activeTrackName: m.names[m.at], crossTrackError: m.xte, pose: { heading: m.heading } }), config: () => m.config });
+    tick: () => m.old || ({ op: m.op, tools: m.tools, activeTrackName: m.names[m.at], crossTrackError: m.xte, pose: { heading: m.heading } }), config: () => m.config });
   return Object.assign(m, deeds);
 }
 const all = (cases, act) => Promise.all(cases.map(async c => { try { await act(...c); } catch (e) { e.message = `${c[0]}: ${e.message}`; throw e; } }));
@@ -86,6 +87,64 @@ test('nothing to undo: no shift, or another line now', async () => {
 test('contour switches the steering off a moment later: told, too', async () => {
   const off = program({ op: { autoSteer: true }, strip: false }), on = program({ op: { autoSteer: true } });
   assert.deepEqual(await Promise.all([off.act('contour-on'), on.act('contour-on')]), [{ done: true, was: false, stopped: true }, { done: true, was: false }]);
+});
+// In the program itself "turn left" with the steering off was refused at once, and told four seconds later.
+test('refused with words: told a second later, not after the whole wait; other words do not end it', async () => {
+  const no = program({ no: 'Enable autosteer first' }), other = program({ late: 700 }), from = performance.now();
+  const [a, b] = await Promise.all([no.act('turn-left').then(r => [r, performance.now() - from]), other.act('turn-left')]);
+  assert.deepEqual(a[0], { done: false, why: 'failed', said: 'Enable autosteer first' });
+  assert.ok(a[1] < 1600, `${a[1]} ms`); assert.deepEqual(b, { done: true, was: false });
+});
+// The program takes the steering on, and off again 0.1 s later (once 0.26 s), when there is nothing to follow or it goes too fast. "It is on" was told, and nobody steered.
+test('the steering that does not stay on is not told as on; switched off by the driver it was', async () => {
+  const m = program({ op: { contour: true }, strip: false }), off = program(), soon = program();
+  const [a, b, c] = await Promise.all([m.act('steer-on'), off.act('steer-on'), new Promise(r => setTimeout(r, 200)).then(() => off.act('steer-off'))]);
+  assert.deepEqual(a, { done: false, why: 'failed', said: 'AutoSteer disengaged - no contour strip to follow' });
+  assert.deepEqual([b, c, off.op.autoSteer, off.sent.length], [{ done: true, was: false }, { done: true, was: false }, false, 2]);
+  assert.deepEqual(await Promise.all([soon.act('steer-on'), soon.act('steer-off')]), [{ done: true, was: false }, { done: true, was: false }]);      // before it was on at all
+});
+// "Off" 20 ms after "on" can be done between two looks of "on". That waited two seconds more for what had been, and refused every other deed meanwhile.
+test('on, and off again before anybody saw it: the next deed is taken', async () => {
+  const m = program(), on = m.act('steer-on'); m.slow = 5;
+  const off = await new Promise(r => setTimeout(r, 20)).then(() => m.act('steer-off'));
+  assert.deepEqual([off, m.op.autoSteer, m.sent.length], [{ done: true, was: false }, false, 2]);
+  assert.deepEqual(await Promise.race([on, new Promise(r => setTimeout(r, 200, 'it still waits'))]), { done: true, was: false });
+  assert.deepEqual(await m.act('sections-on'), { done: true, was: false });
+});
+// AgOpenWeb calls its link quiet when nothing came for 0.8 s, and gives it up after 2.5 s. An order in between was refused at once, "off" as well.
+test('the link is quiet for a moment: the order waits for it', async () => {
+  const quiet = (m, ms) => { m.link = false; setTimeout(() => { m.link = true; }, ms); return m; };
+  const off = quiet(program({ op: { sectionAuto: true } }), 400), steers = quiet(program({ op: { autoSteer: true } }), 400), gone = quiet(program(), 5000), both = quiet(program(), 300);
+  // What stands there when the link is back is old until the next one comes: the program ended the steering meanwhile, and a touch would make "on" of it.
+  const old = quiet(program({ op: { autoSteer: true } }), 300); old.old = { op: { ...old.op }, tools: {}, activeTrackName: 'AB 1', pose: { heading: 0 } }; old.op.autoSteer = false; setTimeout(() => { old.old = null; }, 420);
+  const soon = () => ({ until: Date.now() + 1500 }), on = both.act('steer-on', soon()), from = performance.now();
+  const all = await Promise.all([off.act('sections-off', soon()), steers.act('steer-off', soon()), gone.act('flag', soon()), old.act('steer-off', soon()), new Promise(r => setTimeout(r, 100)).then(() => both.act('steer-off', soon()))]);
+  assert.deepEqual(all.slice(0, 4), [{ done: true, was: false }, { done: true, was: false }, { done: false, why: 'link' }, { done: true, was: true }]);
+  assert.deepEqual([off.sent, steers.op.autoSteer, gone.sent, old.sent, old.op.autoSteer], [['section.master'], false, [], [], false]);
+  await on; assert.deepEqual([both.op.autoSteer, both.sent, all[4].done], [false, [], true]);              // "off" said after "on" counts
+  assert.ok(performance.now() - from < 2500);
+});
+// The steering, and a moment later the sections, as fingers do it: whether the steering stays on is looked at beside it.
+test('the next deed does not wait until the steering has proved to stay on', async () => {
+  for (const [first, how] of [['steer-on', {}], ['contour-on', { op: { autoSteer: true } }]]) {
+    const m = program(how), a = m.act(first); await new Promise(r => setTimeout(r, 200));
+    assert.deepEqual(await m.act('sections-on'), { done: true, was: false }, first);
+    const c = m.act('turns-on'); assert.deepEqual([await a, await c], [{ done: true, was: false }, { done: true, was: false }], first);
+  }
+  // "Off" just when contour is about to end the steering by itself: a touch of the button then would make "on" of it.
+  for (const late of [70, 100, 120, 140]) {
+    const m = program({ op: { autoSteer: true }, strip: false }), a = m.act('contour-on'); await new Promise(r => setTimeout(r, late));
+    assert.equal((await m.act('steer-off')).done, true); await a; assert.deepEqual([m.op.autoSteer, m.sent], [false, ['contour.toggle']], `${late} ms`);
+  }
+  // The same with another deed done in between, which is ready before contour ends the steering.
+  const m = program({ op: { autoSteer: true }, strip: false, slow: 5, drop: 260 }), a = m.act('contour-on'); await new Promise(r => setTimeout(r, 60));
+  assert.equal((await m.act('sections-on')).done, true); assert.equal(m.op.autoSteer, true);
+  await m.act('steer-off'); await a; await new Promise(r => setTimeout(r, 300)); assert.deepEqual([m.op.autoSteer, m.sent], [false, ['contour.toggle', 'section.master']]);
+});
+// The switch for the steering waits the whole time: "it did not work", and then it steers, must never be.
+test('words do not cut short the steering', async () => {
+  const m = program({ slow: 1500 }); setTimeout(() => { m.said = { text: 'RTK lost', at: performance.now() }; }, 30);
+  assert.deepEqual(await m.act('steer-on'), { done: true, was: false });
 });
 test('a line that is not followed is left alone', async () => {
   const m = program({ op: { contour: true } });
