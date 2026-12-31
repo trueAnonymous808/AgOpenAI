@@ -20,7 +20,7 @@
   "box-dry": "Gardez-le au sec, avec la place d'atteindre ses prises.",
   "box-zero": "Puis mettez-vous sur sol plat et réglez l'inclinaison à zéro.",
   "in-teensy": "Teensy 4.1 : le petit ordinateur. Il lit les capteurs et commande la direction.",
-  "in-cytron": "Cytron MD13S : donne sa puissance au moteur ou à la vanne, 13 ampères en continu.",
+  "in-cytron": "Cytron MD13S : donne sa puissance au moteur ou à la vanne, 13 ampères en continu. Une vanne Danfoss s'en passe.",
   "in-tilt": "BNO085 : le capteur d'inclinaison. Il sent comment le tracteur penche et tourne.",
   "in-gps": "Le récepteur GPS sur son support, par exemple un F9P ou un UM982.",
   "in-ads": "ADS1115 : lit le capteur d'angle, très finement.",
@@ -38,22 +38,22 @@
   "two-two": "Avec deux, il le sait aussi à l'arrêt, et ça aide à très petite vitesse.",
   "two-apart": "Deux antennes doivent être écartées d'au moins 150 cm, en travers du toit, et demandent un récepteur à deux entrées, par exemple un UM982, ou deux récepteurs. La droite donne la position.",
   "drive-ready": "Prévu pour le guidage en usine : souvent le boîtier peut le commander par CAN, ou avec la vanne en place. Pas besoin de moteur.",
-  "drive-keya": "Moteur Keya : remplace le volant et reçoit ses ordres par CAN, broches 16 et 17. Son courant vient directement de la batterie par son propre interrupteur, jamais à travers le boîtier.",
+  "drive-keya": "Moteur Keya : remplace le volant et reçoit ses ordres par CAN, broches 16 et 17. Son courant vient directement de la batterie par son propre fusible et son propre interrupteur, jamais à travers le boîtier. Le boîtier a besoin du firmware fait pour Keya.",
   "drive-motor": "Un autre moteur électrique qui tourne le volant : le boîtier le commande par les broches 5 et 6. Coupé, il ne doit pas freiner le volant, il lui faut un embrayage ou un relais.",
   "drive-valve": "Vanne hydraulique : rien au volant, mais elle doit convenir à la direction du tracteur.",
   "valve-four": "Quatre : centre ouvert. La vanne va entre la pompe et les conduites de direction.",
   "valve-five": "Cinq : load sensing. Il faut alors une vanne faite pour ça.",
   "valve-lock": "La vanne a besoin d'un verrou, pour ne pas diriger quand elle est coupée : par un relais sur la broche 7. Seule une vanne Danfoss va sur la broche 7 sans relais.",
-  "valve-pressure": "Relâchez la pression avant d'ouvrir un flexible : elle reste moteur coupé. Ne cherchez jamais une fuite à la main, l'huile traverse la peau.",
+  "valve-pressure": "Arrêtez le moteur et relâchez la pression avant d'ouvrir un flexible : elle reste même moteur coupé. Ne cherchez jamais une fuite à la main, l'huile traverse la peau.",
   "valve-who": "Je confierais ça à quelqu'un qui travaille l'hydraulique tous les jours.",
   "power-pins": "Plus sur la broche 22, moins sur la broche 23.",
   "power-volts": "La broche 22 est en 12 volts. Je n'ai rien trouvé qui permette d'y mettre 24.",
-  "power-motor": "Un moteur 24 volts a sa propre alimentation sur la broche 18, avec un fusible de 10 ampères maximum, et seulement si la carte y est préparée.",
+  "power-motor": "All-in-One 4 : le moteur a sa propre alimentation sur la broche 18, en 12 ou 24 volts selon ce qu'il lui faut, avec un fusible de 10 ampères maximum. Regardez d'abord votre carte : sur la version 4.1 il faut couper une piste avant d'y mettre 24 volts, sur la petite carte (Micro) il faut souder un fil.",
   "power-wires": "Fils : 0,5 mm² pour capteurs et interrupteurs, 1 mm² pour alimentation et moteur.",
   "power-fuse": "La taille du fusible principal, je ne l'ai trouvée sur aucun schéma. Demandez à celui qui a fait votre boîtier.",
   "power-usb": "Jamais le câble USB dans le Teensy et les 12 volts sur le boîtier en même temps. Cela peut griller l'électronique.",
   "grab-motor": "Moteur : le boîtier sent au courant combien le moteur force, ou un capteur sur la colonne voit que vous tournez.",
-  "grab-valve": "Vanne : un capteur de pression dans la conduite de direction, ou un capteur sur la colonne, sur la broche 10.",
+  "grab-valve": "Vanne : un capteur de pression à la vanne, dans la conduite qui alimente l'unité de direction, ou un capteur sur la colonne, sur la broche 10. Avec le load sensing, demandez au fabricant de la vanne où il se monte.",
   "grab-switch": "En plus, il faut un interrupteur pour le guidage, et un qui coupe le courant d'un coup.",
   "grab-try": "Essayez à l'arrêt, puis lentement. Et de nouveau à chaque modification.",
   "switch-steer": "Guidage : broche 8. Interrupteur ou bouton, et vous dites au programme lequel.",
@@ -61,7 +61,7 @@
   "test-box": "Boîtier allumé, moteur encore coupé : le voyant réseau passe au vert et le programme voit le module de direction.",
   "test-angle": "Tournez le volant à la main : l'angle bouge régulièrement, gauche en moins, droite en plus, et tout droit près de zéro.",
   "test-sizes": "Saisissez les cotes de l'antenne et du tracteur, attendez le RTK, et mettez l'inclinaison à zéro sur sol plat.",
-  "test-motor": "Moteur allumé, de la place autour et la main sur l'interrupteur. S'il tourne à l'envers, inversez-le dans les réglages.",
+  "test-motor": "Moteur allumé, de la place autour de vous, personne près des roues ou de l'articulation, et la main sur l'interrupteur. S'il tourne à l'envers, inversez-le dans les réglages.",
   "test-grab": "Prenez le volant : il doit lâcher. Actionnez l'interrupteur : pareil. Sinon, ne roulez pas.",
   "test-drive": "Puis votre première ligne, lentement, sur un grand champ dégagé. L'assistant de direction du programme vous guide dans tout ça.",
   "steers-chain": "C'est pourquoi un petit défaut se voit partout : capteur desserré, mauvaise hauteur d'antenne ou jeu de direction ressemblent tous à un zigzag.",
@@ -70,7 +70,15 @@
   "rtk-near": "Plus la station est proche, mieux c'est.",
   "rtk-fix": "Ce n'est aussi précis qu'en « RTK Fix ». En « Float », l'erreur peut atteindre 20 ou 30 cm.",
   "tilt-turn": "Il sent aussi chaque virage aussitôt, avant que les satellites le montrent.",
-  "tilt-zero": "Son zéro doit donc être juste, et le boîtier ne doit pas bouger."
+  "tilt-zero": "Son zéro doit donc être juste, et le boîtier ne doit pas bouger.",
+  "drive-keya-2": "All-in-One 2 : certaines de ces cartes ont du courant sur la broche 16. Regardez la vôtre avant d'y brancher le CAN.",
+  "valve-some": "Certains tracteurs demandent une vanne spéciale, quel que soit le nombre de flexibles, par exemple certains Fendt, le John Deere 4000 et le Case Quadtrac. Demandez avant d'acheter.",
+  "power-off": "Avant de travailler sur les fils, débranchez le câble moins de la batterie.",
+  "power-motor-2": "All-in-One 2 : ne mettez jamais l'alimentation du moteur sur la broche 18, là c'est le CAN. Pour 24 volts, la carte a sa propre borne, et un cavalier. Son entrée normale ne supporte que 3 ampères, donc un moteur de 12 volts demande des fils en plus.",
+  "power-motor-else": "L'entrée qui alimente le moteur n'est pas la même sur toutes les cartes : regardez le schéma de la vôtre, ou demandez à celui qui l'a montée.",
+  "test-lock": "Guidage coupé, la broche 7 doit indiquer 0 volt. S'il y en a 12, les relais sont réglés à l'envers (« Inverser les relais ») : ne roulez pas.",
+  "test-free": "Guidage coupé et moteur en marche, le volant doit tourner à la main aussi facilement qu'avant, des deux côtés.",
+  "test-road": "Seulement au champ : sur la voie publique, le guidage reste coupé."
  },
  "box": {
   "silent": "Je n'entends rien du module de direction. Vérifiez son alimentation et le câble réseau.",
@@ -113,6 +121,10 @@
   "more": "En savoir plus"
  },
  "words": {
+  "pin": ["broche", "pin", "borne", "contact"],
+  "no": ["pas", "ne", "n'ai", "n'a", "sans", "aucun", "aucune", "ni"],
+  "no-after": [],
+  "pull": ["motric", "traction", "transmission", "4x4"],
   "axle": [
    "roues avant",
    "roue avant",
@@ -178,17 +190,21 @@
    "version 4",
    "version quatre",
    "v4",
-   "4.1",
-   "4.5",
    "all-in-one 4"
   ],
   "v2": [
    "version 2",
    "version deux",
    "v2",
-   "2.4",
-   "2.5",
    "all-in-one 2"
+  ],
+  "version": [
+   "version"
+  ],
+  "board": [
+   "board",
+   "pcb",
+   "carte"
   ]
  },
  "count": [
@@ -218,7 +234,7 @@
  ],
  "plug": {
   "side": "Vu de face, en regardant dans la prise du boîtier",
-  "sure": "Avant de brancher quoi que ce soit, trouvez la broche 1 au multimètre : elle a 5 volts par rapport à la masse. Et cherchez les numéros sur la prise.",
+  "sure": "Avant de brancher quoi que ce soit : trouvez les broches 22 et 23 grâce aux numéros sur la prise même, et mettez 12 volts sur ces deux-là à travers un petit fusible. Un multimètre doit alors indiquer 5 volts sur la broche 1 par rapport à la masse.",
   "which": "Quelle carte est dans le boîtier ? Les broches ne sont pas les mêmes sur toutes.",
   "unknown": "Je ne connais pas les broches de cette carte, et une erreur peut griller l'électronique. Regardez son schéma, ou demandez à qui l'a faite.",
   "pin": "Broche {n}",
@@ -229,7 +245,7 @@
   "motor-left": "Moteur ou vanne, gauche",
   "motor-right": "Moteur ou vanne, droite",
   "motor-right-2": "Moteur ou vanne, droite, ou le verrou, selon le cavalier de la carte",
-  "lock": "12 volts pendant le guidage : pour le verrou de la vanne, ou un relais qui libère le moteur",
+  "lock": "12 volts pendant le guidage : pour un relais qui ouvre le verrou de la vanne ou libère le moteur. Seule une vanne Danfoss se branche ici sans relais",
   "steer-switch": "Interrupteur ou bouton de guidage, son autre fil à la masse",
   "work-switch": "Contacteur de travail, son autre fil à la masse",
   "grab": "Capteur de pression ou de rotation, selon le cavalier de la carte. Jamais plus de 5 volts",

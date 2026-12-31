@@ -20,7 +20,7 @@
   "box-dry": "Halt ihn trocken und lass Platz, um an die Stecker zu kommen.",
   "box-zero": "Dann auf ebenem Boden stehen und die Neigung auf null stellen.",
   "in-teensy": "Teensy 4.1: der kleine Computer. Er liest die Sensoren und macht die Lenkung.",
-  "in-cytron": "Cytron MD13S: gibt dem Lenkmotor oder Ventil Strom, dauernd 13 Ampere.",
+  "in-cytron": "Cytron MD13S: gibt dem Lenkmotor oder Ventil Strom, dauernd 13 Ampere. Ein Danfoss-Ventil geht ohne ihn.",
   "in-tilt": "BNO085: der Neigungssensor. Er spürt, wie der Schlepper sich neigt und dreht.",
   "in-gps": "Der GPS-Empfänger in seinem Sockel, zum Beispiel ein F9P oder UM982.",
   "in-ads": "ADS1115: liest den Lenkwinkelsensor, sehr fein.",
@@ -38,22 +38,22 @@
   "two-two": "Zwei wissen es auch im Stand und helfen bei sehr langsamer Fahrt.",
   "two-apart": "Zwei müssen mindestens 150 cm auseinander sein, quer übers Dach, und brauchen einen Empfänger für zwei, zum Beispiel UM982, oder zwei Empfänger. Die rechte gibt die Position.",
   "drive-ready": "Ab Werk für die Lenkung vorbereitet: oft kann der Kasten ihn über CAN oder mit dem vorhandenen Ventil lenken. Dann brauchst du keinen Motor.",
-  "drive-keya": "Keya-Motor: ersetzt das Lenkrad und bekommt seine Befehle über CAN, Pins 16 und 17. Sein Strom kommt direkt von der Batterie über einen eigenen Schalter, nie durch den Kasten.",
+  "drive-keya": "Keya-Motor: ersetzt das Lenkrad und bekommt seine Befehle über CAN, Pins 16 und 17. Sein Strom kommt direkt von der Batterie über eine eigene Sicherung und einen eigenen Schalter, nie durch den Kasten. Der Kasten braucht die Firmware für Keya.",
   "drive-motor": "Ein anderer Elektromotor, der das Rad dreht: der Kasten steuert ihn über Pins 5 und 6. Ausgeschaltet darf er das Rad nicht bremsen, also braucht er Kupplung oder Relais.",
   "drive-valve": "Hydraulikventil: nichts am Lenkrad, aber es muss zur Lenkung des Schleppers passen.",
   "valve-four": "Vier: offene Mitte. Das Ventil kommt zwischen Pumpe und Lenkleitungen.",
   "valve-five": "Fünf: Load Sensing. Das braucht ein dafür gemachtes Ventil.",
   "valve-lock": "Das Ventil braucht eine Sperre, damit es ausgeschaltet nicht lenken kann: über ein Relais an Pin 7. Nur ein Danfoss-Ventil kommt ohne Relais an Pin 7.",
-  "valve-pressure": "Lass den Druck ab, bevor du einen Schlauch öffnest: er bleibt auch bei Motor aus. Such Lecks nie mit der Hand, das Öl geht durch die Haut.",
+  "valve-pressure": "Stell den Motor ab und lass den Druck ab, bevor du einen Schlauch öffnest: er bleibt auch bei Motor aus. Such Lecks nie mit der Hand, das Öl geht durch die Haut.",
   "valve-who": "Das würde ich von jemandem machen lassen, der täglich mit Hydraulik arbeitet.",
   "power-pins": "Plus an Pin 22, Minus an Pin 23.",
   "power-volts": "Pin 22 ist für 12 Volt. Ich habe nichts gefunden, das dort 24 erlaubt.",
-  "power-motor": "Ein 24-Volt-Motor bekommt eigene Versorgung an Pin 18, mit höchstens 10 Ampere Sicherung, und nur, wenn die Platine dafür vorbereitet ist.",
+  "power-motor": "All-in-One 4: der Motor bekommt eine eigene Versorgung an Pin 18, 12 oder 24 Volt, je nachdem, was er braucht, über eine Sicherung von höchstens 10 Ampere. Schau dir zuerst deine Platine an: bei Version 4.1 muss eine Leiterbahn durchtrennt werden, bevor da 24 Volt draufkommen, bei der kleinen Platine (Micro) muss ein Draht angelötet werden.",
   "power-wires": "Kabel: 0,5 mm² für Sensoren und Schalter, 1 mm² für Strom und Motor.",
   "power-fuse": "Wie groß die Hauptsicherung sein soll, stand in keinem Plan. Frag den, der deinen Kasten gebaut hat.",
   "power-usb": "Nie gleichzeitig USB-Kabel im Teensy und 12 Volt am Kasten. Das kann die Elektronik zerstören.",
   "grab-motor": "Motor: der Kasten spürt am Strom, wie schwer der Motor arbeitet, oder ein Sensor an der Lenksäule merkt, dass du drehst.",
-  "grab-valve": "Ventil: ein Drucksensor in der Lenkleitung oder ein Sensor an der Lenksäule, an Pin 10.",
+  "grab-valve": "Ventil: ein Drucksensor am Ventil, in der Leitung, die die Lenkeinheit versorgt, oder ein Sensor an der Lenksäule, an Pin 10. Bei Load Sensing frag den Hersteller des Ventils, wo er hinkommt.",
   "grab-switch": "Außerdem brauchst du einen Schalter für die Lenkung und einen, der sofort den Strom wegnimmt.",
   "grab-try": "Probier es im Stand, dann langsam. Und wieder, wenn du etwas geändert hast.",
   "switch-steer": "Lenkung: Pin 8. Schalter oder Taster, und du sagst dem Programm, was es ist.",
@@ -61,7 +61,7 @@
   "test-box": "Kasten an, Motor noch aus: das Netzwerklämpchen wird grün und das Programm sieht das Lenkmodul.",
   "test-angle": "Dreh das Rad von Hand: der Winkel läuft gleichmäßig, links ist minus, rechts plus, geradeaus nahe null.",
   "test-sizes": "Maße von Antenne und Schlepper eingeben, auf RTK warten und die Neigung auf ebenem Boden auf null stellen.",
-  "test-motor": "Motor an, mit Platz um dich und der Hand am Schalter. Dreht er falsch, in den Einstellungen umkehren.",
+  "test-motor": "Motor an, mit Platz um dich, niemand bei den Rädern oder am Knickgelenk, und die Hand am Schalter. Dreht er falsch, in den Einstellungen umkehren.",
   "test-grab": "Greif ins Lenkrad: er muss loslassen. Schalter betätigen: ebenso. Tut er es nicht, nicht fahren.",
   "test-drive": "Dann deine erste Linie, langsam, auf großem freiem Feld. Der Lenkassistent im Programm führt dich durch alles.",
   "steers-chain": "Darum zeigt sich ein kleiner Fehler überall: lockerer Sensor, falsche Antennenhöhe oder Lenkspiel sehen alle wie Pendeln aus.",
@@ -70,7 +70,15 @@
   "rtk-near": "Je näher die Station, desto besser.",
   "rtk-fix": "Nur mit „RTK Fix“ ist es so genau. Mit „Float“ kann es etwa 20 oder 30 cm daneben liegen.",
   "tilt-turn": "Er spürt auch jede Kurve sofort, früher als die Satelliten sie zeigen.",
-  "tilt-zero": "Darum muss sein Nullpunkt stimmen und der Kasten darf sich nicht bewegen."
+  "tilt-zero": "Darum muss sein Nullpunkt stimmen und der Kasten darf sich nicht bewegen.",
+  "drive-keya-2": "All-in-One 2: manche dieser Platinen haben Strom auf Pin 16. Schau bei deiner nach, bevor du dort CAN anschließt.",
+  "valve-some": "Manche Traktoren brauchen ein besonderes Ventil, egal wie viele Schläuche es sind, zum Beispiel manche Fendt, der John Deere 4000 und der Case Quadtrac. Frag, bevor du kaufst.",
+  "power-off": "Bevor du an den Kabeln arbeitest, klemm das Minuskabel von der Batterie ab.",
+  "power-motor-2": "All-in-One 2: leg die Versorgung des Motors nie auf Pin 18, dort ist CAN. Für 24 Volt hat die Platine eine eigene Klemme und einen Jumper. Ihr normaler Eingang trägt nur 3 Ampere, deshalb braucht ein 12-Volt-Motor zusätzliche Kabel.",
+  "power-motor-else": "Welcher Eingang den Motor speist, ist nicht bei allen Platinen gleich: schau in die Zeichnung von deiner oder frag den, der sie gebaut hat.",
+  "test-lock": "Bei ausgeschalteter Lenkung muss Pin 7 0 Volt zeigen. Sind da 12 Volt drauf, sind die Relais verkehrt herum eingestellt („Relais invertieren“): fahr nicht los.",
+  "test-free": "Bei ausgeschalteter Lenkung und laufendem Motor muss sich das Lenkrad von Hand so leicht drehen wie vorher, nach beiden Seiten.",
+  "test-road": "Nur auf dem Feld: auf der öffentlichen Straße bleibt die Lenkung ausgeschaltet."
  },
  "box": {
   "silent": "Vom Lenkmodul höre ich nichts. Schau nach Strom und Netzwerkkabel.",
@@ -113,6 +121,10 @@
   "more": "Mehr dazu"
  },
  "words": {
+  "pin": ["pin", "kontakt"],
+  "no": ["nicht", "kein", "keine", "keinen", "keinem", "keiner", "ohne"],
+  "no-after": [],
+  "pull": ["antrieb", "antreib", "angetrieb", "4x4"],
   "axle": [
    "vorderrad",
    "vorderräd",
@@ -176,17 +188,22 @@
    "version 4",
    "version vier",
    "v4",
-   "4.1",
-   "4.5",
    "all-in-one 4"
   ],
   "v2": [
    "version 2",
    "version zwei",
    "v2",
-   "2.4",
-   "2.5",
    "all-in-one 2"
+  ],
+  "version": [
+   "version"
+  ],
+  "board": [
+   "board",
+   "pcb",
+   "platine",
+   "leiterplatte"
   ]
  },
  "count": [
@@ -216,7 +233,7 @@
  ],
  "plug": {
   "side": "Von vorn gesehen, in die Buchse am Kasten geschaut",
-  "sure": "Bevor du etwas anschließt, such Pin 1 mit dem Messgerät: er hat 5 Volt gegen Masse. Und schau nach den Nummern am Stecker selbst.",
+  "sure": "Bevor du etwas anschließt: such Pin 22 und 23 nach den Nummern am Stecker selbst und gib auf diese zwei 12 Volt über eine kleine Sicherung. Dann muss ein Messgerät an Pin 1 gegen Masse 5 Volt zeigen.",
   "which": "Welche Platine ist drin? Die Pins sind nicht bei allen gleich.",
   "unknown": "Die Pins dieser Platine kenne ich nicht, und ein falscher Pin kann die Elektronik verbrennen. Schau in ihren eigenen Plan oder frag den Erbauer.",
   "pin": "Pin {n}",
@@ -227,7 +244,7 @@
   "motor-left": "Motor oder Ventil, links",
   "motor-right": "Motor oder Ventil, rechts",
   "motor-right-2": "Motor oder Ventil, rechts, oder die Sperre, je nach Jumper auf der Platine",
-  "lock": "12 Volt beim Lenken: für die Ventilsperre oder ein Relais, das den Motor freigibt",
+  "lock": "12 Volt, solange er lenkt: für ein Relais, das die Ventilsperre öffnet oder den Motor freigibt. Nur ein Danfoss-Ventil kommt hier ohne Relais dran",
   "steer-switch": "Lenkschalter oder -taster, die andere Ader an Masse",
   "work-switch": "Arbeitsschalter, die andere Ader an Masse",
   "grab": "Drucksensor oder Drehsensor, je nach Jumper auf der Platine. Nie mehr als 5 Volt",

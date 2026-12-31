@@ -20,7 +20,7 @@
   "box-dry": "Håll den torr och lämna plats att komma åt kontakterna.",
   "box-zero": "Ställ dig sedan på plan mark och nollställ lutningen.",
   "in-teensy": "Teensy 4.1: den lilla datorn. Den läser givarna och sköter styrningen.",
-  "in-cytron": "Cytron MD13S: ger styrmotorn eller ventilen kraft, 13 ampere kontinuerligt.",
+  "in-cytron": "Cytron MD13S: ger styrmotorn eller ventilen kraft, 13 ampere kontinuerligt. En Danfoss-ventil klarar sig utan.",
   "in-tilt": "BNO085: lutningsgivaren. Den känner hur traktorn lutar och svänger.",
   "in-gps": "GPS-mottagaren i sin sockel, till exempel en F9P eller en UM982.",
   "in-ads": "ADS1115: läser av styrvinkelgivaren mycket noggrant.",
@@ -38,22 +38,22 @@
   "two-two": "Två vet det även stillastående, och hjälper när du kör mycket sakta.",
   "two-apart": "Två måste sitta minst 150 centimeter isär, tvärs över taket, och kräver en mottagare för två, till exempel UM982, eller två mottagare. Den högra ger positionen.",
   "drive-ready": "Förberedd för styrning från fabrik: ofta kan boxen styra den via CAN, eller med den ventil som finns. Då behövs ingen motor.",
-  "drive-keya": "Keya-motor: ersätter ratten och får order via CAN, stift 16 och 17. Strömmen kommer direkt från batteriet via en egen brytare, aldrig genom boxen.",
+  "drive-keya": "Keya-motor: ersätter ratten och får order via CAN, stift 16 och 17. Strömmen kommer direkt från batteriet via en egen säkring och en egen brytare, aldrig genom boxen. Boxen behöver den firmware som är gjord för Keya.",
   "drive-motor": "Annan elmotor som vrider ratten: boxen styr den via stift 5 och 6. Avstängd får den inte bromsa ratten, så den behöver en koppling eller ett relä.",
   "drive-valve": "Hydraulventil: inget på ratten, men den måste passa traktorns styrning.",
   "valve-four": "Fyra: öppet centrum. Ventilen kopplas mellan pumpen och styrledningarna.",
   "valve-five": "Fem: lastkännande. Det kräver en ventil gjord för det.",
   "valve-lock": "Ventilen behöver en spärr så att den inte kan styra när den är avstängd: via ett relä på stift 7. Bara en Danfoss-ventil går på stift 7 utan relä.",
-  "valve-pressure": "Släpp ut trycket innan du öppnar en slang: det finns kvar även med motorn av. Känn aldrig efter en läcka med handen, oljan går genom huden.",
+  "valve-pressure": "Stäng av motorn och släpp ut trycket innan du öppnar en slang: det finns kvar även med motorn av. Känn aldrig efter en läcka med handen, oljan går genom huden.",
   "valve-who": "Jag skulle låta någon som jobbar med hydraulik varje dag göra det här.",
   "power-pins": "Plus till stift 22, minus till stift 23.",
   "power-volts": "Stift 22 är för 12 volt. Jag hittade inget som tillåter 24 där.",
-  "power-motor": "En 24-voltsmotor får egen matning på stift 18, med en säkring på högst 10 ampere, och bara när kortet är förberett för det.",
+  "power-motor": "All-in-One 4: motorn får egen matning på stift 18, 12 eller 24 volt efter vad den behöver, via en säkring på högst 10 ampere. Titta på ditt kort först: på version 4.1 måste en ledarbana skäras av innan 24 volt kopplas dit, på det lilla kortet (Micro) måste en tråd lödas fast.",
   "power-wires": "Ledningar: 0,5 mm² till givare och brytare, 1 mm² till matning och motor.",
   "power-fuse": "Hur stor huvudsäkringen ska vara hittade jag inte i något schema. Fråga den som byggde din box.",
   "power-usb": "Ha aldrig USB-kabeln i Teensyn samtidigt som boxen har 12 volt. Det kan förstöra elektroniken.",
   "grab-motor": "Motor: boxen känner på strömmen hur hårt motorn jobbar, eller så märker en givare på rattstången att du vrider.",
-  "grab-valve": "Ventil: en tryckgivare i styrledningen, eller en givare på rattstången, på stift 10.",
+  "grab-valve": "Ventil: en tryckgivare vid ventilen, i ledningen som matar styrenheten, eller en givare på rattstången, på stift 10. Med load sensing, fråga tillverkaren av ventilen var den ska sitta.",
   "grab-switch": "Dessutom behövs en brytare för styrningen, och en som bryter strömmen direkt.",
   "grab-try": "Prova stillastående, sedan sakta. Och igen när du har ändrat något.",
   "switch-steer": "Styrning: stift 8. En brytare eller knapp, och du talar om för programmet vilken det är.",
@@ -61,7 +61,7 @@
   "test-box": "Boxen på, motorn ännu av: nätverkslampan blir grön och programmet ser styrmodulen.",
   "test-angle": "Vrid ratten för hand: vinkeln ändras jämnt, vänster är minus, höger plus, och rakt fram nära noll.",
   "test-sizes": "Skriv in antennens och traktorns mått, vänta på RTK och nollställ lutningen på plan mark.",
-  "test-motor": "Motorn på, med gott om plats runt dig och handen på brytaren. Går den åt fel håll, vänd den i inställningarna.",
+  "test-motor": "Motorn på, med gott om plats runt dig, ingen vid hjulen eller midjeleden, och handen på brytaren. Går den åt fel håll, vänd den i inställningarna.",
   "test-grab": "Ta tag i ratten: den måste släppa. Använd brytaren: samma sak. Gör den inte det, kör inte.",
   "test-drive": "Sedan din första linje, sakta, på ett stort öppet fält. Styrguiden i programmet leder dig igenom allt.",
   "steers-chain": "Därför märks varje litet fel överallt: en lös givare, fel antennhöjd eller glapp i styrningen ser alla ut som vingel.",
@@ -70,7 +70,15 @@
   "rtk-near": "Ju närmare station, desto bättre.",
   "rtk-fix": "Bara med \"RTK Fix\" är det så noggrant. Med \"Float\" kan det slå fel på 20 till 30 centimeter.",
   "tilt-turn": "Den känner också varje sväng direkt, tidigare än satelliterna visar den.",
-  "tilt-zero": "Därför måste nolläget vara rätt, och boxen får inte röra sig."
+  "tilt-zero": "Därför måste nolläget vara rätt, och boxen får inte röra sig.",
+  "drive-keya-2": "All-in-One 2: en del av de här korten har ström på stift 16. Titta på ditt innan du kopplar in CAN där.",
+  "valve-some": "En del traktorer behöver en särskild ventil, hur många slangar det än är, till exempel vissa Fendt, John Deere 4000 och Case Quadtrac. Fråga innan du köper.",
+  "power-off": "Innan du jobbar med ledningarna, ta loss minuskabeln från batteriet.",
+  "power-motor-2": "All-in-One 2: koppla aldrig motorns matning till stift 18, där är det CAN. För 24 volt har kortet en egen plint och en bygel. Den vanliga ingången klarar bara 3 ampere, så en 12-voltsmotor behöver extra ledningar.",
+  "power-motor-else": "Vilken ingång som matar motorn är inte lika på alla kort: titta på ritningen över ditt, eller fråga den som byggde det.",
+  "test-lock": "Med styrningen avstängd ska stift 7 visa 0 volt. Ligger det 12 på det är reläerna inställda åt fel håll (”Invertera reläer”): kör inte.",
+  "test-free": "Med styrningen avstängd och motorn igång ska ratten gå lika lätt att vrida för hand som förut, åt båda hållen.",
+  "test-road": "Bara på fältet: på allmän väg ska styrningen vara avstängd."
  },
  "box": {
   "silent": "Jag hör inget från styrmodulen. Kontrollera dess ström och nätverkskabeln.",
@@ -113,6 +121,10 @@
   "more": "Mer om det"
  },
  "words": {
+  "pin": ["stift", "pin", "ben"],
+  "no": ["inte", "ingen", "inget", "utan", "ej"],
+  "no-after": [],
+  "pull": ["drivning", "driver på", "drivs", "drift", "4x4"],
   "axle": [
    "framhjul",
    "framaxel",
@@ -174,21 +186,21 @@
    "version 4",
    "version fyra",
    "v4",
-   "4.1",
-   "4.5",
-   "4,1",
-   "4,5",
    "all-in-one 4"
   ],
   "v2": [
    "version 2",
    "version två",
    "v2",
-   "2.4",
-   "2.5",
-   "2,4",
-   "2,5",
    "all-in-one 2"
+  ],
+  "version": [
+   "version"
+  ],
+  "board": [
+   "board",
+   "pcb",
+   "kort"
   ]
  },
  "count": [
@@ -218,7 +230,7 @@
  ],
  "plug": {
   "side": "Sett framifrån, in i uttaget på boxen",
-  "sure": "Innan du kopplar in något, leta upp stift 1 med en mätare: det har 5 volt mot jord. Och titta efter siffrorna på själva kontakten.",
+  "sure": "Innan du kopplar in något: leta upp stift 22 och 23 efter siffrorna på själva kontakten, och lägg 12 volt på de två via en liten säkring. Då ska en mätare visa 5 volt på stift 1 mot jord.",
   "which": "Vilket kort finns i boxen? Stiften är inte lika på alla.",
   "unknown": "Jag känner inte till stiften på det här kortet, och fel stift kan bränna elektroniken. Titta i kortets egen ritning, eller fråga den som byggde det.",
   "pin": "Stift {n}",
@@ -229,7 +241,7 @@
   "motor-left": "Motor eller ventil, vänster",
   "motor-right": "Motor eller ventil, höger",
   "motor-right-2": "Motor eller ventil, höger, eller spärren, beroende på bygeln på kortet",
-  "lock": "12 volt när den styr: för ventilens spärr, eller ett relä som släpper motorn",
+  "lock": "12 volt när den styr: till ett relä som öppnar ventilens spärr eller släpper motorn. Bara en Danfoss-ventil får sitta här utan relä",
   "steer-switch": "Styrbrytare eller knapp, andra ledaren till jord",
   "work-switch": "Arbetsbrytare, andra ledaren till jord",
   "grab": "Tryckgivare eller vridgivare, beroende på bygeln på kortet. Aldrig mer än 5 volt",

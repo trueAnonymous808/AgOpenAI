@@ -20,7 +20,7 @@
   "box-dry": "Hold den tør, og lad der være plads til at nå stikkene.",
   "box-zero": "Stil dig så på plan jord, og nulstil hældningen.",
   "in-teensy": "Teensy 4.1: den lille computer. Den læser sensorerne og står for styringen.",
-  "in-cytron": "Cytron MD13S: giver styremotoren eller ventilen strøm, 13 ampere hele tiden.",
+  "in-cytron": "Cytron MD13S: giver styremotoren eller ventilen strøm, 13 ampere hele tiden. En Danfoss-ventil klarer sig uden.",
   "in-tilt": "BNO085: hældningssensoren. Den mærker, hvordan traktoren hælder og drejer.",
   "in-gps": "GPS-modtageren i sin sokkel, for eksempel en F9P eller en UM982.",
   "in-ads": "ADS1115: læser hjulvinkelsensoren, meget fint.",
@@ -38,22 +38,22 @@
   "two-two": "To ved det også i stilstand og hjælper, når du kører meget langsomt.",
   "two-apart": "To skal sidde mindst 150 cm fra hinanden, tværs over taget, og kræver en modtager til to, for eksempel en UM982, eller to modtagere. Den højre giver positionen.",
   "drive-ready": "Klargjort til styring fra fabrikken: tit kan boksen betjene den over CAN eller med den ventil, der sidder der. Så skal du ikke bruge en motor.",
-  "drive-keya": "Keya-motor: tager rattets plads og får sine ordrer over CAN, ben 16 og 17. Strømmen kommer direkte fra batteriet over sin egen afbryder, aldrig gennem boksen.",
+  "drive-keya": "Keya-motor: tager rattets plads og får sine ordrer over CAN, ben 16 og 17. Strømmen kommer direkte fra batteriet over sin egen sikring og sin egen afbryder, aldrig gennem boksen. Boksen skal have den firmware, der er lavet til Keya.",
   "drive-motor": "En anden elmotor, der drejer rattet: boksen styrer den over ben 5 og 6. Slukket må den ikke bremse rattet, så den kræver en kobling eller et relæ.",
   "drive-valve": "Hydraulisk ventil: intet på rattet, men den skal passe til traktorens styring.",
   "valve-four": "Fire: åbent center. Ventilen sidder mellem pumpen og styreslangerne.",
   "valve-five": "Fem: load sensing. Det kræver en ventil lavet til det.",
   "valve-lock": "Ventilen skal have en lås, så den ikke kan styre, når den er slukket: over et relæ på ben 7. Kun en Danfoss-ventil går på ben 7 uden relæ.",
-  "valve-pressure": "Tag trykket af, før du åbner en slange: det bliver stående med motoren slukket. Føl aldrig efter en utæthed med hånden, olien går gennem huden.",
+  "valve-pressure": "Stop motoren og tag trykket af, før du åbner en slange: det bliver stående, også med motoren slukket. Føl aldrig efter en utæthed med hånden, olien går gennem huden.",
   "valve-who": "Jeg ville lade en gøre det, der arbejder med hydraulik hver dag.",
   "power-pins": "Plus til ben 22, minus til ben 23.",
   "power-volts": "Ben 22 er til 12 volt. Jeg har intet fundet, der tillader 24 dér.",
-  "power-motor": "En 24-volts motor får sin egen forsyning på ben 18 med en sikring på højst 10 ampere, og kun når printet er klargjort til det.",
+  "power-motor": "All-in-One 4: motoren får sin egen forsyning på ben 18, 12 eller 24 volt, alt efter hvad den skal bruge, over en sikring på højst 10 ampere. Kig først på dit print: på version 4.1 skal en printbane skæres over, før der sættes 24 volt på, på det lille print (Micro) skal der loddes en ledning på.",
   "power-wires": "Ledninger: 0,5 mm² til sensorer og kontakter, 1 mm² til strøm og motor.",
   "power-fuse": "Hvor stor hovedsikringen skal være, har jeg ikke kunnet finde i noget diagram. Spørg den, der har bygget din boks.",
   "power-usb": "Hav aldrig USB-kablet i Teensy'en og 12 volt på boksen på samme tid. Det kan ødelægge elektronikken.",
   "grab-motor": "Motor: boksen mærker på strømmen, hvor hårdt motoren arbejder, eller en sensor på ratstammen opdager, at du drejer.",
-  "grab-valve": "Ventil: en tryksensor i styreslangen eller en sensor på ratstammen, på ben 10.",
+  "grab-valve": "Ventil: en tryksensor ved ventilen, i den slange, der forsyner styreenheden, eller en sensor på ratstammen, på ben 10. Ved load sensing skal du spørge producenten af ventilen, hvor den skal sidde.",
   "grab-switch": "Derudover skal du have en kontakt til styringen og en, der straks tager strømmen.",
   "grab-try": "Prøv det i stilstand, så langsomt. Og igen, når du har ændret noget.",
   "switch-steer": "Styring: ben 8. En kontakt eller en knap, og du fortæller programmet, hvilken det er.",
@@ -61,7 +61,7 @@
   "test-box": "Boks tændt, motor stadig slukket: netværkslampen bliver grøn, og programmet ser styremodulet.",
   "test-angle": "Drej rattet med hånden: vinklen bevæger sig jævnt, venstre er minus, højre er plus, og ligeud er tæt på nul.",
   "test-sizes": "Skriv antennens og traktorens mål ind, vent på RTK, og nulstil hældningen på plan jord.",
-  "test-motor": "Motor tændt, med plads omkring dig og hånden på afbryderen. Drejer den forkert, så vend den i indstillingerne.",
+  "test-motor": "Motor tændt, med plads omkring dig, ingen ved hjulene eller knækleddet, og hånden på afbryderen. Drejer den forkert, så vend den i indstillingerne.",
   "test-grab": "Tag fat i rattet: den skal slippe. Brug afbryderen: det samme. Gør den ikke det, så kør ikke.",
   "test-drive": "Så din første linje, langsomt, på en stor åben mark. Styreguiden i programmet fører dig gennem det hele.",
   "steers-chain": "Derfor viser en lille fejl sig alle steder: en løs sensor, forkert antennehøjde eller slør i styretøjet ligner alle slingren.",
@@ -70,7 +70,15 @@
   "rtk-near": "Jo tættere station, jo bedre.",
   "rtk-fix": "Kun med \"RTK Fix\" er det så præcist. Med \"Float\" kan det ramme cirka 20 eller 30 cm forkert.",
   "tilt-turn": "Den mærker også hvert drej med det samme, før satellitterne viser det.",
-  "tilt-zero": "Derfor skal nulpunktet være rigtigt, og boksen må ikke flytte sig."
+  "tilt-zero": "Derfor skal nulpunktet være rigtigt, og boksen må ikke flytte sig.",
+  "drive-keya-2": "All-in-One 2: nogle af de her print har strøm på ben 16. Kig på dit, før du kobler CAN til dér.",
+  "valve-some": "Nogle traktorer skal have en særlig ventil, uanset hvor mange slanger der er, for eksempel nogle Fendt, John Deere 4000 og Case Quadtrac. Spørg, før du køber.",
+  "power-off": "Før du arbejder med ledningerne, så tag minuskablet af batteriet.",
+  "power-motor-2": "All-in-One 2: sæt aldrig motorens forsyning på ben 18, der er det CAN. Til 24 volt har printet sin egen klemme og en jumper. Den normale indgang kan kun bære 3 ampere, så en 12-volts motor skal have ekstra ledninger.",
+  "power-motor-else": "Hvilken indgang der forsyner motoren, er ikke ens på alle print: kig på tegningen over dit, eller spørg den, der har bygget det.",
+  "test-lock": "Med styringen slået fra skal ben 7 vise 0 volt. Er der 12 på det, er relæerne sat den forkerte vej rundt („Inverter relæer”): kør ikke.",
+  "test-free": "Med styringen slået fra og motoren i gang skal rattet kunne drejes med hånden lige så let som før, til begge sider.",
+  "test-road": "Kun på marken: på offentlig vej skal styringen være slået fra."
  },
  "box": {
   "silent": "Jeg hører intet fra styremodulet. Se på dets strøm og netværkskabel.",
@@ -113,6 +121,10 @@
   "more": "Mere om det"
  },
  "words": {
+  "pin": ["ben", "pin", "stik nummer"],
+  "no": ["ikke", "ingen", "intet", "uden"],
+  "no-after": [],
+  "pull": ["træk", "drift", "4x4", "4wd"],
   "axle": [
    "forhjul",
    "foraks",
@@ -177,17 +189,22 @@
    "version 4",
    "version fire",
    "v4",
-   "4.1",
-   "4.5",
    "all-in-one 4"
   ],
   "v2": [
    "version 2",
    "version to",
    "v2",
-   "2.4",
-   "2.5",
    "all-in-one 2"
+  ],
+  "version": [
+   "version"
+  ],
+  "board": [
+   "board",
+   "pcb",
+   "print",
+   "kort"
   ]
  },
  "count": [
@@ -217,7 +234,7 @@
  ],
  "plug": {
   "side": "Set forfra, ind i bøsningen på boksen",
-  "sure": "Før du kobler noget til, så find ben 1 med et meter: det har 5 volt mod stel. Og kig efter numrene på selve stikket.",
+  "sure": "Før du kobler noget til: find ben 22 og 23 efter numrene på selve stikket, og sæt 12 volt på de to over en lille sikring. Så skal et meter vise 5 volt på ben 1 mod stel.",
   "which": "Hvilket print er i boksen? Benene er ikke ens på alle.",
   "unknown": "Jeg kender ikke benene på dette print, og et forkert ben kan brænde elektronikken af. Se i dets eget diagram, eller spørg den, der har bygget det.",
   "pin": "Ben {n}",
@@ -228,7 +245,7 @@
   "motor-left": "Motor eller ventil, venstre",
   "motor-right": "Motor eller ventil, højre",
   "motor-right-2": "Motor eller ventil, højre, eller låsen, alt efter jumperen på printet",
-  "lock": "12 volt, mens den styrer: til ventilens lås eller et relæ, der slipper motoren",
+  "lock": "12 volt, mens den styrer: til et relæ, der åbner ventilens lås eller slipper motoren. Kun en Danfoss-ventil må sidde her uden relæ",
   "steer-switch": "Styrekontakt eller knap, den anden ledning til stel",
   "work-switch": "Arbejdskontakt, den anden ledning til stel",
   "grab": "Tryksensor eller drejesensor, alt efter jumperen på printet. Aldrig over 5 volt",

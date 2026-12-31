@@ -20,7 +20,7 @@
   "box-dry": "Neka bude na suvom i ostavite mesta da dohvatite utikače.",
   "box-zero": "Zatim stanite na ravno i nulirajte nagib.",
   "in-teensy": "Teensy 4.1: mali računar. Čita senzore i vodi upravljanje.",
-  "in-cytron": "Cytron MD13S: daje snagu motoru ili ventilu za upravljanje, 13 ampera stalno.",
+  "in-cytron": "Cytron MD13S: daje snagu motoru ili ventilu za upravljanje, 13 ampera stalno. Danfoss ventil ide bez njega.",
   "in-tilt": "BNO085: senzor nagiba. Oseća kako se traktor naginje i okreće.",
   "in-gps": "GPS prijemnik u svom ležištu, na primer F9P ili UM982.",
   "in-ads": "ADS1115: vrlo fino čita senzor ugla točkova.",
@@ -38,22 +38,22 @@
   "two-two": "Dve to znaju i u mestu i pomažu kad idete vrlo sporo.",
   "two-apart": "Dve moraju biti razmaknute najmanje 150 cm, popreko na krovu, i treba prijemnik za dve, na primer UM982, ili dva prijemnika. Desna daje položaj.",
   "drive-ready": "Fabrički pripremljen za upravljanje: kutija ga često vodi preko CAN-a ili ventilom koji već ima. Tada ne treba motor.",
-  "drive-keya": "Keya motor: dolazi na mesto volana i prima naredbe preko CAN-a, pinovi 16 i 17. Struju ima direktno sa akumulatora preko svog prekidača, nikad kroz kutiju.",
+  "drive-keya": "Keya motor: dolazi na mesto volana i prima naredbe preko CAN-a, pinovi 16 i 17. Struju ima direktno sa akumulatora preko svog osigurača i prekidača, nikad kroz kutiju. Kutiji treba firmver napravljen za Keya.",
   "drive-motor": "Drugi elektromotor koji okreće volan: kutija ga vodi preko pinova 5 i 6. Isključen ne sme da koči volan, zato mu treba kvačilo ili relej.",
   "drive-valve": "Hidraulični ventil: ništa na volanu, ali mora odgovarati upravljanju traktora.",
   "valve-four": "Četiri: otvoreni centar. Ventil ide između pumpe i vodova upravljanja.",
   "valve-five": "Pet: load sensing. Za to treba ventil napravljen za to.",
   "valve-lock": "Ventilu treba brava, da ne može upravljati kad je isključen: preko releja na pinu 7. Samo Danfoss ventil ide na pin 7 bez releja.",
-  "valve-pressure": "Pustite pritisak pre otvaranja creva: ostaje i sa ugašenim motorom. Nikad ne tražite curenje rukom, ulje prolazi kroz kožu.",
+  "valve-pressure": "Pre nego što otvorite crevo, ugasite motor i pustite pritisak: ostaje i sa ugašenim motorom. Nikad ne tražite curenje rukom, ulje prolazi kroz kožu.",
   "valve-who": "Ja bih ovo prepustio nekome ko svaki dan radi sa hidraulikom.",
   "power-pins": "Plus na pin 22, minus na pin 23.",
   "power-volts": "Pin 22 je za 12 volti. Nisam našao ništa što tu dozvoljava 24.",
-  "power-motor": "Motor od 24 volta ima svoje napajanje na pinu 18, sa osiguračem od najviše 10 ampera, i samo kad je ploča za to pripremljena.",
+  "power-motor": "All-in-One 4: motor dobija svoje napajanje na pinu 18, 12 ili 24 volta, koliko mu treba, preko osigurača od najviše 10 ampera. Prvo pogledajte svoju ploču: na verziji 4.1 treba preseći vod na ploči pre nego što tu ide 24 volta, na maloj ploči (Micro) treba zalemiti žicu.",
   "power-wires": "Žice: 0,5 mm² za senzore i prekidače, 1 mm² za napajanje i motor.",
   "power-fuse": "Koliki treba glavni osigurač, nisam našao ni na jednom crtežu. Pitajte onoga ko vam je pravio kutiju.",
   "power-usb": "Nikad ne držite USB kabl u Teensyju i 12 volti na kutiji istovremeno. Može da uništi elektroniku.",
   "grab-motor": "Motor: kutija po struji oseća koliko se motor napreže, ili senzor na stubu volana primeti da ga okrećete.",
-  "grab-valve": "Ventil: senzor pritiska u vodu upravljanja, ili senzor na stubu volana, na pinu 10.",
+  "grab-valve": "Ventil: senzor pritiska kod ventila, u vodu koji napaja orbitrol, ili senzor na stubu volana, na pinu 10. Kod load sensinga pitajte proizvođača ventila gde ide.",
   "grab-switch": "Uz to treba prekidač za upravljanje i jedan koji odmah prekida struju.",
   "grab-try": "Probajte u mestu, pa polako. I opet kad god nešto promenite.",
   "switch-steer": "Upravljanje: pin 8. Prekidač ili taster, a programu kažete šta je.",
@@ -61,7 +61,7 @@
   "test-box": "Kutija uključena, motor još isključen: lampica mreže pozeleni i program vidi upravljački modul.",
   "test-angle": "Okrenite volan rukom: ugao se glatko menja, levo je minus, desno plus, a pravo napred blizu nule.",
   "test-sizes": "Unesite mere antene i traktora, sačekajte RTK i na ravnom nulirajte nagib.",
-  "test-motor": "Uključite motor, sa prostorom oko sebe i rukom na prekidaču. Ako se okreće naopako, obrnite ga u podešavanjima.",
+  "test-motor": "Motor uključite kad oko sebe imate prostora, kad nema nikoga kod točkova ni kod zgloba i kad vam je ruka na prekidaču. Ako se okreće naopako, obrnite ga u podešavanjima.",
   "test-grab": "Uhvatite volan: mora da pusti. Prekidač: isto. Ako ne pušta, ne vozite.",
   "test-drive": "Zatim prva linija, polako, na velikoj otvorenoj njivi. Čarobnjak za upravljanje u programu vodi vas kroz sve ovo.",
   "steers-chain": "Zato se jedna mala greška vidi svuda: labav senzor, pogrešna visina antene ili zazor u volanu, sve liči na vijuganje.",
@@ -70,7 +70,15 @@
   "rtk-near": "Što bliža stanica, to bolje.",
   "rtk-fix": "Toliko tačno je samo sa „RTK Fix“. Sa „Float“ može da greši oko 20 ili 30 cm.",
   "tilt-turn": "Oseća i svako skretanje odmah, pre nego što ga sateliti pokažu.",
-  "tilt-zero": "Zato mu nula mora biti tačna, a kutija se ne sme mrdati."
+  "tilt-zero": "Zato mu nula mora biti tačna, a kutija se ne sme mrdati.",
+  "drive-keya-2": "All-in-One 2: neke od tih ploča imaju napajanje na pinu 16. Pogledajte svoju pre nego što tu priključite CAN.",
+  "valve-some": "Nekim traktorima treba poseban ventil, koliko god creva da imaju, na primer nekim Fendtovima, John Deere serije 4000 i Case Quadtrac. Pitajte pre kupovine.",
+  "power-off": "Pre nego što radite na žicama, skinite minus kabl sa akumulatora.",
+  "power-motor-2": "All-in-One 2: napajanje motora nikad ne stavljajte na pin 18, tamo je CAN. Za 24 volta ploča ima svoju klemu i džamper. Njen običan ulaz podnosi samo 3 ampera, pa motoru od 12 volti trebaju dodatne žice.",
+  "power-motor-else": "Ne napaja na svim pločama isti ulaz motor: pogledajte crtež svoje ili pitajte onoga ko ju je pravio.",
+  "test-lock": "Kad je upravljanje isključeno, na pinu 7 mora da bude 0 volti. Ako je na njemu 12 volti, releji su podešeni naopako („Obrni releje“): ne vozite.",
+  "test-free": "Kad je upravljanje isključeno a motor radi, volan mora rukom da se okreće isto tako lako kao pre, na obe strane.",
+  "test-road": "Samo na njivi: na javnom putu upravljanje ostaje isključeno."
  },
  "box": {
   "silent": "Ne čujem ništa od upravljačkog modula. Pogledajte mu napajanje i mrežni kabl.",
@@ -113,6 +121,10 @@
   "more": "Više o tome"
  },
  "words": {
+  "pin": ["pin", "nožic", "kontakt", "izvod"],
+  "no": ["ne", "nema", "nemam", "nije", "bez", "nemamo"],
+  "no-after": [],
+  "pull": ["pogon", "4x4"],
   "axle": [
    "prednji točk",
    "prednje točk",
@@ -184,8 +196,6 @@
    "verziju 4",
    "verzija četiri",
    "v4",
-   "4.1",
-   "4.5",
    "all-in-one 4"
   ],
   "v2": [
@@ -193,9 +203,15 @@
    "verziju 2",
    "verzija dva",
    "v2",
-   "2.4",
-   "2.5",
    "all-in-one 2"
+  ],
+  "version": [
+   "verzij"
+  ],
+  "board": [
+   "board",
+   "pcb",
+   "ploc"
   ]
  },
  "count": [
@@ -225,7 +241,7 @@
  ],
  "plug": {
   "side": "Gledano spreda, u utičnicu na kutiji",
-  "sure": "Pre povezivanja nađite pin 1 instrumentom: ima 5 volti prema masi. I potražite brojeve na samom utikaču.",
+  "sure": "Pre nego što bilo šta povežete: nađite pinove 22 i 23 po brojevima na samom utikaču i na ta dva dovedite 12 volti preko malog osigurača. Tada instrument na pinu 1 prema masi mora da pokaže 5 volti.",
   "which": "Koja je ploča u kutiji? Pinovi nisu isti na svima.",
   "unknown": "Ne znam pinove ove ploče, a pogrešan pin može da spali elektroniku. Pogledajte njen crtež ili pitajte ko ju je napravio.",
   "pin": "Pin {n}",
@@ -236,7 +252,7 @@
   "motor-left": "Motor ili ventil, levo",
   "motor-right": "Motor ili ventil, desno",
   "motor-right-2": "Motor ili ventil, desno, ili brava, kako je kratkospojnik na ploči",
-  "lock": "12 volti dok upravlja: za bravu ventila ili relej koji pušta motor",
+  "lock": "12 volti dok upravlja: za relej koji otvara bravu ventila ili pušta motor. Bez releja ovde ide samo Danfoss ventil",
   "steer-switch": "Prekidač ili taster upravljanja, druga žica na masu",
   "work-switch": "Radni prekidač, druga žica na masu",
   "grab": "Senzor pritiska ili okretanja, prema kratkospojniku na ploči. Nikad više od 5 volti",

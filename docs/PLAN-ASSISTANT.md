@@ -29,6 +29,17 @@ think more slowly, than those. So it is measured by what a farmer needs, and it 
 | 11 | **It sounds like a neighbour** | short, warm, plain, at home in the work. No flattery, no lecture, no pretending to be a person |
 | 12 | **It is honest** | what is certain, what is likely, and what it does not know are told apart; wiring, hydraulics and anything that can hurt come only from checked sources |
 
+## Where it stands
+
+| | On 1 January 2027 |
+|---|---|
+| 1, 2 | Not reached. Of 100 words 14 are written wrongly near the microphone, 34 from afar, 26 through a bad one. Of 100 orders in Hungarian 78 are understood from afar, 91 through a bad microphone, 52 in noise as loud as the voice; of 1,440 none was taken for another one and done. How it was measured: [hear/README.md](../hear/README.md) |
+| 4 | 37 things at a word, in all 33 languages, each tried in AgOpenWeb itself with its simulator: [PLAN-DEEDS.md](PLAN-DEEDS.md). Still only by hand: a pass to the left or to the right, holding on to a contour line, the colours, and opening or closing a field |
+| 5 | Reached in the simulator of AgOpenWeb, in no release yet |
+| 6, 7 | Sensor, box, antenna, valve, motor, plug and first tests are answered, from the drawings and the source of the firmware. On a box in the hand nobody has compared the pins with it |
+| 8 | The wheel angle, the tilt, the power to the motor, the sensor that feels the hand, and silence are told in plain words. The voltage, the switches and the version are not yet |
+| 3, 9 to 12 | Not measured yet |
+
 ## The order
 
 1. Hearing (points 1 to 3): without it the rest is of no use. How far it is: [hear/README.md](../hear/README.md).

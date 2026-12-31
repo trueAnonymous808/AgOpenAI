@@ -76,7 +76,7 @@ const done = async (id, cm, more = {}) => { const { sent, ...r } = await act(id,
 async function rest() {
   await until('the control', async () => (await now())?.mine);                    // on a busy computer the link may just have been quiet, and the control comes a moment after it
   await prog.do('= speed 0', '= switch 0', '= module 1');
-  for (const id of ['contour-off', 'steer-off', 'sections-off', 'turns-off', 'headland-on']) await until(id, async () => (await act(id)).done);       // the same here: only what a case itself orders has to go at once
+  for (const id of ['contour-off', 'steer-off', 'sections-off', 'turns-off', 'headland-on', 'day']) await until(id, async () => (await act(id)).done);       // the same here: only what a case itself orders has to go at once
   if (Math.cos((await now()).heading) < 0) await prog.do('sim.reverseDir');
   await prog.do('sim.steerReset', 'sim.reset', 'sim.setCoords|' + at(40, 60).join(','), 'track.resetNudge');
   await until('on its line again', async () => { const n = await now(); return !n.off && Math.cos(n.heading) > .9; }); await sleep(500);
@@ -91,7 +91,8 @@ async function inject(p) {
   await p.run(`var heard = null, sent = [], deeds = AgronikaDeeds.make({
     send: c => { sent.push(c); transport.send(c); }, tick: () => tick, config: () => config, flags: () => scene?.flags?.length ?? null,
     linked: () => connState === 'connected', mine: () => iHoldControl, said: () => heard,
-    sim: () => statusBar && { on: !!statusBar.simEnabled, speed: statusBar.simSpeedKph || 0, ten: !!statusBar.sim10x } });
+    sim: () => statusBar && { on: !!statusBar.simEnabled, speed: statusBar.simSpeedKph || 0, ten: !!statusBar.sim10x },
+    view: { get: () => ({ scale: pxPerM, tilt: pitch, steep: MAX_PITCH }), set: v => { pxPerM = v.scale; pitch = v.tilt; } } });
     { const words = hostText; hostText = msg => { const text = words(msg); heard = { text, at: performance.now() }; return text; }; } 0`);
 }
 
@@ -125,6 +126,32 @@ const cases = {
     await done('steer-on'); await done('sim-go'); await sleep(1500); const b = await box();
     for (const [k, most] of [['angle', 90], ['roll', 90], ['pwm', 255], ['load', 100]]) assert.ok(typeof b[k] === 'number' && Math.abs(b[k]) <= most, k + JSON.stringify(b));
     assert.notEqual(b.angle, 0); await done('sim-stop');
+  },
+  // One section of eight by its number, then the same in zones. The program tells how each of them is.
+  async 'one section, and one zone'() {
+    const how = () => p.js(`() => tick.sections.map(c => c ? 1 : 0).join('')`);
+    const all = async on => { for (let n = 1; n <= 8; n++) await act(on ? 'section-on' : 'section-off', n); };
+    await done('sections-on'); await all(true); assert.equal(await how(), '11111111');
+    await done('section-off', 3, { cm: 3 }); assert.equal(await how(), '11011111'); assert.deepEqual(await act('section-off', 3), { done: true, was: true, cm: 3, sent: '' });
+    await done('section-off', 8, { cm: 8 }); assert.equal(await how(), '11011110'); await done('section-on', 3, { cm: 3 }); assert.equal(await how(), '11111110'); await sleep(500); assert.equal(await how(), '11111110');
+    const none = await act('section-off', 9); assert.deepEqual([none.done, none.few, none.sent], [false, 8, '']);
+    await all(true); await done('sections-off'); assert.equal((await prog.how()).master, false);
+  },
+  async 'the rows that are skipped, the nearest line, tram lines, and the line back to its place'() {
+    const t = () => p.js(`() => ({ rows: tick.tools.skipRows || 0, mode: tick.tools.skipMode || 0, pick: !!tick.tools.autoTrack, tram: tick.tools.tramMode || 0 })`), from = await t();
+    await act('skip-off'); await done('skip', 3, { cm: 3 }); assert.equal((await t()).rows, 3); assert.equal((await act('skip', 3)).was, true); await done('skip', 1, { cm: 1 }); assert.equal((await t()).rows, 1);
+    for (const mode of [1, 2]) { for (let i = 0; i < mode; i++) await prog.do('youturn.skipToggle'); await until('the mode', async () => (await t()).mode === mode); await done('skip-off'); assert.deepEqual([(await t()).rows, (await t()).mode], [0, 0]); await done('skip', 2, { cm: 2 }); }
+    await done('skip-off');
+    await act('pick-off'); await done('pick-on'); assert.equal((await t()).pick, true); assert.equal((await act('pick-on')).was, true); await done('pick-off'); assert.equal((await t()).pick, false);
+    await act('tram-off'); await done('tram-on'); assert.ok((await t()).tram > 0); await done('tram-off'); assert.equal((await t()).tram, 0);
+    await done('line-right', 25, { cm: 25 }); assert.equal(await done('line-zero'), 'track.resetNudge'); await is({ off: 0 }); assert.equal((await act('line-zero')).was, true);
+    if (from.pick) await act('pick-on');
+  },
+  async 'the map: nearer, farther, from above and tilted'() {
+    const v = () => p.js(`() => [pxPerM, pitch, MAX_PITCH]`), [scale] = await v();
+    assert.equal(await done('zoom-in'), ''); assert.ok(Math.abs((await v())[0] / scale - 1.7) < 0.01); await done('zoom-out'); assert.ok(Math.abs((await v())[0] / scale - 1) < 0.01);
+    await act('flat'); assert.equal((await v())[1], 0); await done('deep'); const [, tilt, steep] = await v(); assert.equal(tilt, steep); await done('flat'); assert.equal((await v())[1], 0);
+    for (let i = 0; i < 20; i++) await act('zoom-in'); assert.equal((await v())[0], 200); assert.equal((await act('zoom-in')).was, true); for (let i = 0; i < 7; i++) await act('zoom-out');
   },
   async 'the sections, switched on by hand'() {
     await prog.do('section.manual'); await until('by hand', async () => (await now()).sections);
@@ -178,6 +205,7 @@ const cases = {
       const before = (await now()).name;
       await prog.do(make); await until('the new line', async () => (await now()).name !== before);
       await prog.do('sim.setCoords|' + at(e, n).join(',')); await sleep(800);
+      let last = NaN; await until('it stands there', async () => { const { xte } = await now(), same = Math.abs(xte - last) < .1; last = xte; return same || sleep(400).then(() => false); });
       const own = (await now()).name;
       for (const turned of [false, true]) {
         const from = (await now()).xte;
@@ -307,7 +335,7 @@ try {
   if (!process.env.BARE) await field(prog, join(folder, 'data'));
   chrome = await browser(join(folder, 'profile'));
   p = await chrome.page(prog.url);
-  await until('the control', () => p.run(`connState === 'connected' && iHoldControl && !!tick && !!config`));
+  await until('the control', () => p.run(`connState === 'connected' && iHoldControl && !!tick && !!config`), 60000);
   await inject(p);
   if (process.env.LOOK) {
     // name:cm, name+name at once, "= speed 8", "!command of the page", "~ms to wait"

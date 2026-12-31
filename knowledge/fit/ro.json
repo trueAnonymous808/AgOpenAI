@@ -20,7 +20,7 @@
   "box-dry": "Țineți-o uscată și lăsați loc la mufe.",
   "box-zero": "Apoi stați pe teren drept și puneți înclinarea la zero.",
   "in-teensy": "Teensy 4.1: calculatorul mic. Citește senzorii și lucrează direcția.",
-  "in-cytron": "Cytron MD13S: dă motorului de direcție sau ventilului putere, 13 amperi continuu.",
+  "in-cytron": "Cytron MD13S: dă putere motorului de direcție sau ventilului, 13 amperi continuu. Un ventil Danfoss merge fără el.",
   "in-tilt": "BNO085: senzorul de înclinare. Simte cum se înclină și se rotește tractorul.",
   "in-gps": "Receptorul GPS în soclul lui, de exemplu un F9P sau un UM982.",
   "in-ads": "ADS1115: citește senzorul de unghi, foarte fin.",
@@ -38,22 +38,22 @@
   "two-two": "Cu două știe și stând pe loc și ajută când mergeți foarte încet.",
   "two-apart": "Două trebuie la cel puțin 150 cm una de alta, pe lățimea acoperișului, și cer receptor pentru două, de exemplu UM982, sau două receptoare. Cea din dreapta dă poziția.",
   "drive-ready": "Pregătit din fabrică pentru direcție: adesea cutia îl comandă prin CAN sau cu ventilul existent. Atunci nu vă trebuie motor.",
-  "drive-keya": "Motorul Keya: ia locul volanului și primește comenzi prin CAN, pinii 16 și 17. Curentul vine direct de la baterie, prin întrerupătorul lui, niciodată prin cutie.",
+  "drive-keya": "Motorul Keya: ia locul volanului și primește comenzi prin CAN, pinii 16 și 17. Curentul vine direct de la baterie, prin siguranța lui și întrerupătorul lui, niciodată prin cutie. Cutia are nevoie de firmware-ul făcut pentru Keya.",
   "drive-motor": "Alt motor electric care învârte volanul: cutia îl comandă prin pinii 5 și 6. Oprit nu trebuie să frâneze volanul, deci are nevoie de ambreiaj sau releu.",
   "drive-valve": "Ventil hidraulic: nimic pe volan, dar trebuie să se potrivească cu direcția tractorului.",
   "valve-four": "Patru: centru deschis. Ventilul se pune între pompă și conductele de direcție.",
   "valve-five": "Cinci: load sensing. Trebuie un ventil făcut pentru el.",
   "valve-lock": "Ventilul are nevoie de blocare, să nu poată vira când e oprit: prin releu pe pinul 7. Doar un ventil Danfoss merge la pinul 7 fără releu.",
-  "valve-pressure": "Descărcați presiunea înainte să desfaceți un furtun: rămâne și cu motorul oprit. Nu căutați scurgeri cu mâna, uleiul intră prin piele.",
+  "valve-pressure": "Opriți motorul și descărcați presiunea înainte să desfaceți un furtun: presiunea rămâne și cu motorul oprit. Nu căutați niciodată scurgeri cu mâna, uleiul intră prin piele.",
   "valve-who": "Eu aș pune pe cineva care lucrează zilnic cu hidraulică să facă asta.",
   "power-pins": "Plusul la pinul 22, minusul la pinul 23.",
   "power-volts": "Pinul 22 e pentru 12 volți. N-am găsit nimic care să permită 24 acolo.",
-  "power-motor": "Un motor de 24 de volți primește alimentare proprie pe pinul 18, cu siguranță de cel mult 10 amperi, și doar dacă placa e pregătită.",
+  "power-motor": "All-in-One 4: motorul primește alimentare proprie pe pinul 18, 12 sau 24 de volți, după cum are nevoie, printr-o siguranță de cel mult 10 amperi. Întâi uitați-vă la placa voastră: la versiunea 4.1 trebuie tăiată o pistă înainte să ajungă acolo 24 de volți, iar la placa mică (Micro) trebuie lipit un fir.",
   "power-wires": "Fire: 0,5 mm² pentru senzori și butoane, 1 mm² pentru curent și motor.",
   "power-fuse": "Cât de mare să fie siguranța principală n-am găsit în nicio schemă. Întrebați pe cine v-a făcut cutia.",
   "power-usb": "Nu aveți niciodată deodată cablul USB în Teensy și 12 volți pe cutie. Poate distruge electronica.",
   "grab-motor": "Motor: cutia simte după curent cât muncește motorul, sau un senzor pe coloana volanului vede că învârtiți.",
-  "grab-valve": "Ventil: senzor de presiune pe conducta de direcție sau pe coloana volanului, pe pinul 10.",
+  "grab-valve": "Ventil: un senzor de presiune la ventil, pe conducta care alimentează unitatea de direcție, sau un senzor pe coloana volanului, pe pinul 10. La Load Sensing întrebați producătorul ventilului unde se pune.",
   "grab-switch": "Pe lângă asta vă trebuie un întrerupător pentru direcție și unul care taie curentul imediat.",
   "grab-try": "Probați stând pe loc, apoi încet. Și iar de fiecare dată când schimbați ceva.",
   "switch-steer": "Direcție: pinul 8. Întrerupător sau buton, și spuneți programului care e.",
@@ -61,7 +61,7 @@
   "test-box": "Cutia pornită, motorul oprit: ledul de rețea devine verde și programul vede modulul de direcție.",
   "test-angle": "Învârtiți roata cu mâna: unghiul se mișcă lin, stânga e minus, dreapta e plus, drept e aproape de zero.",
   "test-sizes": "Introduceți dimensiunile antenei și tractorului, așteptați RTK și puneți înclinarea la zero pe teren drept.",
-  "test-motor": "Porniți motorul, cu loc în jur și mâna pe întrerupător. Dacă se învârte invers, inversați-l din setări.",
+  "test-motor": "Porniți motorul, cu loc în jur, nimeni lângă roți sau articulație și mâna pe întrerupător. Dacă se învârte invers, inversați-l din setări.",
   "test-grab": "Apucați volanul: trebuie să dea drumul. Folosiți întrerupătorul: la fel. Dacă nu, nu mergeți.",
   "test-drive": "Apoi prima linie, încet, pe un câmp mare și liber. Asistentul de direcție din program vă duce prin toate.",
   "steers-chain": "De aceea un defect mic se vede peste tot: senzor slăbit, înălțime de antenă greșită sau joc la direcție arată toate ca șerpuire.",
@@ -70,7 +70,15 @@
   "rtk-near": "Cu cât stația e mai aproape, cu atât mai bine.",
   "rtk-fix": "Doar cu RTK Fix e atât de exact. Cu Float poate greși cu vreo 20 sau 30 cm.",
   "tilt-turn": "Simte și fiecare viraj imediat, mai repede decât îl arată sateliții.",
-  "tilt-zero": "Deci zeroul lui trebuie să fie bun, iar cutia să nu se miște."
+  "tilt-zero": "Deci zeroul lui trebuie să fie bun, iar cutia să nu se miște.",
+  "drive-keya-2": "All-in-One 2: unele dintre aceste plăci au curent pe pinul 16. Uitați-vă la a voastră înainte să legați CAN acolo.",
+  "valve-some": "Unele tractoare au nevoie de un ventil special, oricâte furtunuri ar fi, de exemplu unele Fendt, John Deere 4000 și Case Quadtrac. Întrebați înainte să cumpărați.",
+  "power-off": "Înainte să lucrați la fire, scoateți cablul de minus de la baterie.",
+  "power-motor-2": "All-in-One 2: nu puneți niciodată alimentarea motorului pe pinul 18, acolo e CAN. Pentru 24 de volți placa are o bornă proprie și un jumper. Intrarea ei normală duce doar 3 amperi, așa că un motor de 12 volți are nevoie de fire în plus.",
+  "power-motor-else": "Ce intrare alimentează motorul nu e la fel la toate plăcile: uitați-vă la schema plăcii voastre sau întrebați pe cel care a făcut-o.",
+  "test-lock": "Cu direcția automată oprită, pinul 7 trebuie să arate 0 volți. Dacă are 12, releele sunt setate invers („Inversare relee”): nu porniți la drum.",
+  "test-free": "Cu direcția automată oprită și motorul pornit, volanul trebuie să se învârtă cu mâna la fel de ușor ca înainte, în ambele părți.",
+  "test-road": "Numai pe câmp: pe drum public direcția automată rămâne oprită."
  },
  "box": {
   "silent": "Nu aud nimic de la modulul de direcție. Verificați curentul și cablul de rețea.",
@@ -113,6 +121,10 @@
   "more": "Mai multe"
  },
  "words": {
+  "pin": ["pin", "contact", "borna"],
+  "no": ["nu", "n-am", "fără", "niciun", "nicio"],
+  "no-after": [],
+  "pull": ["tracțiune", "tractiune", "motrice", "4x4"],
   "axle": [
    "din față",
    "puntea față",
@@ -171,17 +183,21 @@
    "versiunea 4",
    "versiunea patru",
    "v4",
-   "4.1",
-   "4.5",
    "all-in-one 4"
   ],
   "v2": [
    "versiunea 2",
    "versiunea doi",
    "v2",
-   "2.4",
-   "2.5",
    "all-in-one 2"
+  ],
+  "version": [
+   "versiun"
+  ],
+  "board": [
+   "board",
+   "pcb",
+   "plac"
   ]
  },
  "count": [
@@ -211,7 +227,7 @@
  ],
  "plug": {
   "side": "Văzut din față, privind în priza de pe cutie",
-  "sure": "Înainte să legați ceva, găsiți pinul 1 cu aparatul de măsură: are 5 volți față de masă. Și căutați numerele de pe mufă.",
+  "sure": "Înainte să legați ceva: găsiți pinii 22 și 23 după numerele de pe mufă și puneți 12 volți pe acești doi, printr-o siguranță mică. Apoi aparatul de măsură trebuie să arate 5 volți pe pinul 1 față de masă.",
   "which": "Ce placă e în cutie? Pinii nu sunt la fel la toate.",
   "unknown": "Nu știu pinii acestei plăci, iar un pin greșit poate arde electronica. Uitați-vă la schema ei sau întrebați pe cine a făcut-o.",
   "pin": "Pinul {n}",
@@ -222,7 +238,7 @@
   "motor-left": "Motor sau ventil, stânga",
   "motor-right": "Motor sau ventil, dreapta",
   "motor-right-2": "Motor sau ventil, dreapta, ori blocarea, după jumperul de pe placă",
-  "lock": "12 volți cât virează: pentru blocarea ventilului sau un releu care eliberează motorul",
+  "lock": "12 volți cât virează: pentru un releu care deschide blocarea ventilului sau eliberează motorul. Fără releu se leagă aici numai un ventil Danfoss",
   "steer-switch": "Întrerupător sau buton de direcție, celălalt fir la masă",
   "work-switch": "Comutator de lucru, celălalt fir la masă",
   "grab": "Senzor de presiune sau de rotire, după jumperul de pe placă. Niciodată peste 5 volți",

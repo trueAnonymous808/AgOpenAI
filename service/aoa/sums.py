@@ -2,8 +2,11 @@
 number that it was worked out with, and can put it right."""
 import math
 
+import re
+
 from .aloud import front
-from .numbers import DOT, Units
+from .numbers import DENSE, DOT, WORD, Units
+from .said import fold
 
 # How much one of each is of the first.
 KINDS = {
@@ -14,6 +17,12 @@ KINDS = {
     "gain": {"ha/h": 1, "ac/h": 0.40468564}, "crop": {"t/ha": 1, "kg/ha": 0.001, "lb/ac": 0.00112085}, "slant": {"°": 1}, "water": {"m³": 1, "l": 0.001, "gal": 0.003785411784}, "burn": {"l/ha": 1, "gal/ac": 9.35396}}
 # "Ten kilometres" is a speed where a speed is asked for, and "two hundred litres" what goes on a hectare.
 MEANT = {"speed": {"km": "km/h", "mi": "mph", "m": None}, "spray": {"l": "l/ha", "gal": "gal/ac"}, "spread": {"kg": "kg/ha", "t": "t/ha", "lb": "lb/ac"}, "flow": {"l": "l/min", "gal": "gal/min"}}
+# So much of something on an area: what is measured, and of what the first of the kind is one. "20 kilos per decare" is worked out from that, and so is any other area that a country has.
+RATES = {"spray": "tank", "burn": "tank", "spread": "mass", "crop": "heavy"}
+PER = {"plants": "ha", "seeds": "m²"}          # these are counted, on so much: said of another area they are worked over
+FIRST = {"sum-slope": ("along", "rise"), "sum-passes": ("field", "width"), "sum-slip": ("free", "pull"), "sum-dry": ("wet", "dry")}           # the first can not be less than the second
+ACROSS = "diamet диамет діамет ø ⌀ durchmess".split()          # known everywhere, beside the language's own word
+WORDS, STOP = 3, 20        # with so many other words a number without a unit is one for the card; a comma keeps two words so many signs apart
 METRIC = {"long": "m", "short": "cm", "area": "ha", "speed": "km/h"}
 INCHES = {"long": "ft", "short": "in", "area": "ac", "speed": "mph", "tank": "gal", "flow": "gal/min", "spray": "gal/ac", "mass": "lb", "spread": "lb/ac", "gain": "ac/h", "crop": "lb/ac", "rain": "in", "water": "gal", "burn": "gal/ac", "heavy": "lb"}
 SAME = [("ha", "ac"), ("m²", "ha"), ("km²", "ha"), ("m", "ft"), ("cm", "in"), ("mm", "in"), ("km", "mi"), ("km/h", "mph"), ("m/s", "km/h"), ("l", "gal"), ("l/ha", "gal/ac"), ("m³", "l"), ("kg", "lb"), ("g", "kg"), ("t", "kg"), ("kg/ha", "lb/ac"), ("t/ha", "kg/ha"), ("bar", "psi")]
@@ -66,6 +75,17 @@ class Sums:
         self.texts, self.lang = texts, lang
         self.own = {u: (x["is"], x["of"]) for u, x in texts.get("own", {}).items()}            # measures that only this country has
         self.units = Units({u: x if isinstance(x, list) else [x] for u, x in texts["units"].items()} | {u: x["words"] for u, x in texts.get("own", {}).items()}, SIGNS + list(self.own), lang)
+        self.areas = [*KINDS["area"], *(u for u, (_, of) in self.own.items() if of in KINDS["area"])]
+        self.names = {id_: self._names(id_) for id_ in SUMS if id_ in texts.get("sums", {})}
+
+    def _names(self, id_):
+        """{field: [the beginnings of the words that name it, and none of the others]}"""
+        stem = lambda w: w[:-2] if len(w) > 5 else w
+        words = {f: {stem(w) for w in WORD.findall(fold(name)) if len(w) > (0 if self.lang in DENSE else 3)} for f, name in self.texts["sums"][id_]["names"].items()}
+        if "across" in words:
+            words["across"] |= set(ACROSS)
+        measure = lambda w: any(m[0].startswith(w) for m in self.units.all)             # "Litres per hectare"
+        return {f: [w for w in all_ if not measure(w) and not any(w in more for g, more in words.items() if g != f)] for f, all_ in words.items()}
 
     def _in(self, kind, unit):
         """What one of a unit is in the first of its kind, None when it is something else."""
@@ -74,28 +94,101 @@ class Sums:
             return unit, KINDS[kind][unit]
         if unit in self.own and self.own[unit][1] in KINDS[kind]:
             return unit, self.own[unit][0] * KINDS[kind][self.own[unit][1]]
+        if kind in RATES and unit:                      # "5 quintals per hectare"
+            much, _, area = unit.partition("/")
+            much, area = self._in(RATES[kind], much), self._in("area", area or "ha")
+            if much and area:
+                return f"{much[0]}/{area[0]}", much[1] / area[1]
         return None
 
-    def heard(self, id_, text):
-        """{field: [number, unit]}: what was said, as far as it is clear which number is for what."""
-        fields, said, out = SUMS[id_][0], self.units.found(text, self.lang), {}
-        free = lambda unit: [f for f, kind, *_ in fields if f not in out and self._in(kind, unit)] if unit else []
-        for at, (n, unit) in enumerate(said):
+    def _per(self, id_, text, said):
+        """Which area a rate was said of, "per acre", and at which number: (unit, place in said), or None."""
+        amounts = {"spray": ("l", "gal"), "spread": ("kg", "t", "lb", "g")}
+        rate = next((k for _, k, *_ in SUMS[id_][0] if k in amounts), None)
+        areas = self.units.alone(text, said, set(self.areas))
+        if len(areas) > 1:
+            areas = [a for a in areas if a[0] != "ha"] or areas           # "ha" is a word like any other in some languages
+        near = [(self._apart(text, a, said[i]), i, unit) for unit, *a in areas for i in range(len(said)) if rate and said[i][1] and "/" not in said[i][1] and self._in(RATES[rate], said[i][1])]
+        return (areas[0][0], None) if areas and not near else min(near)[::-1][:2] if near else None
+
+    @staticmethod
+    def _apart(text, word, number):
+        """How many signs stand between a word (begins, ends) and a number; a comma counts for many."""
+        a, b = (word[1], number[2]) if word[0] < number[2] else (number[3], word[0])
+        between = text[a:b]
+        return len(between.strip()) + STOP * len(re.findall(r"[,;:。，、；：]|\.(?!\d)", between))
+
+    def heard(self, id_, text, have=None):
+        """{field: [number, unit]}: what was said, as far as it is clear which number is for what. have: what stands on the card already; it is only added to then, and a sentence with nothing but a number
+        somewhere in it is a question."""
+        fields, out = SUMS[id_][0], {}
+        text, said = self.units.read(text, self.lang)
+        others = len("".join(WORD.findall(text))) / 3 if self.lang in DENSE else len(WORD.findall(text))
+        if have is not None and others > WORDS and not any(self._in(kind, u) for _, u, *_ in said if u for _, kind, *_ in fields):
+            return {}
+        kinds = {f: kind for f, kind, *_ in fields}
+        per = self._per(id_, text, said)
+        units = [u for _, u, *_ in said]
+        for at, (n, unit, *_) in enumerate(said):
             if unit is None:                # 300 by 200 m, 250 m long and 120 wide: the same unit
-                near = [u for _, u in said[at + 1:at + 2] + said[max(0, at - 1):at] if u and sum(bool(self._in(kind, u)) for _, kind, *_ in fields) > 1]
-                unit = near[0] if near else None
-            if places := free(unit):
-                kind = next(k for f, k, *_ in fields if f == places[0])
-                out[places[0]] = [n, self._in(kind, unit)[0]]
-        left, bare = [(f, kind) for f, kind, *_ in fields if f not in out], [n for n, u in said if u is None and [n, None] not in out.values()]
-        bare = [n for n in bare if n not in [v[0] for v in out.values()]]
-        counts = [f for f, kind in left if kind == "count"]
+                near = [u for u in units[at + 1:at + 2] + units[max(0, at - 1):at] if u and sum(bool(self._in(kind, u)) for kind in kinds.values()) > 1]
+                units[at] = near[0] if near else None
+                if near and (kind := next((k for k in kinds.values() if self._in(k, near[0])), None)) and n * self._in(kind, near[0])[1] > next(most for _, k, _, most in fields if k == kind):
+                    units[at] = next(iter(KINDS[kind]))         # "300 by 1.5 km": no field is 300 km long
+        if per and per[1] is not None and per[0] != "ha":
+            units[per[1]] += "/" + per[0]
+        fits = lambda f, i: units[i] and self._in(kinds[f], units[i])
+        taken = {}
+
+        def put(f, i):
+            taken[i], out[f] = f, [said[i][0], self._in(kinds[f], units[i])[0]]
+        # A rate goes to the rate, before "3000 litres" could be taken for one.
+        for f, kind in kinds.items():
+            if kind in RATES and per and per[1] is not None and fits(f, per[1]):
+                put(f, per[1])
+        named = self._named(id_, text, said, lambda f, i: f not in out and i not in taken and fits(f, i))
+        for f, i in named:
+            put(f, i)
+        empty = lambda f: have is None or not (have.get(f) or [None])[0]
+        for i in range(len(said)):
+            places = [f for f in kinds if f not in out and fits(f, i)] if i not in taken else []
+            if places := [f for f in places if empty(f)] or places:
+                put(places[0], i)
+        left, bare = [f for f in kinds if f not in out], [i for i in range(len(said)) if i not in taken and units[i] is None and said[i][1] is None]
+        counts = [f for f in left if kinds[f] == "count"]
         if len(bare) == len(left) or counts and len(bare) == len(counts):
-            for (f, kind), n in zip([x for x in left if len(bare) == len(left) or x[1] == "count"], bare):
+            for f, i in zip(left if len(bare) == len(left) else counts, bare):
+                n = said[i][0]
+                if f in PER and per and per[0] != PER[f]:
+                    n *= self._in("area", PER[f])[1] / self._in("area", per[0])[1]
+                    n = round(n, 0 if n >= 100 else 1)
                 out[f] = [n, None]
-        if id_ == "sum-tank" and "tank" in out and "spray" in out and "l" in (out["tank"][1], "") and out["tank"][0] < out["spray"][0]:
+        if id_ == "sum-tank" and not per and "tank" in out and "spray" in out and {"l", "gal"} & set(units) and "l/ha" not in units and "gal/ac" not in units and out["tank"][0] < out["spray"][0]:
             out["tank"][0], out["spray"][0] = out["spray"][0], out["tank"][0]
+        if id_ in FIRST and not named and all(f in out for f in FIRST[id_]):
+            a, b = FIRST[id_]
+            size = lambda f: out[f][0] * self._in(kinds[f], out[f][1])[1]
+            if size(a) < size(b):
+                out[a], out[b] = out[b], out[a]
         return out
+
+    def _named(self, id_, text, said, may):
+        """[(field, place in said)] where a word at the number tells which it is: "2 metres in diameter"."""
+        names = {f: [m.span() for w in words for m in re.finditer(re.escape(w) if self.lang in DENSE else rf"(?<!\w){re.escape(w)}\w*", text)] for f, words in self.names.get(id_, {}).items()}
+        spots = [(a, b, f) for f, all_ in names.items() for a, b in all_]
+        if not spots or not said:
+            return []
+        first = min(spots)[0] < said[0][2]                         # "length 300, width 200", or "300 long and 200 wide"?
+        near = sorted((self._apart(text, (a, b), s) + (5 if (a < s[2]) != first else 0), order, i, f) for order, (a, b, f) in enumerate(sorted(spots)) for i, s in enumerate(said) if may(f, i))
+        out = {}
+        for far, _, i, f in near:
+            if far < STOP and f not in out and i not in out.values():
+                out[f] = i
+        return list(out.items())
+
+    def named(self, id_, text):
+        """Is there a word in it for something on this card: "and it is 200 wide"?"""
+        return any(re.search(re.escape(w) if self.lang in DENSE else rf"(?<!\w){re.escape(w)}", fold(text)) for all_ in self.names.get(id_, {}).values() for w in all_)
 
     def _unit(self, kind, inches):
         return INCHES.get(kind) if inches and kind in INCHES else next(iter(KINDS[kind]))
@@ -108,6 +201,9 @@ class Sums:
             n, unit = values.get(f) or (None, None)
             unit, size = self._in(kind, unit) or (lambda u: (u, KINDS[kind][u]))(self._unit(kind, inches))
             units = [u for u in KINDS[kind] if u] + [u for u in self.own if self._in(kind, u)]
+            if kind in RATES and not any("/" in u for u in self.own):           # "kg/dekar", where one reckons so
+                units += [f"{next(iter(KINDS[RATES[kind]]))}/{u}" for u in self.areas if u in self.own]
+            units += [unit] if unit and unit not in units else []
             wrong = n is not None and not least <= n * size * (1 + 1e-9) <= most * (1 + 2e-9)
             shown.append({"key": f, "name": t["names"][f], "value": n, "unit": unit, "units": units} | ({"wrong": True} if wrong else {}))
             if n is not None and not wrong:
@@ -137,8 +233,14 @@ class Sums:
     def same(self, text):
         """[[what was said, the same in another unit], ...]: 12 acres are 4.86 ha."""
         out = []
-        for n, unit in self.units.found(text, self.lang):
+        text, said = self.units.read(text, self.lang, True)
+        asked = {u for u, *_ in self.units.alone(text, said, {"°C", "°F"})}
+        for n, unit, *_ in said:
             show = lambda n, u: f"\u2068{written(n, self.lang)} {u}\u2069"
+            if unit == "°":                 # "20 degrees in Fahrenheit" are Celsius
+                unit = "°F" if asked == {"°C"} else "°C"
+            if n < 0 and unit not in ("°C", "°F"):
+                n = -n
             if unit in ("°C", "°F"):
                 out.append([show(n, unit), show(n * 1.8 + 32, "°F") if unit == "°C" else show((n - 32) / 1.8, "°C")])
                 continue

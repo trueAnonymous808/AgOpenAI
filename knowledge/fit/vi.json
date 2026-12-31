@@ -20,7 +20,7 @@
   "box-dry": "Giữ khô, và chừa chỗ để với tới các giắc.",
   "box-zero": "Rồi đỗ trên đất bằng và đặt độ nghiêng về số không.",
   "in-teensy": "Teensy 4.1: máy tính nhỏ. Nó đọc cảm biến và điều khiển lái.",
-  "in-cytron": "Cytron MD13S: cấp công suất cho mô-tơ lái hay van, 13 ampe liên tục.",
+  "in-cytron": "Cytron MD13S: cấp công suất cho mô-tơ lái hay van, 13 ampe liên tục. Van Danfoss chạy không cần nó.",
   "in-tilt": "BNO085: cảm biến nghiêng. Nó cảm nhận máy kéo nghiêng và quay.",
   "in-gps": "Bộ thu GPS trên đế cắm, ví dụ F9P hay UM982.",
   "in-ads": "ADS1115: đọc cảm biến góc lái, rất mịn.",
@@ -38,22 +38,22 @@
   "two-two": "Hai cái biết cả khi đứng yên, và giúp khi chạy rất chậm.",
   "two-apart": "Hai cái phải cách nhau ít nhất 150 cm, ngang nóc, và cần bộ thu cho hai cái, ví dụ UM982, hoặc hai bộ thu. Cái bên phải cho vị trí.",
   "drive-ready": "Chuẩn bị sẵn để lái từ nhà máy: thường hộp điều khiển được qua CAN, hoặc qua van có sẵn. Khi đó không cần mô-tơ.",
-  "drive-keya": "Mô-tơ Keya: thay chỗ vô lăng và nhận lệnh qua CAN, chân 16 và 17. Điện lấy thẳng từ bình qua công tắc riêng, không bao giờ qua hộp.",
+  "drive-keya": "Mô-tơ Keya: thay chỗ vô lăng và nhận lệnh qua CAN, chân 16 và 17. Điện lấy thẳng từ bình qua cầu chì và công tắc riêng của nó, không bao giờ qua hộp. Hộp cần firmware làm cho Keya.",
   "drive-motor": "Mô-tơ điện khác quay vô lăng: hộp điều khiển qua chân 5 và 6. Khi tắt không được hãm vô lăng, nên cần ly hợp hoặc rơ le.",
   "drive-valve": "Van thủy lực: trên vô lăng không có gì, nhưng phải hợp với hệ lái của máy kéo.",
   "valve-four": "Bốn: trung tâm hở. Van lắp giữa bơm và đường ống lái.",
   "valve-five": "Năm: cảm tải. Loại này cần van chế riêng cho nó.",
   "valve-lock": "Van cần khóa để khi tắt không lái được: qua rơ le ở chân 7. Chỉ van Danfoss mới nối chân 7 không cần rơ le.",
-  "valve-pressure": "Xả áp trước khi mở ống: tắt máy rồi áp vẫn còn đó. Đừng lấy tay dò chỗ rò, dầu xuyên qua da.",
+  "valve-pressure": "Tắt máy và xả áp trước khi mở ống: tắt máy rồi áp vẫn còn đó. Không bao giờ lấy tay dò chỗ rò, dầu xuyên qua da.",
   "valve-who": "Tôi thì sẽ nhờ người làm thủy lực hằng ngày làm việc này.",
   "power-pins": "Dương vào chân 22, âm vào chân 23.",
   "power-volts": "Chân 22 dành cho 12 vôn. Tôi không thấy gì cho phép 24 ở đó.",
-  "power-motor": "Mô-tơ 24 vôn có nguồn riêng ở chân 18, cầu chì tối đa 10 ampe, và chỉ khi bo được chuẩn bị cho nó.",
+  "power-motor": "All-in-One 4: mô-tơ có nguồn riêng ở chân 18, 12 hay 24 vôn tùy nó cần, qua cầu chì tối đa 10 ampe. Trước hết xem bo của bạn: bản 4.1 phải cắt một đường mạch đồng rồi mới đưa 24 vôn vào đó, bo nhỏ (Micro) phải hàn thêm một sợi dây.",
   "power-wires": "Dây: 0,5 mm² cho cảm biến và công tắc, 1 mm² cho nguồn và mô-tơ.",
   "power-fuse": "Cầu chì chính cỡ nào tôi không tìm thấy trong bản vẽ nào. Hỏi người làm hộp cho bạn.",
   "power-usb": "Đừng bao giờ vừa cắm USB vào Teensy vừa có 12 vôn trên hộp. Có thể chết mạch.",
   "grab-motor": "Mô-tơ: hộp cảm nhận qua dòng mô-tơ gồng cỡ nào, hoặc cảm biến ở cột lái nhận ra bạn xoay.",
-  "grab-valve": "Van: cảm biến áp suất ở đường dầu lái, hoặc cảm biến ở cột lái, vào chân 10.",
+  "grab-valve": "Van: cảm biến áp suất ngay chỗ van, trên đường dầu cấp cho bộ lái, hoặc cảm biến ở cột lái, vào chân 10. Nếu là hệ load sensing thì hỏi hãng làm van xem gắn ở đâu.",
   "grab-switch": "Ngoài ra cần công tắc cho lái, và một cái cắt điện ngay lập tức.",
   "grab-try": "Thử khi đứng yên, rồi chạy chậm. Và thử lại mỗi khi bạn đổi gì.",
   "switch-steer": "Lái: chân 8. Công tắc hoặc nút bấm, và bạn khai với chương trình là loại nào.",
@@ -61,7 +61,7 @@
   "test-box": "Bật hộp, mô-tơ còn tắt: đèn mạng chuyển xanh, và chương trình thấy mô-đun lái.",
   "test-angle": "Quay vô lăng bằng tay: góc thay đổi mượt, trái là âm, phải là dương, chạy thẳng thì gần số không.",
   "test-sizes": "Nhập kích thước ăng-ten và máy kéo, đợi RTK, và đặt độ nghiêng về không trên đất bằng.",
-  "test-motor": "Bật mô-tơ, xung quanh trống và tay đặt trên công tắc. Nếu quay ngược thì đảo chiều trong cài đặt.",
+  "test-motor": "Bật mô-tơ, xung quanh trống, không ai đứng gần bánh xe hay khớp gập thân, và tay đặt trên công tắc. Nếu quay ngược thì đảo chiều trong cài đặt.",
   "test-grab": "Nắm vô lăng: nó phải nhả. Dùng công tắc: cũng vậy. Nếu không thì đừng chạy.",
   "test-drive": "Rồi chạy đường đầu tiên, chậm, trên ruộng rộng trống. Steer wizard trong chương trình dẫn bạn qua hết.",
   "steers-chain": "Vì thế một lỗi nhỏ lộ ra khắp nơi: cảm biến lỏng, chiều cao ăng-ten sai hay vô lăng rơ đều trông như lái lượn.",
@@ -70,7 +70,15 @@
   "rtk-near": "Trạm càng gần càng tốt.",
   "rtk-fix": "Chỉ khi có \"RTK Fix\" mới chính xác cỡ đó. Ở \"Float\" có thể lệch khoảng 20 đến 30 cm.",
   "tilt-turn": "Nó còn cảm nhận mọi cú quay ngay lập tức, sớm hơn vệ tinh cho thấy.",
-  "tilt-zero": "Nên số không của nó phải đúng, và hộp không được xê dịch."
+  "tilt-zero": "Nên số không của nó phải đúng, và hộp không được xê dịch.",
+  "drive-keya-2": "All-in-One 2: một số bo loại này có điện ở chân 16. Xem bo của bạn trước khi nối CAN vào đó.",
+  "valve-some": "Một số máy kéo cần van đặc biệt, dù có bao nhiêu ống đi nữa, ví dụ một số Fendt, John Deere 4000 và Case Quadtrac. Hỏi trước khi mua.",
+  "power-off": "Trước khi làm việc với dây điện, tháo cọc âm khỏi bình.",
+  "power-motor-2": "All-in-One 2: không bao giờ đưa nguồn mô-tơ vào chân 18, ở đó là CAN. Cho 24 vôn, bo có cọc đấu riêng và một jumper. Đầu vào thường của bo chỉ chịu 3 ampe, nên mô-tơ 12 vôn cần thêm dây.",
+  "power-motor-else": "Đầu vào nào cấp điện cho mô-tơ thì không phải bo nào cũng giống nhau: xem bản vẽ bo của bạn, hoặc hỏi người làm ra nó.",
+  "test-lock": "Khi lái tự động đang tắt, chân 7 phải chỉ 0 vôn. Nếu có 12 vôn ở đó thì các rơ-le bị đặt ngược (\"Đảo các rơ-le\"): đừng cho xe chạy.",
+  "test-free": "Khi lái tự động đang tắt và máy đang nổ, vô lăng phải xoay bằng tay nhẹ như trước, về cả hai bên.",
+  "test-road": "Chỉ ở ngoài ruộng: trên đường công cộng lái tự động luôn để tắt."
  },
  "box": {
   "silent": "Tôi không nghe gì từ mô-đun lái. Xem nguồn và dây mạng của nó.",
@@ -113,6 +121,10 @@
   "more": "Nói thêm"
  },
  "words": {
+  "pin": ["chân", "pin"],
+  "no": ["không", "chưa", "chẳng"],
+  "no-after": [],
+  "pull": ["dẫn động", "hai cầu", "2 cầu", "4x4"],
   "axle": [
    "bánh trước",
    "cầu trước",
@@ -187,8 +199,6 @@
    "bản 4",
    "bản bốn",
    "v4",
-   "4.1",
-   "4.5",
    "all-in-one 4"
   ],
   "v2": [
@@ -196,9 +206,17 @@
    "bản 2",
    "bản hai",
    "v2",
-   "2.4",
-   "2.5",
    "all-in-one 2"
+  ],
+  "version": [
+   "phien ban",
+   "ban"
+  ],
+  "board": [
+   "board",
+   "pcb",
+   "bo mach",
+   "bang mach"
   ]
  },
  "count": [
@@ -228,7 +246,7 @@
  ],
  "plug": {
   "side": "Nhìn từ phía trước, vào ổ cắm trên hộp",
-  "sure": "Trước khi nối gì, dùng đồng hồ tìm chân 1: nó có 5 vôn so với mát. Và tìm các số in trên chính giắc.",
+  "sure": "Trước khi nối bất cứ thứ gì: tìm chân 22 và 23 theo số in trên chính giắc, rồi đưa 12 vôn vào hai chân này qua một cầu chì nhỏ. Khi đó đồng hồ phải chỉ 5 vôn ở chân 1 so với mát.",
   "which": "Hộp dùng bo nào? Chân mỗi bo không giống nhau.",
   "unknown": "Tôi không biết chân của bo này, và nối sai có thể cháy mạch. Xem bản vẽ của nó, hoặc hỏi người làm ra.",
   "pin": "Chân {n}",
@@ -239,7 +257,7 @@
   "motor-left": "Mô-tơ hoặc van, bên trái",
   "motor-right": "Mô-tơ hoặc van, bên phải",
   "motor-right-2": "Mô-tơ hoặc van bên phải, hoặc khóa, tùy cầu nối trên bo",
-  "lock": "12 vôn khi đang lái: cho khóa van, hoặc rơ le nhả mô-tơ",
+  "lock": "12 vôn khi đang lái: cho rơ le mở khóa van hoặc nhả mô-tơ. Chỉ van Danfoss mới được nối vào đây không qua rơ le",
   "steer-switch": "Công tắc hay nút lái, dây kia xuống mát",
   "work-switch": "Công tắc làm việc, dây kia xuống mát",
   "grab": "Cảm biến áp suất hay cảm biến xoay, tùy cầu nối trên bo. Không quá 5 vôn",

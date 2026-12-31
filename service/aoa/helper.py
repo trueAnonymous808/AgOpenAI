@@ -170,7 +170,7 @@ class Helper:
         why = self._read("why", lang)
         orders = self._read("deeds", lang)
         kept = {"stamp": stamp, "orders": orders, "deeds": deeds.Deeds(orders, lang), "fit": fit.Fit(self.fit, self._read("fit", lang)), "sums": sums.Sums(self._read("sums", lang), lang), "also": {i: x["also"] for i, x in know.items() if "also" in x}, "shown": shown, "why": {c: p for c, x in why.items() if (p := texts.parts(x, own, app))}, "app": app,
-                "panel": self._read("panel", "en") | self._read("panel", lang), "index": search.Index({i: e["ask"] for i, e in shown.items()}, [i for i, e in shown.items() if e["topic"] in PROGRAM])}
+                "panel": self._read("panel", "en") | self._read("panel", lang), "asked": {"".join(search.words(a)) for e in know.values() for a in e.get("ask", [])}, "index": search.Index({i: e["ask"] for i, e in shown.items()}, [i for i, e in shown.items() if e["topic"] in PROGRAM])}
         # One language in memory: a machine speaks one, and a change is rare.
         self.kept = {lang: kept}
         return kept
@@ -273,8 +273,10 @@ class Helper:
         if isinstance(asked, dict) and asked.get("id") in deeds.ALL and (yes := k["deeds"].answer(req["text"])) is not None:
             cm = asked.get("cm")
             return {"deed": {"id": asked["id"], "cm": cm if type(cm) in (int, float) and 0 < cm <= deeds.MOST else None, "sure": True}} if yes else {"no": True}
-        found = k["deeds"].heard(req["text"], bool(state.get("inches")), bool(state.get("sim")) if "simSpeed" in state else None, [d for d in req["doubt"] if isinstance(d, str)] if isinstance(req.get("doubt"), list) else ())
-        return {"deed": found} if found else None
+        plain = "".join(search.words(req["text"]))
+        found = k["deeds"].heard(req["text"], bool(state.get("inches")), bool(state.get("sim")) if "simSpeed" in state else None, [d for d in req["doubt"] if isinstance(d, str)] if isinstance(req.get("doubt"), list) else (), state.get("view") is True)
+        # What nearly sounds like an order, but is word for word one of the questions that are ready, is a question.
+        return {"deed": found} if found and (found["sure"] or plain not in k["asked"]) else None
 
     def _tape(self, k, req, state):
         """What the driver measured outside, where no screen shows it. One of three:
@@ -397,11 +399,27 @@ class Helper:
         if i not in sums.SUMS or i not in k["shown"]:
             raise Refused("unknown")
         said, have = req.get("said"), req.get("values")
-        new = all_.heard(i, said[:LONGEST]) if isinstance(said, str) else {}
+        have = {f: v for f, v in have.items() if isinstance(v, list) and len(v) == 2 and type(v[0]) in (int, float) and math.isfinite(v[0]) and isinstance(v[1], str | None)} if isinstance(have, dict) else {}
+        new = all_.heard(i, said[:LONGEST], have) if isinstance(said, str) and not self._else(k, i, said, req, state) else {}
         if isinstance(said, str) and not new:
             return {"sum": None}
-        have = {f: v for f, v in have.items() if isinstance(v, list) and len(v) == 2 and type(v[0]) in (int, float) and math.isfinite(v[0]) and isinstance(v[1], str | None)} if isinstance(have, dict) else {}
         return {"sum": all_.card(i, have | new, state.get("inches") is True)}
+
+    def _else(self, k, i, said, req, state):
+        """While the card of a sum stands there: is this no number for it, but an order, or a question of its own? sure: what the network of the page took it for, with the share."""
+        if "".join(search.words(said)) in k["asked"] - {"".join(search.words(a)) for a in k["shown"][i]["ask"]} or self._deed(k, {**req, "text": said}, state):
+            return True
+        try:
+            other, share = str(req["sure"][0][0]), float(req["sure"][0][1])
+        except (KeyError, TypeError, ValueError, IndexError):
+            return False
+        if share < CLEAR or other in (i, "same", "more") or other not in k["shown"]:
+            return False
+        # What fills the card belongs to it, whatever else it may sound like. "A 6 metre machine at 8 km/h" on the card of an area is another sum, and one number in a longer sentence another question.
+        many = lambda i: len(k["sums"].heard(i, said[:LONGEST]))
+        if other in sums.SUMS:
+            return many(other) > 1 and many(i) < len(sums.SUMS[i][0])
+        return many(i) < 2 and not k["sums"].named(i, said) and len(search.words(said)) > sums.WORDS + 1
 
     def _answer(self, k, i, state, req):
         e, drive = k["shown"][i], req.get("drive")
@@ -425,7 +443,7 @@ class Helper:
             if i == "fit-plan":
                 out["talk"] = self.fit["asks"], k["fit"].texts["talk"], have
             elif i == "fit-plug":
-                out["plug"] = plug = k["fit"].plug(have, k["fit"].pin(req["text"]) if isinstance(req.get("text"), str) else None)
+                out["plug"] = plug = ({"board": have["board"]} if "board" in have else {}) | k["fit"].plug(have, k["fit"].pin(req["text"]) if isinstance(req.get("text"), str) else None)
                 out |= {"lead": [[plug["said"], None]] if "said" in plug else filled, "list": [["look", plug["text"]["sure"]]]}
             elif i == "box-data":
                 out |= {"list": k["fit"].box(state), "live": True}

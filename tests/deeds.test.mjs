@@ -19,6 +19,9 @@ function program(how = {}) {
     'headland.toggle': () => m.headland ? flip(m.tools, 'headlandOn') : tell('No headland defined'),
     'youturn.manualLeft': () => { if (m.no) tell(m.no); else if (m.late) { tell('RTK lost'); setTimeout(() => { m.op.executing = true; }, m.late); } else m.op.executing = m.room; }, 'youturn.manualRight': () => { m.op.executing = true; },
     'display.toggleTheme': () => flip(m.config.display, 'isDayMode'), 'flag.placeHere': () => { m.flags++; },
+    'track.autoTrack': () => flip(m.tools, 'autoTrack'), 'track.resetNudge': () => { m.op.nudgeOffset = 0; }, 'youturn.skipCycle': () => { m.tools.skipRows = ((m.tools.skipRows || 0) + 1) % 10; },
+    'youturn.skipToggle': () => { m.tools.skipMode = ((m.tools.skipMode || 0) + 1) % 3; m.tools.skipRows = m.tools.skipMode ? Math.max(1, m.chosen || 0) : m.chosen || 0; },
+    'tram.cycle': () => { m.tools.tramMode = m.lines ? (m.tools.tramMode ? 0 : 2) : ((m.tools.tramMode || 0) + 1) % 4; },
     'track.snapPivot': () => { m.op.nudgeOffset += m.xte; m.xte = 0; },
     'track.cycle': () => { m.at = (m.at + 1) % m.names.length; m.op.autoSteer = false; }, 'track.cycleBack': () => { m.at = (m.at + m.names.length - 1) % m.names.length; m.op.autoSteer = false; },
   };
@@ -29,10 +32,14 @@ function program(how = {}) {
   });
   for (const [way, sign] of [['Left', -1], ['Right', 1]]) for (const [name, part] of [['nudge', 1], ['fineNudge', 0.25]])
     does[`track.${name}${way}`] = () => { m.op.nudgeOffset += sign * part * m.config.autosteer.nudgeDistance / 100; };
+  // A touch: off, automatic, on. The program tells 0 for off, 1 for on, and 2 to 5 for automatic.
+  m.sections ||= [2, 0, 1, 5];
+  for (let n = 0; n < 4; n++) does[`section.toggle|${n}`] = () => { m.sections[n] = { 0: 5, 1: 0 }[m.sections[n]] ?? 1; };
+  for (const n of [1, 2]) does[`section.toggleZone|${n}`] = () => { for (const i of n === 1 ? [0, 1] : [2, 3]) m.sections[i] = { 0: 5, 1: 0 }[m.sections[i]] ?? 1; };
   m.xte = 0; m.heading = 0.1;
   m.round = () => { m.heading += Math.PI; m.op.nudgeOffset = -m.op.nudgeOffset; };       // the program tells the offset as the driver sees it
-  const deeds = Deeds.make({ send: c => { m.sent.push(c); assert.ok(does[c], c); if (!m.deaf) setTimeout(does[c], m.slow); }, linked: () => m.link, mine: () => m.mine, said: () => m.said, flags: () => m.flags, ...(how.sim === null ? {} : { sim: () => m.sim }),
-    tick: () => m.old || ({ op: m.op, tools: m.tools, activeTrackName: m.names[m.at], crossTrackError: m.xte, pose: { heading: m.heading } }), config: () => m.config });
+  const deeds = Deeds.make({ send: c => { m.sent.push(c); assert.ok(does[c], c); if (!m.deaf) setTimeout(does[c], m.slow); }, linked: () => m.link, mine: () => m.mine, said: () => m.said, ...(m.view ? { view: { get: () => ({ ...m.view, steep: 1.1 }), set: v => { m.view = v; } } } : {}), flags: () => m.flags, ...(how.sim === null ? {} : { sim: () => m.sim }),
+    tick: () => m.old || ({ op: m.op, tools: m.tools, sections: m.sections, activeTrackName: m.names[m.at], crossTrackError: m.xte, pose: { heading: m.heading } }), config: () => m.config });
   return Object.assign(m, deeds);
 }
 const all = (cases, act) => Promise.all(cases.map(async c => { try { await act(...c); } catch (e) { e.message = `${c[0]}: ${e.message}`; throw e; } }));
@@ -52,6 +59,34 @@ test('each deed sends what the button sends, and is done when the program tells 
   assert.deepEqual(await m.act(id), { done: true, was: false });
   assert.deepEqual(m.sent, sent);
 }));
+
+test('one section, or one zone, by its number', () => all([
+  ['off, from automatic', {}, 'section-off', 1, { done: true, was: false, cm: 1 }, ['section.toggle|0', 'section.toggle|0'], [0, 0, 1, 5]], ['off, from on', {}, 'section-off', 3, { done: true, was: false, cm: 3 }, ['section.toggle|2'], [2, 0, 0, 5]],
+  ['on: automatic', {}, 'section-on', 2, { done: true, was: false, cm: 2 }, ['section.toggle|1'], [2, 5, 1, 5]], ['off already', {}, 'section-off', 2, { done: true, was: true, cm: 2 }, [], [2, 0, 1, 5]], ['on already', {}, 'section-on', 3, { done: true, was: true, cm: 3 }, [], [2, 0, 1, 5]],
+  ['there is none', {}, 'section-off', 5, { done: false, why: 'failed', few: 4 }, [], [2, 0, 1, 5]], ['no field', { sections: [] }, 'section-off', 1, { done: false, why: 'failed' }, [], []], ['which one?', {}, 'section-off', null, { done: false, why: 'failed', few: 4 }, [], [2, 0, 1, 5]],
+  ['a zone', { sections: [5, 5, 0, 0], config: { tool: { isSectionsNotZones: false, zones: 2, zoneRanges: [0, 2, 4] } } }, 'section-on', 2, { done: true, was: false, cm: 2 }, ['section.toggleZone|2'], [5, 5, 5, 5]],
+], async (name, how, id, cm, came, sent, now) => { const m = program(how); assert.deepEqual([await m.act(id, { cm }), m.sent, m.sections], [came, sent, now]); }));
+
+test('the rows that are skipped, tram lines, the nearest line, and the line back to its place', () => all([
+  ['two rows', { tools: {} }, 'skip', 2, 2, ({ tools }) => tools.skipRows === 2], ['round again', { tools: { skipRows: 8 } }, 'skip', 1, 3, ({ tools }) => tools.skipRows === 1], ['none', { tools: { skipRows: 7 } }, 'skip-off', null, 3, ({ tools }) => tools.skipRows === 0],
+  ['none, from every other', { tools: { skipRows: 2, skipMode: 1 }, chosen: 2 }, 'skip-off', null, 10, ({ tools }) => !tools.skipRows && !tools.skipMode], ['none, from what is worked', { tools: { skipRows: 1, skipMode: 2 } }, 'skip-off', null, 1, ({ tools }) => !tools.skipRows && !tools.skipMode],
+  ['tram lines', { tools: {} }, 'tram-on', null, 1, ({ tools }) => tools.tramMode === 1], ['gone', { tools: { tramMode: 1 } }, 'tram-off', null, 3, ({ tools }) => tools.tramMode === 0], ['gone, only lines', { tools: { tramMode: 2 }, lines: true }, 'tram-off', null, 1, ({ tools }) => tools.tramMode === 0],
+  ['the nearest', { tools: {} }, 'pick-on', null, 1, ({ tools }) => tools.autoTrack], ['and not', { tools: { autoTrack: true } }, 'pick-off', null, 1, ({ tools }) => !tools.autoTrack], ['back', { op: { nudgeOffset: 0.35 } }, 'line-zero', null, 1, ({ op }) => op.nudgeOffset === 0],
+], async (name, how, id, cm, touches, so) => {
+  const m = program(how), r = await m.act(id, { cm });
+  assert.deepEqual(r, { done: true, was: false, ...(cm ? { cm } : {}) }); assert.equal(m.sent.length, touches); assert.ok(so(m));
+  assert.equal((await m.act(id, { cm })).was, true); assert.equal(m.sent.length, touches);
+}));
+test('a number that makes no sense skips nothing', async () => { const m = program(); for (const cm of [null, 0, 10, 2.5]) assert.equal((await m.act('skip', { cm })).done, false); assert.deepEqual(m.sent, []); });
+
+test('the map comes nearer and tilts on this screen, without control or a link; a page that can not do it does nothing', async () => {
+  const m = program({ view: { scale: 4, tilt: 0 }, mine: false, link: false });
+  assert.deepEqual(await m.act('zoom-in'), { done: true, was: false }); assert.ok(Math.abs(m.view.scale - 6.8) < 1e-9);
+  await m.act('zoom-out'); assert.ok(Math.abs(m.view.scale - 4) < 1e-9);
+  assert.deepEqual(await m.act('flat'), { done: true, was: true }); await m.act('deep'); assert.equal(m.view.tilt, 1.1); assert.deepEqual(await m.act('deep'), { done: true, was: true });
+  m.view.scale = 199.9; assert.deepEqual(await m.act('zoom-in'), { done: true, was: true }); assert.deepEqual(m.sent, []);
+  assert.deepEqual(await program().act('zoom-in'), { done: false, why: 'failed' });
+});
 
 test('what is so already is not switched over', () => all([
   ['steer-on', { op: { autoSteer: true } }], ['steer-off', {}], ['sections-on', { op: { sectionAuto: true } }], ['sections-off', {}], ['turns-off', {}], ['contour-off', {}], ['headland-off', {}], ['day', {}], ['line-here', {}],
@@ -256,7 +291,7 @@ test('on, but the module does not steer: told', async () => {
 
 test('how things are now, for the tiles', () => {
   const m = program({ op: { autoSteer: true, moduleNotSteering: true, sectionManual: true, nudgeOffset: -0.05 } });
-  assert.deepEqual(m.now(), { steer: true, sections: true, turns: false, contour: false, headland: false, sim: false, able: true, idle: true, day: true, name: 'AB 1', off: -5, step: 20, mine: true, simSpeed: 0 });
+  assert.deepEqual(m.now(), { steer: true, sections: true, turns: false, contour: false, headland: false, pick: false, sim: false, able: true, idle: true, day: true, name: 'AB 1', off: -5, step: 20, mine: true, simSpeed: 0 });
   m.link = false;
   assert.equal(m.now(), null);
 });

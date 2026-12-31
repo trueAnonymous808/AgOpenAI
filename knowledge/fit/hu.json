@@ -20,7 +20,7 @@
   "box-dry": "Ne érje víz, és férj hozzá a csatlakozóihoz.",
   "box-zero": "Utána állj vízszintes helyre, és nullázd a dőlést.",
   "in-teensy": "Teensy 4.1: a kis számítógép. Ez olvassa az érzékelőket, és ez mozgatja a kormányt.",
-  "in-cytron": "Cytron MD13S: ez ad áramot a kormánymotornak vagy a szelepnek, tartósan 13 ampert.",
+  "in-cytron": "Cytron MD13S: ez ad áramot a kormánymotornak vagy a szelepnek, tartósan 13 ampert. Danfoss szelephez nem kell.",
   "in-tilt": "BNO085: a dőlésérzékelő. Érzi, hogyan dől és fordul a traktor.",
   "in-gps": "A GPS-vevő a foglalatában, például F9P vagy UM982.",
   "in-ads": "ADS1115: a szögszenzort olvassa, nagyon finoman.",
@@ -38,22 +38,22 @@
   "two-two": "Kettővel állva is tudja, és nagyon lassú menetnél is segít.",
   "two-apart": "Kettő közé legalább 150 cm kell, keresztben a tetőn, és olyan vevő, ami kettőt tud, például UM982, vagy két vevő. A jobb oldali adja a helyzetet.",
   "drive-ready": "Gyárilag előkészítve: a doboz sokszor CAN-en át tudja kormányozni, vagy azzal a szeleppel, ami már benne van. Ilyenkor nem kell motor.",
-  "drive-keya": "Keya motor: a kormánykerék helyére kerül, és CAN-en kapja a parancsot, a 16-os és a 17-es lábról. Áramot egyenesen az akkumulátorról kap, saját kapcsolón át, soha nem a dobozon keresztül.",
+  "drive-keya": "Keya motor: a kormánykerék helyére kerül, és CAN-en kapja a parancsot, a 16-os és a 17-es lábról. Áramot egyenesen az akkumulátorról kap, saját biztosítékon és kapcsolón át, soha nem a dobozon keresztül. A dobozba a Keyához készült program kell.",
   "drive-motor": "Más villanymotor, ami a kormányt forgatja: ezt a doboz hajtja, az 5-ös és a 6-os lábról. Kikapcsolva nem fékezheti a kormányt, ezért kuplung vagy relé kell hozzá.",
   "drive-valve": "Hidraulikus szelep: a kormányon nincs semmi, viszont illenie kell a traktor kormányzásához.",
   "valve-four": "Négy: nyitott közepű rendszer. A szelep a szivattyú és a kormány vezetékei közé kerül.",
   "valve-five": "Öt: load sensing. Ehhez külön erre való szelep kell.",
   "valve-lock": "A szelephez zár kell, hogy kikapcsolva ne kormányozhasson: relén át, a 7-es lábról. Csak a Danfoss szelep megy relé nélkül a 7-es lábra.",
-  "valve-pressure": "Mielőtt tömlőt bontasz, engedd le a nyomást: álló motornál is benne marad. Szivárgást soha ne kézzel keress, az olaj átmegy a bőrön.",
+  "valve-pressure": "Mielőtt tömlőt bontasz, állítsd le a motort, és engedd le a nyomást: álló motornál is benne marad. Szivárgást soha ne kézzel keress, az olaj átmegy a bőrön.",
   "valve-who": "Én ezt olyanra bíznám, aki naponta dolgozik hidraulikával.",
   "power-pins": "A plusz a 22-es lábra, a mínusz a 23-asra.",
   "power-volts": "A 22-es láb 12 voltra való. Sehol nem találtam, hogy 24 volt is mehetne rá.",
-  "power-motor": "A 24 voltos motor külön tápot kap a 18-as lábon, legfeljebb 10 amperes biztosítékkal, és csak akkor, ha a panel elő van készítve rá.",
+  "power-motor": "All-in-One 4: a motor külön tápot kap a 18-as lábon, 12 vagy 24 voltot, amennyi kell neki, legfeljebb 10 amperes biztosítékon át. Előbb nézd meg a paneledet: a 4.1-esen el kell vágni egy vezetősávot, mielőtt 24 voltot kap, a kicsin (Micro) be kell forrasztani egy vezetéket.",
   "power-wires": "Vezeték: 0,5 mm² az érzékelőknek és a kapcsolóknak, 1 mm² a tápnak és a motornak.",
   "power-fuse": "Hogy mekkora legyen a fő biztosíték, azt egyetlen rajzon sem találtam. Kérdezd meg attól, aki a dobozodat készítette.",
   "power-usb": "Soha ne legyen egyszerre USB-kábel a Teensyben és 12 volt a dobozon. Tönkremehet az elektronika.",
   "grab-motor": "Motornál: a doboz az áramból érzi, mennyire erőlködik a motor, vagy egy érzékelő a kormányoszlopon veszi észre, hogy tekered.",
-  "grab-valve": "Szelepnél: nyomásérzékelő a kormány vezetékében, vagy érzékelő a kormányoszlopon, a 10-es lábon.",
+  "grab-valve": "Szelepnél: nyomásérzékelő a szelepnél, abban a vezetékben, amelyik a kormányegységet táplálja, vagy érzékelő a kormányoszlopon, a 10-es lábon. Load sensing rendszernél a szelep gyártóját kérdezd meg, hova való.",
   "grab-switch": "Ezen kívül kell egy kapcsoló a kormányzáshoz, és egy, ami azonnal elveszi az áramot.",
   "grab-try": "Próbáld ki állva, aztán lassan. És mindig újra, ha változtattál valamin.",
   "switch-steer": "Kormányzás: 8-as láb. Kapcsoló vagy nyomógomb is jó, a programban megmondod, melyik.",
@@ -61,7 +61,7 @@
   "test-box": "Doboz be, motor még ki: a hálózat lámpája zöld lesz, és a program látja a kormánymodult.",
   "test-angle": "Tekerd kézzel a kormányt: a szög simán változzon, balra mínusz, jobbra plusz, egyenesen nulla közelében.",
   "test-sizes": "Írd be az antenna és a traktor méreteit, várd meg az RTK-t, és vízszintes helyen nullázd a dőlést.",
-  "test-motor": "Motor be, legyen hely körülötted, és a kezed a kapcsolón. Ha rossz irányba forog, fordítsd meg a beállításoknál.",
+  "test-motor": "Motor be, legyen hely körülötted, senki ne álljon a kerekeknél vagy a csuklónál, és a kezed legyen a kapcsolón. Ha rossz irányba forog, fordítsd meg a beállításoknál.",
   "test-grab": "Fogd meg a kormányt: el kell engednie. Nyomd meg a kapcsolót: ugyanúgy. Ha nem teszi, ne indulj el.",
   "test-drive": "Aztán jöhet az első vonal, lassan, egy nagy üres táblán. A program kormányzás-varázslója végigvezet mindezen.",
   "steers-chain": "Ezért egy kis hiba is mindenhol meglátszik: a laza szenzor, a rossz antennamagasság és a lötyögő kormány mind kígyózásnak látszik.",
@@ -70,7 +70,15 @@
   "rtk-near": "Minél közelebb az állomás, annál jobb.",
   "rtk-fix": "Csak „RTK Fix” mellett ilyen pontos. „Float” mellett 20-30 cm-t is tévedhet.",
   "tilt-turn": "A fordulást is azonnal érzi, hamarabb, mint ahogy a műholdakból látszana.",
-  "tilt-zero": "Ezért jó helyen kell lennie a nullájának, és a doboz nem mozoghat."
+  "tilt-zero": "Ezért jó helyen kell lennie a nullájának, és a doboz nem mozoghat.",
+  "drive-keya-2": "All-in-One 2: némelyik ilyen panelen táp van a 16-os lábon. Nézd meg a tiédet, mielőtt a CAN-t rákötöd.",
+  "valve-some": "Van olyan traktor, amelyikhez különleges szelep kell, akárhány tömlő van rajta: például némelyik Fendt, a John Deere 4000-es sorozata és a Case Quadtrac. Vásárlás előtt kérdezz rá.",
+  "power-off": "Mielőtt a vezetékekhez nyúlsz, vedd le a mínusz sarut az akkumulátorról.",
+  "power-motor-2": "All-in-One 2: a motor tápját soha ne a 18-as lábra kösd, ott az CAN. A 24 voltnak saját csatlakozója van a panelen, és egy átkötője. A rendes bemenete csak 3 ampert bír, ezért a 12 voltos motorhoz külön vezetékek kellenek.",
+  "power-motor-else": "Nem minden panelen ugyanaz a bemenet táplálja a motort: nézd meg a tiédnek a rajzát, vagy kérdezd meg, aki építette.",
+  "test-lock": "Kikapcsolt kormányzásnál a 7-es lábon 0 voltnak kell lennie. Ha 12 van rajta, fordítva vannak beállítva a relék („Relék invertálása”): ne indulj el.",
+  "test-free": "Kikapcsolt kormányzásnál, járó motorral a kormánynak kézzel ugyanolyan könnyen kell járnia, mint azelőtt, mindkét irányba.",
+  "test-road": "Csak a táblán: közúton a kormányzás maradjon kikapcsolva."
  },
  "box": {
   "silent": "A kormánymodulról semmit sem hallok. Nézd meg az áramát és a hálózati kábelt.",
@@ -113,6 +121,10 @@
   "more": "Erről bővebben"
  },
  "words": {
+  "pin": ["láb", "pin", "tüske", "érintkező", "kivezetés"],
+  "no": ["nem", "nincs", "nincsen", "sem", "ne"],
+  "no-after": ["nincs", "nincsen", "nélkül"],
+  "pull": ["hajt", "4x4"],
   "axle": [
    "első kerék",
    "első kerekek",
@@ -178,8 +190,6 @@
    "négyes verzió",
    "4 es verzió",
    "v4",
-   "4 1",
-   "4 5",
    "one 4",
    "one négy",
    "all-in-one 4"
@@ -190,11 +200,19 @@
    "kettes verzió",
    "2 es verzió",
    "v2",
-   "2 4",
-   "2 5",
    "one 2",
    "one kettő",
    "all-in-one 2"
+  ],
+  "version": [
+   "verzio"
+  ],
+  "board": [
+   "board",
+   "pcb",
+   "panel",
+   "lap",
+   "nyak"
   ]
  },
  "count": [
@@ -224,7 +242,7 @@
  ],
  "plug": {
   "side": "Szemből nézve, a dobozon lévő aljzatba belenézve",
-  "sure": "Mielőtt bármit rákötsz, keresd meg műszerrel az 1-es lábat: a testhez képest 5 volt van rajta. És nézd meg a számokat magán a csatlakozón.",
+  "sure": "Mielőtt bármit rákötsz: keresd meg a 22-es és a 23-as lábat a csatlakozón lévő számok szerint, és adj erre a kettőre 12 voltot egy kis biztosítékon át. Ekkor a műszernek az 1-es lábon 5 voltot kell mutatnia a testhez képest.",
   "which": "Melyik panel van a dobozban? A lábak nem mindegyiken ugyanazok.",
   "unknown": "Ennek a panelnek a lábait nem ismerem, és egy rossz láb leégetheti az elektronikát. Nézd meg a saját rajzát, vagy kérdezd meg, aki készítette.",
   "pin": "{n}. láb",
@@ -235,7 +253,7 @@
   "motor-left": "Motor vagy szelep, balra",
   "motor-right": "Motor vagy szelep, jobbra",
   "motor-right-2": "Motor vagy szelep, jobbra, vagy a zár, ahogy a panel átkötése áll",
-  "lock": "12 volt, amíg kormányoz: a szelep zárjának, vagy egy relének, ami elengedi a motort",
+  "lock": "12 volt, amíg kormányoz: egy relének, ami nyitja a szelep zárját vagy elengedi a motort. Relé nélkül csak Danfoss szelep mehet ide",
   "steer-switch": "Kormánykapcsoló vagy nyomógomb, a másik vezetéke a testre",
   "work-switch": "Munkakapcsoló, a másik vezetéke a testre",
   "grab": "Nyomásérzékelő vagy forgásérzékelő, ahogy a panel átkötése áll. 5 voltnál több soha ne menjen rá",

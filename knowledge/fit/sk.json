@@ -20,7 +20,7 @@
   "box-dry": "Držte ju v suchu a nechajte miesto na prístup k zástrčkám.",
   "box-zero": "Potom stojte na rovine a vynulujte náklon.",
   "in-teensy": "Teensy 4.1: malý počítač. Číta snímače a ovláda riadenie.",
-  "in-cytron": "Cytron MD13S: dodáva výkon motoru riadenia alebo ventilu, trvalo 13 ampérov.",
+  "in-cytron": "Cytron MD13S: dodáva výkon motoru riadenia alebo ventilu, trvalo 13 ampérov. Ventil Danfoss sa zaobíde bez neho.",
   "in-tilt": "BNO085: snímač náklonu. Cíti, ako sa traktor nakláňa a otáča.",
   "in-gps": "Prijímač GPS vo svojej pätici, napríklad F9P alebo UM982.",
   "in-ads": "ADS1115: veľmi jemne číta snímač uhla kolies.",
@@ -38,22 +38,22 @@
   "two-two": "Dve to vedia aj v stoji a pomáhajú pri veľmi pomalej jazde.",
   "two-apart": "Dve musia byť od seba aspoň 150 cm, naprieč strechou, a chcú prijímač pre dve, napríklad UM982, alebo dva prijímače. Pravá dáva polohu.",
   "drive-ready": "Z výroby pripravený na riadenie: skrinka ho často vie ovládať cez CAN alebo cez ventil, ktorý tam je. Motor potom netreba.",
-  "drive-keya": "Motor Keya: nahradí volant a povely dostáva cez CAN, piny 16 a 17. Prúd berie priamo z batérie cez vlastný vypínač, nikdy nie cez skrinku.",
+  "drive-keya": "Motor Keya: nahradí volant a povely dostáva cez CAN, piny 16 a 17. Prúd berie priamo z batérie cez vlastnú poistku a vypínač, nikdy nie cez skrinku. Skrinka potrebuje firmvér urobený pre Keya.",
   "drive-motor": "Iný elektromotor, ktorý točí volantom: skrinka ho ovláda cez piny 5 a 6. Vypnutý nesmie brzdiť volant, preto potrebuje spojku alebo relé.",
   "drive-valve": "Hydraulický ventil: na volante nič, ale musí sa hodiť k riadeniu traktora.",
   "valve-four": "Štyri: open center. Ventil ide medzi čerpadlo a vedenia riadenia.",
   "valve-five": "Päť: load sensing. Na to treba ventil na to určený.",
   "valve-lock": "Ventil potrebuje zámok, aby nemohol riadiť, keď je vypnutý: cez relé na pine 7. Len ventil Danfoss ide na pin 7 bez relé.",
-  "valve-pressure": "Pred otvorením hadice vypustite tlak: zostáva tam aj pri vypnutom motore. Únik nikdy nehľadajte rukou, olej prejde kožou.",
+  "valve-pressure": "Skôr než otvoríte hadicu, zastavte motor a vypustite tlak: zostáva tam aj pri vypnutom motore. Únik nikdy nehľadajte rukou, olej prejde kožou.",
   "valve-who": "Nechal by som to urobiť niekoho, kto s hydraulikou pracuje každý deň.",
   "power-pins": "Plus na pin 22, mínus na pin 23.",
   "power-volts": "Pin 22 je na 12 voltov. Nenašiel som nič, čo by tam dovoľovalo 24.",
-  "power-motor": "24-voltový motor dostane vlastné napájanie na pin 18, s poistkou najviac 10 ampérov, a len keď je na to doska pripravená.",
+  "power-motor": "All-in-One 4: motor dostane vlastné napájanie na pin 18, 12 alebo 24 voltov, ako potrebuje, cez poistku najviac 10 ampérov. Najprv si pozrite svoju dosku: na verzii 4.1 treba prerezať spoj, skôr než tam pôjde 24 voltov, na malej doske (Micro) treba prispájkovať vodič.",
   "power-wires": "Vodiče: 0,5 mm² na snímače a spínače, 1 mm² na napájanie a motor.",
   "power-fuse": "Akú veľkú hlavnú poistku treba, som v žiadnom výkrese nenašiel. Opýtajte sa toho, kto vám skrinku postavil.",
   "power-usb": "Nikdy nemajte naraz USB kábel v Teensy a 12 voltov na skrinke. Môže to zničiť elektroniku.",
   "grab-motor": "Motor: skrinka podľa prúdu cíti, ako ťažko motor robí, alebo snímač na stĺpiku riadenia zbadá, že točíte.",
-  "grab-valve": "Ventil: tlakový snímač vo vedení riadenia alebo snímač na stĺpiku riadenia, na pine 10.",
+  "grab-valve": "Ventil: tlakový snímač pri ventile, vo vedení, ktoré napája orbitrol, alebo snímač na stĺpiku riadenia, na pine 10. Pri load sensing sa opýtajte výrobcu ventilu, kam patrí.",
   "grab-switch": "Okrem toho treba spínač riadenia a taký, ktorý hneď odpojí prúd.",
   "grab-try": "Vyskúšajte v stoji, potom pomaly. A znova vždy, keď niečo zmeníte.",
   "switch-steer": "Riadenie: pin 8. Spínač alebo tlačidlo, a programu poviete, čo to je.",
@@ -61,7 +61,7 @@
   "test-box": "Skrinka zapnutá, motor ešte vypnutý: svetlo siete zozelenie a program vidí modul riadenia.",
   "test-angle": "Točte volantom rukou: uhol sa hýbe plynule, vľavo je mínus, vpravo plus a rovno je takmer nula.",
   "test-sizes": "Zadajte rozmery antény a traktora, počkajte na RTK a na rovine vynulujte náklon.",
-  "test-motor": "Motor zapnutý, okolo seba miesto a ruku na vypínači. Ak sa točí opačne, otočte ho v nastaveniach.",
+  "test-motor": "Motor zapnite, len keď máte okolo seba miesto, nikto nie je pri kolesách ani pri kĺbe a máte ruku na vypínači. Ak sa točí opačne, otočte ho v nastaveniach.",
   "test-grab": "Chyťte volant: musí pustiť. Použite spínač: to isté. Ak nie, nejazdite.",
   "test-drive": "Potom prvá línia, pomaly, na veľkom voľnom poli. Sprievodca riadením v programe vás tým všetkým prevedie.",
   "steers-chain": "Preto sa jedna malá chyba ukáže všade: voľný snímač, zlá výška antény či vôľa v riadení vyzerajú všetko ako vlnenie.",
@@ -70,7 +70,15 @@
   "rtk-near": "Čím bližšia stanica, tým lepšie.",
   "rtk-fix": "Taká presnosť je len s „RTK Fix“. Pri „Float“ sa môže mýliť o nejakých 20 či 30 cm.",
   "tilt-turn": "Hneď cíti aj každé zatočenie, skôr než ho ukážu satelity.",
-  "tilt-zero": "Preto musí mať správnu nulu a skrinka sa nesmie hýbať."
+  "tilt-zero": "Preto musí mať správnu nulu a skrinka sa nesmie hýbať.",
+  "drive-keya-2": "All-in-One 2: niektoré z týchto dosiek majú na pine 16 napájanie. Pozrite si tú svoju, skôr než tam pripojíte CAN.",
+  "valve-some": "Niektoré traktory potrebujú špeciálny ventil, nech majú hadíc koľkokoľvek, napríklad niektoré Fendty, John Deere radu 4000 a Case Quadtrac. Opýtajte sa pred kúpou.",
+  "power-off": "Skôr než začnete robiť na vodičoch, odpojte z batérie mínusový kábel.",
+  "power-motor-2": "All-in-One 2: napájanie motora nikdy nedávajte na pin 18, tam je CAN. Na 24 voltov má doska vlastnú svorku a prepojku. Jej normálny vstup znesie len 3 ampéry, takže motor na 12 voltov potrebuje vodiče navyše.",
+  "power-motor-else": "Nie na všetkých doskách napája motor ten istý vstup: pozrite si výkres tej svojej, alebo sa opýtajte, kto ju postavil.",
+  "test-lock": "Pri vypnutom riadení musí byť na pine 7 0 voltov. Ak je tam 12 voltov, relé sú nastavené opačne („Invertovať relé“): nejazdite.",
+  "test-free": "Pri vypnutom riadení a bežiacom motore sa musí volant dať točiť rukou rovnako ľahko ako predtým, na obe strany.",
+  "test-road": "Len na poli: na verejnej ceste zostáva riadenie vypnuté."
  },
  "box": {
   "silent": "Z modulu riadenia nič nepočujem. Pozrite mu napájanie a sieťový kábel.",
@@ -113,6 +121,10 @@
   "more": "Viac o tom"
  },
  "words": {
+  "pin": ["pin", "vývod", "kontakt", "kolík"],
+  "no": ["nie", "nemám", "nemá", "bez", "žiadny", "žiadna", "žiadne"],
+  "no-after": [],
+  "pull": ["pohon", "pohán", "náhon", "4x4"],
   "axle": [
    "predné koles",
    "predné kolies",
@@ -183,8 +195,6 @@
    "verziu 4",
    "verzia štyri",
    "v4",
-   "4.1",
-   "4.5",
    "all-in-one 4"
   ],
   "v2": [
@@ -192,9 +202,15 @@
    "verziu 2",
    "verzia dva",
    "v2",
-   "2.4",
-   "2.5",
    "all-in-one 2"
+  ],
+  "version": [
+   "verz"
+  ],
+  "board": [
+   "board",
+   "pcb",
+   "dosk"
   ]
  },
  "count": [
@@ -224,7 +240,7 @@
  ],
  "plug": {
   "side": "Pohľad spredu, do zásuvky na skrinke",
-  "sure": "Skôr než niečo zapojíte, nájdite meradlom pin 1: má 5 voltov proti kostre. A hľadajte čísla na samotnej zástrčke.",
+  "sure": "Skôr než niečo zapojíte: nájdite piny 22 a 23 podľa čísel na samotnej zástrčke a na tieto dva pustite 12 voltov cez malú poistku. Potom musí meradlo ukázať 5 voltov na pine 1 proti kostre.",
   "which": "Aká doska je v skrinke? Piny nie sú na všetkých rovnaké.",
   "unknown": "Piny tejto dosky nepoznám a zlý pin môže spáliť elektroniku. Pozrite jej vlastný výkres alebo sa opýtajte, kto ju postavil.",
   "pin": "Pin {n}",
@@ -235,7 +251,7 @@
   "motor-left": "Motor alebo ventil, vľavo",
   "motor-right": "Motor alebo ventil, vpravo",
   "motor-right-2": "Motor alebo ventil vpravo, alebo zámok, podľa nastavenej prepojky na doske",
-  "lock": "12 voltov, kým riadi: pre zámok ventilu alebo relé, ktoré uvoľní motor",
+  "lock": "12 voltov, kým riadi: pre relé, ktoré otvorí zámok ventilu alebo uvoľní motor. Bez relé sem smie len ventil Danfoss",
   "steer-switch": "Spínač alebo tlačidlo riadenia, druhý vodič na kostru",
   "work-switch": "Pracovný spínač, druhý vodič na kostru",
   "grab": "Tlakový alebo otáčkový snímač, podľa prepojky na doske. Nikdy viac ako 5 voltov",

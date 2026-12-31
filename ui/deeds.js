@@ -10,20 +10,22 @@
      sim: () => ({on, speed, ten}),   // the simulator, the speed that is set there in km/h, and whether it goes ten times as fast; without it nothing is done with the simulator
      linked: () => true,           // the program is there
      mine: () => true,             // this screen has the control
+     view: { get: () => ({ scale, tilt, steep }), set: ({ scale, tilt }) => {} },   // the map on this screen: pixels to a metre, how far it is tilted, and how far it can be; without it the view stays as it is
      said: () => ({text, at}),     // the last thing that the program told its driver, in the driver's language, and when (performance.now())
    });
    await deeds.act('steer-on', { cm, until })   // until: Date.now() after which it is not wanted any more
       -> { done: true, was: false }             // was: it was so already, nothing was sent
        | { done: false, why: 'control' | 'link' | 'late' | 'failed', said: 'AutoSteer not available - no active track' }
       with, where it is so: name (the line that is chosen now), cm (how far the line was shifted), stopped: true (the steering went off because of it),
-      idle: true (AutoSteer is on, but the steering module says that it does not steer)
+      idle: true (AutoSteer is on, but the steering module says that it does not steer), few: 4 (there is no such section, only so many)
    deeds.now()   -> how each thing is, for the tiles; null without the program
 
+   cm is how far a line is shifted, in cm. For one section it is which one, for the rows that are skipped in a turn how many.
    docs/PLAN-DEEDS.md says why it is as it is. */
 const AgronikaDeeds = (() => {
-  const WAIT = 2000, PLANS = 4000, LOOK = 50, SETTLE = 300, HEARD = 1000, HOLDS = 600, MOST = 200, STEPS = 40, KMH = 8;       // ms until the program has to have told it back; a turn is looked for first; between two looks; until what was sent has had its effect; after the program's words, then they were its no; so long the steering has to have stayed on; cm; so many touches of a button at most
+  const WAIT = 2000, PLANS = 4000, LOOK = 50, SETTLE = 300, HEARD = 1000, HOLDS = 600, MOST = 200, STEPS = 40, KMH = 8, ZOOM = 1.7, NEAREST = 200, FARTHEST = 0.2;       // ms until the program has to have told it back; a turn is looked for first; between two looks; until what was sent has had its effect; after the program's words, then they were its no; so long the steering has to have stayed on; cm; so many touches of a button at most
 
-  function make({ send, tick, config, flags = () => null, sim = null, linked, mine, said = () => null }) {
+  function make({ send, tick, config, flags = () => null, sim = null, linked, mine, view = null, said = () => null }) {
     const op = () => tick()?.op || {}, tools = () => tick()?.tools || {};
     // How it is, what makes it so, for each thing that is on or off.
     const SWITCH = {
@@ -32,6 +34,7 @@ const AgronikaDeeds = (() => {
       turns: { is: () => !!op().youturn, on: ['youturn.toggle'], off: () => ['youturn.toggle'] },
       contour: { is: () => !!op().contour, on: ['contour.toggle'], off: () => ['contour.toggle'] },
       headland: { is: () => !!tools().headlandOn, on: ['headland.toggle'], off: () => ['headland.toggle'] },
+      pick: { is: () => !!tools().autoTrack, on: ['track.autoTrack'], off: () => ['track.autoTrack'] },
       ...(sim ? { sim: { is: () => !!sim()?.on, on: ['sim.toggleEnable'], off: () => ['sim.toggleEnable'] } } : {}),
     };
     const goes = () => (sim?.()?.speed || 0) * (sim?.()?.ten ? 10 : 1);
@@ -54,7 +57,21 @@ const AgronikaDeeds = (() => {
       const turned = last.off && Math.abs(Math.abs(off()) - Math.abs(last.off)) < 0.001 ? off() * last.off < 0 : Math.cos(heading() - last.heading) < 0;
       return 'line-' + ((last.side === 'left') === turned ? 'left' : 'right');
     }
-    // What a deed is: {is: it is so already, commands, so: the program tells that it is done, more: what else is to be told}
+    // How the map lies on this screen. Nothing is sent for that, and it needs no control.
+    function sight(id) {
+      const v = view?.get(), zoom = { 'zoom-in': ZOOM, 'zoom-out': 1 / ZOOM }[id];
+      if (!v || !zoom && id !== 'flat' && id !== 'deep') return null;
+      const to = zoom ? { ...v, scale: Math.min(NEAREST, Math.max(FARTHEST, v.scale * zoom)) } : { ...v, tilt: id === 'deep' ? v.steep : 0 };
+      return { is: Math.abs(to.scale / v.scale - 1) < 0.01 && Math.abs(to.tilt - v.tilt) < 0.01, to };
+    }
+    // One section, or one zone where the program has its sections in zones. A touch makes automatic of off, on of automatic, and off of on.
+    function section(n) {
+      const t = config()?.tool || {}, zones = t.isSectionsNotZones === false && t.zoneRanges ? t.zones : 0;
+      return { many: zones || tick()?.sections?.length || 0, how: () => tick()?.sections?.[zones ? t.zoneRanges[n] - 1 : n - 1], command: zones ? `section.toggleZone|${n}` : `section.toggle|${n - 1}` };
+    }
+    const rows = () => tools().skipRows || 0, skips = () => tools().skipMode || 0, tram = () => tools().tramMode || 0;
+    const skip = n => Array((n - rows() + 10) % 10).fill('youturn.skipCycle');            // 0 to 9, and round again
+    // What a deed is: {is: it is so already, commands, so: the program tells that it is done, more: what else is to be told; first, then: so far, and what is to be sent now}
     function plan(id, cm) {
       const [what, how] = id.split(/-(?=[a-z]+$)/), s = Object.hasOwn(SWITCH, what) && SWITCH[what];
       // On, but the module does not steer: that is not what was asked for, and is told.
@@ -73,6 +90,17 @@ const AgronikaDeeds = (() => {
       }
       if (id === 'line-here') { const was = off(), xte = tick()?.crossTrackError; return { is: !!name() && !op().executing && Math.abs(xte) < 0.005, commands: ['track.snapPivot'], so: () => Math.abs(off() - was) > 0.0005 }; }
       if (id === 'line-next' || id === 'line-before') { const was = name(); return { is: false, commands: [how === 'next' ? 'track.cycle' : 'track.cycleBack'], so: () => name() && name() !== was, name: true }; }
+      if (id === 'line-zero') return { is: !!name() && Math.abs(off()) < 0.0005, commands: ['track.resetNudge'], so: () => Math.abs(off()) < 0.0005 };
+      if (what === 'section') {
+        const s = section(cm), on = () => s.how() !== 0;
+        if (!Number.isInteger(cm) || cm < 1 || cm > s.many) return { few: s.many };
+        return { is: on() === (how === 'on'), commands: Array(how === 'off' && s.how() !== 1 ? 2 : 1).fill(s.command), so: () => on() === (how === 'on'), more: { cm } };
+      }
+      if (id === 'skip') return Number.isInteger(cm) && cm > 0 && cm < 10 ? { is: rows() === cm, commands: skip(cm), so: () => rows() === cm, more: { cm } } : null;
+      // The mode that skips every other row, or what is worked already, ends first: with it the program skips one at least.
+      if (id === 'skip-off') { let mode = skips(); return { is: !mode && !rows(), commands: mode ? Array(3 - mode).fill('youturn.skipToggle') : skip(0), so: () => !skips() && !rows(), first: () => mode && !skips(), then: () => { mode = 0; return skip(0); } }; }
+      // All, only the lines, only the outer ones, off; or on and off, where there are only lines: so one touch, and a look.
+      if (what === 'tram') { let was = tram(); return { is: (was > 0) === (how === 'on'), commands: ['tram.cycle'], so: () => (tram() > 0) === (how === 'on'), first: () => tram() !== was, then: () => { was = tram(); return ['tram.cycle']; } }; }
       if (id === 'flag') { const was = flags(); return { is: false, commands: ['flag.placeHere'], so: () => was === null || flags() > was }; }
       return null;
     }
@@ -104,7 +132,8 @@ const AgronikaDeeds = (() => {
     const refused = (since, more) => { const s = said(); return { done: false, why: linked() ? 'failed' : 'link', ...(s && s.at >= since && s.text ? { said: String(s.text).slice(0, 300) } : {}), ...more }; };
     async function act(id, { cm = null, until = Date.now() + WAIT } = {}) {
       const no = (why, more) => ({ done: false, why, ...more });
-      const asked = performance.now();
+      const asked = performance.now(), sees = sight(id);
+      if (sees) { if (!sees.is) view.set(sees.to); return { done: true, was: sees.is }; }
       if (id === 'steer-off') { offAt = asked; return leaving ||= leave(until).finally(() => { leaving = null; }); }
       if (!linked() || !tick()) {
         if (!await reach(until)) return no('link');
@@ -117,6 +146,7 @@ const AgronikaDeeds = (() => {
       // In contour mode the line is not followed, and the program has no button for it then. Shifted all the same, it would lie wrong without a word when contour is off again.
       if (/^line-/.test(id) && op().contour) return no('failed', { contour: true });
       const p = typeof id === 'string' ? plan(id, cm) : null;
+      if (p && 'few' in p) return no('failed', p.few ? { few: p.few } : {});
       if (!p || busy || leaving || p.busy) return no('failed');
       const steered = !!op().autoSteer, since = performance.now();
       const end = more => ({ ...more, ...(p.more || {}), ...(p.name ? { name: name() } : {}), ...(back ? { id } : {}), ...(p.half && op().moduleNotSteering ? { idle: true } : {}), ...(steered && !op().autoSteer ? { stopped: true } : {}) });
@@ -130,6 +160,7 @@ const AgronikaDeeds = (() => {
           await look();
           if (id === 'steer-on' && left >= since) return end({ done: true, was: false });     // it was on, and the driver has switched it off since
           if (!p.so()) {
+            if (p.first?.()) p.then().forEach(send);
             // The program said something, and a second later it is still not so: that was its no. The steering has its whole time, so that it is never on after "it did not work".
             const s = said();
             if (id !== 'steer-on' && s?.text && s.at >= since && performance.now() - s.at > HEARD) break;
@@ -150,7 +181,7 @@ const AgronikaDeeds = (() => {
     function now() {
       if (!linked() || !tick()) return null;
       return { ...Object.fromEntries(Object.entries(SWITCH).map(([n, s]) => [n, (s.any || s.is)()])), able: !!op().autoSteerAvail, idle: !!(op().autoSteer && op().moduleNotSteering), day: day(), name: name(),
-        off: Math.round(100 * off()), step: config()?.autosteer?.nudgeDistance ?? null, mine: !!mine(), ...(sim ? { simSpeed: goes() } : {}) };
+        off: Math.round(100 * off()), step: config()?.autosteer?.nudgeDistance ?? null, mine: !!mine(), ...(sim ? { simSpeed: goes() } : {}), ...(view ? { view: true } : {}) };
     }
     return { act, now };
   }

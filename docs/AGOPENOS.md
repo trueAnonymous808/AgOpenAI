@@ -281,6 +281,7 @@ const deeds = AgronikaDeeds.make({
   send: c => transport.send(c), tick: () => tick, config: () => config, flags: () => scene?.flags?.length ?? null,
   linked: () => connState === 'connected', mine: () => iHoldControl, said: () => heard,       // heard = { text: words(msg), at: performance.now() }
   sim: () => statusBar && { on: !!statusBar.simEnabled, speed: statusBar.simSpeedKph || 0, ten: !!statusBar.sim10x },
+  view: { get: () => ({ scale: pxPerM, tilt: pitch, steep: MAX_PITCH }), set: v => { pxPerM = v.scale; pitch = v.tilt; } },
 });
 let was = '', at = 0;                              // how it is: when it changes, and every two seconds
 setInterval(() => { const now = JSON.stringify(deeds.now()); if (now !== was || Date.now() - at > 2000) { was = now; at = Date.now(); parent.postMessage({ now: JSON.parse(now) }, SYSTEM); } }, 200);
@@ -301,7 +302,10 @@ now: () => seenAt > Date.now() - 5000 ? seen : null,          // the last "now";
 - A deed takes up to two seconds, a turn at the headland up to four, because it is told only when the program itself says that it is so.
 - `transport`, `tick`, `config`, `scene`, `connState` and `iHoldControl` belong to the program's page: `publish-app.sh` should check that they are still there, and that these commands are:
   `autosteer.toggle`, `section.master`, `section.manual`, `youturn.toggle`, `youturn.manualLeft`, `youturn.manualRight`, `track.nudgeLeft`, `track.nudgeRight`, `track.fineNudgeLeft`, `track.fineNudgeRight`, `track.snapPivot`,
-  `track.cycle`, `track.cycleBack`, `contour.toggle`, `headland.toggle`, `flag.placeHere`, `display.toggleTheme`, `sim.toggleEnable`, `sim.speedUp`, `sim.stop`.
+  `track.cycle`, `track.cycleBack`, `contour.toggle`, `headland.toggle`, `flag.placeHere`, `display.toggleTheme`, `sim.toggleEnable`, `sim.speedUp`, `sim.stop`, `section.toggle`, `section.toggleZone`, `youturn.skipCycle`,
+  `youturn.skipToggle`, `track.autoTrack`, `track.resetNudge`, `tram.cycle`.
+- `view` is new, too, and `pxPerM`, `pitch` and `MAX_PITCH` belong to the page. With it the map comes nearer, goes farther away and tilts at a word; `now()` then has `view: true`, to be passed on as it is. Without it these four are not
+  offered. `cm` is for one section which one it is, and for `skip` how many rows; the answer may have `few`, how many sections there are.
 - `sim` is new (31 December), and so is `statusBar` among what belongs to the page. With it the driver can switch the simulator on and off by a word, and while it is on make its tractor drive off and stop. `now()` then has
   `sim` and `simSpeed`: pass them on as they are. Without this line everything is as before, and these four are not offered.
 - Pass on what `act` was given and what it answers as they are. There is one more order, `line-back` (the last shift undone), and the answer may have `id`, `contour`, `idle`, `stopped`, `name`, `cm` and `said` beside `done`, `was` and `why`.

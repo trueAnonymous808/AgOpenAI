@@ -45,7 +45,11 @@ NUMBERS = {
 # "one" is an article or stands for a thing ("the left one") more often than for a number: it counts only with a unit behind it.
 ONE = {"hu": "egy", "en": "one", "de": "ein|eine|einen|einem", "pl": "jeden|jedna|jedną", "uk": "один|одна|одну"}
 END = {"hu": "(?:[a-z]?[ae]l)?"}            # tizenkettővel, öttel
-HALF = {"hu": r"\s+es\s+fel", "en": r"\s+and\s+a\s+half", "pl": r"\s+i\s+pol", "uk": r"\s+з\s+половиною"}
+# "Two and a half", and in most languages "two hectares and a half", too. Gujarati, Tamil and Urdu put it before the number or into its word.
+HALF = {"hu": r"\s+es\s+fel", "en": r"\s+and\s+(?:a|one|1)\s+half", "pl": r"\s+i\s+pol", "uk": r"\s+з\s+половиною", "de": r"\s+und\s+(?:1|ein(?:en?)?)\s+halb\w*", "bg": r"\s+и\s+половина", "cs": r"\s+a\s+pul", "da": r"\s+og\s+(?:en|et)\s+halv\w*",
+        "es": r"\s+y\s+medi[oa]", "et": r"\s+ja\s+pool", "fi": r"\s+ja\s+puoli", "fr": r"\s+et\s+demie?", "hr": r"\s+i\s+po(?:la?)?", "it": r"\s+e\s+mezz[oa]", "ja": r"\s*半", "lt": r"\s+su\s+puse", "lv": r"\s+(?:ar|un)\s+pus\w*", "nl": r"\s+en\s+een\s+hal(?:f|ve)",
+        "no": r"\s+og\s+(?:en|et)\s+halv\w*", "pt": r"\s+e\s+mei[oa]", "pt-BR": r"\s+e\s+mei[oa]", "ro": r"\s+si\s+jumatate", "ru": r"\s+с\s+половинои", "sk": r"\s+a\s+pol", "sl": r"\s+in\s+pol", "sr": r"\s+i\s+po(?:la?)?", "sv": r"\s+och\s+(?:en|ett)\s+halv\w*",
+        "tr": r"\s+bucuk", "vi": r"\s+ruoi", "zh-Hans": r"\s*个?半"}
 UNIT = {"cm": r"cm\b|centi|zentimet|centym|сантим|см\b", "in": r"inch|\bins?\b|zoll|\bcol(?:l\w*)?\b|huvelyk|\bcal(?:a|e|i|ow)?\b|дюйм"}
 # Lengths that nobody measures a joint in, and numbers beyond ninety-nine: rather nothing than a tenth or ten times of it.
 OTHER = r"\bmm\b|mil+imet|міліметр|\bm\b|\bmet(?:er|re|r)|\bмет|\bf(?:oo|ee)t\b|\bfuss\b|\blab\b|\bstop|hundred|\bszaz|hundert|\bsto\b|\bsetk|\bсто\b|\bсот|percent|prozent|szazalek|procent|відсот|[%°]|degree|\bfok\b|\bgrad\b|stopni|градус"

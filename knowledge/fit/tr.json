@@ -20,7 +20,7 @@
   "box-dry": "Kuru tutun, soketlerine ulaşacak yer bırakın.",
   "box-zero": "Sonra düz zeminde durup eğimi sıfırlayın.",
   "in-teensy": "Teensy 4.1: küçük bilgisayar. Sensörleri okur, direksiyonu yönetir.",
-  "in-cytron": "Cytron MD13S: direksiyon motoruna ya da valfe güç verir, sürekli 13 amper.",
+  "in-cytron": "Cytron MD13S: direksiyon motoruna ya da valfe güç verir, sürekli 13 amper. Danfoss valf onsuz çalışır.",
   "in-tilt": "BNO085: eğim sensörü. Traktörün nasıl yattığını ve döndüğünü hisseder.",
   "in-gps": "Yuvasındaki GPS alıcısı, örneğin F9P ya da UM982.",
   "in-ads": "ADS1115: teker açı sensörünü çok ince okur.",
@@ -38,22 +38,22 @@
   "two-two": "İkisi dururken de bilir, çok yavaş giderken de yardım eder.",
   "two-apart": "İkisi tavanda en az 150 santim ayrı olmalı ve iki antenli bir alıcı, örneğin UM982, ya da iki alıcı ister. Sağdaki konumu verir.",
   "drive-ready": "Fabrikadan direksiyona hazır: kutu çoğu zaman CAN üzerinden ya da mevcut valfle yönetebilir. O zaman motor gerekmez.",
-  "drive-keya": "Keya motor: direksiyon simidinin yerine geçer, komutunu CAN'den alır, 16 ve 17 numaralı pinler. Gücü ayrı şalterle doğrudan aküden gelir, asla kutudan geçmez.",
+  "drive-keya": "Keya motor: direksiyon simidinin yerine geçer, komutunu CAN'den alır, 16 ve 17 numaralı pinler. Gücü kendi sigortası ve kendi şalteriyle doğrudan aküden gelir, asla kutudan geçmez. Kutuya Keya için yapılmış yazılım gerekir.",
   "drive-motor": "Direksiyonu çeviren başka bir elektrik motoru: kutu onu 5 ve 6 numaralı pinlerden sürer. Kapalıyken teker frenlememeli, bu yüzden kavrama ya da röle ister.",
   "drive-valve": "Hidrolik valf: direksiyon simidinde bir şey yok, ama traktörün direksiyon sistemine uymalı.",
   "valve-four": "Dört: açık merkez. Valf pompa ile direksiyon hatları arasına girer.",
   "valve-five": "Beş: yük duyarlı. Ona göre yapılmış valf gerekir.",
   "valve-lock": "Valfte kapalıyken yönlendiremesin diye kilit olmalı: 7 numaralı pindeki röleyle. Yalnız Danfoss valf 7 numaralı pine rölesiz bağlanır.",
-  "valve-pressure": "Hortum açmadan basıncı boşaltın: motor kapalıyken de içeride kalır. Kaçağı asla elle aramayın, yağ derinin içine geçer.",
+  "valve-pressure": "Hortum açmadan önce motoru durdurun ve basıncı boşaltın: motor kapalıyken de içeride kalır. Kaçağı asla elle aramayın, yağ derinin içine geçer.",
   "valve-who": "Bunu her gün hidrolikle uğraşan birine yaptırırdım.",
   "power-pins": "Artı 22 numaralı pine, eksi 23 numaralı pine.",
   "power-volts": "22 numaralı pin 12 volt içindir. Orada 24'e izin veren bir şey bulamadım.",
-  "power-motor": "24 voltluk motor kendi beslemesini 18 numaralı pinden, en fazla 10 amperlik sigortayla alır, ancak kart buna hazırlanmışsa.",
+  "power-motor": "All-in-One 4: motor kendi beslemesini 18 numaralı pinden alır, ihtiyacına göre 12 ya da 24 volt, en fazla 10 amperlik sigortayla. Önce kartınıza bakın: 4.1 sürümünde oraya 24 volt vermeden önce bir bakır yol kesilmeli, küçük kartta (Micro) bir tel lehimlenmeli.",
   "power-wires": "Kablolar: sensör ve şalterler için 0,5, güç ve motor için 1 milimetrekare.",
   "power-fuse": "Ana sigorta kaç olmalı, hiçbir çizimde bulamadım. Kutunuzu yapana sorun.",
   "power-usb": "Teensy'de USB kablosu takılı, kutuda da 12 volt varken asla. Elektroniği öldürebilir.",
   "grab-motor": "Motor: kutu motorun ne kadar zorlandığını akımdan hisseder ya da direksiyon milindeki sensör sizin çevirdiğinizi fark eder.",
-  "grab-valve": "Valf: direksiyon hattında basınç sensörü ya da direksiyon milinde sensör, 10 numaralı pinde.",
+  "grab-valve": "Valf: valfin orada, direksiyon ünitesini besleyen hatta basınç sensörü ya da direksiyon milinde sensör, 10 numaralı pinde. Load sensing varsa, nereye takılacağını valfi yapana sorun.",
   "grab-switch": "Bundan başka direksiyon için bir şalter ve gücü hemen kesen bir şalter gerekir.",
   "grab-try": "Dururken deneyin, sonra yavaşça. Ve bir şey değiştirdiğiniz her seferde yine.",
   "switch-steer": "Direksiyon: 8 numaralı pin. Şalter ya da buton, hangisi olduğunu programa söylersiniz.",
@@ -61,7 +61,7 @@
   "test-box": "Kutu açık, motor henüz kapalı: ağ ışığı yeşil olur, program direksiyon modülünü görür.",
   "test-angle": "Direksiyonu elle çevirin: açı yumuşak değişir, sol eksi, sağ artı, düz ileri sıfıra yakın.",
   "test-sizes": "Anten ve traktör ölçülerini girin, RTK'yı bekleyin ve düz zeminde eğimi sıfırlayın.",
-  "test-motor": "Motor açık, etrafınızda boşluk olsun, eliniz şalterde. Ters dönerse ayarlardan yönünü çevirin.",
+  "test-motor": "Motor açık, etrafınızda boşluk olsun, tekerleklerin ve belden kırma mafsalının yanında kimse olmasın, eliniz şalterde. Ters dönerse ayarlardan yönünü çevirin.",
   "test-grab": "Direksiyonu tutun: bırakmalı. Şalteri kullanın: aynı şey. Bırakmazsa sürmeyin.",
   "test-drive": "Sonra geniş açık bir tarlada yavaşça ilk çizginiz. Programdaki direksiyon sihirbazı sizi bunların hepsinden geçirir.",
   "steers-chain": "O yüzden küçük bir arıza her yerde görünür: gevşek sensör, yanlış anten yüksekliği ya da direksiyon boşluğu, hepsi yalpalama gibi görünür.",
@@ -70,7 +70,15 @@
   "rtk-near": "İstasyon ne kadar yakınsa o kadar iyi.",
   "rtk-fix": "Yalnız RTK Fix ile bu kadar hassastır. Float'ta yaklaşık 20 ya da 30 santim sapabilir.",
   "tilt-turn": "Her dönüşü de anında hisseder, uydulardan önce.",
-  "tilt-zero": "Onun için sıfırı doğru olmalı, kutu da oynamamalı."
+  "tilt-zero": "Onun için sıfırı doğru olmalı, kutu da oynamamalı.",
+  "drive-keya-2": "All-in-One 2: bu kartların bazılarında 16 numaralı pinde gerilim vardır. CAN'i oraya bağlamadan önce kendi kartınıza bakın.",
+  "valve-some": "Bazı traktörlere, hortum sayısı kaç olursa olsun, özel valf gerekir, örneğin bazı Fendt'ler, John Deere 4000 ve Case Quadtrac. Almadan önce sorun.",
+  "power-off": "Kablolarda çalışmaya başlamadan önce akünün eksi kablosunu sökün.",
+  "power-motor-2": "All-in-One 2: motorun beslemesini asla 18 numaralı pine vermeyin, orada CAN var. 24 volt için kartın kendi klemensi ve bir jumper'ı var. Normal girişi yalnızca 3 amper taşır, bu yüzden 12 voltluk motora ek kablo gerekir.",
+  "power-motor-else": "Motoru hangi girişin beslediği her kartta aynı değil: kendi kartınızın çizimine bakın ya da yapana sorun.",
+  "test-lock": "Otomatik direksiyon kapalıyken 7 numaralı pin 0 volt göstermeli. Üzerinde 12 volt varsa röleler ters ayarlanmış demektir (\"Röleleri ters çevir\"): traktörü sürmeyin.",
+  "test-free": "Otomatik direksiyon kapalı ve motor çalışırken direksiyon simidi elle iki yana da eskisi kadar kolay dönmeli.",
+  "test-road": "Yalnızca tarlada: kamuya açık yolda otomatik direksiyon kapalı kalır."
  },
  "box": {
   "silent": "Direksiyon modülünden ses almıyorum. Elektriğine ve ağ kablosuna bakın.",
@@ -113,6 +121,10 @@
   "more": "Daha fazlası"
  },
  "words": {
+  "pin": ["pin", "bacak", "uç"],
+  "no": [],
+  "no-after": ["yok", "değil", "yoktur"],
+  "pull": ["çekiş", "çeker", "tahrik", "4x4"],
   "axle": [
    "ön teker",
    "ön dingil",
@@ -173,10 +185,6 @@
    "versiyon 4",
    "versiyon dört",
    "v4",
-   "4.1",
-   "4.5",
-   "4,1",
-   "4,5",
    "all-in-one 4"
   ],
   "v2": [
@@ -185,11 +193,16 @@
    "versiyon 2",
    "versiyon iki",
    "v2",
-   "2.4",
-   "2.5",
-   "2,4",
-   "2,5",
    "all-in-one 2"
+  ],
+  "version": [
+   "surum",
+   "versiyon"
+  ],
+  "board": [
+   "board",
+   "pcb",
+   "kart"
   ]
  },
  "count": [
@@ -219,7 +232,7 @@
  ],
  "plug": {
   "side": "Önden görünüş, kutudaki sokete bakarken",
-  "sure": "Bir şey bağlamadan ölçü aletiyle 1 numaralı pini bulun: şaseye göre 5 volt vardır. Soketin üstündeki numaralara da bakın.",
+  "sure": "Bir şey bağlamadan önce: soketin üstündeki numaralara bakarak 22 ve 23 numaralı pinleri bulun, küçük bir sigorta üzerinden bu ikisine 12 volt verin. O zaman ölçü aleti 1 numaralı pinde şaseye göre 5 volt göstermeli.",
   "which": "Kutuda hangi kart var? Pinler hepsinde aynı değil.",
   "unknown": "Bu kartın pinlerini bilmiyorum, yanlış pin elektroniği yakabilir. Kendi çizimine bakın ya da yapana sorun.",
   "pin": "Pin {n}",
@@ -230,7 +243,7 @@
   "motor-left": "Motor ya da valf, sol",
   "motor-right": "Motor ya da valf, sağ",
   "motor-right-2": "Motor ya da valf sağ, ya da kilit; karttaki jumper'a göre",
-  "lock": "Yönlendirirken 12 volt: valf kilidi ya da motoru bırakan röle için",
+  "lock": "Yönlendirirken 12 volt: valfin kilidini açan ya da motoru bırakan röle için. Buraya rölesiz yalnızca Danfoss valf bağlanır",
   "steer-switch": "Direksiyon şalteri ya da butonu, öbür teli şaseye",
   "work-switch": "İş şalteri, öbür teli şaseye",
   "grab": "Basınç ya da dönüş sensörü, karttaki jumper'a göre. Asla 5 volttan fazla değil",

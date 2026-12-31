@@ -20,7 +20,7 @@
   "box-dry": "Hoia kuivana ja jäta ruumi pistikuteni ulatumiseks.",
   "box-zero": "Siis seisa tasasel maal ja nulli kalle.",
   "in-teensy": "Teensy 4.1: väike arvuti. Loeb andureid ja juhib rooli.",
-  "in-cytron": "Cytron MD13S: annab roolimootorile või klapile voolu, püsivalt 13 amprit.",
+  "in-cytron": "Cytron MD13S: annab roolimootorile või klapile voolu, püsivalt 13 amprit. Danfossi klapp saab ilma selleta hakkama.",
   "in-tilt": "BNO085: kaldeandur. Tunneb, kuidas traktor kaldub ja pöörab.",
   "in-gps": "GPS-vastuvõtja oma pesas, näiteks F9P või UM982.",
   "in-ads": "ADS1115: loeb rooli nurgaandurit väga peenelt.",
@@ -38,22 +38,22 @@
   "two-two": "Kaks teavad seda ka paigal seistes ja aitavad väga aeglaselt sõites.",
   "two-apart": "Kaks peavad olema vähemalt 150 cm vahega risti üle katuse ja vajavad kahe jaoks vastuvõtjat, näiteks UM982, või kaht vastuvõtjat. Parempoolne annab asukoha.",
   "drive-ready": "Tehases roolimiseks ette valmistatud: sageli saab karp juhtida CAN-i kaudu või olemasoleva klapiga. Siis mootorit pole vaja.",
-  "drive-keya": "Keya mootor: asendab rooliratta ja saab käske CAN-i kaudu, viigud 16 ja 17. Toide tuleb otse akult oma lüliti kaudu, mitte kunagi läbi karbi.",
+  "drive-keya": "Keya mootor: asendab rooliratta ja saab käske CAN-i kaudu, viigud 16 ja 17. Toide tuleb otse akult oma kaitsme ja oma lüliti kaudu, mitte kunagi läbi karbi. Karbil peab olema Keya jaoks tehtud püsivara.",
   "drive-motor": "Muu rooli keerav elektrimootor: karp juhib seda viikude 5 ja 6 kaudu. Väljalülitatult ei tohi rooli pidurdada, seega vajab sidurit või releed.",
   "drive-valve": "Hüdroklapp: roolil pole midagi, aga klapp peab traktori roolisüsteemiga sobima.",
   "valve-four": "Neli: avatud keskosa. Klapp käib pumba ja roolitorude vahele.",
   "valve-five": "Viis: koormustundlik. Selleks on vaja spetsiaalset klappi.",
   "valve-lock": "Klapil peab olema lukk, et väljalülitatult rooli ei keeraks: viigul 7 relee kaudu. Ainult Danfossi klapp läheb viigule 7 ilma releeta.",
-  "valve-pressure": "Lase rõhk välja enne vooliku avamist: see jääb sisse ka seisva mootoriga. Ära otsi leket käega, õli läheb naha sisse.",
+  "valve-pressure": "Seiska mootor ja lase rõhk välja enne vooliku avamist: rõhk jääb sisse ka seisva mootoriga. Ära kunagi otsi leket käega, õli läheb naha sisse.",
   "valve-who": "Laseksin selle teha kellelgi, kes töötab hüdraulikaga iga päev.",
   "power-pins": "Pluss viigule 22, miinus viigule 23.",
   "power-volts": "Viik 22 on 12 voldile. Midagi, mis lubaks sinna 24, ma ei leidnud.",
-  "power-motor": "24-voldine mootor saab oma toite viigult 18, kaitsmega kuni 10 amprit, ja ainult siis, kui plaat on selleks ette valmistatud.",
+  "power-motor": "All-in-One 4: mootor saab oma toite viigult 18, 12 või 24 volti, nagu tal vaja, kaitsme kaudu, mis on kuni 10 amprit. Vaata kõigepealt oma plaati: versioonil 4.1 tuleb rada läbi lõigata, enne kui sinna 24 volti läheb, väikesel plaadil (Micro) tuleb juhe külge joota.",
   "power-wires": "Juhtmed: anduritele ja lülititele 0,5 mm², toitele ja mootorile 1 mm².",
   "power-fuse": "Peakaitsme suurust ma ühestki skeemist ei leidnud. Küsi karbi ehitajalt.",
   "power-usb": "Ära hoia kunagi korraga USB-kaablit Teensys ja 12 volti karbil. See võib elektroonika tappa.",
   "grab-motor": "Mootor: karp tunneb voolu järgi, kui rängalt mootor töötab, või roolisamba andur märkab, et sa keerad.",
-  "grab-valve": "Klapp: rõhuandur roolitorus või andur roolisambal, viigul 10.",
+  "grab-valve": "Klapp: rõhuandur klapi juures, torus, mis toidab roolidosaatorit, või andur roolisambal, viigul 10. Load Sensingu puhul küsi klapi tootjalt, kuhu see käib.",
   "grab-switch": "Lisaks on vaja roolimise lülitit ja sellist, mis võtab voolu kohe ära.",
   "grab-try": "Proovi paigal, siis aeglaselt. Ja uuesti iga kord, kui midagi muutsid.",
   "switch-steer": "Roolimine: viik 8. Lüliti või nupp, programmile ütled, kumb see on.",
@@ -61,7 +61,7 @@
   "test-box": "Karp sees, mootor veel väljas: võrgutuli läheb roheliseks ja programm näeb roolimoodulit.",
   "test-angle": "Keera rooli käsitsi: nurk muutub sujuvalt, vasakule miinus, paremale pluss ja otse umbes null.",
   "test-sizes": "Sisesta antenni ja traktori mõõdud, oota RTK-d ja nulli tasasel maal kalle.",
-  "test-motor": "Mootor sisse, ruum ümber ja käsi lülitil. Kui keerab vales suunas, pööra seadetes ümber.",
+  "test-motor": "Mootor sisse nii, et ümberringi on ruumi, rataste ega liigendi juures pole kedagi ja käsi on lülitil. Kui keerab vales suunas, pööra seadetes ümber.",
   "test-grab": "Haara roolist: ta peab lahti laskma. Lülitiga sama. Kui ei lase, ära sõida.",
   "test-drive": "Siis esimene joon, aeglaselt, suurel lagedal põllul. Programmi rooliviisard juhib sind sellest läbi.",
   "steers-chain": "Seepärast paistab üks väike viga igal pool: lahtine andur, vale antenni kõrgus või rooli lõtk näivad kõik loogeldamisena.",
@@ -70,7 +70,15 @@
   "rtk-near": "Mida lähemal jaam, seda parem.",
   "rtk-fix": "Ainult „RTK Fix“ on nii täpne. „Float“ korral võib viga olla umbes 20 või 30 cm.",
   "tilt-turn": "Ta tunneb ka iga pööret kohe, varem kui satelliidid seda näitavad.",
-  "tilt-zero": "Seega peab selle null õige olema ja karp ei tohi liikuda."
+  "tilt-zero": "Seega peab selle null õige olema ja karp ei tohi liikuda.",
+  "drive-keya-2": "All-in-One 2: mõnel neist plaatidest on viigul 16 toide. Vaata enda oma üle, enne kui sinna CAN-i ühendad.",
+  "valve-some": "Mõni traktor vajab erilist klappi, olgu voolikuid kui palju tahes, näiteks mõni Fendt, John Deere 4000 ja Case Quadtrac. Küsi enne ostmist.",
+  "power-off": "Enne juhtmete kallal töötamist võta miinuskaabel aku küljest ära.",
+  "power-motor-2": "All-in-One 2: ära kunagi pane mootori toidet viigule 18, seal on CAN. 24 voldi jaoks on plaadil oma klemm ja sildühendus (jumper). Tavaline sisend kannab ainult 3 amprit, nii et 12-voldine mootor vajab lisajuhtmeid.",
+  "power-motor-else": "Milline sisend mootorit toidab, pole kõigil plaatidel ühtemoodi: vaata oma plaadi joonist või küsi sellelt, kes selle ehitas.",
+  "test-lock": "Kui automaatroolimine on välja lülitatud, peab viigul 7 olema 0 volti. Kui seal on 12, on releed seatud valepidi („Pööra releed“): ära sõida.",
+  "test-free": "Kui automaatroolimine on välja lülitatud ja mootor töötab, peab rool käega keerates käima sama kergelt kui enne, mõlemale poole.",
+  "test-road": "Ainult põllul: avalikul teel jääb automaatroolimine välja lülitatuks."
  },
  "box": {
   "silent": "Roolimoodulist pole midagi kuulda. Vaata selle toidet ja võrgukaablit.",
@@ -113,6 +121,10 @@
   "more": "Veel sellest"
  },
  "words": {
+  "pin": ["viik", "viigu", "pin", "jalg", "klemm"],
+  "no": ["ei", "pole", "mitte", "ilma"],
+  "no-after": [],
+  "pull": ["vedu", "vedav", "veoga", "veoli", "ajam", "4x4"],
   "axle": [
    "esiratt",
    "esirata",
@@ -178,21 +190,23 @@
    "versioon 4",
    "versioon neli",
    "v4",
-   "4.1",
-   "4.5",
-   "4,1",
-   "4,5",
    "all-in-one 4"
   ],
   "v2": [
    "versioon 2",
    "versioon kaks",
    "v2",
-   "2.4",
-   "2.5",
-   "2,4",
-   "2,5",
    "all-in-one 2"
+  ],
+  "version": [
+   "versioon"
+  ],
+  "board": [
+   "board",
+   "pcb",
+   "plaat",
+   "plaadi",
+   "trukkplaa"
   ]
  },
  "count": [
@@ -222,7 +236,7 @@
  ],
  "plug": {
   "side": "Eestvaates, karbi pesasse vaadates",
-  "sure": "Enne ühendamist leia testriga viik 1: sellel on massi suhtes 5 volti. Vaata ka pistikul olevaid numbreid.",
+  "sure": "Enne kui midagi ühendad: leia viigud 22 ja 23 pistikul endal olevate numbrite järgi ja anna neile kahele väikese kaitsme kaudu 12 volti. Siis peab tester näitama viigul 1 massi suhtes 5 volti.",
   "which": "Mis plaat on karbis? Viigud pole kõigil samad.",
   "unknown": "Selle plaadi viike ma ei tea ja vale viik võib elektroonika läbi põletada. Vaata plaadi enda skeemi või küsi ehitajalt.",
   "pin": "Viik {n}",
@@ -233,7 +247,7 @@
   "motor-left": "Mootor või klapp, vasak",
   "motor-right": "Mootor või klapp, parem",
   "motor-right-2": "Mootor või klapp, parem, või lukk, nagu plaadi sillus on seatud",
-  "lock": "12 volti roolimise ajal: klapi lukule või mootori vabastavale releele",
+  "lock": "12 volti roolimise ajal: releele, mis avab klapi luku või vabastab mootori. Ilma releeta käib siia ainult Danfossi klapp",
   "steer-switch": "Roolilüliti või nupp, teine juhe massi",
   "work-switch": "Töölüliti, teine juhe massi",
   "grab": "Rõhu- või pöördeandur, nagu plaadi sillus on seatud. Kunagi üle 5 voldi",

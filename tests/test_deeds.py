@@ -16,8 +16,8 @@ ORDERS = {lang: texts.read(KNOW / "deeds" / f"{lang}.json") for lang in LANGS if
 DEEDS = {lang: deeds.Deeds(know, lang) for lang, know in ORDERS.items()}
 # Asked by a farmer in knowledge/lang, and an order for that very thing: whoever says it so wants it done. Read one by one, for each language.
 OF = {"steer-off": {"steer-off"}, "u-turn": {"turns-on"}, "choose-line": {"line-next", "line-before"}, "nudge": {"line-left", "line-right", "line-here"}, "flag": {"flag"}, "night": {"night", "day"},
-      "turn-by-hand": {"turn-left", "turn-right"}, "contour": {"contour-on"}, "headland": {"headland-on"}, "one-section": {"sections-off"}, "steer": {"steer-on"}, "sections": {"sections-on"}, "brightness": {"night", "day"}, "simulator": {"sim-on", "sim-off"}}
-SIM = {"sim": True}         # the simulator is on, and the page can say what to it
+      "turn-by-hand": {"turn-left", "turn-right"}, "contour": {"contour-on"}, "headland": {"headland-on"}, "one-section": {"sections-off", "section-on", "section-off"}, "skip-rows": {"skip", "skip-off"}, "auto-track": {"pick-on", "pick-off"}, "tramlines": {"tram-on", "tram-off"}, "steer": {"steer-on"}, "sections": {"sections-on"}, "brightness": {"night", "day"}, "map-3d": {"deep", "flat"}, "zoom": {"zoom-in", "zoom-out"}, "simulator": {"sim-on", "sim-off"}}
+SIM = {"sim": True, "view": True}         # the simulator is on, and the page can say what to it
 
 
 class Ways(unittest.TestCase):
@@ -38,7 +38,7 @@ class Ways(unittest.TestCase):
         for lang, know in ORDERS.items():
             for deed, d in know["deeds"].items():
                 for way in (w for s in d["say"] for w in deeds.ways(s)):
-                    got = DEEDS[lang].heard(way.replace("{n}", "5 " + know["cm"][0]), **SIM)
+                    got = DEEDS[lang].heard(way.replace("{n}", "5" if deed in deeds.COUNTED else "5 " + know["cm"][0]), **SIM)
                     twin = deed in deeds.MOVES and any(w.startswith(deeds.TWIN) for w in search.words(way))         # "start" is what is heard for "stop"
                     self.assertEqual(got, {"id": deed, "cm": 5.0 if "{n}" in way else None, "sure": not twin}, (lang, way))
 
@@ -77,11 +77,11 @@ class Heard(unittest.TestCase):
         for lang in langs:
             d = DEEDS[lang]
             for ask in [ask for e in texts.read(KNOW / "lang" / f"{lang}.json").values() for ask in e["ask"]]:          # the same in the simulator, where a word can also start and stop its tractor
-                self.assertTrue(((got := d.heard(ask, **SIM)) or {}).get("id") in (None, "sim-go", "sim-stop") or got == d.heard(ask, sim=False), (lang, ask, got))
+                self.assertTrue(((got := d.heard(ask, **SIM)) or {}).get("id") in (None, "sim-go", "sim-stop") or got == d.heard(ask, sim=False, view=True), (lang, ask, got))
                 self.assertFalse(got and got["id"] in ("sim-go", "sim-stop") and got["sure"], (lang, ask, got))
             for entry, e in texts.read(KNOW / "lang" / f"{lang}.json").items():
                 for ask in e["ask"]:
-                    if (got := d.heard(ask)) and got["sure"]:
+                    if (got := d.heard(ask, view=True)) and got["sure"]:
                         self.assertIn(got["id"], OF.get(entry, ()), (lang, entry, ask))
                     if ask.rstrip().endswith(("?", "？", "؟")) and got:
                         self.assertIn(got["id"], deeds.OFF, (lang, ask))
@@ -94,10 +94,13 @@ class Heard(unittest.TestCase):
 
     def test_on_is_never_taken_for_off(self):
         """One sign wrong anywhere in a sentence: it may be asked back or not known, but never the opposite, nor something else that moves."""
+        for lang, text in (("hu", "kapcsold ki x szakaszt"), ("en", "turn off section x"), ("de", "schalte Teilbreite x aus")):          # which one was lost: not all of them
+            self.assertFalse((DEEDS[lang].heard(text) or {}).get("sure"), text)
+        self.assertEqual(DEEDS["hu"].heard("kapcsold ki az öszes szakaszt"), {"id": "sections-off", "cm": None, "sure": True})
         for lang in {"hu", "en", "de", "pl", "uk"} & set(ORDERS):
             for deed, d in ORDERS[lang]["deeds"].items():
                 for way in [w for s in d["say"] for w in deeds.ways(s)][::25]:
-                    text = way.replace("{n}", "5 cm")
+                    text = way.replace("{n}", "5" if deed in deeds.COUNTED else "5 cm")
                     for i in range(0, len(text), 2):
                         got = DEEDS[lang].heard(text[:i] + "x" + text[i + 1:], **SIM)
                         if got and got["sure"] and got["id"] != deed:
@@ -114,6 +117,45 @@ class Heard(unittest.TestCase):
         for lang, text, deed in (("hu", "Kapcsold ki a szimulátor.", "sim-off"), ("hu", "Kapcsold ki a szimulát", "sim-off")):          # as the recogniser wrote it down in noise
             self.assertEqual((DEEDS[lang].heard(text, sim=True) or {}).get("id"), deed, text)
         self.assertEqual(DEEDS["hu"].heard("Kapcsold ki a kormányzást", sim=True)["id"], "steer-off")
+
+    def test_which_one_and_how_many(self):
+        """A section by its number, and the rows that are skipped: said, written, or as the third one."""
+        for lang, text, deed, many in (("hu", "Kapcsold ki a harmadik szakaszt.", "section-off", 3), ("hu", "Kapcsold ki a hármas szakaszt!", "section-off", 3), ("hu", "Kapcsold be a 3-as szakaszt", "section-on", 3), ("hu", "Zárd el a 12. szakaszt", "section-off", 12),
+                                       ("hu", "Hagyj ki két sort", "skip", 2), ("hu", "hagyj ki 3 nyomot", "skip", 3), ("hu", "Hagyj ki egy sort.", "skip", 1), ("hu", "Ne hagyj ki sort", "skip-off", None), ("en", "Turn off section three.", "section-off", 3),
+                                       ("en", "Turn the 3rd section off", "section-off", 3), ("en", "Section number 11 on", "section-on", 11), ("en", "Skip two rows.", "skip", 2), ("en", "Don't skip any rows", "skip-off", None),
+                                       ("hu", "Kapcsold ki a szakaszokat", "sections-off", None), ("hu", "Kapcsold ki az összes szakaszt", "sections-off", None), ("en", "Turn off the sections", "sections-off", None)):
+            for inches in (False, True):
+                self.assertEqual(DEEDS[lang].heard(text, inches), {"id": deed, "cm": many, "sure": True}, text)
+        for lang, text in (("hu", "xapcsold ki 5 cm szakaszt"), ("bg", "включи секция 5 см"), ("en", "Turn off section 0"), ("en", "Turn off section 65"), ("en", "Skip 10 rows"), ("en", "Skip 2 or 3 rows"), ("en", "Skip five cm rows"), ("hu", "Hagyj ki száz sort"), ("en", "Do not turn off section three"), ("hu", "Ne kapcsold ki a harmadik szakaszt")):
+            got = DEEDS[lang].heard(text)
+            self.assertFalse(got and (got["sure"] or got["cm"]), (text, got))
+        for text, doubt in (("Na kapcsold be a kormányzást", ["na"]), ("Kapcsold be a kormányzást", ["be"])):          # "ne", don't, sounds nearly the same
+            self.assertFalse(DEEDS["hu"].heard(text, doubt=doubt)["sure"], text)
+        self.assertFalse(DEEDS["en"].heard("Now switch the steering on", doubt=["now"])["sure"])
+        self.assertTrue(DEEDS["en"].heard("Switch the steering on")["sure"])
+        self.assertFalse(DEEDS["en"].heard("right10 cm", doubt=["right10"])["sure"])
+        for lang, text in (("zh-Hans", "别关闭自动转向"), ("zh-Hans", "不要关闭自动转向"), ("gu", "ઓટોસ્ટીયરિંગ બંધ ન કરો"), ("ja", "自動操舵を切らないで"), ("en", "Don't switch the steering off"), ("hu", "Ne kapcsold ki a kormányzást")):
+            self.assertFalse((DEEDS[lang].heard(text) or {}).get("sure"), text)
+        self.assertEqual((DEEDS["gu"].heard("2 હાર છોડો") or {}).get("id"), "skip")
+        for text in ("打开第三段", "请打开第三段一下", "打开第3段一下"):
+            self.assertEqual(DEEDS["zh-Hans"].heard(text), {"id": "section-on", "cm": 3, "sure": True}, text)
+        self.assertEqual(DEEDS["hu"].heard("Kapcsol ki a harmadik szakaszt"), {"id": "section-off", "cm": 3, "sure": False})          # heard a little wrong: asked back, with the number
+        self.assertFalse(DEEDS["hu"].heard("Kapcsold ki a harmadik szakaszt.", doubt=["harmadik"])["sure"])
+        self.assertFalse(DEEDS["hu"].heard("Kapcsold be a harmadik szakaszt.", doubt=["be"])["sure"])
+        self.assertFalse(DEEDS["en"].heard("Start section three.")["sure"])
+        # "One section", or section one? The same word in many languages, so it is asked back.
+        for lang, text, sure in (("de", "Schalte eine Teilbreite aus", False), ("de", "Teilbreite eins aus", True), ("hu", "Kapcsold ki egy szakaszt", False), ("hu", "Kapcsold ki az egyes szakaszt", True), ("tr", "Bir bölümü kapat", False), ("en", "Section one off", True)):
+            self.assertEqual(DEEDS[lang].heard(text), {"id": "section-off", "cm": 1, "sure": sure}, text)
+
+    def test_the_map(self):
+        """Nearer and tilted only where the page can do it."""
+        for lang, text, deed in (("hu", "Nagyíts!", "zoom-in"), ("hu", "Hozd közelebb a térképet", "zoom-in"), ("hu", "Kicsinyítsd a térképet.", "zoom-out"), ("hu", "Mutasd az egész táblát", "zoom-out"), ("hu", "Felülnézet", "flat"), ("hu", "Kérek térnézetet", "deep"),
+                                 ("en", "Zoom in", "zoom-in"), ("en", "Zoom out a bit.", "zoom-out"), ("en", "2D view", "flat"), ("en", "Switch to three D view", "deep")):
+            self.assertEqual(DEEDS[lang].heard(text, view=True), {"id": deed, "cm": None, "sure": True}, text)
+            self.assertNotIn((DEEDS[lang].heard(text) or {}).get("id"), deeds.VIEW, text)
+        for lang, text, deed in (("hu", "Mutasd a művelőutakat", "tram-on"), ("hu", "Tedd vissza a vonalat a helyére", "line-zero"), ("hu", "Kapcsold be az automata vonalválasztást", "pick-on"), ("en", "Hide the tram lines", "tram-off"), ("en", "Move the line back to zero", "line-zero"),
+                                 ("en", "Auto track off", "pick-off")):
+            self.assertEqual(DEEDS[lang].heard(text), {"id": deed, "cm": None, "sure": True}, text)
 
     def test_not(self):
         for lang, text in (("hu", "Nem kapcsol be a kormányzás"), ("hu", "Nem kormányoz"), ("hu", "Kikapcsol a kormányzás"), ("hu", "Kikapcsolt a kormányzás"), ("en", "The steering switches off"), ("en", "The steering goes off"), ("de", "Die Lenkung schaltet aus"), ("hu", "Nem kormányoz a traktor"), ("en", "It does not steer"), ("en", "Does not steer"), ("de", "Lenkt nicht"), ("hu", "Hogyan kapcsolom be a kormányzást?"), ("hu", "Nem fordulj balra"), ("hu", "Miért nem kormányoz?"), ("hu", "kormányzás"), ("en", "Do not switch the steering on"),
@@ -186,6 +228,16 @@ class Asked(unittest.TestCase):
     def test_a_deed(self):
         self.assertEqual(self.ask("Switch the steering on"), {"deed": {"id": "steer-on", "cm": None, "sure": True}})
         self.assertEqual(self.ask("two to the left", state={"inches": True})["deed"]["cm"], 5.08)
+
+    def test_a_ready_question_is_no_order(self):
+        """ "Make tramlines" is two signs from "hide tramlines", and "Auto track" is only a name: both stand among the questions."""
+        for text in ("Make tramlines", "Auto track", "Set up AutoSteer for the first time"):
+            self.assertNotIn("deed", self.ask(text), text)
+        self.assertEqual(self.ask("Stop the steering")["deed"]["id"], "steer-off")          # word for word an order, too
+
+    def test_the_map_moves_only_where_the_page_can_do_it(self):
+        self.assertEqual(self.ask("Zoom in", state={"view": True})["deed"], {"id": "zoom-in", "cm": None, "sure": True})
+        self.assertNotIn("deed", self.ask("Zoom in"))
 
     def test_the_simulator_is_offered_where_the_page_knows_it(self):
         off = {"id": "sim-off", "cm": None, "sure": True}

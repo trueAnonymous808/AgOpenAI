@@ -20,7 +20,7 @@
   "box-dry": "Držte ji v suchu a nechte místo na přístup ke konektorům.",
   "box-zero": "Pak se postavte na rovinu a vynulujte náklon.",
   "in-teensy": "Teensy 4.1: malý počítač. Čte snímače a ovládá řízení.",
-  "in-cytron": "Cytron MD13S: dává proud motoru řízení nebo ventilu, trvale 13 ampérů.",
+  "in-cytron": "Cytron MD13S: dává proud motoru řízení nebo ventilu, trvale 13 ampérů. Ventil Danfoss se obejde bez něj.",
   "in-tilt": "BNO085: snímač náklonu. Cítí, jak se traktor naklání a otáčí.",
   "in-gps": "Přijímač GPS ve své patici, třeba F9P nebo UM982.",
   "in-ads": "ADS1115: čte snímač natočení kol, velmi jemně.",
@@ -38,22 +38,22 @@
   "two-two": "Dvě to vědí i ve stoje a pomáhají při velmi pomalé jízdě.",
   "two-apart": "Dvě musí být aspoň 150 cm od sebe, napříč střechou, a chtějí přijímač pro dvě, třeba UM982, nebo dva přijímače. Pravá udává polohu.",
   "drive-ready": "Příprava na řízení z výroby: často to krabička zvládne přes CAN nebo přes ventil, který tam je. Pak žádný motor nepotřebujete.",
-  "drive-keya": "Motor Keya: nahradí volant a povely dostává po CAN, piny 16 a 17. Napájení má přímo z baterie přes vlastní vypínač, nikdy přes krabičku.",
+  "drive-keya": "Motor Keya: nahradí volant a povely dostává po CAN, piny 16 a 17. Napájení má přímo z baterie přes vlastní pojistku a vypínač, nikdy přes krabičku. Krabička potřebuje firmware udělaný pro Keya.",
   "drive-motor": "Jiný elektromotor, co točí volantem: krabička ho ovládá přes piny 5 a 6. Vypnutý nesmí volant brzdit, takže chce spojku nebo relé.",
   "drive-valve": "Hydraulický ventil: na volantu nic, ale musí pasovat k řízení traktoru.",
   "valve-four": "Čtyři: otevřený střed. Ventil jde mezi čerpadlo a vedení řízení.",
   "valve-five": "Pět: load sensing. Na to je potřeba ventil k tomu určený.",
   "valve-lock": "Ventil chce zámek, aby vypnutý nemohl řídit: přes relé na pinu 7. Bez relé smí na pin 7 jen ventil Danfoss.",
-  "valve-pressure": "Než otevřete hadici, uvolněte tlak: zůstává tam i po zastavení motoru. Únik nikdy nehledejte rukou, olej projde kůží.",
+  "valve-pressure": "Než otevřete hadici, zastavte motor a uvolněte tlak: zůstává tam i po zastavení motoru. Únik nikdy nehledejte rukou, olej projde kůží.",
   "valve-who": "Já bych to nechal udělat někoho, kdo s hydraulikou dělá denně.",
   "power-pins": "Plus na pin 22, mínus na pin 23.",
   "power-volts": "Pin 22 je na 12 voltů. Nenašel jsem nic, co by tam dovolovalo 24.",
-  "power-motor": "Motor na 24 voltů má vlastní napájení na pinu 18, s pojistkou nejvýš 10 ampérů, a jen když je na to deska upravená.",
+  "power-motor": "All-in-One 4: motor má vlastní napájení na pinu 18, 12 nebo 24 voltů, jak potřebuje, přes pojistku nejvýš 10 ampérů. Nejdřív se podívejte na svou desku: na verzi 4.1 se musí přeříznout spoj, než tam půjde 24 voltů, na malé desce (Micro) se musí připájet drát.",
   "power-wires": "Dráty: 0,5 mm² na snímače a spínače, 1 mm² na napájení a motor.",
   "power-fuse": "Jak velká má být hlavní pojistka, jsem v žádném výkresu nenašel. Zeptejte se, kdo vám krabičku stavěl.",
   "power-usb": "Nikdy nemějte zároveň USB kabel v Teensy a 12 voltů na krabičce. Může to zničit elektroniku.",
   "grab-motor": "Motor: krabička z proudu pozná, jak se motor dře, nebo snímač na sloupku řízení zjistí, že točíte.",
-  "grab-valve": "Ventil: tlakový snímač ve vedení řízení nebo snímač na sloupku řízení, na pin 10.",
+  "grab-valve": "Ventil: tlakový snímač u ventilu, ve vedení, které napájí orbitrol, nebo snímač na sloupku řízení, na pin 10. U load sensing se zeptejte výrobce ventilu, kam patří.",
   "grab-switch": "K tomu potřebujete spínač řízení a jeden, který hned odpojí proud.",
   "grab-try": "Vyzkoušejte to vestoje, pak pomalu. A znovu po každé změně.",
   "switch-steer": "Řízení: pin 8. Vypínač nebo tlačítko a programu řeknete, co to je.",
@@ -61,7 +61,7 @@
   "test-box": "Krabička zapnutá, motor ještě ne: kontrolka sítě zezelená a program vidí modul řízení.",
   "test-angle": "Točte volantem rukou: úhel se mění plynule, vlevo je mínus, vpravo plus a rovně skoro nula.",
   "test-sizes": "Zadejte rozměry antény a traktoru, počkejte na RTK a na rovině vynulujte náklon.",
-  "test-motor": "Zapněte motor, kolem sebe mějte místo a ruku na vypínači. Když se točí obráceně, otočte ho v nastavení.",
+  "test-motor": "Motor zapněte, jen když máte kolem sebe místo, nikdo není u kol ani u kloubu a máte ruku na vypínači. Když se točí obráceně, otočte ho v nastavení.",
   "test-grab": "Chyťte volant: musí pustit. Použijte spínač: totéž. Když ne, nejezděte.",
   "test-drive": "Pak první linie, pomalu, na velkém volném poli. Průvodce řízením v programu vás tím vším provede.",
   "steers-chain": "Proto se jedna malá chyba projeví všude: volný snímač, špatná výška antény nebo vůle v řízení vypadají jako vlnění.",
@@ -70,7 +70,15 @@
   "rtk-near": "Čím bližší stanice, tím lépe.",
   "rtk-fix": "Takhle přesné je to jen s „RTK Fix“. S „Float“ může být vedle o nějakých 20 nebo 30 cm.",
   "tilt-turn": "Cítí taky každé zatočení hned, dřív než ho ukážou družice.",
-  "tilt-zero": "Proto musí sedět jeho nula a krabička se nesmí hýbat."
+  "tilt-zero": "Proto musí sedět jeho nula a krabička se nesmí hýbat.",
+  "drive-keya-2": "All-in-One 2: některé z těchto desek mají na pinu 16 napájení. Zkontrolujte tu svou, než tam připojíte CAN.",
+  "valve-some": "Některé traktory potřebují speciální ventil, ať mají hadic kolik chtějí, například některé Fendty, John Deere řady 4000 a Case Quadtrac. Zeptejte se před koupí.",
+  "power-off": "Než začnete pracovat na drátech, odpojte z baterie mínusový kabel.",
+  "power-motor-2": "All-in-One 2: napájení motoru nikdy nedávejte na pin 18, tam je CAN. Na 24 voltů má deska vlastní svorku a propojku. Její normální vstup snese jen 3 ampéry, takže motor na 12 voltů potřebuje dráty navíc.",
+  "power-motor-else": "Ne na všech deskách napájí motor stejný vstup: podívejte se na výkres té své, nebo se zeptejte, kdo ji stavěl.",
+  "test-lock": "Při vypnutém řízení musí být na pinu 7 0 voltů. Když je tam 12 voltů, jsou relé nastavená obráceně („Invertovat relé“): nejezděte.",
+  "test-free": "Při vypnutém řízení a běžícím motoru musí jít volant točit rukou stejně lehce jako dřív, na obě strany.",
+  "test-road": "Jen na poli: na veřejné silnici zůstává řízení vypnuté."
  },
  "box": {
   "silent": "Z modulu řízení nic neslyším. Zkontrolujte jeho napájení a síťový kabel.",
@@ -113,6 +121,10 @@
   "more": "Víc o tom"
  },
  "words": {
+  "pin": ["pin", "vývod", "kontakt", "kolík"],
+  "no": ["ne", "není", "nemám", "nemá", "bez", "žádný", "žádná", "žádné", "žádnou"],
+  "no-after": [],
+  "pull": ["pohon", "pohán", "náhon", "4x4"],
   "axle": [
    "přední kol",
    "předních kol",
@@ -183,9 +195,6 @@
    "verzi 4",
    "čtyřk",
    "v4",
-   "4.1",
-   "4.5",
-   "4,5",
    "all-in-one 4"
   ],
   "v2": [
@@ -193,9 +202,15 @@
    "verzi 2",
    "dvojk",
    "v2",
-   "2.4",
-   "2.5",
    "all-in-one 2"
+  ],
+  "version": [
+   "verz"
+  ],
+  "board": [
+   "board",
+   "pcb",
+   "desk"
   ]
  },
  "count": [
@@ -225,7 +240,7 @@
  ],
  "plug": {
   "side": "Pohled zepředu do zásuvky na krabičce",
-  "sure": "Než cokoli zapojíte, najděte měřákem pin 1: proti zemi má 5 voltů. A hledejte čísla přímo na konektoru.",
+  "sure": "Než cokoli zapojíte: najděte piny 22 a 23 podle čísel přímo na konektoru a na tyhle dva pusťte 12 voltů přes malou pojistku. Pak musí měřák ukázat 5 voltů na pinu 1 proti zemi.",
   "which": "Která deska je v krabičce? Piny nejsou u všech stejné.",
   "unknown": "Piny téhle desky neznám a špatný pin může spálit elektroniku. Podívejte se do jejího výkresu nebo se zeptejte, kdo ji stavěl.",
   "pin": "Pin {n}",
@@ -236,7 +251,7 @@
   "motor-left": "Motor nebo ventil, vlevo",
   "motor-right": "Motor nebo ventil, vpravo",
   "motor-right-2": "Motor nebo ventil, vpravo, nebo zámek, podle propojky na desce",
-  "lock": "12 voltů, když řídí: na zámek ventilu nebo relé, co uvolní motor",
+  "lock": "12 voltů, když řídí: pro relé, které otevře zámek ventilu nebo uvolní motor. Bez relé sem smí jen ventil Danfoss",
   "steer-switch": "Spínač nebo tlačítko řízení, druhý drát na zem",
   "work-switch": "Pracovní spínač, druhý drát na zem",
   "grab": "Tlakový snímač nebo snímač otáčení, podle propojky na desce. Nikdy víc než 5 voltů",

@@ -20,7 +20,7 @@
   "box-dry": "Turiet sausu un atstājiet vietu, lai var tikt pie spraudņiem.",
   "box-zero": "Tad nostājieties uz līdzenas vietas un iestatiet slīpumu uz nulli.",
   "in-teensy": "Teensy 4.1: mazais dators. Tas nolasa sensorus un vada stūrēšanu.",
-  "in-cytron": "Cytron MD13S: dod jaudu stūrēšanas motoram vai vārstam, pastāvīgi 13 ampērus.",
+  "in-cytron": "Cytron MD13S: dod jaudu stūrēšanas motoram vai vārstam, pastāvīgi 13 ampērus. Danfoss vārsts iztiek bez tā.",
   "in-tilt": "BNO085: slīpuma sensors. Tas jūt, kā traktors sasveras un griežas.",
   "in-gps": "GPS uztvērējs savā ligzdā, piemēram, F9P vai UM982.",
   "in-ads": "ADS1115: ļoti smalki nolasa riteņu leņķa sensoru.",
@@ -38,22 +38,22 @@
   "two-two": "Divas to zina arī stāvot un palīdz, ja braucat ļoti lēni.",
   "two-apart": "Divām jābūt vismaz 150 cm vienai no otras, pāri jumtam, un vajag uztvērēju divām, piemēram, UM982, vai divus uztvērējus. Labā dod pozīciju.",
   "drive-ready": "Rūpnīcā sagatavots stūrēšanai: bieži kaste to var vadīt pa CAN vai ar esošo vārstu. Tad motoru nevajag.",
-  "drive-keya": "Keya motors: stājas stūres rata vietā un komandas saņem pa CAN, kontakti 16 un 17. Barošanu ņem tieši no akumulatora caur savu slēdzi, nekad caur kasti.",
+  "drive-keya": "Keya motors: stājas stūres rata vietā un komandas saņem pa CAN, kontakti 16 un 17. Barošanu ņem tieši no akumulatora caur savu drošinātāju un savu slēdzi, nekad caur kasti. Kastei vajag Keya domāto programmaparatūru.",
   "drive-motor": "Cits elektromotors, kas groza stūri: kaste to vada caur kontaktiem 5 un 6. Izslēgtam tas nedrīkst bremzēt stūri, tāpēc vajag sajūgu vai releju.",
   "drive-valve": "Hidraulikas vārsts: pie stūres rata nekā, bet tam jāatbilst traktora stūres sistēmai.",
   "valve-four": "Četras: atvērtais centrs. Vārstu liek starp sūkni un stūres vadiem.",
   "valve-five": "Piecas: slodzes jutīgā sistēma. Tai vajag īpaši tai paredzētu vārstu.",
   "valve-lock": "Vārstam vajag slēdzeni, lai izslēgts tas nevarētu stūrēt: caur releju uz 7. kontakta. Tikai Danfoss vārstu pie 7. kontakta liek bez releja.",
-  "valve-pressure": "Pirms atverat šļūteni, nolaidiet spiedienu: tas paliek arī ar izslēgtu motoru. Nekad netaustiet noplūdi ar roku, eļļa iziet caur ādu.",
+  "valve-pressure": "Pirms atverat šļūteni, noslāpējiet dzinēju un nolaidiet spiedienu: spiediens paliek arī ar izslēgtu dzinēju. Nekad netaustiet noplūdi ar roku, eļļa iziet caur ādu.",
   "valve-who": "Es liktu to darīt kādam, kas ar hidrauliku strādā katru dienu.",
   "power-pins": "Pluss uz 22. kontaktu, mīnuss uz 23. kontaktu.",
   "power-volts": "22. kontakts ir 12 voltiem. Neko, kas tur atļautu 24, neatradu.",
-  "power-motor": "24 voltu motors saņem savu barošanu 18. kontaktā, ar ne vairāk kā 10 ampēru drošinātāju un tikai, ja plate tam sagatavota.",
+  "power-motor": "All-in-One 4: motors saņem savu barošanu 18. kontaktā, 12 vai 24 voltus, cik tam vajag, caur ne vairāk kā 10 ampēru drošinātāju. Vispirms apskatiet savu plati: versijai 4.1, pirms tur laiž 24 voltus, jāpārgriež celiņš, bet mazajai platei (Micro) jāpielodē vads.",
   "power-wires": "Vadi: 0,5 mm² sensoriem un slēdžiem, 1 mm² barošanai un motoram.",
   "power-fuse": "Cik lielam jābūt galvenajam drošinātājam, nevienā rasējumā neatradu. Jautājiet tam, kas būvēja jūsu kasti.",
   "power-usb": "Nekad neturiet USB kabeli Teensy un 12 voltus uz kastes vienlaikus. Tas var nobeigt elektroniku.",
   "grab-motor": "Motors: kaste pēc strāvas jūt, cik smagi motors strādā, vai sensors uz stūres statņa pamana, ka to griežat.",
-  "grab-valve": "Vārsts: spiediena sensors stūres vadā vai sensors uz stūres statņa, 10. kontaktā.",
+  "grab-valve": "Vārsts: spiediena sensors pie vārsta, vadā, kas baro stūres dozatoru, vai sensors uz stūres statņa, 10. kontaktā. Ja ir Load Sensing, pajautājiet vārsta ražotājam, kur to likt.",
   "grab-switch": "Turklāt vajag stūrēšanas slēdzi un tādu, kas uzreiz atslēdz strāvu.",
   "grab-try": "Izmēģiniet stāvot, tad lēnām. Un atkal, kad vien kaut ko mainījāt.",
   "switch-steer": "Stūrēšana: 8. kontakts. Slēdzis vai poga, un programmai pasakāt, kas tas ir.",
@@ -61,7 +61,7 @@
   "test-box": "Kaste ieslēgta, motors vēl izslēgts: tīkla lampiņa kļūst zaļa un programma redz stūrēšanas moduli.",
   "test-angle": "Pagrieziet stūri ar roku: leņķis mainās vienmērīgi, pa kreisi mīnuss, pa labi pluss, taisni ap nulli.",
   "test-sizes": "Ievadiet antenas un traktora izmērus, sagaidiet RTK un uz līdzenas vietas iestatiet slīpumu uz nulli.",
-  "test-motor": "Motors ieslēgts, apkārt brīva vieta un roka uz slēdža. Ja griežas nepareizi, apgrieziet iestatījumos.",
+  "test-motor": "Ieslēdziet motoru, kad apkārt ir brīva vieta, pie riteņiem un locīklas neviena nav un roka ir uz slēdža. Ja griežas nepareizi, apgrieziet iestatījumos.",
   "test-grab": "Satveriet stūri: tam jāatlaiž. Lietojiet slēdzi: tāpat. Ja nenotiek, nebrauciet.",
   "test-drive": "Tad pirmā līnija, lēnām, lielā atklātā laukā. Stūrēšanas vednis programmā izvadīs jūs cauri visam šim.",
   "steers-chain": "Tāpēc viena maza kļūme parādās visur: vaļīgs sensors, nepareizs antenas augstums vai vaļība stūrē, viss izskatās pēc līkumošanas.",
@@ -70,7 +70,15 @@
   "rtk-near": "Jo tuvāk stacija, jo labāk.",
   "rtk-fix": "Tik precīzs tas ir tikai ar „RTK Fix”. Ar „Float” kļūda var būt ap 20 vai 30 cm.",
   "tilt-turn": "Tas arī uzreiz jūt katru pagriezienu, ātrāk, nekā to parāda satelīti.",
-  "tilt-zero": "Tāpēc tā nullei jābūt pareizai, un kaste nedrīkst kustēties."
+  "tilt-zero": "Tāpēc tā nullei jābūt pareizai, un kaste nedrīkst kustēties.",
+  "drive-keya-2": "All-in-One 2: dažām no šīm platēm 16. kontaktā ir barošana. Pirms slēdzat tur CAN, apskatiet savējo.",
+  "valve-some": "Dažiem traktoriem vajag īpašu vārstu, lai cik būtu šļūteņu, piemēram, dažiem Fendt, John Deere 4000 un Case Quadtrac. Pajautājiet, pirms pērkat.",
+  "power-off": "Pirms strādājat pie vadiem, noņemiet mīnusa vadu no akumulatora.",
+  "power-motor-2": "All-in-One 2: nekad nelieciet motora barošanu uz 18. kontaktu, tur ir CAN. 24 voltiem platei ir sava spaile un džamperis. Tās parastā ieeja iztur tikai 3 ampērus, tāpēc 12 voltu motoram vajag papildu vadus.",
+  "power-motor-else": "Kura ieeja baro motoru, ne visām platēm ir vienādi: apskatiet savas plates shēmu vai pajautājiet tam, kas to salicis.",
+  "test-lock": "Kad automātiskā stūrēšana ir izslēgta, 7. kontaktā jābūt 0 voltiem. Ja tur ir 12, releji ir iestatīti otrādi („Apgriezt relejus”): nebrauciet.",
+  "test-free": "Kad automātiskā stūrēšana ir izslēgta un dzinējs darbojas, stūrei ar roku jāgriežas tikpat viegli kā agrāk, uz abām pusēm.",
+  "test-road": "Tikai uz lauka: uz koplietošanas ceļa automātiskā stūrēšana paliek izslēgta."
  },
  "box": {
   "silent": "No stūrēšanas moduļa neko nedzirdu. Pārbaudiet barošanu un tīkla kabeli.",
@@ -113,6 +121,10 @@
   "more": "Vairāk par to"
  },
  "words": {
+  "pin": ["kontakt", "pin", "izvad"],
+  "no": ["ne", "nav", "bez"],
+  "no-after": [],
+  "pull": ["piedziņ", "dzen", "4x4"],
   "axle": [
    "priekšēj",
    "priekšas riten",
@@ -178,8 +190,6 @@
    "versija 4",
    "4. versij",
    "v4",
-   "4.1",
-   "4.5",
    "all-in-one 4",
    "ceturtā versij"
   ],
@@ -187,10 +197,16 @@
    "versija 2",
    "2. versij",
    "v2",
-   "2.4",
-   "2.5",
    "all-in-one 2",
    "otrā versij"
+  ],
+  "version": [
+   "versij"
+  ],
+  "board": [
+   "board",
+   "pcb",
+   "plat"
   ]
  },
  "count": [
@@ -220,7 +236,7 @@
  ],
  "plug": {
   "side": "Skats no priekšas, ieskatoties kastes ligzdā",
-  "sure": "Pirms kaut ko pieslēdzat, ar testeri atrodiet 1. kontaktu: tam pret masu ir 5 volti. Un meklējiet numurus uz paša spraudņa.",
+  "sure": "Pirms kaut ko pieslēdzat: pēc numuriem uz paša spraudņa atrodiet 22. un 23. kontaktu un uz šiem diviem padodiet 12 voltus caur mazu drošinātāju. Tad testerim 1. kontaktā pret masu jārāda 5 volti.",
   "which": "Kura plate ir kastē? Kontakti visām nav vienādi.",
   "unknown": "Šīs plates kontaktus es nezinu, un nepareizs kontakts var sadedzināt elektroniku. Skatiet tās pašas rasējumu vai jautājiet, kas to būvēja.",
   "pin": "Kontakts {n}",
@@ -231,7 +247,7 @@
   "motor-left": "Motors vai vārsts, pa kreisi",
   "motor-right": "Motors vai vārsts, pa labi",
   "motor-right-2": "Motors vai vārsts, pa labi, vai slēdzene, kā uzlikts plates tiltiņš",
-  "lock": "12 volti, kamēr stūrē: vārsta slēdzenei vai relejam, kas atlaiž motoru",
+  "lock": "12 volti, kamēr stūrē: relejam, kas atver vārsta slēdzeni vai atlaiž motoru. Bez releja šeit slēdz tikai Danfoss vārstu",
   "steer-switch": "Stūrēšanas slēdzis vai poga, otrs vads uz masu",
   "work-switch": "Darba slēdzis, otrs vads uz masu",
   "grab": "Spiediena vai griešanas sensors, kā uzlikts plates tiltiņš. Nekad vairāk par 5 voltiem",

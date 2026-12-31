@@ -26,7 +26,15 @@
 | `flag` | `flag.placeHere` | none |
 | `night`, `day` | `display.toggleTheme` | the other one |
 | `sim-on`, `sim-off` | `sim.toggleEnable` | the other one |
+| `section-on`, `section-off`, with the number of one | `section.toggle`, or `section.toggleZone` where the implement has zones; on is automatic | the other one |
+| `skip`, 1 to 9 rows left out in the turn; `skip-off` | `youturn.skipCycle`, and `youturn.skipToggle` when another way of skipping is chosen | none |
+| `pick-on`, `pick-off`: always the nearest line | `track.autoTrack` | the other one |
+| `tram-on`, `tram-off` | `tram.cycle` | the other one |
+| `line-zero`: the line back to its own place | `track.resetNudge` | none |
+| `zoom-in`, `zoom-out`, `flat`, `deep` (from above, tilted) | none: only this screen's own view changes | the other one |
 | `sim-go`, `sim-stop`, only while the simulator is on | `sim.speedUp` until 8 km/h, `sim.stop` | the other one |
+
+"One section" can mean the first or any: with the word for one it is asked back. So it is when the number was lost on the way: "switch off x section" does not switch all of them off. And "the third section", "section three" and "3rd" are the same.
 
 Never: deleting anything, opening or closing a field, settings of the implement, updates, the network, switching the terminal off. They are not in the list, and what is not in the list does not
 exist for the program's page. "Stop" is not a deed either on a real tractor: it can not stop one, and nobody may believe that it can. Only the simulator's tractor drives off and stops at a word.
@@ -36,7 +44,7 @@ exist for the program's page. "Stop" is not a deed either on a real tractor: it 
 1. **Asked.** Only what the driver said after its name or after touching the button, typed, or touched. It never does or proposes anything by itself.
 2. **Sure, or it asks back.** A deed is taken only when the *whole* sentence is one of the ways to ask for it: every word counts, so "it does *not* switch the steering on" and "*how* do I switch the
    steering on" are questions as ever. When it only sounds like one, it asks: "Shall I switch the steering on?", and *Yes*, said or touched, does it. "Sounds like": up to three signs in ten are wrong, no
-   other deed is as near, and a "not" is where a "not" belongs. For switching the *steering* off nearly is enough: that may never take a second try. One wrong sign in a sentence of twelve or more is let pass, too, for what
+   other deed is as near, and a "not" is where a "not" belongs. What is word for word one of the questions that are ready ("make tramlines") is that question, however near an order may be. For switching the *steering* off nearly is enough: that may never take a second try. One wrong sign in a sentence of twelve or more is let pass, too, for what
    starts neither the steering nor a turn nor the spraying, when every other deed is more than three signs away; and a line is shifted unasked only when the length was heard with it. Inches where all else is metric are asked back.
    Whatever switches the steering, the sections or the turns on with the word "start" is always asked back: "stop steering" was written down as "Start steering." When something that is hardly understood would switch on what is on already, it
    asks whether to switch it *off*.
@@ -54,7 +62,7 @@ exist for the program's page. "Stop" is not a deed either on a real tractor: it 
 ## In the program itself
 
 `real/` starts AgOpenWeb's own code (26.12.31.3) with its own page and simulator, and a network in memory with a steering module in it: nothing reaches a real module. `node real/deeds.mjs` gives it every order in its own page.
-All 24 are done, most within 0.12 s, a turn within 0.4 s. On and off at once, 0 to 200 ms apart: it always ends off. Orders at random, some of them two at once, at any speed (`SEED=5 STEPS=200 node real/deeds.mjs random`), are compared
+All 37 are done, most within 0.12 s, a turn within 0.4 s. On and off at once, 0 to 200 ms apart: it always ends off. Orders at random, some of them two at once, at any speed (`SEED=5 STEPS=200 node real/deeds.mjs random`), are compared
 with what the program does half a second later. What the made-up program had not shown, and is mended:
 
 - **Undo after the turn** shifted the line the same way once more: "10 cm to the right", turned round, *Undo*, and it lay 20 cm off.

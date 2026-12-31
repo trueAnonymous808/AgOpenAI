@@ -20,7 +20,7 @@
   "box-dry": "Trzymaj ją na sucho i zostaw miejsce, żeby sięgnąć do wtyczek.",
   "box-zero": "Potem stań na równym i wyzeruj przechył.",
   "in-teensy": "Teensy 4.1: mały komputer. Czyta czujniki i obsługuje kierowanie.",
-  "in-cytron": "Cytron MD13S: daje moc silnikowi kierowania lub zaworowi, 13 amperów na stałe.",
+  "in-cytron": "Cytron MD13S: daje moc silnikowi kierowania lub zaworowi, 13 amperów na stałe. Zawór Danfoss obywa się bez niego.",
   "in-tilt": "BNO085: czujnik przechyłu. Czuje, jak ciągnik się przechyla i skręca.",
   "in-gps": "Odbiornik GPS w swoim gnieździe, na przykład F9P albo UM982.",
   "in-ads": "ADS1115: bardzo dokładnie czyta czujnik skrętu.",
@@ -38,22 +38,22 @@
   "two-two": "Dwie wiedzą to też na postoju i pomagają przy bardzo wolnej jeździe.",
   "two-apart": "Dwie muszą być oddalone co najmniej o 150 cm, w poprzek dachu, i potrzebują odbiornika na dwie, na przykład UM982, albo dwóch odbiorników. Prawa daje pozycję.",
   "drive-ready": "Fabrycznie przygotowany do kierowania: często skrzynka może nim sterować po CAN albo istniejącym zaworem. Wtedy silnik nie jest potrzebny.",
-  "drive-keya": "Silnik Keya: zastępuje kierownicę i dostaje polecenia po CAN, piny 16 i 17. Prąd bierze prosto z akumulatora przez własny wyłącznik, nigdy przez skrzynkę.",
+  "drive-keya": "Silnik Keya: zastępuje kierownicę i dostaje polecenia po CAN, piny 16 i 17. Prąd bierze prosto z akumulatora przez własny bezpiecznik i włącznik, nigdy przez skrzynkę. Skrzynka potrzebuje oprogramowania zrobionego pod Keya.",
   "drive-motor": "Inny silnik elektryczny obracający kierownicę: skrzynka steruje nim przez piny 5 i 6. Wyłączony nie może hamować kierownicy, więc potrzebuje sprzęgła lub przekaźnika.",
   "drive-valve": "Zawór hydrauliczny: nic na kierownicy, ale musi pasować do układu kierowniczego ciągnika.",
   "valve-four": "Cztery: układ otwarty. Zawór idzie między pompę a przewody kierownicze.",
   "valve-five": "Pięć: load sensing. Potrzebny zawór do tego zrobiony.",
   "valve-lock": "Zawór potrzebuje blokady, żeby nie mógł skręcać, gdy jest wyłączony: przez przekaźnik na pinie 7. Tylko zawór Danfoss idzie na pin 7 bez przekaźnika.",
-  "valve-pressure": "Spuść ciśnienie, zanim otworzysz wąż: zostaje po zgaszeniu silnika. Nigdy nie szukaj wycieku ręką, olej przebija skórę.",
+  "valve-pressure": "Zanim otworzysz wąż, zgaś silnik i spuść ciśnienie: zostaje ono także przy zgaszonym silniku. Nigdy nie szukaj wycieku ręką, olej przebija skórę.",
   "valve-who": "Dałbym to zrobić komuś, kto na co dzień pracuje z hydrauliką.",
   "power-pins": "Plus na pin 22, minus na pin 23.",
   "power-volts": "Pin 22 jest na 12 V. Nie znalazłem nic, co pozwalałoby tam dać 24.",
-  "power-motor": "Silnik 24 V dostaje własne zasilanie na pinie 18, z bezpiecznikiem najwyżej 10 amperów, i tylko gdy płyta jest do tego przygotowana.",
+  "power-motor": "All-in-One 4: silnik dostaje własne zasilanie na pinie 18, 12 albo 24 V, tyle, ile potrzebuje, przez bezpiecznik najwyżej 10 amperów. Najpierw obejrzyj swoją płytę: w wersji 4.1 trzeba przeciąć ścieżkę, zanim pójdzie tam 24 V, na małej płycie (Micro) trzeba wlutować przewód.",
   "power-wires": "Przewody: 0,5 mm² dla czujników i włączników, 1 mm² dla zasilania i silnika.",
   "power-fuse": "Jak duży ma być główny bezpiecznik, nie znalazłem na żadnym schemacie. Zapytaj, kto budował skrzynkę.",
   "power-usb": "Nigdy nie trzymaj kabla USB w Teensy i jednocześnie 12 V na skrzynce. Może to zabić elektronikę.",
   "grab-motor": "Silnik: skrzynka czuje po prądzie, jak mocno pracuje, albo czujnik na kolumnie kierownicy zauważa, że nią kręcisz.",
-  "grab-valve": "Zawór: czujnik ciśnienia w przewodzie kierowniczym albo czujnik na kolumnie, na pinie 10.",
+  "grab-valve": "Zawór: czujnik ciśnienia przy zaworze, w przewodzie zasilającym orbitrol, albo czujnik na kolumnie kierownicy, na pinie 10. Przy load sensing zapytaj producenta zaworu, gdzie go dać.",
   "grab-switch": "Oprócz tego potrzebujesz włącznika kierowania i takiego, który od razu odcina prąd.",
   "grab-try": "Sprawdź na postoju, potem powoli. I znów, gdy coś zmienisz.",
   "switch-steer": "Kierowanie: pin 8. Przełącznik albo przycisk, a programowi mówisz, co to jest.",
@@ -61,7 +61,7 @@
   "test-box": "Skrzynka włączona, silnik jeszcze wyłączony: lampka sieci robi się zielona, a program widzi moduł kierowania.",
   "test-angle": "Obróć kierownicą ręką: kąt zmienia się płynnie, w lewo minus, w prawo plus, a na wprost blisko zera.",
   "test-sizes": "Wpisz wymiary anteny i ciągnika, poczekaj na RTK i wyzeruj przechył na równym.",
-  "test-motor": "Silnik włączony, wokół wolne miejsce i ręka na włączniku. Jeśli kręci w złą stronę, obróć to w ustawieniach.",
+  "test-motor": "Włącz silnik, gdy masz wokół wolne miejsce, nikogo nie ma przy kołach ani przy przegubie, a rękę trzymasz na włączniku. Jeśli kręci w złą stronę, obróć to w ustawieniach.",
   "test-grab": "Złap kierownicę: musi puścić. Użyj włącznika: tak samo. Jeśli nie, nie jedź.",
   "test-drive": "Potem pierwsza linia, powoli, na dużym otwartym polu. Kreator kierowania w programie przeprowadzi cię przez to wszystko.",
   "steers-chain": "Dlatego jeden mały błąd widać wszędzie: luźny czujnik, zła wysokość anteny czy luz w układzie kierowniczym wyglądają jak wężykowanie.",
@@ -70,7 +70,15 @@
   "rtk-near": "Im bliżej stacja, tym lepiej.",
   "rtk-fix": "Tylko przy \"RTK Fix\" jest tak dokładnie. Przy \"Float\" może się mylić o jakieś 20 czy 30 cm.",
   "tilt-turn": "Czuje też od razu każdy skręt, szybciej niż pokażą go satelity.",
-  "tilt-zero": "Dlatego jego zero musi być dobre, a skrzynka nie może się ruszać."
+  "tilt-zero": "Dlatego jego zero musi być dobre, a skrzynka nie może się ruszać.",
+  "drive-keya-2": "All-in-One 2: niektóre z tych płyt mają zasilanie na pinie 16. Sprawdź swoją, zanim podłączysz tam CAN.",
+  "valve-some": "Niektóre ciągniki potrzebują specjalnego zaworu, bez względu na to, ile mają węży, na przykład niektóre Fendt, John Deere serii 4000 i Case Quadtrac. Zapytaj przed zakupem.",
+  "power-off": "Zanim zaczniesz robić przy przewodach, zdejmij klemę minusową z akumulatora.",
+  "power-motor-2": "All-in-One 2: nigdy nie dawaj zasilania silnika na pin 18, tam jest CAN. Na 24 V płyta ma własny zacisk i zworkę. Jej zwykłe wejście przenosi tylko 3 ampery, więc silnik 12 V potrzebuje dodatkowych przewodów.",
+  "power-motor-else": "Nie na każdej płycie to samo wejście zasila silnik: obejrzyj schemat swojej albo zapytaj, kto ją budował.",
+  "test-lock": "Przy wyłączonym kierowaniu na pinie 7 musi być 0 V. Jeśli jest tam 12 V, przekaźniki są ustawione odwrotnie („Odwróć przekaźniki”): nie jedź.",
+  "test-free": "Przy wyłączonym kierowaniu i pracującym silniku kierownica musi się obracać ręką tak samo lekko jak przedtem, w obie strony.",
+  "test-road": "Tylko na polu: na drodze publicznej kierowanie zostaje wyłączone."
  },
  "box": {
   "silent": "Nic nie słyszę od modułu kierowania. Sprawdź jego zasilanie i kabel sieciowy.",
@@ -113,6 +121,10 @@
   "more": "Więcej o tym"
  },
  "words": {
+  "pin": ["pin", "nóżk", "styk", "wyprowadzen"],
+  "no": ["nie", "bez", "brak", "żaden", "żadna", "żadnego"],
+  "no-after": [],
+  "pull": ["napęd", "napędz", "4x4"],
   "axle": [
    "przednie koł",
    "przednich kół",
@@ -193,9 +205,6 @@
    "wersji 4",
    "wersję 4",
    "v4",
-   "4.1",
-   "4.5",
-   "4,5",
    "all-in-one 4",
    "czwórk"
   ],
@@ -204,11 +213,17 @@
    "wersji 2",
    "wersję 2",
    "v2",
-   "2.4",
-   "2.5",
-   "2,4",
    "all-in-one 2",
    "dwójk"
+  ],
+  "version": [
+   "wersj"
+  ],
+  "board": [
+   "board",
+   "pcb",
+   "plytk",
+   "plyt"
   ]
  },
  "count": [
@@ -238,7 +253,7 @@
  ],
  "plug": {
   "side": "Widok od przodu, patrząc w gniazdo na skrzynce",
-  "sure": "Zanim coś podłączysz, znajdź miernikiem pin 1: ma 5 V względem masy. I poszukaj numerów na samej wtyczce.",
+  "sure": "Zanim cokolwiek podłączysz: znajdź piny 22 i 23 po numerach na samej wtyczce i podaj na te dwa 12 V przez mały bezpiecznik. Wtedy miernik musi pokazać 5 V na pinie 1 względem masy.",
   "which": "Jaka płyta jest w skrzynce? Piny nie są wszędzie takie same.",
   "unknown": "Nie znam pinów tej płyty, a zły pin może spalić elektronikę. Zajrzyj do jej schematu albo zapytaj, kto ją budował.",
   "pin": "Pin {n}",
@@ -249,7 +264,7 @@
   "motor-left": "Silnik lub zawór, lewo",
   "motor-right": "Silnik lub zawór, prawo",
   "motor-right-2": "Silnik lub zawór, prawo, albo blokada, jak ustawiona zworka na płycie",
-  "lock": "12 V podczas kierowania: dla blokady zaworu lub przekaźnika, który puszcza silnik",
+  "lock": "12 V podczas kierowania: dla przekaźnika, który otwiera blokadę zaworu albo puszcza silnik. Bez przekaźnika idzie tu tylko zawór Danfoss",
   "steer-switch": "Włącznik lub przycisk kierowania, drugi przewód do masy",
   "work-switch": "Włącznik roboczy, drugi przewód do masy",
   "grab": "Czujnik ciśnienia lub obrotu, jak ustawiona zworka na płycie. Nigdy więcej niż 5 V",

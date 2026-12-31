@@ -2,6 +2,8 @@
 What the driver has (knowledge/fit.json, "asks") is told by touch or in words, stays on this machine, and picks what is said."""
 import re
 
+from .deeds import ARTICLES
+from .numbers import SIGNS, WORD
 from .said import fold
 
 STILL = 50          # degrees of the wheels: no sensor reads beyond STILL on a real axle (the firmware stops steering there, too)
@@ -12,8 +14,13 @@ def clean(have, asks):
     return {k: v for k, v in have.items() if v in asks.get(k, ())} if isinstance(have, dict) else {}
 
 
-SIGNS = "\u0e00-\u0eff\u3040-\u30ff\u4e00-\u9fff"           # writings that put no space between two words
-VOWELS = "\u0900-\u0dff"                                  # Indian writings, where the sign of a vowel is no letter to \\w
+VOWELS = "\u0900-\u0dff"                                  # Indian writings, where the sign of a vowel is no letter to \w
+# The small computer in every box is called Teensy 4.1: that says nothing of the board.
+TEENSY = re.compile(r"(?:te+n[sz]\w*|тинс\w*|тінс\w*|ティーン[シジ]ー?)(?:\s+[^\W\d]+)?\s*\d(?:[.,]\d)?")
+STOPS = re.compile(r"[,;:!?()\n。、，；：！？؟،۔]|\.(?!\d)")          # a new part of the sentence: what is denied in one is not in the next
+NEAR = 3                 # words, or 4 signs each where there are no spaces: so near a "no" belongs to what is named
+# Of what a number is, when it is no pin: "12 volts".
+OF = re.compile(r"\s*(?:(?:volt|вольт|વોલ્ટ|வோல்ட்|وولٹ|amp|ампер|એમ્પ|ஆம்ப|ایمپ|ohm|ом|watt|ma|mm|cm)\w*|%|°|ボルト|伏|アンペア|安)")
 BEFORE, AFTER = rf"(?:(?<![\w{VOWELS}])|(?<=[{SIGNS}]))", rf"(?![\w{VOWELS}])"
 
 
@@ -26,36 +33,82 @@ class Fit:
 
     def __init__(self, data, texts):
         self.data, self.texts = data, texts
-        begins = lambda word: ("" if _sign(word) else BEFORE) + re.escape(fold(word))
+        begins = lambda word: (r"(?<!\d)(?<!\d[.,])" if word[:1].isdigit() else "" if _sign(word) else BEFORE) + re.escape(fold(word))         # "4 board" is no part of "2.4 board"
+        self.no, self.no_after = ({fold(w) for w in texts["words"][k]} for k in ("no", "no-after"))
+        self.pull = re.compile("|".join(re.escape(fold(w)) for w in texts["words"]["pull"]))
         self.words = {w: re.compile("|".join(map(begins, all_))) for w, all_ in texts["words"].items() if all_}
+        # "Version 4.5", "AiO 2", "v5", "4.5-ös panel", or nothing but "4.5". With the word for the board only what is no whole number: "the board, 5 volts" is none.
+        version, board = ("(?:" + "|".join(map(begins, texts["words"][w])) + r")[^\W\d]*" for w in ("version", "board"))
+        whole, part, end, small = r"([1-9])(?:[.,]\d)?", r"([1-9])[.,]\d", r"(?![.,]?\d)", r"(?:\s?(?!v\b|volt|в\b|вольт)[^\W\d]{1,4})?"
+        self.version = [re.compile(p) for p in (rf"(?:{version}|{BEFORE}(?:aio|in one|v))[\s.:]*{whole}{end}", rf"{board}[\s.:]*{part}{end}", rf"(?<![\d.,]){whole}[.]?{small}\s*{version}", rf"(?<![\d.,]){part}{small}(?:\s+az?)?\s*{board}",
+                                                rf"^\W*(?:[^\W\d]+\W+){{0,2}}{part}\W*$")]
         # Where only an accent keeps two numbers apart (Norwegian "åttende", the 8th, and "attende", the 18th), it counts.
         all_ = [(w, n) for n, words in enumerate(texts["count"], 1) for w in words.split("|") if w]
         twice = lambda w: len({n for x, n in all_ if fold(x) == fold(w)}) > 1
         self.numbers = [(way, sorted(((way(w), n) for w, n in all_ if (way is not fold) == twice(w)), key=lambda x: -len(x[0]))) for way in (str.lower, fold)]
 
+    def _board(self, text):
+        """The boards that are named in it, and the text without that: a version is no pin."""
+        text, said = TEENSY.sub(" . ", text), set()
+        for board in ("v4", "v2"):
+            if self.words[board].search(text):
+                said.add(board)
+                text = self.words[board].sub(" . ", text)
+        for way in self.version:
+            if not said or way is self.version[0]:
+                said |= {{"4": "v4", "2": "v2"}.get(m[1], "else") for m in way.finditer(text)}
+                text = way.sub(" . ", text)
+        return said, text
+
     def told(self, text, one=False):
         """{"frame": "joint", ...}: what the driver says that there is on the tractor. one: in a question like "Motor or valve?" neither is what there is."""
         text, out = " ".join(fold(text).split()), {}
+        boards = self._board(text)[0]
         for ask, ways in self.data["hear"].items():         # the surer word stands first: a "Keya motor" is not just any motor
-            said = [w for w in ways if w in self.words and self.words[w].search(text)]
+            said = [w for w in ways if (w in boards if ask == "board" else w in self.words and any(self._there(text, m, w) for m in self.words[w].finditer(text)))]
             if said[:1] == ["keya"] and "motor" in said:
                 said.remove("motor")
             if said and not (one and len(said) > 1):
                 out[ask] = said[0]
         return out
 
+    def _there(self, text, m, what):
+        """Is it there, or is it named to say that it is not: "no Keya motor"? And wheels that are driven are not steered."""
+        before = text[:m.start()][max([x.end() for x in STOPS.finditer(text[:m.start()])], default=0):]
+        after = STOPS.split(text[m.end():], maxsplit=1)[0]
+        if what == "other" and self.pull.search(before + m[0] + after):
+            return False
+        if _sign(before + m[0] + after):
+            return not (any(w in before[-4 * NEAR:] for w in self.no) or any(w in after[:4 * NEAR] for w in self.no_after))
+        return not (self.no & set(re.sub(r"[^\w\s']", " ", before).split()[-NEAR:]) or self.no_after & set(re.sub(r"[^\w\s']", " ", after).split()[:NEAR + 1]))
+
     def pin(self, text):
-        """The number of a pin in a question, None when there is none, or more than one."""
-        found = {int(n) for n in re.findall(r"(?<![\d.,])\d+(?![\d]|[.,]\d)", text)}
-        for way, words in () if found else self.numbers:
+        """The number of a pin in a question, None when there is none, or more than one. "Twelve volts" are no pin, and "a motor" is not pin one."""
+        for volts, sign in ((" volt", "Vv\u0412"), (" amp", "Aa\u0410")):         # "12 V" and "12v"; a small letter by itself is a word in many languages
+            text = re.sub(rf"(?<=\d)(?:\s?[{sign[0]}{sign[2]}]|{sign[1]})(?!\w)", volts, text)
+        text = rest if (rest := self._board(fold(text))[1]) != fold(text) else text
+        named, words = self.words["pin"].search(fold(text)), len(WORD.findall(text))
+        short = len(re.findall(r"[^\W_]", text)) <= 6 if _sign(text) else words <= 3
+        found = {int(m[0]) for m in re.finditer(r"(?<![\d.,])\d+(?![\d]|[.,]\d)", text) if not OF.match(text, m.end())}
+        found = {n for n in found if named or short or n > 4}               # "the two cables", "2 motors"
+        for way, all_ in () if found or not (named or short) else self.numbers:
             text = way(text)
-            for word, n in words:
+            for word, n in all_:
                 pattern = re.escape(word) if _sign(word) else BEFORE + re.escape(word) + AFTER
-                if re.search(pattern, text):
-                    found.add(n)
+                if hits := list(re.finditer(pattern, text)):
+                    if any(not OF.match(text, m.end()) and (self._at_pin(text, m) if named else fold(word) not in ARTICLES) for m in hits):
+                        found.add(n)
                     text = re.sub(pattern, " . ", text)
         found = {n for n in found if 1 <= n <= 23}
         return found.pop() if len(found) == 1 else None
+
+    def _at_pin(self, text, m):
+        """Does a number that was said as a word belong to the word for a pin? "Pin eighteen", "the eighteenth pin", and not "which pin do the two cables go to"."""
+        for p in self.words["pin"].finditer(fold(text) if len(fold(text)) == len(text) else text):
+            between = text[p.end():m.start()] if p.end() <= m.start() else text[m.end():p.start()] if m.end() <= p.start() else ""
+            if len(between) <= 4 if _sign(p[0]) else len(between.split()) <= 1:
+                return True
+        return False
 
     def _line(self, code):
         mark, code = ("look", code[1:]) if code[0] == "!" else ("", code)

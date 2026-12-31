@@ -20,7 +20,7 @@
   "box-dry": "Tienila all'asciutto, e lascia spazio per arrivare alle spine.",
   "box-zero": "Poi mettiti in piano e azzera l'inclinazione.",
   "in-teensy": "Teensy 4.1: il piccolo computer. Legge i sensori e comanda lo sterzo.",
-  "in-cytron": "Cytron MD13S: dà potenza al motore dello sterzo o alla valvola, 13 ampere continui.",
+  "in-cytron": "Cytron MD13S: dà potenza al motore dello sterzo o alla valvola, 13 ampere continui. Una valvola Danfoss ne fa a meno.",
   "in-tilt": "BNO085: il sensore di inclinazione. Sente come il trattore pende e gira.",
   "in-gps": "Il ricevitore GPS nel suo zoccolo, per esempio un F9P o un UM982.",
   "in-ads": "ADS1115: legge il sensore ruote, con grande finezza.",
@@ -38,22 +38,22 @@
   "two-two": "Con due lo sa anche da fermo, e aiutano quando vai pianissimo.",
   "two-apart": "Due devono stare ad almeno 150 cm, di traverso sul tetto, e vogliono un ricevitore per due, per esempio un UM982, o due ricevitori. La destra dà la posizione.",
   "drive-ready": "Predisposto di fabbrica per la sterzata: spesso la scatola lo comanda via CAN, o con la valvola che c'è. Allora non serve un motore.",
-  "drive-keya": "Motore Keya: prende il posto del volante e riceve ordini via CAN, pin 16 e 17. La corrente viene dalla batteria con un interruttore suo, mai attraverso la scatola.",
+  "drive-keya": "Motore Keya: prende il posto del volante e riceve ordini via CAN, pin 16 e 17. La corrente viene direttamente dalla batteria con un fusibile e un interruttore suoi, mai attraverso la scatola. La scatola ha bisogno del firmware fatto per Keya.",
   "drive-motor": "Un altro motore elettrico che gira il volante: la scatola lo comanda dai pin 5 e 6. Spento non deve frenare il volante, quindi vuole frizione o relè.",
   "drive-valve": "Valvola idraulica: niente sul volante, ma deve essere adatta allo sterzo del trattore.",
   "valve-four": "Quattro: centro aperto. La valvola va tra la pompa e i tubi dello sterzo.",
   "valve-five": "Cinque: load sensing. Serve una valvola fatta apposta.",
   "valve-lock": "La valvola vuole un blocco, perché da spenta non sterzi: con un relè sul pin 7. Solo una valvola Danfoss va al pin 7 senza relè.",
-  "valve-pressure": "Scarica la pressione prima di aprire un tubo: resta anche a motore spento. Mai cercare perdite con la mano, l'olio entra nella pelle.",
+  "valve-pressure": "Spegni il motore e scarica la pressione prima di aprire un tubo: resta anche a motore spento. Mai cercare perdite con la mano, l'olio entra nella pelle.",
   "valve-who": "Io lo farei fare a chi lavora con l'idraulica tutti i giorni.",
   "power-pins": "Più al pin 22, meno al pin 23.",
   "power-volts": "Il pin 22 è per 12 volt. Non ho trovato nulla che ammetta 24 lì.",
-  "power-motor": "Un motore da 24 volt ha la sua alimentazione sul pin 18, con fusibile di 10 ampere al massimo, e solo se la scheda è preparata.",
+  "power-motor": "All-in-One 4: il motore ha un'alimentazione tutta sua sul pin 18, a 12 o 24 volt secondo quello che gli serve, con un fusibile di 10 ampere al massimo. Prima guarda la tua scheda: sulla versione 4.1 bisogna tagliare una pista prima di metterci 24 volt, sulla scheda piccola (Micro) bisogna saldare un filo.",
   "power-wires": "Fili: 0,5 mm² per sensori e interruttori, 1 mm² per alimentazione e motore.",
   "power-fuse": "Quanto grande debba essere il fusibile generale non l'ho trovato in nessuno schema. Chiedi a chi ha fatto la scatola.",
   "power-usb": "Mai avere insieme il cavo USB nel Teensy e i 12 volt sulla scatola. Può bruciare l'elettronica.",
   "grab-motor": "Motore: la scatola sente dalla corrente quanto fatica il motore, o un sensore sul piantone si accorge che giri tu.",
-  "grab-valve": "Valvola: un sensore di pressione nel tubo dello sterzo, o un sensore sul piantone, sul pin 10.",
+  "grab-valve": "Valvola: un sensore di pressione alla valvola, nel tubo che alimenta l'idroguida, o un sensore sul piantone, sul pin 10. Con il load sensing chiedi al costruttore della valvola dove va.",
   "grab-switch": "Oltre a questo serve un interruttore per la guida, e uno che toglie subito la corrente.",
   "grab-try": "Prova da fermo, poi piano. E di nuovo ogni volta che cambi qualcosa.",
   "switch-steer": "Guida: pin 8. Un interruttore o un pulsante, e dici al programma quale è.",
@@ -61,7 +61,7 @@
   "test-box": "Scatola accesa, motore ancora spento: la luce di rete diventa verde, e il programma vede il modulo di sterzo.",
   "test-angle": "Gira il volante a mano: l'angolo si muove liscio, sinistra è meno, destra è più, e dritto è circa zero.",
   "test-sizes": "Inserisci le misure di antenna e trattore, aspetta l'RTK e azzera l'inclinazione in piano.",
-  "test-motor": "Motore acceso, con spazio attorno e la mano sull'interruttore. Se gira al contrario, invertilo nelle impostazioni.",
+  "test-motor": "Motore acceso, con spazio attorno, nessuno vicino alle ruote o allo snodo, e la mano sull'interruttore. Se gira al contrario, invertilo nelle impostazioni.",
   "test-grab": "Prendi il volante: deve mollare. Usa l'interruttore: lo stesso. Se non lo fa, non guidare.",
   "test-drive": "Poi la prima linea, piano, in un campo grande e libero. La procedura guidata dello sterzo ti accompagna in tutto.",
   "steers-chain": "Per questo un piccolo difetto si vede ovunque: sensore lento, altezza antenna sbagliata o gioco allo sterzo sembrano tutti uno sbandare.",
@@ -70,7 +70,15 @@
   "rtk-near": "Più la stazione è vicina, meglio è.",
   "rtk-fix": "Solo con \"RTK Fix\" è così preciso. Con \"Float\" può sbagliare di circa 20 o 30 cm.",
   "tilt-turn": "Sente anche subito ogni curva, prima che la mostrino i satelliti.",
-  "tilt-zero": "Per questo il suo zero deve essere giusto, e la scatola non deve muoversi."
+  "tilt-zero": "Per questo il suo zero deve essere giusto, e la scatola non deve muoversi.",
+  "drive-keya-2": "All-in-One 2: alcune di queste schede hanno corrente sul pin 16. Guarda la tua prima di collegarci il CAN.",
+  "valve-some": "Alcuni trattori vogliono una valvola speciale, qualunque sia il numero dei tubi, per esempio alcuni Fendt, il John Deere 4000 e il Case Quadtrac. Chiedi prima di comprare.",
+  "power-off": "Prima di lavorare sui fili, stacca il cavo del meno dalla batteria.",
+  "power-motor-2": "All-in-One 2: non mettere mai l'alimentazione del motore sul pin 18, lì c'è il CAN. Per i 24 volt la scheda ha un morsetto suo, e un ponticello. Il suo ingresso normale porta solo 3 ampere, quindi un motore da 12 volt ha bisogno di fili in più.",
+  "power-motor-else": "L'ingresso che alimenta il motore non è lo stesso su tutte le schede: guarda lo schema della tua, o chiedi a chi l'ha costruita.",
+  "test-lock": "A sterzo automatico spento, il pin 7 deve segnare 0 volt. Se ce ne sono 12, i relè sono impostati al contrario («Inverti i relè»): non partire.",
+  "test-free": "A sterzo automatico spento e motore acceso, il volante deve girare a mano con la stessa facilità di prima, da tutte e due le parti.",
+  "test-road": "Solo in campo: sulla strada pubblica lo sterzo automatico resta spento."
  },
  "box": {
   "silent": "Non sento niente dal modulo di sterzo. Guarda la sua alimentazione e il cavo di rete.",
@@ -113,6 +121,10 @@
   "more": "Altro su questo"
  },
  "words": {
+  "pin": ["pin", "piedino", "contatto", "terminale"],
+  "no": ["non", "senza", "nessun", "nessuna", "né"],
+  "no-after": [],
+  "pull": ["trazione", "motrici", "4x4"],
   "axle": [
    "ruote davanti",
    "ruote anteriori",
@@ -176,21 +188,21 @@
    "versione 4",
    "versione quattro",
    "v4",
-   "4.1",
-   "4.5",
-   "4,1",
-   "4,5",
    "all-in-one 4"
   ],
   "v2": [
    "versione 2",
    "versione due",
    "v2",
-   "2.4",
-   "2.5",
-   "2,4",
-   "2,5",
    "all-in-one 2"
+  ],
+  "version": [
+   "version"
+  ],
+  "board": [
+   "board",
+   "pcb",
+   "scheda"
   ]
  },
  "count": [
@@ -220,7 +232,7 @@
  ],
  "plug": {
   "side": "Vista di fronte, guardando dentro la presa sulla scatola",
-  "sure": "Prima di collegare, trova il pin 1 col tester: ha 5 volt verso massa. E cerca i numeri sulla spina stessa.",
+  "sure": "Prima di collegare qualsiasi cosa: trova i pin 22 e 23 dai numeri sulla spina stessa, e metti 12 volt su questi due con un piccolo fusibile. Poi il tester deve segnare 5 volt sul pin 1 verso massa.",
   "which": "Che scheda c'è nella scatola? I pin non sono uguali su tutte.",
   "unknown": "Non conosco i pin di questa scheda, e un pin sbagliato può bruciare l'elettronica. Guarda il suo schema, o chiedi a chi l'ha fatta.",
   "pin": "Pin {n}",
@@ -231,7 +243,7 @@
   "motor-left": "Motore o valvola, sinistra",
   "motor-right": "Motore o valvola, destra",
   "motor-right-2": "Motore o valvola, destra, o il blocco, secondo il ponticello sulla scheda",
-  "lock": "12 volt mentre sterza: per il blocco della valvola, o un relè che libera il motore",
+  "lock": "12 volt mentre sterza: per un relè che apre il blocco della valvola o libera il motore. Solo una valvola Danfoss va qui senza relè",
   "steer-switch": "Interruttore o pulsante di guida, l'altro filo a massa",
   "work-switch": "Interruttore di lavoro, l'altro filo a massa",
   "grab": "Sensore di pressione o di rotazione, secondo il ponticello sulla scheda. Mai più di 5 volt",

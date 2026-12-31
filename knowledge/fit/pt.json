@@ -20,7 +20,7 @@
   "box-dry": "Mantenha-a seca e deixe espaço para chegar às fichas.",
   "box-zero": "Depois, em terreno plano, ponha a inclinação a zero.",
   "in-teensy": "Teensy 4.1: o pequeno computador. Lê os sensores e comanda a direção.",
-  "in-cytron": "Cytron MD13S: dá potência ao motor de direção ou à válvula, 13 amperes em contínuo.",
+  "in-cytron": "Cytron MD13S: dá potência ao motor de direção ou à válvula, 13 amperes em contínuo. Uma válvula Danfoss passa sem ele.",
   "in-tilt": "BNO085: o sensor de inclinação. Sente como o trator pende e vira.",
   "in-gps": "O recetor GPS no seu encaixe, por exemplo um F9P ou um UM982.",
   "in-ads": "ADS1115: lê o sensor de ângulo das rodas, com muita finura.",
@@ -38,22 +38,22 @@
   "two-two": "Duas sabem-no também parado, e ajudam a andar muito devagar.",
   "two-apart": "Duas têm de estar a pelo menos 150 centímetros, atravessadas no tejadilho, e pedem um recetor para duas, como um UM982, ou dois recetores. A da direita dá a posição.",
   "drive-ready": "Preparado de fábrica: muitas vezes a caixa comanda-o por CAN, ou pela válvula que lá está. Então não precisa de motor.",
-  "drive-keya": "Motor Keya: ocupa o lugar do volante e recebe ordens por CAN, pinos 16 e 17. A corrente vem direta da bateria com interruptor próprio, nunca pela caixa.",
+  "drive-keya": "Motor Keya: ocupa o lugar do volante e recebe ordens por CAN, pinos 16 e 17. A corrente vem direta da bateria com fusível e interruptor próprios, nunca pela caixa. A caixa precisa do firmware feito para o Keya.",
   "drive-motor": "Outro motor elétrico que roda o volante: a caixa comanda-o pelos pinos 5 e 6. Desligado não pode travar o volante, por isso precisa de embraiagem ou relé.",
   "drive-valve": "Válvula hidráulica: nada no volante, mas tem de servir à direção do trator.",
   "valve-four": "Quatro: centro aberto. A válvula vai entre a bomba e os tubos de direção.",
   "valve-five": "Cinco: load sensing. Pede uma válvula própria para isso.",
   "valve-lock": "A válvula precisa de um bloqueio para não guiar desligada: por um relé no pino 7. Só uma válvula Danfoss liga ao pino 7 sem relé.",
-  "valve-pressure": "Alivie a pressão antes de abrir um tubo: fica lá com o motor parado. Nunca procure fugas com a mão, o óleo atravessa a pele.",
+  "valve-pressure": "Pare o motor e alivie a pressão antes de abrir um tubo: ela fica lá mesmo com o motor parado. Nunca procure fugas com a mão, o óleo atravessa a pele.",
   "valve-who": "Eu deixava isto a alguém que trabalhe com hidráulica todos os dias.",
   "power-pins": "Positivo no pino 22, negativo no pino 23.",
   "power-volts": "O pino 22 é para 12 volts. Não encontrei nada que permita 24 aí.",
-  "power-motor": "Um motor de 24 volts tem alimentação própria no pino 18, com fusível de 10 amperes no máximo, e só se a placa estiver preparada.",
+  "power-motor": "All-in-One 4: o motor tem alimentação própria no pino 18, de 12 ou 24 volts conforme precisar, com um fusível de 10 amperes no máximo. Veja primeiro a sua placa: na versão 4.1 é preciso cortar uma pista antes de lá meter 24 volts, na placa pequena (Micro) é preciso soldar um fio.",
   "power-wires": "Fios: 0,5 mm² para sensores e interruptores, 1 mm² para alimentação e motor.",
   "power-fuse": "O valor do fusível principal não o achei em nenhum desenho. Pergunte a quem montou a sua caixa.",
   "power-usb": "Nunca tenha o cabo USB na Teensy e 12 volts na caixa ao mesmo tempo. Pode matar a eletrónica.",
   "grab-motor": "Motor: a caixa sente pela corrente o esforço do motor, ou um sensor na coluna de direção nota que roda o volante.",
-  "grab-valve": "Válvula: um sensor de pressão no tubo de direção, ou um sensor na coluna, no pino 10.",
+  "grab-valve": "Válvula: um sensor de pressão junto à válvula, no tubo que alimenta o orbitrol, ou um sensor na coluna de direção, no pino 10. Com load sensing, pergunte ao fabricante da válvula onde se liga.",
   "grab-switch": "Além disso precisa de um interruptor para a direção, e de outro que corte logo a corrente.",
   "grab-try": "Experimente parado, depois devagar. E outra vez sempre que mudar alguma coisa.",
   "switch-steer": "Direção: pino 8. Interruptor ou botão, e diz ao programa qual é.",
@@ -61,7 +61,7 @@
   "test-box": "Caixa ligada, motor ainda desligado: a luz de rede fica verde e o programa vê o módulo da direção.",
   "test-angle": "Rode o volante à mão: o ângulo mexe suave, esquerda é menos, direita é mais, e a direito fica perto de zero.",
   "test-sizes": "Introduza as medidas da antena e do trator, espere pelo RTK e ponha a inclinação a zero em terreno plano.",
-  "test-motor": "Motor ligado, com espaço à volta e a mão no interruptor. Se rodar ao contrário, inverta-o nas definições.",
+  "test-motor": "Ligue o motor com espaço à volta, sem ninguém perto das rodas nem da articulação, e com a mão no interruptor. Se rodar ao contrário, inverta-o nas definições.",
   "test-grab": "Agarre o volante: tem de largar. Use o interruptor: o mesmo. Se não largar, não ande.",
   "test-drive": "Depois a primeira linha, devagar, num campo grande e livre. O Steer Wizard do programa guia-o em tudo isto.",
   "steers-chain": "Por isso um pequeno defeito aparece em todo o lado: sensor solto, altura de antena errada ou folga na direção parecem todos ziguezague.",
@@ -70,7 +70,15 @@
   "rtk-near": "Quanto mais perto a estação, melhor.",
   "rtk-fix": "Só com \"RTK Fix\" é assim tão exato. Com \"Float\" pode falhar uns 20 ou 30 centímetros.",
   "tilt-turn": "Também sente cada viragem de imediato, antes de os satélites a mostrarem.",
-  "tilt-zero": "Por isso o zero tem de estar certo, e a caixa não pode mexer."
+  "tilt-zero": "Por isso o zero tem de estar certo, e a caixa não pode mexer.",
+  "drive-keya-2": "All-in-One 2: algumas destas placas têm alimentação no pino 16. Veja a sua antes de lá ligar o CAN.",
+  "valve-some": "Alguns tratores precisam de uma válvula especial, tenham os tubos que tiverem, por exemplo alguns Fendt, os John Deere da série 4000 e o Case Quadtrac. Pergunte antes de comprar.",
+  "power-off": "Antes de mexer nos fios, desligue o cabo negativo da bateria.",
+  "power-motor-2": "All-in-One 2: nunca ligue a alimentação do motor ao pino 18, aí é o CAN. Para 24 volts a placa tem um terminal próprio e um jumper. A entrada normal aguenta só 3 amperes, por isso um motor de 12 volts precisa de fios extra.",
+  "power-motor-else": "A entrada que alimenta o motor não é a mesma em todas as placas: veja o desenho da sua, ou pergunte a quem a montou.",
+  "test-lock": "Com a direção desligada, o pino 7 tem de mostrar 0 volts. Se tiver 12 volts, os relés estão ajustados ao contrário (\"Inverter relés\"): não ande.",
+  "test-free": "Com a direção desligada e o motor a trabalhar, o volante tem de rodar à mão tão facilmente como antes, para os dois lados.",
+  "test-road": "Só no campo: na via pública a direção fica desligada."
  },
  "box": {
   "silent": "Não ouço nada do módulo da direção. Veja a alimentação e o cabo de rede.",
@@ -113,6 +121,10 @@
   "more": "Mais sobre isto"
  },
  "words": {
+  "pin": ["pino", "pin", "contacto", "terminal"],
+  "no": ["não", "sem", "nenhum", "nenhuma"],
+  "no-after": [],
+  "pull": ["tração", "motrizes", "motriz", "4x4"],
   "axle": [
    "rodas da frente",
    "roda da frente",
@@ -174,21 +186,21 @@
    "versão 4",
    "versão quatro",
    "v4",
-   "4.1",
-   "4.5",
-   "4,1",
-   "4,5",
    "all-in-one 4"
   ],
   "v2": [
    "versão 2",
    "versão dois",
    "v2",
-   "2.4",
-   "2.5",
-   "2,4",
-   "2,5",
    "all-in-one 2"
+  ],
+  "version": [
+   "versao"
+  ],
+  "board": [
+   "board",
+   "pcb",
+   "placa"
   ]
  },
  "count": [
@@ -218,7 +230,7 @@
  ],
  "plug": {
   "side": "Visto de frente, a olhar para a tomada na caixa",
-  "sure": "Antes de ligar, ache o pino 1 com um multímetro: tem 5 volts contra a massa. E procure os números na própria ficha.",
+  "sure": "Antes de ligar seja o que for: ache os pinos 22 e 23 pelos números na própria ficha e meta 12 volts nesses dois através de um fusível pequeno. Depois um multímetro tem de mostrar 5 volts no pino 1 contra a massa.",
   "which": "Que placa está na caixa? Os pinos não são iguais em todas.",
   "unknown": "Não conheço os pinos desta placa, e um pino errado pode queimar a eletrónica. Veja o desenho dela, ou pergunte a quem a montou.",
   "pin": "Pino {n}",
@@ -229,7 +241,7 @@
   "motor-left": "Motor ou válvula, esquerda",
   "motor-right": "Motor ou válvula, direita",
   "motor-right-2": "Motor ou válvula, direita, ou o bloqueio, conforme o jumper da placa",
-  "lock": "12 volts enquanto guia: para o bloqueio da válvula, ou relé que solta o motor",
+  "lock": "12 volts enquanto guia: para um relé que abre o bloqueio da válvula ou solta o motor. Só uma válvula Danfoss liga aqui sem relé",
   "steer-switch": "Interruptor ou botão da direção, o outro fio à massa",
   "work-switch": "Interruptor de trabalho, o outro fio à massa",
   "grab": "Sensor de pressão ou de viragem, conforme o jumper da placa. Nunca mais de 5 volts",

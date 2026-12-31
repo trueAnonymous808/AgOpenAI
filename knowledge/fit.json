@@ -9,7 +9,7 @@
   "frame": ["other", "joint", "tracks", "axle"],
   "drive": ["keya", "ready", "valve", "motor"],
   "roof": ["two", "one"],
-  "board": ["v4", "v2"]
+  "board": ["v4", "v2", "else"]
  },
  "points": {
   "fit-plan": [],
@@ -20,18 +20,18 @@
   "fit-plug": [],
   "fit-antenna": [["antenna-plate"], ["antenna-along"], ["antenna-firm"], ["antenna-sizes", {"frame": ["axle", "tracks", "other"]}], ["antenna-sizes-joint", {"frame": ["joint"]}], ["antenna-why"]],
   "fit-two-antennas": [["two-one"], ["two-two"], ["two-apart"]],
-  "fit-drive": [["drive-ready", {"drive": ["ready"]}], ["drive-keya", {"drive": ["keya"]}], ["drive-motor", {"drive": ["motor"]}], ["drive-valve", {"drive": ["valve"]}]],
-  "fit-hydraulic": [["valve-four"], ["valve-five"], ["valve-lock"], ["!valve-pressure"], ["valve-who"]],
-  "fit-power": [["power-pins"], ["!power-volts"], ["power-motor", {"drive": ["motor", "valve"]}], ["power-wires"], ["power-fuse"], ["!power-usb"]],
+  "fit-drive": [["drive-ready", {"drive": ["ready"]}], ["drive-keya", {"drive": ["keya"]}], ["!drive-keya-2", {"drive": ["keya"], "board": ["v2"]}], ["drive-motor", {"drive": ["motor"]}], ["drive-valve", {"drive": ["valve"]}]],
+  "fit-hydraulic": [["valve-four"], ["valve-five"], ["!valve-some"], ["valve-lock"], ["!valve-pressure"], ["valve-who"]],
+  "fit-power": [["!power-off"], ["power-pins"], ["!power-volts"], ["power-motor", {"drive": ["motor", "valve"], "board": ["v4"]}], ["!power-motor-2", {"drive": ["motor", "valve"], "board": ["v2"]}], ["power-motor-else", {"drive": ["motor", "valve"], "board": ["else"]}], ["power-wires"], ["power-fuse"], ["!power-usb"]],
   "fit-override": [["grab-motor", {"drive": ["keya", "motor"]}], ["grab-valve", {"drive": ["valve"]}], ["grab-switch"], ["!grab-try"]],
   "fit-switches": [["switch-steer"], ["switch-work"]],
-  "fit-first-test": [["test-box"], ["test-angle"], ["test-sizes"], ["test-motor"], ["!test-grab"], ["test-drive"]],
+  "fit-first-test": [["test-box"], ["test-angle"], ["test-sizes"], ["!test-lock", {"drive": ["motor", "valve"]}], ["test-free"], ["test-motor"], ["!test-grab"], ["test-drive"], ["!test-road"]],
   "how-steering": [["steers-chain"], ["steers-cable"]],
   "how-rtk": [["rtk-way"], ["rtk-near"], ["rtk-fix"]],
   "how-tilt": [["tilt-turn"], ["tilt-zero"]],
   "box-data": []
  },
- "plan": [["@fit-box"], ["sensor-axle", {"frame": ["axle"]}], ["sensor-joint", {"frame": ["joint"]}], ["!sensor-tracks", {"frame": ["tracks"]}], ["!sensor-other", {"frame": ["other"]}], ["sensor-can", {"drive": ["ready"]}], ["@fit-antenna"], ["two-apart", {"roof": ["two"]}], ["antenna-sizes", {"frame": ["axle", "tracks", "other"]}], ["antenna-sizes-joint", {"frame": ["joint"]}], ["drive-ready", {"drive": ["ready"]}], ["drive-keya", {"drive": ["keya"]}], ["drive-motor", {"drive": ["motor"]}], ["drive-valve", {"drive": ["valve"]}], ["valve-who", {"drive": ["valve"]}], ["@fit-power"], ["power-pins", {"board": ["v4", "v2"]}], ["grab-motor", {"drive": ["keya", "motor"]}], ["grab-valve", {"drive": ["valve"]}], ["!grab-switch"], ["!test-grab"]],
+ "plan": [["@fit-box"], ["sensor-axle", {"frame": ["axle"]}], ["sensor-joint", {"frame": ["joint"]}], ["!sensor-tracks", {"frame": ["tracks"]}], ["!sensor-other", {"frame": ["other"]}], ["sensor-can", {"drive": ["ready"]}], ["@fit-antenna"], ["two-apart", {"roof": ["two"]}], ["antenna-sizes", {"frame": ["axle", "tracks", "other"]}], ["antenna-sizes-joint", {"frame": ["joint"]}], ["drive-ready", {"drive": ["ready"]}], ["drive-keya", {"drive": ["keya"]}], ["!drive-keya-2", {"drive": ["keya"], "board": ["v2"]}], ["drive-motor", {"drive": ["motor"]}], ["drive-valve", {"drive": ["valve"]}], ["valve-lock", {"drive": ["valve"]}], ["!valve-pressure", {"drive": ["valve"]}], ["valve-who", {"drive": ["valve"]}], ["!power-off"], ["@fit-power"], ["power-pins", {"board": ["v4", "v2"]}], ["power-motor", {"drive": ["motor", "valve"], "board": ["v4"]}], ["!power-motor-2", {"drive": ["motor", "valve"], "board": ["v2"]}], ["power-motor-else", {"drive": ["motor", "valve"], "board": ["else", null]}], ["grab-motor", {"drive": ["keya", "motor"]}], ["grab-valve", {"drive": ["valve"]}], ["!grab-switch"], ["!test-lock", {"drive": ["motor", "valve"]}], ["test-free"], ["!test-grab"], ["!test-road"]],
  "plug": {
   "v4": [["sensor", "sensor-plus"], ["sensor", "sensor-signal"], ["sensor", "sensor-second"], ["sensor", "sensor-ground"], ["move", "motor-left"], ["move", "motor-right"], ["move", "lock"], ["switch", "steer-switch"], ["switch", "work-switch"], ["switch", "grab"], ["none", "direct"], ["none", "direct"], ["none", "direct"], ["speed", "speed-plus"], ["speed", "speed-minus"], ["can", "can-high"], ["can", "can-low"], ["power", "motor-power"], ["none", "empty"], ["power", "out"], ["power", "ground"], ["power", "plus"], ["power", "minus"]],
   "v2": [["sensor", "sensor-plus"], ["sensor", "sensor-signal"], ["sensor", "sensor-second"], ["sensor", "sensor-ground"], ["move", "motor-left"], ["move", "motor-right-2"], ["move", "lock"], ["switch", "steer-switch"], ["switch", "work-switch"], ["switch", "grab-2"], ["none", "direct"], ["none", "direct"], ["none", "direct"], ["speed", "speed-plus"], ["speed", "speed-minus"], ["can", "can-high-2"], ["can", "can-low"], ["can", "can2-high"], ["can", "can2-low"], ["power", "out"], ["power", "ground"], ["power", "plus"], ["power", "minus"]]

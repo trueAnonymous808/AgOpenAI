@@ -971,6 +971,9 @@ const CASES = {
       await button(p, T.v4, '.aoa-way'); await until('the pins', () => p.js(`() => document.querySelectorAll('.aoa-pin').length === 23`));
       assert.deepEqual(await p.js(`() => [...document.querySelectorAll('.aoa-plug div')].map(d => [...d.children].map(e => +e.innerText))`), [[1, 2, 3, 4, 5, 6, 7, 8], [9, 10, 11, 12, 13, 14, 15], [16, 17, 18, 19, 20, 21, 22, 23]]);
       await pin(18); assert.ok((await says()).includes(P['motor-power'])); await p.picture('fit-plug-hu'); assert.ok(await p.js(`() => { const r = document.querySelector('.aoa-pin').getBoundingClientRect(); return r.width >= 44 && r.height >= 48; }`));
+      // The board that is named in a question is the one that is shown, whatever was touched before; touched, it stays.
+      await p.js(`t => { document.querySelector('.aoa-ask input').value = t; document.querySelector('.aoa-ask button').click(); }`, 'Ampseal csatlakozó kiosztása a 18-as, 2.4-es panel?');
+      await until('the board that was named', async () => (await says()).includes(P['can2-high'])); assert.ok(!(await p.text()).includes(P['motor-power']));
       await button(p, T.v2, '.aoa-way'); await until('the other board', async () => (await says()).includes(P['can2-high'])); assert.ok(!(await says()).includes(P['motor-power']));
       await button(p, T.else, '.aoa-way'); await until('unknown', async () => (await p.text()).includes(P.unknown)); assert.equal(await p.js(`() => document.querySelectorAll('.aoa-pin').length`), 0);
       await p.click('.aoa-body .aoa-back'); await until('menu', () => p.js(`() => !!document.querySelector('.aoa-tile')`));
@@ -1018,6 +1021,12 @@ const CASES = {
       await p.js(`() => document.querySelectorAll('.aoa-add button')[0].click()`); await until('300 km can not be', async () => (await rows())[0][1] === 'km' && await odd() && !await out());
       await put(0, '0,3'); await until('kilometres', async () => await out() === 'Ez 7,52 ha.' && !await odd());
       await button(p, S.anew); await until('empty', async () => (await rows()).every(r => r[0] === '') && !await out() && !await odd());
+      // A big number as one writes it there; one more goes where none is yet.
+      await put(0, '1.200'); await put(1, '300'); await until('twelve hundred', async () => await out() === 'Ez 36 ha.');
+      await button(p, S.anew); await until('empty again', async () => (await rows()).every(r => r[0] === ''));
+      await type('300 méter'); await until('the first', async () => (await rows())[0][0] === '300'); await type('200 méter'); await until('the second', async () => await out() === 'Ez 6 ha.'); assert.deepEqual(await rows(), [['300', 'm'], ['200', 'm']]);
+      // A number in a question, and one in an order, is none for the card.
+      await home(); await ask('sum-seed'); await type('Mire való a 18-as láb azon a nagy csatlakozón?'); await until('a question with a number', async () => !await p.js(`() => !!document.querySelector('.aoa-add')`));
       await home(); await ask('sum-seed'); await type('350 szem, 48 gramm, 95 százalék'); await until('the seed', async () => await out() === 'Ez 177 kg/ha.');
       assert.ok(await p.js(`() => [...document.querySelectorAll('.aoa-add input, .aoa-unit:not(:disabled)')].every(e => e.getBoundingClientRect().height >= 48) && document.querySelector('.aoa-body').scrollWidth <= document.querySelector('.aoa-body').clientWidth`)); await p.picture('sum-seed-hu');
       // Anything else that is said there is a question as ever.
@@ -1059,6 +1068,23 @@ const CASES = {
       const old = await open('hu&sim=0'); await old.click('#st-ask'); await until('menu', () => old.js(`() => !!document.querySelector('.aoa-tile')`));
       await old.js(`t => { m.sim = true; document.querySelector('.aoa-ask input').value = t; document.querySelector('.aoa-ask button').click(); }`, 'Kapcsold ki a szimulátort');
       await until('where it is', async () => (await old.text()).includes('„SZIM”')); assert.deepEqual(await old.js('() => sent'), []);
+    });
+  },
+  // The rest of the map at a word: one section, the rows of the turn, nearer and farther, and what there is none of.
+  async 'the map at a word: a section by its number, rows, nearer and tilted'() {
+    await stage({ sound: NOTHING, model: async () => ({ text: '' }) }, async ({ open }) => {
+      const p = await open('hu'), T = DEEDS.text, sent = () => p.js('() => sent.splice(0)'), v = () => p.js('() => ({ ...view })');
+      const type = words => p.js(`t => { document.querySelector('.aoa-ask input').value = t; document.querySelector('.aoa-ask button').click(); }`, words), says = what => until(what, async () => (await p.text()).replace(/[\u2068\u2069]/g, '').includes(what));
+      const did = (id, n) => says(DEEDS.deeds[id].did.replace('{n}', n));
+      await p.click('#st-ask'); await until('menu', () => p.js(`() => !!document.querySelector('.aoa-tile')`));
+      await type('Kapcsold ki a harmadik szakaszt!'); await did('section-off', 3); assert.deepEqual(await sent(), ['section.toggle|2', 'section.toggle|2']); await p.picture('section-hu');
+      await button(p, T.undo); await did('section-on', 3); assert.deepEqual(await sent(), ['section.toggle|2']);
+      await type('Kapcsold ki a kilencedik szakaszt'); await says(T.few.replace('{n}', 6)); assert.deepEqual(await sent(), []);
+      await type('Hagyj ki két sort'); await did('skip', 2); assert.equal((await sent()).length, 2); await type('Ne hagyj ki sort'); await did('skip-off'); assert.equal((await sent()).length, 8);
+      await type('Kapcsol ki a harmadik szakaszt'); await says(DEEDS.deeds['section-off'].ask.replace('{n}', 3)); await button(p, T.do); await did('section-off', 3); await sent();
+      await type('Nagyíts!'); await did('zoom-in'); await button(p, T.more); await until('nearer still', async () => (await v()).scale > 11); await button(p, T.undo); await did('zoom-out');
+      await type('Térnézet'); await did('deep'); assert.equal((await v()).tilt, 1.1); await type('Felülnézet'); await did('flat'); assert.equal((await v()).tilt, 0); assert.deepEqual(await sent(), []);
+      await type('Mutasd a művelőutakat'); await did('tram-on'); await type('Tedd vissza a vonalat a helyére'); await says(DEEDS.deeds['line-zero'].is);
     });
   },
   // It takes a moment until it is known whether there is a microphone, and longer until it is open. A finger may be on its way to the steering then: nothing may move under it.

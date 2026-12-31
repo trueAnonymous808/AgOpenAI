@@ -52,9 +52,11 @@ const AgOpenAI = (() => {
   const KEYS = 'M3.5 6.5h17a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zM6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M8 14h8';
   // What takes a deed back, where something does; and the question that says why it may have been refused.
   const BACK = Object.fromEntries([['steer-on', 'steer-off'], ['sections-on', 'sections-off'], ['turns-on', 'turns-off'], ['contour-on', 'contour-off'], ['headland-on', 'headland-off'], ['line-left', 'line-right'],
-    ['line-next', 'line-before'], ['night', 'day'], ['sim-on', 'sim-off'], ['sim-go', 'sim-stop']].flatMap(([a, b]) => [[a, b], [b, a]]));
+    ['line-next', 'line-before'], ['night', 'day'], ['sim-on', 'sim-off'], ['sim-go', 'sim-stop'],
+    ['section-on', 'section-off'], ['pick-on', 'pick-off'], ['tram-on', 'tram-off'], ['zoom-in', 'zoom-out'], ['flat', 'deep']].flatMap(([a, b]) => [[a, b], [b, a]]));
   const WHY = { 'steer-on': 'no-steer', 'sections-on': 'sections', 'turns-on': 'no-turn', 'turn-left': 'no-turn', 'turn-right': 'no-turn', 'line-left': 'choose-line', 'line-right': 'choose-line', 'line-here': 'choose-line',
-    'line-next': 'choose-line', 'line-before': 'choose-line', 'contour-on': 'contour', 'headland-on': 'headland' };
+    'line-next': 'choose-line', 'line-before': 'choose-line', 'contour-on': 'contour', 'headland-on': 'headland', 'line-zero': 'choose-line' };
+  const COUNTED = /^(section-(on|off)|skip)$/;         // the number says which one, or how many: no centimetres
   const LATE = 8000, SOON = 1500, FRESH = 500, TWICE = 400, NEAR = 90;    // ms, and pixels: what was understood later than that after it was said is asked back; the page of the program has to begin with it by then; between two looks at how it is; two touches that are one, and how near to each other
   // Agronika's sign: an A whose sides are two rows that run to the horizon, and between them the bars of a voice.
   const SIGN = ['M7 40 21.3 9.7a3 3 0 0 1 5.4 0L41 40', 'M17.5 40v-6', 'M24 40V22', 'M30.5 40v-6'];
@@ -166,8 +168,8 @@ const AgOpenAI = (() => {
     });
     // A question in the driver's own words.
     async function wants(say, show) {
-      if (card === reckons && await adding(say, true)) return;
       const mine = ++turn, asked = able(waiting()), sure = await means(say);
+      if (mine === turn && card === reckons && await adding(say, true, sure)) return;
       if (mine === turn) get({ do: 'find', text: say, ...asked, ...(sure ? { sure } : {}), ...(last ? { after: last.id, shown: last.shown } : {}) }, show);
     }
     /* Reading aloud. A question that was spoken is answered aloud, any other when the button at the answer is touched. Another touch ends it, and so do the next question
@@ -416,17 +418,17 @@ const AgOpenAI = (() => {
     /* What the driver wants done. The service only says what it was; it is done by the program's page (deeds.js), and what is told here is what the program tells back. */
     let pending = null;                          // "Shall I ...?": as long as that stands there
     const waiting = () => !panel.hidden && body.querySelector('.aoa-shall') ? pending : null;
-    const asItIs = () => { const at = act && now(); return { ...(state() || {}), ...(at ? { contour: !!at.contour } : {}), ...(at && 'simSpeed' in at ? { sim: !!at.sim, simSpeed: at.simSpeed } : {}) }; };      // with what the tiles know, too
+    const asItIs = () => { const at = act && now(); return { ...(state() || {}), ...(at ? { contour: !!at.contour } : {}), ...(at && 'simSpeed' in at ? { sim: !!at.sim, simSpeed: at.simSpeed } : {}), ...(at?.view ? { view: true } : {}) }; };      // with what the tiles know, too
     const able = asked => act ? { act: true, ...(asked ? { asked } : {}) } : {};
     const long = cm => `\u2066${inches() ? +(cm / 2.54).toFixed(1) + ' in' : +cm.toFixed(1) + ' cm'}\u2069`;
-    const filled = (what, cm, name) => cm > 0 ? what.replace('{n}', long(cm)) : what.replace(/[\s:：]*\{n\}/, '');
+    const filled = (what, id, cm) => cm > 0 ? what.replace('{n}', COUNTED.test(id) ? `\u2068${cm}\u2069` : long(cm)) : what.replace(/[\s:：]*\{n\}/, '');
     const withName = (what, name) => what.replace('{name}', `\u2068${name || ''}\u2069`);
     function order(d, heard = '', spoken = false) { return d.sure && !(spoken && performance.now() - ended > LATE) ? doing(d, heard, spoken) : shall(d, heard, spoken); }
     async function shall(d, heard, spoken) {
       // Not sure, and it is on already: what was said is more likely the opposite, "stop" and not "start".
       const what = /^(\w+)-on$/.exec(d.id)?.[1], at = now();
       if (!d.sure && what && at?.[what] && !(what === 'steer' && at.idle)) d = { id: BACK[d.id], cm: null };
-      const mine = ++turn, say = filled(first.deeds[d.id].ask, d.cm ?? now()?.step), w = first.deeds.text;
+      const mine = ++turn, say = filled(first.deeds[d.id].ask, d.id, d.cm ?? now()?.step), w = first.deeds.text;
       silent(); last = card = null; filling = false; pending = { id: d.id, cm: d.cm };
       const box = h('div.aoa-a.aoa-shall', { role: 'status' }, h('b', null, say), h('button.aoa-main', { onclick: () => doing(d, heard) }, w.do), h('button.aoa-main.aoa-no', { onclick: start }, text.no),
         ...(mic.hidden ? [] : [h('button.aoa-main.aoa-no', { onclick: () => { pending = null; press(); } }, w.wrong)]));
@@ -450,13 +452,13 @@ const AgOpenAI = (() => {
       const s = state() || {};
       if (d.id === 'steer-on' && r?.done && !s.sim && s.modules?.steer === false) r.idle = true;
       const w = first.deeds.text, is = first.deeds[d.id];
-      const lines = r?.done ? [withName(filled(r.was && is.is || is.did, r.cm ?? d.cm), r.name)] : [w[r?.why] || (r ? w.failed : w.link)];
+      const lines = r?.done ? [withName(filled(r.was && is.is || is.did, d.id, r.cm ?? d.cm), r.name)] : [r?.few ? w.few.replace('{n}', `\u2068${r.few}\u2069`) : w[r?.why] || (r ? w.failed : w.link)];
       if (r?.said && !r.done && !WHY[d.id] && !r.contour) lines.push(r.said);
       if (r?.stopped) lines.push(w.stopped);
       const tell = (...more) => {
         const other = r?.done && !r.was && BACK[d.id], cm = r?.cm ?? d.cm, shift = /^line-(left|right)$/.test(d.id) && r?.done;
         body.replaceChildren(...(heard ? [said(heard)] : []), h('div.aoa-a.aoa-did' + (r?.done ? '' : '.aoa-not'), { role: 'status' }, h('b', null, lines[0]), ...lines.slice(1).map(l => h('p', null, l)), ...(shift && cm ? [shifted(d.id, cm)] : []),
-          ...(other ? [h('button.aoa-main.aoa-no', { onclick: () => doing({ id: other, cm, ...(shift ? { back: true } : {}) }) }, w.undo)] : []), ...(shift ? [h('button.aoa-main.aoa-no', { onclick: () => doing({ id: d.id, cm }) }, w.more)] : [])), ...more);
+          ...(other ? [h('button.aoa-main.aoa-no', { onclick: () => doing({ id: other, cm, ...(shift ? { back: true } : {}) }) }, w.undo)] : []), ...(shift || /^zoom-/.test(d.id) && !r.was ? [h('button.aoa-main.aoa-no', { onclick: () => doing({ id: d.id, cm }) }, w.more)] : [])), ...more);
         body.scrollTop = 0;
       };
       tell(back());
@@ -599,7 +601,7 @@ const AgOpenAI = (() => {
     let have = (() => { try { return JSON.parse(localStorage.getItem(PINS)) || {}; } catch { return {}; } })(), asks = null, awake = null;
     const has = more => { have = { ...have, ...more }; for (const k in have) if (have[k] === null) delete have[k]; try { localStorage.setItem(PINS, JSON.stringify(have)); } catch { /* known until the page is loaded again */ } };
     const kit = () => ({ ...(Object.keys(have).length ? { fit: have } : {}), ...(card === talks && !panel.hidden ? { talk: true } : {}) });
-    const either = (k, all, name, then) => h('div.aoa-choice', { role: 'group' }, all.map(v => h('button.aoa-way', { 'aria-pressed': String(have[k] === v), onclick: () => { has({ [k]: have[k] === v ? null : v }); then(); } }, name(v))));
+    const either = (k, all, name, then, is = have[k]) => h('div.aoa-choice', { role: 'group' }, all.map(v => h('button.aoa-way', { 'aria-pressed': String(is === v), onclick: () => { has({ [k]: is === v && have[k] === v ? null : v }); then(); } }, name(v))));
     function talks(a) {
       if (a) asks = a;
       const [all, t] = asks.talk, at = body.scrollTop, again = card === talks;
@@ -614,14 +616,15 @@ const AgOpenAI = (() => {
     function told(b) { has(b.fit); talks(); body.prepend(h('p.aoa-told', { role: 'status', dir: 'auto' }, b.say)); body.scrollTop = 0; }
     /* The plug of the box, as one sees it. A pin that is touched tells what it is for; the wrong one burns the electronics, so nothing is said of a board that is not known. */
     function plug(a, others) {
-      const p = a.plug, t = p.text; let on = p.pin || null;
+      // A board that was named in the question ("on my 2.4 board") is the one that is drawn, whatever is known of the tractor.
+      const p = a.plug, t = p.text; let on = p.pin || null, named = p.board || null;
       const draw = () => {
-        const board = p.pins[have.board] ? have.board : null, name = n => t.pin.replace('{n}', n), pins = board && p.pins[board], keep = body.scrollTop;
+        const mine = named || have.board, board = p.pins[mine] ? mine : null, name = n => t.pin.replace('{n}', n), pins = board && p.pins[board], keep = body.scrollTop;
         const pin = n => h('button.aoa-pin', { 'aria-pressed': String(on === n), 'aria-label': name(n), 'data-for': pins[n - 1][0], onclick: () => { on = n; draw(); if (reading) silent(); } }, String(n));
         const rows = !pins ? [] : ROWS.map((n, i) => { const from = ROWS.slice(0, i).reduce((x, y) => x + y, 1); return h('div', null, Array.from({ length: n }, (_, k) => pin(from + k))); });
         // The same words side by side are one line: "4, 21".
         const groups = pins ? [...pins.reduce((m, [g, what], i) => m.set(what, [...(m.get(what) || [g]), i + 1]), new Map())] : [];
-        const which = [h('p', null, t.which), either('board', [...Object.keys(p.pins), 'else'], b => p.names[b], draw)];
+        const which = [h('p', null, t.which), either('board', [...Object.keys(p.pins), 'else'], b => p.names[b], () => { named = null; draw(); }, mine)];
         body.replaceChildren(h('b.aoa-card', null, a.ask), ...(pins ? [] : which),
           ...(pins ? [h('div.aoa-plug', { dir: 'ltr' }, rows), h('div.aoa-a', { role: 'status' }, ...(on ? [h('b', null, name(on)), h('p', null, pins[on - 1][1])] : [h('p', null, words(a.lead))]))]
             : have.board === 'else' ? [h('div.aoa-a', null, h('ul', null, h('li.aoa-look', null, t.unknown)))] : on ? [h('div.aoa-a', { role: 'status' }, h('p', null, words(a.lead)))] : []),
@@ -638,14 +641,15 @@ const AgOpenAI = (() => {
       turn++; silent(); card = reckons; filling = false; adds = a;
       last = { id: a.id, ask: a.ask, shown: [a.id] };
       const s = a.sum, values = Object.fromEntries(s.fields.map(f => [f.key, [f.value, f.unit]])), out = h('b.aoa-out', { role: 'status' }), odd = h('p.aoa-odd', { hidden: '' }, s.odd);
-      const show = b => { out.replaceChildren(b.out || ''); out.hidden = !b.out; odd.hidden = !(b.wrong || b.fields.some(f => f.wrong)); s.out = b.out; s.say = b.say; rows.forEach((r, i) => r.classList.toggle('aoa-missing', !!b.fields[i].wrong)); };
+      const anew = h('button.aoa-main.aoa-no', { onclick: () => get({ do: 'answer', id: a.id }, b => reckons(b.answer, others)) }, s.anew);
+      const show = b => { anew.hidden = Object.values(values).every(v => v[0] === null); out.replaceChildren(b.out || ''); out.hidden = !b.out; odd.hidden = !(b.wrong || b.fields.some(f => f.wrong)); s.out = b.out; s.say = b.say; rows.forEach((r, i) => r.classList.toggle('aoa-missing', !!b.fields[i].wrong)); };
       let asked = 0;
       const count = async () => { const n = ++asked; try { const b = await call({ do: 'sum', id: a.id, values, lang: lang(), state: asItIs() }); if (n === asked && out.isConnected && b?.sum) show(b.sum); } catch { /* the numbers stay */ } };
       const rows = s.fields.map(f => {
         const v = values[f.key], far = h('input', { type: 'text', inputmode: 'decimal', maxlength: 9, autocomplete: 'off', 'aria-label': f.name });
         const unit = h('button.aoa-way.aoa-unit', { dir: 'ltr', ...(f.units.length < 2 ? { disabled: '' } : {}), onclick: () => { v[1] = f.units[(f.units.indexOf(v[1]) + 1) % f.units.length]; unit.textContent = v[1]; count(); } }, f.unit);
         far.value = v[0] === null ? '' : comma(v[0]);
-        far.addEventListener('input', () => { far.value = far.value.replace(/[^\d.,]/g, ''); const n = parseFloat(far.value.replace(',', '.')); v[0] = Number.isFinite(n) ? n : null; count(); });
+        far.addEventListener('input', () => { far.value = far.value.replace(/[^\d.,]/g, ''); v[0] = figure(far.value); count(); });
         far.addEventListener('focus', () => { typing = far; board(true); far.scrollIntoView({ block: 'nearest' }); });
         far.addEventListener('blur', unboard);
         far.addEventListener('keydown', e => { if (e.key === 'Enter') far.blur(); });
@@ -653,15 +657,21 @@ const AgOpenAI = (() => {
       });
       adds.values = values;
       body.replaceChildren(h('b.aoa-card', null, a.ask), out, odd, ...rows, h('p.aoa-where', null, s.how), h('p', null, words(a.lead)),
-        ...(Object.values(values).some(v => v[0] !== null) ? [h('button.aoa-main.aoa-no', { onclick: () => get({ do: 'answer', id: a.id }, b => reckons(b.answer, others)) }, s.anew)] : []),
+        anew,
         ...(others.length ? [h('h2', null, text.other), ...others.map(question)] : []), back(start));
       show(s); body.scrollTop = 0;
     }
-    const comma = n => ['en', 'ja', 'zh-Hans', 'ta', 'gu', 'ur'].includes(lang()) ? String(n) : String(n).replace('.', ',');
+    const dotted = () => ['en', 'ja', 'zh-Hans', 'ta', 'gu', 'ur'].includes(lang()), comma = n => dotted() ? String(n) : String(n).replace('.', ',');
+    // 1,200 is twelve hundred where one writes 1.5, and 1.200 where one writes 1,5; 0.125 is less than one everywhere.
+    const figure = s => {
+      const n = parseFloat((dotted() ? /^[1-9]\d{0,2}(,\d{3})+(\.\d*)?$/ : /^[1-9]\d{0,2}(\.\d{3})+(,\d*)?$/).test(s) ? s.replaceAll(dotted() ? ',' : '.', '').replace(',', '.') : s.replace(',', '.'));
+      return Number.isFinite(n) ? n : null;
+    };
     // Another number, said while the card stands there. When none of it fits, it was a question.
-    async function adding(heard, typed = false) {
+    async function adding(heard, typed = false, sure) {
       const mine = turn;
-      let b = null; try { b = await call({ do: 'sum', id: adds.id, values: adds.values, said: heard, lang: lang(), state: asItIs() }); } catch { /* asked as a question */ }
+      if (sure === undefined) sure = await means(heard);
+      let b = null; try { b = await call({ do: 'sum', id: adds.id, values: adds.values, said: heard, ...(act ? { act: true } : {}), ...(sure ? { sure } : {}), lang: lang(), state: asItIs() }); } catch { /* asked as a question */ }
       if (mine !== turn) return true;
       if (!b?.sum) return false;
       reckons({ ...adds, sum: { ...adds.sum, ...b.sum, out: b.sum.out, say: b.sum.say, wrong: b.sum.wrong } }, []);

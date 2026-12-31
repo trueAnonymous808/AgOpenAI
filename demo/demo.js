@@ -30,7 +30,7 @@ const LABELS = { app: 'Guidance program answers', operator: 'This screen has the
   tune: 'Automatic tuning is on', found: 'The tractor check found play', changed: 'The tuning changed something', suggests: 'The tuning suggests something' };
 
 // What the program's buttons do, and that it refuses what can not be. With ?act=0 the page can do nothing, as in an older AgOpenOS.
-const op = { sectionAuto: false, sectionManual: false, youturn: false, contour: false, executing: false, nudgeOffset: 0 }, tools = { headlandOn: false }, config = { autosteer: { nudgeDistance: 20 }, display: { isDayMode: true } };
+const op = { sectionAuto: false, sectionManual: false, youturn: false, contour: false, executing: false, nudgeOffset: 0 }, tools = { headlandOn: false, skipRows: 0, skipMode: 0, tramMode: 0, autoTrack: false }, sections = [5, 5, 5, 5, 5, 5], view = { scale: 4, tilt: 0, steep: 1.1 }, config = { autosteer: { nudgeDistance: 20 }, display: { isDayMode: true } };
 const names = ['AB 1', 'AB 2'], sent = []; let chosen = 0, flags = 0, heading = 0;
 // At the end of the field the tractor turns round, and the program tells the offset as the driver sees it from then on.
 const turnRound = () => { heading += Math.PI; op.nudgeOffset = -op.nudgeOffset; };
@@ -39,9 +39,11 @@ const turn = () => { if (m.line) { op.executing = true; setTimeout(() => { op.ex
 const COMMANDS = { 'autosteer.toggle': () => { m.steer = !m.steer && m.line && !m.lost; if (m.steer && op.contour) setTimeout(() => { m.steer = false; m.said = 'No strip'; draw(); }, 100); }, 'section.master': () => { flip(op, 'sectionAuto')(); op.sectionManual = false; }, 'section.manual': flip(op, 'sectionManual'), 'youturn.toggle': flip(op, 'youturn'),
   'contour.toggle': flip(op, 'contour'), 'headland.toggle': flip(tools, 'headlandOn'), 'youturn.manualLeft': turn, 'youturn.manualRight': turn, 'display.toggleTheme': flip(config.display, 'isDayMode'), 'flag.placeHere': () => { flags++; },
   'sim.toggleEnable': () => { if (m.fixes && !m.sim) return; m.sim = !m.sim; m.steer = false; }, 'sim.speedUp': () => { m.simSpeed = Math.min(25, m.simSpeed + 0.5); }, 'sim.stop': () => { m.simSpeed = 0; },
+  'youturn.skipCycle': () => { tools.skipRows = (tools.skipRows + 1) % 10; }, 'youturn.skipToggle': () => { tools.skipMode = (tools.skipMode + 1) % 3; }, 'track.autoTrack': flip(tools, 'autoTrack'), 'tram.cycle': () => { tools.tramMode = (tools.tramMode + 1) % 4; },
+  'track.resetNudge': () => { op.nudgeOffset = 0; }, 'section.toggle': n => { sections[n] = { 0: 5, 1: 0 }[sections[n]] ?? 1; },
   'track.snapPivot': shift(3), 'track.cycle': change(1), 'track.cycleBack': change(-1), 'track.nudgeLeft': shift(-20), 'track.nudgeRight': shift(20), 'track.fineNudgeLeft': shift(-5), 'track.fineNudgeRight': shift(5) };
-const deeds = AgronikaDeeds.make({ send: c => { sent.push(c); setTimeout(() => { COMMANDS[c](); draw(); }, 120); }, linked: () => m.app, mine: () => m.operator, flags: () => flags, ...(params.get('sim') === '0' ? {} : { sim: () => ({ on: m.sim, speed: m.simSpeed, ten: false }) }), config: () => config,
-  tick: () => ({ op: { ...op, autoSteer: m.steer, autoSteerAvail: m.line, moduleNotSteering: m.idle }, tools, activeTrackName: m.line ? names[chosen] : '', crossTrackError: 0.03, pose: { heading } }) });
+const deeds = AgronikaDeeds.make({ send: c => { sent.push(c); setTimeout(() => { const [what, n] = c.split('|'); COMMANDS[what](n); draw(); }, 120); }, linked: () => m.app, mine: () => m.operator, flags: () => flags, ...(params.get('sim') === '0' ? {} : { sim: () => ({ on: m.sim, speed: m.simSpeed, ten: false }) }), config: () => config, view: { get: () => view, set: v => Object.assign(view, v) },
+  tick: () => ({ sections, op: { ...op, autoSteer: m.steer, autoSteerAvail: m.line, moduleNotSteering: m.idle }, tools, activeTrackName: m.line ? names[chosen] : '', crossTrackError: 0.03, pose: { heading } }) });
 function el(tag, props, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
 const ask = AgOpenAI.mount({
   box: document.querySelector('main'), button: $('st-ask'), lang: () => lang, rtl: () => RTL.includes(lang), state,

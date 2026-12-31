@@ -111,7 +111,7 @@ Source (S): netlist read from `STD:EasyEDA files/SCH_AIO v4 Std 2024-02-05.json`
 | 4 | GND | WAS ground | |
 | 5 | LEFT | motor wire / valve / Danfoss signal | Cytron output |
 | 6 | RIGHT | motor wire / valve | Cytron output |
-| 7 | LOCK | valve lock relay, freewheel relay, Danfoss supply | switched 12 V when engaged |
+| 7 | LOCK | valve lock relay, freewheel relay, Danfoss supply | switched 12 V when engaged, as long as "Invert relays" is off; with it on it is the other way round: 12 V while it does **not** steer. S `FW:AIO_v4_Firmware/Autosteer.ino:470-479,500-509` |
 | 8 | SteerPin | steer switch or button | other side to ground |
 | 9 | WorkPin | work switch (on/off, not momentary) | other side to ground |
 | 10 | Pres/Rem | pressure sensor or count (turn) sensor | jumper chooses; 0-5 V max with "pressure" |
@@ -132,6 +132,7 @@ Source (S): netlist read from `STD:EasyEDA files/SCH_AIO v4 Std 2024-02-05.json`
 Differences between sources for v4:
 
 - The docs pinout page calls pin 6 "Right/Lock" and says lock "was only available on v2.5 and lower". The v4.5 netlist and V41PDF have **pin 6 = Right, pin 7 = Lock**. Follow the netlist.
+- **v4.1 Standard:** a track has to be cut before 24 V go on pin 18, it touches the 12 V input. M `DOCS:hardware/boards/all-in-one-boards/v4-issues-and-fixes/`
 - The setup of pin 18: the Micro needs a wire from "Pwr" to either "12V power for Cytron" (from the fused input) or "Pin 18". The Std READ ME says pin 18 is ready as delivered, and pin 22 needs two pads soldered. M `MIC:READ ME.txt`, `STD:READ ME.txt`
 - V41PDF says "Do Not Use" for 11, 12, 13 and 19.
 - The boards also have a footprint for a 12-pin DT13-12PA connector instead of the AMPSEAL. **Its pin order differs between Std and Micro.** Never use the table above for it. S both netlists
@@ -151,6 +152,9 @@ Sources (M): `DOCS:hardware/boards/all-in-one-boards/pinout/` and `BOARDS:Teensy
 | 16 / 17 | CAN1 high / low |
 | 18 | **CAN2 high** (on v4 this is motor power!) |
 | 19 | **CAN2 low** |
+
+24 V for the motor go to a screw terminal of its own ("24v IN", U23 in the v2.4 parts list) with a jumper (JP4), **never to pin 18**. The diode at the normal input carries 3 A; a 12 V motor of 5-6 A needs extra wires.
+M parts lists in `BOARDS:TeensyModules`, `DOCS:hardware/boards/all-in-one-boards/v2-issues-and-fixes/`
 
 **Disagreement, dangerous:** the file `BOARDS:TeensyModules/AIO v2.5/EasyEDA/*.zip` (title "Micro v2" / "Micro V3.0 Basic Motor") shows pin 16 as "24V Cytron Power IN" in the schematic, and pins 16-19 unconnected on its PCB. S. Identify the board before plugging CAN or power into 16.
 
@@ -297,6 +301,7 @@ Also needed: wheelbase (front to rear axle). M same
 - In the OC block a relief valve limits steering pressure. M same
 - Lock: use a relay on pin 7; driving the lock coils straight from the board has caused smoke in some cases. Danfoss: drive the lock from the board, **not** through a relay. M hydraulic and danfoss pages
 - Danfoss PVE signal: about 50 % = straight, 15-25 % full left, 75-85 % full right; only the left output steers. PVE connector pinouts differ by plug type (AMP, Deutsch, DIN): check your module. M `.../danfoss-valve/`
+- Where the pressure sensor sits: in the open-centre block, in the line to the steering unit's P port; there the pressure rises when the wheel is turned by hand. In a left or right line it would see the pressure of the automatic steering, too (inference). For load sensing: **not found**. M same
 - Pressure sensor (3 pin): 1 signal → pin 10, 2 ground, 3 5 V; jumper "Pressure". Count sensor (2 pin): between pin 10 and ground; jumper "Remote". M hydraulic page
 - Starting gains: P 15 (small) to 40 (big), max limit 100-180, minimum to move 38-40. M same
 - Release hydraulic pressure before work; it stays with the engine off; never feel for leaks by hand. M `DOCS:safety/`
@@ -307,6 +312,7 @@ Also needed: wheelbase (front to rear axle). M same
 - Kick-out by hand on the steering wheel: turn sensor, pressure sensor or current sensor, plus the steer switch. M `DOCS:safety/`
 - A way to cut power to motor or valve at once. M same
 - Isolation switch and fuses on pin 22 and pin 18 feeds. M V41PDF
+- Own advice, no source: steering off and engine running, the wheel must turn by hand as easily as before, both ways; and pin 7 must show 0 V while it does not steer.
 - Not certified; never on public roads; test again after every wiring, firmware or settings change. M `DOCS:safety/`
 
 ---
