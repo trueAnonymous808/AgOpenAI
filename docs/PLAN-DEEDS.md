@@ -38,6 +38,7 @@ exist for the program's page. "Stop" is not a deed either: it can not stop a tra
    starts neither the steering nor a turn nor the spraying, when every other deed is more than three signs away; and a line is shifted unasked only when the length was heard with it. Inches where all else is metric are asked back.
    Whatever switches the steering, the sections or the turns on with the word "start" is always asked back: "stop steering" was written down as "Start steering." When something that is hardly understood would switch on what is on already, it
    asks whether to switch it *off*.
+   When the answer to such a question was not understood, she says so and listens once more, once; then the question only stands there, to be touched. A yes is never guessed.
 3. **The program decides.** Agronika sends what the button sends, so every condition of the program holds (a line, the heading, the steer wizard). Only the screen that has the control can do it.
 4. **Done is what the program tells back.** Not sent, but so: only when the program's own state says that the steering is on, it says so. Within two seconds (a turn at the headland is looked for first: four), or it says that it did not work, and why, in the
    program's own words when it gave some, or with the answer to the question that fits, such as "Why does it not steer?". What came too late is not done any more.

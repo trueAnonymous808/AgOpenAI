@@ -765,7 +765,7 @@ const CASES = {
     });
   },
   async 'a deed: no, or nothing said, or something else, and nothing is done'() {
-    await stage({ sound: AGAIN, model: async () => assert.fail('it went out'), here: hears('Kapcsol be a kormányzást.', 'Nem.', 'Kapcsol be a kormányzást.', '', 'Miért nem kormányoz a traktor?') }, async ({ open, got }) => {
+    await stage({ sound: AGAIN, model: async () => assert.fail('it went out'), here: hears('Kapcsol be a kormányzást.', 'Nem.', 'Kapcsol be a kormányzást.', '', 'Ega.', 'Miért nem kormányoz a traktor?') }, async ({ open, got }) => {
       const p = await open('hu'), asks = () => p.js(`() => !!document.querySelector('.aoa-shall')`);
       await p.click('#st-ask'); await p.click(MIC);
       await until('it asks', asks);
@@ -773,11 +773,24 @@ const CASES = {
       await p.click(MIC);
       await until('it asks again', asks);
       await until('nothing was understood', () => got(3));
+      await until('it says so', () => p.js(`t => document.querySelector('.aoa-shall').innerText.includes(t)`, HU.nothing));
+      await until('and has listened once more', () => got(4));                  // "Ega." is no answer either, and no question
       await until('done listening', async () => !await listens(p)); await sleep(400);
       assert.ok(await asks());                                                  // it still stands there, to be touched
       await p.click(MIC);
       await until('the answer to a question', () => p.js(`() => !!document.querySelector('.aoa-a:not(.aoa-shall)')`));
       assert.deepEqual(await p.js('() => [sent, m.steer]'), [[], false]);
+    });
+  },
+  async 'a deed: the yes was not understood, so it says so aloud, listens once more, and the second yes does it'() {
+    await stage({ sound: AGAIN, model: async () => assert.fail('it went out'), here: hears('Kapcsol be a kormányzást.', '', 'Igen.'), voices: true }, async ({ open, said, got }) => {
+      const p = await open('hu');
+      await p.js(PLAYS);
+      await p.click('#st-ask'); await p.click(MIC);
+      await until('it says that it did not understand', () => said()[1]);
+      assert.ok(said()[0] === DEEDS.deeds['steer-on'].ask && HU.nothing.startsWith(said()[1]), said()); assert.deepEqual(await p.js('() => sent'), []);
+      await done(p, 'steer-on');
+      assert.ok(got(2)); assert.equal(await p.js('() => m.steer'), true);
     });
   },
   async 'a deed: called by its name'() {

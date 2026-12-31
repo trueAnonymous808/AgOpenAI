@@ -369,8 +369,19 @@ const AgOpenAI = (() => {
       all.forEach((x, i) => out.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x)) * 32767, true));
       return new Blob([out]);
     }
+    // The answer to "Shall I ...?" was not understood: it says so and listens once more. After that the question only stands there, to be touched.
+    async function pardon() {
+      const mine = turn, box = body.querySelector('.aoa-shall');
+      box.classList.remove('aoa-waits');
+      if (pending.pardon) return;
+      pending.pardon = true;
+      box.firstChild.after(h('p', null, text.nothing));
+      await read(text.nothing);
+      if (mine === turn && box.isConnected && !talk && !panel.hidden) press(true);
+    }
     function heard(a) {
-      if (a.sorry === 'nothing' && waiting()) return body.querySelector('.aoa-shall').classList.remove('aoa-waits');
+      // One short word that is neither yes nor no nor an order is no question either (\P{Lo}: in writings without small and capital letters a whole question may be as short).
+      if (waiting() && (a.sorry === 'nothing' || !a.sorry && !a.no && !a.deed && /^\P{Lo}{0,8}$/u.test(a.heard) && !/\s/.test(a.heard))) return void pardon();
       // Without the internet the ready questions are still there.
       if (a.sorry) { const code = text[a.sorry] ? a.sorry : 'failed'; tell(code, ...(['offline', 'used-up'].includes(a.sorry) ? first.now.map(question) : [])); return read(text[code]); }
       // What was measured may be said, too: it goes to its place on the card. Anything else is a question.
