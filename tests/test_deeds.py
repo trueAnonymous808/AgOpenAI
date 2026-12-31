@@ -64,6 +64,9 @@ class Ways(unittest.TestCase):
                     self.assertIs(DEEDS[lang].answer(word + "."), yes, (lang, word))
             for deed in know["deeds"].values():
                 self.assertIsNone(DEEDS[lang].answer(deed["ask"]), (lang, deed["ask"]))
+        # As the recogniser writes them: "стоп" and "ок" came back in Latin letters. A Pole's "no" is "well, yes", and much too near to "nie".
+        for lang, said, yes in (("uk", "Stop!", False), ("uk", "Ok.", True), ("hu", "Állj!", False), ("hu", "Nem, köszönöm.", False), ("de", "Stop!", False), ("pl", "No.", None), ("pl", "No tak.", True)):
+            self.assertIs(DEEDS[lang].answer(said), yes, (lang, said))
 
 
 class Heard(unittest.TestCase):
