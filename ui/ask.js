@@ -1,12 +1,12 @@
 'use strict';
-/* The panel behind the "?". It knows nothing of AgOpenOS: whoever puts it on a page says how.
+/* The panel behind Agronika's button. It knows nothing of AgOpenOS: whoever puts it on a page says how.
 
    const ask = AgOpenAI.mount({
      box,                      // the element it lies over, such as AgOpenOS's <main>
-     button,                   // the "?"
+     button,                   // gets Agronika's sign, whatever stands on it before
      call: async request => answer,    // to the service; throws when there is no answer
      lang: () => 'hu', rtl: () => false,
-     state: () => ({...}),     // see service/aoa/rules.py and findings.py; also looked at every few seconds, for the dot on the "?"
+     state: () => ({...}),     // see service/aoa/rules.py and findings.py; also looked at every few seconds, for the dot on the button
      page: name => {},         // opens a page: 'program', 'wifi', ...
      may: () => true, allow: yes => {},   // whether speech may go over the internet (null: not asked yet), and to keep the answer.
                                // Without them the browser keeps it.
@@ -15,6 +15,9 @@
      apply: async all => {},   // sets {proportionalGain: 24, ...}; called only when the driver touches the button for it
      // With this, too, the driver can measure the joints of three passes with a tape, and it works out how far beside the implement runs; apply then gets {'tool.offset': 0.04} (m):
      tool: () => ({offset, overlap, turns}),       // what is set for the implement (m, + to the right, + overlap), and whether it is a reversible plough
+     // With these two the driver can have things done, by a word, by typing or at a touch (deeds.js in the program's page, docs/PLAN-DEEDS.md):
+     act: async (id, {cm, until}) => ({done, was, why, said, name, cm, stopped}),
+     now: () => ({steer: true, sections: false, ...}),       // how it is this moment, null when the program does not say; asked twice a second while the panel shows it
    });
    ask.drive(sample);          // what the program draws, ten times a second: see add() in drive.js
    ask.close();                // for example when the machine shuts down
@@ -46,6 +49,15 @@ const AgOpenAI = (() => {
   const way = q => q.en ? { dir: 'auto' } : {};      // the language's own way, except for a text that is there only in English
   const drawn = d => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS(s.namespaceURI, 'path');
     s.setAttribute('viewBox', '0 0 24 24'); p.setAttribute('d', d); s.append(p); return s; };
+  const KEYS = 'M3.5 6.5h17a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zM6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M8 14h8';
+  // What takes a deed back, where something does; and the question that says why it may have been refused.
+  const BACK = Object.fromEntries([['steer-on', 'steer-off'], ['sections-on', 'sections-off'], ['turns-on', 'turns-off'], ['contour-on', 'contour-off'], ['headland-on', 'headland-off'], ['line-left', 'line-right'],
+    ['line-next', 'line-before'], ['night', 'day']].flatMap(([a, b]) => [[a, b], [b, a]]));
+  const WHY = { 'steer-on': 'no-steer', 'sections-on': 'sections', 'turns-on': 'no-turn', 'turn-left': 'no-turn', 'turn-right': 'no-turn', 'line-left': 'choose-line', 'line-right': 'choose-line', 'line-here': 'choose-line',
+    'line-next': 'choose-line', 'line-before': 'choose-line', 'contour-on': 'contour', 'headland-on': 'headland' };
+  const LATE = 8000, SOON = 1500, FRESH = 500;    // ms: what was understood later than that after it was said is asked back; the page of the program has to begin with it by then; between two looks at how it is
+  // Agronika's sign: an A whose sides are two rows that run to the horizon, and between them the bars of a voice.
+  const SIGN = ['M7 40 21.3 9.7a3 3 0 0 1 5.4 0L41 40', 'M17.5 40v-6', 'M24 40V22', 'M30.5 40v-6'];
   const LENS = 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 21 21';
   const SOUND = 'M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11', QUIET = 'M7 7h10v10H7z';
   const MIC = 'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4M9 21h6';
@@ -60,20 +72,55 @@ const AgOpenAI = (() => {
   const kept = { may(what = 'speech') { try { return { yes: true, no: false }[localStorage.getItem('aoa-' + what)] ?? null; } catch { return null; } },
     allow(yes, what = 'speech') { try { localStorage.setItem('aoa-' + what, yes ? 'yes' : 'no'); } catch { /* asked again next time */ } } };
 
-  function mount({ box, button, call, lang, rtl, state, page, may = kept.may, allow = kept.allow, tuned = () => ({}), apply, tool = null }) {
+  function mount({ box, button, call, lang, rtl, state, page, may = kept.may, allow = kept.allow, tuned = () => ({}), apply, tool = null, act = null, now = () => null }) {
     let text = {}, first = null, turn = 0;       // turn: an answer that comes after the next question is dropped
     const title = h('b'), body = h('div.aoa-body'), close = h('button.aoa-x', { onclick: shut }, '✕');
     const input = h('input', { type: 'search', maxlength: 300, autocomplete: 'off', spellcheck: 'false' });
-    const go = h('button', { onclick: find }, drawn(LENS)), row = h('div.aoa-ask', null, input, go);
+    const go = h('button', { onclick: find, onmousedown: e => e.preventDefault() }, drawn(LENS)), row = h('div.aoa-ask', null, input, go);
     const label = h('span'), mic = h('button.aoa-mic', { hidden: '', onclick: press }, drawn(MIC), label);
     const calls = h('button.aoa-q.aoa-calls', { hidden: '', onclick: byName }), quiet = h('p.aoa-quiet', { hidden: '' }), sign = drawn(MIC);
     sign.classList.add('aoa-ear');
     let talk = null, asking = null;              // the question that is being spoken; the call by name that the machine is looking at
     let ears = null, earsIn = null, short = null;      // who hears it: 'here' the machine itself, 'far' the internet; in which language; why nobody does now
     let aloud = false, reading = null;           // the machine has a voice for this language; what is being read aloud
-    const panel = h('section', { id: 'aoa-panel', hidden: '' }, h('div.aoa-head', null, title, close), mic, calls, quiet, row, body);
+    // Talking comes first: the row for typing is a touch away, or stands there when nobody can hear.
+    let typed = false;
+    const type_ = h('button.aoa-keyed', { hidden: '', onclick: () => { typed = !typed; arrange(); if (typed) input.focus(); } }, drawn(KEYS)), foot = h('div.aoa-foot', null, mic, type_);
+    const field = h('canvas.aoa-field', { width: 880, height: 300, 'aria-hidden': 'true' });
+    const panel = h('section', { id: 'aoa-panel', hidden: '' }, field, h('div.aoa-head', null, title, close), body, quiet, row, foot);
     const note = h('div', { id: 'aoa-note', hidden: '', role: 'status' }), keys = h('div', { id: 'aoa-keys', hidden: '', dir: 'ltr' });
+    function arrange() { const can = !NO_KEYS.includes(lang()); type_.hidden = !can || mic.hidden; row.hidden = !can || !(typed || mic.hidden); type_.classList.toggle('on', typed); }
     box.append(panel, note); document.body.append(keys);
+
+    /* Its sign: the rows of a field, seen from the cab. They lie still, and bend with the voice while somebody speaks, a little while it thinks or reads aloud.
+       Drawn only while something moves: the machine has more to do. */
+    let bend = 0, loud = 0, moves = 0;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const busy = () => talk && !talk.faint ? 0.12 + loud : reading ? 0.3 : body.querySelector('.aoa-waits') ? 0.16 : 0;
+    function rows(time) {
+      const g = field.getContext('2d'), n = 17;
+      g.clearRect(0, 0, 880, 300); g.strokeStyle = '#efdfb0'; g.lineJoin = 'round';
+      for (let i = 0; i < n; i++) {
+        const u = 2 * i / (n - 1) - 1;
+        g.globalAlpha = 0.14 + 0.6 * (1 - Math.abs(u)) * (bend > 0.05 ? 1 : 0.65); g.lineWidth = 3.4; g.beginPath();
+        for (let k = 0; k <= 36; k++) {
+          const s = k / 36, far = s ** 1.7;
+          g.lineTo(440 + u * (120 + far * 1080) + bend * Math.sin(Math.PI * s) * (1 - 0.6 * u * u) * (46 * Math.sin(11 * s + 2.2 * u + time * 5) + 20 * Math.sin(23 * s - 3 * u - time * 8)), 34 + far * 262);
+        }
+        g.stroke();
+      }
+    }
+    function move() {
+      if (moves) return;
+      const step = () => {
+        const to = panel.hidden ? 0 : busy();
+        loud *= 0.8; bend += (to - bend) * 0.3;
+        if (!to && bend < 0.01) bend = 0;
+        rows(calm.matches ? 0 : performance.now() / 1000);
+        moves = bend || to ? setTimeout(() => requestAnimationFrame(step), 60) : 0;
+      };
+      moves = 1; step();
+    }
 
     /* How it drove: only the sums of it go to the service on this machine, and only with a question. After a change of the settings it is looked at anew. */
     let drove = typeof Drive === 'function' ? new Drive() : null, changed = null;      // changed: {before: cm off the line, old: {name: value}}
@@ -91,8 +138,8 @@ const AgOpenAI = (() => {
       const mine = ++turn;
       silent();
       let answer = null;
-      try { answer = await call({ ...request, ...(['find', 'answer', 'tape'].includes(request.do) ? sums() : {}), lang: lang(), state: state() || {} }); if (!answer || answer.error) throw answer; }
-      catch { if (mine === turn) body.replaceChildren(h('p', null, text.failed || 'The helper does not answer now.'), first ? back() : ''); return; }
+      try { answer = await call({ ...request, ...(['find', 'answer', 'tape'].includes(request.do) ? sums() : {}), ...(act && request.do === 'open' ? { act: true } : {}), lang: lang(), state: state() || {} }); if (!answer || answer.error) throw answer; }
+      catch { if (mine === turn) body.replaceChildren(h('p', null, text.failed || 'The helper does not answer now.'), first ? back() : ''); arrange(); return; }
       if (mine === turn) { show(answer); body.scrollTop = 0; }
     }
     /* What the driver means is worked out in this page by mind.js, in a thread of its own. It is loaded with the panel, and let go when the panel was closed for a
@@ -118,8 +165,8 @@ const AgOpenAI = (() => {
     });
     // A question in the driver's own words.
     async function wants(say, show) {
-      const mine = ++turn, sure = await means(say);
-      if (mine === turn) get({ do: 'find', text: say, ...(sure ? { sure } : {}), ...(last ? { after: last.id, shown: last.shown } : {}) }, show);
+      const mine = ++turn, asked = able(waiting()), sure = await means(say);
+      if (mine === turn) get({ do: 'find', text: say, ...asked, ...(sure ? { sure } : {}), ...(last ? { after: last.id, shown: last.shown } : {}) }, show);
     }
     /* Reading aloud. A question that was spoken is answered aloud, any other when the button at the answer is touched. Another touch ends it, and so do the next question
        and closing the panel. Nothing else ever makes a sound. The service says one sentence after the other, so the first one is heard while the next is being made. */
@@ -158,7 +205,8 @@ const AgOpenAI = (() => {
     }
     function silent() { reading?.on?.close().catch(() => {}); reading = null; sayer(); }
     const softly = yes => reading?.loud?.gain.setTargetAtTime(yes ? SOFT : 1, reading.on.currentTime, 0.03);
-    function sayer() { const b = body.querySelector('.aoa-say'); if (b) { b.classList.toggle('on', !!reading); b.firstChild.replaceWith(drawn(reading ? QUIET : SOUND)); } }
+    const live = () => button.classList.toggle('aoa-live', !!reading || mic.classList.contains('on'));        // the bars of its sign move
+    function sayer() { move(); live(); const b = body.querySelector('.aoa-say'); if (b) { b.classList.toggle('on', !!reading); b.firstChild.replaceWith(drawn(reading ? QUIET : SOUND)); } }
     // What there is to be read of an answer, a line for each piece.
     const sided = s => String(s).replace(/^◄ (.*)|^(.*) ►$/, (_, left, right) => `${left || right}, ${text[left ? 'tape-left' : 'tape-right'].toLocaleLowerCase(lang())}`);
     const spelt = a => [...(a.lead?.length ? [a.lead.map(p => p[0]).join(''), ...a.list.map(l => l[1])] : []), ...(a.set ? [a.set.say, ...a.set.all.map(([, name, , is, , shown]) => `${name}: ${shown ? sided(shown) : is}`)] : []), a.parts.map(p => p[0]).join('')].filter(Boolean).join('\n');
@@ -213,23 +261,26 @@ const AgOpenAI = (() => {
       if (first !== a || !first) return;
       const why = deaf();
       if (!talk) mic.hidden = !is || !!why;
+      arrange();
       quiet.hidden = !text['deaf-' + why]; quiet.textContent = text['deaf-' + why] || '';
       calls.hidden = !(is && ears === 'here' && (!why || may('name'))); calls.textContent = text[may('name') ? 'name-off' : 'name']; calls.classList.toggle('on', !!may('name'));
     }
     navigator.mediaDevices?.addEventListener('devicechange', look);
-    function light(on) { mic.classList.toggle('on', on); label.textContent = text[on ? 'listen' : 'say']; }
+    function light(on) { mic.classList.toggle('on', on); label.textContent = text[on ? 'listen' : 'say']; live(); }
     const choice = (code, yes, no) => tell(code, h('button.aoa-main', { onclick: yes }, text.yes), h('button.aoa-main.aoa-no', { onclick: no }, text.no));
     function byName() {
       if (may('name')) { allow(false, 'name'); return look(); }
       choice('name-why', () => { allow(true, 'name'); start(); look(); }, start);
     }
-    async function press() {
+    let ended = 0;                               // when it was said
+    async function press(after) {
       if (talk?.faint) { talk = null; record(false); }
       if (talk) return release(true);
-      const back = reading ? 0 : JUST;           // not its own voice
+      const back = reading || after === true ? 0 : JUST;           // not its own voice
+      const asked = waiting();
       silent(); input.blur();
       if (ears === 'far' && may() !== true) return choice('consent', () => { allow(true); start(); press(); }, () => { allow(false); start(); });
-      const mine = talk = { parts: [], count: 0, still: 0, spoke: 0, plain: 0 };
+      const mine = talk = { parts: [], count: 0, still: 0, spoke: 0, plain: 0, asked };
       turn++;                                    // an answer on its way is not wanted any more
       try {
         await listen();
@@ -244,11 +295,12 @@ const AgOpenAI = (() => {
         if (talk) return;
         // Not while the button is out of sight: then the screen is locked, or shows something else.
         if (asking || !waits() || !inSight()) return record(false);
-        talk = { name: true, sure: m.heard, parts: [m.sound], count: m.sound.length, still: 0, spoke: SPOKE, plain: SPOKE, faint: !!reading };
+        talk = { name: true, sure: m.heard, parts: [m.sound], count: m.sound.length, still: 0, spoke: SPOKE, plain: SPOKE, faint: !!reading, asked: waiting() };
         if (!talk.faint) called();
       } else if (talk) {
         if (!talk.parts.length && !talk.faint) light(true);
         talk.parts.push(m.sound); talk.count += m.sound.length;
+        loud = Math.max(loud, Math.min(1, 7 * Math.sqrt(m.sound.reduce((sum, x) => sum + x * x, 0) / m.sound.length))); move();
         if (talk.name && talk.parts.length <= LATER) talk.sure = Math.max(talk.sure, m.sure);
         if (talk.faint) {
           if (talk.sure > CLEAR) called(); else if (talk.parts.length > LATER) { talk = null; return record(false); }
@@ -261,20 +313,23 @@ const AgOpenAI = (() => {
     function release(wanted) {
       const mine = talk;
       if (!mine) return;
-      talk = null;
+      talk = null; ended = performance.now();
       light(false); button.classList.remove('aoa-hears');
       if (mine.name && wanted) return named(mine);
       record(false);
       if (mine.rec) { mine.rec.onstop = () => { if (mine.go) ask(mine, new Blob([mine.sent], { type: 'audio/webm' })); rest(); }; }
       mine.go = wanted && mine.spoke >= SPOKE;
-      if (mine.go) body.replaceChildren(h('p', { role: 'status' }, text.wait));
+      // "Shall I ...?" stays until it is known what was said, and when nothing was.
+      if (mine.asked && waiting()) body.querySelector('.aoa-shall').classList.toggle('aoa-waits', mine.go);
+      else if (mine.go) body.replaceChildren(h('p.aoa-waits', { role: 'status' }, text.wait));
       else if (wanted) tell('nothing');
+      move();
       if (mine.rec) mine.rec.stop();
       else { if (mine.go) ask(mine, wav(mine.parts)); rest(); }
     }
     function ask(mine, sound) {
       const asked = turn;
-      coded(sound).then(text64 => { if (asked === turn && !panel.hidden && !talk) get({ do: 'hear', sound: text64 }, heard); }, () => { if (asked === turn) tell('nothing'); });
+      coded(sound).then(text64 => { if (asked === turn && !panel.hidden && !talk) get({ do: 'hear', sound: text64, ...able(mine.asked) }, heard); }, () => { if (asked === turn) tell('nothing'); });
     }
     /* The listener thinks that it was called. The machine's recogniser looks whether that is so; if not, nothing is shown at all. */
     // The name was hardly to be heard: then only a question that the helper knows opens it, not what somebody says to somebody else.
@@ -286,13 +341,13 @@ const AgOpenAI = (() => {
     async function named(mine) {
       asking = mine; mine.more = [];             // what is said meanwhile is not lost
       let a = null;
-      try { a = await call({ do: 'hear', called: true, sure: mine.sure, sound: await coded(wav(mine.parts)), lang: lang(), state: state() || {} }); if (a?.need && !await known(a)) a = null; } catch { a = null; /* not sure, so nothing */ }
+      try { a = await call({ do: 'hear', called: true, sure: mine.sure, sound: await coded(wav(mine.parts)), ...able(mine.asked), lang: lang(), state: state() || {} }); if (a?.need && !await known(a)) a = null; } catch { a = null; /* not sure, so nothing */ }
       asking = null;
       if (talk) return;                          // the button was touched in between
       if (!a?.called || !waits() || !inSight()) { softly(false); record(false); return rest(); }
       silent();
       if (a.heard) { record(false); rest(); return panel.hidden ? open(() => heard(a)) : (turn++, heard(a)); }
-      talk = { parts: [], count: 0, still: 0, spoke: 0, plain: 0 };        // the name alone: now the question
+      talk = { parts: [], count: 0, still: 0, spoke: 0, plain: 0, asked: waiting() };        // the name alone: now the question
       if (panel.hidden) open(); else { if (!card) start(); light(true); }
       mine.more.forEach(m => { if (talk) hears(m); });
     }
@@ -307,6 +362,7 @@ const AgOpenAI = (() => {
       return new Blob([out]);
     }
     function heard(a) {
+      if (a.sorry === 'nothing' && waiting()) return body.querySelector('.aoa-shall').classList.remove('aoa-waits');
       // Without the internet the ready questions are still there.
       if (a.sorry) { const code = text[a.sorry] ? a.sorry : 'failed'; tell(code, ...(['offline', 'used-up'].includes(a.sorry) ? first.now.map(question) : [])); return read(text[code]); }
       // What was measured may be said, too: it goes to its place on the card. Anything else is a question.
@@ -316,14 +372,96 @@ const AgOpenAI = (() => {
       }
       input.value = a.heard;                     // to put right what was heard wrong
       if (warm) ready();
-      const mine = turn, put = b => { found(b); body.prepend(h('p.aoa-heard', { dir: 'auto' }, a.heard)); read(b.answer ? spelt(b.answer) : offered(b)); };
+      if (a.no) return start();
+      if (a.deed) return order(a.deed, a.heard, true);
+      const mine = turn, put = b => { found(b); body.prepend(said(a.heard)); read(b.answer ? spelt(b.answer) : offered(b)); };
       if (!mind) return put(a);
       // The words are there: now what they mean. If that fails, what the service found by the words stays.
-      (a.sure ? Promise.resolve(a.sure) : means(a.heard)).then(sure => { if (mine === turn) sure ? get({ do: 'find', text: a.heard, sure, ...(last ? { after: last.id, shown: last.shown } : {}) }, put) : put(a); });
+      (a.sure ? Promise.resolve(a.sure) : means(a.heard)).then(sure => { if (mine === turn) sure ? get({ do: 'find', text: a.heard, ...able(null), sure, ...(last ? { after: last.id, shown: last.shown } : {}) }, put) : put(a); });
     }
 
+    // What was heard, to be put right with the keys when it was heard wrong.
+    const said = heard => h('p.aoa-heard', { dir: 'auto', onclick: () => { if (NO_KEYS.includes(lang())) return; typed = true; arrange(); input.value = heard; input.focus(); } }, heard);
+
+    /* What the driver wants done. The service only says what it was; it is done by the program's page (deeds.js), and what is told here is what the program tells back. */
+    let pending = null;                          // "Shall I ...?": as long as that stands there
+    const waiting = () => body.querySelector('.aoa-shall') ? pending : null;
+    const able = asked => act ? { act: true, ...(asked ? { asked } : {}) } : {};
+    const long = cm => `\u2066${inches() ? +(cm / 2.54).toFixed(1) + ' in' : +cm.toFixed(1) + ' cm'}\u2069`;
+    const filled = (what, cm, name) => cm > 0 ? what.replace('{n}', long(cm)) : what.replace(/[\s:：]*\{n\}/, '');
+    const withName = (what, name) => what.replace('{name}', `\u2068${name || ''}\u2069`);
+    function order(d, heard = '', spoken = false) { return d.sure && !(spoken && performance.now() - ended > LATE) ? doing(d, heard, spoken) : shall(d, heard, spoken); }
+    async function shall(d, heard, spoken) {
+      const mine = ++turn, say = filled(first.deeds[d.id].ask, d.cm ?? now()?.step), w = first.deeds.text;
+      silent(); last = card = null; filling = false; pending = { id: d.id, cm: d.cm };
+      const box = h('div.aoa-a.aoa-shall', { role: 'status' }, h('b', null, say), h('button.aoa-main', { onclick: () => doing(d, heard) }, w.do), h('button.aoa-main.aoa-no', { onclick: start }, text.no),
+        ...(mic.hidden ? [] : [h('button.aoa-main.aoa-no', { onclick: () => { pending = null; press(); } }, w.wrong)]));
+      body.replaceChildren(...(heard ? [said(heard)] : []), box); body.scrollTop = 0;
+      if (!spoken) return;
+      await read(say);                           // and the answer may be said, too
+      if (mine === turn && box.isConnected && !talk && !panel.hidden) press(true);
+    }
+    async function doing(d, heard = '', spoken = false, tile = null) {
+      const mine = ++turn;
+      silent();
+      if (tile) tile.classList.add('aoa-waits'); else { last = card = null; filling = false; body.replaceChildren(...(heard ? [said(heard)] : []), h('p.aoa-waits', { role: 'status' }, text.wait)); }
+      move();
+      let r = null;
+      try { r = await act(d.id, { cm: d.cm ?? null, until: Date.now() + SOON }); } catch { /* the program's page is gone */ }
+      if (mine !== turn || !first) return;
+      if (tile && r?.done && !r.stopped && !r.idle) { tile.classList.remove('aoa-waits'); return tiles(); }
+      if (r?.why === 'late') return shall(d, heard, spoken);
+      const w = first.deeds.text, is = first.deeds[d.id];
+      const lines = r?.done ? [withName(filled(r.was && is.is || is.did, r.cm ?? d.cm), r.name)] : [w[r?.why] || (r ? w.failed : w.link)];
+      if (r?.said && !r.done && !WHY[d.id]) lines.push(r.said);
+      if (r?.stopped) lines.push(w.stopped);
+      const tell = (...more) => {
+        const other = r?.done && !r.was && BACK[d.id], cm = r?.cm ?? d.cm, shift = /^line-(left|right)$/.test(d.id) && r?.done;
+        body.replaceChildren(...(heard ? [said(heard)] : []), h('div.aoa-a.aoa-did' + (r?.done ? '' : '.aoa-not'), { role: 'status' }, h('b', null, lines[0]), ...lines.slice(1).map(l => h('p', null, l)), ...(shift && cm ? [shifted(d.id, cm)] : []),
+          ...(other ? [h('button.aoa-main.aoa-no', { onclick: () => doing({ id: other, cm }) }, w.undo)] : []), ...(shift ? [h('button.aoa-main.aoa-no', { onclick: () => doing({ id: d.id, cm }) }, w.more)] : [])), ...more);
+        body.scrollTop = 0;
+      };
+      tell(back());
+      // Refused: the question that looks for the cause is answered with it.
+      if (r && (r.idle || !r.done && r.why === 'failed') && WHY[d.id]) return get({ do: 'answer', id: WHY[d.id] }, a => { answer(a.answer, []); const why = [...body.childNodes]; tell(...why); if (spoken) read([...lines, spelt(a.answer)].join('\n')); });
+      if (spoken) read(lines.join('\n'));
+    }
+    // The line before and now, as seen from the cab.
+    function shifted(id, cm) {
+      const right = id === 'line-right', s = drawn('M40 0v96M260 0v96'), at = right ? 1 : -1, path = (d, name) => { const p = drawn(d).firstChild; p.setAttribute('class', name); return p; };
+      s.setAttribute('viewBox', '0 0 300 96'); s.setAttribute('class', 'aoa-shift'); s.setAttribute('aria-hidden', 'true');
+      s.append(path(`M${150 - 22 * at} 0v96`, 'aoa-was'), path(`M${150 + 22 * at} 0v96`, 'aoa-is'), path(`M${150 - 15 * at} 48h${28 * at}m${-8 * at} -7l${8 * at} 7l${-8 * at} 7`, 'aoa-to'));
+      return h('div', { dir: 'ltr' }, s);
+    }
+    /* The menu: a tile for each thing that can be done, with how it is now. A touch does the same as the word. */
+    const SWITCHES = ['steer', 'sections', 'turns', 'contour', 'headland'];
+    let shows = '';
+    function tiles() {
+      const box = body.querySelector('.aoa-tiles');
+      if (!box || !act || !first?.deeds) return;
+      const s = now(), t = first.deeds.tiles, as = JSON.stringify([s, inches()]);
+      if (as === shows && box.childNodes.length) return;
+      shows = as;
+      if (!s) return box.replaceChildren();
+      const tile = (name, is, on, onclick, half) => h('button.aoa-tile' + (on ? '.on' : half ? '.aoa-half' : ''), { onclick, ...(s.mine === false ? { disabled: '' } : {}), ...(on === null ? {} : { 'aria-pressed': String(!!on) }) }, h('b', null, t[name]), h('span', null, h('bdi', null, is)));
+      const flip = name => e => { const at = now(); if (at) doing({ id: name === 'view' ? (at.day ? 'night' : 'day') : name + (at[name] ? '-off' : '-on') }, '', false, e.currentTarget); };
+      const beside = s.off ? `${s.off < 0 ? '◄ ' : ''}${long(Math.abs(s.off))}${s.off > 0 ? ' ►' : ''}` : '';
+      box.replaceChildren(...(s.mine === false ? [h('p', null, first.deeds.text.control)] : []), ...SWITCHES.slice(0, 3).map(n => tile(n, t[s[n] ? 'on' : 'off'], s[n] && (n !== 'steer' || !s.idle), flip(n), n === 'steer' && s.idle)),
+        tile('turn', `${t.left} / ${t.right}`, null, () => pick('turn')), tile('line', [s.name || t.none, beside].filter(Boolean).join(', '), null, () => pick('line')),
+        ...SWITCHES.slice(3).map(n => tile(n, t[s[n] ? 'on' : 'off'], !!s[n], flip(n))), tile('view', t[s.day ? 'day' : 'night'], null, flip('view')), tile('flag', '', null, e => doing({ id: 'flag' })));
+    }
+    // Two sides to choose from, and with the line what else can be done with it.
+    function pick(what) {
+      turn++; silent(); last = card = null; filling = false;
+      const t = first.deeds.tiles, s = now() || {}, side = way => h('button.aoa-main', { onclick: () => doing({ id: `${what}-${way}` }) }, `${way === 'left' ? '◄ ' : ''}${t[way]}${way === 'right' ? ' ►' : ''}`, ...(what === 'line' && s.step > 0 ? [h('small', null, long(s.step))] : []));
+      body.replaceChildren(h('b.aoa-card', null, t[what]), ...(what === 'line' ? [h('p', { dir: 'auto' }, s.name || t.none)] : []), h('div.aoa-sides', { dir: 'ltr' }, side('left'), side('right')),
+        ...(what === 'line' ? [h('button.aoa-main.aoa-no', { onclick: () => doing({ id: 'line-here' }) }, t.here), h('button.aoa-main.aoa-no', { onclick: () => doing({ id: 'line-next' }) }, t.next)] : []), back(start));
+      body.scrollTop = 0;
+    }
+    setInterval(() => { if (!panel.hidden) tiles(); }, FRESH);
+
     const question = q => h('button.aoa-q', { ...way(q), onclick: () => get({ do: 'answer', id: q.id }, a => answer(a.answer, [])) }, q.ask);
-    const back = (to = card || start) => h('button.aoa-q', { onclick: () => to() }, '‹ ' + (text.back || ''));
+    const back = (to = card || start) => h('button.aoa-q.aoa-back', { onclick: () => to() }, '‹ ' + (text.back || ''));
 
     /* What no screen shows is measured outside, with a tape: the joints on both sides of the middle one of three passes. The driver types the numbers or says them. */
     let card = null;                             // tape or lean, as long as it, or what came of it, stands there
@@ -363,7 +501,7 @@ const AgOpenAI = (() => {
       };
       body.replaceChildren(h('b.aoa-card', null, text.tape), picture(), h('p', null, text['tape-how']),
         ...places.flatMap((p, i) => [h('h2', null, text['tape-place'].replace('{n}', i + 1)), joint(p, 'left'), joint(p, 'right')]),
-        h('button.aoa-main', { onclick: count }, text['tape-count']), ...(places.some(begun) ? [h('button.aoa-main.aoa-no', { onclick: () => { places = blank(); tape(); } }, text['tape-anew'])] : []), ...(again() && apply ? [undo(taped)] : []), back(start), h('div.aoa-room'));      // room for the keys, there all the time: nothing may move under a finger
+        h('button.aoa-main', { onclick: count }, text['tape-count']), ...(places.some(begun) ? [h('button.aoa-main.aoa-no', { onclick: () => { places = blank(); tape(); } }, text['tape-anew'])] : []), ...(again() && apply ? [undo(taped)] : []), back(start));      // room for the keys, there all the time: nothing may move under a finger
       body.scrollTop = 0;
       body.querySelector('.aoa-missing')?.scrollIntoView({ block: 'center' });
     }
@@ -399,13 +537,17 @@ const AgOpenAI = (() => {
     const measures = a => [...(tool && text.tape && a.id === 'pass-gap' && a.code !== 'tape' ? [h('button.aoa-q', { onclick: () => tape() }, text.tape)] : []),
       ...(tool && text.lean && roll !== null && ['pass-gap', 'beside-line', 'roll-zero'].includes(a.id) && !/^lean/.test(a.code) ? [h('button.aoa-q', { onclick: lean }, text.lean)] : [])];
 
-    function start() { turn++; silent(); last = card = null; filling = false; if (first) draw(); body.scrollTop = 0; }
+    function start() { turn++; silent(); last = card = pending = null; filling = false; if (first) draw(); body.scrollTop = 0; }
     function draw() {
-      body.replaceChildren(h('h2', null, text.often), ...first.now.map(question), h('h2', null, text.all),
+      const d = act && first.deeds, w = d && d.text, calling = !calls.hidden && may('name');
+      shows = '';
+      body.replaceChildren(h('div.aoa-hero', null, h('b', null, d ? w['ask-me'] : text.title), ...(d ? [h('p', null, w.try.replace('{a}', w['try-a']).replace('{b}', w['try-b']))] : [])), ...(calling ? [] : [calls]),
+        ...(d ? [h('div.aoa-tiles')] : []), h('h2', null, text.often), ...first.now.map(question), h('h2', null, text.all),
         ...first.topics.map(({ topic, all }) => {
           const list = h('div', { hidden: '' }, all.map(question));
           return [h('button.aoa-q', { 'aria-expanded': 'false', onclick: e => { list.hidden = !list.hidden; e.currentTarget.classList.toggle('on', !list.hidden); e.currentTarget.setAttribute('aria-expanded', !list.hidden); } }, text[topic]), list];
-        }).flat(), ...(!mic.hidden && ears === 'far' && may() ? [h('button.aoa-q.aoa-stop', { onclick: () => { allow(false); start(); } }, text.stop)] : []));
+        }).flat(), ...(!mic.hidden && ears === 'far' && may() ? [h('button.aoa-q.aoa-stop', { onclick: () => { allow(false); start(); } }, text.stop)] : []), ...(calling ? [calls] : []));
+      tiles();
     }
     function answer(a, others, more) {
       if (!/^(tape|lean)/.test(a.code)) card = null;
@@ -441,13 +583,15 @@ const AgOpenAI = (() => {
     } }, text['set-back']);
     function find() {
       const asked = input.value.trim();
-      input.blur(); keys.hidden = true;
+      input.blur(); unboard();
       // Not opened yet, or that failed: first its texts and lists, then the question.
       if (!first) return load(asked ? find : null);
       if (!asked) return start();
       wants(asked, found);
     }
     function found(a) {
+      if (a.no) return start();
+      if (a.deed) return order(a.deed);
       if (a.answer) return answer(a.answer, a.hits, a.more);
       card = null; filling = false;
       const near = a.hits.length ? a.hits : a.near || [];
@@ -475,9 +619,11 @@ const AgOpenAI = (() => {
       // A vowel sign alone needs something to sit on.
       keys.replaceChildren(...rows.map(r => h('div', null, split(r).map(c => key(/^\p{M}$/u.test(c) ? '◌' + c : c, () => type(c))))),
         digits ? h('div', null, key('⌫', () => type(null), '.wide'), key(',', () => type(',')), key('✓', () => typing.blur(), '.wide.ok')) : h('div', null, key('⌫', () => type(null), '.wide'), key(' ', () => type(' '), '.space'), key('?', () => type('?')), key('✓', find, '.wide.ok')));
-      keys.hidden = false;
+      keys.hidden = false; panel.classList.add('aoa-typing');
+      // What is written into stays in sight above the keys.
+      panel.style.paddingBottom = Math.max(0, panel.getBoundingClientRect().bottom - keys.getBoundingClientRect().top) + 'px';
     }
-    const unboard = () => { keys.hidden = true; };
+    function unboard() { keys.hidden = true; panel.classList.remove('aoa-typing'); panel.style.paddingBottom = ''; }
     input.addEventListener('focus', () => { typing = input; board(); });
     input.addEventListener('blur', unboard);
     input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) find(); });
@@ -485,14 +631,14 @@ const AgOpenAI = (() => {
     function open(then) {
       note.hidden = true; panel.hidden = false; button.setAttribute('aria-expanded', 'true'); dot(); wake(); last = card = null; filling = false;
       panel.dir = note.dir = rtl() ? 'rtl' : 'ltr';
-      input.value = ''; row.hidden = NO_KEYS.includes(lang()); mic.hidden = calls.hidden = quiet.hidden = true;
+      input.value = ''; typed = false; mic.hidden = calls.hidden = quiet.hidden = row.hidden = type_.hidden = true; rows(0);
       first = null; body.replaceChildren(); ready(); load(then);
     }
     function load(then) {
       get({ do: 'open' }, async a => {
         const mine = turn;
-        first = a; knows(a); light(!!talk); title.textContent = text.title; input.placeholder = text.type;
-        go.setAttribute('aria-label', text.go); close.setAttribute('aria-label', text.close); button.setAttribute('aria-label', text.title);
+        first = a; knows(a); light(!!talk); title.textContent = 'Agronika'; input.placeholder = text.type;
+        go.setAttribute('aria-label', text.go); close.setAttribute('aria-label', text.close); type_.setAttribute('aria-label', text.type); button.setAttribute('aria-label', text.title);
         then ? then() : draw();
         await look();
         if (first !== a) return;
@@ -501,8 +647,8 @@ const AgOpenAI = (() => {
       });
     }
     function knows(a) { text = a.panel; ears = a.speak || null; short = a.deaf || null; aloud = !!a.aloud; earsIn = lang(); }
-    function shut() { turn++; silent(); clearTimeout(warm); warm = null; release(false); input.blur(); keys.hidden = true; panel.hidden = true; button.setAttribute('aria-expanded', 'false'); rest(); clearTimeout(leave); leave = setTimeout(sleep, KEEP); }
-    /* The dot on the "?": the program found something on the tractor, or leaves something to be set, and the panel was not opened since.
+    function shut() { turn++; silent(); clearTimeout(warm); warm = null; release(false); input.blur(); unboard(); panel.hidden = true; button.setAttribute('aria-expanded', 'false'); rest(); clearTimeout(leave); leave = setTimeout(sleep, KEEP); }
+    /* The dot on the button: the program found something on the tractor, or leaves something to be set, and the panel was not opened since.
        No sound and nothing over the map. What was measured good in between makes a dot again. */
     const seen = new Set();
     function news() {
@@ -535,7 +681,10 @@ const AgOpenAI = (() => {
     setInterval(keep, 3000); keep();
     // A browser that lets no page listen before it was touched.
     addEventListener('pointerdown', () => { if (ear?.sound.state === 'suspended') ear.sound.resume(); });
-    button.classList.add('aoa-button');
+    const own = drawn(SIGN[0]); own.setAttribute('viewBox', '0 0 48 48'); own.classList.add('aoa-sign');
+    for (const bar of SIGN.slice(1)) own.append(drawn(bar).firstChild);
+    button.classList.add('aoa-button'); if (!button.hasAttribute('aria-label')) button.setAttribute('aria-label', 'Agronika');
+    if (sign.parentNode === button) button.replaceChildren(own, sign); else button.replaceChildren(own);
     button.addEventListener('click', () => panel.hidden ? open() : shut());
     return { open: () => open(), drive(sample) {
       drove?.add(sample);

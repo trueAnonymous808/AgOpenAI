@@ -93,6 +93,14 @@ test('nothing that is not in the list, too late, too far, or twice at once', asy
   assert.equal((await m.act('turn-left')).done, false);                                    // it turns already
 });
 
+test('on, but the module does not steer: told', async () => {
+  const m = program({ op: { moduleNotSteering: true } });
+  assert.deepEqual(await m.act('steer-on'), { done: true, was: false, idle: true });
+  assert.deepEqual(await m.act('steer-on'), { done: true, was: true, idle: true });
+  m.op.moduleNotSteering = false;
+  assert.deepEqual(await m.act('steer-on'), { done: true, was: true });
+});
+
 test('how things are now, for the tiles', () => {
   const m = program({ op: { autoSteer: true, moduleNotSteering: true, sectionManual: true, nudgeOffset: -0.05 } });
   assert.deepEqual(m.now(), { steer: true, sections: true, turns: false, contour: false, headland: false, able: true, idle: true, day: true, name: 'AB 1', off: -5, step: 20, mine: true });

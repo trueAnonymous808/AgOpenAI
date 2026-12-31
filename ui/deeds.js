@@ -14,7 +14,8 @@
    await deeds.act('steer-on', { cm, until })   // until: Date.now() after which it is not wanted any more
       -> { done: true, was: false }             // was: it was so already, nothing was sent
        | { done: false, why: 'control' | 'link' | 'late' | 'failed', said: 'AutoSteer not available - no active track' }
-      with, where it is so: name (the line that is chosen now), cm (how far the line was shifted), stopped: true (the steering went off because of it)
+      with, where it is so: name (the line that is chosen now), cm (how far the line was shifted), stopped: true (the steering went off because of it),
+      idle: true (AutoSteer is on, but the steering module says that it does not steer)
    deeds.now()   -> how each thing is, for the tiles; null without the program
 
    docs/PLAN-DEEDS.md says why it is as it is. */
@@ -44,6 +45,8 @@ const AgronikaDeeds = (() => {
     // What a deed is: {is: it is so already, commands, so: the program tells that it is done, more: what else is to be told}
     function plan(id, cm) {
       const [what, how] = id.split(/-(?=[a-z]+$)/), s = Object.hasOwn(SWITCH, what) && SWITCH[what];
+      // On, but the module does not steer: that is not what was asked for, and is told.
+      if (id === 'steer-on') return { is: s.is(), commands: s.on, so: () => s.is() && !op().moduleNotSteering, half: s.is };
       if (s && how === 'on') return { is: s.is(), commands: s.on, so: s.is };
       if (s && how === 'off') return { is: !(s.any || s.is)(), commands: s.off(), so: () => !(s.any || s.is)() };
       if (id === 'night' || id === 'day') return { is: day() === (id === 'day'), commands: ['display.toggleTheme'], so: () => day() === (id === 'day') };
@@ -67,7 +70,7 @@ const AgronikaDeeds = (() => {
       const p = typeof id === 'string' ? plan(id, cm) : null;
       if (!p || busy || p.busy) return no('failed');
       const steered = !!op().autoSteer, since = performance.now();
-      const end = more => ({ ...more, ...(p.more || {}), ...(p.name ? { name: name() } : {}), ...(steered && id !== 'steer-off' && !op().autoSteer ? { stopped: true } : {}) });
+      const end = more => ({ ...more, ...(p.more || {}), ...(p.name ? { name: name() } : {}), ...(p.half && op().moduleNotSteering ? { idle: true } : {}), ...(steered && id !== 'steer-off' && !op().autoSteer ? { stopped: true } : {}) });
       if (p.is) return end({ done: true, was: true });
       busy = true;
       try {
@@ -76,6 +79,7 @@ const AgronikaDeeds = (() => {
           await new Promise(r => setTimeout(r, LOOK));
           if (p.so()) return end({ done: true, was: false });
         }
+        if (p.half?.()) return end({ done: true, was: false });
       } finally { busy = false; }
       const s = said();
       return no(linked() ? 'failed' : 'link', { ...(s && s.at >= since && s.text ? { said: String(s.text).slice(0, 300) } : {}), ...(steered && !op().autoSteer ? { stopped: true } : {}) });

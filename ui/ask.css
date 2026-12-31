@@ -1,68 +1,104 @@
-/* The "?" and its panel. It is at the left in every language: at the right it would cover the button that switches AutoSteer off. Colours come from AgOpenOS's style.css; what stands here in brackets is for a page without it. */
-#aoa-panel { position:absolute; top:0; bottom:0; left:0; z-index:4; width:min(440px,100%); display:flex; flex-direction:column;
+/* Agronika's button and its panel. It is at the left in every language: at the right it would cover the button that switches AutoSteer off. Colours come from AgOpenOS's style.css; what stands here in brackets is for a page without it.
+   Straw is Agronika's own: its rows, and the button to speak. Blue does something. */
+#aoa-panel { --straw:#efdfb0; position:absolute; top:0; bottom:0; left:0; z-index:4; width:min(460px,100%); display:flex; flex-direction:column; overflow:hidden;
   background:var(--panel,#161b24); color:var(--text,#e7eef9); border-right:1px solid var(--line,#2a3550); box-shadow:0 0 24px rgba(0,0,0,.5); }
 #aoa-panel,#aoa-note { color-scheme:dark; }
-.aoa-button { width:44px !important; height:44px; min-height:44px !important; margin:6px auto; border:2px solid var(--accent,#2f7fd1) !important; border-radius:50%; color:var(--text,#e7eef9) !important; font-size:24px !important; font-weight:700; line-height:1; }
-.aoa-button { position:relative; }
+#aoa-panel :focus-visible,#aoa-note :focus-visible { outline:3px solid var(--straw,#efdfb0); outline-offset:2px; }
+.aoa-button { position:relative; flex:none !important; width:48px !important; height:48px; min-height:48px !important; margin:6px auto; padding:0; display:grid; place-items:center; border:0 !important; border-radius:50%; background:#1f2a3d !important; }
+.aoa-button[hidden] { display:none; } .aoa-button:focus-visible { outline:3px solid #efdfb0; outline-offset:2px; }
+.aoa-sign { width:32px; height:32px; fill:none; stroke:#efdfb0; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
+.aoa-sign path + path { stroke:#7cc0ff; transform-box:fill-box; transform-origin:bottom; }
+.aoa-button[aria-expanded=true] { background:#efdfb0 !important; } .aoa-button[aria-expanded=true] path { stroke:#1a1a12; }
+.aoa-button.aoa-hears { background:#b3261e !important; } .aoa-button.aoa-hears path { stroke:#fff; }
+.aoa-live .aoa-sign path + path { animation:aoa-voice .7s ease-in-out infinite alternate; } .aoa-sign path:nth-child(3) { animation-duration:.5s !important; } .aoa-sign path:nth-child(4) { animation-delay:-.3s !important; }
+@keyframes aoa-voice { from { transform:scaleY(.55); } to { transform:scaleY(var(--most,2)); } } .aoa-sign path:nth-child(3) { --most:1.05; }
+@media (prefers-reduced-motion:reduce) { .aoa-live .aoa-sign path + path { animation:none; } }
 .aoa-button.aoa-news::after { content:""; position:absolute; top:-5px; inset-inline-end:-5px; width:14px; height:14px; border-radius:50%; background:#f2a33a; border:2px solid var(--panel,#161b24); }
-.aoa-button[aria-expanded=true] { background:var(--accent,#2f7fd1) !important; }
-#aoa-panel[hidden],#aoa-note[hidden],#aoa-keys[hidden],.aoa-ask[hidden],.aoa-mic[hidden],.aoa-calls[hidden],.aoa-quiet[hidden] { display:none; }
-.aoa-head { display:flex; align-items:center; gap:8px; padding:8px 8px 8px 18px; border-bottom:1px solid var(--line,#2a3550); }
-[dir=rtl] .aoa-head,.aoa-head[dir=rtl] { padding:8px 18px 8px 8px; }
-.aoa-head b { flex:1; font-size:22px; font-weight:600; }
-.aoa-x { flex:none; width:56px; height:56px; border:0; border-radius:8px; background:var(--raised,#1b2333); font-size:24px; line-height:1; }
-.aoa-mic { flex:none; display:flex; align-items:center; justify-content:center; gap:12px; min-height:72px; margin:12px 12px 0; padding:8px 16px; color:#fff; font-size:20px; font-weight:600; line-height:1.2;
-  border:0; border-radius:8px; background:var(--accent,#2f7fd1); }
-.aoa-mic.on,.aoa-button.aoa-hears { background:#b3261e !important; }
-.aoa-q.aoa-calls { flex:none; width:auto; margin:8px 12px 0; }
-.aoa-quiet { margin:12px 16px 0; font-size:18px; line-height:1.4; color:var(--muted,#9fb3cc); }
+#aoa-panel[hidden],#aoa-note[hidden],#aoa-keys[hidden],.aoa-ask[hidden],.aoa-mic[hidden],.aoa-keyed[hidden],.aoa-calls[hidden],.aoa-quiet[hidden] { display:none; }
+
+/* Its sign and its name. */
+.aoa-field { position:absolute; inset:0 0 auto; width:100%; height:150px; pointer-events:none; -webkit-mask-image:linear-gradient(transparent 8%,#000 38%,transparent 96%); mask-image:linear-gradient(transparent 8%,#000 38%,transparent 96%); }
+.aoa-head { position:relative; flex:none; display:flex; align-items:center; gap:8px; padding:8px 8px 0 24px; margin-bottom:62px; }
+[dir=rtl] .aoa-head { padding:8px 24px 0 8px; }
+.aoa-head b { flex:1; font-size:24px; font-weight:600; letter-spacing:-.01em; }
+.aoa-x { flex:none; width:56px; height:56px; border:0; border-radius:50%; background:none; color:var(--muted,#9fb3cc); font-size:24px; line-height:1; }
+
+.aoa-body { position:relative; flex:1; min-height:0; overflow-y:auto; padding:0 16px 16px; scrollbar-width:thin; scrollbar-color:var(--line,#2a3550) transparent; }
+.aoa-body h2 { margin:24px 8px 8px; font-size:17px; font-weight:600; color:var(--muted,#9fb3cc); }
+.aoa-hero { margin:0 8px 16px; } .aoa-hero b { display:block; font-size:28px; font-weight:600; line-height:1.2; letter-spacing:-.01em; } .aoa-hero p { margin:6px 0 0; font-size:18px; line-height:1.4; color:var(--muted,#9fb3cc); }
+
+/* The menu: what can be done, and how it is now. One sheet, not a heap of cards. */
+.aoa-tiles { display:grid; grid-template-columns:1fr 1fr; gap:1px; margin:0 -16px; background:var(--line,#2a3550); border-block:1px solid var(--line,#2a3550); } .aoa-tiles:empty { display:none; }
+.aoa-tiles > p { grid-column:1/-1; margin:0; padding:12px 24px; font-size:18px; line-height:1.4; color:#f2c46d; background:var(--panel,#161b24); }
+.aoa-tile { position:relative; min-width:0; min-height:76px; padding:10px 14px 10px 24px; display:flex; flex-direction:column; justify-content:space-between; gap:6px; text-align:start; color:inherit; background:var(--panel,#161b24); border:0; border-radius:0; }
+[dir=rtl] .aoa-tile { padding:10px 24px 10px 14px; }
+.aoa-tile b { font-size:20px; font-weight:600; line-height:1.2; overflow-wrap:anywhere; } .aoa-tile span { font-size:17px; line-height:1.25; color:var(--muted,#9fb3cc); overflow-wrap:anywhere; text-align:start; }
+.aoa-tile::before { content:""; position:absolute; inset-block:14px; inset-inline-start:0; width:4px; border-radius:0 4px 4px 0; background:transparent; } [dir=rtl] .aoa-tile::before { border-radius:4px 0 0 4px; }
+.aoa-tile.on::before { background:#7bd88f; } .aoa-tile.on span { color:#7bd88f; }
+.aoa-tile.aoa-half::before { background:#f2a33a; } .aoa-tile.aoa-half span { color:#f2c46d; }
+.aoa-tile:last-child:nth-child(odd) { grid-column:1/-1; } .aoa-tile:disabled { opacity:.45; }
+.aoa-tile.aoa-waits span { opacity:.35; }
+
+/* To speak and to type: at the bottom, under the thumb. */
+.aoa-foot { flex:none; display:flex; gap:10px; padding:12px 16px 16px; } .aoa-foot:not(:has(> :not([hidden]))),.aoa-typing .aoa-foot { display:none; }
+.aoa-mic { flex:1; min-width:0; display:flex; align-items:center; justify-content:center; gap:14px; min-height:76px; padding:8px 20px; color:#1a1a12; font-size:21px; font-weight:600; line-height:1.2; border:0; border-radius:38px; background:var(--straw); }
+.aoa-mic.on { color:#fff; background:#b3261e !important; }
+.aoa-keyed { flex:none; width:76px; height:76px; display:grid; place-items:center; border:0; border-radius:50%; color:inherit; background:var(--raised,#1b2333); } .aoa-keyed.on { box-shadow:inset 0 0 0 2px var(--straw); }
+.aoa-ask { flex:none; display:flex; gap:10px; padding:12px 16px 16px; } .aoa-ask:not([hidden]) + .aoa-foot { padding-top:0; }
+.aoa-ask input { flex:1; min-width:0; height:60px; padding:0 18px; font-size:20px; color:inherit; background:var(--bg,#0f1115); border:1px solid var(--line,#2a3550); border-radius:30px; user-select:text; }
+.aoa-ask input:focus { outline:2px solid var(--straw); outline-offset:0; }
+.aoa-ask input::-webkit-search-cancel-button { display:none; }
+.aoa-ask button { flex:none; width:60px; height:60px; border:0; border-radius:50%; color:#fff; background:var(--accent,#2f7fd1); display:grid; place-items:center; }
+.aoa-ask svg,.aoa-mic svg,.aoa-keyed svg { flex:none; width:30px; height:30px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; pointer-events:none; }
+.aoa-quiet { flex:none; margin:12px 24px 0; font-size:18px; line-height:1.4; color:var(--muted,#9fb3cc); }
+.aoa-q.aoa-calls { margin:0 0 16px; border-color:var(--straw); } .aoa-q.aoa-calls.on { margin-top:24px; border-color:transparent; color:var(--muted,#9fb3cc); }
 /* The microphone is open for the name. */
 .aoa-ear { display:none; position:absolute; bottom:-7px; inset-inline-end:-7px; width:20px; height:20px; padding:2px; border-radius:50%; background:var(--panel,#161b24); fill:none; stroke:#7bd88f; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
 .aoa-ear.on { display:block; }
-.aoa-ask { display:flex; gap:8px; padding:12px; }
-.aoa-ask input { flex:1; min-width:0; height:56px; padding:0 14px; color:inherit; background:var(--bg,#0f1115); border:1px solid var(--line,#2a3550); border-radius:8px; user-select:text; }
-.aoa-ask input:focus { outline:2px solid var(--accent,#2f7fd1); }
-.aoa-ask input::-webkit-search-cancel-button { display:none; }
-.aoa-ask button { flex:none; width:64px; border:0; border-radius:8px; background:var(--accent,#2f7fd1); display:flex; align-items:center; justify-content:center; }
-.aoa-ask svg,.aoa-mic svg { width:26px; height:26px; fill:none; stroke:#fff; stroke-width:2.5; stroke-linecap:round; }
-.aoa-mic svg { flex:none; width:32px; height:32px; stroke-width:2; stroke-linejoin:round; pointer-events:none; }
-.aoa-body { flex:1; min-height:0; overflow-y:auto; padding:0 12px 16px; }
-.aoa-body h2 { margin:16px 4px 8px; font-size:16px; font-weight:600; color:var(--muted,#9fb3cc); }
-.aoa-q { display:block; width:100%; min-height:56px; margin:0 0 6px; padding:10px 14px; text-align:start; line-height:1.3; overflow-wrap:anywhere;
-  color:inherit; background:var(--raised,#1b2333); border:1px solid var(--line,#2a3550); border-radius:8px; }
-.aoa-q:active,.aoa-x:active,.aoa-ask button:active,#aoa-keys button:active { filter:brightness(1.4); }
-.aoa-q.on { border-color:var(--accent,#2f7fd1); }
-.aoa-a { margin:12px 0; padding:16px; border-inline-start:4px solid var(--accent,#2f7fd1); background:var(--bg,#0f1115); border-radius:4px; }
-.aoa-a b { display:block; margin-bottom:8px; } .aoa-a p,#aoa-note p { margin:0 0 14px; font-size:19px; line-height:1.45; }
+
+.aoa-q { display:block; width:100%; min-height:56px; margin:0 0 8px; padding:12px 16px; text-align:start; font-size:18px; line-height:1.3; overflow-wrap:anywhere;
+  color:inherit; background:var(--raised,#1b2333); border:1px solid transparent; border-radius:12px; }
+.aoa-q:active,.aoa-x:active,.aoa-tile:active,.aoa-mic:active,.aoa-keyed:active,.aoa-ask button:active,.aoa-main:active,#aoa-keys button:active { filter:brightness(1.3); }
+.aoa-q.aoa-back { margin-top:8px; background:none; color:var(--muted,#9fb3cc); }
+.aoa-q.on { border-color:var(--line,#2a3550); background:none; }
+
+/* What it heard, what it answers, what it did. */
+.aoa-heard { position:relative; margin:0 8px 16px; padding-inline-end:34px; font-size:26px; font-weight:500; line-height:1.25; letter-spacing:-.01em; overflow-wrap:anywhere; }
+.aoa-heard::after { content:"✎"; position:absolute; inset-inline-end:0; top:0; font-size:22px; font-weight:400; color:var(--muted,#9fb3cc); }
+.aoa-a { margin:0 8px 16px; } .aoa-a b { display:block; margin-bottom:12px; font-size:22px; line-height:1.3; } .aoa-a p,#aoa-note p { margin:0 0 16px; font-size:19px; line-height:1.5; }
+.aoa-shall b,.aoa-did b { font-size:26px; font-weight:600; line-height:1.25; letter-spacing:-.01em; } .aoa-did b { padding-inline-start:38px; position:relative; }
+.aoa-did b::before { content:"✓"; position:absolute; inset-inline-start:2px; color:#7bd88f; } .aoa-did.aoa-not b::before { content:"✕"; color:#ff8a80; }
 .aoa-a em,#aoa-note em { font-style:normal; font-weight:600; color:#8fc3ff; }
 .aoa-a ul { margin:0 0 14px; padding:0; list-style:none; } .aoa-a li { margin:0 0 8px; padding-inline-start:28px; position:relative; font-size:18px; line-height:1.4; text-align:start; overflow-wrap:anywhere; }
 .aoa-a li:not([class]) { padding-inline-start:0; }
 .aoa-a li[class]::before { position:absolute; inset-inline-start:2px; font-weight:700; } .aoa-bad::before { content:"✕"; color:#ff8a80; } .aoa-look::before { content:"!"; color:#f2a33a; } .aoa-good::before { content:"✓"; color:#7bd88f; } .aoa-wait::before { content:"…"; }
 .aoa-where { color:var(--muted,#9fb3cc); }
-.aoa-main { min-height:56px; padding:6px 24px; color:#fff; border:0; border-radius:8px; background:var(--accent,#2f7fd1); }
-.aoa-main.aoa-no { margin-inline-start:10px; background:var(--raised,#1b2333); border:1px solid var(--line,#2a3550); }
-.aoa-say { display:inline-flex; align-items:center; gap:10px; vertical-align:top; }
+.aoa-main { display:block; width:100%; min-height:64px; margin:0 0 10px; padding:8px 20px; font-size:20px; font-weight:600; line-height:1.25; overflow-wrap:anywhere; color:#fff; border:0; border-radius:12px; background:var(--accent,#2f7fd1); }
+.aoa-main.aoa-no { font-weight:500; color:inherit; background:var(--raised,#1b2333); } .aoa-main small { display:block; margin-top:4px; font-size:17px; font-weight:400; }
+.aoa-shall .aoa-main:not(.aoa-no) { min-height:88px; font-size:24px; }
+.aoa-say { display:flex; align-items:center; justify-content:center; gap:10px; }
 .aoa-say svg { flex:none; width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; pointer-events:none; }
-.aoa-main.aoa-say.on { background:var(--accent,#2f7fd1); } .aoa-say.on svg { fill:currentColor; }
-.aoa-main + .aoa-q { margin-top:16px; }
-.aoa-body > p { margin:16px 4px; font-size:19px; line-height:1.45; }
-.aoa-heard { font-style:italic; color:var(--muted,#9fb3cc); }
+.aoa-main.aoa-say.on { color:#1a1a12; background:var(--straw); } .aoa-say.on svg { fill:currentColor; }
+.aoa-body > p { margin:0 8px 16px; font-size:20px; line-height:1.45; } .aoa-body > p.aoa-waits { color:var(--muted,#9fb3cc); } .aoa-body > p.aoa-heard { font-size:26px; line-height:1.25; }
 .aoa-stop { margin-top:16px; color:var(--muted,#9fb3cc); }
+.aoa-shift { display:block; width:100%; height:120px; margin:4px 0 16px; background:var(--bg,#0f1115); border-radius:4px; fill:none; stroke:var(--line,#2a3550); stroke-width:2; }
+.aoa-was { stroke:var(--muted,#9fb3cc); stroke-width:2.5; stroke-dasharray:7 8; } .aoa-is { stroke:var(--straw); stroke-width:4; } .aoa-to { stroke:var(--text,#e7eef9); stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+
 /* The card for what was measured with a tape. */
-.aoa-card { display:block; margin:16px 4px 8px; font-size:20px; }
-.aoa-card ~ p { margin:12px 4px; font-size:18px; line-height:1.4; }
+.aoa-card { display:block; margin:0 8px 8px; font-size:24px; font-weight:600; line-height:1.25; }
+.aoa-card ~ p { margin:12px 8px; font-size:18px; line-height:1.4; }
 .aoa-passes { display:block; width:100%; height:auto; max-width:330px; margin:12px auto; fill:var(--raised,#1b2333); stroke:var(--muted,#9fb3cc); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
 .aoa-passes path + path { fill:none; } .aoa-passes .aoa-joint { stroke:#f2a33a; stroke-width:6; }
 .aoa-joint-row { margin:0 0 10px; padding:6px 4px; border-inline-start:4px solid transparent; } .aoa-joint-row.aoa-missing { border-color:#f2a33a; }
 .aoa-joint-row > span { display:block; margin-bottom:4px; font-size:17px; } .aoa-joint-row > div { display:flex; align-items:center; gap:6px; }
-.aoa-joint-row input { flex:none; width:76px; height:56px; padding:0 8px; font-size:22px; text-align:center; color:inherit; background:var(--bg,#0f1115); border:1px solid var(--line,#2a3550); border-radius:8px; user-select:text; }
-.aoa-joint-row input:focus { outline:2px solid var(--accent,#2f7fd1); }
-.aoa-way { flex:1 1 0; min-width:0; min-height:56px; padding:4px; font-size:17px; line-height:1.15; overflow-wrap:anywhere; color:inherit; background:var(--raised,#1b2333); border:2px solid var(--line,#2a3550); border-radius:8px; }
+.aoa-joint-row input { flex:none; width:76px; height:56px; padding:0 8px; font-size:22px; text-align:center; color:inherit; background:var(--bg,#0f1115); border:1px solid var(--line,#2a3550); border-radius:12px; user-select:text; }
+.aoa-joint-row input:focus { outline:2px solid var(--straw); }
+.aoa-way { flex:1 1 0; min-width:0; min-height:56px; padding:4px; font-size:17px; line-height:1.15; overflow-wrap:anywhere; color:inherit; background:var(--raised,#1b2333); border:2px solid transparent; border-radius:12px; }
 .aoa-way[aria-pressed=true] { background:var(--accent,#2f7fd1); border-color:#fff; }
-.aoa-room { height:200px; } .aoa-joint-row input { scroll-margin:40px 0 210px; }
-.aoa-sides { display:flex; gap:10px; margin:0 0 16px; } .aoa-low { flex:1 1 0; min-width:0; min-height:88px; padding:6px 10px; overflow-wrap:anywhere; } .aoa-low:disabled { opacity:.35; }
+.aoa-joint-row input { scroll-margin:40px 0; }
+.aoa-sides { display:flex; gap:10px; margin:0 0 10px; } .aoa-sides .aoa-main { flex:1 1 0; min-width:0; min-height:88px; margin:0; } .aoa-low:disabled { opacity:.35; }
 /* What is left of the panel after "Show me": the answer, so that one can follow it with the buttons in view. */
-#aoa-note { position:absolute; z-index:4; top:72px; left:50%; transform:translateX(-50%); width:min(560px,calc(100% - 24px)); display:flex; gap:10px; padding:12px 12px 12px 18px;
+#aoa-note { position:absolute; z-index:4; top:72px; left:50%; transform:translateX(-50%); width:min(560px,calc(100% - 24px)); display:flex; gap:10px; padding:12px 12px 12px 22px;
   background:var(--panel,#161b24); color:var(--text,#e7eef9); border:2px solid var(--accent,#2f7fd1); border-radius:12px; box-shadow:0 4px 24px rgba(0,0,0,.5); }
 #aoa-note p { flex:1; margin:4px 0; }
 #aoa-keys { position:fixed; left:0; right:0; bottom:0; z-index:20; padding:8px; background:#0b0e14; border-top:1px solid var(--line,#2a3550); }
@@ -70,3 +106,6 @@
 #aoa-keys button { flex:1 1 0; min-width:0; max-width:110px; height:56px; padding:0; border:0; border-radius:6px; color:var(--text,#e7eef9); background:var(--raised,#1b2333); font-size:21px; }
 #aoa-keys.many button { height:48px; }
 #aoa-keys .wide { flex:2 1 0; max-width:180px; } #aoa-keys .space { flex:6 1 0; max-width:none; } #aoa-keys .ok { background:var(--accent,#2f7fd1); }
+/* A low screen, or the keys over half of it: the sign gives way. */
+@media (max-height:700px) { .aoa-field { height:96px; } .aoa-head { margin-bottom:16px; } .aoa-mic,.aoa-keyed { min-height:64px; height:64px; } .aoa-keyed { width:64px; } .aoa-tile { min-height:72px; } }
+.aoa-typing .aoa-field { height:96px; } .aoa-typing .aoa-head { margin-bottom:8px; }

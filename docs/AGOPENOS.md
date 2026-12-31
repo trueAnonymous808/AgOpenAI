@@ -1,7 +1,7 @@
 # How AgOpenOS includes it
 
 Ready questions and "Why does it not steer?" are in AgOpenOS since 26.12.27.1. Since 26.12.28.1 (this repository at 92d7518) also free questions, what the program found out about the tractor,
-"Why does it weave?" and setting better values by a touch. **Not in it yet: asking by voice, its name, and reading aloud**, the last chapters here.
+"Why does it weave?" and setting better values by a touch. **Not in it yet: asking by voice, its name, reading aloud, and operating the machine**, the last chapters here.
 
 ## What the next release needs for speaking
 
@@ -13,6 +13,7 @@ Naming a newer commit in `ASK_REF` is not enough: everything goes on as before, 
 | `build/build.sh` | Copies `ask.js`, `ask.css`, `drive.js`, `mind.js` and `mind.bin`. `ui/listen.js` and `ui/agronika.json` as well | asking by voice, the name |
 | `server.py` | Lets `open`, `find` and `answer` through. `hear` and `say` as well | `hear` for asking, `say` for reading aloud |
 | `aow-ask.service` | `MemoryMax=128M` is too little for either, and `/data/speech` has to be readable | both |
+| `build/publish-app.sh`, `build/agopenweb-aow-language.js`, `app.js` | `ui/deeds.js` goes into the **program's** page, and the two pages carry a deed there and what came of it back: "Operating the machine" below | operating it |
 | the rest | "Asking by voice" and "Reading aloud" below | |
 
 ## What goes where
@@ -20,7 +21,8 @@ Naming a newer commit in `ASK_REF` is not enough: everything goes on as before, 
 | From here | On the terminal |
 |---|---|
 | `service/aoa/` | `/usr/lib/aow/aoa/` |
-| `knowledge/` without anything else | `/usr/share/aow/aoa/` |
+| `knowledge/`, with the folder `deeds`, without anything else | `/usr/share/aow/aoa/` |
+| `ui/deeds.js` | into the program's page, beside `agopenweb-aow-language.js` |
 | `ui/ask.js`, `ui/ask.css`; `ui/drive.js` for how it steers; `ui/mind.js`, `ui/mind.bin` for free questions; and for speaking `ui/listen.js`, `ui/agronika.json` | `/usr/share/aow/ui/` (served as `/ui/ask.js` and so on, like the others; `mind.*` and the last two are fetched from beside `ask.js`, only when the panel or the microphone is opened) |
 
 Python's own library is enough. AgOpenOS names one commit of this repository in its build, as it does for AgOpenWeb.
@@ -100,6 +102,8 @@ and `"/api/ask": ask` in `POST`. The answers are below 64 KB; `{"error": ...}` c
 ```html
 <button type="button" id="st-ask" class="st">?</button>
 ```
+
+The "?" is what stands there until `ask.js` has come: it puts Agronika's own sign in its place, and gives the button its size and its colours.
 
 `app.js`, once:
 
@@ -242,6 +246,42 @@ wider, right three narrower".
 4. The load of the processor with the panel open, and the guidance loop's worst gap, with and without.
 5. The dot: comes with something new in the tractor check, goes when the panel is opened, stays away in the simulator.
 6. An update of the program and going back: the names in the answers follow.
+
+## Operating the machine
+
+"Switch the steering on", "five centimetres to the right": [PLAN-DEEDS.md](PLAN-DEEDS.md) says what it does and what it never does. Without what follows the panel is as it was, only with the new look: no tiles, and an order is
+answered like a question.
+
+**In the program's page** `ui/deeds.js` is the only part that sends a command. It has a list of its own; what is not in it can not be asked for, whatever comes from the other page. As
+`agopenweb-aow-language.js` would make it:
+
+```js
+let heard = null;                                  // the program's last words, as the driver reads them; hostText() is wrapped there already
+const deeds = AgronikaDeeds.make({
+  send: c => transport.send(c), tick: () => tick, config: () => config, flags: () => scene?.flags?.length ?? null,
+  linked: () => connState === 'connected', mine: () => iHoldControl, said: () => heard,       // heard = { text: words(msg), at: performance.now() }
+});
+let was = '', at = 0;                              // how it is: when it changes, and every two seconds
+setInterval(() => { const now = JSON.stringify(deeds.now()); if (now !== was || Date.now() - at > 2000) { was = now; at = Date.now(); parent.postMessage({ now: JSON.parse(now) }, SYSTEM); } }, 200);
+addEventListener('message', async e => {           // from SYSTEM only, as for the settings
+  if (typeof e.data?.act === 'string') parent.postMessage({ acted: await deeds.act(e.data.act, { cm: e.data.cm ?? null, until: e.data.until }), until: e.data.until }, SYSTEM);
+});
+```
+
+**In `app.js`**, two more for `mount`:
+
+```js
+act: (id, { cm, until }) => new Promise(yes => {   // answered by the message with the same "until"; without one within seven seconds: { done: false, why: 'link' }
+  frame.contentWindow.postMessage({ act: id, cm, until }, new URL(PROGRAM).origin); ... }),
+now: () => seenAt > Date.now() - 5000 ? seen : null,          // the last "now"; null when it is old: then there are no tiles
+```
+
+- `until` is a time of `Date.now()`. What comes later is not done any more: the driver has long been told "no".
+- A deed takes up to two seconds, a turn at the headland up to four, because it is told only when the program itself says that it is so.
+- `transport`, `tick`, `config`, `scene`, `connState` and `iHoldControl` belong to the program's page: `publish-app.sh` should check that they are still there, and that these commands are:
+  `autosteer.toggle`, `section.master`, `section.manual`, `youturn.toggle`, `youturn.manualLeft`, `youturn.manualRight`, `track.nudgeLeft`, `track.nudgeRight`, `track.fineNudgeLeft`, `track.fineNudgeRight`, `track.snapPivot`,
+  `track.cycle`, `track.cycleBack`, `contour.toggle`, `headland.toggle`, `flag.placeHere`, `display.toggleTheme`.
+- To try: `ui/deeds.js` in the page of the real program, with its simulator, for each deed. Here only a made-up program has done them.
 
 ## Asking by voice
 

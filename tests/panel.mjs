@@ -98,6 +98,10 @@ const hears = (...says) => folder => {
   return { program, model: join(folder, 'model.bin') };
 };
 const HU = JSON.parse(readFileSync(join(TOP, 'knowledge/panel/hu.json'), 'utf-8')), VOICE = JSON.parse(readFileSync(join(TOP, 'knowledge/voices.json'), 'utf-8')).languages;
+const DEEDS = JSON.parse(readFileSync(join(TOP, 'knowledge/deeds/hu.json'), 'utf-8'));
+const done = (p, id, long = '', words = DEEDS) => until('done: ' + id, () => p.js(`t => document.querySelector('.aoa-did:not(.aoa-not) b')?.innerText === t`, words.deeds[id].did.replace('{n}', long)));
+// The button with this on it, touched.
+const button = async (p, words, kind = 'button') => { await until(words, () => p.js(`(t, k) => { document.querySelectorAll('.to-touch').forEach(e => e.classList.remove('to-touch')); const b = [...document.querySelectorAll('.aoa-body ' + k)].find(e => e.innerText.includes(t)); b?.classList.add('to-touch'); return !!b; }`, words, kind)); await p.click('.to-touch'); };
 const FETCHED = new Set(['hu', 'en', 'fr', 'bg', 'ur'].map(lang => VOICE[lang].voice));       // the voices that are there in these tests
 
 /* One browser with one recording, one demo, one cloud. */
@@ -146,6 +150,8 @@ const closed = p => p.js(`() => streams.every(s => s.getTracks().every(t => t.re
 const PLAYS = `() => { window.plays = []; window.loud = []; window.outs = []; const start = AudioBufferSourceNode.prototype.start, gain = AudioParam.prototype.setTargetAtTime, close = AudioContext.prototype.close;
   AudioBufferSourceNode.prototype.start = function (at) { plays.push([at, this.buffer.duration]); outs.push(this.context); return start.call(this, at); };
   AudioParam.prototype.setTargetAtTime = function (v, ...a) { loud.push(v); return gain.call(this, v, ...a); }; }`;
+// What was typed is looked for. The row for it is a touch away.
+const look = async p => { if (await p.js(`() => document.querySelector('.aoa-ask').hidden`)) await p.click('.aoa-keyed'); await p.click('.aoa-ask button'); };
 const reads = p => p.js(`() => !!document.querySelector('.aoa-say.on')`), plays = p => p.js('() => plays.length'), ended = p => p.js(`() => outs.at(-1).state === 'closed'`);
 
 // ms: how long the microphone is open already when it is touched.
@@ -170,8 +176,8 @@ const CASES = {
       const p = await open('en');
       for (const lang of await p.js('() => Object.keys(LANGS)')) {
         await p.js(`l => { if (!document.querySelector('#aoa-panel').hidden) document.querySelector('#st-ask').click(); lang = l; draw(); document.querySelector('#st-ask').click(); }`, lang);
-        await until('list ' + lang, () => p.js(`() => document.querySelector('.aoa-body .aoa-q') && document.querySelector('.aoa-body h2')`));
-        await p.click('.aoa-body .aoa-q');
+        await until('list ' + lang, () => p.js(`() => document.querySelector('.aoa-body .aoa-q:not(.aoa-calls)') && document.querySelector('.aoa-body h2')`));
+        await p.click('.aoa-body .aoa-q:not(.aoa-calls)');
         await p.at('.aoa-main');
         const say = await p.js(`() => { const b = document.querySelector('.aoa-say'), a = document.querySelector('.aoa-a').getBoundingClientRect(), r = b?.getBoundingClientRect(); return b && [b.innerText, r.left >= a.left && r.right <= a.right, b.scrollWidth <= b.clientWidth + 1]; }`);
         const known = !FETCHED.has(VOICE[lang].voice) ? null : [JSON.parse(readFileSync(join(TOP, `knowledge/panel/${lang}.json`), 'utf-8')).read, true, true];
@@ -187,7 +193,7 @@ const CASES = {
       await p.js(`() => { m.line = false; }`);
       await p.click('#st-ask');
       await p.js(`() => { document.querySelector('.aoa-ask input').value = 'Miért nem kormányoz a traktor?'; }`);
-      await p.click('.aoa-ask button');
+      await look(p);
       await p.at('.aoa-say'); await sleep(700);
       assert.deepEqual([said(), await plays(p), await reads(p)], [[], 0, false]);          // typed: not a sound
       assert.equal(await p.js(`() => document.querySelector('.aoa-say').innerText`), HU.read);
@@ -200,8 +206,9 @@ const CASES = {
       const [[a, long], [b]] = await p.js('() => plays');
       assert.ok(b >= a + long, 'one after the other');
       await p.picture('reads-hu');
+      const live = () => p.js(`() => document.querySelector('#st-ask').classList.contains('aoa-live')`); assert.ok(await live());
       await p.click('.aoa-say');                                   // a touch, and it is quiet
-      assert.equal(await reads(p), false); await until('quiet', () => ended(p));
+      assert.equal(await reads(p), false); assert.equal(await live(), false); await until('quiet', () => ended(p));
       const before = await plays(p); await sleep(1500); assert.equal(await plays(p), before);
       await p.click(MIC);                                          // asked aloud: answered aloud, without a touch
       await until('it reads by itself', async () => await reads(p) && await plays(p) > before);
@@ -212,7 +219,7 @@ const CASES = {
       await p.click('#st-ask');                                    // the panel closes
       await until('quiet with the panel closed', () => ended(p));
       const q = await open('ta');                                  // no voice for it: no button
-      await q.click('#st-ask'); await q.click('.aoa-body .aoa-q');
+      await q.click('#st-ask'); await q.click('.aoa-body .aoa-q:not(.aoa-calls)');
       await q.at('.aoa-main'); assert.equal(await q.js(`() => document.querySelector('.aoa-say')`), null);
     });
   },
@@ -257,7 +264,7 @@ const CASES = {
       assert.deepEqual(Object.keys(headers).sort(), ['accept-encoding', 'connection', 'content-length', 'content-type', 'host', 'user-agent', 'x-day', 'x-lang']);
       assert.equal(headers['x-lang'] + headers['user-agent'] + headers['content-type'], 'huAgOpenAIaudio/webm');
       assert.equal(await p.js(`() => document.querySelector('.aoa-ask input').value`), 'Miért nem kormányoz a traktor?');
-      await p.click('.aoa-ask button');                           // what was heard can be looked up again by typing
+      await look(p);                           // what was heard can be looked up again by typing
       await until('typed', async () => !(await p.js(`() => !!document.querySelector('.aoa-heard')`)) && p.js(`() => !!document.querySelector('.aoa-a')`));
       await p.click('.aoa-body .aoa-q:last-child');
       await p.click('.aoa-stop');
@@ -344,7 +351,7 @@ const CASES = {
       await far.end();
       await speak(p, 3300); await shows('no internet', HU.offline);
       await p.picture('offline-hu');
-      assert.ok(await p.js(`() => document.querySelectorAll('.aoa-body .aoa-q').length`) >= 4);
+      assert.ok(await p.js(`() => document.querySelectorAll('.aoa-body .aoa-q:not(.aoa-calls)').length`) >= 4);
       assert.ok(await closed(p));
       writeFileSync(where, '{"address": ""}');                      // no address: no button, everything else as before
       await p.click('#st-ask'); await p.click('#st-ask');
@@ -436,6 +443,7 @@ const CASES = {
     await stage({ sound: wav([...still(3), ...both, ...still(20)]), model: async () => assert.fail('it went out'), here: hears('Hej Agronica, miért nem kormányoz a traktor?') }, async ({ far, open, got }) => {
       const p = await open('hu'), sign = () => p.js(`() => document.querySelector('.aoa-ear')?.classList.contains('on')`), hidden = () => p.js(`() => document.querySelector('#aoa-panel').hidden`);
       await p.js(WATCH);
+      assert.deepEqual(await p.js(`() => [document.querySelector('#st-ask').innerText, document.querySelectorAll('#st-ask .aoa-sign path').length, document.querySelector('#st-ask').getAttribute('aria-label')]`), ['', 4, 'Agronika']);      // its sign, no "?"
       await p.click('#st-ask'); await p.at('.aoa-calls');
       assert.equal(await p.js(`() => document.querySelector('.aoa-calls').innerText`), HU.name);
       await p.click('.aoa-calls');
@@ -455,6 +463,7 @@ const CASES = {
       await p.picture('called-hu');
       assert.ok((await p.text()).startsWith('Miért nem kormányoz a traktor?'), await p.text());
       assert.equal(await sign(), true); assert.equal(await closed(p), false);       // it goes on waiting
+      await p.click('.aoa-body .aoa-back'); await p.at('.aoa-calls');
       assert.equal(await p.js(`() => document.querySelector('.aoa-calls').innerText`), HU['name-off']);
       const long = (got(0).length - 44) / 2;
       assert.ok(long > both.length && long < both.length + 4 * 16000, `${long} samples, said ${both.length}`);
@@ -505,8 +514,8 @@ const CASES = {
       await p.click('#st-ask');
       await until('list', async () => (await p.text()).includes(HU.often));
       assert.equal(await dot(), false);                            // seen
-      assert.equal(await p.js(`() => document.querySelector('.aoa-body .aoa-q').innerText`), 'Rendben van a traktor kormányzása?');
-      await p.click('.aoa-body .aoa-q');
+      assert.equal(await p.js(`() => document.querySelector('.aoa-body .aoa-q:not(.aoa-calls)').innerText`), 'Rendben van a traktor kormányzása?');
+      await p.click('.aoa-body .aoa-q:not(.aoa-calls)');
       await until('what was found', async () => (await p.text()).includes('Nagy holtjáték'));
       assert.deepEqual(await p.js(`() => [...document.querySelectorAll('.aoa-a li')].map(e => e.className)`), ['aoa-look', 'aoa-good', 'aoa-wait']);
       await p.picture('found-hu');
@@ -520,7 +529,7 @@ const CASES = {
       await until('no dot in the simulator', async () => !await dot());
       const q = await open('ur');
       await q.js('() => { m.changed = true; }');
-      await q.click('#st-ask'); await q.at('.aoa-body .aoa-q');
+      await q.click('#st-ask'); await q.at('.aoa-body .aoa-q:not(.aoa-calls)');
       const learnt = JSON.parse(readFileSync(join(TOP, 'knowledge/lang/ur.json'), 'utf-8'))['what-learnt'].ask[0];
       await q.js(`t => [...document.querySelectorAll('.aoa-q')].find(e => e.textContent === t).click()`, learnt);
       await until('changes', () => q.js(`() => document.querySelectorAll('.aoa-a li').length === 2`));
@@ -532,10 +541,10 @@ const CASES = {
     await stage({ sound: NOTHING, model: async () => assert.fail('it went out') }, async ({ open }) => {
       const p = await open('hu'), took = [];
       await p.js(`() => { window.fetched = []; const real = window.fetch; window.fetch = (u, o) => { if (o?.body) fetched.push(JSON.parse(o.body)); return real(u, o); }; }`);
-      await p.click('#st-ask'); await p.at('.aoa-ask input');
+      await p.click('#st-ask'); await p.at(MIC); await p.at('.aoa-tile');
       const ask = async say => {
         const many = await p.js(`() => fetched.length`), start = Date.now();
-        await p.js(`t => { document.querySelector('.aoa-body').replaceChildren(); document.querySelector('.aoa-ask input').value = t; }`, say); await p.click('.aoa-ask button');
+        await p.js(`t => { document.querySelector('.aoa-body').replaceChildren(); document.querySelector('.aoa-ask input').value = t; }`, say); await look(p);
         await until('what it says to: ' + say, async () => (await p.text()).length > 20); took.push(Date.now() - start);
         const sent = (await p.js(`n => fetched.slice(n)`, many)).find(r => r.do === 'find');
         assert.ok(sent.sure, 'the network was not asked');
@@ -556,8 +565,8 @@ const CASES = {
   },
   async 'how it drove: the cause, better settings at a touch, and back again'() {
     await stage({ sound: NOTHING, model: async () => ({ text: '' }) }, async ({ open }) => {
-      const p = await open('hu'), ask = async () => { await p.js(`t => { const b = document.querySelector('#st-ask'); if (b.getAttribute('aria-expanded') !== 'true') b.click(); }`); await p.js(`() => { document.querySelector('.aoa-body').replaceChildren(); document.querySelector('.aoa-ask input').value = 'imbolyog a vonalon'; }`); await p.click('.aoa-ask button');
-        await until('questions or an answer', () => p.js(`() => !!document.querySelector('.aoa-body .aoa-a, .aoa-body .aoa-q')`)); if (!await p.js(`() => !!document.querySelector('.aoa-a')`)) await p.click('.aoa-body .aoa-q'); await p.at('.aoa-a'); };
+      const p = await open('hu'), ask = async () => { await p.js(`t => { const b = document.querySelector('#st-ask'); if (b.getAttribute('aria-expanded') !== 'true') b.click(); }`); await p.js(`() => { document.querySelector('.aoa-body').replaceChildren(); document.querySelector('.aoa-ask input').value = 'imbolyog a vonalon'; }`); await look(p);
+        await until('questions or an answer', () => p.js(`() => !!document.querySelector('.aoa-body .aoa-a, .aoa-body .aoa-q')`)); if (!await p.js(`() => !!document.querySelector('.aoa-a')`)) await p.click('.aoa-body .aoa-q:not(.aoa-calls)'); await p.at('.aoa-a'); };
       const has = () => p.js(`() => ({ ...set })`), item = () => p.js(`() => document.querySelector('.aoa-a li')?.className`);
       await p.js(`() => { window.fetched = []; const real = window.fetch; window.fetch = (u, o) => { if (o?.body) fetched.push(JSON.parse(o.body)); return real(u, o); }; }`);
       await ask();
@@ -589,8 +598,8 @@ const CASES = {
     await stage({ sound: NOTHING, model: async () => ({ text: '' }) }, async ({ open }) => {
       const p = await open('hu'), items = () => p.js(`() => [...document.querySelectorAll('.aoa-a li')].map(e => e.className)`), offset = () => p.js(`() => tool.offset`);
       const button = (say, among = '.aoa-body button') => until(say, () => p.js(`(say, among) => { const b = [...document.querySelectorAll(among)].find(b => b.innerText === say); b?.click(); return !!b; }`, say, among));
-      const card = async () => { await p.js(`() => { const b = document.querySelector('#st-ask'); if (b.getAttribute('aria-expanded') !== 'true') b.click(); }`); await until('the lists', () => p.js(`() => !!document.querySelector('.aoa-body .aoa-q')`));
-        await p.js(`t => { document.querySelector('.aoa-ask input').value = t; }`, 'Minden második csatlakozósor rossz'); await p.click('.aoa-ask button'); await button(HU.tape); await p.at('.aoa-passes'); };
+      const card = async () => { await p.js(`() => { const b = document.querySelector('#st-ask'); if (b.getAttribute('aria-expanded') !== 'true') b.click(); }`); await until('the lists', () => p.js(`() => !!document.querySelector('.aoa-body .aoa-q:not(.aoa-calls)')`));
+        await p.js(`t => { document.querySelector('.aoa-ask input').value = t; }`, 'Minden második csatlakozósor rossz'); await look(p); await button(HU.tape); await p.at('.aoa-passes'); };
       // The fields one after the other, with the keys on the screen; a joint that is narrower is given as a negative number.
       const type = async all => { for (const [i, cm] of all.entries()) {
         await p.click(`.aoa-body > :nth-child(${await p.js(`i => { const r = [...document.querySelectorAll('.aoa-joint-row')][i]; return [...r.parentNode.children].indexOf(r) + 1; }`, i)}) input`);
@@ -648,8 +657,8 @@ const CASES = {
   async 'a tape: said, read back, and any other question is answered as ever'() {
     await stage({ sound: AGAIN, model: async () => assert.fail('it went out'), here: hears('Bal oldalt tizenkét centi hézag, jobb oldalt három centi átfedés.', 'Miért nem kormányoz a traktor?'), voices: true }, async ({ open, said }) => {
       const p = await open('hu');
-      await p.click('#st-ask'); await p.at('.aoa-body .aoa-q');
-      await p.js(`t => { document.querySelector('.aoa-ask input').value = t; }`, 'Minden második csatlakozósor rossz'); await p.click('.aoa-ask button');
+      await p.click('#st-ask'); await p.at('.aoa-body .aoa-q:not(.aoa-calls)');
+      await p.js(`t => { document.querySelector('.aoa-ask input').value = t; }`, 'Minden második csatlakozósor rossz'); await look(p);
       await until('the button for it', () => p.js(`t => { const b = [...document.querySelectorAll('.aoa-body button')].find(b => b.innerText === t); b?.click(); return !!b; }`, HU.tape));
       await p.at('.aoa-passes');
       await p.click(MIC);
@@ -662,7 +671,7 @@ const CASES = {
       assert.equal(await p.js(`() => document.querySelector('.aoa-heard').innerText`), 'Miért nem kormányoz a traktor?');
       const q = await open('hu');                                  // the answer stands there, not the card: what is said now is a question, with a number or without
       await q.js(`() => { window.fetched = []; const real = window.fetch; window.fetch = (u, o) => { if (o?.body) fetched.push(JSON.parse(o.body)); return real(u, o); }; }`);
-      await q.click('#st-ask'); await q.at('.aoa-body .aoa-q'); await q.click(MIC);
+      await q.click('#st-ask'); await q.at('.aoa-body .aoa-q:not(.aoa-calls)'); await q.click(MIC);
       await until('answered', () => q.js(`() => !!document.querySelector('.aoa-heard')`));
       assert.ok(!await q.js(`() => fetched.some(r => 'said' in r)`));
     });
@@ -671,8 +680,8 @@ const CASES = {
     await stage({ sound: NOTHING, model: async () => ({ text: '' }) }, async ({ open }) => {
       const p = await open('hu'), off = () => p.js(`() => [...document.querySelectorAll('.aoa-low')].map(b => b.disabled)`);
       const button = say => until(say, () => p.js(`say => { const b = [...document.querySelectorAll('.aoa-body button')].find(b => b.innerText === say); b?.click(); return !!b; }`, say));
-      const ask = async () => { await p.js(`t => { document.querySelector('.aoa-ask input').value = t; }`, 'Lejtőn félremegy'); await p.click('.aoa-ask button'); await until('answer', async () => (await p.js(`() => document.querySelector('.aoa-a b')?.innerText`)) !== undefined); };
-      await p.click('#st-ask'); await p.at('.aoa-body .aoa-q');
+      const ask = async () => { await p.js(`t => { document.querySelector('.aoa-ask input').value = t; }`, 'Lejtőn félremegy'); await look(p); await until('answer', async () => (await p.js(`() => document.querySelector('.aoa-a b')?.innerText`)) !== undefined); };
+      await p.click('#st-ask'); await p.at('.aoa-body .aoa-q:not(.aoa-calls)');
       await ask();
       assert.ok(!(await p.text()).includes(HU.lean));              // the page tells no roll
       await p.js(`() => { leans = 1; }`); await sleep(500);
@@ -704,6 +713,149 @@ const CASES = {
           assert.deepEqual(wide, [], lang);
         }
         await p.picture('consent-' + lang);
+      }
+    });
+  },
+  /* What the driver wants done (docs/PLAN-DEEDS.md). The demo's made-up program does it, and keeps what it was sent. */
+  async 'a deed: said, done at once, told aloud, and back again'() {
+    await stage({ sound: AGAIN, model: async () => assert.fail('it went out'), here: hears('Kapcsold be a kormányzást.', 'Öt centit jobbra.'), voices: true }, async ({ open, said }) => {
+      const p = await open('hu');
+      await p.js(PLAYS);
+      await p.click('#st-ask'); await p.click(MIC);
+      await done(p, 'steer-on');
+      assert.deepEqual(await p.js('() => [sent, m.steer]'), [['autosteer.toggle'], true]);
+      assert.equal(await p.js(`() => document.querySelector('.aoa-heard').innerText`), 'Kapcsold be a kormányzást.');
+      await until('told aloud', async () => await plays(p) && said()[0] === DEEDS.deeds['steer-on'].did);
+      await button(p, DEEDS.text.undo);                                       // a touch, and it is as before
+      await done(p, 'steer-off');
+      assert.deepEqual(await p.js('() => [sent.length, m.steer]'), [2, false]);
+      assert.equal(await reads(p), false);                                      // touched, so not a sound
+      await p.click(MIC);
+      await until('shifted', async () => (await p.text()).includes(DEEDS.deeds['line-right'].did.replace('{n}', '\u20665 cm\u2069')));
+      assert.deepEqual(await p.js('() => [sent.slice(2), op.nudgeOffset]'), [['track.fineNudgeRight'], 0.05]);
+      await p.picture('deed-hu');
+    });
+  },
+  async 'a deed: hardly understood, so it asks, and a spoken yes does it'() {
+    await stage({ sound: AGAIN, model: async () => assert.fail('it went out'), here: hears('Kapcsol be a kormányzást.', 'Igen.'), voices: true }, async ({ open, said, got }) => {
+      const p = await open('hu');
+      await p.js(PLAYS);
+      await p.click('#st-ask'); await p.click(MIC);
+      await until('it asks', () => p.js(`() => !!document.querySelector('.aoa-shall')`));
+      assert.deepEqual(await p.js('() => sent'), []);
+      await p.picture('shall-hu');
+      await until('it listens by itself', () => listens(p));
+      assert.equal(said()[0], DEEDS.deeds['steer-on'].ask);
+      assert.ok(await ended(p), 'not while it speaks itself');
+      await done(p, 'steer-on');
+      assert.equal(await p.js('() => m.steer'), true); assert.ok(got(1).length > 44);
+    });
+  },
+  async 'a deed: no, or nothing said, or something else, and nothing is done'() {
+    await stage({ sound: AGAIN, model: async () => assert.fail('it went out'), here: hears('Kapcsol be a kormányzást.', 'Nem.', 'Kapcsol be a kormányzást.', '', 'Miért nem kormányoz a traktor?') }, async ({ open, got }) => {
+      const p = await open('hu'), asks = () => p.js(`() => !!document.querySelector('.aoa-shall')`);
+      await p.click('#st-ask'); await p.click(MIC);
+      await until('it asks', asks);
+      await until('no: the menu', () => p.js(`() => !!document.querySelector('.aoa-hero')`));
+      await p.click(MIC);
+      await until('it asks again', asks);
+      await until('nothing was understood', () => got(3));
+      await until('done listening', async () => !await listens(p)); await sleep(400);
+      assert.ok(await asks());                                                  // it still stands there, to be touched
+      await p.click(MIC);
+      await until('the answer to a question', () => p.js(`() => !!document.querySelector('.aoa-a:not(.aoa-shall)')`));
+      assert.deepEqual(await p.js('() => [sent, m.steer]'), [[], false]);
+    });
+  },
+  async 'a deed: called by its name'() {
+    await stage({ sound: wav([...still(3), ...both, ...still(20)]), model: async () => assert.fail('it went out'), here: hears('Hej Agronika, kapcsold be a szakaszokat!') }, async ({ open }) => {
+      const p = await open('hu', { 'aoa-name': 'yes' });
+      await done(p, 'sections-on');
+      assert.deepEqual(await p.js('() => sent'), ['section.master']);
+    });
+  },
+  async 'the menu: how it is now, and a touch does it'() {
+    await stage({ sound: NOTHING, model: async () => ({ text: '' }) }, async ({ open }) => {
+      const p = await open('hu'), T = DEEDS.tiles;
+      const shows = () => p.js(`() => Object.fromEntries([...document.querySelectorAll('.aoa-tile')].map(e => [e.querySelector('b').innerText, e.querySelector('span').innerText]))`);
+      const tile = name => button(p, T[name], '.aoa-tile');
+      await p.click('#st-ask');
+      await until('menu', async () => T.steer in await shows());
+      assert.deepEqual(await shows(), { [T.steer]: T.off, [T.sections]: T.off, [T.turns]: T.off, [T.turn]: `${T.left} / ${T.right}`, [T.line]: 'AB 1', [T.contour]: T.off, [T.headland]: T.off, [T.view]: T.day, [T.flag]: '' });
+      await p.picture('menu-hu');
+      for (const [name, on, command] of [['steer', T.on, 'autosteer.toggle'], ['sections', T.on, 'section.master'], ['turns', T.on, 'youturn.toggle'], ['view', T.night, 'display.toggleTheme']]) {
+        await tile(name);
+        await until(name, async () => (await shows())[T[name]] === on);
+        assert.equal(await p.js('() => sent.at(-1)'), command);
+      }
+      await p.js(`() => { m.steer = false; }`);                               // the program let go by itself: the menu says so
+      await until('off by itself', async () => (await shows())[T.steer] === T.off);
+      await tile('line'); await p.picture('line-hu');
+      await button(p, T.left);
+      await done(p, 'line-left', '\u206620 cm\u2069');
+      await button(p, DEEDS.text.more); await until('twice', () => p.js('() => Math.abs(op.nudgeOffset + 0.4) < 1e-9'));
+      await until('told', () => p.js(`() => !!document.querySelector('.aoa-did')`));
+      await button(p, DEEDS.text.undo); await done(p, 'line-right', '\u206620 cm\u2069');
+      await p.click('.aoa-body .aoa-back');
+      await until('where the line is', async () => (await shows())[T.line].replace(/[\u2066\u2069]/g, '') === 'AB 1, ◄ 20 cm');
+      await tile('turn'); await button(p, T.right); await done(p, 'turn-right'); assert.equal(await p.js('() => sent.at(-1)'), 'youturn.manualRight');
+      await p.click('.aoa-body .aoa-back'); await tile('flag'); await done(p, 'flag');
+      await p.click('.aoa-body .aoa-back');
+      await p.js(`() => { m.operator = false; }`);                            // another screen has the control: seen, not touched
+      await until('not here', () => p.js(`() => [...document.querySelectorAll('.aoa-tile')].every(e => e.disabled)`));
+      assert.ok((await p.text()).includes(DEEDS.text.control));
+      await p.js(`() => { m.app = false; }`);
+      await until('no program, no tiles', () => p.js(`() => !document.querySelector('.aoa-tile')`));
+    });
+  },
+  async 'a deed that does not work: it says so, and why'() {
+    await stage({ sound: NOTHING, model: async () => ({ text: '' }) }, async ({ open }) => {
+      const p = await open('hu');
+      const type = async words => { await p.js(`t => { document.querySelector('.aoa-ask input').value = t; document.querySelector('.aoa-ask button').click(); }`, words); };
+      const why = JSON.parse(readFileSync(join(TOP, 'knowledge/why/hu.json'), 'utf-8'));
+      await p.js(`() => { m.line = false; }`);
+      await p.click('#st-ask'); await p.at(MIC); await p.at('.aoa-tile');
+      await type('Kapcsold be a kormányzást');
+      await until('refused', () => p.js(`() => !!document.querySelector('.aoa-not')`));
+      await until('and why', async () => (await p.text()).includes(why['no-line'].slice(0, 20)));
+      assert.ok((await p.text()).startsWith(DEEDS.text.failed));
+      await p.picture('refused-hu');
+      await p.js(`() => { m.operator = false; }`); await type('Kapcsold be a szakaszokat');
+      await until('another screen', async () => (await p.text()).startsWith(DEEDS.text.control));
+      await p.js(`() => { m.operator = true; m.app = false; }`); await type('Kapcsold be a szakaszokat');
+      await until('no program', async () => (await p.text()).startsWith(DEEDS.text.link));
+      assert.deepEqual(await p.js('() => [sent, op.sectionAuto]'), [['autosteer.toggle'], false]);
+      // It drops the steering when the line is changed: said, too.
+      await p.js(`() => { m.app = m.line = m.steer = true; }`); await type('Következő vonal');
+      await until('the next line', async () => (await p.text()).includes('AB 2') && (await p.text()).includes(DEEDS.text.stopped));
+    });
+  },
+  async 'a page that can do nothing answers as before'() {
+    await stage({ sound: NOTHING, model: async () => ({ text: '' }) }, async ({ open, url }) => {
+      const p = await open('hu&act=0');
+      await p.click('#st-ask');
+      await until('list', async () => (await p.text()).includes(HU.often));
+      assert.equal(await p.js(`() => document.querySelectorAll('.aoa-tiles, .aoa-tile').length`), 0);
+      await p.js(`t => { document.querySelector('.aoa-ask input').value = t; document.querySelector('.aoa-ask button').click(); }`, 'Kapcsold be a kormányzást');
+      await until('an answer', () => p.js(`() => !document.querySelector('.aoa-hero') && !document.querySelector('.aoa-waits') && document.querySelector('.aoa-body').innerText.length > 20`));
+      assert.deepEqual(await p.js(`() => [sent, !!document.querySelector('.aoa-shall, .aoa-did')]`), [[], false]);
+    });
+  },
+  async 'the menu, a question and what was done, in every language'() {
+    await stage({ sound: NOTHING, model: async () => ({ text: '' }) }, async ({ open }) => {
+      const p = await open('en');
+      for (const lang of await p.js('() => Object.keys(LANGS)')) {
+        const d = JSON.parse(readFileSync(join(TOP, `knowledge/deeds/${lang}.json`), 'utf-8'));
+        const fits = async what => assert.deepEqual(await p.js(`() => [...document.querySelectorAll('#aoa-panel, #aoa-panel *')].filter(e => e.scrollWidth > e.clientWidth + 1 && e.clientWidth && getComputedStyle(e).display !== 'inline' && e.tagName !== 'INPUT').map(e => e.className)`), [], `${lang} ${what}`);
+        for (const [width, height] of [[1280, 800], [1024, 600]]) {
+          await p.to('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
+          await p.js(`l => { if (!document.querySelector('#aoa-panel').hidden) document.querySelector('#st-ask').click(); lang = l; draw(); document.querySelector('#st-ask').click(); }`, lang);
+          await until('menu ' + lang, async () => (await p.text()).includes(d.tiles.steer) && (await p.text()).includes(d.text['ask-me']));
+          await fits('menu');
+          if (height === 800) await p.picture('menu-' + lang);
+        }
+        await p.js(`t => { const i = document.querySelector('.aoa-ask input'); i.value = t; document.querySelector('.aoa-ask button').click(); }`, d.text['try-b']);
+        await done(p, 'line-right', '\u20665 cm\u2069', d); await fits('done');
       }
     });
   },
@@ -850,9 +1002,9 @@ if (['--whisper', '--tablet'].includes(how)) for (const lang of rest) await whis
 else if (how === '--sent') await sent(rest);
 else if (how === '--steering') await steering(...rest);
 else {
-  // Each case has a browser of its own. Too many at once, and the computer is so slow that a case misses what it waits for.
+  // Each case has a browser of its own. Too many at once, and the computer is so slow that a case misses what it waits for (AT_ONCE=2 for a busy one).
   const todo = Object.entries(CASES).filter(([name]) => !how || name.includes(how)), results = [];
   const one = async ([name, act]) => { try { await act(); console.log('ok   ' + name); return true; } catch (e) { console.log(`FAIL ${name}\n${e.stack}`); return false; } };
-  await Promise.all(Array.from({ length: Math.max(3, Math.floor(availableParallelism() / 3)) }, async () => { while (todo.length) results.push(await one(todo.shift())); }));
+  await Promise.all(Array.from({ length: Number(process.env.AT_ONCE) || Math.max(3, Math.floor(availableParallelism() / 3)) }, async () => { while (todo.length) results.push(await one(todo.shift())); }));
   if (!results.length || results.includes(false)) process.exitCode = 1;
 }

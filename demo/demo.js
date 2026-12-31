@@ -29,11 +29,21 @@ const LABELS = { app: 'Guidance program answers', operator: 'This screen has the
   lost: 'No position', rtk: 'RTK fix', sim: 'Simulator', ntrip: 'NTRIP switched on', data: 'Correction arrives', steerModule: 'Steering module heard',
   tune: 'Automatic tuning is on', found: 'The tractor check found play', changed: 'The tuning changed something', suggests: 'The tuning suggests something' };
 
+// What the program's buttons do, and that it refuses what can not be. With ?act=0 the page can do nothing, as in an older AgOpenOS.
+const op = { sectionAuto: false, sectionManual: false, youturn: false, contour: false, executing: false, nudgeOffset: 0 }, tools = { headlandOn: false }, config = { autosteer: { nudgeDistance: 20 }, display: { isDayMode: true } };
+const names = ['AB 1', 'AB 2'], sent = []; let chosen = 0, flags = 0;
+const flip = (o, n) => () => { o[n] = !o[n]; }, shift = cm => () => { op.nudgeOffset += cm / 100; }, change = way => () => { chosen = (chosen + way + names.length) % names.length; m.steer = false; };
+const turn = () => { if (m.line) { op.executing = true; setTimeout(() => { op.executing = false; }, 4000); } };
+const COMMANDS = { 'autosteer.toggle': () => { m.steer = !m.steer && m.line && !m.lost; }, 'section.master': () => { flip(op, 'sectionAuto')(); op.sectionManual = false; }, 'section.manual': flip(op, 'sectionManual'), 'youturn.toggle': flip(op, 'youturn'),
+  'contour.toggle': flip(op, 'contour'), 'headland.toggle': flip(tools, 'headlandOn'), 'youturn.manualLeft': turn, 'youturn.manualRight': turn, 'display.toggleTheme': flip(config.display, 'isDayMode'), 'flag.placeHere': () => { flags++; },
+  'track.snapPivot': shift(3), 'track.cycle': change(1), 'track.cycleBack': change(-1), 'track.nudgeLeft': shift(-20), 'track.nudgeRight': shift(20), 'track.fineNudgeLeft': shift(-5), 'track.fineNudgeRight': shift(5) };
+const deeds = AgronikaDeeds.make({ send: c => { sent.push(c); setTimeout(() => { COMMANDS[c](); draw(); }, 120); }, linked: () => m.app, mine: () => m.operator, flags: () => flags, config: () => config,
+  tick: () => ({ op: { ...op, autoSteer: m.steer, autoSteerAvail: m.line, moduleNotSteering: m.idle }, tools, activeTrackName: m.line ? names[chosen] : '', crossTrackError: 0.03 }) });
 function el(tag, props, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
 const ask = AgOpenAI.mount({
   box: document.querySelector('main'), button: $('st-ask'), lang: () => lang, rtl: () => RTL.includes(lang), state,
   call: async r => (await fetch('/api/ask', { method: 'POST', body: JSON.stringify(r) })).json(),
-  page: name => { page = name; draw(); }, tuned, tool: () => tool,
+  page: name => { page = name; draw(); }, tuned, tool: () => tool, ...(params.get('act') === '0' ? {} : { act: deeds.act, now: deeds.now }),
   apply: async all => { for (const [n, v] of Object.entries(all)) n === 'tool.offset' ? (tool.offset = v, m.steer = false) : set[n] = v; draw(); },
 });
 function draw() {
@@ -42,7 +52,7 @@ function draw() {
   document.documentElement.lang = lang;
   const choose = el('select', { onchange: e => { lang = e.target.value; ask.close(); } }, ...Object.entries(LANGS).map(([v, n]) => el('option', { value: v, textContent: n, selected: v === lang })));
   const said = el('select', { onchange: e => { m.said = e.target.value; } }, ...Object.keys(SAID).map(s => el('option', { value: s, textContent: s || '-', selected: s === m.said })));
-  $('demo').replaceChildren(el('h1', { textContent: 'A made-up machine' }), el('p', { textContent: 'Set how it is, then press ? at the left. Open page: ' + page }), choose,
+  $('demo').replaceChildren(el('h1', { textContent: 'A made-up machine' }), el('p', { textContent: 'Set how it is, then touch the sign at the left. Open page: ' + page }), choose,
     ...Object.entries(LABELS).map(([k, label]) => el('label', { className: 'row' }, el('input', { type: 'checkbox', checked: m[k], onchange: e => { m[k] = e.target.checked; } }), el('span', { className: 'name', textContent: label }))),
     el('p', { textContent: 'The program said just now:' }), said,
     el('p', { textContent: 'Steering: ' + (Object.entries(set).map(([n, v]) => n + ' ' + v).join(', ') || 'nothing driven yet') }), el('button', { id: 'drove', textContent: 'Drive two minutes', onclick: async () => { await drive(); draw(); } }),

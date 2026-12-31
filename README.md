@@ -1,7 +1,7 @@
 # AgOpenAI
 
 A helper for the farmer on the terminal of [AgOpenOS](https://github.com/trueAnonymous808/AgOpenOS): touch a ready question or type your own,
-in your own language. It explains and shows. It never steers or switches anything, and changes a setting of the steering only when you touch the button for it.
+in your own language. It explains and shows. The newest version, in no release yet, also does what you ask for: "switch the steering on", "five centimetres to the right". It never does anything by itself, and changes a setting of the steering only when you touch the button for it.
 
 **It is in AgOpenOS since [26.12.27.1](https://github.com/trueAnonymous808/AgOpenOS/releases/tag/v26.12.27.1), behind the "?" at the left.** It works without internet. Free questions and what is wrong with the steering are in it since [26.12.28.1](https://github.com/trueAnonymous808/AgOpenOS/releases/tag/v26.12.28.1). Asking aloud, being answered aloud and its name are written, but not in AgOpenOS yet: [DESIGN.md](docs/DESIGN.md).
 
@@ -17,6 +17,7 @@ in your own language. It explains and shows. It never steers or switches anythin
 | What the tractor check and the self-tuning found | In AgOpenOS since 26.12.28.1: three questions tell it in the driver's language, and a silent dot on the "?" shows that there is something new. It sets nothing. Tested with made-up findings only |
 | Asking by voice | Written, in no release: touch a button and speak. On the machine itself, without internet, in 5 languages; with the internet 2 more, and weak machines. Tried on a laptop with made voices only; a tablet, a real microphone, a real cab and Cloudflare are untried: [TRIAL.md](docs/TRIAL.md), [AGOPENOS.md](docs/AGOPENOS.md) |
 | The "?" and its panel | Work in the browser with a made-up machine, and in AgOpenOS |
+| Operating the machine | Written, in no release: 20 things such as steering, sections, a turn, the line and a flag, by a word, by typing or at a touch, in all 33 languages. When it did not hear well it asks first, and it says "done" only when the program itself says so. A made-up program only: [PLAN-DEEDS.md](docs/PLAN-DEEDS.md) |
 | Reading aloud | Written, in no release: a spoken question is answered aloud, any other at a touch, in all 33 languages, on the machine alone. 22 languages have a voice that was taught by native speakers. A recogniser understands the made voices about as well as people; of people only one Hungarian heard them, and none in a cab: [PLAN-VOICE.md](docs/PLAN-VOICE.md) |
 | Free answers from the internet | Not begun |
 | Built into AgOpenOS | Released in 26.12.27.1 and 26.12.28.1. In a virtual machine every check of it passes; not yet tried on a real terminal. How it is done: [AGOPENOS.md](docs/AGOPENOS.md) |
@@ -38,7 +39,7 @@ anything is written. `show hu` prints every answer with the real names in it.
 
 ## Tests
 
-`python -m unittest discover -s tests` (Python 3, nothing else needed; those of the made noise need `numpy`), `node --test tests/cloud.test.mjs tests/listen.test.mjs tests/drive.test.mjs tests/mind.test.mjs` and `node tests/panel.mjs` (Node 24, Chrome). With AgOpenOS and AgOpenWeb beside this folder
+`python -m unittest discover -s tests` (Python 3, nothing else needed; those of the made noise need `numpy`), `node --test tests/cloud.test.mjs tests/listen.test.mjs tests/drive.test.mjs tests/mind.test.mjs tests/deeds.test.mjs` and `node tests/panel.mjs` (Node 24, Chrome). With AgOpenOS and AgOpenWeb beside this folder
 the names of buttons and the program's messages are checked against them, too.
 
 Licence: Apache 2.0.

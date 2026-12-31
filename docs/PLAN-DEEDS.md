@@ -33,10 +33,10 @@ exist for the program's page. "Stop" is not a deed either: it can not stop a tra
 
 1. **Asked.** Only what the driver said after its name or after touching the button, typed, or touched. It never does or proposes anything by itself.
 2. **Sure, or it asks back.** A deed is taken only when the *whole* sentence is one of the ways to ask for it: every word counts, so "it does *not* switch the steering on" and "*how* do I switch the
-   steering on" are questions as ever. When it is nearly one, it asks: "Shall I switch the steering on?", and *Yes*, said or touched, does it. For "off" nearly is enough: that may never take a second try.
+   steering on" are questions as ever. When it is nearly one, it asks: "Shall I switch the steering on?", and *Yes*, said or touched, does it. For switching the *steering* off nearly is enough: that may never take a second try.
 3. **The program decides.** Agronika sends what the button sends, so every condition of the program holds (a line, the heading, the steer wizard). Only the screen that has the control can do it.
-4. **Done is what the program tells back.** Not sent, but so: only when the program's own state says that the steering is on, it says so. Within two seconds, or it says that it did not work, and why, in the
-   program's own words when it gave some. What came too late is not done any more.
+4. **Done is what the program tells back.** Not sent, but so: only when the program's own state says that the steering is on, it says so. Within two seconds (a turn at the headland is looked for first: four), or it says that it did not work, and why, in the
+   program's own words when it gave some, or with the answer to the question that fits, such as "Why does it not steer?". What came too late is not done any more.
 5. **Never the wrong way.** The program's buttons switch over. Agronika looks first how it is: what is on already stays on, and it says so.
 6. **A way back** stands on the card where there is one.
 7. **Aloud** only after a spoken word, as with answers.
@@ -64,3 +64,10 @@ exist for the program's page. "Stop" is not a deed either: it can not stop a tra
 
 A picture of it was shown to the owner on 31 December. Agronika's sign are the rows of a field; they bend while somebody speaks. The big button to speak lies at the bottom, under the thumb. Above it a tile for
 each thing that can be switched, with how it is *now*; a touch on it does the same as the word. The ready questions stay, one touch further.
+
+The same day the owner asked for something "cooler, more modern, more like Agronika" in place of the question mark on the button. It is an A whose two sides are rows that run to the horizon, and between them the
+bars of a voice. They move while it listens and while it speaks, and stand still otherwise. Straw is Agronika's own colour, blue is for what does something.
+
+## What nobody has tried
+
+The real program (only a made-up one did the deeds), a real cab, and people's own ways of saying it. No native speaker has read the ways to ask.

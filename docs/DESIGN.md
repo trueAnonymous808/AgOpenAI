@@ -36,7 +36,9 @@ some question or does not find something, he could talk to it", "in any language
 
 ## What the driver sees
 
-A **?** button in the strip at the left, on every page. It opens a panel over the page; the map stays visible beside it.
+> Since 31 December 2026 the panel looks different, and operates the machine, too: [PLAN-DEEDS.md](PLAN-DEEDS.md). What it can do is as below.
+
+A button in the strip at the left, on every page, with a **?** and since 31 December with a sign of its own. It opens a panel over the page; the map stays visible beside it.
 
 ```
 +----------------------------------+
