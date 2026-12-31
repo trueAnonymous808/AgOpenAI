@@ -444,8 +444,7 @@ const CASES = {
       const p = await open('hu'), sign = () => p.js(`() => document.querySelector('.aoa-ear')?.classList.contains('on')`), hidden = () => p.js(`() => document.querySelector('#aoa-panel').hidden`);
       await p.js(WATCH);
       assert.deepEqual(await p.js(`() => [document.querySelector('#st-ask').innerText, document.querySelectorAll('#st-ask .aoa-sign path').length, document.querySelector('#st-ask').getAttribute('aria-label')]`), ['', 4, 'Agronika']);      // its sign, no "?"
-      await p.click('#st-ask'); await p.at('.aoa-calls');
-      assert.equal(await p.js(`() => document.querySelector('.aoa-calls').innerText`), HU.name);
+      await p.click('#st-ask'); await until('it is offered', () => p.js(`t => document.querySelector('.aoa-calls')?.innerText === t`, HU.name));
       await p.click('.aoa-calls');
       await until('what it means', async () => (await p.text()).includes(HU['name-why']));
       await p.picture('name-why-hu');
