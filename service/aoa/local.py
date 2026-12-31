@@ -1,8 +1,13 @@
 """Speech to text on the machine itself: a program of whisper.cpp with a small model, started for one question and ended after it.
 What was said does not leave the machine. It wants a processor with AVX2 and 480 MB of memory while it runs (docs/TRIAL.md)."""
+import contextlib
 import os
+import shutil
+import struct
 import subprocess
 import tempfile
+import threading
+import time
 
 from .cloud import Away
 
@@ -45,17 +50,115 @@ def short(program, model, back=0):
     return there(program, model) and not strong(spare=SPARE - back) and strong(spare=0)
 
 
-def hear(program, model, sound, wait=WAIT):
-    """What was said, "" when there were no words."""
+FORMS = {0: (1, 4), 1: (1, 2), 2: (32, 18), 8: (32, 34), 12: (256, 144)}         # how many numbers lie in how many bytes, for each kind of the file
+LEAN = b"joint.joint_net.2.bias"        # how readily each piece of a word is written
+
+
+def place(model):
+    """Where in the model file it stands how readily each piece is written: (first byte, how many), or None."""
+    try:
+        with open(model, "rb") as f:
+            some = lambda n=1: struct.unpack(f"<{n}i", f.read(4 * n))
+            magic, *numbers = some(16)
+            if magic != 0x67676d6c:
+                return None
+            rows, columns = some(2)
+            f.seek(4 * rows * columns, 1)
+            f.seek(4 * some()[0], 1)
+            f.seek(4 * numbers[13], 1)
+            for _ in range(some()[0]):
+                f.seek(some()[0], 1)
+            while len(head := f.read(12)) == 12:
+                sizes, letters, form = struct.unpack("<3i", head)
+                count = 1
+                for n in some(sizes):
+                    count *= n
+                if f.read(letters) == LEAN:
+                    return (f.tell(), count) if form == 0 else None
+                per, size = FORMS[form]
+                f.seek(count // per * size, 1)
+    except (OSError, struct.error, KeyError, IndexError):
+        pass
+    return None
+
+
+def leaning(model, tie):
+    """(first byte, bytes) that take the place of those in the model file, so that it keeps to one language; None where that can not be."""
+    try:
+        with open(tie, "rb") as f:
+            held = f.read()
+        at, count = place(model)
+        if count != len(held):
+            return None
+        with open(model, "rb") as f:
+            f.seek(at)
+            was = struct.unpack(f"<{count}f", f.read(4 * count))
+        return at, struct.pack(f"<{count}f", *(w - h / 25 for w, h in zip(was, held)))
+    except (OSError, TypeError, struct.error):
+        return None
+
+
+def pour(model, at, new, to):
+    """The model file into a pipe, with the new bytes in their place."""
+    with contextlib.suppress(OSError), open(to, "wb", buffering=0) as out, open(model, "rb", buffering=0) as f:      # the program may end before it has read all
+        left = at
+        while left and (part := f.read(min(left, 1 << 20))):
+            out.write(part)
+            left -= len(part)
+        out.write(new)
+        f.seek(at + len(new))
+        shutil.copyfileobj(f, out, 1 << 20)
+
+
+def written(command, model, sound, wait, new=None):
+    """What the program wrote."""
+    if new and os.path.isdir("/dev/fd"):            # the file itself stays as it is, and no second one is needed
+        out, into = os.pipe()
+        try:
+            run = subprocess.Popen([*command, f"/dev/fd/{out}", sound], pass_fds=(out,), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        except OSError:
+            os.close(into)
+            raise
+        finally:
+            os.close(out)
+        with run:
+            threading.Thread(target=pour, args=(model, *new, into), daemon=True).start()
+            try:
+                text = run.communicate(timeout=wait)[0]
+            except subprocess.TimeoutExpired:
+                run.kill()
+                raise
+        if run.returncode:
+            raise subprocess.CalledProcessError(run.returncode, command)
+        return text
+    if new:                                         # a demo on Windows
+        copy = sound + ".tied"
+        shutil.copyfile(model, copy)
+        with open(copy, "r+b") as f:
+            f.seek(new[0])
+            f.write(new[1])
+        model = copy
+    return subprocess.run([*command, model, sound], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=wait, check=True).stdout
+
+
+def hear(program, model, sound, wait=WAIT, tie=None):
+    """What was said, "" when there were no words. tie: a file of what the language that is set does not write (hear/tie.py)."""
     # At most half of the processor's cores, and two: the steering goes on beside it.
     threads = max(1, min(2, (os.cpu_count() or 2) // 2))
+    command, until = [program, "-np", "-ng", "-t", str(threads), "-m"], time.monotonic() + wait
+    new = leaning(model, tie) if tie else None
     # In memory where that is possible: the recording is never written on the disk.
     with tempfile.TemporaryDirectory(dir="/dev/shm" if os.access("/dev/shm", os.W_OK) else None) as folder:
         path = os.path.join(folder, "said.wav")
         with open(path, "wb") as f:
             f.write(sound)
         try:
-            done = subprocess.run([program, "-np", "-ng", "-t", str(threads), "-m", model, path], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=wait, check=True)
+            try:
+                done = written(command, model, path, wait, new)
+            except subprocess.CalledProcessError:
+                if not new:
+                    raise
+                done = written(command, model, path, max(0.1, until - time.monotonic()))        # it does not take the file so
         except (OSError, subprocess.SubprocessError):
             raise Away("failed") from None
-    return " ".join(done.stdout.decode("utf-8", "replace").split())
+    return " ".join(done.decode("utf-8", "replace").split())

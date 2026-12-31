@@ -40,6 +40,7 @@ class Helper:
         self.next = texts.read(os.path.join(knowledge, "next.json"))           # what to look at when an answer did not help
         self.kept, self.thinks = {}, None
         self.spoken = texts.read(os.path.join(knowledge, "speech.json"))       # heard well enough in the trial
+        self.ties = os.path.join(knowledge, "tie")                             # what each language does not write, for the hearing on the machine
         self.speech, self.day = speech, (None, "")
         self.voices, self.spelling, self.reader = texts.read(os.path.join(knowledge, "voices.json")), texts.read(os.path.join(knowledge, "spoken.json")), aloud.Reader()
         self.lock, self.hearing = threading.Lock(), threading.Lock()
@@ -128,7 +129,7 @@ class Helper:
         if not self.hearing.acquire(blocking=False):
             raise cloud.Away("failed")
         try:
-            return local.hear(*to, sound) if way == "here" else cloud.hear(to, sound, lang, self.day[1])
+            return local.hear(*to, sound, tie=os.path.join(self.ties, lang + ".bin")) if way == "here" else cloud.hear(to, sound, lang, self.day[1])
         finally:
             self.hearing.release()
 

@@ -105,6 +105,24 @@ measured. So: only on a processor with AVX2, and not where memory is short. What
 `python trial/tablet.py` with the file `ggml-parakeet-tdt-0.6b-v3-q4_0.bin` from `ggml-org/parakeet-GGUF` at Hugging Face in `trial/work/tablet/`
 (SHA-256 `aa7fe2f5fb47d863ca23e8b1d490632d63a2599f515268b6d6bd656158dad45e`).
 
+## Real people
+
+All of the above were made voices. On 31 December 30 people's sentences of each language were cut to 2 to 3.6 seconds, as long as a question, and put into a room (the
+echo 3 dB below the voice, gone in 0.4 s) with cab noise 10 dB below the voice. They are from the test part of FLEURS (Google, CC-BY 4.0), and the recogniser is the one that
+runs on the tablet. Of 100 words that it wrote, so many nobody had said:
+
+| | hu | de | en | pl | uk |
+|---|---|---|---|---|---|
+| As it is | 54 | 13 | 12 | 18 | 26 |
+| **Tied to the language that is set** | **36** | **12** | **12** | **19** | **23** |
+
+Hungarian is far worse than the others. The recogniser guesses the language by itself, and in noise and echo it slips: Hungarian speech came out as English, Swedish, Finnish or in
+Cyrillic letters. It can not be told the language, but it can be held back from writing what the language does not write: `knowledge/tie/<language>.bin` has a number for each of
+its 8192 pieces of words, from how often they stand in 60,000 sentences of each language ([hear/tie.py](../hear/tie.py)), and the service changes them in the model on its way to
+the program (`service/aoa/local.py`). The file of the model stays as it is.
+
+36 of 100 is still poor. 30 pieces are few, the room is worked out, and these people read sentences about anything, not about guidance.
+
 ## What it tells
 
 - In seven languages hearing costs nearly nothing in cab noise. What is missed there is missed in writing too: one question in twenty, mostly "it does not find
@@ -117,8 +135,8 @@ measured. So: only on a processor with AVX2, and not where memory is short. What
 
 ## What it does not tell
 
-- **Made voices speak more clearly than people**, and the noise is worked out, not recorded. A real cab, a dialect, a child's or an old voice, a poor microphone at
-  arm's length: all untried.
+- **Made voices speak more clearly than people** ([above](#real-people)), and the noise is worked out, not recorded. A real cab, a dialect, a child's or an old voice, a poor
+  microphone at arm's length: all untried.
 - 20 questions are few. With them, 95 of 100 can be anything from 76 to 99, and 88 from 67 to 96.
 - The recordings cover 20 of the 126 entries, the questions in 31 languages 42 of them.
 - Some of the new questions fit two entries ("how many hectares did I do"); only one was counted as right.

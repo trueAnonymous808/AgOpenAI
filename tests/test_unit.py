@@ -12,6 +12,7 @@ import pathlib
 import re
 import shutil
 import socket
+import struct
 import subprocess
 import sys
 import tempfile
@@ -504,6 +505,50 @@ class SpokenHere(unittest.TestCase):
         for sound in (self.SOUND, cloud.WEBM + b"x"):
             self.assertEqual(self.ask(called=True, sound=base64.b64encode(sound).decode()), {"error": "unknown"})
         self.assertEqual(self.ask(called=True, lang="tr", sound=base64.b64encode(cloud.WEBM + b"x").decode()), {"error": "unknown"})
+
+    def file(self, name=b"joint.joint_net.2.bias"):
+        """A model file as small as can be, laid out like the real one: 3 words, the empty one and 2 lengths."""
+        numbers = [3, 9, 9, 9, 9, 2, 1, 512, 8, 9, 9, 9, 2, 2, 10]
+        tensor = lambda name, *all_: struct.pack("<4i", 1, len(name), 0, len(all_)) + name + struct.pack(f"<{len(all_)}f", *all_)
+        self.model.write_bytes(struct.pack("<16i", 0x67676d6c, *numbers) + struct.pack("<2i6f", 2, 3, *range(6)) + struct.pack("<i4f", 4, *range(4)) + struct.pack("<2I", 0, 1) + struct.pack("<i", 3)
+                               + b"".join(struct.pack("<i", len(w)) + w for w in (b"<unk>", "ő".encode(), b"the")) + tensor(b"a", 7, 8) + tensor(name, 1, 2, 3, 4, 5, 6) + tensor(b"z", 9))
+
+    def test_it_is_tied_to_the_language_that_is_set(self):
+        # The recogniser guesses the language, and in a cab often wrongly: what this language does not write is held back in its file on the way to the program.
+        (self.folder / "tie").mkdir()
+        (self.folder / "tie/hu.bin").write_bytes(bytes([0, 0, 250, 0, 0, 0]))
+        self.h.ties = str(self.folder / "tie")
+        self.does(f"data = open(sys.argv[sys.argv.index('-m') + 1], 'rb').read(); open({str(self.folder / 'got')!r}, 'wb').write(data); print('jó')")
+        for name, lang, held in ((b"joint.joint_net.2.bias", "hu", 1), (b"joint.joint_net.2.bias", "de", 0), (b"other", "hu", 0)):
+            self.file(name)
+            was = self.model.read_bytes()
+            self.assertEqual(self.ask(lang=lang)["heard"], "jó")
+            got = (self.folder / "got").read_bytes()
+            self.assertEqual((got == was, len(got), self.model.read_bytes()), (not held, len(was), was), (name, lang))
+            if held:
+                at = was.index(struct.pack("<6f", 1, 2, 3, 4, 5, 6))
+                self.assertEqual((struct.unpack("<6f", got[at:at + 24]), got[:at], got[at + 24:]), ((1, 2, -7, 4, 5, 6), was[:at], was[at + 24:]))
+        self.assertEqual(list(self.folder.glob("**/*.tied")), [])
+
+    def test_a_program_that_does_not_take_it_so_hears_as_before(self):
+        self.file()
+        (self.folder / "tie").mkdir()
+        (self.folder / "tie/hu.bin").write_bytes(bytes([0, 0, 250, 0, 0, 0]))
+        self.h.ties = str(self.folder / "tie")
+        self.does(f"sys.exit(3) if sys.argv[sys.argv.index('-m') + 1] != {str(self.model)!r} else print('jó')")
+        self.assertEqual(self.ask()["heard"], "jó")
+        self.does("time.sleep(5)")
+        start = time.monotonic()
+        with self.assertRaisesRegex(cloud.Away, "failed"):
+            local.hear(str(self.program), str(self.model), self.SOUND, wait=0.5, tie=str(self.folder / "tie/hu.bin"))
+        if os.name != "nt":         # there a stand-in started by a .cmd outlives it
+            self.assertLess(time.monotonic() - start, 3)
+
+    def test_every_language_heard_here_has_its_tie(self):
+        for lang in texts.read(KNOW / "speech.json")["here"]:
+            tie = (KNOW / "tie" / f"{lang}.bin").read_bytes()
+            self.assertEqual((len(tie), set(tie[8192:])), (8192 + 1 + 5, {0}), lang)       # never the empty one nor the lengths
+            self.assertTrue(1000 < tie.count(250) < 7500, lang)
 
     def test_too_little_memory_is_told(self):
         self.settings(address="")
