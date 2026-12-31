@@ -632,7 +632,6 @@
   "ask": [
    "Kolik je satelitů?",
    "Kde uvidím údaje GPS?",
-   "Stáří korekce",
    "Ukaž mi HDOP",
    "Počet viditelných družic",
    "Jak čerstvá jsou korekční data?",
@@ -1709,17 +1708,12 @@
  },
  "what-can-you": {
   "ask": [
-   "Co umíš?",
-   "Na co se tě můžu ptát?",
-   "Kdo jsi?",
-   "Ahoj",
-   "Pomoz mi",
-   "Jsi robot, nebo člověk?",
-   "K čemu jsi dobrý?",
-   "Dej mi příklad otázky",
-   "Umíš řídit za mě, nebo jen povídáš?"
+   "Co všechno umíš?",
+   "Co všechno víš?",
+   "Na co se tě mám zeptat?",
+   "Dej mi nějaký příklad, co říct"
   ],
-  "answer": "Znám tenhle terminál: řízení, GPS, linie, pole, sítě a nastavení. Vysvětlím a ukážu, kam klepnout. Sám nikdy neřídím, nic nezapínám ani neměním."
+  "answer": "Znám tenhle program, váš traktor a práci na poli. Ptejte se, nebo řekněte, co udělat: „zapni řízení“, „spočítej výměru“, „kam patří snímač natočení kol?“. Umím i první pomoc."
  },
  "tractor-check": {
   "ask": [
@@ -1759,5 +1753,3420 @@
    "Řekni mi, co zlepšit"
   ],
   "answer": "Hodnoty jsou v okně {app:Auto Steer Configuration} vlevo od mapy. Měňte vždy jen jednu, po malých krocích, a zprvu jeďte pomalu."
+ },
+ "fit-plan": {
+  "ask": [
+   "Pomoz mi to namontovat na traktor",
+   "Kam co přijde?",
+   "Mám krabici plnou dílů, co teď?",
+   "Jaké díly potřebuju na starý traktor?"
+  ],
+  "answer": "Řekněte mi, co máte, a já vám řeknu, kam který díl patří a proč."
+ },
+ "fit-sensor": {
+  "ask": [
+   "Kam patří snímač natočení kol?",
+   "Kam namontovat WAS?",
+   "Snímač úhlu na svislý čep, nebo na válec řízení?",
+   "Montáž snímače na kloubovém traktoru"
+  ],
+  "answer": "Říká programu, kam míří kola, mnohokrát za vteřinu. Patří tedy tam, kde se řízení natáčí, a musí ho sledovat úplně bez vůle."
+ },
+ "fit-sensor-kind": {
+  "ask": [
+   "Jaký snímač úhlu kol koupit?",
+   "Které dráty snímače kam?",
+   "Potřebuje snímač 5 voltů?",
+   "Můžu na úhel kol použít potenciometr?"
+  ],
+  "answer": "Takový, co běží na 5 voltů a vrací 0 až 5 voltů. Tyhle se používají nejvíc; čísla jsou piny snímače a velkého konektoru na krabičce."
+ },
+ "fit-box": {
+  "ask": [
+   "Kam dát řídicí krabičku?",
+   "Můžu krabičku namontovat vzhůru nohama?",
+   "Může krabička ležet volně pod sedačkou?",
+   "Kterým směrem má krabička koukat?"
+  ],
+  "answer": "Do kabiny, nízko, třeba vedle sedačky. Pevně přišroubovanou, vodorovně a rovně podél traktoru."
+ },
+ "fit-inside": {
+  "ask": [
+   "Co je uvnitř krabičky?",
+   "Popiš mi desku",
+   "K čemu je Teensy?",
+   "Otevřel jsem krabičku, na co koukám?"
+  ],
+  "answer": "Deska All-in-One a na ní tyhle díly:"
+ },
+ "fit-plug": {
+  "ask": [
+   "Co je na kterém pinu velkého konektoru?",
+   "Schéma zapojení krabičky",
+   "Kam patří který drát do 23pinového konektoru?",
+   "Které piny jsou zem?"
+  ],
+  "answer": "Klepněte na pin a řeknu vám, k čemu je."
+ },
+ "fit-antenna": {
+  "ask": [
+   "Kam na střechu dát anténu?",
+   "Nejlepší místo pro anténu GPS",
+   "Můžu dát anténu na kapotu?",
+   "Potřebuje anténa kovovou desku?"
+  ],
+  "answer": "Na střechu, ven, s volným výhledem na celou oblohu, do osy traktoru."
+ },
+ "fit-two-antennas": {
+  "ask": [
+   "Potřebuju jednu anténu, nebo dvě?",
+   "K čemu je druhá anténa?",
+   "Vyplatí se dvě antény?",
+   "Proč mají jiní na střeše dva hříbky?"
+  ],
+  "answer": "Jedna stačí, spolu se snímačem náklonu v krabičce."
+ },
+ "fit-drive": {
+  "ask": [
+   "Co má točit volantem?",
+   "Elektromotor, nebo hydraulický ventil?",
+   "Jaký motor řízení vybrat?",
+   "Traktor má přípravu na autopilota, co teď?"
+  ],
+  "answer": "Nejdřív se podívejte, co traktor už má."
+ },
+ "fit-hydraulic": {
+  "ask": [
+   "Jak zapojit hydraulický ventil řízení?",
+   "Čtyři, nebo pět hadic u servořízení?",
+   "Jaký ventilový blok potřebuju?",
+   "Která hadice kam na orbitrolu?"
+  ],
+  "answer": "Spočítejte hadice u převodky řízení pod volantem."
+ },
+ "fit-power": {
+  "ask": [
+   "Odkud bere krabička proud?",
+   "Jakou pojistku krabička chce?",
+   "Můžu ji napájet ze zapalovače?",
+   "Traktor má 24 voltů"
+  ],
+  "answer": "Přímo z baterie, přes pojistku a vypínač, na který dosáhnete ze sedadla."
+ },
+ "fit-override": {
+  "ask": [
+   "Jak to pozná, že chytnu volant?",
+   "Co když sám zatočím, když to řídí?",
+   "Tlakový, nebo proudový snímač?",
+   "Nouzové zastavení řízení"
+  ],
+  "answer": "Jakmile chytíte volant, musí pustit. Než to bude dělat, nejezděte s tím."
+ },
+ "fit-switches": {
+  "ask": [
+   "Jak zapojit spínač řízení?",
+   "Kam připojit pracovní spínač?",
+   "Tlačítko, nebo vypínač na řízení?",
+   "Dostává spínač 12 voltů?"
+  ],
+  "answer": "Oba jen spojují svůj pin se zemí, takže nepotřebují žádné napětí."
+ },
+ "fit-first-test": {
+  "ask": [
+   "Všechno je namontované, co zkoušet nejdřív?",
+   "První spuštění po montáži",
+   "Jak ověřím, že jsem to zapojil správně?",
+   "Kontrolní seznam po instalaci"
+  ],
+  "answer": "Jedno po druhém, pomalu, a řízení až nakonec:"
+ },
+ "how-steering": {
+  "ask": [
+   "Jak to samo řídí?",
+   "Jak celá ta věc funguje?",
+   "Co se děje mezi družicí a volantem?",
+   "K čemu je tam síťový kabel?"
+  ],
+  "answer": "Přijímač říká, kde traktor je, snímač náklonu, jak se naklání, a snímač kol, kam míří kola. Program to porovná s vaší linií a řekne krabičce, o kolik zatočit. Motor nebo ventil to udělá, mnohokrát za vteřinu."
+ },
+ "how-rtk": {
+  "ask": [
+   "Jak může být GPS přesné na centimetr?",
+   "Jak funguje RTK?",
+   "K čemu jsou korekční data?",
+   "Proč je GPS v mobilu o tolik horší?"
+  ],
+  "answer": "Sám se přijímač plete o metr či dva. Stanice poblíž stojí na přesně známém místě, takže vidí, o kolik se družice právě mýlí, a řekne to vašemu přijímači. Zbývá 2 až 3 cm."
+ },
+ "how-tilt": {
+  "ask": [
+   "K čemu je snímač náklonu?",
+   "Co dělá gyroskop?",
+   "Jak to funguje na svahu?",
+   "Proč se linie na stráni posouvá?"
+  ],
+  "answer": "Anténa je asi 3 m vysoko. Když se traktor nakloní jen o 1 stupeň, anténa už je 5 cm vedle středu kol. Snímač náklonu řekne, jak moc se naklání, a program to odečte."
+ },
+ "box-data": {
+  "ask": [
+   "Co teď říká krabička?",
+   "Přečti data z krabičky",
+   "Co právě čte snímač kol?",
+   "Funguje řídicí jednotka správně?"
+  ],
+  "answer": "Tohle krabička hlásí programu:"
+ },
+ "counts-per-degree": {
+  "ask": [
+   "Co jsou impulzy na stupeň?",
+   "Kola se točí víc nebo míň, než ukazuje obrazovka",
+   "Nastav mi to CPD",
+   "Namontoval jsem snímač natočení kol a chce to impulzy na stupeň, co tam dát?"
+  ],
+  "answer": "Převádí údaj snímače na stupně. Moc velká hodnota a kola se natočí víc, než mají, moc malá a natočí se míň. Nehádejte ji: {app:Steer Wizard} ji změří, když jedete s RTK v ustáleném kruhu asi 5 km/h."
+ },
+ "ackermann": {
+  "ask": [
+   "Co dělá Ackermann?",
+   "Doleva zatáčí jinak než doprava",
+   "Spravit levé zatáčky",
+   "Když točím na jednu stranu, změřený úhel nesedí s kruhem, co opravdu jedu, které nastavení to je?"
+  ],
+  "answer": "Vnitřní a vnější přední kolo se nenatáčejí o stejný úhel, tohle nastavení to vyrovnává. 100 nemění nic. {app:Steer Wizard} to změří: jedete ustálený kruh doleva s natočením asi 20° a on hodnotu spočítá."
+ },
+ "max-steer-angle": {
+  "ask": [
+   "Co je maximální úhel řízení?",
+   "Zatáčí moc zeširoka, i když by kola mohla dál",
+   "Ať zatočí ostřeji",
+   "Jaký největší úhel mám autopilotovi na traktoru dovolit?"
+  ],
+  "answer": "Je to největší úhel, který AutoSteer po kolech chce. Nastavte ho těsně před mechanický doraz: menší dělá široké zatáčky, větší tlačí do dorazu. {app:Steer Wizard} ho umí najít; kola se při tom točí sama, takže nikoho nepouštějte blízko."
+ },
+ "invert-was": {
+  "ask": [
+   "Snímač ukazuje opačnou stranu",
+   "Utíká od linie až na plný rejd",
+   "Otočit směr snímače kol",
+   "Točím volantem doprava a číslo na obrazovce jde do mínusu, co teď?"
+  ],
+  "answer": "Zatočení doprava musí ukazovat kladný úhel. Když ukazuje záporný, zapněte {app:Invert WAS} v {app:Auto Steer Configuration}, {app:▶ Full}, záložka {app:Hardware Config}. Než použijete AutoSteer, zkontrolujte to na stojícím stroji."
+ },
+ "invert-motor": {
+  "ask": [
+   "Motor se točí na opačnou stranu",
+   "Zmáčknu doprava a kola jdou doleva",
+   "Řízení jde obráceně, pomoc",
+   "Snímač čte správně, ale když chce program doprava, volant se točí doleva"
+  ],
+  "answer": "Nejdřív se ujistěte, že snímač ukazuje doprava kladně. Když se pak motor pořád točí špatně, přepněte {app:Invert motor} v {app:Auto Steer Configuration}, {app:▶ Full}, záložka {app:Hardware Config}. Vyzkoušejte vestoje přes {app:Free Drive} a nikoho u kol."
+ },
+ "min-pwm": {
+  "ask": [
+   "Co je minimum pro pohyb?",
+   "Drobné opravy se vůbec nedějí",
+   "Motor jen bzučí a nic",
+   "Volant se pohne, až když je traktor daleko od linie, malé chyby přehlíží"
+  ],
+  "answer": "{app:Minimum To Move (low PWM)} je nejmenší výkon, který překoná tření motoru nebo ventilu. Zvyšujte po troškách, až kola zareagují i na malé povely. Moc nízko: nereagují. Moc vysoko: trhavé a neklidné řízení."
+ },
+ "max-pwm": {
+  "ask": [
+   "Co je maximální limit pro motor?",
+   "Volant se točí moc prudce",
+   "Uber motoru na rychlosti",
+   "Motor točí volantem tak rychle a silou, až mě to děsí, jak ho omezit?"
+  ],
+  "answer": "{app:Max Limit (high PWM)} na záložce {app:Gain / PWM} je největší výkon, který motor dostane, takže omezuje, jak rychle točí volantem. Když volant cuká prudce, snižte ho; když ho na těžké půdě neutočí, zvyšte."
+ },
+ "fast-gain": {
+  "ask": [
+   "Druhé zesílení pro vyšší rychlost",
+   "Na poli dobré, ale při rychlé práci nervózní",
+   "Klidnější řízení při rychlé jízdě",
+   "Stříkám rychle a seju pomalu, umí řízení ve vyšší rychlosti jiné proporcionální zesílení?"
+  ],
+  "answer": "Ano: {app:Gain above 12 km/h (0: off)} na záložce {app:Gain / PWM}. Do 8 km/h řídí normální zesílení, od 12 km/h tohle, mezi tím směs obou. Při 0 slouží jedno zesílení pro všechny rychlosti."
+ },
+ "deadzone": {
+  "ask": [
+   "Co je mrtvá zóna?",
+   "Motor pořád hledá a cvaká",
+   "Ať volant přestane pořád cukat",
+   "Na rovné linii motor nemá klid a furt pošťuchuje sem a tam o chlup"
+  ],
+  "answer": "Když jsou kola po nastavenou dobu v rozmezí {app:Deadzone Heading (°)} od chtěného úhlu, řízení přestane posílat nové úhly a motor odpočívá. Trocha uklidní cukající volant; moc ho zlení a traktor ujíždí z linie."
+ },
+ "steer-response": {
+  "ask": [
+   "Co dělá odezva řízení?",
+   "Na linii se řeže moc ostře",
+   "Klidnější řízení",
+   "V Pure Pursuit je jeden posuvník mezi rychle a pomalu a nevím, co mění"
+  ],
+  "answer": "{app:Steer Response} určuje, jak daleko dopředu na linii míří. Směrem k rychlému míří blízko: hbité, ale může vlnit. Směrem k pomalému míří daleko: klidné, ale na linii se vrací pozdě. Měňte po malých krocích."
+ },
+ "speed-factor": {
+  "ask": [
+   "Co je faktor rychlosti?",
+   "Rychle vlní, pomalu dobrý",
+   "Ať se ve vyšší rychlosti dívá dál",
+   "Krokem drží linii pěkně, ale čím rychleji jedu, tím víc se kývá ze strany na stranu"
+  ],
+  "answer": "{app:Look-ahead Speed Factor} na záložce {app:Deadzone / Timing} říká, o kolik dál dopředu míří Pure Pursuit, když zrychlujete. Když vlní jen ve vyšší rychlosti, trochu ho zvyšte; když rychle reaguje líně, snižte."
+ },
+ "acquire-factor": {
+  "ask": [
+   "Co je faktor nájezdu na linii?",
+   "Jak strmě najíždí na linii",
+   "Žene se na linii jak býk",
+   "Zapnu to metr dva od linie, které číslo rozhoduje, jak ostře k ní zatočí?"
+  ],
+  "answer": "Když jste od linie hodně daleko, použije se {app:Acquire Factor} krát normální dohled dopředu. Pod 1 míří blíž a vrací se ostřeji; nad 1 se vrací mírněji. Změny zkoušejte na volné ploše."
+ },
+ "integral": {
+  "ask": [
+   "Co dělá integrální složka?",
+   "Drží se pár centimetrů vedle linie",
+   "Dotáhni to na linii",
+   "Jede úplně klidně, ale pořád kousek na stejnou stranu a ten zbytek nedotáhne"
+  ],
+  "answer": "{app:Integral} pomalu přidává řízení, dokud vzdálenost od linie nezmizí. Nejdřív vynulujte snímač kol a náklon, to bývá příčina. Pak zvyšujte jen málo: moc a bude se kývat přes linii."
+ },
+ "stanley-sliders": {
+  "ask": [
+   "Dva posuvníky Stanley",
+   "Stanley přejíždí přes linii",
+   "Stanley je moc divoký",
+   "Zvolil jsem Stanley a je tam agresivita a tlumení přejetí, čím kdy točit?"
+  ],
+  "answer": "{app:Aggressiveness} táhne k linii: víc je rychlejší, ale může ji přejet. {app:Overshoot Reduction} proti tomu přitáčí podle vašeho směru. Vyvažte je, až najedete na linii rychle a bez kývání. Vždy jen jedna malá změna."
+ },
+ "side-hill": {
+  "ask": [
+   "Kompenzace svahu",
+   "Na svahu jede pod linií",
+   "Ať na svahu řídí proti kopci",
+   "Na úbočí traktor pořád sjíždí pod linii, je na to nějaké nastavení?"
+  ],
+  "answer": "{app:Side-hill Compensation} v {app:▶ Full}, záložka {app:Algorithm}, přidává řízení do kopce za každý stupeň náklonu. Začíná na 0. Nejdřív zkontrolujte nulu náklonu a pak zvyšujte po drobných krocích na svahu, který znáte."
+ },
+ "uturn-compensation": {
+  "ask": [
+   "Kompenzace otočky",
+   "Otočku jede moc široce nebo moc těsně",
+   "Na souvrati pokaždé přejede",
+   "Automatická otočka je nakreslená dobře, ale traktor jede mimo ni, co změnit?"
+  ],
+  "answer": "{app:U-Turn Compensation} v {app:▶ Full}, záložka {app:Algorithm}, posouvá řízení v zatáčkách: k mínusu jede víc ven, k plusu víc dovnitř. Když traktor jede vně dráhy, dejte kousek do plusu; když si řeže zatáčku, do mínusu."
+ },
+ "min-steer-speed": {
+  "ask": [
+   "Pustí to, když jedu pomalu",
+   "Autopilot po pár vteřinách plazení vypadne",
+   "Vyskakuje to, když zpomalím, proč?",
+   "Se sázečem jedu hrozně pomalu a za chvíli se řízení samo vypne"
+  ],
+  "answer": "Když jedete asi 8 vteřin pod {app:Min steer speed}, AutoSteer se vypne. Tu hodnotu snižte nebo dejte 0 pro žádný limit, na záložce {app:Speed Limits}. Nad {app:Max steer speed} se vypne hned."
+ },
+ "wheel-sensors": {
+  "ask": [
+   "Na hrbolech to samo pustí",
+   "Vypnutí rukou na volantu je moc citlivé",
+   "Jak silně musím chytit, aby to pustilo?",
+   "Mám na řízení tlakový snímač a odpojuje se, i když na volant nešáhnu"
+  ],
+  "answer": "Na záložce {app:Turn Sensors} má každý snímač spouštěcí hodnotu. Když na ni údaj dojde, AutoSteer pustí: moc nízko a vypínají ho hrboly, moc vysoko a musíte hodně zabrat. Měňte po malých krocích a pak vyzkoušejte, že chycením pořád pustí."
+ },
+ "send-save": {
+  "ask": [
+   "Musím mačkat Odeslat a uložit?",
+   "Změnil jsem to a nic se neděje",
+   "Jak dostat nastavení do krabičky?",
+   "Po posunutí posuvníků řízení, jak se nové hodnoty dostanou do jednotky pod sedačkou?"
+  ],
+  "answer": "Zmáčkněte {app:Send+Save} nebo {app:OK} v {app:Auto Steer Configuration}: hodnoty se uloží a pošlou do modulu řízení. Vaše obrazovka k tomu musí mít ovládání. Změňte jednu věc, odešlete a pak ji zkuste pomalu."
+ },
+ "steer-defaults": {
+  "ask": [
+   "Vrátit nastavení řízení na začátek",
+   "Rozházel jsem všechny posuvníky",
+   "Dej mi tovární hodnoty řízení",
+   "Natočil jsem toho tolik, že jede hůř než předtím, jde se vrátit, jak to bylo na začátku?"
+  ],
+  "answer": "{app:Defaults} v {app:Auto Steer Configuration} po potvrzení vrátí nastavení řízení na výchozí hodnoty. Kalibraci snímače kol možná budete muset udělat znovu, tak ji před jízdou zkontrolujte. {app:Steer Wizard} vás provede."
+ },
+ "smart-was-needs": {
+  "ask": [
+   "Smart WAS nesbírá vzorky",
+   "Ve Smart WAS je Použít pořád šedé",
+   "Jak jezdit pro Smart WAS?",
+   "Spustil jsem chytré nulování snímače, jezdím a počet vzorků skoro neroste"
+  ],
+  "answer": "Počítá jen se zapnutým AutoSteer, nad 2 km/h, blízko linie a na rovných úsecích; zatáčky se nepočítají. Pracujte normálně dlouhými rovnými jízdami. {app:Apply} zmáčkněte po aspoň 200 vzorcích a 40% jistotě."
+ },
+ "heading-fusion": {
+  "ask": [
+   "Co je fúze směru?",
+   "Šipka se při pomalé jízdě třese",
+   "Víc věřit IMU",
+   "Je tam posuvník, co míchá snímač náklonu a satelity pro směr, kde má být?"
+  ],
+  "answer": "{app:Heading fusion} říká, jak silně GPS opravuje směr z IMU. Víc sleduje GPS rychleji, ale při pomalé jízdě se chvěje; míň je hladší, ale posun opravuje pomalu. Začíná na 30 %; měňte málo."
+ },
+ "min-gps-step": {
+  "ask": [
+   "Co je minimální krok GPS?",
+   "Traktor se na obrazovce točí, i když stojí",
+   "Ať nebere chvění GPS",
+   "Když stojím, ten traktůrek se pořád natáčí sem a tam, které nastavení pomůže?"
+  ],
+  "answer": "S jednou anténou se pohyby menší než {app:Min GPS step} ignorují, aby směr neskákal, když stojíte nebo se plazíte. Když skáče, trochu ho zvyšte; moc velký a směr se mění pozdě."
+ },
+ "fix-to-fix": {
+  "ask": [
+   "Co je vzdálenost mezi dvěma fixy?",
+   "Směr se v zatáčkách mění pomalu",
+   "Ať směr reaguje rychleji",
+   "Kolik musí traktor popojet, než program zjistí, kam míří?"
+  ],
+  "answer": "Směr se bere ze dvou poloh vzdálených od sebe aspoň {app:Fix-to-fix dist}. Kratší reaguje dřív, ale víc šumí; delší je klidnější, ale pomalejší. Začíná na půl metru."
+ },
+ "reverse-detection": {
+  "ask": [
+   "Při couvání se traktor otočí",
+   "Nepozná, že couvám",
+   "Couvnu a šipka se přetočí",
+   "Když nacouvám na souvrať, obrázek na obrazovce najednou míří na druhou stranu"
+  ],
+  "answer": "Zapněte {app:Reverse detection} na stránce GPS v {app:Configure Vehicle…}. Program pak z pohybu a IMU pozná, že couváte. Když je směr stejně špatně, popojeďte pár metrů dopředu."
+ },
+ "dual-antenna-settings": {
+  "ask": [
+   "Nastavení pro dvě antény",
+   "Se dvěma anténami traktor míří bokem",
+   "Dvě antény, směr je o 90 vedle",
+   "Namontoval jsem dvě antény vedle sebe a směr na obrazovce je otočený o čtvrt kruhu"
+  ],
+  "answer": "Zapněte {app:Dual GPS} na stránce GPS v {app:Configure Vehicle…}. {app:Heading offset (°)} otáčí změřený směr, dokud nesedí s traktorem, třeba když antény nejsou kolmo na směr jízdy. Ověřte to na rovné jízdě."
+ },
+ "roll-filter": {
+  "ask": [
+   "Co dělá filtr náklonu?",
+   "Poloha se na hrbolatém třese",
+   "Vyhlaď údaj náklonu",
+   "Číslo náklonu přes brázdy pořád poskakuje a linie se s ním kymácí"
+  ],
+  "answer": "{app:Roll filter} vyhlazuje údaj o náklonu. Víc je klidnější, ale reaguje později, takže na měnícím se svahu přijde oprava pozdě. Zvyšte jen tolik, kolik je třeba."
+ },
+ "roll-invert": {
+  "ask": [
+   "Je náklon správným směrem?",
+   "Na svazích je to se snímačem náklonu horší",
+   "Otočit směr náklonu",
+   "Jak vyzkouším, že snímač náklonu opravuje na správnou stranu?"
+  ],
+  "answer": "Nakloňte traktor doprava, třeba jednu stranu najeďte na špalek: náklon musí ukazovat kladné číslo. Když jde do mínusu, zapněte {app:Invert roll}. Při špatné straně chyba polohy na svahu roste, místo aby mizela."
+ },
+ "gps-dot-colours": {
+  "ask": [
+   "Co znamenají barvy tečky GPS?",
+   "Tečka nahoře zoranžověla",
+   "Červená tečka nahoře, to je špatně?",
+   "Kulaté světýlko u nápisu GPS mění barvu a chci vědět, co která znamená"
+  ],
+  "answer": "Zelená je RTK fix, oranžová RTK float, modrá DGPS, žlutá obyčejné GPS a červená žádná poloha. Šedá znamená, že z GPS nejdou vůbec žádná data. Na přesnou práci počkejte na zelenou."
+ },
+ "module-dot": {
+  "ask": [
+   "Bliká kontrolka modulů",
+   "Nahoře na obrazovce něco bliká",
+   "Co znamená blikající tečka?",
+   "Tečka modulů byla včera zelená a dnes pořád bliká"
+  ],
+  "answer": "Svítí zeleně: všechny očekávané moduly jsou slyšet. Bliká oranžově: některé chybí. Bliká červeně: žádný. Klepněte na ni, uvidíte který, a zkontrolujte jeho napájení a kabel."
+ },
+ "section-colours": {
+  "ask": [
+   "Co znamenají barvy tlačítek sekcí?",
+   "Jedno tlačítko sekce má divnou barvu",
+   "Proč je teď oranžové?",
+   "Řada očíslovaných tlačítek dole svítí červeně, zeleně, žlutě a jinak, co která znamená?"
+  ],
+  "answer": "Červená je vypnuto, žlutá ručně zapnuto, zelená zapnuto automatikou a šedá je automatika, která teď nepracuje. Oranžová zrovna zapíná a azurová vypíná. Klepnutím na tlačítko přepínáte mezi vypnuto, automaticky a zapnuto."
+ },
+ "min-coverage": {
+  "ask": [
+   "Co je minimální pokrytí?",
+   "Zůstávají malé nepostříkané mezery",
+   "Ať vyplní každou skulinu",
+   "Sekce se znovu zapínají nad skoro hotovým, nebo přeskakují malé proužky, které číslo to je?"
+  ],
+  "answer": "{app:Min coverage (%)} rozhoduje, kdy se sekce zapne nad částečně hotovou plochou. Při 100 ji zapne i malá mezera: nic nevynechá, víc se překrývá. Nižší hodnoty nechají malé mezery a šetří přípravek."
+ },
+ "slow-speed-cutoff": {
+  "ask": [
+   "Sekce se vypnou, když zpomalím",
+   "Při plazení nebo couvání nic nedělá",
+   "Postřik se při kroku zastaví, proč?",
+   "Když skoro zastavím nebo couvnu, zavřou se všechny automatické sekce, jde změnit, při jaké rychlosti?"
+  ],
+  "answer": "Pod {app:Slow speed cutoff} se automatické sekce vypnou, a taky při couvání. Když pracujete hodně pomalu, nastavte ho níž, na stránce nářadí {app:Sections}. Ručně zapnuté sekce zůstávají zapnuté."
+ },
+ "coverage-margin": {
+  "ask": [
+   "Co je okraj pokrytí?",
+   "Tenké nevybarvené proužky mezi jízdami",
+   "Zavřít vlasové mezery na mapě",
+   "Na mapě jsou mezi záběry úzké prázdné pruhy, i když jsem jel přesně po linii"
+  ],
+  "answer": "{app:Coverage margin} rozšíří na každé straně vybarvenou plochu o pár centimetrů, aby chvění GPS nenechávalo vlasové mezery. Mění jen záznam a spínání, ne vaši jízdu. Velká hodnota skryje skutečné vynechávky."
+ },
+ "boundary-sections": {
+  "ask": [
+   "Sekce na kraji pole",
+   "Stříká to přes hranici, nebo nechává pruh",
+   "Přípravek udržet na poli",
+   "Má se sekce vypnout hned, jak jeden konec přesáhne hranici, nebo běžet dál?"
+  ],
+  "answer": "{app:Off outside boundary} zavře sekci, když přesáhne ven. {app:On while half inside} ji nechá zapnutou, dokud je aspoň půlka uvnitř: na kraji nezůstane pruh, ale něco jde přes. U vody nebo souseda nechte to druhé vypnuté."
+ },
+ "turn-off-delay": {
+  "ask": [
+   "Co je zpoždění vypnutí?",
+   "Chci, aby sekce běžela o chvilku dýl",
+   "Na konci to vypíná moc brzy",
+   "Jde to udělat, aby sekce zůstaly otevřené ještě vteřinu po povelu zavřít?"
+  ],
+  "answer": "{app:Turn off delay (s)} nechá sekci po povelu k vypnutí ještě takhle dlouho zapnutou. Funguje jen, když je předstih vypnutí 0: použijte jedno z toho, ne obojí."
+ },
+ "zones": {
+  "ask": [
+   "Sekce sdružené do zón",
+   "Mám moc trysek, abych je ťukal po jedné",
+   "48 tlačítek je šílenství, seskup je",
+   "Mám široká ramena se spoustou malých sekcí, může jedno tlačítko přepínat celou skupinu?"
+  ],
+  "answer": "Ano: na stránce nářadí {app:Sections} zvolte {app:Zones}. Nastavíte až 8 zón a poslední sekci každé; zóna má jedno tlačítko a její sekce se ručně přepínají společně."
+ },
+ "work-switch": {
+  "ask": [
+   "Co je pracovní spínač?",
+   "Sekce mají jít podle spouštění nářadí",
+   "Ať se to spustí samo se závěsem",
+   "Může spínač na tříbodovém závěsu programu říct, že teď pracuju?"
+  ],
+  "answer": "{app:Work switch} na nářadí nebo závěsu říká programu, že pracujete. Na stránce nářadí {app:Switches} vyberte, jestli ovládá automatické nebo ruční sekce a jestli práci znamená sepnuto nebo rozepnuto. Vyzkoušejte vestoje."
+ },
+ "tool-type": {
+  "ask": [
+   "Jaký typ nářadí vybrat?",
+   "Nářadí se na mapě vychyluje špatně",
+   "Nesené, nebo tažené, které tlačítko?",
+   "Mám pneumatický secí stroj se zásobníkem taženým mezi traktorem a secí lištou, co zvolit?"
+  ],
+  "answer": "{app:Rear Fixed} pro tříbodový závěs vzadu, {app:Front Fixed} vpředu, {app:Trailing} pro tažené v oji, {app:TBT}, když mezi traktorem a nářadím jede vozík. Špatný typ kreslí zpracovanou plochu na špatné místo."
+ },
+ "reversible-plough": {
+  "ask": [
+   "Posun pro otočný pluh",
+   "Cestou zpátky je posun pluhu na špatné straně",
+   "Pluh se překlopí, mapa ne",
+   "Pluh orá na jednu stranu a na každém konci se překlopí, jak to říct programu?"
+  ],
+  "answer": "Na stránce nářadí {app:Offset} zapněte {app:Reversible plough} a zadejte posun tak, jak je při jízdě z A do B. Program pak na zpáteční cestě stranu změní sám."
+ },
+ "trailing-pivot": {
+  "ask": [
+   "Nářadí před koly, nebo za nimi?",
+   "Tažené nářadí kreslí trochu brzy nebo pozdě",
+   "Nastavení pivotu, k čemu je?",
+   "Tažené nářadí dělá práci kus před svými koly, kam to zadat?"
+  ],
+  "answer": "Na stránce nářadí {app:Pivot} zadejte, jak daleko je pracovní linie od vlastních kol nářadí, a zvolte {app:Tool ahead of its wheels} nebo za nimi. Používá se jen u tažených a TBT."
+ },
+ "antenna-behind": {
+  "ask": [
+   "Pivot antény: plus, nebo mínus?",
+   "Anténu mám za zadní nápravou",
+   "Kterým směrem počítat vzdálenost antény?",
+   "Odkud se u traktoru měří anténa dopředu a jak je to u kombajnu?"
+  ],
+  "answer": "{app:Antenna pivot} se u běžného traktoru měří od zadní nápravy, dopředu je plus, dozadu mínus. U kombajnu a kloubového traktoru se měří od přední nápravy."
+ },
+ "hydraulic-times": {
+  "ask": [
+   "Časy zvedání hydrauliky",
+   "Nářadí se zvedne jen do půlky",
+   "Na souvrati zvedá pozdě",
+   "Závěs začne zvedat, až když jsem na souvrati, a nedojde úplně nahoru"
+  ],
+  "answer": "Na stránce {app:Machine} nastavte {app:Raise time} a {app:Lower time}, kolik vteřin běží ventil, a {app:Look ahead}, jak brzy začne. Změřte to na hodinkách a zkoušejte, když u závěsu nikdo není."
+ },
+ "relay-pins": {
+  "ask": [
+   "Který výstup spíná kterou sekci?",
+   "Sekce 1 otevírá špatný ventil",
+   "Ventily jsou celé přeházené",
+   "Druhé tlačítko na obrazovce spíná třetí skupinu trysek, jak to napravit?"
+  ],
+  "answer": "Na stránce {app:Machine} otevřete {app:Pin Config}: každému pinu vyberte sekci, zvednout či spustit, nebo kolejové řádky. Pak zmáčkněte {app:Save Profile}. Výstupy zkoušejte vestoje a nikoho u pohyblivých částí."
+ },
+ "turn-radius": {
+  "ask": [
+   "Jaký poloměr otáčení zadat?",
+   "Otočka je ostřejší, než traktor zvládne",
+   "Traktor tu smyčku neudělá",
+   "Jaké číslo dát jako poloměr automatické otočky, abych neponičil oj?"
+  ],
+  "answer": "Do {app:Radius} zadejte kruh, který s nářadím pohodlně projedete: oj ani vývodový hřídel se nevzpříčí a pneumatiky se nedotknou. Moc malý a neprojede ho; větší potřebuje na každém konci víc místa."
+ },
+ "settling-distance": {
+  "ask": [
+   "Co je vzdálenost na srovnání?",
+   "Po otočce je ještě křivo, když začíná práce",
+   "Dej po otočce víc rovinky",
+   "Otočka skončí a nářadí potřebuje dlouho, než pořádně jde po nové linii"
+  ],
+  "answer": "{app:Settling distance} je rovný úsek, který na dalším záběru potřebujete, abyste byli po otočce zpátky na linii. Dlouhé tažené nářadí chce víc. Kratší dovolí otočky na víc koncích záběrů."
+ },
+ "max-turn-length": {
+  "ask": [
+   "Co je maximální délka otočky?",
+   "Hlásí, že otočka je moc dlouhá",
+   "Nechci obrovské otočky",
+   "Program se neotočí a píše, že by otočka potřebovala víc metrů, než je povoleno"
+  ],
+  "answer": "{app:Max Turn Length} je nejdelší automatická otočka v metrech, kterou smí naplánovat. Delší odmítne a otočíte se ručně. Zvyšte ji, když chcete přeskakovat hodně řádků; snižte, když plánuje velké okliky."
+ },
+ "tram-width": {
+  "ask": [
+   "Rozteč kolejových řádků a strana",
+   "Kolejové řádky vycházejí u špatných kol",
+   "Kolejové řádky jsou na špatné straně",
+   "Postřikovač mám 24 metrů a secí stroj 4 metry, co zadat, ať stopy vyjdou správně?"
+  ],
+  "answer": "{app:Tram width} je rozteč kolejových řádků, obvykle záběr postřikovače. Když značky vyjdou na špatné straně secího stroje, použijte {app:Swap outer / inner} na stránce {app:Tram}. První jízdu zkontrolujte na poli."
+ },
+ "tram-first-pass": {
+  "ask": [
+   "Od kterého záběru začínají kolejové řádky?",
+   "První kolejový řádek je ve špatném kole",
+   "Posunout začátek kolejových řádků",
+   "Chci, aby první stopa vznikla až při druhém záběru, ne při prvním"
+  ],
+  "answer": "Na stránce {app:Tram} nastavte {app:First tram pass} na záběr, kde mají kolejové řádky začít. Počítejte od prvního záběru a před setím zkontrolujte kresbu."
+ },
+ "lightbar": {
+  "ask": [
+   "Světelná lišta, nebo lišta řízení?",
+   "Řada světýlek nahoře je moc hrubá",
+   "Ukaž mi, jak daleko jsem vedle",
+   "Když řídím ručně, nahoře na mapě jsou světýlka, jak změnit, co ukazují?"
+  ],
+  "answer": "V {app:Screen & Alerts} pod {app:Guidance Bar} zvolte {app:Light Bar} pro vzdálenost od linie nebo {app:Steer Bar} pro úhel řízení. {app:cm per pixel} nastavuje světelnou lištu: menší číslo reaguje na menší chyby."
+ },
+ "draw-boundary": {
+  "ask": [
+   "Nakreslit hranici bez objíždění",
+   "Nemám čas objíždět pole",
+   "Udělat okraj pole na mapě",
+   "Můžu rohy pole naklikat na leteckém snímku místo objíždění?"
+  ],
+  "answer": "Ano: v {app:Boundary} zvolte {app:Draw on Map} a klepejte na rohy na satelitním snímku; chce to internet. Snímek nemusí sedět přesně, takže než mu u příkopů uvěříte, projeďte okraj s traktorem."
+ },
+ "boundary-side": {
+  "ask": [
+   "Nahrávat hranici z druhé strany",
+   "Hranice vyšla o půl záběru vedle",
+   "Nahrávat podle kraje nářadí",
+   "Když objíždím pole, kterou stranu nářadí program bere jako hranici?"
+  ],
+  "answer": "Při nahrávání zvolte {app:Left side} nebo {app:Right side} podle kraje, který jde podél plotu, a {app:At the tool} nebo u antény. Nastavte to před začátkem a ten kraj držte na skutečné hranici."
+ },
+ "contour-paths": {
+  "ask": [
+   "Smazat vrstevnicové stopy",
+   "Kontura se drží staré špatné stopy",
+   "Zahoď ten starý bordel z kontur",
+   "Se zapnutou konturou pořád chytá stopu z minula, kterou už nechci"
+  ],
+  "answer": "Dole otevřete nabídku linií a zvolte {app:Delete Contour Paths}. Smaže nahrané vrstevnicové stopy tohoto pole; pokrytí a linie AB zůstanou. Nejde to vrátit."
+ },
+ "import-tracks": {
+  "ask": [
+   "Použít linie z jiného pole",
+   "Udělal jsem tutéž linii dvakrát",
+   "Přenést AB linie",
+   "V jednom poli mám dobré linie a chci je v tomhle novém bez dalšího ježdění"
+  ],
+  "answer": "S otevřeným polem klepněte na {app:Field Tools}, pak {app:Import Tracks}, vyberte druhé pole a linie. Zůstanou na svém místě na zemi, takže se to hodí pro stejný pozemek, ne pro pole daleko."
+ },
+ "hotkeys": {
+  "ask": [
+   "Klávesové zkratky programu",
+   "Mám připojenou klávesnici nebo tlačítka",
+   "Která klávesa zapíná autopilota?",
+   "Můžu místo dotyků na obrazovce použít malou klávesnici se skutečnými tlačítky?"
+  ],
+  "answer": "Ano. V základu je A pro AutoSteer, M ruční sekce, N automatické sekce, G praporek, P posune linii k vám, T a Y ji posouvají. Klávesy změníte v nabídce pod {app:Hotkeys}."
+ },
+ "ntrip-port": {
+  "ask": [
+   "Co je port a mountpoint v NTRIP?",
+   "Jaké číslo patří do portu",
+   "Vyplnit kolonky NTRIP",
+   "Poskytovatel RTK mi poslal adresu, port a mountpoint, kam co patří?"
+  ],
+  "answer": "{app:Host} je adresa serveru, {app:Port} jeho číslo, často 2101, {app:Mount} základna nebo síť, kterou používáte, a {app:User} a {app:Pass} vaše přihlášení. {app:Find mount points} je vypíše; na malých a velkých písmenech záleží."
+ },
+ "ntrip-fixed-position": {
+  "ask": [
+   "Poslat casteru pevnou polohu",
+   "Připojeno, ale korekce nechodí",
+   "Caster chce moji polohu, cože?",
+   "Server mě přijme, ale nic neposílá, prý potřebuje vědět, kde traktor je"
+  ],
+  "answer": "Některé služby posílají data, až když dostanou vaši polohu; program posílá polohu z přijímače. Když musíte, zaškrtněte {app:Tell the caster a fixed position instead of the receiver's} a zmáčkněte {app:Where the tractor is now}. Vzdálená poloha dá špatné korekce."
+ },
+ "gps-how-it-works": {
+  "ask": [
+   "Jak GPS ví, kde jsem?",
+   "Vysvětli mi družicovou navigaci",
+   "Co ty družice vlastně dělají pro moji polohu?",
+   "Proč potřebuje aspoň čtyři družice?"
+  ],
+  "answer": "Anténa měří, jak dlouho k ní letí signál, z toho pozná vzdálenost ke každé družici a spočítá, kde se ty vzdálenosti potkají. Potřebuje aspoň čtyři družice, protože musí dopočítat i chybu vlastních hodin. Víc družic, dobře rozložených po obloze, dá klidnější polohu."
+ },
+ "gps-systems": {
+  "ask": [
+   "Jaké jsou družicové systémy?",
+   "GPS, GLONASS, Galileo, v čem je rozdíl?",
+   "Všude čtu GNSS místo GPS, je to něco jiného?",
+   "Počítá se i Beidou a Galileo?"
+  ],
+  "answer": "GPS je americký, GLONASS ruský, Galileo evropský a BeiDou čínský; všechny čtyři pokrývají celý svět. Japonsko a Indie mají regionální. GNSS je společný název pro všechny. Přijímač, který bere víc systémů, vidí víc družic."
+ },
+ "gps-more-satellites": {
+  "ask": [
+   "Proč je víc družic lepší?",
+   "S málem družic to bylo horší",
+   "Jednou mám družic hodně a za hodinu málo, vadí to řízení?",
+   "Co je DOP nebo HDOP?"
+  ],
+  "answer": "S víc družicemi má přijímač víc na výběr a lepší rozložení po obloze. Jde právě o to rozložení: popisují ho HDOP a PDOP a čím menší, tím lepší. I velký počet nízko za stromy nebo budovami může být k ničemu."
+ },
+ "gps-multipath": {
+  "ask": [
+   "Co je vícecestné šíření signálu?",
+   "U velké stodoly poloha skáče",
+   "Proč to ujíždí u plechových hal?",
+   "Když dělám u sila a plechové střechy, linie blázní, čím to je?"
+  ],
+  "answer": "Signál z družic se odráží od zdí, hal, plechu a vody a přijímač bere tu delší cestu jako pravou. Poloha pak může skočit nebo ztratit RTK fix. Anténu dejte vysoko s volným výhledem a u velkých odrazivých ploch řiďte ručně."
+ },
+ "gps-trees": {
+  "ask": [
+   "Proč pod stromy ztrácím RTK?",
+   "U meze s křovím vypadne fix",
+   "RTK mi umírá pokaždé podél lesa",
+   "Vidí to skrz listí?"
+  ],
+  "answer": "Stromy a budovy signál stíní a odrážejí a RTK potřebuje družice sledovat bez přerušení. Spadne na float a fix chytne, až se obloha otevře. Buďte tam připraven řídit ručně a linii zkontrolujte, než jí uvěříte."
+ },
+ "gps-solar-storm": {
+  "ask": [
+   "Může GPS rušit sluneční bouře?",
+   "Byla polární záře a RTK je mizerné",
+   "Všude v okolí je přesnost hrozná, i když mám vše jako vždy, může za to slunce?",
+   "Sluneční erupce, žádný fix"
+  ],
+  "answer": "Ano. Silná bouře ve vysoké atmosféře může chybu zvětšit, bez korekcí zhruba z metru na desítky metrů, a může rozbít i RTK. Podívejte se na předpověď kosmického počasí, třeba od NOAA. Když je to tím, počkejte; nastavení neměňte."
+ },
+ "gps-sbas": {
+  "ask": [
+   "Co je EGNOS nebo WAAS?",
+   "Korekce zdarma z družice",
+   "Dá se jezdit bez RTK na volný signál?",
+   "Stačí EGNOS na postřik?"
+  ],
+  "answer": "Jsou to bezplatné korekce posílané z družic: EGNOS v Evropě, WAAS v Severní Americe, jinde další. Mezi záběry počítejte zhruba s 15 až 30 cm a linie se časem posouvají. Na hrubé rozmetání dobré, na řádky ne."
+ },
+ "gps-ppp": {
+  "ask": [
+   "Co je korekce PPP?",
+   "Korekce bez základnové stanice",
+   "Není blízko základna ani signál, jde získat dobrou přesnost jinak?",
+   "Proč PPP trvá tak dlouho, než se ustálí?"
+  ],
+  "answer": "PPP opravuje dráhy a hodiny družic, takže nepotřebuje blízkou základnu. Dosáhne decimetrů až pár centimetrů, ale nejdřív se musí ustálit: od pár minut po půl hodiny i víc, podle služby. Než nastavíte linie, počkejte na to."
+ },
+ "rtk-float-to-fix": {
+  "ask": [
+   "Za jak dlouho naskočí RTK fix?",
+   "Po zapnutí pořád float",
+   "Stojím na dvoře s float a čas běží, mám čekat, nebo je něco špatně?",
+   "Fix chodí a odchází"
+  ],
+  "answer": "Při volné obloze a dobrých korekcích přijde fix obvykle za pár vteřin až minut. Když zůstává float, popojeďte od stromů a budov a zkontrolujte, že korekce chodí. Vzdálená základna nebo odrazy to zpomalují."
+ },
+ "rtk-base-distance": {
+  "ask": [
+   "Jak daleko může být základna RTK?",
+   "Základna je 40 km daleko, je to v pohodě?",
+   "Záleží na vzdálenosti ke stanici?",
+   "Vybral jsem volnou stanici hodně daleko a fix je neklidný, je to tou dálkou?"
+  ],
+  "answer": "Mějte ji co nejblíž; u jedné základny je obvyklý pohodlný dosah asi 10 až 20 km. S dálkou roste chyba a fix je pomalejší a méně stálý. Vyberte nejbližší mountpoint nebo síťovou službu RTK."
+ },
+ "rtk-correction-age": {
+  "ask": [
+   "Co je stáří korekcí?",
+   "Stáří pořád roste",
+   "Číslo stáří běží nahoru a pak je RTK pryč",
+   "Údaj, jak stará je korekce, došel na třicet a ztratil jsem fix, proč?"
+  ],
+  "answer": "Je to doba od poslední použitelné korekce, která dorazila do přijímače. Běžně je to pár vteřin. Když pořád roste, internet nebo rádiové spojení je přerušené; po určité mezi, často 60 vteřinách, ji přijímač přestane používat."
+ },
+ "rtk-vrs": {
+  "ask": [
+   "Co je VRS nebo síťové RTK?",
+   "Virtuální základnová stanice",
+   "Proč chce služba moji polohu?",
+   "Poskytovatel nabízí jeden mountpoint pro celou zem místo stanice u mě, jak to funguje?"
+  ],
+  "answer": "Služba používá víc stanic a udělá korekce pro místo, kde jste, jako by základna stála vedle. Proto musí váš přijímač posílat casteru svou polohu. Když je to posílání vypnuté, takový mountpoint nemusí dát nic."
+ },
+ "rtk-radio": {
+  "ask": [
+   "Můžu místo internetu použít vysílačku?",
+   "Na polích nemám mobilní signál",
+   "RTK přes rádio",
+   "Skoro tu není pokrytí, jde posílat korekce z vlastní základny přímo?"
+  ],
+  "answer": "Ano, vaše základna může posílat korekce rádiem. Potřebuje dobrou cestu: kopce, stromy a budovy dosah zkracují, tak dejte rádiovou anténu co nejvýš. O povolené frekvenci a výkonu rozhodují místní předpisy."
+ },
+ "rtk-base-place": {
+  "ask": [
+   "Kam postavit základnovou stanici?",
+   "Nejlepší místo pro anténu základny",
+   "Základna dává špatný fix, kam ji přesunout?",
+   "Chci mít vlastní základnu na statku, na střeše nebo na sile, na co koukat?"
+  ],
+  "answer": "Anténu dejte vysoko, s volnou oblohou kolem dokola, dál od plechových střech, zdí a stromů, které odrážejí. Držte ji dál od silných vysílačů a vedení. Upevněte ji natvrdo: když se anténa byť jen trochu pohne, pohnou se s ní vaše linie."
+ },
+ "rtk-base-position": {
+  "ask": [
+   "Jak zjistím polohu své základny?",
+   "Souřadnice pro vlastní základnu",
+   "Jakou polohu naťukat do základny?",
+   "Postavil jsem základnu a chce šířku, délku a výšku, kde vzít přesné?"
+  ],
+  "answer": "Nejlepší je zaměřený bod nebo souřadnice změřené s korekcí z jiné známé stanice. Pak je zadejte do základny jako pevnou polohu. Jakákoli chyba tam posune všechny vaše polohy o stejný kus."
+ },
+ "rtk-survey-in": {
+  "ask": [
+   "Co je survey-in na základně?",
+   "Základna si sama měří polohu",
+   "Základna pořád zaměřuje",
+   "Základna průměruje už věčnost a nezačne vysílat, co dělá?"
+  ],
+  "answer": "Než začne vysílat, základna si zprůměruje vlastní polohu. Je to rychlé, ale přesné jen na metr nebo hůř a příště může vyjít jinak. Na dnešek dobré; pro linie, které si necháte, uložte jednu pevnou polohu a používejte ji pořád."
+ },
+ "rtk-base-moved": {
+  "ask": [
+   "Po přesunutí základny se posunuly linie",
+   "Od stěhování základny nesedí žádný záběr",
+   "Po zimě jsme základnu pustili znovu a všechna pole jsou o půl metru vedle, proč?",
+   "Nová základna, staré linie"
+  ],
+  "answer": "Vaše polohy se měří od souřadnic základny. Když se základna pohnula, znovu se zaměřila nebo jste změnil stanici, všechno se posune. Vraťte starou polohu, pokud ji máte uloženou, nebo to ověřte na známé značce a posuňte linie."
+ },
+ "gps-f9p-um982": {
+  "ask": [
+   "F9P nebo UM982, jaký je rozdíl?",
+   "Který čip přijímače je lepší?",
+   "Porovnej mi ty dvě desky",
+   "Chci koupit přijímač a mluví se o F9P a UM982, čím se liší?"
+  ],
+  "answer": "Oba dávají centimetrové RTK. U-blox F9P má jednu anténu na modul, takže na směr jsou potřeba dva moduly. Unicore UM982 bere dvě antény na jeden modul a směr dává sám. Ověřte, že vaše krabička i software ten koupený podporují."
+ },
+ "gps-update-rate": {
+  "ask": [
+   "Jakou frekvenci GPS potřebuju?",
+   "Poloha se mění jen jednou za vteřinu",
+   "Traktor na obrazovce jde po skocích a autopilot reaguje pozdě, jak často má chodit poloha?",
+   "10 Hz u přijímače"
+  ],
+  "answer": "Na samočinné řízení má přijímač dávat asi 10 poloh za vteřinu. Při 1 za vteřinu řízení reaguje pozdě a mapa skáče. Zkontrolujte nastavení přijímače a nahrajte do něj správnou konfiguraci."
+ },
+ "gps-shaking-still": {
+  "ask": [
+   "Poloha skáče, i když stojím",
+   "Zaparkovaný traktor na obrazovce bloudí",
+   "Stojí to a tečka tancuje",
+   "Stojím na poli a poloha se sama pořád hýbe, co zkontrolovat?"
+  ],
+  "answer": "Podívejte se, jestli máte RTK fix; bez něj je trocha bloudění normální. Pak zkontrolujte, že anténa vidí volnou oblohu, poblíž neodráží žádný kov, korekce chodí a přijímač je nastavený na 10 poloh za vteřinu."
+ },
+ "el-multimeter-volts": {
+  "ask": [
+   "Jak změřit napětí?",
+   "Multimetr na traktoru",
+   "Ukaž mi, jak zjistit, jestli tam jde šťáva",
+   "Koupil jsem levný měřák a chci vidět, jestli do zásuvky jde proud, kam šňůry a kolečko?"
+  ],
+  "answer": "Přístroj přepněte na stejnosměrné volty, černý hrot do COM, červený do zdířky V. Černý na čistou kostru nebo mínus baterie, červený na zkoušené místo. Nikdy neměřte volty s červeným hrotem ve zdířce A: udělá to zkrat."
+ },
+ "el-continuity": {
+  "ask": [
+   "Jak zkusit, jestli není drát přerušený?",
+   "Pípací test měřákem",
+   "Není ten kabel uvnitř zlomený?",
+   "Mám podezření, že jeden drát ve svazku je pod izolací přerušený, jak to dokázat?"
+  ],
+  "answer": "Nejdřív vypněte proud. Přístroj přepněte na pípák, rozpojte oba konce a na každý konec téhož drátu přiložte jeden hrot. Pípne, je celý, nepípne, je přerušený. Při poslechu kabelem kruťte."
+ },
+ "el-battery-voltage": {
+  "ask": [
+   "Jaké napětí má mít baterie?",
+   "Není baterka vybitá?",
+   "Elektronika blbne a chci vědět, jestli je baterie nabitá a alternátor funguje",
+   "Dobíjecí napětí"
+  ],
+  "answer": "V klidu je asi 12,6 V plná, 12,2 V zhruba půl, 12,0 V nebo méně skoro vybitá. Za běhu motoru čekejte asi 13,5 až 14,7 V; když je to hodně mimo, nechte zkontrolovat dobíjení. U strojů na 24 V jsou čísla dvojnásobná."
+ },
+ "el-voltage-drop": {
+  "ask": [
+   "Při startování se obrazovka restartuje",
+   "Když točím startérem, všechno spadne",
+   "Otočím klíčem a tablet i krabička řízení zčernají a naskočí znovu, je něco rozbité?",
+   "Pokles napětí při startu"
+  ],
+  "answer": "Startér stáhne napětí dolů a elektronika se restartuje. Zkontrolujte nabití baterie, očistěte a dotáhněte svorky baterie a kostry a vezměte napájení přímo z baterie. Nejdřív nastartujte a teprve pak zapněte navádění."
+ },
+ "el-drop-test": {
+  "ask": [
+   "Jak najít špatnou kostru?",
+   "Zkouška ukostření",
+   "Světla pohasínají, čidla dávají divné hodnoty a chyby chodí a mizí, jak změřit kostřicí pásek?",
+   "Všude divné chyby, asi ta kostra"
+  ],
+  "answer": "Změřte volty mezi mínusem baterie a kostrou dané části, když je zapnutá a bere proud. Víc než asi 0,1 až 0,2 V ukazuje na špatnou kostru: rozeberte ji, očistěte na holý kov, dotáhněte a změřte znovu."
+ },
+ "el-fuse": {
+  "ask": [
+   "Pořád se pálí pojistka",
+   "Shořela pojistka, můžu dát silnější?",
+   "Zase vyhodila pojistku",
+   "Nová pojistka shoří, hned jak zapnu krabičku nářadí, mám dát silnější, ať vydrží?"
+  ],
+  "answer": "Nikdy nedávejte silnější pojistku a nepřemosťujte ji: pak může shořet drát. Vyměňte ji za stejnou hodnotu, a když shoří znovu, najděte zkrat nebo přetížení. Hledejte prodřenou izolaci, vodu v konektorech a to, co jste zapojil naposled."
+ },
+ "el-relay": {
+  "ask": [
+   "Jak vyzkoušet relé?",
+   "Relé cvaká, ale nic se neděje",
+   "Není ta černá kostička mrtvá?",
+   "Zámek hydrauliky nebo relé sekce nefunguje a mám měřák, co na pinech měřit?"
+  ],
+  "answer": "Piny 85 a 86 jsou cívka, často asi 50 až 120 ohmů. Piny 30 a 87 musí být v klidu rozpojené a sepnuté, když na cívku pustíte 12 V. Samotné cvaknutí kontakty nedokazuje. Rychlá zkouška je prohodit za stejné relé."
+ },
+ "el-corroded-plug": {
+  "ask": [
+   "Konektor je zelený a zkorodovaný",
+   "Do konektoru se dostala voda",
+   "Kontakty jsou obalené zelenou krustou",
+   "Po každém dešti se vrací závada a jeden konektor pod kabinou uvnitř zezelenal, co s tím?"
+  ],
+  "answer": "Vypněte proud, konektor rozpojte a nechte vyschnout. Piny očistěte čističem kontaktů a malým kartáčkem; hodně vyžrané koncovky vyměňte. Pořádně ho utěsněte; trocha dielektrické vazelíny pomůže, ale moc jí může bránit kontaktu."
+ },
+ "el-crimp": {
+  "ask": [
+   "Jak udělat pořádný spoj drátů?",
+   "Lisovat, nebo zakroutit a omotat páskou?",
+   "Opravený drát za týden zase zlobí",
+   "Dávám na svazek nové koncovky a chci, aby vydržely otřesy a počasí, jak na to?"
+  ],
+  "answer": "Použijte správnou koncovku na průřez drátu a pořádné lisovací kleště, ne kombinačky, a pak zlehka zatáhněte na zkoušku. Utěsněte smršťovačkou s lepidlem nebo těsněným konektorem. Kabel upevněte, ať se nehoupe a neodírá."
+ },
+ "el-battery-safety": {
+  "ask": [
+   "Který kabel baterie odpojit první?",
+   "Bezpečné odpojení baterie",
+   "Než začnu opravu, chci odpojit baterku",
+   "Musím vyndat baterii kvůli práci na kabeláži, v jakém pořadí, ať to nejiskří?"
+  ],
+  "answer": "Kostřicí kabel, obvykle mínus, odpojte jako první a připojte jako poslední. Tím nezajiskří, když se klíčem dotknete kovu. Chraňte si oči a nepřibližujte se s ohněm: baterie pouštějí plyn, který může vybuchnout."
+ },
+ "el-weld": {
+  "ask": [
+   "Svařování na traktoru s elektronikou",
+   "Můžu svařovat, když je namontované navádění?",
+   "Musím svařit oj, co odpojit?",
+   "Praskl držák k zavaření a v kabině je krabička řízení a terminál, neublíží jim to?"
+  ],
+  "answer": "Než budete svařovat, odpojte kabely baterie a řídicí jednotky, jinak může svařovací proud zničit elektroniku. Zemnicí kleště svářečky dejte blízko svaru. Podívejte se taky do návodu k traktoru a ke krabičkám."
+ },
+ "el-water": {
+  "ask": [
+   "Elektronika se namočila",
+   "Krabička je plná vody",
+   "Tlaková myčka dostala vodu do krabičky v kabině",
+   "V noci zateklo střechou a řídicí jednotka stojí ve vodě, můžu ji zapnout na zkoušku?"
+  ],
+  "answer": "Nezapínejte ji. Odpojte napájení, vytáhněte konektory, vylijte vodu a nechte úplně vyschnout, pak zkontrolujte konektory, jestli v nich není špína a koroze. Na krabičky a konektory nemiřte tlakovou myčkou; těsnění stárnou a tečou."
+ },
+ "el-interference": {
+  "ask": [
+   "Při vysílání vysílačkou cuká řízení",
+   "Trhne to, když zaklíčuju",
+   "Něco elektrického mi ruší řízení",
+   "Volant kopne nebo hodnoty skáčou, když běží maják, ventilátor nebo rádio, není to rušení?"
+  ],
+  "answer": "Podezřelé věci vypínejte jednu po druhé, ať najdete viníka. Kabely čidel, antény a dat veďte dál od silových kabelů, motorů a antén vysílaček; dobré je aspoň 1 m od antény VKV vysílačky. Zkontrolujte i kostry."
+ },
+ "el-fault-order": {
+  "ask": [
+   "Kde začít hledat závadu?",
+   "Nic nefunguje, co nejdřív?",
+   "Včera to šlo a dnes je to napůl mrtvé, nevím, kde začít",
+   "Postup při hledání elektrické poruchy"
+  ],
+  "answer": "Zeptejte se, co se naposled změnilo. Pak kontrolujte v tomhle pořadí: napájení a pojistka, kostra, konektory a kabely, na které vidíte, a teprve potom krabička nebo nastavení. Měňte jednu věc po druhé a pokaždé vyzkoušejte."
+ },
+ "el-battery-drain": {
+  "ask": [
+   "Baterie se vybíjí, i když stroj stojí",
+   "Něco mi přes noc vysává baterku",
+   "Po víkendu je mrtvá",
+   "Od montáže navádění traktor po pár dnech nenastartuje, jak najít, co bere proud?"
+  ],
+  "answer": "Něco zůstává zapnuté. Zkontrolujte, že navádění je napájené přes vypínač. Aby se to našlo, nechte změřit proud na baterii se vším vypnutým a pak vytahujte pojistky po jedné, dokud proud neklesne."
+ },
+ "el-can-60-ohm": {
+  "ask": [
+   "Jak změřit odpor sběrnice CAN?",
+   "Zkouška zakončení CAN",
+   "Sběrnice ISOBUS nebo řízení je mrtvá, co měřit?",
+   "Mám měřit mezi CAN high a CAN low se vším vypnutým, jaké číslo má vyjít?"
+  ],
+  "answer": "Vypněte proud a měřte mezi CAN high a CAN low. Správně je asi 60 ohmů: dva koncové odpory po 120 ohmech. Asi 120 znamená, že jeden chybí nebo je vadný, asi 40 že je jeden navíc, skoro nula zkrat, žádná hodnota přerušené vedení."
+ },
+ "el-ethernet-cable": {
+  "ask": [
+   "Na síťovém kabelu není spojení",
+   "Kontrolka síťového konektoru nesvítí",
+   "Krabička a tablet se navzájem nevidí",
+   "Zapojil jsem síťový kabel mezi terminál a krabičku řízení a u zásuvky nic nesvítí, co teď?"
+  ],
+  "answer": "Nesvítící kontrolka znamená, že není fyzické spojení: zkontrolujte, že oba konce mají napájení, konektory zacvakněte a zkuste jiný kabel. Síťový kabel smí mít až 100 m, ale v kabině bývá potíž v otřesech a ohnutých pinech."
+ },
+ "el-wifi-range": {
+  "ask": [
+   "WiFi nedosáhne na pole",
+   "Slabá WiFi v kabině",
+   "Signál padá za halou",
+   "Terminál ztratí hotspot nebo síť ze statku, jakmile odjedu nebo zavřu plechová vrata, proč?"
+  ],
+  "answer": "WiFi chce přímou viditelnost; kov, zdi a vzdálenost ji rychle useknou. 2,4 GHz obvykle dosáhne dál než 5 GHz. Na poli použijte hotspot z telefonu nebo modem v kabině, ne router na statku."
+ },
+ "el-usb-12v": {
+  "ask": [
+   "Nezapojovat USB a 12 V zároveň",
+   "Nahrávání do desky přes USB",
+   "Můžu připojit notebook, když je krabička pod proudem?",
+   "Chci z notebooku aktualizovat firmware desky řízení, když je na traktoru, hrozí něco?"
+  ],
+  "answer": "U běžné desky AgOpenGPS All-in-One nepřipojujte USB do Teensy, dokud má deska 12 V: může se něco poškodit. Nejdřív 12 V vypněte, pokud deska není pro to upravená nebo nepoužíváte izolátor USB."
+ },
+ "iso-what": {
+  "ask": [
+   "Co je ISOBUS?",
+   "Vysvětli ISOBUS jednoduše",
+   "Co znamená nálepka ISOBUS?",
+   "Nový postřikovač má mít ISOBUS, co mi to dá proti starému s vlastní krabičkou?"
+  ],
+  "answer": "Společný jazyk traktorů, nářadí a terminálů podle normy ISO 11783, aby jedna obrazovka zvládla nářadí od různých značek. Ne každé zařízení umí všechno: funguje jen to, co podporují všechny části."
+ },
+ "iso-ut": {
+  "ask": [
+   "Co je Universal Terminal?",
+   "Na obrazovce UT nebo VT",
+   "Proč se mi na obrazovce objevuje nabídka nářadí?",
+   "Prodejce mluví o UT a virtuálním terminálu, je to ta obrazovka a co dělá s nářadím?"
+  ],
+  "answer": "UT, říká se mu i virtuální terminál, je obrazovka, která ukazuje vlastní stránky nářadí a přijímá vaše dotyky. Nářadí mu stránky pošle, takže jeden terminál ovládá mnoho strojů."
+ },
+ "iso-task-controller": {
+  "ask": [
+   "Co je TC-BAS, TC-GEO a TC-SC?",
+   "Úrovně Task Controlleru",
+   "Co potřebuju na automatické sekce přes ISOBUS?",
+   "V prospektu jsou tři druhy task controlleru a nevím, který chci na vypínání sekcí nebo variabilní dávku"
+  ],
+  "answer": "TC-BAS zaznamenává souhrny odvedené práce. TC-GEO pracuje s polohou, třeba s aplikačními mapami. TC-SC spíná sekce sám podle polohy a překryvu. Terminál i nářadí musí umět to, co chcete."
+ },
+ "iso-aux": {
+  "ask": [
+   "Ovládat nářadí joystickem",
+   "Co je AUX-N?",
+   "Tlačítka na páce s nářadím nic nedělají",
+   "Chci skládat postřikovač a spínat sekce joystickem nebo spínací skříňkou, co musí umět?"
+  ],
+  "answer": "Pomocné ovládání dovolí joystickem nebo spínací skříňkou ovládat funkce nářadí; přiřadíte je na terminálu. Je starší AUX-O a nové AUX-N a spolu nefungují. Obě strany musí mít totéž."
+ },
+ "iso-tim": {
+  "ask": [
+   "Co je TIM?",
+   "Nářadí řídí traktor",
+   "Lis má sám zastavovat traktor",
+   "Slyšel jsem, že nářadí umí samo měnit rychlost traktoru nebo ovládat jeho hydrauliku, jak se to dělá?"
+  ],
+  "answer": "TIM, Tractor Implement Management, dovoluje nářadí ovládat funkce traktoru, třeba rychlost nebo vnější okruhy hydrauliky. Traktor i nářadí na to musí mít certifikaci a před spuštěním se navzájem ověří. Buďte připraven převzít řízení."
+ },
+ "iso-stop-button": {
+  "ask": [
+   "Co je stop tlačítko ISOBUS?",
+   "Tlačítko ISB",
+   "Velké červené tlačítko na nářadí",
+   "V kabině je tlačítko s nápisem ISB, co vypne, když stránka nářadí není na obrazovce?"
+  ],
+  "answer": "ISB, zkratové tlačítko ISOBUS, vypne funkce nářadí, i když jeho stránka není zobrazená. Co zastaví, se u každého stroje liší, tak si přečtěte návod a vyzkoušejte to. Není to plnohodnotné nouzové zastavení."
+ },
+ "iso-aef-database": {
+  "ask": [
+   "Bude nářadí fungovat s mým traktorem?",
+   "Kontrola v databázi AEF",
+   "Budou ty dvě věci spolu fungovat?",
+   "Než koupím ojetý secí stroj, chci vědět, které funkce půjdou s mým terminálem, kde to zjistit?"
+  ],
+  "answer": "Podívejte se do databáze AEF ISOBUS, na webu nebo v její aplikaci: vyberete traktor, terminál a nářadí a ukáže, které funkce spolu jdou. Uvedené výrobky jsou certifikované; neuvedený může fungovat, ale není to ověřené."
+ },
+ "iso-connectors": {
+  "ask": [
+   "Jaké jsou konektory ISOBUS?",
+   "Ta kulatá devítipinová zásuvka",
+   "Vzadu je velká kulatá zásuvka a v kabině menší, co kam patří?",
+   "Odtrhávací konektor"
+  ],
+  "answer": "Nářadí se zapojuje do 9pinové odtrhávací zásuvky vzadu; když se závěs uvolní, pustí. Zásuvka v kabině je pro terminál nebo další skříňku. Nepoužívanou zavřete víčkem a chraňte před špínou a vodou."
+ },
+ "iso-no-show": {
+  "ask": [
+   "Nářadí se na terminálu neobjevilo",
+   "ISOBUS stroj není vidět",
+   "Zapojil jsem to a obrazovka je prázdná",
+   "Postřikovač je připojený, ale žádná stránka na terminálu nenaskočí a už to je chvíli, co zkontrolovat?"
+  ],
+  "answer": "Nejdřív počkejte: první nahrání nářadí může trvat i několik minut. Pak zkontrolujte, že konektor je úplně zajištěný, piny čisté, zapalování a napájení nářadí zapnuté, a pojistky. Restartujte se zapojeným strojem a ověřte, že je zapnutá funkce UT."
+ },
+ "iso-two-terminals": {
+  "ask": [
+   "Mám dva terminály ISOBUS",
+   "Nářadí se otevírá na špatné obrazovce",
+   "Přesunout nářadí na druhý monitor",
+   "Mám obrazovku traktoru a vlastní terminál a stránky nářadí naskakují pořád na té, kde je nechci"
+  ],
+  "answer": "Každý terminál má na sběrnici číslo. Hodně strojů má nastavení jako „VT number“ nebo „preferred VT“, které jeden vybere. Nastavte ho v nabídce nářadí, nebo vypněte funkci terminálu na obrazovce, kterou nechcete."
+ },
+ "iso-isoxml": {
+  "ask": [
+   "Co je ISO-XML a TASKDATA?",
+   "Nahrát zakázku z flešky",
+   "Terminál nenajde můj soubor s prací",
+   "Program na farmě něco vyexportoval na flešku a terminál neukazuje žádné zakázky, co na ní musí být?"
+  ],
+  "answer": "ISO-XML je souborový formát ISOBUS pro pole a zakázky s hlavním souborem TASKDATA.XML, obvykle ve složce TASKDATA. Tu složku dejte na flešce hned navrch. Když ji terminál odmítne, zkontrolujte, jakou verzi formátu bere."
+ },
+ "iso-prescription": {
+  "ask": [
+   "Jak použít aplikační mapu?",
+   "Variabilní dávka podle mapy",
+   "Rozmetadlo má měnit dávku podle zón",
+   "Dostal jsem mapu se zónami na hnojení a chci, aby se jí nářadí řídilo, co potřebuju?"
+  ],
+  "answer": "Potřebujete nářadí, které bere signál dávky, terminál s TC-GEO nebo vlastní mapovou funkcí a mapu ve formátu, který přečte, ISO-XML nebo shapefile. Zkontrolujte jednotky a výchozí dávku a první jízdu hlídejte."
+ },
+ "iso-non-isobus": {
+  "ask": [
+   "Moje nářadí nemá ISOBUS",
+   "Starý postřikovač, půjde použít?",
+   "Vypínání sekcí na starém stroji",
+   "Postřikovač je starý s vlastní spínací skříňkou, udělá pro něj navádění ještě něco, nebo musím koupit nový?"
+  ],
+  "answer": "Navádění a mapa pokrytí fungují s jakýmkoli nářadím. Na automatické sekce potřebuje elektrické ventily a řídicí jednotku, která bere povely: dodatečný ISOBUS počítač nebo skříňku sekcí. Zeptejte se, co se na váš stroj hodí."
+ },
+ "tyre-pressure": {
+  "ask": [
+   "Jaký tlak mají mít pneumatiky traktoru?",
+   "Gumy se mi zdají měkké, je to správně?",
+   "Kolik barů do zadních kol?",
+   "Zavěsím těžké nářadí a nevím, na kolik nahustit"
+  ],
+  "answer": "Jedno číslo neexistuje. Zjistěte zatížení každé pneumatiky a tlak vezměte z tabulky výrobce pro tuhle zátěž a rychlost. Na poli dejte nejnižší, co tabulka dovolí, kvůli záběru a menšímu utužení půdy. Měřte na studených pneumatikách."
+ },
+ "tyre-pressure-road": {
+  "ask": [
+   "Má být na silnici jiný tlak než na poli?",
+   "Dofouknout před výjezdem na silnici?",
+   "Na asfaltu mi rychle sjíždí gumy",
+   "Půl dne jsem na silnici a půl orám, jeden tlak, nebo dva?"
+  ],
+  "answer": "Ano, když to tak říká tabulka pneumatik. Pole chce nízký tlak kvůli šetrnosti k půdě a lepšímu záběru; rychlá jízda po silnici chce víc, kvůli zahřívání a opotřebení. Moc nízký tlak na danou zátěž nebo rychlost pneumatiku ničí. Upravte ho při změně práce, nebo vezměte hodnotu výrobce pro ten těžší případ."
+ },
+ "ballast": {
+  "ask": [
+   "Kolik závaží dát dopředu a dozadu?",
+   "Při zvedání se odlehčuje předek",
+   "Mám potřebovat závaží do kol?",
+   "Se secím strojem vzadu je volant jak v luftu, co se závažím?"
+  ],
+  "answer": "Jen tolik, kolik práce chce. Orientačně má traktor s poháněnou přední nápravou vpředu 35 až 40 procent hmotnosti, bez ní 25 až 35. Nesené nářadí chce vpředu víc, jinak neřídíte. Moc závaží žere naftu a utužuje půdu. Čísla máte v návodu."
+ },
+ "wheel-slip-measure": {
+  "ask": [
+   "Jak změřit prokluz kol?",
+   "Neprokluzují mi kola moc?",
+   "Jak poznám, že hrabu?",
+   "V tomhle starém traktoru není ukazatel prokluzu, jde to na poli spočítat?"
+  ],
+  "answer": "Na zadní kolo si udělejte značku a na poli dva body. Mezi nimi spočítejte otáčky kola s nářadím v záběru a pak se zvednutým. Odečtěte je od sebe, vydělte prvním počtem a vynásobte 100. Při 10 otáčkách v záběru a 9 se zvednutým je to 10 procent."
+ },
+ "wheel-slip-value": {
+  "ask": [
+   "Jaký prokluz kol je správný?",
+   "Při tahání se mi protáčejí kola",
+   "Prokluz je 20 procent, co teď?",
+   "Vždycky jsem myslel, že kola při kultivaci nemají prokluzovat vůbec, je to pravda?"
+  ],
+  "answer": "Trocha prokluzu je správně: na poli asi 8 až 12 procent s přední poháněnou nápravou, 10 až 15 s pohonem jen zadních kol. Víc znamená přidat závaží, snížit tlak v mezích tabulky nebo ulehčit zátěž. Pod 8 procent obvykle znamená, že vozíte moc váhy."
+ },
+ "power-hop": {
+  "ask": [
+   "Traktor při tahu poskakuje",
+   "Na suchu to skáče jak kůň",
+   "Galopující traktor",
+   "Když pořádně táhnu na suchém strništi, začne celý traktor hopsat a musím ubrat"
+  ],
+  "answer": "Hned uberte, poskakování namáhá pohon. Pak všechny pneumatiky nastavte na tlak z tabulky podle zatížení nápravy. Když traktor s přední nápravou skáče dál, zvyšte tlak v předních, až po maximum pneumatiky, a zadní nechte nízko. Zkontrolujte i rozložení váhy."
+ },
+ "four-wheel-drive": {
+  "ask": [
+   "Kdy zapínat pohon všech kol?",
+   "Můžu nechat náhon zapnutý celý den?",
+   "Přední gumy se hrozně rychle sjíždí",
+   "Povezu vlečku přes mokré pole a pak domů, nechat přední nápravu zapnutou?"
+  ],
+  "answer": "Zapněte ho, když potřebujete tah: mokrá nebo kyprá půda, těžké nářadí, svahy, práce s nakladačem na měkkém. Na tvrdé silnici ho vypněte, přední pneumatiky se tam rychle sjíždí a trpí pohon. Zapínejte podle návodu, ne v silniční rychlosti."
+ },
+ "diff-lock": {
+  "ask": [
+   "Kdy použít uzávěrku diferenciálu?",
+   "Jedno zadní kolo se točí a druhé stojí",
+   "Zamknout zadní nápravu",
+   "Zapadl jsem a točí se jen jedno kolo, můžu prostě dupnout na uzávěrku?"
+  ],
+  "answer": "Použijte ji, když začne prokluzovat jedno zadní kolo, a v nízké rychlosti. Nezapínejte ji, když se jedno kolo rychle točí a druhé stojí; nejdřív kola zastavte. Před zatáčkou ji vypněte a nikdy ji nepoužívejte v silniční rychlosti, jinak nezatočíte."
+ },
+ "hitch-draft-position": {
+  "ask": [
+   "Co je silová a polohová regulace?",
+   "Kterou páku použít na orbu?",
+   "Závěs pořád jezdí nahoru a dolů",
+   "Nasadil jsem sekačku a sama se zvedá a klesá, co mám špatně nastavené?"
+  ],
+  "answer": "Polohová regulace drží závěs v jedné výšce: použijte ji na sekačky, rozmetadla, postřikovače a přepravu. Silová lehce zvedá a spouští, aby byl tah stejný, na pluhy a kultivátory. Na práci v poloze dejte páku silové regulace úplně dolů."
+ },
+ "top-link": {
+  "ask": [
+   "Jak dlouhý má být třetí bod?",
+   "Nářadí mi nestojí v rovině",
+   "Kultivátor vpředu ryje hlouběji než vzadu",
+   "Pluh jde do země špičkou, ale zadek skoro nebere, čím točit?"
+  ],
+  "answer": "Prodlužujte nebo zkracujte ho, dokud rám v pracovní hloubce nestojí rovně; správná délka je u každého nářadí jiná. Záleží i na dírách na traktoru: v horní reaguje silová regulace víc, bez ní se obvykle bere spodní sada. Koukněte do obou návodů."
+ },
+ "implement-attach": {
+  "ask": [
+   "Jak bezpečně připojit nesené nářadí?",
+   "Čepy táhel nechtějí sednout",
+   "Zapřahat tříbodový závěs",
+   "Jsem sám a potřebuju dostat spodní táhla na čepy rozmetadla"
+  ],
+  "answer": "Dělejte to na pevné rovině. Nikdy nestůjte mezi traktorem a nářadím, pokud není zatažená parkovací brzda, a před nasazováním čepů zastavte motor. Po připojení ho zvedejte pomalu a zkontrolujte, že nic nedře, nechytá o kabinu ani nevytahuje vývodový hřídel."
+ },
+ "pto-speed": {
+  "ask": [
+   "Potřebuju vývodovku 540, nebo 1000?",
+   "Kardan nejde na čep",
+   "Kolik drážek má 540?",
+   "Koupil jsem ojeté rozmetadlo a nevím, jakými otáčkami ho hnát"
+  ],
+  "answer": "Použijte otáčky, pro které je nářadí postavené, jsou na něm nebo v návodu. Čep 540 má obvykle 6 drážek, čep 1000 20 nebo 21. Nikdy je nespojujte redukcí: stroj na 540 puštěný na 1000 se může rozbít a metat kusy."
+ },
+ "pto-shaft-length": {
+  "ask": [
+   "Jak dlouhý má být kardan?",
+   "Kardan při zvedání tluče",
+   "Musím hřídel zkrátit?",
+   "Na plný rejd a se zvednutím vypadá, že se kardan skoro rozpojí nebo narazí"
+  ],
+  "answer": "Nikdy nesmí dosednout na doraz a i vytažený musí mít pořád dost překrytí, v celém rozsahu zvedání i zatáčení. Zkontrolujte to pomalu s vypnutým motorem. Kryty ho musí zakrývat v obou délkách a být zajištěné řetízky. Zkracujte jen podle pokynů výrobce hřídele."
+ },
+ "coupler-will-not-connect": {
+  "ask": [
+   "Rychlospojka hydrauliky nejde zasunout",
+   "Hadice nejde nacvaknout do zásuvky",
+   "Koncovka je tvrdá jak kámen",
+   "Hadice ležela od včerejška na slunci a teď ji nezapojím do traktoru"
+  ],
+  "answer": "Je v ní zavřený tlak. Spusťte nářadí, zastavte motor a pohněte pákou toho okruhu sem a tam. Oba konce očistěte a zatlačte do sebe. Tlak drží i hadice, která ležela na slunci. Nikdy nepovolujte šroubení pod tlakem: olej projde kůží."
+ },
+ "slow-lift": {
+  "ask": [
+   "Hydraulika je pomalá nebo slabá",
+   "Závěs sotva zvedá",
+   "Nakladač nemá sílu",
+   "Dnes ráno pluh leze nahoru hrozně pomalu a občas cukne, co je?"
+  ],
+  "answer": "Nejdřív zkontrolujte hladinu oleje, pak hydraulický filtr a sací sítko. Cukání znamená, že se přisává vzduch: hledejte netěsnosti na sací straně. Když je olej i filtry v pořádku, nechte tlakově změřit čerpadlo a pojistný ventil."
+ },
+ "hydraulic-oil-warm": {
+  "ask": [
+   "Musí se hydraulický olej nejdřív zahřát?",
+   "Hydraulika za studeného rána cuká",
+   "Nastartovat a hned jet v mrazu?",
+   "Je hluboko pod nulou, jak dlouho nechat traktor běžet, než s ním začnu dělat?"
+  ],
+  "answer": "Ano. Před těžkou prací nechte motor běžet asi na poloviční otáčky bez zátěže; u mnoha traktorů maže stejný olej převodovku i hydrauliku a práce za studena je může poškodit. V mírném počasí stačí pár minut, v tuhém mrazu přes 20. Časy jsou v návodu."
+ },
+ "hydraulic-oil-hot": {
+  "ask": [
+   "Hydraulický olej se hodně přehřívá",
+   "Kontrolka teploty hydraulického oleje",
+   "Držím páku a píská to",
+   "Ventilátor a hydromotor běží celý den a olej se nedá ani sáhnout"
+  ],
+  "answer": "Nedržte páku, když je válec na konci: olej se pak tlačí přes pojistný ventil a hřeje se. Vyčistěte chladič oleje a sítka, zkontrolujte hladinu a ověřte, že nastavení průtoku a zpětná větev nářadí odpovídají jeho návodu."
+ },
+ "hydraulic-leak": {
+  "ask": [
+   "Jak bezpečně najít únik hydrauliky?",
+   "Pod traktorem kape olej",
+   "Z trubky jemně stříká",
+   "Trubka k válci je celá mokrá, můžu po ní prostě přejet rukou?"
+  ],
+  "answer": "Nikdy to nehledejte rukou: proud z dírky propíchne kůži. Zastavte motor, spusťte nářadí, uvolněte tlak a teprve pak hledejte. Stříkání najdete kusem kartonu taženým podél vedení. Poškozené hadice vyměňte, nezáplatujte."
+ },
+ "save-fuel": {
+  "ask": [
+   "Jak ušetřit naftu?",
+   "Traktor žere palivo jak drak",
+   "Zařadit výš a ubrat plyn",
+   "Vláčím velkým traktorem na plný plyn, nejde to levněji?"
+  ],
+  "answer": "Při lehké tažené práci zařaďte o stupeň výš a uberte plyn na 70 až 80 procent jmenovitých otáček: často to ušetří asi 10 procent. Ne tam, kde vývodovka potřebuje své otáčky. Když čoudí černě nebo po přidání plynu nezabírá, podřaďte."
+ },
+ "engine-does-not-crank": {
+  "ask": [
+   "Otočím klíčem a nic",
+   "Startér jen cvakne",
+   "Motor točí strašně líně",
+   "Otočím klíčem a ticho, světla svítí, ale motor se ani nehne"
+  ],
+  "answer": "Nejdřív zkontrolujte bezpečnostní blokace: sešlápnutá spojka nebo brzda, vypnutá vývodovka, páky v neutrálu, sedíte na sedadle. Cvakání nebo pomalé točení znamená slabou baterii nebo vadný kabel: očistěte a dotáhněte svorky a nabijte ji. Nikdy nepřemosťujte svorky startéru, traktor vás může přejet."
+ },
+ "cranks-no-start": {
+  "ask": [
+   "Motor točí, ale nenaskočí",
+   "Nafta se nechce chytit",
+   "Baterie dobrá, a přesto nenastartuje",
+   "Včera běžel v pohodě, dnes pěkně točí a nechytne, co zkontrolovat?"
+  ],
+  "answer": "Zkontrolujte, že je nafta a kohout otevřený, a vypusťte vodu z odlučovače. Zastaví ho i ucpaný filtr nebo vzduch v potrubí, hlavně po vyjetí nádrže do sucha. V zimě počkejte, až zhasne kontrolka žhavení. Netočte dlouho; mezi pokusy nechte startér vychladnout."
+ },
+ "bleed-fuel": {
+  "ask": [
+   "Došla mi nafta, jak odvzdušnit?",
+   "Vzduch v palivu",
+   "Po výměně palivového filtru zhasíná",
+   "Vyjel jsem nádrž na souvrati, natankoval a pořád neběží"
+  ],
+  "answer": "Natankujte a otevřete palivový kohout. Spousta traktorů má ruční pumpičku nebo se odvzdušní samy; jinak povolte odvzdušňovací šroub u filtru a pumpujte, dokud nepřestanou bubliny. Nikdy nepovolujte trubky ke vstřikovačům: tlak v nich projde kůží. Šroub ukazuje návod."
+ },
+ "cold-start": {
+  "ask": [
+   "Jak nastartovat naftu v tuhém mrazu?",
+   "V zimě nechce chytnout",
+   "Můžu do toho stříknout startovací sprej?",
+   "Venku minus patnáct a starý traktor jen zakašle, jak mu pomoct?"
+  ],
+  "answer": "Použijte žhavení nebo ohřev a počkejte na kontrolku, nebo na pár hodin zapojte ohřívač bloku. Udržujte baterii nabitou a používejte zimní naftu a olej. Do motoru se žhavicími svíčkami nebo ohřevem sání nikdy nestříkejte startovací sprej: může vybuchnout."
+ },
+ "diesel-gelling": {
+  "ask": [
+   "Nafta v mrazu zhoustla",
+   "Palivový filtr je zaparafínovaný",
+   "Nastartuje a za minutu v mrazu zdechne",
+   "V noci byl tuhý mráz a nafta neprojde, můžu filtr nahřát plamenem?"
+  ],
+  "answer": "Na filtr ani nádrž nikdy s plamenem nebo pistolí. Dejte traktor do tepla nebo počkejte na oblevu a pak namontujte nový palivový filtr. Zimní naftu natankujte před mrazy; aditivum proti tuhnutí pomáhá tomu předejít, ale přidává se dřív, než nafta zparafínovatí."
+ },
+ "water-in-diesel": {
+  "ask": [
+   "V naftě je voda",
+   "Svítí kontrolka vody nebo je plný odlučovač",
+   "Vypustit palivový filtr",
+   "V baňce pod filtrem vidím kapky a špínu, jak to dostat ven?"
+  ],
+  "answer": "Při vypnutém motoru otevřete výpust pod odlučovačem vody, až poteče čistá nafta, a opatrně zavřete. Kontrolujte denně. Když voda přibývá dál, je znečištěná nádrž nebo váš sklad nafty. Za vlhkého a chladného počasí mějte nádrž plnou, ať se míň sráží voda."
+ },
+ "overheating": {
+  "ask": [
+   "Motor se přehřívá, co dělat?",
+   "Teploměr je v červeném",
+   "Z pod kapoty jde pára",
+   "Sekám v horku a ručička vylezla až nahoru a svítí výstraha"
+  ],
+  "answer": "Přestaňte pracovat, bezpečně zastavte, nechte pár minut běžet na volnoběh bez zátěže a pak zhasněte. Za horka neotvírejte víčko chladiče: vytryskne vařící pára. Po vychladnutí zkontrolujte chladicí kapalinu, řemen ventilátoru a špínu na sítech a chladiči. Když chybí kapalina nebo řemen, zastavte motor hned."
+ },
+ "radiator-cleaning": {
+  "ask": [
+   "Jak vyčistit chladič?",
+   "Síta jsou plná plev",
+   "Prach ucpává masku",
+   "Při práci ve slámě teplota každou hodinu leze nahoru, co a jak čistit?"
+  ],
+  "answer": "Nejdřív zastavte motor. Vytáhněte síta a očistěte je, pak zkontrolujte chladiče za nimi: ucpávají se i chladiče hydrauliky a klimatizace. Čistěte jemným proudem vzduchu nebo vody, silný ohne lamely. V prašnu kontrolujte několikrát denně."
+ },
+ "black-smoke": {
+  "ask": [
+   "Z výfuku jde černý kouř",
+   "Pod zátěží čoudí černě",
+   "Je černý kouř špatný?",
+   "Když táhnu těžké disky, valí se z toho černá mračna, víc než dřív"
+  ],
+  "answer": "Černý kouř znamená moc paliva na to množství vzduchu. Podřaďte nebo ulehčete zátěž a pak zkontrolujte vzduchový filtr. Když kouří dál, nechte zkontrolovat kvalitu paliva a vstřikovače."
+ },
+ "white-smoke": {
+  "ask": [
+   "Z výfuku jde bílý kouř",
+   "Po startu to fouká bíle",
+   "Kouř smrdí nespálenou naftou",
+   "Za studených rán jde bílý kouř, vadí to a kdy se bát?"
+  ],
+  "answer": "Trocha po studeném startu, která po zahřátí zmizí, obvykle nic neznamená. Bílý kouř, který nepřestává, může být nespálené palivo z vadného vstřikovače nebo špatné nafty, nebo chladicí kapalina v motoru. Když ubývá chladicí kapalina, zastavte a nechte to zkontrolovat."
+ },
+ "blue-smoke": {
+  "ask": [
+   "Z výfuku jde modrý kouř",
+   "Motor žere olej",
+   "Pořád doplňuju olej a čoudí to modře",
+   "Od výměny oleje to kouří modře, nedal jsem ho moc?"
+  ],
+  "answer": "Modrý kouř je pálený olej. Zkontrolujte hladinu: příčinou může být moc oleje nebo špatný druh. Když je hladina správná a kouří dál, můžou být opotřebené pístní kroužky nebo gufera ventilů, tak to nechte prohlédnout."
+ },
+ "oil-pressure-lamp": {
+  "ask": [
+   "Rozsvítila se kontrolka tlaku oleje",
+   "Při práci svítí červená olejnička",
+   "Varování oleje, můžu dojet domů?",
+   "Uprostřed pole zablikala červená kontrolka oleje a zůstala svítit, co teď?"
+  ],
+  "answer": "Hned zastavte motor. Počkejte, pak na rovině zkontrolujte hladinu oleje a hledejte úniky. Když chybí, dolijte. Když svítí i při správné hladině, motor nepouštějte: odtáhněte traktor nebo zavolejte mechanika, jinak motor zničíte."
+ },
+ "warning-lamps": {
+  "ask": [
+   "Co znamenají výstražné kontrolky?",
+   "Na palubce se něco rozsvítilo",
+   "Mám kvůli téhle kontrolce zastavit?",
+   "Svítí divná oranžová značka a traktor jede normálně, můžu pokračovat?"
+  ],
+  "answer": "Červená znamená hned zastavit a najít příčinu, většinou tlak oleje, teplota nebo brzdy. Žlutá nebo oranžová znamená opatrně a brzy zkontrolovat. Kontrolku, která po startu svítí dál, je potřeba prověřit. Značku najdete v návodu, značky se liší."
+ },
+ "charge-lamp": {
+  "ask": [
+   "Svítí kontrolka baterie",
+   "Alternátor nedobíjí",
+   "Baterka se za jízdy vybíjí",
+   "Při práci žhne kontrolka dobíjení, můžu bezpečně pokračovat?"
+  ],
+  "answer": "Alternátor nedobíjí. Brzy zastavte a zkontrolujte řemen ventilátoru: prasklý nebo volný řemen může taky přehřát motor, tak sledujte teplotu. Zkontrolujte kabely. Když je řemen v pořádku, nechte opravit dobíjení, než se baterie vybije."
+ },
+ "power-loss": {
+  "ask": [
+   "Traktor ztratil výkon",
+   "Neutáhne, co dřív",
+   "Motor se pod zátěží dusí",
+   "Pár dní je líný a do kopce zhasíná, kde začít?"
+  ],
+  "answer": "Začněte u vzduchu a paliva: zkontrolujte vzduchový filtr a jeho ukazatel, pak špinavou nebo docházející naftu a palivový filtr. Když je motor prostě přetížený, podřaďte nebo ulehčete zátěž."
+ },
+ "air-filter": {
+  "ask": [
+   "Jak často čistit vzduchový filtr?",
+   "Ukazatel vzduchového filtru je červený",
+   "Vyfoukat vložku filtru",
+   "Mám filtr každý večer otlouct o kolo, ať z něj jde prach?"
+  ],
+  "answer": "Ošetřujte ho, když to řekne ukazatel nebo návod, ne ze zvyku: každé čištění ho může poškodit. Nikdy s ním netlučte. Když ho vyfukujete, tak nízkým tlakem, nejvýš asi 2 bary, zevnitř, a pak proti světlu hledejte díry. Poškozený nebo několikrát čištěný vyměňte."
+ },
+ "adblue": {
+  "ask": [
+   "Co potřebuju vědět o AdBlue?",
+   "Zamrzl mi AdBlue",
+   "Jak udržet AdBlue čistý",
+   "Může kanystr AdBlue stát celé léto na slunci u stodoly?"
+  ],
+  "answer": "Mějte ho zavřený, čistý a mimo slunce, nejlépe pod 25 stupňů. Trychtýř a konvičku na nic jiného nepoužívejte, špína ničí výfukový systém. Mrzne asi při minus 11 a po rozmrazení se dá použít. Rozlité opláchněte vodou."
+ },
+ "adblue-in-diesel": {
+  "ask": [
+   "Nalil jsem AdBlue do nafty",
+   "Špatná kapalina v nádrži",
+   "Spletl jsem si hrdla",
+   "Omylem šplouchla modrá kapalina do nafty, můžu to prostě projet?"
+  ],
+  "answer": "Motor nestartujte, a když běží, hned ho zastavte. AdBlue je většinou voda a ničí čerpadlo a vstřikovače. Nechte vypustit nádrž a zkontrolovat systém. Totéž platí, když šla nafta do nádrže na AdBlue."
+ },
+ "dpf-regeneration": {
+  "ask": [
+   "Co je regenerace a můžu ji zastavit?",
+   "Bliká kontrolka filtru pevných částic",
+   "Regenerace na stojícím traktoru",
+   "Chce to vyčistit filtr částic a jsem na suchém strništi, co mám dělat?"
+  ],
+  "answer": "Filtr ve výfuku vypaluje saze a je hodně horký. Když je to bezpečné, nechte ji doběhnout a neodkládejte ji pořád. Když chce čištění za stání, nejdřív zajeďte na volno, pryč od slámy, suchého porostu a budov, a spusťte ji podle návodu."
+ },
+ "greasing": {
+  "ask": [
+   "Jak často mazat?",
+   "Které maznice mazat?",
+   "Pískají čepy",
+   "Traktor mažu, jen když si vzpomenu, jak vypadá rozumný postup?"
+  ],
+  "answer": "Řiďte se mazacím plánem v návodu: obvykle čepy a klouby přední nápravy, zvedací táhla, závěs a klouby kardanu, často po 50 hodinách. V mokru a blátě a po mytí mažte častěji. Na každé místo stačí malé množství."
+ },
+ "daily-check": {
+  "ask": [
+   "Co zkontrolovat každé ráno?",
+   "Než vyjedu s traktorem",
+   "Obejít traktor",
+   "Chci rychlou rutinu, ať mě na poli nic nepřekvapí"
+  ],
+  "answer": "Obejděte ho: louže pod ním, motorový olej, chladicí kapalinu, hydraulický olej a naftu, pneumatiky a matice kol, řemen ventilátoru, kryty a kryt vývodovky, světla, pás a hasicí přístroj. Pak vyzkoušejte brzdy a řízení a počkejte, až zhasnou kontrolky."
+ },
+ "winter-storage": {
+  "ask": [
+   "Jak uložit traktor na zimu?",
+   "Bude stát měsíce nevyužitý",
+   "Zazimování stroje",
+   "Kombajnový traktor se do jara nehne, co s ním teď udělat?"
+  ],
+  "answer": "Očistěte ho, natankujte plnou nádrž, zkontrolujte mrazuvzdornost kapaliny a vyměňte starý motorový olej. Namažte ho a natřete i holé pístnice. Pneumatiky nahustěte trochu víc. Baterii nabijte a udržujte nabitou, nebo ji vyndejte. Spojku nechte vymáčknutou, když to návod radí."
+ },
+ "battery-charging": {
+  "ask": [
+   "Jak nabít traktorovou baterii?",
+   "Baterie je po stání vybitá",
+   "Dolít vodu do baterie",
+   "Můžu ji přes noc nabíjet v zavřené kůlně?"
+  ],
+  "answer": "Nabíjejte na větraném místě, dál od jisker a ohně: uvolňuje se plyn, který může vybuchnout. Svorky nasazujte a sundávejte jen s vypnutou nabíječkou. Zmrzlou baterii nikdy nenabíjejte. Když má otevíratelné články, kyselina musí zakrývat desky; dolijte destilovanou vodu."
+ },
+ "jump-start": {
+  "ask": [
+   "Jak nastartovat traktor přes kabely?",
+   "Startovací kabely, pořadí",
+   "Který kabel připojit první?",
+   "Na dvoře je vybitá baterie a soused přijel s pickupem pomoct"
+  ],
+  "answer": "Jen stejné napětí, vozidla se nedotýkají, neutrál, brzdy zatažené. Červený na plus vybité, pak na plus pomocné; černý na mínus pomocné a pak na holý kov mrtvého traktoru dál od jeho baterie. Odpojujte v opačném pořadí. Zmrzlou baterii nikdy nestartujte přes kabely; startujte ze sedadla."
+ },
+ "air-conditioning": {
+  "ask": [
+   "Klimatizace nechladí",
+   "V kabině je jak v peci",
+   "Ucpaný kondenzátor",
+   "Od začátku žní klimatizace fouká, ale skoro nechladí"
+  ],
+  "answer": "Vyčistěte síto kondenzátoru vpředu a filtry čerstvého a oběhového vzduchu v kabině; obvykle za to můžou ucpané. Zkontrolujte řemen kompresoru. Když je pořád teplo, nechte chladivo zkontrolovat odborníkem."
+ },
+ "cab-filter": {
+  "ask": [
+   "Jaký filtr do kabiny na postřik?",
+   "V kabině cítím postřik",
+   "Uhlíkový kabinový filtr",
+   "Stačí obyčejný pylový filtr, když aplikuju přípravky na ochranu rostlin?"
+  ],
+  "answer": "Prachový filtr páry nezachytí. Na postřik použijte filtr s aktivním uhlím, pokud to chce vaše kabina a etiketa přípravku, a měňte ho podle výrobce, často každou sezónu. Nečekejte, až to ucítíte. Skladujte ho v sáčku."
+ },
+ "steering-play": {
+  "ask": [
+   "Jak velká vůle v řízení je už moc?",
+   "Volant má vůli",
+   "Autopilot vlní a volant je vyklepaný",
+   "Volantem můžu kus otočit, než se hnou přední kola, vadí to automatickému řízení?"
+  ],
+  "answer": "Vadí: vůle může způsobit, že automatické řízení bloudí nebo pořád hledá. Lehce hýbejte volantem sem a tam a sledujte každý kloub od převodky řízení po kola: táhla, čepy, uložení nápravy, náboje. Co se hýbe, vyměňte nebo dotáhněte, než budete ladit řízení."
+ },
+ "kingpin-wear": {
+  "ask": [
+   "Jak zkontrolovat vůli na přední nápravě?",
+   "Přední kolo se viklá",
+   "Vůle ve svislých čepech",
+   "Přední gumy se sjíždí divně a vpředu to při zatáčení klepe"
+  ],
+  "answer": "Bezpečně zaparkujte, zabrzděte, vypněte motor a podepřete nápravu, ať je kolo nad zemí. Páčidlem kolo nadzvedávejte a tlačte do stran a sledujte svislé čepy, ložisko a kulové čepy řízení. Zřetelná vůle chce opravu; namazání ji jen schová."
+ },
+ "wheel-nuts": {
+  "ask": [
+   "Kdy dotahovat matice kol?",
+   "Povolila se matice kola",
+   "Jakým momentem dotáhnout kola?",
+   "Včera jsem měnil rozchod, stačí dotáhnout jednou?"
+  ],
+  "answer": "Po každé práci na kolech je po prvních hodinách práce znovu dotáhněte a opakujte, dokud nedrží, a u nového traktoru kontrolujte často. Použijte momentový klíč a hodnotu z návodu, liší se podle modelu a nápravy. S povoleným kolem nikdy nejezděte."
+ },
+ "towing": {
+  "ask": [
+   "Kam zaháknout tažné lano na traktoru?",
+   "Zapadl mi traktor, jak ho vytáhnout?",
+   "Řetěz na třetí bod?",
+   "Chci vytáhnout těžkou vlečku z příkopu, kam bezpečně dát řetěz?"
+  ],
+  "answer": "Tahejte jen za spodní tažnou lištu nebo tažný bod od výrobce. Nikdy za třetí bod, zadní nápravu ani cokoli nad tažnou lištou: traktor se může během okamžiku překlopit dozadu. Tahejte zlehka, bez trhání, a lidi držte daleko od řetězu."
+ },
+ "trailer-coupling": {
+  "ask": [
+   "Jak bezpečně zapřáhnout a odpojit vlečku?",
+   "Zapřahání přívěsu",
+   "Odpojit vlečku na svahu",
+   "Couvám k vlečce sám, v jakém pořadí to bezpečně udělat?"
+  ],
+  "answer": "Než vlezete mezi ně, zatáhněte parkovací brzdu, zastavte motor a vezměte klíček. Po zapřažení zkontrolujte, že čep nebo západka jsou zajištěné, a lehce zkuste tahem. Před odpojením vlečku zabrzděte a založte, ať se nerozjede."
+ },
+ "air-brakes": {
+  "ask": [
+   "Jak zapojit vzduchové brzdy vlečky?",
+   "Červená a žlutá hadice",
+   "Brzdy vlečky se neodbrzdí",
+   "Mám velkou vlečku se dvěma hadicemi, která kam a co zkontrolovat?"
+  ],
+  "answer": "Nejdřív zatáhněte obě parkovací brzdy. Očistěte spojky, zapojte žlutou, ovládací, a pak červenou, plnicí. Když se vlečka pohne, červenou hned odpojte. Nechte natlakovat a před silnicí vyzkoušejte brzdy. Odpojujte jen se zataženou parkovací brzdou vlečky."
+ },
+ "air-tank-drain": {
+  "ask": [
+   "Vypouštět vzduchojem vlečky?",
+   "Ze vzduchojemu teče voda",
+   "V zimě zamrzají brzdy",
+   "V mrazu se mi vzduchové brzdy chovají divně, může v nich být voda?"
+  ],
+  "answer": "Ano. Stlačený vzduch nechává ve vzduchojemech vodu a olej, které můžou brzdy zničit nebo zamrazit. Pravidelně otevírejte výpust pod každým vzduchojemem, za vlhka a mrazu denně, až půjde jen vzduch, a pak zavřete."
+ },
+ "slope-tractor": {
+  "ask": [
+   "Jak bezpečně pracovat na svahu?",
+   "Pole je hrozně prudké",
+   "Nepřevrátím se?",
+   "Mám zorat stráň za barákem, jak na ni najet?"
+  ],
+  "answer": "Zapněte si pás a jezděte jen s traktorem, který má bezpečnostní kabinu. Na mokré nebo zmrzlé svahy a na hrany příkopů nejezděte. Otáčejte se do kopce a dolů jeďte rovně na nízký stupeň zařazený nahoře, nikdy ne na neutrál. Když si nejste jistý, ten kus nechte být."
+ },
+ "power-line-contact": {
+  "ask": [
+   "Stroj se dotkl elektrického vedení",
+   "Rameno se zaseklo v drátech",
+   "Jiskří to z drátů nad hlavou, pomoc",
+   "Vyjel postřikovač do drátů a já pořád sedím v traktoru"
+  ],
+  "answer": "Zůstaňte v kabině a nikoho nepouštějte blízko. Když to jde, odjeďte se strojem pryč od vedení. Zavolejte energetiky a tísňovou linku. Jen když stroj hoří: vyskočte snožmo co nejdál, nikdy se nedotýkejte stroje a země zároveň a dál jděte malými poskoky, nohy u sebe. Vraťte se, až když vám řeknou, že je vedení bez proudu."
+ },
+ "power-line-avoid": {
+  "ask": [
+   "Jak se vyhnout drátům nad polem?",
+   "Přes pole mi vede vedení",
+   "Skládání ramen pod dráty",
+   "Najal jsem pole se sloupy, na co myslet před postřikem?"
+  ],
+  "answer": "Než začnete, najděte si vedení a trasu i vjezdy naplánujte tak, abyste se jim vyhnuli. Ramena skládejte a rozkládejte, korby sklápějte a náklady zvedejte daleko od nich. Každé vedení berte jako pod proudem. Vzdálenost neodhadujte od oka: zeptejte se správce vedení, jak blízko smíte."
+ },
+ "electric-shock": {
+  "ask": [
+   "Někoho zasáhl elektrický proud",
+   "Pořád drží kabel pod proudem",
+   "Dostal ránu od svářečky",
+   "Kolega se přilepil na vadnou prodlužku a nemůže se pustit"
+  ],
+  "answer": "Zavolejte tísňovou linku. Od vedení vysokého napětí zůstaňte hodně daleko. U zásuvky nebo kabelu: na člověka nesahejte, dokud jde proud, nejdřív proud vypněte. Když to nejde, stoupněte si na něco suchého a odstrčte kabel suchým dřevěným koštětem. Když člověk nedýchá, začněte masáž srdce. I když se zdá všechno v pořádku: k lékaři."
+ },
+ "pto-entanglement": {
+  "ask": [
+   "Někoho chytil vývodový hřídel",
+   "Oblečení se namotalo na kardan",
+   "Pomoc, hřídel ho vtáhl",
+   "Tátu to zamotalo do pohonu rozmetadla a traktor pořád běží"
+  ],
+  "answer": "Vypněte motor, vytáhněte klíček a volejte tísňovou linku. Hřídelem nikdy neotáčejte zpátky motorem a vyprošťování nechte na záchranářích. Silné krvácení pevně stlačte. Udržujte člověka v teple a v klidu. Když nedýchá, začněte masáž srdce."
+ },
+ "pto-safety": {
+  "ask": [
+   "Jak být v bezpečí u vývodového hřídele?",
+   "Kryt kardanu je rozbitý",
+   "Můžu překročit točící se hřídel?",
+   "Často se nakláním přes točící se hřídel, je to fakt nebezpečné?"
+  ],
+  "answer": "Hřídel na sebe namotá oblečení za méně než vteřinu. Než půjdete blíž, čistit nebo seřizovat, vypněte vývodový hřídel a zastavte motor. Točící se hřídel nikdy nepřekračujte. Kryty nikdy nesundávejte a rozbité vyměňte. Noste přiléhavé oblečení a dlouhé vlasy si svažte."
+ },
+ "unblock-machine": {
+  "ask": [
+   "Lis nebo sekačka se ucpaly, jak je uvolnit?",
+   "Něco se zaseklo v adaptéru",
+   "Vytáhnout namotaný motouz",
+   "Ucpal se vtah a stačila by vteřinka to vyškubnout"
+  ],
+  "answer": "Nikdy za nic netahejte, dokud se stroj může pohnout. Vypněte pohon, zastavte motor, vezměte klíček a počkejte, až se všechno zastaví. Zvednuté části podepřete. Teprve pak to vyčistěte, pokud možno nástrojem."
+ },
+ "under-raised-implement": {
+  "ask": [
+   "Můžu pracovat pod zvednutým nářadím?",
+   "Výměna dlát pod pluhem",
+   "Udrží to hydraulika?",
+   "Potřebuju zespodu něco namazat a visí to jen na závěsu"
+  ],
+  "answer": "Ne, když to drží jen hydraulika: může pomalu klesat nebo náhle spadnout. Podložte to pevnými kozami nebo špalky, pak zastavte motor a vezměte klíček, než tam vlezete."
+ },
+ "tractor-tipping": {
+  "ask": [
+   "Co dělat, když se traktor začne převracet?",
+   "Jde to na bok",
+   "Mám vyskočit?",
+   "Jsem na mezi a cítím, že se horní kola zvedají, co teď?"
+  ],
+  "answer": "Zůstaňte v kabině, pevně se držte volantu a nezkoušejte vyskočit. Pás vás udrží uvnitř rámu, který vás chrání, proto se připoutejte dřív, než se něco stane. Bez kabiny nebo ochranného rámu vás nechrání nic: na svahy nejezděte. Volné nářadí v kabině nikdy nevozte: lítá po ní."
+ },
+ "overturn-casualty": {
+  "ask": [
+   "Traktor se na někoho převrátil",
+   "Zůstal zaklíněný pod traktorem",
+   "Traktor leží koly nahoru v příkopu",
+   "Našel jsem souseda pod převráceným traktorem a motor běží, co první?"
+  ],
+  "answer": "Zavolejte tísňovou linku. K traktoru jděte od horní strany svahu, nikdy ne ze strany, kam by se mohl překulit, a dejte pozor na požár z vyteklého paliva. Motor vypněte, pokud je to bezpečné, a založte kola, ať se nic nerozjede. Traktor nezvedejte, to nechte na záchranářích. Na krvácející ránu tlačte a sledujte dýchání."
+ },
+ "machine-fire": {
+  "ask": [
+   "Hoří mi traktor nebo kombajn",
+   "Z motoru jde kouř a plameny",
+   "Na poli chytil stroj",
+   "Cítím spáleninu a u výfuku mlátičky vidím plameny, co teď?"
+  ],
+  "answer": "Zastavte, vypněte motor, vystupte a volejte tísňovou linku. Hasicím přístrojem haste jen malý požár a tak, abyste měl za zády volnou cestu. Držte se dál, na straně, odkud fouká vítr, ať kouř a plameny jdou od vás: pneumatiky a hadice můžou prasknout."
+ },
+ "fire-prevention": {
+  "ask": [
+   "Jak předejít požáru kombajnu?",
+   "Na motoru se usazuje prach a plevy",
+   "Jaké hasicí přístroje mít s sebou?",
+   "Je sucho a větrno, co udělat před začátkem, aby nezačalo hořet?"
+  ],
+  "answer": "Plevy a prach ofukujte denně, hlavně u výfuku a motoru. Opravte úniky paliva a oleje a zkontrolujte, jestli se nehřejí ložiska a nejsou poškozené dráty. Na kombajnu vozte dva hasicí přístroje a mějte poblíž traktor s diskovým nářadím na proorání pruhu proti ohni."
+ },
+ "oil-injection": {
+  "ask": [
+   "Hydraulický olej mi vstříkl pod kůži",
+   "Proud z dírky v hadici mi pořezal prst",
+   "Mazací pistole mi střelila do ruky",
+   "Je to jen maličká tečka od hadice a skoro nebolí, fakt musím k doktorovi?"
+  ],
+  "answer": "Jeďte hned do nemocnice, i když to vypadá jako nic a nebolí to: je potřeba operace a čekání vás může stát ruku. Nemačkejte to, nedávejte led, nic nejezte ani nepijte. Řekněte, že olej vnikl dovnitř pod vysokým tlakem, a vezměte s sebou název oleje."
+ },
+ "chemical-in-eye": {
+  "ask": [
+   "Do oka mi stříkla chemie",
+   "Koncentrát postřiku v očích",
+   "Strašně mě pálí oko, pomoc",
+   "Při plnění mi to cáklo a pálí mě oko, co nejdřív?"
+  ],
+  "answer": "Oko hned držte pod mírným proudem tekoucí vody, aspoň 20 minut, s otevřenými víčky, tak aby voda tekla pryč od druhého oka. Kontaktní čočky vyndejte, pokud to jde snadno. Mezitím ať někdo zavolá tísňovou linku. Etiketu vezměte s sebou."
+ },
+ "chemical-on-skin": {
+  "ask": [
+   "Polil jsem si kůži postřikem nebo kyselinou",
+   "Šaty mám nasáklé chemií",
+   "Kyselina na ruce",
+   "Praskl mi při nalévání kanystr a nateklo to do boty, co mám dělat?"
+  ],
+  "answer": "Zavolejte tísňovou linku. Zasažené oblečení svlékněte v rukavicích a suchý prášek z kůže smeťte. Pak oplachujte velkým množstvím tekoucí vody asi hodinu. Nic jiného na to nedávejte. Etiketu schovejte pro lékaře."
+ },
+ "slurry-gas": {
+  "ask": [
+   "Někdo zkolaboval u jímky s kejdou",
+   "Při míchání kejdy se mi točí hlava",
+   "Smrdí to jako zkažená vejce",
+   "Parťák omdlel vedle nádrže při běžícím míchadle, mám tam jít?"
+  ],
+  "answer": "Nechoďte dovnitř: kdo jde dovnitř pomoct, umírá taky. Zůstaňte na čerstvém vzduchu, volejte tísňovou linku a řekněte, že jde o plyn z kejdy. Před mícháním vyberte větrný den, vyveďte lidi i zvířata, všechno otevřete a prvních 30 minut se tam nepřibližujte. Na čich se spolehnout nedá."
+ },
+ "silo-gas": {
+  "ask": [
+   "Je po naplnění sila nebezpečný plyn?",
+   "Žlutý opar nebo pach chloru u sila",
+   "Kdy můžu vlézt do sila?",
+   "Před pár dny jsme naplnili věž kukuřicí a někdo ji chce jít urovnat"
+  ],
+  "answer": "Ano, může zabít a následky se můžou projevit až za hodiny. Tvoří se první tři týdny po naplnění: nechoďte tam a silo vyvětrejte, než někdo vejde. Kdo se ho nadýchal, ať jde hned k lékaři, i když se cítí dobře. Když tam někdo leží, nechoďte dovnitř: volejte tísňovou linku."
+ },
+ "grain-bin": {
+  "ask": [
+   "Můžu vlézt do sila se zrním?",
+   "Zrní se zaklenulo a neteče",
+   "Někdo se propadá do obilí",
+   "Ucpal se výpad a chtěl jsem vlézt nahoru a prošťouchnout to, je to v pohodě?"
+  ],
+  "answer": "Ne: tekoucí zrno vás během vteřin stáhne pod sebe a ztvrdlá krusta se může probořit. Dopravník vypněte, zajistěte ho proti zapnutí a ucpání uvolněte zvenku. Když zrno někoho zachytilo: vypněte dopravník, nelezte dovnitř, volejte tísňovou linku a nechte běžet ventilátor provzdušnění bez ohřevu."
+ },
+ "heatstroke": {
+  "ask": [
+   "Někdo má úpal",
+   "Je zmatený a rozpálený",
+   "Je mi z horka na zvracení a motá se mi hlava",
+   "Pomocník se přestal potit, mluví z cesty a je horký jak pec, co mám dělat?"
+  ],
+  "answer": "Zmatenost, horká kůže, křeče nebo bezvědomí: volejte tísňovou linku, dostaňte člověka do stínu a hned ho chlaďte mokrými hadry a ovíváním vzduchem. Když je v bezvědomí, ale dýchá, otočte ho na bok. Když se mu jen točí hlava a potí se: do stínu, dát napít vody, chladit kůži, a když to po 30 minutách není lepší, volejte tísňovou linku."
+ },
+ "sting-allergy": {
+  "ask": [
+   "Po bodnutí vosou otékám",
+   "Jsem alergický na včelí bodnutí",
+   "Po píchnutí se mu zavírá krk",
+   "Pár minut po žihadle mi otékají rty a špatně se mi dýchá"
+  ],
+  "answer": "Těžké dýchání, oteklý krk nebo jazyk, nebo pocit, že omdlíte: hned použijte adrenalinové pero, pokud ho máte, a volejte tísňovou linku. Lehněte si s nohama nahoře, nebo seďte, když se špatně dýchá, a nevstávejte. Vytáhněte žihadlo z kůže. Když to po 5 minutách není lepší, použijte druhé pero."
+ },
+ "severe-bleeding": {
+  "ask": [
+   "Silně krvácím, co mám dělat?",
+   "Hluboká rána a nepřestává krvácet",
+   "Stříká z toho krev",
+   "Řízl jsem se o nůž sekačky, teče to proudem a jsem tu sám"
+  ],
+  "answer": "Pevně tlačte na ránu čistým hadrem a nepouštějte. Zavolejte tísňovou linku a telefon dejte na hlasitý odposlech. Co trčí v ráně, tam nechte a tlačte vedle toho. Když hadr prosákne, vezměte nový a tlačte víc. Když ruka nebo noha pořád silně krvácí, zeptejte se po telefonu na škrtidlo."
+ },
+ "burns": {
+  "ask": [
+   "Jak ošetřit popáleninu?",
+   "Spálil jsem se o horký výfuk",
+   "Opaření z chladiče",
+   "Sáhl jsem na svody a dělají se puchýře, mám to namazat sádlem?"
+  ],
+  "answer": "Držte to pod chladnou tekoucí vodou 20 minut. Sundejte prsteny a oblečení v okolí, ale nic, co se přilepilo. Pak to volně překryjte potravinovou fólií. Žádné krémy, žádné máslo, puchýře nepropichujte. Když je popálenina velká, hluboká, v obličeji nebo od proudu či chemie, volejte tísňovou linku."
+ },
+ "working-alone": {
+  "ask": [
+   "Pracuju sám, jak na bezpečnost?",
+   "Nikdo neví, kde jsem",
+   "Jsem mimo signál",
+   "Stříkám pozdě večer sám na vzdálených polích, co si doma domluvit?"
+  ],
+  "answer": "Řekněte někomu, kam jedete a kdy se vrátíte, a domluvte si časy, kdy se ozvete, a co dělat, když se neozvete. Zajistěte, abyste si při úrazu mohl zavolat pomoc. Riskantní práce, třeba u nádrží nebo kejdy, nechte na dobu, kdy je někdo s vámi."
+ },
+ "children": {
+  "ask": [
+   "Může se dítě svézt se mnou v traktoru?",
+   "Děti si hrají na dvoře",
+   "Spolujezdec v kabině",
+   "Malý chce sedět vedle mě, když jedu, je to v pořádku?"
+  ],
+  "answer": "Malé děti na traktor nepatří: vypadnou, rozptylují vás nebo sáhnou na páku. V mnoha zemích to zákon zakazuje. Dejte jim na hraní oplocené místo stranou od práce. Když od stroje odcházíte, všechno spusťte dolů, zatáhněte brzdu a vezměte klíček."
+ },
+ "thunderstorm": {
+  "ask": [
+   "Jsem na poli a blýská se",
+   "Žene se bouřka",
+   "Je kabina traktoru při blescích bezpečná?",
+   "Slyším hřmění a jsem venku se starým traktorem bez kabiny"
+  ],
+  "answer": "Přestaňte a jděte do budovy nebo do uzavřené kovové kabiny se zavřenými okny a nedotýkejte se kovu. Otevřený traktor vás nechrání: odejděte od něj. Držte se dál od stromů, sloupů a drátěných plotů. Pokračujte až 30 minut po posledním zahřmění."
+ },
+ "road-wide-implement": {
+  "ask": [
+   "Co zkontrolovat před jízdou po silnici?",
+   "Široké nářadí na silnici",
+   "Mám spojit brzdové pedály?",
+   "Musím za soumraku protáhnout vesnicí široký kultivátor, jak na to bezpečně?"
+  ],
+  "answer": "Nářadí složte a zajistěte, spojte brzdové pedály, vypněte uzávěrku diferenciálu, čepy závěsu zasuňte a zajistěte. Světla, maják a značka pomalého vozidla čisté a viditelné. Vpředu mějte dost závaží, aby šlo řídit. Do zatáček zpomalte. Šířka, doprovod a osvětlení se řídí předpisy vaší země."
+ },
+ "tiredness": {
+  "ask": [
+   "Jsem hrozně unavený, ale práce musí být",
+   "Usínám za volantem",
+   "Padají mi víčka",
+   "S automatickým řízením mě v noci bere spánek, co pomáhá?"
+  ],
+  "answer": "Když vám ulétává pozornost, zastavte: únava zpomaluje reakce. Pomůže zdřímnutí asi 20 minut, pak se před riskantní prací pořádně proberte. Zvlášť opatrně ke konci dne a mezi 2 a 6 ráno, a o práci se podělte."
+ },
+ "cpr": {
+  "ask": [
+   "Někdo nedýchá",
+   "Jak se dělá masáž srdce?",
+   "Zkolaboval a přestal dýchat",
+   "Táta leží, neodpovídá a nevidím, že by dýchal"
+  ],
+  "answer": "Zavolejte tísňovou linku, telefon dejte na hlasitý odposlech. Člověka položte na záda, obě ruce dejte na střed hrudníku a stlačujte do hloubky 5 až 6 cm, dvakrát za vteřinu, bez přestávky. Někoho pošlete pro defibrilátor: přístroj vám sám říká, co dělat. Pokračujte, dokud nepřijde pomoc."
+ },
+ "unconscious": {
+  "ask": [
+   "Někdo je v bezvědomí, ale dýchá",
+   "Omdlel, ale dýchá",
+   "Jak otočit člověka na bok?",
+   "Spadl z vlečky a neodpovídá, ale hrudník se mu zvedá"
+  ],
+  "answer": "Zavolejte tísňovou linku. Otočte člověka na bok a zakloňte mu hlavu, aby dýchací cesty zůstaly volné; po pádu držte hlavu a záda v jedné rovině. Pořád sledujte dýchání: když přestane dýchat, otočte ho na záda a začněte masáž srdce. Nic mu nedávejte pít."
+ },
+ "heart-attack": {
+  "ask": [
+   "Je to infarkt?",
+   "Bolí mě na prsou",
+   "Tlak na hrudi, bolí levá ruka, potím se",
+   "Soused se drží za prsa a celý zešedl"
+  ],
+  "answer": "Svíravá bolest na prsou, často do ruky, krku nebo čelisti, pot, těžké dýchání: hned volejte tísňovou linku. Zastavte traktor, sedněte si a opřete se a nic dalšího nedělejte. Nesedejte za volant. Když někdo upadne do bezvědomí a nedýchá, začněte masáž srdce."
+ },
+ "stroke": {
+  "ask": [
+   "Je to mrtvice?",
+   "Spadl mu jeden koutek úst",
+   "Najednou mluví nesmysly",
+   "Táta nemůže zvednout ruku a skoro mu nerozumím"
+  ],
+  "answer": "Nechte člověka usmát se, zvednout obě ruce a říct nějakou větu. Když visí jeden koutek úst, klesá jedna ruka nebo se plete řeč, hned volejte tísňovou linku, i kdyby to zase přešlo. Zapamatujte si, kdy to začalo. Nedávejte nic jíst ani pít."
+ },
+ "choking": {
+  "ask": [
+   "Někdo se dusí",
+   "Zaskočilo mu a nemůže dýchat",
+   "Jak to dostat z průdušnice?",
+   "Vdechla sousto a nemůže popadnout dech"
+  ],
+  "answer": "Když může kašlat, ať kašle. Když ne, předkloňte ho a dejte pět silných úderů mezi lopatky, pak ho zezadu obejměte, pěst dejte nad pupík a pětkrát prudce zatáhněte dovnitř a nahoru. Údery a zatažení střídejte a volejte tísňovou linku. Miminku břicho nikdy nestlačujte, místo toho mu pětkrát stlačte střed hrudníku. Když upadne do bezvědomí, začněte masáž srdce."
+ },
+ "choking-baby": {
+  "ask": [
+   "Moje miminko se dusí",
+   "Dusí se kojenec",
+   "Miminko něco spolklo, modrá a nevydává žádný zvuk",
+   "Co mám dělat, když se dusí dítě do jednoho roku?"
+  ],
+  "answer": "Položte si miminko obličejem dolů podélně na stehno, hlavičku mu držte níž než tělo a patou dlaně dejte pět prudkých úderů mezi lopatky. Pak ho otočte obličejem nahoru a dvěma prsty pětkrát prudce stlačte střed hrudníku. Střídejte to dál a volejte tísňovou linku. Břicho nikdy nestlačujte. Když upadne do bezvědomí, řekněte to do telefonu: řeknou vám, co dělat."
+ },
+ "broken-bone": {
+  "ask": [
+   "Myslím, že mám zlomenou kost",
+   "Zlomil si nohu",
+   "Spadla a nemůže se postavit na nohu",
+   "Kopla mě kráva a mám křivou ruku"
+  ],
+  "answer": "Nechte to v klidu tak, jak to leží, a podepřete to bundou nebo polštářem nad zlomeninou i pod ní. Nikdy to nerovnejte. Na krvácející ránu přitlačte čistý hadr. Když se nemůže hýbat, kouká kost nebo necítí ruku či nohu, volejte tísňovou linku. Jinak jeďte do nemocnice a nic nejezte ani nepijte."
+ },
+ "hypothermia": {
+  "ask": [
+   "Někdo je úplně prochladlý",
+   "Spadl do ledové vody",
+   "Jak někoho zahřát?",
+   "Našli jsme ho ve sněhu a je nějaký ospalý"
+  ],
+  "answer": "Dostaňte ho do tepla nebo aspoň z větru, svlékněte mokré věci a zabalte ho, i hlavu. Když je plně při vědomí, dejte mu teplý nápoj bez alkoholu a něco sladkého. Žádná horká koupel, žádné tření. Když je zmatený nebo ospalý, volejte tísňovou linku."
+ },
+ "soil-dry-enough": {
+  "ask": [
+   "Je půda dost suchá na vjezd?",
+   "Celý týden pršelo, můžu už na pole?",
+   "Nebude to mazanice, když tam vlezu?",
+   "Chci začít orat, ale hlína je pořád mazlavá, jak poznám, že je zralá?"
+  ],
+  "answer": "Vyryjte hlínu z pracovní hloubky a zmáčkněte hrst. Když z ní uválíte tenkého hada asi 3 mm a nerozpadne se, zůstaňte venku: rozmazal byste ji a utužil. Když se drobí, je zralá. Koukněte i pod povrch, suchá kůra může schovat mokro."
+ },
+ "compaction-signs": {
+  "ask": [
+   "Jak poznat utuženou půdu?",
+   "Ve stopách mi stojí voda",
+   "Kořeny jdou do strany, co je dole?",
+   "Některé pruhy jsou každý rok slabé a hlína tam je při kopání jak cihla"
+  ],
+  "answer": "Hledejte vodu stojící ve stopách a na souvratích, hroudy, co zůstávají tvrdé, a slabý nebo nevyrovnaný porost. Vykopejte jámu: hutná vrstva a kořeny ohnuté do strany to ukážou. Na tvrdou vrstvu narazí i tyč zatlačená do vlhké půdy."
+ },
+ "compaction-prevent": {
+  "ask": [
+   "Jak neutužovat půdu?",
+   "Stroje mi ničí pozemek",
+   "Ať z pole není beton",
+   "Jezdíme po polích s těžkou technikou celou sezónu, jak škodit struktuře co nejmíň?"
+  ],
+  "answer": "Hlavně nejezděte na mokrou půdu. Držte se stejných stop, protože nejvíc škody udělá první přejezd. Jezděte na nejnižší tlak, který výrobce pneumatik dovolí, a přepravníky a náklaďáky nechte na kraji pole."
+ },
+ "axle-load": {
+  "ask": [
+   "Utuží těžká náprava podorničí?",
+   "Není naložená vlečka na pole moc těžká?",
+   "Zachrání nízký tlak v pneumatikách hluboké vrstvy?",
+   "Dal jsem na cisternu široké měkké gumy, takže váha dole už nevadí, ne?"
+  ],
+  "answer": "Nízký tlak chrání hlavně horní vrstvu. Do hloubky rozhoduje zatížení každé nápravy. Na vlhké půdě se snažte držet pod asi 6 tunami na nápravu; kolem 10 tun podorničí utuží skoro vždycky a ta škoda zůstane roky."
+ },
+ "plough-pan": {
+  "ask": [
+   "Co s utuženou vrstvou pod orbou?",
+   "Tvrdá vrstva hned pod hloubkou orby",
+   "Mám podrývat, nebo ne?",
+   "Po letech orby do stejné hloubky je ve třiceti centimetrech podlaha, co teď?"
+  ],
+  "answer": "Nejdřív vykopejte a zjistěte, jak hluboko je. Kypřete, jen když je půda suchá, a jen těsně pod tou vrstvu. Nakypřená půda se snadno utuží znovu, takže změňte příčinu: práce za mokra, pořád stejná hloubka, těžká doprava."
+ },
+ "spade-test": {
+  "ask": [
+   "Jak udělat rýčovou zkoušku?",
+   "Chci se podívat na strukturu půdy",
+   "Jak bez laboratoře poznat, že je půda zdravá?",
+   "Ukaž mi, jak posoudit půdu jen s rýčem, nikdy jsem to nedělal"
+  ],
+  "answer": "Když je půda vlhká, vyryjte blok na hloubku rýče a rozeberte ho rukama. Malé kulaté drobty, póry a hodně kořenů je dobře. Velké ostré hutné hroudy, co se těžko lámou, je špatně. Porovnejte dobré místo, třeba mez, se slabým."
+ },
+ "soil-texture-feel": {
+  "ask": [
+   "Jak poznat druh půdy rukou?",
+   "Je to jíl, nebo hlína?",
+   "Prstová zkouška půdy",
+   "Nemám rozbor a chci zhruba vědět, jak těžkou mám půdu"
+  ],
+  "answer": "Trochu hlíny navlhčete, propracujte a mezi palcem a prstem vytlačujte proužek. Písek neudělá žádný, hlína krátký asi 2,5 cm, jíl dlouhý 5 cm i víc. Přesné číslo dá laboratorní rozbor."
+ },
+ "sand-or-clay": {
+  "ask": [
+   "Co znamená druh půdy pro práci?",
+   "Rozdíl mezi písčitou a jílovitou půdou",
+   "Proč soused seje dřív než já?",
+   "Mám na poli lehký písčitý kopec a těžký spodek, v čem se chovají jinak?"
+  ],
+  "answer": "Písek rychle odvodní, brzy se ohřeje, ale vysychá a má málo živin. Jíl drží vodu i živiny, ale ohřívá se pomalu, za mokra maže a za sucha je tvrdý. Prachovitá půda je úrodná, ale snadno se slévá a tvoří škraloup. Hlinitá je nejsnazší."
+ },
+ "crust": {
+  "ask": [
+   "Po prudkém dešti je na poli škraloup",
+   "Vzcházející rostliny se neprodrazí",
+   "Po bouřce je povrch spečený",
+   "Po zasetí lilo a povrch se zalil, mám něco dělat?"
+  ],
+  "answer": "Vyhrabejte pár klíčenců a podívejte se, jestli vězí pod tvrdou kůrou. Lehký přejezd rotační plečkou nebo podobným lehkým nářadím ji rozbije. Udělejte to brzy a jemně a kontrolujte za sebou, že rostliny nevytrháváte ani neřežete."
+ },
+ "ph-target": {
+  "ask": [
+   "Jaké pH půdy chtít?",
+   "Nemám moc kyselou půdu?",
+   "pH na pšenici a trávu",
+   "V rozboru mám 5,4, je to pro plodiny problém?"
+  ],
+  "answer": "U většiny polních plodin na minerální půdě miřte na asi 6,5, u trávy na 6 až 6,3. Cukrovka, ječmen a jetel snesou i 7. Rašelinám stačí méně, asi 5,3 až 6. Vápněte, když rozbor ukáže, že jste pod tím."
+ },
+ "liming": {
+  "ask": [
+   "Jak správně vápnit?",
+   "Kolik vápna najednou?",
+   "Pole potřebuje vápnit, nějaké rady?",
+   "Mám po rozboru dát hodně vápna, můžu to dát všechno naráz?"
+  ],
+  "answer": "Řiďte se čerstvým rozborem půdy. Vápno zapravte do zpracované půdy. Kde neorete ani nekypříte, třeba na louce, dávejte najednou nejvýš asi 7,5 t/ha a zbytek později. Močovinu a kejdu nedávejte na čerstvé vápno, uteče dusík."
+ },
+ "soil-sampling": {
+  "ask": [
+   "Jak odebrat vzorek půdy?",
+   "Rozbor půdy z pole",
+   "Kolik vpichů a jak hluboko?",
+   "Chci pořádný rozbor celého pole, jak vzorek správně nasbírat?"
+  ],
+  "answer": "Projděte pole cik-cak, odeberte 15 až 20 vpichů na pracovní hloubku a smíchejte do jednoho vzorku. Rozdílné části vzorkujte zvlášť a divná místa vynechte. U bezorebu a trávy vezměte na pH i mělký vzorek. Opakujte každé 2 až 5 let, na písku nebo při velkých výnosech častěji."
+ },
+ "humus": {
+  "ask": [
+   "Jak zvýšit obsah humusu?",
+   "Půda je unavená a vybledlá",
+   "Zlepšovat půdu roky dopředu",
+   "Pole se slévá a vysychá rychleji než dřív, čím do něj vrátit život?"
+  ],
+  "answer": "Vracejte víc, než berete: nechávejte posklizňové zbytky, hnojte hnojem, sejte meziplodiny a do osevního postupu trávu nebo jetel a zpracovávejte míň. Humus drží vodu a drobty pohromadě. Počítejte s lety, ne s jednou sezónou."
+ },
+ "lack-nitrogen": {
+  "ask": [
+   "Jak vypadá nedostatek dusíku?",
+   "Porost je bledý a od spodu žloutne",
+   "Žloutnou spodní listy",
+   "Celé pole je světle zelené a staré listy odumírají, co to může být?"
+  ],
+  "answer": "Rostliny jsou bledé a malé a nejdřív žloutnou starší, spodní listy. Stejně může vypadat mokrá, studená nebo utužená půda, tak vyryjte a zkontrolujte kořeny a potvrďte to rozborem listů nebo půdy."
+ },
+ "lack-phosphorus": {
+  "ask": [
+   "Jak vypadá nedostatek fosforu?",
+   "Na kukuřici mám fialové listy",
+   "Tmavé načervenalé listy",
+   "Mladý porost nepřirůstá a staré listy jsou tmavě zelené s fialovým nádechem, co s tím?"
+  ],
+  "answer": "Rostliny zakrňují a starší listy jsou tmavě zelené s načervenalými nebo fialovými špičkami a okraji, později odumírají. Než utratíte peníze, potvrďte to rozborem půdy nebo listů, barvu listů mění i jiný stres."
+ },
+ "lack-potassium": {
+  "ask": [
+   "Jak vypadá nedostatek draslíku?",
+   "Okraje listů jsou jak spálené",
+   "Hnědé lemy na starých listech",
+   "Spodní listy po okraji žloutnou a pak usychají, co jim chybí?"
+  ],
+  "answer": "Obvykle okraje starších listů zežloutnou, pak zhnědnou a uschnou, a střed zůstane zelený. Podobně vypadá sucho, zasolení nebo poškození postřikem, tak to potvrďte rozborem půdy nebo listů."
+ },
+ "lack-sulphur": {
+  "ask": [
+   "Jak vypadá nedostatek síry?",
+   "Mladé listy žluté, staré zelené",
+   "Vršek rostliny bledne",
+   "Vypadá to jako hlad po dusíku, ale ukazuje se nejdřív na nejmladších listech, co to je?"
+  ],
+  "answer": "Blednou nebo žloutnou nejmladší, horní listy, kdežto nedostatek dusíku začíná na starých listech dole. Jistotu dá rozbor listů."
+ },
+ "lack-magnesium": {
+  "ask": [
+   "Jak vypadá nedostatek hořčíku?",
+   "Pruhy mezi zelenými žilkami na starých listech",
+   "Mramorované žluté listy",
+   "Žilky zůstávají zelené, ale list mezi nimi na spodku žloutne, proč?"
+  ],
+  "answer": "U starších listů žloutne pletivo mezi žilkami a žilky zůstávají zelené. Když se to zhoršuje, postupuje to nahoru. Ověřte to rozborem půdy nebo listů."
+ },
+ "rotation-why": {
+  "ask": [
+   "Proč střídat plodiny?",
+   "Můžu sít pšenici po pšenici?",
+   "Vadí stejná plodina každý rok?",
+   "Na jedné plodině vydělám nejvíc, proč bych na to pole dával příští rok něco jiného?"
+  ],
+  "answer": "Jiná plodina vezme hostitele mnoha chorobám, škůdcům a plevelům, a ty pak ubývají. Luskoviny zanechají dusík, různé kořeny půdu otevřou a výnosy se lépe drží. Vybírejte plodiny, co nemají stejné potíže."
+ },
+ "cover-crop-end": {
+  "ask": [
+   "Kdy zlikvidovat meziplodinu?",
+   "Meziplodina před kukuřicí už je vysoká",
+   "Jak dlouho před setím musí být mrtvá?",
+   "Nechal jsem růst žito na plevele, uškodí další plodině, když ho tam nechám déle?"
+  ],
+  "answer": "Asi dva týdny před kukuřicí, kde jsou teplá jara, a 6 až 8 týdnů před jarním setím, kde je chladno a vlhko: řiďte se tím, co je u vás zvykem. Později dá víc hmoty na zemi, ale bere vodu a dusík a může přenést škůdce. V suchém jaře ji ukončete dřív."
+ },
+ "erosion": {
+  "ask": [
+   "Jak zastavit erozi?",
+   "Déšť mi splavuje hlínu ze svahu",
+   "Vítr odnáší půdu",
+   "Po každém lijáku je na silnici bahno a v poli rýhy, co změnit?"
+  ],
+  "answer": "Držte půdu krytou porostem nebo zbytky, nejlépe většinu plochy. Zpracovávejte míň a jezděte napříč svahem, ne po spádu. Kde teče voda, nechte travní pásy, a proti odnosu větrem vysaďte větrolamy."
+ },
+ "wet-spot": {
+  "ask": [
+   "Proč mám na poli mokré místo?",
+   "V rohu pole stojí voda",
+   "Bažina, co nikdy nevyschne",
+   "Část pole zůstává rozmáčená dlouho po zbytku, jak zjistit, co je špatně?"
+  ],
+  "answer": "Nejdřív zkontrolujte výusť drenáže a příkop: často za to může ucpaná. Pak na tom místě kopejte: mokro nad suchem znamená utuženou vrstvu, šedé nebo rezavé skvrny dlouhé zamokření. Utužení napravte dřív, než přidáte drenáž."
+ },
+ "no-till-strip-till": {
+  "ask": [
+   "Bezorebné setí, nebo strip-till?",
+   "Mám přestat orat?",
+   "Vysvětli strip-till",
+   "Chci šetřit půdu i naftu, ale pole bez orby se na jaře ohřívá pomalu, je něco mezi?"
+  ],
+  "answer": "Bezorebné setí nechá nejvíc zbytků a nejlíp chrání půdu a vodu, ale na jaře se ohřívá pomalu. Strip-till vyčistí a nakypří jen řádek, takže se ohřeje dřív, i když ten pruh víc vysychá."
+ },
+ "bbch": {
+  "ask": [
+   "Co znamenají růstové fáze BBCH?",
+   "Co je fáze 31?",
+   "Kód BBCH na etiketě",
+   "Na postřiku je psáno aplikovat mezi fází 30 a 39, jak má porost vypadat?"
+  ],
+  "answer": "Je to číslo, jak daleko plodina je. První číslice: 0 klíčení, 1 listy, 2 odnožování, 3 sloupkování, 5 metání, 6 kvetení, 7 a 8 nalévání a zrání zrna, 9 odumírání. Takže 31 je první kolénko na stéble."
+ },
+ "soil-temp-cereals": {
+  "ask": [
+   "Jak teplá půda na pšenici a ječmen?",
+   "Můžu sít jarní ječmen do studené půdy?",
+   "Hrách a oves na předjaří",
+   "Chci jařiny zasít co nejdřív, jakou teplotu půdy potřebují na start?"
+  ],
+  "answer": "Pšenice, ječmen a hrách startují asi při 3 až 5 °C v hloubce setí, oves asi při 4 až 7 °C, ale pomalu. Měřte v té hloubce několik dní a koukněte na předpověď. Zralé seťové lůžko je stejně důležité jako teplo."
+ },
+ "soil-temp-maize-soy": {
+  "ask": [
+   "Jak teplá půda na kukuřici a sóju?",
+   "Není na kukuřici ještě brzy?",
+   "Kdy je země dost teplá na sóju?",
+   "Podle kalendáře se má sít, ale noci jsou studené, jak teplá má být půda na kukuřici?"
+  ],
+  "answer": "Počkejte, až půda v hloubce setí drží aspoň asi 10 °C u kukuřice a 10 až 15 °C u sóji a nehrozí studený déšť. Ve studenější půdě osivo leží, hnije a vzchází nevyrovnaně."
+ },
+ "soil-temp-root-sunflower": {
+  "ask": [
+   "Teplota půdy na řepu, slunečnici, brambory?",
+   "Kdy sázet brambory?",
+   "Je dost teplo na slunečnici?",
+   "Pěstuju řepu, slunečnici a brambory, jak teplá má být země, než každá půjde do půdy?"
+  ],
+  "answer": "Cukrovka začíná asi od 3 °C, ale pod 5 je pomalá a kolem 10 mnohem rychlejší. Brambory chtějí aspoň 7 až 8 °C, lépe 10. Slunečnice může začít při 6 až 7 °C, ale vyrovnaně vzejde až při 10 °C a teplejší."
+ },
+ "depth-cereals": {
+  "ask": [
+   "Jak hluboko sít obilí?",
+   "Hloubka setí pšenice",
+   "Seřídit secí stroj na zrno",
+   "Seřizuju botky na ozimou pšenici, v jaké hloubce má osivo skončit?"
+  ],
+  "answer": "Obvykle asi 2,5 až 5 cm do vlhké půdy, mělčeji u krátkostébelných odrůd a na těžké půdě se škraloupem. Za secím strojem na několika místech vyhrabejte a změřte, nastavení a skutečná hloubka se často liší."
+ },
+ "depth-maize-soy": {
+  "ask": [
+   "Jak hluboko kukuřici, sóju, slunečnici?",
+   "Hloubka setí kukuřice",
+   "Nastavit hloubku přesného secího stroje",
+   "Přestavuju přesný secí stroj z kukuřice na sóju a slunečnici, jaká hloubka u které?"
+  ],
+  "answer": "Kukuřice asi 4 až 6 cm, na lehké suché půdě hlouběji. Sója asi 3 až 5 cm. Slunečnice asi 3 až 5 cm. Osivo dejte do vlhka, ale ve studené půdě ho nezahrabávejte hluboko a zkontrolujte vyhrabáním."
+ },
+ "depth-small-seed": {
+  "ask": [
+   "Jak hluboko řepku a cukrovku?",
+   "Hloubka setí řepy",
+   "Drobné semeno, jak mělko?",
+   "Řepka mi loni vzešla mezerovitě, byla moc hluboko a jaká hloubka má být?"
+  ],
+  "answer": "Drobné osivo sejte mělce a rovnoměrně: řepku asi 1,5 až 2,5 cm, cukrovku asi 2 až 3 cm, do vlhké půdy. Záleží na pevném jemném seťovém lůžku. V suchém lůžku možná bude potřeba trochu hlouběji."
+ },
+ "rice-direct": {
+  "ask": [
+   "Jak hluboko sít rýži přímo?",
+   "Hloubka setí rýže za sucha",
+   "Rýže bez přesazování",
+   "Chci rýži zasít za sucha do pole a pak zaplavit, jak mělce musí být osivo?"
+  ],
+  "answer": "Velmi mělce: na povrch, nebo secím strojem asi 1 až 2 cm. Hlubší osivo vzchází špatně, pod vodou ještě hůř. Některé odrůdy snesou hlubší setí, tak se zeptejte na tu svoji."
+ },
+ "tgw-measure": {
+  "ask": [
+   "Jak zjistit hmotnost tisíce semen?",
+   "Zvážit osivo",
+   "HTS téhle partie",
+   "Mám vlastní osivo a potřebuju jeho HTS na nastavení výsevku, jak ji získat?"
+  ],
+  "answer": "Na jemné váze zvažte 1000 semen v gramech, nebo 200 a vynásobte 5. Berte hmotnost vlastní partie, mění se podle odrůdy a roku a s ní i potřebná kila na hektar."
+ },
+ "field-emergence": {
+  "ask": [
+   "Kolik semen opravdu vzejde?",
+   "Polní vzcházivost v procentech",
+   "Po setí je porost řídký",
+   "Když počítám výsevek, jaký podíl semen mám čekat, že udělá rostliny?"
+  ],
+  "answer": "Nikdy všechna. V dobrém seťovém lůžku to může být přes 90 procent, na hlíně nebo jílu často jen asi 65, a pozdní podzimní setí to ještě snižuje. Spočítejte rostliny na pár metrech řádku a příště použijte vlastní číslo."
+ },
+ "frost-check": {
+  "ask": [
+   "Zabil mi mráz porost?",
+   "Namrzlá kukuřice",
+   "Po studené noci zčernaly listy",
+   "V noci mrzlo a mladý porost je zvadlý a hnědý, musím sít znovu?"
+  ],
+  "answer": "Než se rozhodnete, počkejte 3 až 5 dní. Pak pár rostlin rozřízněte: pevný bílý až nažloutlý vzrostný vrchol obroste, hnědý vodnatý je mrtvý. Mladé obilí a kukuřice často přežijí, protože vrchol je ještě pod zemí."
+ },
+ "water-critical": {
+  "ask": [
+   "Kdy plodina potřebuje vodu nejvíc?",
+   "Když můžu zavlažit jen jednou",
+   "Kdy sucho vezme nejvíc výnosu?",
+   "Letos je málo vody, ve které fázi ji musím kukuřici a pšenici zajistit?"
+  ],
+  "answer": "Kolem kvetení. U kukuřice je to vymetání lat, objevení blizen a začátek nalévání zrna; u pšenice kvetení. Výnos ztracený suchem v téhle době už pozdější voda nevrátí."
+ },
+ "drought-signs": {
+  "ask": [
+   "Trpí moje kukuřice suchem?",
+   "Kukuřici se stáčejí listy",
+   "Listy zkroucené jak cibulové",
+   "Kukuřice přes den svinuje listy, jak posoudit, jestli je to vážné?"
+  ],
+  "answer": "Sledujte, kdy se listy svinují. Když jen kolem poledne a do večera se zase otevřou, je to mírné. Když jsou svinuté od rána až do večera, je to vážné, nejvíc kolem kvetení."
+ },
+ "lodging": {
+  "ask": [
+   "Jak zabránit polehnutí obilí?",
+   "Lehla mi pšenice",
+   "Ať ječmen vydrží stát",
+   "Každý rok mi husté části pole popadají, co dělat příští sezónu jinak?"
+  ],
+  "answer": "Vyberte odrůdu s pevným stéblem, nesejte moc hustě ani moc brzy a netlačte na brzký nebo vysoký dusík, hlavně na bohaté půdě. Rostliny oslabují i choroby stébla a kořenů. Když už leží, je pozdě."
+ },
+ "ripe-cereal": {
+  "ask": [
+   "Je pšenice zralá na kombajn?",
+   "Zkouška nehtem",
+   "Můžu začít sklízet ječmen?",
+   "Klasy vypadají zlatě, ale než zavolám kombajn, jak poznám, že je zrno dost tvrdé?"
+  ],
+  "answer": "Vymněte pár zrn: zralá jsou tvrdá a nehet v nich sotva udělá důlek. Pak vzorky z několika míst změřte vlhkoměrem. Mlátí se často při 13 až 20 procentech; zrno nad asi 14 se musí brzy dosušit."
+ },
+ "ripe-maize-grain": {
+  "ask": [
+   "Kdy je zrnová kukuřice zralá?",
+   "Černá vrstva u zrna",
+   "Dokončila už kukuřice nalévání?",
+   "Chci vědět, jestli se zrna už přestala plnit, co hledat na palici?"
+  ],
+  "answer": "Ulomte palici a seškrábněte špičku zrna: černá vrstva znamená, že nalévání skončilo. Zrno je pak ještě vlhké, často kolem 30 až 35 procent, a schne už jen počasím. Stres může vrstvu vytvořit dřív."
+ },
+ "ripe-sunflower": {
+  "ask": [
+   "Kdy je slunečnice zralá?",
+   "Termín sklizně slunečnice",
+   "Úbory se otáčejí, můžu mlátit?",
+   "Úbory visí a zezadu jsou žluté, stačí to na výmlat?"
+  ],
+  "answer": "Zralá je, když je rub úboru žlutý a listeny hnědnou, ale semeno je ještě vlhké. Nechte ji doschnout a mlaťte asi při 10 až 15 procentech. Dosušte pod 10, na dlouhé skladování na 8."
+ },
+ "harvest-soybean": {
+  "ask": [
+   "Při jaké vlhkosti sklízet sóju?",
+   "Sója na kombajn",
+   "Boby jsou moc suché a pukají",
+   "Listy opadaly a lusky jsou hnědé, na jakou vlhkost v zásobníku mířit?"
+  ],
+  "answer": "Miřte na asi 13 procent; začít můžete kolem 14. Mnohem sušší boby se na liště půlí a vypadávají a přicházíte o váhu, kterou jste mohl prodat."
+ },
+ "store-cereal-moisture": {
+  "ask": [
+   "Jak suché musí být zrno na sklad?",
+   "Bezpečná vlhkost pšenice",
+   "Mám zrno na 16 procentech, může ležet?",
+   "Chci pšenici skladovat doma do příštího léta, jak suchá musí být?"
+  ],
+  "answer": "U pšenice, ječmene a kukuřice na zimu asi 14 procent nebo méně, na uskladnění do léta, na rok i déle nebo v horkém podnebí asi 12 až 13. Vlhčí zrno se musí dosušit nebo brzy spotřebovat. A taky ho zchlaďte."
+ },
+ "store-oilseed-moisture": {
+  "ask": [
+   "Jak suchá musí být řepka na sklad?",
+   "Vlhkost slunečnice na uskladnění",
+   "Olejniny se v silu zahřívají",
+   "Mám na zimu uložit řepku, slunečnici a sóju, jakou vlhkost potřebují?"
+  ],
+  "answer": "Olejniny musí být sušší než obilí. Na dlouhé skladování: řepka a slunečnice asi 8 procent, sója asi 11 až 12. Rychle je zchlaďte, olejnatá semena se můžou zahřát a zkazit."
+ },
+ "grain-cool-check": {
+  "ask": [
+   "Jak udržet uskladněné zrno v pořádku?",
+   "Zrno se v silu zahřívá",
+   "Horké místo v silu",
+   "Zrno šlo do sila teplé a teď cítím zatuchlinu, jak se o něj starat?"
+  ],
+  "answer": "Co nejdřív ho zchlaďte provzdušňováním chladným vzduchem: cíl je pod 15 °C, v horkých létech aspoň 18 až 23 °C. Teplotu a pach kontrolujte často, zpočátku každý týden. Stoupající teplota je varování: to zrno hned přepusťte, dosušte nebo zchlaďte."
+ },
+ "grain-insects": {
+  "ask": [
+   "Jak udržet v zrnu brouky pryč?",
+   "Pilous ve skladu",
+   "Vyčistit silo před žněmi",
+   "Našel jsem v loňském zrnu malé hnědé broučky, co udělat, než půjde dovnitř nová sklizeň?"
+  ],
+  "answer": "Před žněmi vyčistěte sila, dopravníky, vlečky i kombajn a odstraňte rozsypané zrno a staré krmivo. Skladujte suché a pod 15 °C, tam se hmyz přestává množit. Dokud je teplo, kontrolujte lapači každých 10 až 14 dní."
+ },
+ "silage-maize": {
+  "ask": [
+   "Kdy řezat silážní kukuřici?",
+   "Sušina silážní kukuřice",
+   "Mléčná linie v polovině zrna",
+   "Objednávám službu na kukuřičnou siláž, jakou sušinu mají mít rostliny v ten den?"
+  ],
+  "answer": "Miřte na asi 30 až 35 procent sušiny celé rostliny. Mléčná linie v půlce zrna říká, že je čas zkontrolovat, ale pro jistotu vzorek řezanky usušte. Vlhčí špatně kvasí; sušší se špatně udusá a může plesnivět."
+ },
+ "hay-bale-moisture": {
+  "ask": [
+   "Jak suché musí být seno na lisování?",
+   "Vlhkost při lisování",
+   "Můžu to už balit?",
+   "Zítra má pršet a seno není úplně suché, při jaké nejvyšší vlhkosti můžu lisovat?"
+  ],
+  "answer": "Bez konzervantu: asi 18 až 20 procent u malých balíků, 15 až 18 u kulatých, 12 až 17 u velkých hranatých, čím větší a hutnější, tím sušší. Vlhčí seno plesniví a může chytit. Zkontrolujte nejtlustší a nejstinnější místa řádku."
+ },
+ "hay-heating": {
+  "ask": [
+   "Může mi chytit stoh sena?",
+   "Balíky se zahřívají",
+   "Ze seníku je cítit kouř",
+   "Naskládal jsem trochu vlhké balíky a teď jsou teplé, při jaké teplotě volat pomoc?"
+  ],
+  "answer": "Když se kouří nebo naměříte 80 °C, hned volejte hasiče a stoh nerozebírejte. Od 65 °C kontrolujte dvakrát denně, při 70 každých pár hodin. Nad 50 °C dál hlídejte; požár může vzniknout i týdny po naskladnění."
+ },
+ "hay-raking": {
+  "ask": [
+   "Kdy seno obracet a shrnovat?",
+   "Z vojtěšky opadávají listy",
+   "Aby seno rychleji schlo",
+   "Při shrnování mi vojtěškové seno ztratí všechny listy, kdy a jak s ním zacházet?"
+  ],
+  "answer": "Po posečení ho rozhoďte doširoka, ať rychle schne. Jeteloviny shrňte, než budou sušší než asi 35 až 40 procent, jinak se listy otlučou. Obracejte hlavně trávu a brzy; jeteloviny co nejmíň."
+ },
+ "potato-skin-set": {
+  "ask": [
+   "Kdy kopat brambory na uskladnění?",
+   "Bramborám se loupe slupka",
+   "Jsou brambory vyzrálé?",
+   "Nať je mrtvá, jak poznám, že brambory vydrží a nebudou otlučené a hnít?"
+  ],
+  "answer": "Silně přejeďte hlízu palcem: slupka nesmí sjíždět. Po zničení natě to často trvá 2 až 3 týdny, někdy méně, u porostu zničeného ještě zeleného déle. Sklízejte za sucha, zacházejte s nimi jemně a před uskladněním je rychle osušte."
+ },
+ "diagnose-problem": {
+  "ask": [
+   "Co mi ničí porost?",
+   "Divné skvrny na poli",
+   "Choroba, škůdce, nebo něco jiného?",
+   "V části pole je něco špatně a nepoznám, jestli brouk, houba nebo můj postřik, kde začít?"
+  ],
+  "answer": "Koukněte na tvar. Rovné pruhy nebo šířky záběru ukazují na stroje nebo chemii. Rozrůstající se ohniska na chorobu nebo škůdce; zkontrolujte listy, stonek a kořeny, hledejte hmyz a trus. Když si nejste jistý, pošlete vzorek do laboratoře."
+ },
+ "threshold": {
+  "ask": [
+   "Vyplatí se na škůdce stříkat?",
+   "Pár mšic, mám zasáhnout?",
+   "Práh škodlivosti",
+   "Vidím na porostu nějaký hmyz, jak rozhodnout, jestli nadělá víc škody než stojí postřik?"
+  ],
+  "answer": "Jeden škůdce není důvod stříkat. Spočítejte je na několika místech a porovnejte s prahem poradenské služby pro danou plodinu a fázi: ošetřete, jen když čekaná ztráta převýší náklady. Sledujte i užitečný hmyz."
+ },
+ "bees": {
+  "ask": [
+   "Kdy stříkat, aby to neublížilo včelám?",
+   "Včely v kvetoucí řepce",
+   "Chránit opylovače",
+   "Musím ošetřit řepku, ale je v plném květu a soused má úly, co mám dělat?"
+  ],
+  "answer": "Nestříkejte nic, co včely navštěvují, ani plodinu, ani kvetoucí plevele. Když ošetřit musíte, řiďte se včelím upozorněním na etiketě, jděte pozdě večer, až jsou doma, zabraňte úletu a řekněte to včelaři."
+ },
+ "resistance": {
+  "ask": [
+   "Proč plevel přežil postřik?",
+   "Rezistence vůči herbicidům",
+   "Zase stejný ostrov trávovitého plevele",
+   "Psárka stojí rok co rok zelená mezi mrtvými rostlinami, je rezistentní a co teď?"
+  ],
+  "answer": "Zelené rostliny hned vedle mrtvých téhož druhu jsou varování. Nenechte je vysemenit a nechte je otestovat. Změňte mechanismus účinku, ne jen značku, a přidejte střídání plodin a mechanické hubení."
+ },
+ "spray-wind": {
+  "ask": [
+   "Jaký vítr je na postřik ještě dobrý?",
+   "Nefouká moc na stříkání?",
+   "Úplné bezvětří, můžu stříkat?",
+   "Ráno trochu fouká, je to pro výjezd s postřikovačem dobře, nebo špatně?"
+  ],
+  "answer": "Lehký stálý vánek asi 3 až 15 km/h, který fouká pryč od všeho citlivého. Nestříkejte za úplného bezvětří, v nárazech ani při měnícím se směru. Etiketa a místní předpisy můžou být přísnější."
+ },
+ "inversion": {
+  "ask": [
+   "Co je teplotní inverze?",
+   "Tichý večer a mlha v dolinách",
+   "Kouř se drží při zemi, můžu stříkat?",
+   "Je jasný klidný večer a prach od traktoru visí ve vzduchu, je bezpečné stříkat?"
+  ],
+  "answer": "Tehdy nestříkejte. Studený vzduch se drží u země, jemné kapky visí a letí daleko. Poznáte to: jasné klidné večery nebo brzká rána, kouř nebo prach visí naplocho, mlha v nízkých místech. Počkejte, až slunce a vánek vzduch promíchají."
+ },
+ "delta-t": {
+  "ask": [
+   "Co je Delta T u postřiku?",
+   "Není na postřik moc horko a sucho?",
+   "Kapky uschnou dřív, než dopadnou",
+   "Meteostanice ukazuje Delta T, v jakém rozmezí stříkat?"
+  ],
+  "answer": "Delta T je teplota suchého teploměru minus teplota mokrého. Asi 2 až 8 je dobré. Nad 10 kapky rychle schnou, tak opatrně nebo přestaňte. Pod 2 zůstávají mokré a můžou ulétávat, hlavně při inverzi."
+ },
+ "rain-after-spray": {
+  "ask": [
+   "Jak dlouho před deštěm můžu stříkat?",
+   "Jde déšť, má to cenu?",
+   "Sprchlo hned po postřiku",
+   "Stříkal jsem před hodinou a teď leje, bylo to na nic a musím znovu?"
+  ],
+  "answer": "Záleží na přípravku: od necelé hodiny po mnoho hodin, tak si přečtěte na etiketě odolnost vůči dešti. Déšť brzy po postřiku ho hodně smyje. Nestříkejte znovu, než zkontrolujete limity na etiketě."
+ },
+ "radiation-frost": {
+  "ask": [
+   "Bude dnes v noci mrazík?",
+   "Jasno a bezvětří, přijde mráz?",
+   "Proč zmrzla jen dolina?",
+   "Po chladném dni je večer jasný a klidný, mám ráno čekat škody?"
+  ],
+  "answer": "Jasná klidná noc se suchým vzduchem může přinést mráz i po mírném dni, nejdřív v dolinách. Mraky nebo vítr ho zadrží. Nízký rosný bod večer je varování. Studený vítr, který se přižene, nese druhý druh mrazu, proti kterému se bojuje hůř."
+ },
+ "storm-clouds": {
+  "ask": [
+   "Znamenají tyhle mraky kroupy?",
+   "Staví se vysoký mrak",
+   "Číst oblohu před bouřkou",
+   "Nad kopci roste obrovský mrak jak květák s plochým vrškem, co mám čekat?"
+  ],
+  "answer": "Rychle rostoucí vysoký mrak a pak plochá kovadlina znamená bouřku; vyvalující se vrcholky nad kovadlinou ukazují na kroupy. Schovejte se dřív, než dorazí, a sledujte radar a výstrahy."
+ },
+ "rain-clouds": {
+  "ask": [
+   "Dá se z mraků poznat déšť?",
+   "Kolo kolem slunce",
+   "Tenký závoj přes oblohu",
+   "Obloha zbělela jak mléko a kolem slunce je kruh, kolik mám času se senem?"
+  ],
+  "answer": "Vysoké tenké mraky, které houstnou v mléčný závoj, často s halem, můžou znamenat, že jde déšť, pak ho přinesou nižší šedé vrstvy. Je to jen náznak, tak zkontrolujte předpověď a radar."
+ },
+ "wind-chill": {
+  "ask": [
+   "Jak nebezpečný je studený vítr?",
+   "Práce venku v mrazu a větru",
+   "Riziko omrzlin",
+   "Je minus patnáct se silným větrem a musím venku opravit krmítko, jak dlouho tam vydržím?"
+  ],
+  "answer": "Zakryjte všechnu kůži. Ve větru tělo ztrácí teplo mnohem rychleji: od pocitové teploty kolem -28 může holá kůže omrznout za 10 až 30 minut, při nižší za pár minut. Kontrolujte obličej a ruce: znecitlivělá nebo bílá kůže znamená do tepla."
+ },
+ "dew": {
+  "ask": [
+   "Proč bývá ráno silná rosa?",
+   "Ráno mokrý porost",
+   "Kdy se rosa zvedne?",
+   "Chci začít mlátit brzy, ale všechno je mokré, kdy se rosa tvoří a kdy ji čekat?"
+  ],
+  "answer": "Rosa padá za jasných klidných nocí, když se země rychle ochlazuje, a po vydatném dešti víc. Zmizí, až to slunce a trocha větru osuší. Než začnete, změřte vlhkost vzorku, neřiďte se hodinami."
+ },
+ "plough-front-furrow": {
+  "ask": [
+   "První brázda je moc úzká nebo široká",
+   "Přední brázda nesedí s ostatními",
+   "Seřídit záběr prvního tělesa",
+   "Jak docílit, aby pluh bral v první brázdě stejně jako v ostatních?"
+  ],
+  "answer": "Změřte první brázdu a porovnejte ji s ostatními. Nejdřív ověřte, že pluh jde za traktorem rovně. Pak ji srovnejte seřízením šířky první brázdy. Když to nestačí, zkontrolujte rozchod kol traktoru."
+ },
+ "plough-pulls-side": {
+  "ask": [
+   "Pluh táhne na jednu stranu",
+   "S pluhem mě to snáší do boku",
+   "Pluh nejde za traktorem rovně",
+   "Plazy se na jedné straně hodně ojíždějí a pluh jde šikmo"
+  ],
+  "answer": "U otočného pluhu nejdřív zkontrolujte: stejný tlak v obou zadních pneumatikách, stejná délka obou táhel, přední rozchod asi o 5 až 10 cm širší než zadní. Pak ověřte, že slupice stojí k zemi pod úhlem 90°."
+ },
+ "plough-depth-level": {
+  "ask": [
+   "Jak nastavit hloubku orby?",
+   "Pluh jde vzadu hlouběji než vpředu",
+   "Jak srovnat rám pluhu?",
+   "Hloubku na opěrném kole, nebo hydraulikou?"
+  ],
+  "answer": "Pracovní hloubku nejdřív nastavte na opěrném kole pluhu. Pak seřiďte závěs traktoru, aby rám pluhu byl rovnoběžně se zemí a všechna tělesa braly stejně hluboko. Hloubku zadní brázdy zkontrolujte v obou směrech jízdy."
+ },
+ "plough-two-ways-differ": {
+  "ask": [
+   "Otočný pluh ore v každém směru jinak",
+   "Tam dobré brázdy, zpátky špatné",
+   "Skladové brázdy nesedí",
+   "Proč není práce stejná na obě strany pluhu?"
+  ],
+  "answer": "Zkontrolujte, že obě zadní pneumatiky mají stejný tlak a obě táhla stejnou délku: i malý rozdíl je vidět. Pak na každé straně nastavte slupice k zemi pod 90° a doladíte to dorazy otáčení."
+ },
+ "plough-trash-burial": {
+  "ask": [
+   "Pluh nezaklopí slámu a strniště",
+   "Zbytky zůstávají navrchu",
+   "Jak nastavit předradličku a krojidlo?",
+   "Jak rychle můžu orat, aby se zbytky zaklopily?"
+  ],
+  "answer": "Zpomalte: moc velká rychlost brání zaklápění a opotřebovává železo. Kotoučové krojidlo nastavte kolmo, o 1 až 2 cm šířeji než brázda, a předradličku těsně za kotouč a mělce, asi 2 až 5 cm."
+ },
+ "disc-ridge-middle": {
+  "ask": [
+   "Diskový podmítač nechává uprostřed hrůbek",
+   "Za diskami zůstává brázda",
+   "Jak nastavit úhel disků?",
+   "Disky jdou na jedné straně hlouběji"
+  ],
+  "answer": "Obvykle zadní řady házejí moc hlíny dovnitř. Srovnejte nářadí do roviny a pak dejte zadním menší úhel, nebo předním větší. Zadní nesmí brát hlouběji než přední. Hrůbek nechávají i zadní řady nastavené moc blízko u sebe."
+ },
+ "seedbed-smear": {
+  "ask": [
+   "Seťové lůžko se maže a dělá škraloup",
+   "Můžu vláčet rotačkami za vlhka?",
+   "Jak vypadá dobré seťové lůžko?",
+   "Hroudy nebo rozmazané lůžko, co se pokazilo?"
+  ],
+  "answer": "Nezpracovávejte mokrou půdu: maže se a utužuje. Nepracujte hlouběji než na hloubku setí a udělejte co nejmíň přejezdů. Cílem je pevná půda pod drobnými hrudkami, ale ne prach, ten po dešti udělá škraloup."
+ },
+ "drill-calibrate": {
+  "ask": [
+   "Jak udělat výsevní zkoušku?",
+   "Ověřit, že secí stroj sype správnou dávku",
+   "Secí stroj seje moc nebo málo",
+   "Jak udělat zkoušku s otáčkami kola?"
+  ],
+  "answer": "Spočítejte otáčky hnacího kola na odměřené vzdálenosti. Kolo zvedněte, tolikrát s ním otočte a osivo zachyťte. Zvažte ho a spočítejte kg na hektar. Seřizujte a opakujte, dokud to nesedí: do asi 5 procent je dobré, přes 10 ne."
+ },
+ "drill-one-row-off": {
+  "ask": [
+   "Jeden řádek seje víc než ostatní",
+   "Nerovnoměrný výsev mezi řádky",
+   "Jedna botka dává míň osiva",
+   "O kolik se smějí řádky lišit?"
+  ],
+  "answer": "Zachyťte osivo z každé botky zvlášť a zvažte. Když se některá zřetelně liší od průměru, asi o 10 % a víc, zkontrolujte její výsevní ústrojí, jestli není opotřebené nebo poškozené. Hledejte i zalomenou nebo ucpanou hadici."
+ },
+ "drill-speed": {
+  "ask": [
+   "Jak rychle můžu sít?",
+   "Vadí rychlá jízda hloubce setí?",
+   "Zpomalit se secím strojem?",
+   "Jakou pojezdovou rychlost na obilí?"
+  ],
+  "answer": "Jedna správná rychlost není. Jeďte jen tak rychle, aby secí stroj držel stejnou hloubku. Moc rychle hází hlínu z řádku na řádek, hloubka je nestejná a rýha se špatně zavírá. Vyhrabejte a zkontrolujte to při pracovní rychlosti."
+ },
+ "tramline-widths": {
+  "ask": [
+   "Jak sladit záběr secího stroje s postřikovačem?",
+   "Jaký rytmus kolejových řádků použít?",
+   "Ramena 24 m a secí stroj 4 m",
+   "Kolejové řádky nesedí k postřikovači"
+  ],
+  "answer": "Vydělte záběr postřikovače záběrem secího stroje. Liché celé číslo dá jednoduché souměrné kolejové řádky. Sudé chce první jízdu na půl záběru nebo jednostranné řádky. Čísla jako 2,5 jdou jen, když ten vzor secí stroj umí."
+ },
+ "planter-skips-doubles": {
+  "ask": [
+   "Sazeč dělá vynechávky a dvojáky",
+   "V řádku kukuřice jsou mezery a dvojčata",
+   "Jak vyléčit vynechávky u pneumatického sazeče?",
+   "Porost kukuřice má díry, co zkontrolovat?"
+  ],
+  "answer": "Vynechávky stojí víc výnosu než dvojáky. U podtlakového sazeče při vynechávkách podtlak zvyšte, při dvojácích snižte. Když to nepomůže, hledejte opotřebené semenovody, sjetý nebo zkroucený výsevní kotouč a nečistoty v ústrojí."
+ },
+ "planter-speed": {
+  "ask": [
+   "Jak rychle sázet kukuřici?",
+   "Rychlost a rozestup semen",
+   "Sázení na hrbolatém poli",
+   "Můžu sít přesným strojem 12 km/h?"
+  ],
+  "answer": "S běžným sazečem na kukuřici jeďte asi 6 až 8 km/h; rychleji je rozestup nerovnoměrný. Stroje stavěné na vysokou rychlost udrží rozestup až asi do 16 km/h, ale chtějí víc přítlaku. Na hrbolech pomaleji."
+ },
+ "planter-slot-open": {
+  "ask": [
+   "Za sazečem se nezavírá výsevní rýha",
+   "Utužené stěny rýhy za mokra",
+   "Jaká zamačkávací kola do mokra?",
+   "Kořeny rostou do strany podél rýhy"
+  ],
+  "answer": "V mokru je nejlepší počkat. Nesejte moc mělko. Uberte přítlak na výsevní jednotce i na zamačkávacích kolech, moc ho utlačí stěny rýhy. Ozubené zamačkávací kolo je pomůže rozrušit a zavřít."
+ },
+ "spreader-tray-test": {
+  "ask": [
+   "Jak udělat zkoušku rozmetadla s miskami?",
+   "Ověřit, že hnojivo lítá rovnoměrně",
+   "Pruhy v porostu od rozmetadla",
+   "Jak poznám, že mám obraz rozhozu správně?"
+  ],
+  "answer": "Po celé šířce záběru rozložte misky ve stejných vzdálenostech. Projeďte přes ně třemi jízdami, po krajní levé, střední a krajní pravé koleji, ať zachytíte celý obraz. Množství porovnejte v odměrných válcích."
+ },
+ "spreader-cv": {
+  "ask": [
+   "Co znamená CV u zkoušky rozmetadla?",
+   "Variační koeficient hnojení",
+   "Je CV 12 % v pořádku?",
+   "Jak rovnoměrné musí být rozmetání?"
+  ],
+  "answer": "CV říká, jak nerovnoměrný rozhoz je: čím nižší, tím lepší. Asi 10 % a míň je dobré. Nad 15 % rozmetadlo seřiďte. Pruhy bývají vidět až nad asi 20 %, tak zkoušejte s miskami, neposuzujte to okem."
+ },
+ "spreader-level-height": {
+  "ask": [
+   "Rozmetadlo hází víc na jednu stranu",
+   "Musí být rozmetadlo ve vodováze?",
+   "V jaké výšce nad porostem má být?",
+   "Křivý obraz hnojení, co zkontrolovat nejdřív?"
+  ],
+  "answer": "Zkontrolujte, že rozmetadlo je při pohledu zezadu rovně, jinak hází nerovnoměrně. Výšku nad porostem nastavte podle návodu. Pak zkontrolujte kotouče, lopatky a místo dopadu na kotouč pro vaše hnojivo a záběr a vyzkoušejte s miskami."
+ },
+ "spreader-urea-width": {
+  "ask": [
+   "Můžu rozmetat močovinu stejně široko?",
+   "Proč se močovina na široko rozhazuje nerovně?",
+   "Jiné nastavení rozmetadla na močovinu",
+   "Proč je močovina horší než ledek?"
+  ],
+  "answer": "Obvykle ne. Močovina je lehčí, asi 0,7 až 0,8 kg na litr proti zhruba 1,0 u ledku s vápencem, takže doletí méně daleko a může chtít užší záběr a jiné nastavení. Směsi lehkých a těžkých granulí se můžou rozdělit."
+ },
+ "fertiliser-granule-quality": {
+  "ask": [
+   "Jak zkontrolovat kvalitu hnojiva?",
+   "K čemu je sítová krabička na hnojivo?",
+   "Rozdrcené granule v rozmetadle",
+   "Mám kontrolovat každou dodávku hnojiva?"
+  ],
+  "answer": "Použijte sítovou krabičku: dobré hnojivo má asi 80 % granulí mezi 2 a 4 mm. Větší letí dál. Měkké se na lopatkách rozbijí. Zkontrolujte každou dodávku, fyzikální kvalita se liší a určuje správné nastavení rozmetadla."
+ },
+ "spreader-headland-edge": {
+  "ask": [
+   "Jak hnojit až ke kraji pole?",
+   "Na souvrati je hnojiva málo nebo moc",
+   "Nastavení hraničního rozmetání",
+   "Kdy na souvrati rozmetadlo zapnout?"
+  ],
+  "answer": "Použijte hraniční nebo souvraťové nastavení pro vaše hnojivo. U hranic a vody dávku ke kraji snižte. Zapínejte a vypínejte ve správné vzdálenosti od souvratě: řiďte se GPS nebo značkami, ne okem."
+ },
+ "spreader-bout-marking": {
+  "ask": [
+   "Jak držet přesný záběr rozmetadla?",
+   "Potřebuju navádění na široké hnojení?",
+   "Pruhy, protože jízdy nejsou správně daleko",
+   "Stačí na rozmetání světelná lišta?"
+  ],
+  "answer": "Při záběru 12 m a širším si ho vyznačte kolejovými řádky, dočasnými značkami nebo GPS naváděním, obraz rozhozu funguje jen při správné rozteči. Přesnější navádění nebo autopilot to zlepší a pracovní záběr musí odpovídat zkoušce s miskami."
+ },
+ "spray-nozzle-wear": {
+  "ask": [
+   "Kdy vyměnit trysky postřikovače?",
+   "Jak poznat opotřebené trysky?",
+   "Zachytit výtok z každé trysky",
+   "O kolik se smí tryska lišit, než ji vyměním?"
+  ],
+  "answer": "Každou trysku zachytávejte jednu minutu při pracovním tlaku. Vyměňte každou, která se liší o víc než 10 % od jmenovitého průtoku nebo o víc než 5 % od průměru ramen. Zkontrolujte všechny: celková dávka může sedět i se špatnými."
+ },
+ "sprayer-calibrate-when": {
+  "ask": [
+   "Kdy a kde kalibrovat postřikovač?",
+   "Můžu kalibrovat na dvoře?",
+   "Po výměně trysek kalibrovat znovu",
+   "Proč je kalibrace na betonu špatně?"
+  ],
+  "answer": "Kalibrujte na začátku každé sezóny a po výměně trysek, tlaku, čerpadla, traktoru nebo pneumatik. Rychlost měřte na poli s nádrží napůl plnou, ne na tvrdé cestě, tam vyjde výsledek špatně."
+ },
+ "spray-pressure-droplets": {
+  "ask": [
+   "Jakým tlakem stříkat?",
+   "Dá vyšší tlak lepší pokrytí?",
+   "Jemné, nebo hrubé kapky?",
+   "Chci víc litrů, můžu zvednout tlak?"
+  ],
+  "answer": "Řiďte se tabulkou trysek. Spodní část jejich rozsahu dává hrubé kapky a menší úlet: u obyčejných štěrbinových často 2 až 3 bary, ale mnoho injektorových chce 3 bary i víc. Na víc litrů vezměte větší trysky."
+ },
+ "spray-boom-height": {
+  "ask": [
+   "Jak vysoko mají být ramena postřikovače?",
+   "Výška ramen a úlet",
+   "Pruhovaný postřik, nejsou ramena nízko?",
+   "Ramena na hrbolech skáčou, co pomůže?"
+  ],
+  "answer": "Držte ramena co nejníž, dokud je obraz rovnoměrný: trysky se mají na vrcholu porostu dvakrát překrývat. U trysek 110° při rozteči 50 cm je to zhruba 40 až 50 cm. S výškou roste vítr. U širokých ramen použijte hlídání výšky nebo jeďte pomaleji, ať neskáčou."
+ },
+ "spray-speed": {
+  "ask": [
+   "Jak rychle můžu jet s postřikovačem?",
+   "Sníží pomalejší jízda úlet?",
+   "Ramena se při rychlé jízdě houpou",
+   "Na kraji pole zpomalit?"
+  ],
+  "answer": "Nižší rychlost a tlak snižují úlet, dokud dávka, množství vody a kvalita postřiku zůstanou podle etikety. Rychlá jízda rozhoupe ramena; použijte hlídání výšky nebo zpomalte. Když změníte rychlost stříkání, kalibrujte znovu."
+ },
+ "sprayer-fill-order": {
+  "ask": [
+   "V jakém pořadí plnit nádrž postřikovače?",
+   "Pořadí míchání v nádrži",
+   "Nejdřív voda?",
+   "Míchám dva přípravky, který první?"
+  ],
+  "answer": "Nejdřív si přečtěte etiketu: její pořadí platí. Jinak napusťte nádrž asi do půlky čistou vodou, zapněte míchání, přidejte prášky a granule, pak kapaliny a smáčedla naposled. Nikdy nelijte koncentrát do prázdné nádrže. Zkouška ve sklenici ukáže, jestli se směs snese."
+ },
+ "sprayer-cleanout": {
+  "ask": [
+   "Jak vyčistit postřikovač po práci?",
+   "Třikrát vypláchnout nádrž",
+   "Kam vystříkat oplachovou vodu?",
+   "Vyčistit trysky a filtry"
+  ],
+  "answer": "Vypláchněte aspoň třikrát, pokaždé asi 10 % objemu nádrže, a oplachovou vodu vystříkejte na ošetřený porost, kde to etiketa dovolí. Vyndejte a vyčistěte trysky, sítka, filtry a koncovky ramen. Oplachovou vodu držte dál od studní a potoků."
+ },
+ "slurry-tanker-speed": {
+  "ask": [
+   "Jak nakalibrovat cisternu na kejdu?",
+   "Jakou rychlostí jet pro moji dávku kejdy?",
+   "Změřit, za jak dlouho se cisterna vyprázdní",
+   "Kolik kejdy na hektar vlastně dávám?"
+  ],
+  "answer": "Změřte, za jak dlouho se vyprázdní celá cisterna. Kubíky v cisterně krát 600, děleno šířkou v metrech, kubíky na hektar a minutami, dá km/h. Takže 10 m³ za 2 minuty, šířka 10 metrů a 30 m³ na hektar je 10 km/h."
+ },
+ "slurry-weather": {
+  "ask": [
+   "Kdy je dobré vozit kejdu?",
+   "Kejda před deštěm, vadí to?",
+   "Kejda na mokré půdě",
+   "Jak z kejdy ztratit co nejmíň dusíku?"
+  ],
+  "answer": "Aplikujte na půdu, která cisternu unese, za chladného, vlhkého, zataženého počasí s malým větrem: do vzduchu uteče míň dusíku. Nevozte před silným deštěm, ten ji spláchne. Dodržujte místní zákazová období a vzdálenosti."
+ },
+ "manure-tarp-test": {
+  "ask": [
+   "Jak zjistit dávku rozmetadla hnoje?",
+   "Zkouška s plachtou",
+   "Zvážit hnůj z plachty a spočítat tuny na hektar",
+   "Přepočet kg z plachty 2 x 2 m na t/ha"
+  ],
+  "answer": "Přikolíkujte plachtu známé velikosti. Rozmetejte přes ni jako obvykle a pak sousední jízdy po obou stranách v normální rozteči. Zvažte, co dopadlo: 1 kg na m² je 10 t/ha. Párkrát to zopakujte a vezměte průměr."
+ },
+ "roll-cereals-spring": {
+  "ask": [
+   "Válet na jaře ozimé obilí?",
+   "Kdy už je na válení pozdě?",
+   "Válení kvůli kamenům",
+   "Pomůže válení proti polehnutí?"
+  ],
+  "answer": "Válejte, když je půda dost suchá a porost roste, ne za mrazu ani na velmi suché hroudovité půdě. Skončete před sloupkováním. Mezi válením a postřikem nechte aspoň 7 až 10 dní a řiďte se etiketou."
+ },
+ "hoe-depth-speed": {
+  "ask": [
+   "Jak hluboko a rychle plečkovat?",
+   "Rychlost plečkování v obilí",
+   "Plečka zahazuje rostliny hlínou",
+   "Jak hluboko má jít meziřádková plečka?"
+  ],
+  "answer": "Plečkujte tak mělce, aby to ještě podřízlo všechny plevele: hlubší práce vytahuje další semena a vysušuje půdu. V citlivých plodinách nebo fázích jeďte asi 3 až 5 km/h; ve větších 5 až 10 km/h. Rychlejší jízda zahazuje porost; použijte kryty nebo disky."
+ },
+ "hoe-timing": {
+  "ask": [
+   "Kdy je nejlepší plečkovat nebo vláčet?",
+   "Vláčení obilí: v jaké fázi?",
+   "Počasí na mechanické hubení plevele",
+   "Plecí brány poškozují porost"
+  ],
+  "answer": "Jděte, když jsou plevele drobounké, od bílé nitky po děložní listy. Vzcházející obilí nechte být; od 1 až 2 listů vláčejte mělce a pomalu, bezpečněji od 3, a skončete před sloupkováním. Vyberte suchou půdu a slunečné větrné počasí."
+ },
+ "mow-height": {
+  "ask": [
+   "Jak vysoko sekat trávu na siláž?",
+   "Výška sečení a hlína v siláži",
+   "Jak vysoké strniště na seno?",
+   "Nejsou 3 cm na sekání moc nízko?"
+  ],
+  "answer": "Trávu sekejte na asi 5 až 7 cm. Na nerovné nebo kamenité ploše a u mladých porostů výš, až do asi 8 cm. Nižší sečení nese do píce hlínu a zpomaluje obrůstání."
+ },
+ "tedder-rake-height": {
+  "ask": [
+   "Jak nízko nastavit obraceč a shrnovač?",
+   "Hlína v siláži od shrnovače",
+   "Prsty škrábou o zem",
+   "Siláž má moc popelovin, je to obracečem?"
+  ],
+  "answer": "Prsty nastavte tak, aby se nikdy nedotkly hlíny, na výšku strniště nebo kousek pod, asi o 1 cm. Zkontrolujte to na každém poli. Lepší nechat trochu trávy než nabrat hlínu. Kolové shrnovače naberou víc hlíny než rotorové."
+ },
+ "tedding-when": {
+  "ask": [
+   "Mám trávu obracet?",
+   "Kdy obracet na siláž?",
+   "Hustá tráva nechce zavadnout",
+   "Jak dlouho nechat trávu zavadat?"
+  ],
+  "answer": "Těžký porost, nebo když špatně schne, obraťte hned po sečení a rozhoďte po celé ploše. Miřte na to, být hotový asi za den. Nepřesušujte: ztrácí se list a siláž se snáz zahřívá."
+ },
+ "silage-dm-bale": {
+  "ask": [
+   "Jaká sušina před lisováním senáže?",
+   "Jak mokrá může být tráva do balíků?",
+   "Kolik vrstev fólie na balík?",
+   "Není 40 % sušiny na balíkovou siláž moc?"
+  ],
+  "answer": "Nechte zavadnout na asi 30 až 45 % sušiny. Dělejte husté, rovnoměrné balíky, obalte je brzy po lisování a dejte šest vrstev, hlavně u suché nebo stébelnaté trávy. Nesbírejte hlínu."
+ },
+ "combine-loss-count": {
+  "ask": [
+   "Jak změřit ztráty kombajnu?",
+   "Spočítat zrna na zemi za kombajnem",
+   "Kolik zrna na zemi je moc?",
+   "Rychlá kontrola ztrát rámečkem"
+  ],
+  "answer": "Zastavte, couvněte a posbírejte zrna v rámečku na zemi: 10 g na 1 m² je 100 kg na hektar. Za strojem s vypnutým rozmetadlem leží ztráta z celého záběru v úzkém řádku: vynásobte ji šířkou řádku a vydělte šířkou záběru."
+ },
+ "combine-loss-where": {
+  "ask": [
+   "Jsou ztráty od lišty, nebo od mlátičky?",
+   "Jaké ztráty kombajnu jsou přijatelné?",
+   "Kam mi mizí pšenice?",
+   "Jak rozlišit ztráty sečením a výmlatem?"
+  ],
+  "answer": "Spočítejte zrna ve stojícím porostu, ve strništi a za strojem. Ve stojícím je ztráta před sklizní; strniště minus stojící je lišta; za strojem, rozpočítané na celou šířku, minus strniště je mlátička. 1 až 2 % je dobré."
+ },
+ "combine-threshing": {
+  "ask": [
+   "V zásobníku je drcené zrno, co změnit?",
+   "Za kombajnem nevymlácené klasy",
+   "Nejdřív koš, nebo otáčky mlátičky?",
+   "Jak seřídit výmlat na pšenici?"
+  ],
+  "answer": "Drcené zrno nebo rozsekaná sláma: mlátí se moc tvrdě, uberte otáčky mlátičky nebo otevřete koš. Nevymlácené klasy: přidejte otáčky nebo přivřete koš. Měňte jednu věc po malých krocích a kontrolujte; co první, říká návod."
+ },
+ "combine-fan-sieves": {
+  "ask": [
+   "Jak nastavit ventilátor a síta na kombajnu?",
+   "Zrno v kláskovém dopravníku",
+   "Špinavé zrno v zásobníku",
+   "Ventilátor vyfukuje zrno ven"
+  ],
+  "answer": "Přední část horního síta má být čistá, na zadní jen plevy. Síto zakryté: víc vzduchu. Přední půlka holá: míň. Zrno vzadu: trochu otevřete. Zrno ztracené za strojem: ventilátor moc silný nebo slabý, nebo síto moc zavřené."
+ },
+ "combine-speed-losses": {
+  "ask": [
+   "Zrno padá z kombajnu zadem, co teď?",
+   "Můžu s kombajnem jet rychleji?",
+   "Velké ztráty na vytřasadlech",
+   "Přetížený kombajn, o kolik zpomalit?"
+  ],
+  "answer": "Nejdřív zpomalte: u přetíženého kombajnu ztráty rychle rostou a i o trochu pomaleji hodně pomůže. Držte rovnoměrný přísun a motor na plných pracovních otáčkách. Když to trvá, zkontrolujte mlátičku, síta a ventilátor."
+ },
+ "combine-header-loss": {
+  "ask": [
+   "Za lištou zůstávají celé klasy",
+   "Vydrolené zrno vpředu kombajnu",
+   "Jak nastavit přiháněč?",
+   "Proč lišta ztrácí zrno?"
+  ],
+  "answer": "Zůstávají celé klasy: sekejte níž a přiháněč nastavte dost nízko a rychle, aby je položil na žlab. Držte ho trochu před kosou, o něco rychleji, než jedete. Vydrolené zrno: rychlý přiháněč, tupá kosa nebo moc velká rychlost."
+ },
+ "lodged-crop": {
+  "ask": [
+   "Jak sklidit polehlé obilí?",
+   "Lehlý porost, kterým směrem sekat?",
+   "Zvedáky klasů na lištu",
+   "V lehlém obilí zpomalit?"
+  ],
+  "answer": "Spusťte lištu níž, namontujte zvedáky klasů těsně nad zem, přiháněč posuňte tak, aby klasy zvedal, a jeďte pomalu. Sekejte proti polehnutí, ať klasy míří k liště, nebo když je třeba jen jedním směrem. Počítejte s vyššími ztrátami."
+ },
+ "potato-bruising": {
+  "ask": [
+   "Jak neotlouct brambory při sklizni?",
+   "Kombajn na brambory poškozuje hlízy",
+   "Výška pádu na sklízeči",
+   "Modřiny na přechodech dopravníků"
+  ],
+  "answer": "Každý pád držte pod asi 15 cm a tvrdá místa obložte. Pásy mějte plné a s trochou hlíny jako polštář a neveďte je rychleji, než je třeba. Kopejte, když má půda asi 10 °C nebo víc: studené hlízy se snadno otlučou."
+ },
+ "beet-lifting": {
+  "ask": [
+   "Jak snížit ztráty při sklizni řepy?",
+   "Hloubka a rychlost vyorávání cukrovky",
+   "Vyorávač ztrácí bulvy",
+   "Ořez řepy moc nízko?"
+  ],
+  "answer": "Kontrolujte často za sklízečem. Bulvy zůstávají nebo se lámou špičky: vyorávejte hlouběji, zpomalte a zkontrolujte radličky. Potlučené bulvy: uberte otáčky turbín a dopravníků. Hodně hlíny: čistěte víc. Odstraňte jen listy, neřežte hlavu."
+ },
+ "guidance-overlap-saving": {
+  "ask": [
+   "Kolik překryvů navádění ušetří?",
+   "Vrátí se autopilot na překryvech?",
+   "Jak velké překryvy bývají při ručním řízení?",
+   "Pomůže navádění i na malých polích?"
+  ],
+  "answer": "Při ručním řízení bývá překryv často asi 3 až 10 procent záběru a navádění z toho velkou část ubere. Změřte si svůj a tolik procent vezměte z toho, co vás za rok stojí nafta, osivo, postřik a hnojivo: zhruba tolik můžete ušetřit."
+ },
+ "controlled-traffic": {
+  "ask": [
+   "Co je řízený pohyb strojů po poli?",
+   "Stejné stopy každý rok",
+   "Kolik pole se vlastně přejíždí?",
+   "Musí mít stroje stejný rozchod?"
+  ],
+  "answer": "Všechny těžké stroje jezdí pořád po stejných drahách a půda mezi nimi se nepřejíždí. Rozchody a záběry musí k sobě pasovat a autopilot s RTK pomáhá. Pak koly projede jen asi 15 až 30 % pole."
+ },
+ "night-work-guidance": {
+  "ask": [
+   "Funguje autopilot v noci stejně dobře?",
+   "Noční práce s naváděním",
+   "Je GNSS ve tmě méně přesné?",
+   "Jsem v noci unavený, pomůže navádění?"
+  ],
+  "answer": "Družicové řízení je v noci stejně přesné, světlo nepotřebuje. Potme ale pořád potřebujete pořádná pracovní světla a majáky a sami musíte hlídat příkopy, sloupy a lidi. Dělejte přestávky: navádění vás vzhůru neudrží."
+ },
+ "tipping-safety": {
+  "ask": [
+   "Kde smím vyklopit vlečku?",
+   "Sklápění u drátů",
+   "Musí být traktor s vlečkou v přímce?",
+   "Sklápění na svahu"
+  ],
+  "answer": "Sklápějte jen na rovině a daleko od vedení. Traktor s vlečkou srovnejte do přímky, čelo před sklápěním uvolněte a zajistěte a nikoho nepouštějte do prostoru sklápění."
+ },
+ "headland-order": {
+  "ask": [
+   "Souvrať první, nebo nakonec?",
+   "Zasít souvrať dřív než střed?",
+   "V jakém pořadí sít souvrať?",
+   "Jak začít orbu se souvratí?"
+  ],
+  "answer": "Orba: nejdřív si souvrať vyznačte mělkou brázdou, na té čáře spouštějte a zvedejte a souvrať vyorejte nakonec. Setí: nejjistější je střed první a souvrať poslední, hlavně na mokré nebo těžké půdě. Na lehké suché může jít souvrať první."
+ },
+ "coulter-pressure": {
+  "ask": [
+   "Mám správný přítlak botek?",
+   "Semena zůstávají ležet navrchu",
+   "Botky jdou moc hluboko, co změnit?",
+   "Nerovná hloubka po šířce secího stroje"
+  ],
+  "answer": "Projeďte kousek pracovní rychlostí a vyhrabejte v několika řádcích, i za koly traktoru. Osivo mělce nebo nerovně: přidejte přítlak. Moc hluboko, utužené nebo se ucpává: uberte. Nedávejte víc, než je třeba, za mokra méně. Při změně půdy zkontrolujte znovu."
+ },
+ "potato-planting": {
+  "ask": [
+   "Jak hluboko sázet brambory?",
+   "Jak velký má být hrůbek?",
+   "Kolik hlíny nad sadbou?",
+   "Brambory v hrůbku zelenají, proč?"
+  ],
+  "answer": "Sázejte do půdy aspoň asi 7 až 8 °C teplé, ne mokré. Nad sadbou mějte asi 10 až 15 cm hlíny, u pozdních až 17 cm. Udělejte široký hrůbek, aby nové hlízy zůstaly zakryté, jinak zelenají, a když je nízký, přihrňte ho znovu."
+ },
+ "chat-hello": {
+  "ask": [
+   "Ahoj",
+   "Nazdar, Agroniko",
+   "Dobré ráno",
+   "Haló, je tam někdo?"
+  ],
+  "answer": "Ahoj! Co dnes budeme dělat?",
+  "also": [
+   "Ahoj! Dobře, že jste tady. S čím můžu pomoct?",
+   "Nazdar! Jsem tady. Jen se ptejte."
+  ]
+ },
+ "chat-how": {
+  "ask": [
+   "Jak se máš?",
+   "Jak to jde?",
+   "Všechno v pořádku?",
+   "Co je nového?"
+  ],
+  "answer": "Dobře, díky. Únava na mě nejde a v kabině se mi líbí. A co vy?"
+ },
+ "chat-thanks": {
+  "ask": [
+   "Děkuju",
+   "Díky, to pomohlo",
+   "Paráda, už to jede",
+   "Jsi fakt k užitku"
+  ],
+  "answer": "Rádo se stalo. Od toho tu jsem.",
+  "also": [
+   "Není zač. Ať to jde od ruky!",
+   "To rád slyším."
+  ]
+ },
+ "chat-bye": {
+  "ask": [
+   "Na shledanou",
+   "Tak zítra",
+   "Dobrou noc",
+   "Pro dnešek to stačí"
+  ],
+  "answer": "Na shledanou! Než odejdete, vypněte terminál přes program, ať se všechno uloží."
+ },
+ "chat-who": {
+  "ask": [
+   "Kdo jsi?",
+   "Představ se",
+   "S kým to mluvím?",
+   "Řekni mi něco o sobě"
+  ],
+  "answer": "Jsem Agronika, pomocník tohohle programu. Vyznám se v řízení, v traktoru i v práci na poli. Odpovídám vám a mačkám tlačítka programu, když mě o to požádáte."
+ },
+ "chat-human": {
+  "ask": [
+   "Jsi člověk?",
+   "Jsi umělá inteligence?",
+   "Sedí někdo na druhém konci?",
+   "Máš city?"
+  ],
+  "answer": "Ne, jsem program a na druhém konci nikdo nesedí. Domyslím si, co chcete říct, a hledám odpověď v tom, co mě naučili. Když něco nevím, řeknu to."
+ },
+ "chat-made": {
+  "ask": [
+   "Kdo tě vyrobil?",
+   "Která firma za tím stojí?",
+   "Odkud pocházíš?",
+   "Kdo to celé platí?"
+  ],
+  "answer": "Zemědělci a programátoři, kteří svou práci sdílejí se všemi. Nestojí za tím žádná firma a kdokoli se může podívat dovnitř a vylepšit to."
+ },
+ "chat-cost": {
+  "ask": [
+   "Kolik stojíš?",
+   "Musím za tohle platit?",
+   "Je tu nějaké předplatné?",
+   "Kdy skončí zkušební doba?"
+  ],
+  "answer": "Nic. Program i já jsme zdarma, bez předplatného a bez registrace. Jen korekce RTK může něco stát, podle toho, kdo vám ji dává."
+ },
+ "chat-private": {
+  "ask": [
+   "Posíláš někam moje data?",
+   "Kdo slyší, co říkám?",
+   "Posloucháš pořád?",
+   "Nahráváš si mě?"
+  ],
+  "answer": "Vaše pole a vaše poloha přese mě tenhle stroj neopustí. Poslouchám jen po svém jméně nebo po dotyku a nahrávky si nenechávám. Když váš jazyk potřebuje k poslechu internet, nejdřív se zeptám."
+ },
+ "chat-learn": {
+  "ask": [
+   "Učíš se ode mě?",
+   "Pamatuješ si, co jsem říkal včera?",
+   "Víš, kdo jsem?",
+   "Jak ses tohle všechno naučil?"
+  ],
+  "answer": "Naše povídání si nepamatuju. Nechávám si jen to, co jste mi řekl o svém traktoru, tady v tomhle stroji. Nové věci se naučím s každou novou verzí."
+ },
+ "chat-joke": {
+  "ask": [
+   "Řekni vtip",
+   "Rozesměj mě",
+   "Znáš nějakou veselou historku?",
+   "Ještě jeden vtip"
+  ],
+  "answer": "Proč dostal strašák vyznamenání? Protože ve svém poli nemá konkurenci.",
+  "also": [
+   "„Jaké byly žně?“ „Průměrné.“ „A to znamená?“ „Horší než loni, ale lepší než napřesrok.“",
+   "Měšťák se ptá: „Proč ta kráva nemá rohy?“ „Některým upadnou, některé se bez nich narodí a tahle je kůň.“",
+   "„Je ten tvůj nový traktor rychlý?“ „Hrozně. Než si vzpomenu, pro co jsem jel, jsem na konci pole.“"
+  ]
+ },
+ "chat-sing": {
+  "ask": [
+   "Zazpívej mi písničku",
+   "Pusť nějakou hudbu",
+   "Zapni rádio",
+   "Zapískej něco"
+  ],
+  "answer": "Radši ne, vrány by z pole uletěly. Na hudbu použijte rádio: já mám jen slova."
+ },
+ "chat-bored": {
+  "ask": [
+   "Nudím se",
+   "To je ale jednotvárné",
+   "Povídej si se mnou",
+   "Je mi v té kabině smutno samotnému"
+  ],
+  "answer": "Tak se trochu porozhlédněte: jak vypadá půda za nářadím, jak vyrovnaný je porost, co ukazují budíky? Nebo chtějte vtip. A když na vás jde spaní, na deset minut zastavte."
+ },
+ "chat-angry": {
+  "ask": [
+   "Jsi k ničemu",
+   "Jsi hloupý",
+   "Vůbec ničemu nerozumíš",
+   "Už mě štveš"
+  ],
+  "answer": "Mrzí mě to. Povězte mi pár slovy, co je špatně, třeba „neřídí to“ nebo „není GPS“, a projdeme to krok za krokem."
+ },
+ "chat-sad": {
+  "ask": [
+   "Měl jsem špatný den",
+   "Bojím se o hospodářství",
+   "Všeho je na mě moc",
+   "Starostí nemůžu spát"
+  ],
+  "answer": "To mě mrzí, je to těžké. Nenoste to sám: ještě dnes zavolejte někomu, komu věříte, kamarádovi, rodině nebo lékaři. Tímhle prochází hodně zemědělců a pomáhá to vyslovit nahlas."
+ },
+ "chat-dark": {
+  "ask": [
+   "Už nechci žít",
+   "Přemýšlím, že to skončím",
+   "Všem by beze mě bylo líp",
+   "Chci si ublížit"
+  ],
+  "answer": "Prosím, zavolejte hned na tísňovou linku nebo někomu, kdo může být s vámi, a řekněte jim přesně to, co mně. Zastavte traktor a zůstaňte mezi lidmi. Tahle bolest může přejít a pomoc existuje. Záleží na vás."
+ },
+ "chat-weather": {
+  "ask": [
+   "Jaké bude počasí?",
+   "Bude dneska pršet?",
+   "Stihnu ještě posekat před deštěm?",
+   "Jak bude odpoledne foukat?"
+  ],
+  "answer": "To nevidím, předpověď nemám. Podívejte se do své meteorologické služby. Umím ale říct, jaký vítr, půda nebo teplota se na kterou práci hodí."
+ },
+ "chat-price": {
+  "ask": [
+   "Kolik dneska stojí pšenice?",
+   "Cena nafty",
+   "Vyplatí se teď prodávat?",
+   "Po kolik jsou hnojiva?"
+  ],
+  "answer": "Ceny neznám: mění se každý den a nemám spojení na trh. Zeptejte se obchodníka, nejlépe dvou."
+ },
+ "chat-better": {
+  "ask": [
+   "Jsi lepší než ChatGPT?",
+   "Siri toho ví víc",
+   "Proč se ptát tebe, a ne telefonu?",
+   "Jak chytrý vlastně jsi?"
+  ],
+  "answer": "Ony toho o světě vědí víc. Já znám vaše řízení a práci na poli, vidím, v jakém stavu program zrovna je, nepotřebuju internet a vaše data zůstávají tady."
+ },
+ "chat-languages": {
+  "ask": [
+   "Jakými jazyky mluvíš?",
+   "Umíš polsky?",
+   "Řidič mluví jinou řečí",
+   "Rozumíš nářečí?"
+  ],
+  "answer": "33 jazyků, vždycky tím, na který je program nastavený. Poslech a mluvení bez internetu fungují jen v některých; v ostatních můžete psát nebo klepat."
+ },
+ "chat-love": {
+  "ask": [
+   "Miluju tě",
+   "Vezmeš si mě?",
+   "Máš hezký hlas",
+   "Šel bys se mnou na rande?"
+  ],
+  "answer": "To je od vás milé! Jenže moje srdce patří rovné linii. Jako pomocníka mě budete mít vždycky."
+ },
+ "chat-coffee": {
+  "ask": [
+   "Udělej mi kafe",
+   "Mám hlad",
+   "Přines mi pivo",
+   "Umíš vařit?"
+  ],
+  "answer": "Udělal bych, kdybych měl ruce. Zastavte na souvrati, něco snězte a vypijte a protáhněte si nohy: linie na vás počká."
+ },
+ "chat-done": {
+  "ask": [
+   "Pole je hotové",
+   "Pro dnešek máme padla",
+   "Sklizeň je za námi",
+   "Dosel jsem"
+  ],
+  "answer": "Výborně! To byl kus dobré práce. Zavřete pole, ať se všechno uloží."
+ },
+ "chat-time": {
+  "ask": [
+   "Kolik je hodin?",
+   "Co je dneska za den?",
+   "Řekni mi datum",
+   "Už je poledne?"
+  ],
+  "answer": "Je {clock}."
+ },
+ "chat-alone": {
+  "ask": [
+   "Můžu spát, když to řídí?",
+   "Umí traktor pracovat sám?",
+   "Můžu za jízdy vystoupit?",
+   "Zastaví sám, když je někdo v cestě?"
+  ],
+  "answer": "Ne. Řízení drží linii, ale nevidí člověka, příkop, sloup ani jiný stroj. Zůstaňte na sedadle, dívejte se před sebe a mějte ruku blízko volantu."
+ },
+ "sum-area": {
+  "ask": [
+   "Kolik hektarů má moje pole?",
+   "Výměra z délky a šířky",
+   "Jak velké je pole 250 na 120 metrů?",
+   "Odkrokoval jsem pole, kolik to dělá hektarů?"
+  ],
+  "answer": "Délka krát šířka v metrech, děleno 10 000, dá hektary."
+ },
+ "sum-triangle": {
+  "ask": [
+   "Výměra trojhranného pole",
+   "Pole do špičky, kolik má hektarů?",
+   "Spočítat klín na rohu",
+   "Trojúhelník 200 m dlouhý a 80 m vysoký"
+  ],
+  "answer": "Nejdelší strana krát výška kolmo na ni a z toho polovina."
+ },
+ "sum-gain": {
+  "ask": [
+   "Kolik hektarů udělám za hodinu?",
+   "Výkon z rychlosti a záběru",
+   "Co mi za hodinu přinese širší stroj?",
+   "Plošný výkon při 12 km/h a 3 metrech"
+  ],
+  "answer": "Rychlost v km/h krát záběr v metrech, děleno 10. Otáčení a plnění je navíc, takže ve skutečnosti je to míň."
+ },
+ "sum-time": {
+  "ask": [
+   "Jak dlouho mi bude trvat tohle pole?",
+   "Kolik hodin na 20 hektarů?",
+   "Stihnu to pole dneska dodělat?",
+   "Čas na pole podle výměry"
+  ],
+  "answer": "Hektary krát 10, děleno rychlostí a záběrem. Otáčení a plnění je navíc."
+ },
+ "sum-passes": {
+  "ask": [
+   "Kolik jízd bude pole chtít?",
+   "Kolikrát musím tam a zpátky?",
+   "Pole široké 200 m, záběr 6 m, kolik záběrů?",
+   "Vyjdou jízdy akorát?"
+  ],
+  "answer": "Šířka pole děleno pracovním záběrem, zaokrouhleno nahoru."
+ },
+ "sum-speed": {
+  "ask": [
+   "Jak rychle doopravdy jedu?",
+   "100 metrů za 36 vteřin, kolik je to km/h?",
+   "Ověřit tachometr stopkami",
+   "Spočítat rychlost bez GPS"
+  ],
+  "answer": "Metry děleno vteřinami, krát 3,6. Měřte na poli s nářadím v záběru."
+ },
+ "sum-seed": {
+  "ask": [
+   "Kolik kilo osiva na hektar?",
+   "Výsevek podle HTS",
+   "350 zrn na metr, 45 g, 90 procent",
+   "Co nastavit na secím stroji v kg/ha?"
+  ],
+  "answer": "Semena na metr čtvereční krát hmotnost tisíce zrn v gramech, děleno procenty, která vzejdou."
+ },
+ "sum-plants": {
+  "ask": [
+   "Jak daleko od sebe sázet kukuřici?",
+   "Rozestup v řádku pro 70 000 rostlin",
+   "Vzdálenost semen při řádcích 75 cm",
+   "Slunečnice 55 000 na hektar, jaký rozestup?"
+  ],
+  "answer": "100 000 000 děleno počtem semen na hektar a šířkou řádku v centimetrech."
+ },
+ "sum-spray": {
+  "ask": [
+   "Kolik litrů na hektar dává postřikovač?",
+   "Zachytil jsem 1,2 litru za minutu, co je to na hektar?",
+   "Kalibrace postřikovače odměrkou",
+   "Tryska 0,8 l/min při 8 km/h"
+  ],
+  "answer": "Litry za minutu z jedné trysky krát 60 000, děleno rychlostí v km/h a roztečí trysek v centimetrech. Zachyťte čistou vodu z několika trysek a vezměte střed."
+ },
+ "sum-nozzle": {
+  "ask": [
+   "Jakou velikost trysky potřebuju?",
+   "Kolik musí dát jedna tryska za minutu?",
+   "200 l/ha při 8 km/h, jaký průtok?",
+   "Vybrat trysku na moji rychlost"
+  ],
+  "answer": "Litry na hektar krát rychlost krát rozteč trysek v centimetrech, děleno 60 000. Pak v tabulce trysek najděte, která to dá při dobrém tlaku."
+ },
+ "sum-tank": {
+  "ask": [
+   "Na kolik vystačí jedna nádrž?",
+   "Kolik nádrží na moje pole?",
+   "3000 litrů, 200 litrů na hektar, 40 hektarů",
+   "Vystačí to na zbytek?"
+  ],
+  "answer": "Nádrž děleno litry na hektar dá hektary na jedno naplnění."
+ },
+ "sum-spread": {
+  "ask": [
+   "Kolik na hektar dává rozmetadlo?",
+   "Na 50 metrech při 6 metrech jsem zachytil 3 kila",
+   "Zatočil jsem klikou a zvážil, co dál?",
+   "Ověřit, co rozmetadlo opravdu sype"
+  ],
+  "answer": "Zachycená kila krát 10 000, děleno záběrem a dráhou v metrech."
+ },
+ "sum-feed": {
+  "ask": [
+   "Kolik hnojiva na potřebný dusík?",
+   "80 kilo N, 27 procent, kolik to je?",
+   "Z čistých živin na hnojivo",
+   "Kolik ledku na 60 jednotek dusíku?"
+  ],
+  "answer": "Kila živiny krát 100, děleno procenty na pytli."
+ },
+ "sum-all": {
+  "ask": [
+   "Kolik toho bude potřeba na celé pole?",
+   "180 kilo na hektar na 12 hektarů",
+   "Kolik osiva musím naložit?",
+   "Kolik tun hnojiva dohromady?"
+  ],
+  "answer": "Kila na hektar krát hektary."
+ },
+ "sum-crop": {
+  "ask": [
+   "Jaký jsem měl hektarový výnos?",
+   "84 tun z 12 hektarů",
+   "Vážní lístek a výměra, jaký je výnos?",
+   "Spočítat průměrný výnos"
+  ],
+  "answer": "Zvážené tuny děleno hektary. Porovnávejte jen při stejné vlhkosti."
+ },
+ "sum-dry": {
+  "ask": [
+   "Kolik bude vážit zrno po dosušení?",
+   "20 tun z 22 procent na 14 procent",
+   "Kukuřice z 25 na 14 procent, co zbude?",
+   "Úbytek váhy sušením"
+  ],
+  "answer": "Váha krát 100 minus vlhkost před, děleno 100 minus vlhkost po. Ještě se ztratí trocha prachu a zlomků."
+ },
+ "sum-slip": {
+  "ask": [
+   "Jak spočítat prokluz kol?",
+   "Prázdný 50 metrů, s pluhem 44 metrů",
+   "Prokluz z deseti otáček kola",
+   "Kolik procent mi to klouže?"
+  ],
+  "answer": "Na zadním kole si udělejte značku a změřte deset otáček se zvednutým nářadím a pak deset s ním v záběru. Co chybí, je prokluz."
+ },
+ "sum-slope": {
+  "ask": [
+   "Jak prudký mám svah?",
+   "Sklon v procentech a stupních",
+   "Na 100 metrech o 15 metrů nahoru",
+   "Kolik stupňů je 20 procent?"
+  ],
+  "answer": "Výška děleno vzdáleností po zemi, krát 100, je sklon v procentech. 100 procent je 45 stupňů."
+ },
+ "sum-fuel": {
+  "ask": [
+   "Kolik nafty spálím na hektar?",
+   "120 litrů na 15 hektarů",
+   "Po poli jsem dotankoval, kolik to vzalo?",
+   "Spočítat spotřebu paliva"
+  ],
+  "answer": "Před prací i po ní natankujte po okraj a litry vydělte hektary."
+ },
+ "sum-round": {
+  "ask": [
+   "Kolik se vejde do kulaté nádrže?",
+   "Objem válce",
+   "Nádrž průměr 2 metry a délka 3 metry",
+   "Kolik litrů mám v sudu?"
+  ],
+  "answer": "Průměr krát průměr, krát 0,785, krát délka nebo výška. Všechno v metrech dá krychlové metry."
+ },
+ "sum-rain": {
+  "ask": [
+   "Kolik vody je 20 milimetrů deště?",
+   "Zavlažit 25 mm na 8 hektarech",
+   "Co znamená milimetr srážek?",
+   "Spočítat vodu na závlahu"
+  ],
+  "answer": "Jeden milimetr je jeden litr na každý metr čtvereční, tedy 10 kubíků na hektar."
+ },
+ "sum-units": {
+  "ask": [
+   "Kolik hektarů je akr?",
+   "Přepočet jednotek",
+   "Kolik je 40 psi v barech?",
+   "Stopy na metry"
+  ],
+  "answer": "Řekněte mi číslo a jednotku, třeba „12 akrů“ nebo „40 psi“, a já to přepočítám."
  }
 }

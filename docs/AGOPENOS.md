@@ -163,6 +163,26 @@ The page asks `state()` every three seconds for the dot; that costs no request.
 
 Send `checks` even when it is empty: empty means that nothing was measured yet, as on a new installation, and the helper then says so. Without the key it says nothing about it.
 
+### What the control box says (new, 31 December)
+
+"What does the box say now?" shows the steering angle, the tilt, the motor's output and the load as long as the card stands there; the driver turns the wheel and looks. "Where does the sensor go?" and
+its neighbours need nothing. Four values, all in the page already, added to what `ready()` gives back; they stay in the terminal and nothing is kept:
+
+```js
+let leant = false;                                                       // beside ready(): a roll that was never anything but 0 comes from no tilt sensor
+...(statusBar && tick ? { box: { angle: statusBar.actualSteerAngle, roll: (leant ||= !!tick.roll) ? tick.roll : null, pwm: tick.chartPwm, load: statusBar.sensorPercent || null } } : {}),
+```
+
+| Name | What it is |
+|---|---|
+| `angle` | degrees of the wheels, + to the right |
+| `roll` | degrees of the tractor, + to the right; `null` without a tilt sensor |
+| `pwm` | the motor's output, -255 to 255 |
+| `load` | the pressure or current sensor that notices the hand at the wheel, in percent; `null` without one |
+
+Raw counts, the supply voltage and the switches are not in the page, so the helper does not claim to know them. Without `box` the question is answered with the state of the modules, as before.
+The card asks `state()` once a second while it stands there.
+
 ### How the tractor steers (since 26.12.28.1)
 
 With `ui/drive.js` before `ask.js` the helper looks at how AutoSteer drove in the last five minutes. "Why does it weave?" is then answered with the likeliest cause, worked out by small

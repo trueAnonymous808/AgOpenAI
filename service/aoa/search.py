@@ -10,6 +10,9 @@ import unicodedata
 # Written without spaces between words: one and two signs are the pieces.
 DENSE = re.compile(r"[\u3040-\u30ff\u3400-\u9fff]")
 MOST = 400      # signs of a question that are looked at
+# What is asked about this program counts a little more than all that there is to know of farming. Measured in 33 languages (trial/questions-all.json and -third.json, mind/exam/wide.json): the
+# right subject is among the four that are offered in 90, 87 and 84 of 100; without this in 89, 86 and 85.
+NEAR = 1.1
 
 
 def plain(text):
@@ -47,8 +50,9 @@ def pieces(text):
 
 
 class Index:
-    def __init__(self, asks):
-        """asks: {id: [ways to ask]}"""
+    def __init__(self, asks, near=()):
+        """asks: {id: [ways to ask]}; near: the ids that are asked for more often than the others"""
+        self.near = set(near)
         rows = [(i, pieces(a)) for i, ways in asks.items() for a in ways]
         seen = collections.defaultdict(set)
         for i, p in rows:
@@ -71,7 +75,7 @@ class Index:
         v = {k: math.sqrt(n) * self.weight.get(k, math.log(self.most)) for k, n in p.items()}
         return v, math.sqrt(sum(x * x for x in v.values())) or 1.0
 
-    def find(self, text, most=3, least=0.08):
+    def find(self, text, most=4, least=0.08):
         """[(id, how well 0..1)], the best first; [] when nothing fits."""
         q, long = self._vector(pieces(text))
         fits = collections.defaultdict(float)
@@ -83,6 +87,6 @@ class Index:
             i = self.rows[n]
             best[i] = max(best[i], s)
             all_[i] += s
-        # The best way of asking counts, the others help a little.
-        good = {i: 0.8 * s + 0.2 * all_[i] / self.ways[i] for i, s in best.items()}
+        # The best way of asking counts, the others help a little. What is asked word for word as it stands with an entry means that one.
+        good = {i: 1.0 if s > 0.999 else min(0.99, (0.8 * s + 0.2 * all_[i] / self.ways[i]) * (NEAR if i in self.near else 1)) for i, s in best.items()}
         return [(i, round(s, 4)) for i, s in sorted(good.items(), key=lambda x: (-x[1], x[0])) if s >= least][:most]

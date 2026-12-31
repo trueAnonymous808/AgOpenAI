@@ -42,6 +42,33 @@ def spoken(text, words):
     return re.sub(rf"(?<![A-Za-z\u00c0-\u024f\d])({keys})(?![A-Z\d])(?:-(?=[^\W\d_]{{1,3}}(?!\w)))?", lambda m: words.get(m[1]) or words[m[1][0].lower() + m[1][1:]], text)
 
 
+# The units that a text writes with their signs. "in", "s" or "l" are words in one language or another, so they stay as they are.
+SIGNS = ("km/h", "kg/ha", "t/ha", "l/ha", "l/min", "ha/h", "km", "cm", "mm", "m²", "m³", "m", "kg", "g", "ha", "%", "°C", "°F", "°")
+
+FRONT = ("yüzde", "百分之")            # percent, where it is said before its number
+
+
+def front(units):
+    """"yüzde " where that stands before its number, None elsewhere."""
+    word = next((w for w in FRONT if w in ((units or {}).get("%") or ())), None)
+    return word and (word if word[0] > "\u2e80" else word + " ")
+
+
+def measured(text, units, words):
+    """8 km/h as one says it (units: the words of knowledge/sums, the first of each), in Hungarian its ending with it; "#V" among the other words is a sign that is said so after a number only."""
+    all_ = {u: x if isinstance(x, str) else x[0] for u, x in (units or {}).items() if u in SIGNS} | {k[1:]: w for k, w in (words or {}).items() if k[0] == "#"}
+    if not all_:
+        return text
+    if percent := front(units):
+        text = re.sub(r"%\s?(\d+(?:[.,]\d+)*)|((?:\d+(?:[.,]\d+)*\s?[-–]\s?)?\d+(?:[.,]\d+)*)\s?%", lambda m: percent + (m[1] or m[2]), text)
+    any_ = lambda keys: "|".join(map(re.escape, sorted(keys, key=len, reverse=True))) or "(?!)"
+
+    def put(m):
+        word, end = all_[m[1] or m[2]], m[3] or ""
+        return (" " if m[1] else "") + (word[:-1] + {"a": "á", "e": "é"}[word[-1]] if end and word[-1] in "ae" else word) + end
+    return re.sub(rf"(?:(?<=\d)\s?({any_(all_)})|(?<![\w/])({any_(k for k in all_ if '/' in k)}))(?![\w/²³°%])(?:-([^\W\d_]{{1,4}})(?!\w))?", put, text)
+
+
 def size(text):
     """How long it takes to say, in letters: a sign of Chinese or Japanese is a syllable or two."""
     return sum(3 if c > "\u2e7f" else 1 for c in text)
@@ -57,10 +84,10 @@ def cut(part):
     yield part
 
 
-def sentences(text, words=None, first=FIRST):
-    """The text in pieces, each of which is said in one go. first: how long the first may be."""
+def sentences(text, words=None, first=FIRST, units=None):
+    """The text in pieces, each of which is said in one go. first: how long the first may be. units: what km/h and the like are called."""
     out = []
-    for s in ENDS.split(spoken(plain(text), words)):
+    for s in ENDS.split(spoken(plain(measured(text, units, words)), words and {k: w for k, w in words.items() if k[0] != "#"})):
         s = s.strip()
         if not re.search(r"\w", s):
             continue

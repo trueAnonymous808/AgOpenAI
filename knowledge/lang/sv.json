@@ -632,7 +632,6 @@
   "ask": [
    "Hur många satelliter är det?",
    "Var ser jag GPS-data?",
-   "Korrektionens ålder",
    "Visa HDOP",
    "Antal satelliter i sikte",
    "Hur färska är korrektionsdata?",
@@ -1419,7 +1418,7 @@
    "Ställ klockan",
    "Datumet stämmer inte",
    "Den går en timme före",
-   "Vad är klockan på den här?",
+   "Klockan här visar något annat än min telefon",
    "Sommartid, den ställde inte om",
    "Den tror att det är förra året",
    "Justera timmar och minuter",
@@ -1711,15 +1710,12 @@
   "ask": [
    "Vad kan du?",
    "Vad får jag fråga dig?",
-   "Vem är du?",
-   "Hej",
    "Hjälp mig",
-   "Är du en robot eller en människa?",
    "Vad är du bra för?",
    "Ge mig ett exempel på en fråga",
    "Kan du köra åt mig eller bara prata?"
   ],
-  "answer": "Jag kan den här terminalen: styrning, GPS, linjer, fält, nätverk och inställningar. Jag förklarar och visar var du ska trycka. Jag styr, slår på eller ändrar aldrig något."
+  "answer": "Jag kan det här programmet, din traktor och arbetet på fältet. Fråga, eller säg vad jag ska göra: ”slå på styrningen”, ”räkna ut arean”, ”var ska styrvinkelgivaren sitta?”. Jag kan också första hjälpen."
  },
  "tractor-check": {
   "ask": [
@@ -1759,5 +1755,3420 @@
    "Säg vad jag kan förbättra"
   ],
   "answer": "Värdena finns i {app:Auto Steer Configuration} till vänster om kartan. Ändra ett i taget, i små steg, och kör sakta i början."
+ },
+ "fit-plan": {
+  "ask": [
+   "Hjälp mig montera det på traktorn",
+   "Jag vill bygga in styrningen i min traktor",
+   "Var ska allting sitta?",
+   "Jag har en låda full med delar, vad nu?"
+  ],
+  "answer": "Berätta vad du har, så säger jag var varje del ska sitta, och varför."
+ },
+ "fit-sensor": {
+  "ask": [
+   "Var ska styrvinkelgivaren sitta?",
+   "Spindelbult eller styrcylinder till givaren?",
+   "Hur fäster jag styrgivaren på axeln?",
+   "Vad gör vinkelgivaren för hjulen och varför behövs den?"
+  ],
+  "answer": "Den talar om för programmet vart hjulen pekar, många gånger i sekunden. Därför sitter den där styrningen vrider, och måste följa den helt utan glapp."
+ },
+ "fit-sensor-kind": {
+  "ask": [
+   "Vilken styrvinkelgivare ska jag köpa?",
+   "Hur kopplar jag in styrvinkelgivaren?",
+   "Behöver givaren 5 volt?",
+   "Vilken tråd på givaren går vart?"
+  ],
+  "answer": "En som går på 5 volt och ger tillbaka 0 till 5 volt. De här används mest; siffrorna är stiften på givaren och på boxens stora kontakt."
+ },
+ "fit-box": {
+  "ask": [
+   "Var ska styrboxen sitta?",
+   "Kan jag montera boxen upp och ner?",
+   "Får boxen ligga lös under sätet?",
+   "Varför måste boxen sitta så stadigt?"
+  ],
+  "answer": "I hytten, lågt, till exempel bredvid sätet. Fastskruvad stadigt, vågrätt och rakt längs traktorn."
+ },
+ "fit-inside": {
+  "ask": [
+   "Vad finns i boxen?",
+   "Vad gör Teensyn?",
+   "Vilka kretsar sitter på allt-i-ett-kortet?",
+   "Jag öppnade boxen, vad tittar jag på?"
+  ],
+  "answer": "Allt-i-ett-kortet, med de här delarna på:"
+ },
+ "fit-plug": {
+  "ask": [
+   "Vad sitter på vilket stift i stora kontakten?",
+   "Kopplingsschema för boxen",
+   "Till vilket stift går motorn?",
+   "23-poliga kontakten, vad går vart?"
+  ],
+  "answer": "Tryck på ett stift så berättar jag vad det är till."
+ },
+ "fit-antenna": {
+  "ask": [
+   "Var på taket ska antennen sitta?",
+   "Får jag sätta antennen på huven?",
+   "Behöver antennen en plåt under sig?",
+   "Varför måste antennen sitta i mitten?"
+  ],
+  "answer": "På taket, utvändigt, med fri sikt mot hela himlen, på traktorns mittlinje."
+ },
+ "fit-two-antennas": {
+  "ask": [
+   "Behöver jag en eller två antenner?",
+   "Vad är en andra antenn bra för?",
+   "Hur långt isär måste två antenner sitta?",
+   "Räcker det med en enda antenn?"
+  ],
+  "answer": "En räcker, tillsammans med lutningsgivaren i boxen."
+ },
+ "fit-drive": {
+  "ask": [
+   "Vad ska vrida ratten?",
+   "Elmotor eller hydraulventil?",
+   "Vilken styrmotor ska jag välja?",
+   "Kan jag styra med en torkarmotor?"
+  ],
+  "answer": "Titta först på vad traktorn redan har."
+ },
+ "fit-hydraulic": {
+  "ask": [
+   "Hur kopplar jag in hydraulstyrventilen?",
+   "Fyra eller fem slangar vid styrventilen",
+   "Vilket ventilblock behöver jag?",
+   "Är det farligt att jobba med styrhydrauliken?"
+  ],
+  "answer": "Räkna slangarna vid styrenheten under ratten."
+ },
+ "fit-power": {
+  "ask": [
+   "Var får boxen sin ström ifrån?",
+   "Vilken säkring behöver boxen?",
+   "Traktorn har 24 volt",
+   "Hur grova ska ledningarna vara?"
+  ],
+  "answer": "Direkt från batteriet, via en säkring och en brytare som du når från sätet."
+ },
+ "fit-override": {
+  "ask": [
+   "Hur märker den att jag tar i ratten?",
+   "Vad händer om jag vrider ratten medan den styr?",
+   "Tryckgivare eller strömgivare?",
+   "Den måste stänga av när jag drar i ratten"
+  ],
+  "answer": "Så fort du tar i ratten måste den släppa. Kör inte med den innan den gör det."
+ },
+ "fit-switches": {
+  "ask": [
+   "Hur kopplar jag in styrbrytaren?",
+   "Var ansluter jag arbetsbrytaren?",
+   "Knapp eller brytare till styrningen?",
+   "En brytare som talar om när redskapet är nere"
+  ],
+  "answer": "Båda bara jordar sitt stift, så de behöver ingen spänning."
+ },
+ "fit-first-test": {
+  "ask": [
+   "Allt är inbyggt, vad testar jag först?",
+   "Första start efter monteringen",
+   "I vilken ordning provar jag sakerna?",
+   "Allt är inkopplat, kan jag slå på nu?"
+  ],
+  "answer": "En sak i taget, sakta, och styrningen sist:"
+ },
+ "how-steering": {
+  "ask": [
+   "Hur styr den av sig själv?",
+   "Förklara hur autostyrningen fungerar",
+   "Hur vet traktorn vart den ska?",
+   "Hur pratar boxen och plattan med varandra?"
+  ],
+  "answer": "Mottagaren säger var traktorn är, lutningsgivaren hur den lutar, styrvinkelgivaren vart hjulen pekar. Programmet jämför det med din linje och säger till boxen hur mycket den ska styra. Motorn eller ventilen gör det, många gånger i sekunden."
+ },
+ "how-rtk": {
+  "ask": [
+   "Hur kan GPS vara exakt på en centimeter?",
+   "Hur fungerar RTK?",
+   "Vad gör basstationen?",
+   "Varför är mobilens GPS så mycket sämre?"
+  ],
+  "answer": "Själv slår mottagaren fel på en eller två meter. En station nära dig står på en exakt känd punkt, så den ser hur mycket satelliterna visar fel just nu och säger det till din mottagare. Kvar blir 2 till 3 centimeter."
+ },
+ "how-tilt": {
+  "ask": [
+   "Vad är lutningsgivaren till för?",
+   "Vad gör gyroskopet?",
+   "Varför flyttar sig linjen i en sluttning?",
+   "Behövs BNO-givaren?"
+  ],
+  "answer": "Antennen sitter ungefär 3 meter upp. Lutar traktorn bara 1 grad är antennen redan 5 centimeter vid sidan av mitten mellan hjulen. Lutningsgivaren mäter lutningen, och programmet räknar bort den."
+ },
+ "box-data": {
+  "ask": [
+   "Vad säger boxen just nu?",
+   "Läs av data från boxen",
+   "Hur många grader visar hjulen?",
+   "Kolla elektroniken åt mig"
+  ],
+  "answer": "Det här säger boxen till programmet:"
+ },
+ "counts-per-degree": {
+  "ask": [
+   "Vad är pulser per grad?",
+   "Hjulen svänger mer eller mindre än skärmen visar",
+   "Vad ska jag ställa CPD på?",
+   "Jag har monterat styrvinkelgivaren och nu frågar den efter pulser per grad, vad fyller jag i?"
+  ],
+  "answer": "Det räknar om givarens värde till grader. För högt, och hjulen svänger mer än begärt; för lågt, och de svänger mindre. Gissa inte: {app:Steer Wizard} mäter det medan du kör en jämn cirkel i ungefär 5 kilometer i timmen med RTK."
+ },
+ "ackermann": {
+  "ask": [
+   "Vad gör Ackermann-inställningen?",
+   "Den svänger olika åt vänster och höger",
+   "Ackermann, vad är det för något?",
+   "När jag svänger åt ena hållet stämmer inte den uppmätta vinkeln med cirkeln jag faktiskt kör, vilken inställning är det?"
+  ],
+  "answer": "Inre och yttre framhjul svänger inte lika mycket; den här inställningen tar hänsyn till det. 100 ändrar ingenting. {app:Steer Wizard} mäter det: du kör en jämn cirkel åt vänster med ungefär 20° rattutslag, så räknar den fram värdet."
+ },
+ "max-steer-angle": {
+  "ask": [
+   "Vad är största styrvinkel?",
+   "Den svänger för vitt fast hjulen kunde gå längre",
+   "Hjulen slår i stoppet när den styr",
+   "Vad ska jag sätta som största vinkel som autostyrningen får använda på min traktor?"
+  ],
+  "answer": "Det är den största vinkel autostyrningen begär av hjulen. Sätt den strax före det mekaniska stoppet: mindre ger vida svängar, större trycker mot stoppet. {app:Steer Wizard} kan hitta värdet; då svänger hjulen av sig själva, så håll alla borta."
+ },
+ "invert-was": {
+  "ask": [
+   "Givaren visar åt fel håll",
+   "Den styr bort från linjen till fullt utslag",
+   "Invertera styrvinkelgivaren",
+   "Jag vrider ratten åt höger och siffran på skärmen blir minus, vad nu?"
+  ],
+  "answer": "Högersväng måste ge en positiv vinkel. Visar den minus, slå på {app:Invert WAS} i {app:Auto Steer Configuration}, {app:▶ Full}, fliken {app:Hardware Config}. Stå still och kontrollera det innan du använder autostyrningen."
+ },
+ "invert-motor": {
+  "ask": [
+   "Motorn går åt fel håll",
+   "Jag trycker höger och hjulen går åt vänster",
+   "Vänd motorns rotationsriktning",
+   "Givaren visar rätt åt höger men när programmet vill styra höger snurrar ratten åt vänster"
+  ],
+  "answer": "Se först till att givaren visar höger som plus. Går motorn sedan ändå åt fel håll, ändra {app:Invert motor} i {app:Auto Steer Configuration}, {app:▶ Full}, fliken {app:Hardware Config}. Prova stillastående med {app:Free Drive}, ingen nära hjulen."
+ },
+ "min-pwm": {
+  "ask": [
+   "Vad är minsta effekt för att röra sig?",
+   "Små korrigeringar händer aldrig",
+   "Motorn bara brummar och gör ingenting",
+   "Ratten rör sig först när traktorn redan är långt från linjen, små fel struntar den i"
+  ],
+  "answer": "{app:Minimum To Move (low PWM)} är den minsta effekt som övervinner friktionen i motorn eller ventilen. Höj lite i taget tills hjulen precis svarar på små kommandon. För lågt: de struntar i dem. För högt: ryckig, orolig styrning."
+ },
+ "max-pwm": {
+  "ask": [
+   "Vad är maxgränsen för motorn?",
+   "Ratten snurrar alldeles för häftigt",
+   "Få motorn att vrida långsammare",
+   "Motorn vrider ratten så fort och hårt att jag blir rädd, hur begränsar jag den?"
+  ],
+  "answer": "{app:Max Limit (high PWM)} på fliken {app:Gain / PWM} är den största effekt motorn får, så den begränsar hur fort ratten vrids. Sänk om ratten rör sig häftigt; höj om den inte orkar vrida ratten i tung mark."
+ },
+ "fast-gain": {
+  "ask": [
+   "En andra förstärkning för högre fart",
+   "Bra i fältarbete men nervös när det går fort",
+   "Vinglar bara när jag kör fort",
+   "Jag sprutar fort och sår sakta, kan styrningen ha en annan proportionell förstärkning i hög fart?"
+  ],
+  "answer": "Ja: {app:Gain above 12 km/h (0: off)} på fliken {app:Gain / PWM}. Upp till 8 kilometer i timmen styr den vanliga förstärkningen, från 12 kilometer i timmen den här, däremellan en blandning. Med 0 gäller en förstärkning i alla farter."
+ },
+ "deadzone": {
+  "ask": [
+   "Vad är dödzonen?",
+   "Motorn jagar och tickar hela tiden",
+   "Stoppa det ständiga ryckandet i ratten",
+   "På rak linje får motorn aldrig vila utan puffar fram och tillbaka en hårsmån"
+  ],
+  "answer": "När hjulen är inom {app:Deadzone Heading (°)} från önskad vinkel under den inställda tiden slutar styrningen skicka nya vinklar och motorn vilar. Lite lugnar en ryckig ratt; för mycket gör den slö och den glider från linjen."
+ },
+ "steer-response": {
+  "ask": [
+   "Vad gör styrresponsen?",
+   "Den skär in mot linjen för tvärt",
+   "Gör styrningen lugnare",
+   "I Pure Pursuit finns ett reglage mellan snabb och långsam och jag vet inte vad det ändrar"
+  ],
+  "answer": "{app:Steer Response} är hur långt fram på linjen den siktar. Mot snabb siktar den nära: kvickt, men den kan börja vingla. Mot långsam siktar den långt: lugnt, men sent tillbaka på linjen. Ändra i små steg."
+ },
+ "speed-factor": {
+  "ask": [
+   "Vad är hastighetsfaktorn?",
+   "Vinglar i fart, fint när det går sakta",
+   "Sikta längre fram i högre fart",
+   "Den håller linjen fint i krypfart men ju fortare jag kör desto mer svänger den från sida till sida"
+  ],
+  "answer": "{app:Look-ahead Speed Factor} på fliken {app:Deadzone / Timing} anger hur mycket längre fram Pure Pursuit siktar när du kör fortare. Vinglar den bara i fart, höj lite; är den trög att följa i fart, sänk."
+ },
+ "acquire-factor": {
+  "ask": [
+   "Vad är infångningsfaktorn?",
+   "Hur brant den kör in på linjen",
+   "Kommer mot linjen som en ilsken tjur",
+   "När jag kopplar in en meter eller två från linjen, vilket värde bestämmer hur hårt den svänger dit?"
+  ],
+  "answer": "När du är en bit från linjen används {app:Acquire Factor} gånger den vanliga framförhållningen. Under 1 siktar den närmare och går tillbaka skarpare; över 1 går den tillbaka mjukare. Prova ändringar på öppen mark."
+ },
+ "integral": {
+  "ask": [
+   "Vad gör integralen?",
+   "Den ligger några centimeter bredvid linjen",
+   "Alltid en aning åt ena sidan",
+   "Den kör väldigt stadigt men alltid lite åt samma sida och tar aldrig in det sista"
+  ],
+  "answer": "{app:Integral} lägger sakta på styrning tills avståndet till linjen försvinner. Nollställ först styrvinkelgivaren och rollen, det är oftast där felet sitter. Höj sedan bara lite: för mycket gör att den svänger fram och tillbaka över linjen."
+ },
+ "stanley-sliders": {
+  "ask": [
+   "De två Stanley-reglagen",
+   "Stanley skjuter över linjen",
+   "Stanley är för vild",
+   "Jag valde Stanley och här finns aggressivitet och dämpning av översväng, vilken vrider jag på när?"
+  ],
+  "answer": "{app:Aggressiveness} drar mot linjen: mer går fortare, men den kan köra över. {app:Overshoot Reduction} styr emot det genom att hålla koll på din kurs. Balansera dem tills du når linjen fort utan att svänga. En liten ändring i taget."
+ },
+ "side-hill": {
+  "ask": [
+   "Kompensation för sidlut",
+   "I slänten går den lågt under linjen",
+   "Traktorn glider neråt, vad gör jag",
+   "Tvärs en slänt kasar traktorn hela tiden ner under linjen, finns det en inställning som styr emot?"
+  ],
+  "answer": "{app:Side-hill Compensation} i {app:▶ Full}, fliken {app:Algorithm}, lägger på styrning uppåt för varje grads lutning. Den börjar på 0. Kontrollera först rollens nolläge, höj sedan i pyttesmå steg i en slänt du känner."
+ },
+ "uturn-compensation": {
+  "ask": [
+   "U-svängskompensation",
+   "Den kör svängen för vitt eller för snävt",
+   "Kör förbi vid varje vändning på vändtegen",
+   "Den automatiska svängen ritas bra men traktorn går utanför den ritade banan, vad kan jag ändra?"
+  ],
+  "answer": "{app:U-Turn Compensation} i {app:▶ Full}, fliken {app:Algorithm}, flyttar styrningen i svängar: mot minus blir det längre ut, mot plus snävare in. Går traktorn utanför banan, gå lite mot plus; skär den innanför, mot minus."
+ },
+ "min-steer-speed": {
+  "ask": [
+   "Den släpper när jag kör sakta",
+   "Autostyrningen faller ur efter några sekunders krypkörning",
+   "Varför kopplar den ur när jag saktar in",
+   "Jag kör mycket sakta med sättaren och efter en stund stänger styrningen av sig själv"
+  ],
+  "answer": "Under {app:Min steer speed} i ungefär 8 sekunder stänger autostyrningen av. Sänk värdet eller sätt 0 för ingen gräns, på fliken {app:Speed Limits}. Över {app:Max steer speed} stänger den av direkt."
+ },
+ "wheel-sensors": {
+  "ask": [
+   "Den släpper av sig själv på gupp",
+   "Avstängningen vid hand på ratten är för känslig",
+   "Faller ur vid varje spår",
+   "Jag har en tryckgivare för styrningen och den kopplar ur fast jag aldrig rört ratten"
+  ],
+  "answer": "På fliken {app:Turn Sensors} har varje givare ett utlösningsvärde. Autostyrningen släpper när avläsningen når dit: för lågt, och gupp stänger av den; för högt, och du måste dra hårt. Höj eller sänk i små steg och prova sedan att ett tag i ratten fortfarande släpper den."
+ },
+ "send-save": {
+  "ask": [
+   "Måste jag trycka på skicka och spara?",
+   "Jag ändrade men ingenting händer",
+   "Få in mina inställningar i styrboxen",
+   "När jag har flyttat styrreglagen, hur kommer de nya värdena till styrboxen under sätet?"
+  ],
+  "answer": "Tryck på {app:Send+Save} eller {app:OK} i {app:Auto Steer Configuration}: då sparas värdena och skickas till styrmodulen. Det kräver att styrningen manövreras från din skärm. Ändra en sak, skicka, och prova sedan sakta."
+ },
+ "steer-defaults": {
+  "ask": [
+   "Återställ styrinställningarna",
+   "Jag har trasslat till alla reglage",
+   "Börja om med styrningen från början",
+   "Jag har vridit på så mycket att den kör sämre än förut, kan jag gå tillbaka till hur det var i början?"
+  ],
+  "answer": "{app:Defaults} i {app:Auto Steer Configuration} sätter tillbaka styrinställningarna till utgångsvärdena, efter en fråga. Kalibreringen av styrvinkelgivaren kan behöva göras om, så kontrollera den innan du kör. {app:Steer Wizard} leder dig igenom."
+ },
+ "smart-was-needs": {
+  "ask": [
+   "Smart WAS samlar inga mätvärden",
+   "Verkställ-knappen är grå i Smart WAS",
+   "Hur ska jag köra för Smart WAS?",
+   "Jag startade den smarta nollställningen av givaren och kör runt men antalet mätvärden ökar knappt"
+  ],
+  "answer": "Den räknar bara med autostyrningen på, över 2 kilometer i timmen, nära linjen och på raka sträckor; svängar räknas inte. Jobba som vanligt med långa raka drag. Tryck på {app:Apply} efter minst 200 mätvärden och 40 % säkerhet."
+ },
+ "heading-fusion": {
+  "ask": [
+   "Vad är kursfusionen?",
+   "Pilen darrar i låg fart",
+   "Kursen hoppar som tokig",
+   "Det finns ett reglage som blandar lutningsgivaren och satelliterna för riktningen, var ska det stå?"
+  ],
+  "answer": "{app:Heading fusion} anger hur starkt GPS rättar riktningen från IMU. Mer följer GPS snabbare men darrar mer i låg fart; mindre är lugnare men rättar avdrift sakta. Det börjar på 30 %; ändra lite."
+ },
+ "min-gps-step": {
+  "ask": [
+   "Vad är minsta GPS-steg?",
+   "Traktorn snurrar på skärmen när jag står still",
+   "Kartan vrider sig när jag stannar",
+   "När jag står stilla vrider sig den lilla traktorn åt än det ena, än det andra hållet, vilken inställning hjälper?"
+  ],
+  "answer": "Med en antenn struntar den i förflyttningar mindre än {app:Min GPS step}, så att riktningen inte hoppar när du står eller kryper. Höj lite om den hoppar; för stort, och riktningen uppdateras sent."
+ },
+ "fix-to-fix": {
+  "ask": [
+   "Vad är avståndet fix till fix?",
+   "Riktningen uppdateras sakta i kurvor",
+   "Kursen släpar efter mig",
+   "Hur långt måste traktorn köra innan programmet räknar ut åt vilket håll den pekar?"
+  ],
+  "answer": "Riktningen tas mellan två positioner med minst {app:Fix-to-fix dist} emellan. Kortare reagerar snabbare men blir stökigare; längre är stadigare men segare. Det börjar på en halv meter."
+ },
+ "reverse-detection": {
+  "ask": [
+   "Traktorn vänder sig om på skärmen när jag backar",
+   "Den märker inte att jag backar",
+   "Känna av backväxeln",
+   "När jag backar in mot vändtegen pekar ritningen på skärmen plötsligt åt andra hållet"
+  ],
+  "answer": "Slå på {app:Reverse detection} på GPS-sidan i {app:Configure Vehicle…}. Då ser programmet på rörelsen och IMU att du backar. Är riktningen ändå fel, kör några meter framåt."
+ },
+ "dual-antenna-settings": {
+  "ask": [
+   "Inställningar för två antenner",
+   "Traktorn pekar åt sidan med två antenner",
+   "Ställa in min dubbelantenn",
+   "Jag har satt två antenner bredvid varandra och riktningen på skärmen är vriden ett kvarts varv"
+  ],
+  "answer": "Slå på {app:Dual GPS} på GPS-sidan i {app:Configure Vehicle…}. {app:Heading offset (°)} vrider den uppmätta riktningen tills den stämmer med traktorn, till exempel när antennerna inte sitter i rät vinkel mot körriktningen. Kontrollera på en rak körning."
+ },
+ "roll-filter": {
+  "ask": [
+   "Vad gör rollfiltret?",
+   "Positionen skakar på ojämn mark",
+   "Lutningsvärdet hoppar vid varje gupp",
+   "Lutningssiffran fladdrar hela tiden över fårorna och linjen vinglar med den"
+  ],
+  "answer": "{app:Roll filter} jämnar ut lutningsvärdet. Mer ger ett stadigare värde men senare reaktion, så i växlande sluttningar kommer rättningen sent. Höj bara så mycket som behövs."
+ },
+ "roll-invert": {
+  "ask": [
+   "Är rollen åt rätt håll?",
+   "I slänter blir det värre med lutningsgivaren",
+   "Vänd på lutningsriktningen",
+   "Hur provar jag om lutningsgivaren rättar åt rätt sida?"
+  ],
+  "answer": "Luta traktorn åt höger, till exempel med ena sidan uppe på en kloss: rollen måste visa ett positivt tal. Går det minus, slå på {app:Invert roll}. Är sidan fel blir positionsfelet i slänter större i stället för mindre."
+ },
+ "gps-dot-colours": {
+  "ask": [
+   "Vad betyder GPS-prickens färger?",
+   "Pricken högst upp blev orangegul",
+   "Röd prick där uppe, är det illa?",
+   "Den lilla runda lampan bredvid GPS-texten byter färg och jag vill veta vad varje färg står för"
+  ],
+  "answer": "Grönt är RTK-fix, orangegult är RTK-float, blått är DGPS, gult är vanlig GPS och rött är ingen position. Grått betyder att inga GPS-data kommer in alls. För noggrant arbete, vänta på grönt."
+ },
+ "module-dot": {
+  "ask": [
+   "Modullampan blinkar",
+   "En blinkande lampa högst upp på skärmen",
+   "Vad betyder den blinkande pricken?",
+   "Pricken för modulerna var grön i går och i dag blinkar den hela tiden"
+  ],
+  "answer": "Fast grönt: alla väntade moduler hörs. Blinkande orangegult: några saknas. Blinkande rött: inga. Tryck på den för att se vilken, och kontrollera sedan dess ström och kabel."
+ },
+ "section-colours": {
+  "ask": [
+   "Vad betyder färgerna på sektionsknapparna?",
+   "En sektionsknapp har en konstig färg",
+   "Varför är den orange nu?",
+   "Raden med numrerade knappar längst ner blir röd, grön, gul och andra färger, vad är vad?"
+  ],
+  "answer": "Rött är av, gult är på för hand, grönt är på av automatiken och grått är automatik som inte arbetar just nu. Orange håller på att slå på och turkos håller på att slå av. Tryck på en knapp för att växla mellan av, automatiskt och på."
+ },
+ "min-coverage": {
+  "ask": [
+   "Vad är minsta täckning?",
+   "Den lämnar små luckor osprutade",
+   "För mycket dubbelsprutning i ändarna",
+   "Sektionerna slår på igen över mark som nästan är klar, eller så hoppar de över smala remsor, vilket värde är det?"
+  ],
+  "answer": "{app:Min coverage (%)} avgör när en sektion slår på över delvis bearbetad mark. Vid 100 räcker en liten lucka för att slå på den: inga missar, mer överlapp. Lägre värden lämnar små luckor och sparar medel."
+ },
+ "slow-speed-cutoff": {
+  "ask": [
+   "Sektionerna slår av när jag saktar in",
+   "Inget fungerar när jag kryper eller backar",
+   "Sprutningen stannar i krypfart, varför",
+   "När jag nästan stannar eller backar stängs alla automatiska sektioner, kan jag ändra vid vilken fart?"
+  ],
+  "answer": "Under {app:Slow speed cutoff} slår automatiska sektioner av, och även när du backar. Sätt värdet lägre om du jobbar mycket sakta, på redskapssidan {app:Sections}. Sektioner som slagits på för hand förblir på."
+ },
+ "coverage-margin": {
+  "ask": [
+   "Vad är täckningsmarginalen?",
+   "Tunna omålade strimlor mellan dragen",
+   "Fåniga smala vita ränder kvar",
+   "Kartan visar väldigt smala tomma remsor mellan mina drag fast jag körde precis på linjen"
+  ],
+  "answer": "{app:Coverage margin} breddar det målade några centimeter på var sida, så att GPS-darret inte lämnar hårfina glipor. Det ändrar bara registreringen och omkopplingen, inte din körning. Ett stort värde döljer riktiga missar."
+ },
+ "boundary-sections": {
+  "ask": [
+   "Sektionerna vid fältkanten",
+   "Den sprutar över gränsen eller lämnar en remsa",
+   "Kantdraget blir osprutat",
+   "Ska en sektion slå av så fort ena änden sticker ut över gränsen, eller vara på längre?"
+  ],
+  "answer": "{app:Off outside boundary} stänger en sektion när den når utanför. {app:On while half inside} håller den på så länge minst halva är innanför: ingen remsa blir kvar längs kanten, men lite hamnar utanför. Nära vatten eller granne, låt den andra vara av."
+ },
+ "turn-off-delay": {
+  "ask": [
+   "Vad är avstängningsfördröjningen?",
+   "Jag vill att sektionen går lite längre",
+   "Slår av för tidigt i slutet",
+   "Går det att få sektionerna att vara öppna en sekund efter att de fått order att stänga?"
+  ],
+  "answer": "{app:Turn off delay (s)} håller en sektion på så länge efter att den fått order att slå av. Det fungerar bara när framförhållningen för avslag är 0: använd den ena, inte båda."
+ },
+ "zones": {
+  "ask": [
+   "Sektioner samlade i zoner",
+   "Jag har för många munstycken att trycka ett och ett",
+   "48 knappar är galenskap, gruppera dem",
+   "Min breda bom har många små sektioner, kan en knapp slå en hel grupp av dem?"
+  ],
+  "answer": "Ja: välj {app:Zones} på redskapssidan {app:Sections}. Du ställer in upp till 8 zoner och sista sektionen i varje; en zon har en knapp och dess sektioner slås tillsammans för hand."
+ },
+ "work-switch": {
+  "ask": [
+   "Vad är arbetsbrytaren?",
+   "Sektionerna ska följa med när redskapet sänks",
+   "Slå på sektionerna när jag sänker såmaskinen",
+   "Kan en brytare på trepunktslyften tala om för programmet att jag jobbar nu?"
+  ],
+  "answer": "En {app:Work switch} på redskapet eller lyften talar om för programmet när du arbetar. På redskapssidan {app:Switches} väljer du om den styr automatiska eller manuella sektioner och om sluten eller öppen betyder arbete. Prova stillastående."
+ },
+ "tool-type": {
+  "ask": [
+   "Vilken redskapstyp ska jag välja?",
+   "Redskapet svänger fel på kartan",
+   "Buret eller bogserat, vilken knapp?",
+   "Jag har en såmaskin med tank på en vagn mellan traktorn och såaggregatet, vad väljer jag?"
+  ],
+  "answer": "{app:Rear Fixed} för trepunkt bak, {app:Front Fixed} fram, {app:Trailing} för ett redskap draget i dragbommen, {app:TBT} när en vagn går mellan traktor och redskap. Fel typ lägger den målade ytan på fel ställe."
+ },
+ "reversible-plough": {
+  "ask": [
+   "Offset för en växelplog",
+   "Plogens offset hamnar på fel sida på vägen tillbaka",
+   "Plogen vänds men inte på kartan",
+   "Min plog arbetar åt ena sidan och vänds i varje ände, hur talar jag om det för programmet?"
+  ],
+  "answer": "Slå på {app:Reversible plough} på redskapssidan {app:Offset} och skriv in offset som den är när du kör från A till B. Programmet byter sedan sida av sig självt på vägen tillbaka."
+ },
+ "trailing-pivot": {
+  "ask": [
+   "Redskapet före eller efter sina hjul?",
+   "Bogserat redskap målar lite tidigt eller sent",
+   "Pivå-inställningen, vad är den till för",
+   "Mitt bogserade redskap arbetar en bit framför sina egna hjul, var skriver jag in det?"
+  ],
+  "answer": "Skriv på redskapssidan {app:Pivot} hur långt arbetslinjen är från redskapets egna hjul och välj {app:Tool ahead of its wheels} eller bakom. Det används bara för bogserade redskap och TBT."
+ },
+ "antenna-behind": {
+  "ask": [
+   "Antennens avstånd: plus eller minus?",
+   "Antennen sitter bakom bakaxeln",
+   "Åt vilket håll räknar jag antennavståndet?",
+   "Varifrån mäter jag antennens avstånd framåt på en traktor, och på en tröska?"
+  ],
+  "answer": "{app:Antenna pivot} mäts från bakaxeln på en vanlig traktor, framåt är plus, bakåt är minus. På en tröska och på en midjestyrd traktor mäts det från framaxeln."
+ },
+ "hydraulic-times": {
+  "ask": [
+   "Lyfttider för hydrauliken",
+   "Redskapet går bara halvvägs upp",
+   "Lyfter för sent vid vändtegen",
+   "Trepunkten börjar lyfta när jag redan är inne på vändtegen och kommer inte helt upp"
+  ],
+  "answer": "Ställ på sidan {app:Machine} in {app:Raise time} och {app:Lower time}, hur många sekunder ventilen går, och {app:Look ahead}, hur tidigt den börjar. Mät med klocka och prova utan någon nära lyften."
+ },
+ "relay-pins": {
+  "ask": [
+   "Vilken utgång styr vilken sektion?",
+   "Sektion 1 öppnar fel ventil",
+   "Ventilerna är helt huller om buller",
+   "Andra knappen på skärmen slår på tredje munstycksgruppen, hur rättar jag till det?"
+  ],
+  "answer": "Öppna {app:Pin Config} på sidan {app:Machine}: välj för varje stift dess sektion, lyft upp eller ner, eller körspår. Tryck sedan på {app:Save Profile}. Prova utgångarna stillastående, ingen nära rörliga delar."
+ },
+ "turn-radius": {
+  "ask": [
+   "Vilken svängradie ska jag skriva in?",
+   "Svängen är snävare än traktorn klarar",
+   "Traktorn klarar inte den öglan",
+   "Vilket tal sätter jag som radie för den automatiska svängen så att dragbommen inte går sönder?"
+  ],
+  "answer": "Skriv i {app:Radius} en cirkel du bekvämt kan köra med redskapet: dragbom eller kraftöverföringsaxel får inte ta i, inga däck får skava. För liten, och den kan inte följa; större kräver mer plats i varje ände."
+ },
+ "settling-distance": {
+  "ask": [
+   "Vad är insvängningssträckan?",
+   "Efter vändningen står det fortfarande snett när arbetet börjar",
+   "Kommer in på raden på tvären",
+   "Svängen är slut och redskapet behöver en lång bit innan det följer den nya linjen ordentligt"
+  ],
+  "answer": "{app:Settling distance} är den raka sträcka du behöver på nästa drag för att vara tillbaka på linjen efter en sväng. Ett långt bogserat redskap behöver mer. Kortare gör att svängarna får plats i fler dragändar."
+ },
+ "max-turn-length": {
+  "ask": [
+   "Vad är största svänglängd?",
+   "Den säger att svängen är för lång",
+   "Vägrar svänga för att det blir för långt",
+   "Programmet vill inte vända och säger att svängen skulle kräva fler meter än tillåtet"
+  ],
+  "answer": "{app:Max Turn Length} är den längsta automatiska sväng den får planera, i meter. En längre vägras och du vänder för hand. Höj om du vill göra breda hopp över många drag; sänk om den planerar stora omvägar."
+ },
+ "tram-width": {
+  "ask": [
+   "Körspårens bredd och vilken sida",
+   "Körspåren hamnar vid fel hjul",
+   "Körspåren blir fel, på fel sida",
+   "Sprutan är 24 meter och såmaskinen 4 meter, vad skriver jag in så att hjulspåren hamnar rätt?"
+  ],
+  "answer": "{app:Tram width} är avståndet mellan körspåren, oftast sprutans bredd. Kommer märkningen på fel sida av såmaskinen, använd {app:Swap outer / inner} på sidan {app:Tram}. Kontrollera första draget i fält."
+ },
+ "tram-first-pass": {
+  "ask": [
+   "Vid vilket drag börjar körspåren?",
+   "Första körspåret kommer i fel varv",
+   "Körspåret på fel rad",
+   "Jag vill att det första hjulspåret görs i andra varvet och inte i det första"
+  ],
+  "answer": "Sätt {app:First tram pass} på sidan {app:Tram} till det drag där körspåren börjar. Räkna från ditt första drag och kontrollera ritningen innan du sår."
+ },
+ "lightbar": {
+  "ask": [
+   "Ljusramp eller styrindikator?",
+   "Lampraden högst upp är för grov",
+   "Gör prickarna känsligare",
+   "Det finns lampor högst upp på kartan när jag styr för hand, hur ändrar jag vad de visar?"
+  ],
+  "answer": "Välj i {app:Screen & Alerts} under {app:Guidance Bar} antingen {app:Light Bar} för ditt avstånd från linjen eller {app:Steer Bar} för styrvinkeln. {app:cm per pixel} ställer ljusrampen: mindre värde reagerar på mindre fel."
+ },
+ "draw-boundary": {
+  "ask": [
+   "Rita gränsen utan att köra",
+   "Hinner inte köra runt fältet",
+   "Kan man göra gränsen från soffan?",
+   "Kan jag klicka på fältets hörn på flygbilden i stället för att köra hela vägen runt?"
+  ],
+  "answer": "Ja: välj {app:Draw on Map} i {app:Boundary} och tryck på hörnen i satellitbilden; det kräver internet. Bilden stämmer kanske inte exakt, så kontrollera kanten med traktorn innan du litar på den nära diken."
+ },
+ "boundary-side": {
+  "ask": [
+   "Spela in gränsen på andra sidan",
+   "Gränsen hamnade en halv bredd fel",
+   "Kanten ritas innanför den riktiga",
+   "När jag kör runt fältet, vilken sida av redskapet tar programmet som gräns?"
+  ],
+  "answer": "Välj under inspelningen {app:Left side} eller {app:Right side} för den kant som går längs staketet, och {app:At the tool} eller vid antennen. Ställ in det innan du startar och håll den kanten på den riktiga gränsen."
+ },
+ "contour-paths": {
+  "ask": [
+   "Ta bort konturspåren",
+   "Konturen följer ett gammalt felaktigt spår",
+   "Gammalt konturskräp, släng det",
+   "Med kontur på hakar den hela tiden upp sig på ett spår från förra gången som jag inte vill ha längre"
+  ],
+  "answer": "Öppna linjemenyn längst ner och välj {app:Delete Contour Paths}. Det tar bort det här fältets inspelade konturspår; körd yta och AB-linjer finns kvar. Det går inte att ångra."
+ },
+ "import-tracks": {
+  "ask": [
+   "Använda linjer från ett annat fält",
+   "Jag har gjort samma linje två gånger",
+   "Kopiera över AB-linjer",
+   "Jag har bra styrlinjer sparade i ett fält och vill ha dem i det nya utan att köra igen"
+  ],
+  "answer": "Öppna det här fältet, tryck på {app:Field Tools}, sedan {app:Import Tracks}, och välj det andra fältet och linjerna. De behåller sin plats på jorden, så det passar samma mark, inte ett fält långt bort."
+ },
+ "hotkeys": {
+  "ask": [
+   "Tangentbordsgenvägar i programmet",
+   "Jag har kopplat in tangentbord eller knappar",
+   "Vilken tangent slår på autostyrningen?",
+   "Kan jag ha en liten knappsats med riktiga knappar för det viktigaste i stället för att trycka på skärmen?"
+  ],
+  "answer": "Ja. Från början är A autostyrning, M manuella sektioner, N automatiska sektioner, G en flagga, P flyttar linjen till dig, T och Y knuffar den i sidled. Byt tangenter under {app:Hotkeys} i menyn."
+ },
+ "ntrip-port": {
+  "ask": [
+   "Vad är NTRIP-port och mountpoint?",
+   "Vilket nummer ska stå i port",
+   "Fylla i NTRIP-fälten",
+   "RTK-leverantören skickade en lista med adress, port och mountpoint, var ska vart och ett in?"
+  ],
+  "answer": "{app:Host} är serverns adress, {app:Port} dess nummer, ofta 2101, {app:Mount} basen eller nätet du använder, och {app:User} och {app:Pass} din inloggning. {app:Find mount points} listar dem; stora och små bokstäver spelar roll."
+ },
+ "ntrip-fixed-position": {
+  "ask": [
+   "Skicka en fast position till castern",
+   "Ansluten men inga korrektioner kommer",
+   "Castern vill ha min position, va",
+   "Servern släpper in mig men skickar ingenting, någon sa att den måste veta var traktorn är"
+  ],
+  "answer": "Vissa tjänster skickar data först när de får din position; programmet skickar mottagarens. Om du måste, bocka i {app:Tell the caster a fixed position instead of the receiver's} och tryck på {app:Where the tractor is now}. En position långt bort ger fel korrektioner."
+ },
+ "gps-how-it-works": {
+  "ask": [
+   "Hur vet GPS var jag är?",
+   "Förklara satellitpositionering för mig",
+   "Vad håller satelliterna egentligen på med när de bestämmer min position?",
+   "Varför behövs det minst fyra satelliter?"
+  ],
+  "answer": "Antennen tar tid på signalerna för att mäta hur långt det är till varje satellit, och räknar ut var avstånden möts. Den behöver minst fyra satelliter, eftersom felet i dess egen klocka också måste lösas. Fler, väl spridda på himlen, ger stadigare läge."
+ },
+ "gps-systems": {
+  "ask": [
+   "Vilka satellitsystem finns det?",
+   "GPS, GLONASS, Galileo, vad är skillnaden",
+   "Det står GNSS överallt istället för GPS, är det något annat?",
+   "Räknas Beidou och Galileo?"
+  ],
+  "answer": "GPS är det amerikanska, GLONASS är ryskt, Galileo europeiskt och BeiDou kinesiskt; alla fyra täcker hela världen. Japan och Indien har regionala system. GNSS är det gemensamma namnet för dem alla. En mottagare som använder flera ser fler satelliter."
+ },
+ "gps-more-satellites": {
+  "ask": [
+   "Varför är fler satelliter bättre?",
+   "Det gick sämre med få satelliter",
+   "Ibland har jag massor av satelliter och nästa timme få, spelar det roll för styrningen?",
+   "Vad är DOP och HDOP?"
+  ],
+  "answer": "Fler satelliter ger mottagaren mer att välja på och bättre spridning på himlen. Det är spridningen som räknas: HDOP och PDOP beskriver den, och lägre är bättre. Många satelliter lågt bakom träd eller byggnader kan ändå ge dålig noggrannhet."
+ },
+ "gps-multipath": {
+  "ask": [
+   "Vad är flervägsfel?",
+   "Positionen hoppar intill den stora ladan",
+   "Linjen blir tokig när jag jobbar nära silon och plåttaket, vad händer?",
+   "Signalen studsar mot saker"
+  ],
+  "answer": "Satellitsignalerna studsar mot väggar, skjul, plåt och vatten, och mottagaren tar den längre vägen för sann. Då kan positionen hoppa eller tappa RTK-fix. Montera antennen högt med fri sikt, och styr för hand nära stora reflekterande föremål."
+ },
+ "gps-trees": {
+  "ask": [
+   "Varför tappar jag RTK under träd?",
+   "Fixen faller bort vid häcken",
+   "Längs skogskanten på skiftet rasar noggrannheten och kommer tillbaka längre ut",
+   "Kan den se genom löv?"
+  ],
+  "answer": "Träd och byggnader skymmer och reflekterar signalerna, och RTK måste följa satelliterna utan avbrott. Det går ner till float och får fix igen när himlen öppnar sig. Var beredd att styra för hand där, och kontrollera linjen innan du litar på den."
+ },
+ "gps-solar-storm": {
+  "ask": [
+   "Kan en solstorm störa GPS?",
+   "Norrsken och min RTK är dålig",
+   "Allt är inställt som vanligt men noggrannheten är usel i hela trakten, kan det vara solen?",
+   "Soleruption, ingen fix"
+  ],
+  "answer": "Ja. En kraftig storm högt i atmosfären kan öka felen, från ungefär en meter till tiotals meter utan korrektion, och kan slå ut RTK. Titta på en rymdvädersrapport, till exempel från NOAA. Är det den, vänta; ändra inte dina inställningar."
+ },
+ "gps-sbas": {
+  "ask": [
+   "Vad är EGNOS och WAAS?",
+   "Gratis korrektion från satellit",
+   "Kan jag köra utan RTK med gratissignalen?",
+   "Räcker EGNOS till sprutning?"
+  ],
+  "answer": "Det är gratis korrektioner som skickas via satellit: EGNOS i Europa, WAAS i Nordamerika, andra på andra håll. Mellan dragen kan du räkna med ungefär 15 till 30 centimeter, och linjerna flyttar sig med tiden. Bra för grov spridning, inte för radgrödor."
+ },
+ "gps-ppp": {
+  "ask": [
+   "Vad är PPP-korrektion?",
+   "Korrektion utan basstation",
+   "Ingen bas i närheten och ingen mobiltäckning, finns det något annat sätt att få bra noggrannhet?",
+   "Varför tar PPP så lång tid att ställa in sig?"
+  ],
+  "answer": "PPP rättar satelliternas banor och klockor, så ingen basstation i närheten behövs. Det når decimetrar till några få centimeter, men måste först konvergera: från några minuter till en halvtimme eller mer, beroende på tjänsten. Vänta på det innan du lägger linjer."
+ },
+ "rtk-float-to-fix": {
+  "ask": [
+   "Hur länge tills RTK-fix?",
+   "Fortfarande float efter uppstart",
+   "Jag står på gården med float och tiden går, ska jag vänta eller är något fel?",
+   "Fixen kommer och går"
+  ],
+  "answer": "Med öppen himmel och bra korrektion kommer fix oftast inom några sekunder till några minuter. Blir det kvar på float, flytta dig från träd och byggnader och kontrollera att korrektionsdata kommer in. En avlägsen bas eller reflexer gör det långsammare."
+ },
+ "rtk-base-distance": {
+  "ask": [
+   "Hur långt bort får RTK-basen vara?",
+   "Basen är 4 mil bort, går det bra?",
+   "Spelar avståndet till stationen roll?",
+   "Jag valde en gratisstation långt bort och fixen är ostadig, beror det på avståndet?"
+  ],
+  "answer": "Ha den så nära du kan; ungefär 10 till 20 kilometer är vanligt och bekvämt för en enskild bas. Felet växer med avståndet, och fixen blir långsammare och ostadigare. Välj närmaste mountpoint, eller en nätverks-RTK-tjänst."
+ },
+ "rtk-correction-age": {
+  "ask": [
+   "Vad är korrektionens ålder?",
+   "Åldern bara stiger",
+   "Siffran för hur gammal korrektionen är gick upp till trettio och sedan tappade jag fix, varför?",
+   "Gamla korrektioner"
+  ],
+  "answer": "Det är tiden sedan den senaste användbara korrektionen nådde mottagaren. Normalt ligger den på några sekunder. Stiger den hela tiden är internet- eller radiolänken bruten; efter en gräns, ofta 60 sekunder, slutar mottagaren använda den."
+ },
+ "rtk-vrs": {
+  "ask": [
+   "Vad är VRS eller nätverks-RTK?",
+   "Virtuell basstation",
+   "Varför vill tjänsten ha min position?",
+   "Leverantören har en mountpoint för hela landet istället för en station nära mig, hur funkar det?"
+  ],
+  "answer": "Tjänsten använder flera stationer och räknar fram korrektioner för platsen där du är, som om en bas stod intill. Därför måste mottagaren skicka sin position till castern. Är den sändningen avstängd kan en sådan mountpoint ge ingenting."
+ },
+ "rtk-radio": {
+  "ask": [
+   "Kan jag använda radio istället för internet?",
+   "Ingen mobiltäckning på mina fält",
+   "Det är nästan ingen täckning här, kan jag skicka korrektionen från min egen bas direkt?",
+   "Radiolänkens räckvidd"
+  ],
+  "answer": "Ja, din egen bas kan skicka korrektionen via radio. Den behöver fri väg: kullar, träd och byggnader kortar räckvidden, så sätt radioantennen så högt du kan. Vilken frekvens och effekt som är tillåten bestäms av reglerna där du är."
+ },
+ "rtk-base-place": {
+  "ask": [
+   "Var ska jag ställa basstationen?",
+   "Bästa platsen för basantennen",
+   "Min bas ger dålig fix, var ska jag flytta den",
+   "Jag vill sätta en egen bas på gården, på taket eller silon, vad ska jag tänka på?"
+  ],
+  "answer": "Sätt antennen högt, med öppen himmel runt om, borta från plåttak, väggar och träd som reflekterar. Håll den borta från starka sändare och kraftledningar. Fäst den stelt: rör sig antennen bara lite, följer dina linjer med."
+ },
+ "rtk-base-position": {
+  "ask": [
+   "Hur får jag fram basens position?",
+   "Koordinater till min egen bas",
+   "Jag har satt upp basstationen och den vill ha latitud, longitud och höjd, var får jag exakta värden?",
+   "Mäta in basen"
+  ],
+  "answer": "Bäst är en inmätt punkt, eller koordinater mätta med korrektion från en annan känd station. Skriv sedan in dem i basen som fast position. Ett fel där flyttar alla dina positioner lika mycket."
+ },
+ "rtk-survey-in": {
+  "ask": [
+   "Vad är självinmätning på basen?",
+   "Basen mäter in sig själv",
+   "Min bas har räknat medelvärde jättelänge och börjar inte sända, vad gör den?",
+   "Survey in, hur länge"
+  ],
+  "answer": "Basen tar ett medelvärde på sin egen position innan den börjar sända. Det går fort men är bara bra på en meter eller mer, och kan bli annorlunda nästa gång. Duger för i dag; för linjer du sparar, spara en fast position och använd alltid den."
+ },
+ "rtk-base-moved": {
+  "ask": [
+   "Linjerna har flyttat sig efter att basen flyttats",
+   "Alla drag ligger fel sedan basen flyttades",
+   "Vi startade om basen efter vintern och alla sparade fält ligger en halv meter i sidled, varför?",
+   "Ny bas, gamla linjer"
+  ],
+  "answer": "Dina positioner mäts från basens koordinater. Har basen flyttats, mätts in på nytt eller har du bytt station, förskjuts allt. Lägg tillbaka den gamla positionen om du sparat den, eller kontrollera mot ett känt märke och flytta linjerna."
+ },
+ "gps-f9p-um982": {
+  "ask": [
+   "F9P eller UM982, vad är skillnaden?",
+   "Vilket mottagarchip är bäst?",
+   "Jag ska köpa mottagare och folk pratar om F9P och UM982, vad skiljer dem åt?",
+   "Unicore eller u-blox"
+  ],
+  "answer": "Båda ger RTK på centimeternivå. u-blox F9P har en antenn per modul, så för kurs behövs två moduler. Unicore UM982 tar två antenner på en modul och ger kursen själv. Kontrollera att din box och programvara stöder den du köper."
+ },
+ "gps-update-rate": {
+  "ask": [
+   "Vilken uppdateringstakt behöver GPS:en?",
+   "Positionen uppdateras bara en gång i sekunden",
+   "Traktorn på skärmen rör sig i steg och autostyrningen reagerar sent, hur ofta ska positionen komma?",
+   "Kartan hackar och styrningen är slö"
+  ],
+  "answer": "För automatisk styrning ska mottagaren ge ungefär 10 positioner i sekunden. Vid 1 i sekunden reagerar styrningen sent och kartan hoppar. Kontrollera mottagarens inställningar och ladda in rätt konfiguration i den."
+ },
+ "gps-shaking-still": {
+  "ask": [
+   "Positionen hoppar när jag står still",
+   "Traktorn på skärmen vandrar när den är parkerad",
+   "Jag står stilla på fältet och positionen flyttar runt av sig själv, vad ska jag kontrollera?",
+   "Står still men pricken dansar"
+  ],
+  "answer": "Se efter om du har RTK-fix; utan den är en viss vandring normal. Kontrollera sedan att antennen ser öppen himmel, att inget av metall reflekterar i närheten, att korrektionen kommer in och att mottagaren är inställd på 10 positioner i sekunden."
+ },
+ "el-multimeter-volts": {
+  "ask": [
+   "Hur mäter jag spänning?",
+   "Använda multimeter på traktorn",
+   "Jag köpte en billig mätare och vill se om det kommer ström till kontakten, var ska sladdarna och vredet vara?",
+   "Visa hur jag kollar att det finns ström"
+  ],
+  "answer": "Ställ mätaren på likspänning, svart sladd i COM, röd i V-uttaget. Svart mot en ren jordpunkt eller batteriets minuspol, röd mot punkten du testar. Mät aldrig spänning med röda sladden i A-uttaget: det blir kortslutning."
+ },
+ "el-continuity": {
+  "ask": [
+   "Hur testar jag om en ledning är av?",
+   "Pipprov med mätaren",
+   "Jag misstänker att en ledare i kabelstammen är bruten under isoleringen, hur kan jag bevisa det?",
+   "Är kabeln trasig inuti?"
+  ],
+  "answer": "Bryt strömmen först. Ställ mätaren på genomgång, dra ur båda ändar och håll en mätspets i var ände av samma ledare. Pip betyder att den är hel, inget pip att den är av. Vicka på kabeln medan du lyssnar."
+ },
+ "el-battery-voltage": {
+  "ask": [
+   "Vilken spänning ska batteriet ha?",
+   "Är mitt batteri urladdat?",
+   "Elektroniken beter sig konstigt och jag vill veta om batteriet är laddat och generatorn fungerar",
+   "Laddningsspänning"
+  ],
+  "answer": "I vila är ungefär 12,6 volt fullt, 12,2 volt ungefär halvt, 12,0 volt eller lägre nästan tomt. Med motorn igång vänta dig ungefär 13,5 till 14,7 volt; ligger det långt utanför, låt kontrollera laddningen. För 24-voltsmaskiner blir värdena dubbla."
+ },
+ "el-voltage-drop": {
+  "ask": [
+   "Skärmen startar om när jag startar motorn",
+   "Allt bootar om vid start",
+   "När jag vrider om nyckeln blir plattan och styrboxen svarta och kommer tillbaka, är något trasigt?",
+   "Strömdipp vid start"
+  ],
+  "answer": "Startmotorn drar ner spänningen och elektroniken startar om. Kontrollera batteriets laddning, rengör och dra åt batteri- och jordanslutningarna, och ta matningen direkt från batteriet. Starta motorn först och slå sedan på styrsystemet."
+ },
+ "el-drop-test": {
+  "ask": [
+   "Hur hittar jag en dålig jord?",
+   "Testa en jordanslutning",
+   "Lampor lyser svagt, givare ger konstiga värden och felen kommer och går, hur testar jag jordflätan med mätaren?",
+   "Konstiga fel överallt, kanske jordfel"
+  ],
+  "answer": "Mät spänningen mellan batteriets minuspol och komponentens jord medan den är påslagen och drar ström. Mer än ungefär 0,1 till 0,2 volt tyder på dålig jord: ta isär, gör rent till blank metall, dra åt och mät igen."
+ },
+ "el-fuse": {
+  "ask": [
+   "En säkring går hela tiden",
+   "Säkringen gick, får jag sätta i en större?",
+   "Den nya säkringen går så fort jag slår på redskapsboxen, ska jag sätta i en starkare så den håller?",
+   "Säkringen smäller igen"
+  ],
+  "answer": "Sätt aldrig i en större säkring och överbrygga den inte: då kan ledningen börja brinna. Byt till samma styrka, och går den igen, leta upp kortslutningen eller överlasten. Titta efter skavd isolering, vatten i kontakter och det du kopplade in senast."
+ },
+ "el-relay": {
+  "ask": [
+   "Hur testar jag ett relä?",
+   "Reläet klickar men inget händer",
+   "Hydraullåset eller ett sektionsrelä fungerar inte och jag har en mätare, vad mäter jag på stiften?",
+   "Är den lilla svarta kuben död?"
+  ],
+  "answer": "Stift 85 och 86 är spolen, ofta ungefär 50 till 120 ohm. Stift 30 och 87 ska vara brutna i vila och slutna när du lägger 12 volt på spolen. Ett klick bevisar inte att kontakterna är hela. Att byta mot ett likadant relä är ett snabbt test."
+ },
+ "el-corroded-plug": {
+  "ask": [
+   "Kontakten är grön av ärg",
+   "Det har kommit in vatten i en kontakt",
+   "Ett fel kommer tillbaka varje gång det regnar och en kontakt under hytten har blivit grön inuti, vad gör jag?",
+   "Rostiga stift"
+  ],
+  "answer": "Bryt strömmen, öppna kontakten och låt den torka. Rengör stiften med kontaktspray och en liten borste; byt svårt angripna stift. Täta den ordentligt; lite dielektriskt fett hjälper, men för mycket kan hindra kontakten."
+ },
+ "el-crimp": {
+  "ask": [
+   "Hur gör jag en bra skarv på en ledning?",
+   "Krimpa eller tvinna och tejpa?",
+   "Ledningen jag lagade går sönder igen efter en vecka",
+   "Jag ska sätta nya kabelskor på kabelstammen och vill att det håller mot skak och väder, hur gör jag?"
+  ],
+  "answer": "Använd rätt kabelsko för ledarens area och en riktig krimptång, inte en vanlig tång, och dra försiktigt för att prova. Täta med krympslang med lim eller en tät kontakt. Fäst kabeln så att den inte svänger eller skaver."
+ },
+ "el-battery-safety": {
+  "ask": [
+   "Vilken batterikabel ska lossas först?",
+   "Koppla ur batteriet säkert",
+   "Jag måste lyfta ur batteriet för att jobba med elen, i vilken ordning så att det inte gnistrar?",
+   "Minus först på batteriet?"
+  ],
+  "answer": "Lossa jordkabeln, oftast minus, först och sätt tillbaka den sist. Då gnistrar det inte om nyckeln nuddar metall. Bär skyddsglasögon och håll eld borta: batterier avger gas som kan explodera."
+ },
+ "el-weld": {
+  "ask": [
+   "Svetsa på traktorn med elektronik",
+   "Får jag svetsa med styrsystemet monterat?",
+   "Jag ska svetsa ett sprucket fäste och styrboxen och terminalen sitter i hytten, kan de ta skada?",
+   "Jag ska svetsa dragbommen, vad ska jag dra ur"
+  ],
+  "answer": "Lossa batterikablarna och dra ur styrboxarna innan du svetsar, annars kan svetsströmmen förstöra elektroniken. Sätt svetsens återledarklämma nära svetsstället. Läs också i traktorns och boxens instruktionsbok."
+ },
+ "el-water": {
+  "ask": [
+   "Elektroniken har blivit blöt",
+   "Boxen är full av vatten",
+   "Taket läckte i natt och styrboxen står i vatten, kan jag slå på den och se?",
+   "Högtryckstvätten sprutade in i boxen"
+  ],
+  "answer": "Slå inte på den. Bryt strömmen, dra ur kontakterna, häll ur och låt torka helt, och kontrollera sedan kontakterna för smuts och ärg. Rikta inte högtryckstvätten mot boxar och kontakter; tätningar åldras och läcker."
+ },
+ "el-interference": {
+  "ask": [
+   "Styrningen rycker när radion används",
+   "Den hugger till när jag sänder på komradion",
+   "Ratten sparkar eller värdena hoppar när saftblandaren, fläkten eller radion är på, kan det vara elstörningar?",
+   "Något elektriskt stör styrningen"
+  ],
+  "answer": "Stäng av de misstänkta sakerna en i taget för att hitta den. Håll givar-, antenn- och datakablar borta från strömkablar, motorer och radioantenner; minst 1 meter från en VHF-antenn är ett bra mål. Kontrollera jordarna också."
+ },
+ "el-fault-order": {
+  "ask": [
+   "Var börjar jag felsöka?",
+   "Ingenting fungerar, vad först?",
+   "Allt gick bra i går och i dag är halva systemet dött, jag vet inte var jag ska börja",
+   "Felsökningsordning"
+  ],
+  "answer": "Fråga dig vad som ändrades sist. Kontrollera sedan i den här ordningen: matning och säkring, jord, kontakter och kablar du kan se, och först därefter boxen eller inställningarna. Ändra en sak i taget och prova igen."
+ },
+ "el-battery-drain": {
+  "ask": [
+   "Batteriet laddar ur när maskinen står",
+   "Något drar ur batteriet över natten",
+   "Traktorn startar inte efter några dagar sedan styrsystemet monterades, hur hittar jag vad som drar ström?",
+   "Dött efter helgen"
+  ],
+  "answer": "Något står på. Kontrollera att styrboxen matas via en brytare. För att hitta felet, låt mäta strömmen vid batteriet med allt avstängt, och dra sedan en säkring i taget tills den sjunker."
+ },
+ "el-can-60-ohm": {
+  "ask": [
+   "Hur mäter jag motståndet på CAN-bussen?",
+   "Testa CAN-termineringen",
+   "Jag fick höra att jag ska mäta mellan CAN-hög och CAN-låg med allt avstängt, vilket värde ska jag få?",
+   "ISOBUS eller styrbussen död, vad ska jag mäta?"
+  ],
+  "answer": "Strömmen av, mät mellan CAN-hög och CAN-låg. Ungefär 60 ohm är rätt: två ändmotstånd på 120 ohm. Ungefär 120 betyder att ett saknas eller är trasigt, ungefär 40 att det finns ett för mycket, nära noll kortslutning, inget värde att ledningen är bruten."
+ },
+ "el-ethernet-cable": {
+  "ask": [
+   "Ingen länk på nätverkskabeln",
+   "Nätverkslampan lyser inte",
+   "Jag kopplade nätverkskabeln mellan terminalen och styrboxen och det lyser inget vid uttaget, vad nu?",
+   "Boxen och plattan hittar inte varandra"
+  ],
+  "answer": "Mörk länklampa betyder ingen fysisk förbindelse: kontrollera att båda ändar har ström, tryck in kontakterna tills de klickar och prova en annan kabel. Nätverkskabel får vara upp till 100 meter, men i en hytt är vibrationer och böjda stift det vanliga felet."
+ },
+ "el-wifi-range": {
+  "ask": [
+   "WiFi når inte ut på fältet",
+   "Svagt WiFi i hytten",
+   "Terminalen tappar gårdens nätverk eller internetdelningen så fort jag kör iväg eller stänger plåtportarna, varför?",
+   "2,4 eller 5 gigahertz"
+  ],
+  "answer": "WiFi vill ha fri sikt; plåt, väggar och avstånd stryper det snabbt. 2,4 gigahertz når oftast längre än 5 gigahertz. Använd internetdelning från telefonen eller ett modem i hytten ute på fältet, inte gårdens router."
+ },
+ "el-usb-12v": {
+  "ask": [
+   "Koppla inte in USB och 12 volt samtidigt",
+   "Flasha kortet över USB",
+   "Jag vill uppdatera styrkortets programvara med datorn medan det sitter på traktorn, är det någon fara?",
+   "Får datorn vara inkopplad när boxen har ström?"
+  ],
+  "answer": "På det vanliga AgOpenGPS allt-i-ett-kortet ska du inte koppla in USB till Teensy medan kortet har 12 volt: det kan skada saker. Slå av 12 volt först, om inte kortet är ombyggt för det eller du använder en USB-isolator."
+ },
+ "iso-what": {
+  "ask": [
+   "Vad är ISOBUS?",
+   "Förklara ISOBUS enkelt",
+   "Min nya spruta är ISOBUS, vad ger det mig jämfört med den gamla sorten med egen box?",
+   "En kontakt för allt"
+  ],
+  "answer": "Ett gemensamt språk för traktorer, redskap och terminaler, fastlagt i ISO 11783, så att en skärm kan köra redskap av olika märken. Alla enheter har inte alla funktioner: bara det som alla delar stöder fungerar."
+ },
+ "iso-ut": {
+  "ask": [
+   "Vad är en Universal Terminal?",
+   "UT eller VT på skärmen",
+   "Varför dyker redskapets meny upp på min skärm?",
+   "Handlaren pratar om UT och virtuell terminal, är det skärmen och vad gör den med redskapet?"
+  ],
+  "answer": "UT, även kallad virtuell terminal, är skärmen som visar redskapets egna sidor och tar emot dina tryck. Redskapet skickar sidorna till den, så en terminal kan köra många redskap."
+ },
+ "iso-task-controller": {
+  "ask": [
+   "Vad är TC-BAS, TC-GEO och TC-SC?",
+   "Nivåer på Task Controller",
+   "Vad behöver jag för automatiska sektioner med ISOBUS?",
+   "Broschyren räknar upp tre sorters Task Controller, vilken behöver jag för sektionsavstängning eller variabel giva?"
+  ],
+  "answer": "TC-BAS registrerar totalsummor för utfört arbete. TC-GEO arbetar med positioner, till exempel tilldelningsfiler. TC-SC slår sektioner automatiskt efter position och överlapp. Både terminalen och redskapet behöver den du vill ha."
+ },
+ "iso-aux": {
+  "ask": [
+   "Använda joysticken till redskapet",
+   "Vad är AUX-N?",
+   "Jag vill fälla sprutan och slå sektioner från traktorns joystick eller en knappbox, vad måste den stödja?",
+   "Spakens knappar gör inget på redskapet"
+  ],
+  "answer": "Med hjälpstyrning kan en joystick eller knappbox sköta redskapets funktioner; du tilldelar dem på terminalen. Det finns en gammal, AUX-O, och en ny, AUX-N, och de fungerar inte ihop. Båda sidor måste passa."
+ },
+ "iso-tim": {
+  "ask": [
+   "Vad är TIM?",
+   "Redskapet styr traktorn",
+   "Pressen ska stanna traktorn av sig själv",
+   "Jag har hört att ett redskap kan ändra traktorns fart eller köra hydrauliken på egen hand, hur går det till?"
+  ],
+  "answer": "TIM, Tractor Implement Management, låter ett redskap styra traktorfunktioner som fart eller hydrauluttag. Både traktor och redskap måste vara certifierade för det, och de kontrollerar varandra innan det går igång. Var beredd att ta över."
+ },
+ "iso-stop-button": {
+  "ask": [
+   "Vad är ISOBUS stoppknapp?",
+   "ISB-knappen",
+   "Det finns en knapp märkt ISB i hytten, vad stänger den av om redskapets sida inte syns på skärmen?",
+   "Stor röd knapp för redskapet"
+  ],
+  "answer": "ISB, ISOBUS-genvägsknappen, stänger av redskapsfunktioner även när redskapets sida inte visas. Vad den stoppar skiljer mellan redskap, så läs i instruktionsboken och prova. Den är inte ett fullständigt nödstopp."
+ },
+ "iso-aef-database": {
+  "ask": [
+   "Fungerar mitt redskap med min traktor?",
+   "Kolla i AEF-databasen",
+   "Innan jag köper en begagnad såmaskin vill jag veta vilka funktioner som går med min terminal, var kollar jag?",
+   "Passar de här två ihop"
+  ],
+  "answer": "Slå upp det i AEF ISOBUS Database, på nätet eller i deras app: välj traktor, terminal och redskap så visar den vilka funktioner som går ihop. Listade produkter är certifierade; en olistad kan fungera ändå men är inte bevisad."
+ },
+ "iso-connectors": {
+  "ask": [
+   "Vilka ISOBUS-kontakter finns det?",
+   "Den runda 9-poliga kontakten",
+   "Det sitter ett stort runt uttag bak och ett mindre i hytten, vad ska var på ISOBUS?",
+   "Uttaget bak och i hytten, skillnaden"
+  ],
+  "answer": "Redskapet kopplas i det 9-poliga uttaget bak, som släpper om redskapet lossnar. Uttaget i hytten är för en terminal eller extra box. Sätt på locket när det inte används och håll smuts och vatten borta."
+ },
+ "iso-no-show": {
+  "ask": [
+   "Mitt redskap syns inte",
+   "Skärmen förblir tom när jag kopplat in",
+   "Sprutan är ansluten men ingen sida kommer upp på terminalen och det har gått en stund, vad ska jag kontrollera?",
+   "ISOBUS-redskapet visas inte"
+  ],
+  "answer": "Vänta först: den första inläsningen av ett redskap kan ta flera minuter. Kontrollera sedan att kontakten är helt låst, stiften rena, tändningen och redskapets ström på, och säkringarna. Starta om med det inkopplat, och kontrollera att UT-funktionen är påslagen."
+ },
+ "iso-two-terminals": {
+  "ask": [
+   "Jag har två ISOBUS-terminaler",
+   "Redskapet öppnas på fel skärm",
+   "Traktorns skärm och min egen terminal sitter båda i och redskapets sidor kommer alltid upp på den jag inte vill, vad gör jag?",
+   "Flytta redskapet till andra skärmen"
+  ],
+  "answer": "Varje terminal har ett nummer på bussen. Många redskap har en inställning som VT-nummer eller föredragen VT som väljer en av dem. Ställ in den i redskapets meny, eller slå av terminalfunktionen på skärmen du inte vill använda."
+ },
+ "iso-isoxml": {
+  "ask": [
+   "Vad är ISO-XML och TASKDATA?",
+   "Ladda ett jobb från stickan",
+   "Gårdsprogrammet exporterade något till en USB-sticka och terminalen visar inga jobb, vad måste finnas på stickan?",
+   "Terminalen hittar inte min jobbfil"
+  ],
+  "answer": "ISO-XML är ISOBUS filformat för fält och jobb, med huvudfilen TASKDATA.XML, oftast i en mapp som heter TASKDATA. Lägg den mappen överst på stickan. Avvisas den, kontrollera vilken formatversion din terminal tar emot."
+ },
+ "iso-prescription": {
+  "ask": [
+   "Hur använder jag en tilldelningsfil?",
+   "Variabel giva från en karta",
+   "Jag har fått en karta med zoner för gödsel och vill att redskapet följer den, vad behöver jag?",
+   "Spridaren ska ändra giva efter zon"
+  ],
+  "answer": "Du behöver ett redskap som tar emot en givasignal, en terminal med TC-GEO eller egen kartfunktion, och kartan i ett format den läser, ISO-XML eller shapefil. Kontrollera enheter och grundgiva, och bevaka första körningen."
+ },
+ "iso-non-isobus": {
+  "ask": [
+   "Mitt redskap har inte ISOBUS",
+   "Kan jag använda en gammal spruta?",
+   "Sprutan är gammal med egen manöverbox, kan styrsystemet ändå göra något med den eller måste jag köpa nytt?",
+   "Sektionsstyrning på en gammal maskin"
+  ],
+  "answer": "Styrning och körd-yta-karta fungerar med vilket redskap som helst. För automatiska sektioner krävs elventiler och en styrenhet som tar emot kommandon: en eftermonterad ISOBUS-jobbdator eller en sektionsbox. Fråga vad som passar din maskin."
+ },
+ "tyre-pressure": {
+  "ask": [
+   "Vilket lufttryck ska traktordäcken ha?",
+   "Mina däck ser slappa ut, ska det vara så?",
+   "Hur många bar i bakdäcken?",
+   "Jag hänger på ett tungt redskap och vet inte vad jag ska pumpa däcken till"
+  ],
+  "answer": "Det finns inget enda värde. Ta reda på belastningen per däck och ta trycket ur däcktillverkarens tabell för den lasten och farten. Ute på fältet använder du det lägsta tabellen tillåter, för grepp och mindre markpackning. Kontrollera med kalla däck."
+ },
+ "tyre-pressure-road": {
+  "ask": [
+   "Ska däcktrycket vara olika på väg och fält?",
+   "Ska jag pumpa upp innan jag kör ut på vägen?",
+   "Mina däck slits fort på asfalt",
+   "Jag kör halva dagen på väg och halva med plogen, ett tryck eller två?"
+  ],
+  "answer": "Ja, om däcktabellen säger det. Fältet vill ha lågt tryck för att skona jorden och ge bättre grepp; snabb vägkörning kräver mer, mot värme och slitage. För lågt för lasten eller farten förstör däcket. Justera när du byter jobb, eller använd tillverkarens värde för det tuffare fallet."
+ },
+ "ballast": {
+  "ask": [
+   "Hur mycket vikt ska jag ha fram och bak?",
+   "Framvagnen blir lätt när jag lyfter",
+   "Behöver jag hjulvikter?",
+   "Med såmaskinen bak känns styrningen som ingenting, vad gör jag med vikten?"
+  ],
+  "answer": "Bara så mycket som jobbet kräver. Som riktlinje har en traktor med drivna framhjul 35 till 40 procent av vikten fram, en utan 25 till 35. Ett buret redskap kräver mer fram, annars kan du inte styra. För mycket vikt drar bränsle och packar jorden. Instruktionsboken har värdena."
+ },
+ "wheel-slip-measure": {
+  "ask": [
+   "Hur mäter jag slirningen?",
+   "Slirar mina hjul för mycket?",
+   "Hur vet jag om jag spinner?",
+   "Det finns ingen slirningsmätare i den här gamla traktorn, kan man räkna ut det ute på fältet?"
+  ],
+  "answer": "Märk ett bakdäck och två punkter på fältet. Räkna varven mellan dem med redskapet i arbete, sedan igen med det lyft. Dra det ena från det andra, dela med det första antalet och gånga med 100. Med 10 varv i arbete och 9 lyft är det 10 procent."
+ },
+ "wheel-slip-value": {
+  "ask": [
+   "Hur mycket slirning är lagom?",
+   "Hjulen spinner när jag drar",
+   "Slirningen är 20 procent, vad nu?",
+   "Jag har alltid trott att hjulen inte ska slira alls när man harvar, stämmer det?"
+  ],
+  "answer": "En viss slirning är rätt: ungefär 8 till 12 procent med fyrhjulsdrift, 10 till 15 med tvåhjulsdrift, ute på fältet. Mer betyder att du ska lägga på vikt, sänka trycket inom däcktabellen eller minska lasten. Under 8 procent betyder oftast att du har för mycket vikt."
+ },
+ "power-hop": {
+  "ask": [
+   "Traktorn hoppar och studsar när den drar",
+   "Den hoppar som en häst i torr jord",
+   "Få stopp på studsandet under belastning",
+   "När jag drar hårt på torr stubb börjar hela traktorn hoppa och jag får släppa på"
+  ],
+  "answer": "Släpp på direkt, hoppen sliter på drivlinan. Ställ sedan alla däck på tabelltrycket för vikten på varje axel. Hoppar en fyrhjulsdriven traktor fortfarande, höj trycket i framdäcken, upp till däckets högsta, och håll bakdäcken lågt. Kontrollera också viktfördelningen."
+ },
+ "four-wheel-drive": {
+  "ask": [
+   "När ska jag använda fyrhjulsdriften?",
+   "Kan jag ha framhjulsdriften i hela dagen?",
+   "Framdäcken slits väldigt fort",
+   "Jag ska köra en vagn över ett blött fält och sedan hem, ska jag ha framaxeln inkopplad?"
+  ],
+  "answer": "Koppla in den när du behöver dragkraft: blöt eller lös mark, tung dragning, lutningar, lastararbete på mjuk mark. Koppla ur på hård väg, där framdäcken slits fort och drivlinan belastas. Koppla in så som instruktionsboken säger, inte i vägfart."
+ },
+ "diff-lock": {
+  "ask": [
+   "När använder jag differentialspärren?",
+   "Ena bakhjulet spinner och det andra står",
+   "Diffspärren",
+   "Jag sitter fast med ett hjul som snurrar, kan jag bara trampa i spärren?"
+  ],
+  "answer": "Använd den när ett bakhjul börjar slira, i låg fart. Lägg inte i den medan ett hjul spinner fort och det andra står still; stanna hjulen först. Koppla ur före sväng och använd den aldrig i vägfart, annars kan du inte styra."
+ },
+ "hitch-draft-position": {
+  "ask": [
+   "Vad är dragkraftsreglering och lägesreglering?",
+   "Vilken spak använder jag vid plöjning?",
+   "Lyften går upp och ner hela tiden",
+   "Jag kopplar på slåttern och den höjs och sänks av sig själv, vilken inställning är fel?"
+  ],
+  "answer": "Lägesreglering håller lyften på en höjd: använd den för slåtter, spridare, sprutor och transport. Dragkraftsreglering lyfter och sänker lite för jämn dragkraft, för plogar och kultivatorer. För lägesarbete, för dragkraftsspaken helt ner."
+ },
+ "top-link": {
+  "ask": [
+   "Hur lång ska toppstången vara?",
+   "Redskapet ligger inte vågrätt",
+   "Kultivatorn går djupare fram än bak",
+   "Plogen går ner i spetsen men baktill tar den knappt, vad ska jag vrida på?"
+  ],
+  "answer": "Förläng eller korta den tills ramen ligger vågrätt på arbetsdjup; rätt längd skiljer sig mellan redskapen. Hålen på traktorn spelar också roll: ett övre hål får dragkraftsregleringen att reagera mer, de nedre är vanliga utan den. Läs båda instruktionsböckerna."
+ },
+ "implement-attach": {
+  "ask": [
+   "Hur kopplar jag ett buret redskap säkert?",
+   "Länkarmarna vill inte passa mot tapparna",
+   "Ska jag stå emellan medan man backar?",
+   "Jag är ensam och måste få lyftarmarna på spridarens tappar"
+  ],
+  "answer": "Jobba på fast och plan mark. Stå aldrig mellan traktor och redskap om inte parkeringsbromsen är ilagd, och stäng av motorn innan du sätter i sprintar. Lyft sakta efter inkopplingen och kontrollera att inget kärvar, tar i hytten eller drar isär kraftöverföringsaxeln."
+ },
+ "pto-speed": {
+  "ask": [
+   "540 eller 1000 varv på kraftuttaget, vilket behöver jag?",
+   "Axeln passar inte på tappen",
+   "Hur många splines har 540?",
+   "Jag köpte en begagnad spridare och vet inte vilket varvtal den ska köras med"
+  ],
+  "answer": "Använd det varvtal redskapet är byggt för, det står på det eller i instruktionsboken. En 540-tapp har oftast 6 splines, en 1000-tapp 20 eller 21. Koppla aldrig ihop dem med en adapter: en 540-maskin körd på 1000 kan gå sönder och slunga iväg delar."
+ },
+ "pto-shaft-length": {
+  "ask": [
+   "Hur lång måste kraftöverföringsaxeln vara?",
+   "Axeln slår när jag lyfter",
+   "Behöver jag kapa axeln?",
+   "Vid fullt utslag och lyft verkar drivaxeln nästan gå isär eller bottna"
+  ],
+  "answer": "Den får aldrig bottna och måste ha gott om överlapp när den är utdragen, genom hela lyft- och svängområdet. Kontrollera det sakta med motorn avstängd. Skydden ska täcka den i båda lägena och vara fastkedjade. Korta bara enligt axeltillverkarens anvisning."
+ },
+ "coupler-will-not-connect": {
+  "ask": [
+   "Hydraulsnabbkopplingen går inte i",
+   "Slangen går inte att trycka in i uttaget",
+   "Hankopplingen är stenhård",
+   "Slangen har legat i solen sedan i går och nu får jag inte i den i traktorn"
+  ],
+  "answer": "Det sitter tryck instängt. Sänk redskapet, stäng av motorn och för ventilens spak fram och tillbaka. Gör rent båda ändarna och tryck ihop dem. En slang som legat i solen håller också tryck. Lossa aldrig en koppling under tryck: oljan går genom huden."
+ },
+ "slow-lift": {
+  "ask": [
+   "Hydrauliken är långsam eller svag",
+   "Trepunkten orkar knappt lyfta",
+   "Lyfter bra kall men inte varm",
+   "I morse går plogen upp så sakta och rycker ibland, vad är fel?"
+  ],
+  "answer": "Kontrollera oljenivån först, sedan hydraulfiltret och sugsilen. Ryckiga rörelser betyder att luft kommer in: leta läckor på sugsidan. Är olja och filter bra, låt trycktesta pumpen och säkerhetsventilen."
+ },
+ "hydraulic-oil-warm": {
+  "ask": [
+   "Måste jag värma upp hydrauloljan?",
+   "Hydrauliken hackar en kall morgon",
+   "Växellådan går trögt på vintern",
+   "Det är flera minusgrader, hur länge ska traktorn gå innan jag jobbar med den?"
+  ],
+  "answer": "Ja. Kör motorn på ungefär halvt varvtal utan belastning före tungt arbete; i många traktorer matar samma olja växellåda och lyft, och kallt arbete kan skada dem. Några minuter räcker i milt väder, över 20 i sträng kyla. Instruktionsboken anger tiderna."
+ },
+ "hydraulic-oil-hot": {
+  "ask": [
+   "Hydrauloljan blir väldigt varm",
+   "Varning för oljetemperaturen i hydrauliken",
+   "Varför kokar oljan vid lastarkörning?",
+   "Med fläkten och hydraulmotorn igång hela dagen blir oljan för het att röra vid"
+  ],
+  "answer": "Håll inte spaken när cylindern har nått sitt ändläge: då pressas oljan genom överströmningsventilen och blir varm. Gör rent oljekylaren och silarna, kontrollera oljenivån, och se att redskapets flödesinställning och returkoppling stämmer med dess instruktionsbok."
+ },
+ "hydraulic-leak": {
+  "ask": [
+   "Hur hittar jag en hydraulläcka säkert?",
+   "Det droppar olja under traktorn",
+   "En fin stråle från ett rör",
+   "Röret till cylindern är blött överallt, kan jag bara känna längs det med handen?"
+  ],
+  "answer": "Känn aldrig efter med handen: en nålfin stråle kan gå genom huden. Stäng av motorn, sänk redskapet, släpp ut trycket och titta sedan. För att spåra en stråle, för en bit kartong längs ledningen. Byt skadade slangar; lappa dem inte."
+ },
+ "save-fuel": {
+  "ask": [
+   "Hur drar jag mindre diesel?",
+   "Traktorn slukar bränsle",
+   "Måste jag ha fullt varv?",
+   "Jag harvar med en stor traktor på full gas, finns det ett billigare sätt att köra?"
+  ],
+  "answer": "Vid lätt dragarbete, lägg i en högre växel och dra ner gasen till 70 till 80 procent av märkvarvet: det sparar ofta ungefär 10 procent. Inte där kraftuttaget behöver sitt varvtal. Ryker den svart eller inte svarar när du gasar, växla ner."
+ },
+ "engine-does-not-crank": {
+  "ask": [
+   "Inget händer när jag vrider om nyckeln",
+   "Startmotorn bara klickar",
+   "Den drar runt väldigt sakta",
+   "Jag vrider om nyckeln och det är tyst, lamporna lyser men motorn rör sig inte alls"
+  ],
+  "answer": "Kontrollera säkerhetsspärrarna först: kopplingen eller bromsen nedtrampad, kraftuttaget av, spakarna i neutral, sitt i stolen. Klick eller trög gång betyder svagt batteri eller dålig kabel: gör rent och dra åt polskorna och ladda. Överbrygga aldrig startmotorns poler, traktorn kan köra över dig."
+ },
+ "cranks-no-start": {
+  "ask": [
+   "Motorn går runt men startar inte",
+   "Den drar och drar men tänder inte",
+   "Startar inte fast batteriet är bra",
+   "I går gick den fint, i dag drar den bra men tar inte, vad ska jag kontrollera?"
+  ],
+  "answer": "Kontrollera att det finns bränsle och att kranen är öppen, och töm vattnet ur vattenavskiljaren. Ett igensatt filter eller luft i ledningarna stoppar också, framför allt efter soppatorsk. I kyla, vänta tills glödlampan slocknar. Dra inte länge; låt startmotorn svalna mellan försöken."
+ },
+ "bleed-fuel": {
+  "ask": [
+   "Jag körde slut på diesel, hur luftar jag?",
+   "Luft i bränslesystemet",
+   "Den dör sedan jag bytt bränslefilter",
+   "Tanken gick tom på vändtegen, jag har fyllt på och den vill ändå inte gå"
+  ],
+  "answer": "Fyll tanken och öppna bränslekranen. Många traktorer har en handpump eller luftar sig själva; annars öppna luftskruven vid filtret och pumpa tills det inte kommer bubblor. Lossa aldrig rören till spridarna: trycket där går genom huden. Instruktionsboken visar skruven."
+ },
+ "cold-start": {
+  "ask": [
+   "Hur startar jag en diesel i sträng kyla?",
+   "Den startar inte i kylan",
+   "Får jag spruta startgas i den?",
+   "Femton minus ute och den gamla traktorn bara hostar, går det att hjälpa den?"
+  ],
+  "answer": "Använd glödstiften eller värmaren och vänta på lampan, eller koppla in motorvärmaren några timmar. Håll batteriet laddat och kör med vinterbränsle och vinterolja. Spruta aldrig startgas i en motor med glödstift eller insugsvärmare: det kan explodera."
+ },
+ "diesel-gelling": {
+  "ask": [
+   "Dieseln har blivit tjock av kylan",
+   "Bränslefiltret har vaxat igen",
+   "Den startar och dör efter en minut i kylan",
+   "Sträng kyla i natt och inget bränsle kommer igenom, kan jag värma filtret med en låga?"
+  ],
+  "answer": "Använd aldrig öppen låga eller värmepistol på filter eller tank. Flytta in traktorn i värmen eller vänta på mildare väder, och sätt sedan i ett nytt bränslefilter. Tanka vinterdiesel före kylan; ett tillsatsmedel mot vaxning hjälper, men ska i innan bränslet vaxar."
+ },
+ "water-in-diesel": {
+  "ask": [
+   "Det är vatten i dieseln",
+   "Vattenlampan lyser eller avskiljarens glas är fullt",
+   "Grumligt bränsle i glaskoppen",
+   "Jag ser droppar och smuts i den lilla koppen under filtret, hur får jag ut det?"
+  ],
+  "answer": "Med motorn avstängd, öppna avtappningen under vattenavskiljaren tills rent bränsle kommer, och stäng sedan försiktigt. Kontrollera dagligen. Kommer det vatten hela tiden är tanken eller ditt lager förorenat. Håll tankarna fulla i kallt och fuktigt väder för att minska kondensen."
+ },
+ "overheating": {
+  "ask": [
+   "Motorn kokar, vad gör jag?",
+   "Temperaturmätaren står på rött",
+   "Det ryker ånga under huven",
+   "När jag slår en varm dag går visaren ända upp och varningen tänds"
+  ],
+  "answer": "Sluta arbeta, parkera säkert och låt den gå på tomgång utan belastning några minuter, stäng sedan av. Öppna inte kylarlocket när det är varmt: skållhet ånga sprutar ut. När den svalnat, kontrollera kylvätska, fläktrem och smuts på silar och kylare. Är vätska eller rem borta, stanna direkt."
+ },
+ "radiator-cleaning": {
+  "ask": [
+   "Hur gör jag rent kylaren?",
+   "Silarna är fulla av boss",
+   "Damm sätter igen grillen",
+   "I halmarbete kryper temperaturen upp för varje timme, vad ska jag rengöra och hur?"
+  ],
+  "answer": "Stäng av motorn först. Dra ut silarna och gör rent dem, och kontrollera sedan kylarna bakom: hydraulkylaren och AC-kylaren sätter också igen. Använd mild luft eller vatten, en hård stråle böjer lamellerna. I damm, titta flera gånger om dagen."
+ },
+ "black-smoke": {
+  "ask": [
+   "Det ryker svart ur avgasröret",
+   "Den ryker svart under belastning",
+   "Är svart rök farligt?",
+   "När jag drar det tunga tallriksredskapet väller det ut svarta moln, mer än förr"
+  ],
+  "answer": "Svart rök betyder för mycket bränsle för luften. Växla ner eller minska lasten, och kontrollera sedan luftfiltret. Ryker den fortfarande, låt kontrollera bränslets kvalitet och spridarna."
+ },
+ "white-smoke": {
+  "ask": [
+   "Vit rök ur avgasröret",
+   "Den blåser vitt vid start",
+   "Röken luktar rå diesel",
+   "Kalla morgnar kommer det vit rök, är det ett problem, och när ska jag bli orolig?"
+  ],
+  "answer": "Lite vid kallstart som försvinner när motorn blir varm är oftast ingenting. Vit rök som stannar kan vara oförbränt bränsle från en dålig spridare eller dåligt bränsle, eller kylvätska som kommer in i motorn. Sjunker kylvätskenivån, stanna och låt kontrollera."
+ },
+ "blue-smoke": {
+  "ask": [
+   "Blå rök ur avgasröret",
+   "Motorn drar olja",
+   "Är blå rök allvarligt?",
+   "Sedan oljebytet ryker den blått, har jag fyllt på för mycket?"
+  ],
+  "answer": "Blå rök är olja som brinner. Kontrollera nivån: för mycket olja, eller fel sort, kan orsaka det. Är nivån rätt och det fortsätter, kan kolvringar eller ventiltätningar vara slitna, så låt titta på det."
+ },
+ "oil-pressure-lamp": {
+  "ask": [
+   "Oljetryckslampan tändes",
+   "Lågt oljetryck",
+   "Oljevarning, kan jag köra hem?",
+   "En röd oljelampa flimrade och förblev tänd mitt på fältet, vad nu?"
+  ],
+  "answer": "Stäng av motorn direkt. Vänta, kontrollera sedan oljenivån på plan mark och leta läckor. Fyll på om det är lågt. Lyser lampan fast nivån är rätt, kör inte motorn: bogsera eller ring en mekaniker, annars kan motorn förstöras."
+ },
+ "warning-lamps": {
+  "ask": [
+   "Vad betyder varningslamporna?",
+   "En lampa på instrumentbrädan tändes",
+   "Ska jag stanna för den här lampan?",
+   "En konstig orange symbol lyser och traktorn går fortfarande bra, kan jag köra vidare?"
+  ],
+  "answer": "Rött betyder stanna nu och hitta orsaken, oftast oljetryck, temperatur eller bromsar. Gult eller orange betyder var försiktig och kontrollera snart. En lampa som förblir tänd efter start måste kontrolleras. Slå upp symbolen i instruktionsboken, märkena skiljer sig."
+ },
+ "charge-lamp": {
+  "ask": [
+   "Batterilampan lyser",
+   "Generatorn laddar inte",
+   "Batteriet tar slut medan jag kör",
+   "Laddningslampan glöder medan jag jobbar, är det säkert att fortsätta?"
+  ],
+  "answer": "Generatorn laddar inte. Stanna snart och kontrollera fläktremmen: en trasig eller slack rem kan också få motorn att koka, så håll koll på temperaturen. Kontrollera kablarna. Är remmen hel, låt laga laddningen innan batteriet tar slut."
+ },
+ "power-loss": {
+  "ask": [
+   "Traktorn har tappat kraften",
+   "Den orkar inte dra det den brukade",
+   "Motorn dör under belastning",
+   "Sedan några dagar är den seg och tappar varv i minsta backe, var börjar jag?"
+  ],
+  "answer": "Börja med luft och bränsle: kontrollera luftfiltret och dess indikator, sedan smutsigt eller lite bränsle och bränslefiltret. Är motorn helt enkelt överbelastad, växla ner eller minska lasten."
+ },
+ "air-filter": {
+  "ask": [
+   "Hur ofta ska jag göra rent luftfiltret?",
+   "Luftfilterindikatorn visar rött",
+   "Blåsa ur filterinsatsen",
+   "Ska jag slå filtret mot hjulet varje kväll för att få ur dammet?"
+  ],
+  "answer": "Gör service när indikatorn eller instruktionsboken säger det, inte av vana: varje rengöring kan skada det. Slå aldrig i det. Blåser du ur det, använd lågt tryck, högst ungefär 2 bar, inifrån, och leta sedan hål mot ljuset. Byt om det är skadat eller efter några rengöringar."
+ },
+ "adblue": {
+  "ask": [
+   "Vad ska jag veta om AdBlue?",
+   "AdBlue har frusit",
+   "Hur håller jag AdBlue rent?",
+   "Får dunken med AdBlue stå i solen vid ladan hela sommaren?"
+  ],
+  "answer": "Håll den stängd, ren och borta från solen, helst under 25 grader. Använd tratt och dunk till inget annat, smuts förstör avgassystemet. Det fryser vid ungefär minus 11 och går att använda igen när det tinat. Skölj bort spill med vatten."
+ },
+ "adblue-in-diesel": {
+  "ask": [
+   "Jag har hällt AdBlue i dieseltanken",
+   "Fel vätska i bränsletanken",
+   "Diesel i AdBlue-tanken",
+   "Av misstag hamnade en skvätt av den blå vätskan i bränslet, kan jag bara köra ur det?"
+  ],
+  "answer": "Starta inte motorn, eller stäng av den direkt om den går. AdBlue är mest vatten och skadar pump och spridare. Låt tömma tanken och kontrollera systemet. Samma sak om diesel hamnat i AdBlue-tanken."
+ },
+ "dpf-regeneration": {
+  "ask": [
+   "Vad är regenerering och får jag stoppa den?",
+   "Partikelfilterlampan blinkar",
+   "Avgaserna blir väldigt heta",
+   "Den vill att jag rengör partikelfiltret och jag står i torr stubb, vad gör jag?"
+  ],
+  "answer": "Avgasfiltret bränner bort sitt sot och blir mycket hett. Låt det bli klart när det är säkert, och skjut inte upp det hela tiden. Vill det ha en rengöring stillastående, kör först ut på öppen plats, bort från halm, torr gröda och byggnader, och starta enligt instruktionsboken."
+ },
+ "greasing": {
+  "ask": [
+   "Hur ofta ska jag smörja?",
+   "Vilka nipplar ska jag smörja?",
+   "Tapparna gnisslar",
+   "Jag smörjer traktorn bara när jag kommer ihåg det, hur ser en vettig rutin ut?"
+  ],
+  "answer": "Följ smörjschemat i instruktionsboken: framaxelns leder och styrspindlar, lyftstag, trepunkt och kraftuttagsknutar är vanliga punkter, ofta var 50:e timme. Smörj oftare i väta och lera, och efter tvätt. Lite på varje ställe räcker."
+ },
+ "daily-check": {
+  "ask": [
+   "Vad ska jag kontrollera varje morgon?",
+   "Innan jag ger mig iväg med traktorn",
+   "Gå runt traktorn",
+   "Jag vill ha en snabb rutin så att inget överraskar mig ute på fältet"
+  ],
+  "answer": "Gå runt: pölar under den, motorolja, kylvätska, hydraulolja och bränsle, däck och hjulmuttrar, fläktrem, skydd och kraftuttagsskydd, lampor, säkerhetsbälte och brandsläckare. Prova sedan bromsar och styrning och se att lamporna slocknar."
+ },
+ "winter-storage": {
+  "ask": [
+   "Hur ställer jag undan traktorn för vintern?",
+   "Den ska stå oanvänd i flera månader",
+   "Ställa av maskinen",
+   "Tröskan och traktorn rörs inte förrän i vår, vad ska jag göra med den nu?"
+  ],
+  "answer": "Tvätta den, fyll bränsletanken, kontrollera frostskyddet och byt gammal motorolja. Smörj, och smörj också in bara kolvstänger. Pumpa däcken lite hårdare. Ladda batteriet och håll det laddat, eller ta ur det. Lämna kopplingen urkopplad om instruktionsboken råder det."
+ },
+ "battery-charging": {
+  "ask": [
+   "Hur laddar jag traktorbatteriet?",
+   "Batteriet är urladdat efter att ha stått",
+   "Fylla på batterivatten",
+   "Kan jag ladda det i den stängda ladan över natten?"
+  ],
+  "answer": "Ladda på en luftig plats, borta från gnistor och eld: det avger gas som kan explodera. Sätt på och ta av klämmorna bara med laddaren avstängd. Ladda aldrig ett fruset batteri. Går cellerna att öppna ska syran täcka plattorna; fyll på med destillerat vatten."
+ },
+ "jump-start": {
+  "ask": [
+   "Hur starthjälper jag en traktor?",
+   "Starta med startkablar",
+   "Vilken kabel ska på först?",
+   "Batteriet är dött på gården och grannen har kommit med pickup för att hjälpa"
+  ],
+  "answer": "Bara samma spänning, fordonen får inte röra varandra, i neutral, bromsarna i. Röd till det urladdade batteriets plus, sedan till hjälparens plus; svart till hjälparens minus, sedan till blank metall på den döda traktorn en bit från batteriet. Ta av i omvänd ordning. Starthjälp aldrig ett fruset batteri; starta från förarsätet."
+ },
+ "air-conditioning": {
+  "ask": [
+   "AC:n kyler inte",
+   "Hytten är som en ugn",
+   "Kondensorn är igensatt",
+   "Sedan skörden började blåser det men knappt kallare än ute"
+  ],
+  "answer": "Gör rent kondensorns sil längst fram och hyttens friskluftsfilter och cirkulationsfilter; igensatta är den vanliga orsaken. Kontrollera kompressorremmen. Är det fortfarande varmt, låt en behörig kontrollera köldmediet."
+ },
+ "cab-filter": {
+  "ask": [
+   "Vilket hyttfilter behöver jag vid sprutning?",
+   "Det luktar sprutmedel i hytten",
+   "Kolfilter till hytten",
+   "Räcker det vanliga pollenfiltret när jag kör ut växtskyddsmedel?"
+  ],
+  "answer": "Ett dammfilter stoppar inte ångor. Vid sprutning, använd ett filter med aktivt kol om din hytt och produktens etikett kräver det, och byt enligt tillverkaren, ofta varje säsong. Vänta inte på lukten. Förvara det i en påse."
+ },
+ "steering-play": {
+  "ask": [
+   "Hur mycket glapp i styrningen är för mycket?",
+   "Ratten är glapp",
+   "Autostyrningen vinglar och ratten är slapp",
+   "Jag kan vrida ratten rätt långt innan framhjulen rör sig, spelar det roll för autostyrningen?"
+  ],
+  "answer": "Det spelar roll: glapp kan få autostyrningen att vandra eller jaga. Vrid ratten försiktigt fram och tillbaka och titta på varje led från styrväxeln till hjulen: stag, styrleder, framaxelns upphängning, nav. Byt eller dra åt det som rör sig innan du trimmar styrningen."
+ },
+ "kingpin-wear": {
+  "ask": [
+   "Hur kontrollerar jag slitage i framaxeln?",
+   "Framhjulet vinglar",
+   "Glapp i spindelbultarna",
+   "Framdäcken slits konstigt och det knackar framtill när jag svänger"
+  ],
+  "answer": "Parkera säkert, bromsen i, motorn av, och palla upp axeln så att hjulet är i luften. Bänd hjulet upp och ner och skjut det från sida till sida medan du tittar på spindelbultar, lager och styrleder. Tydligt glapp måste lagas; ny smörjning döljer det bara."
+ },
+ "wheel-nuts": {
+  "ask": [
+   "När ska jag efterdra hjulmuttrarna?",
+   "En hjulmutter är lös",
+   "Momentet på hjulmuttrarna",
+   "Jag ändrade spårvidden i går, räcker det att dra en gång?"
+  ],
+  "answer": "Efter allt arbete med hjulen, efterdra efter de första arbetstimmarna och igen tills muttrarna sitter kvar, och kontrollera ofta på en ny traktor. Använd momentnyckel och instruktionsbokens värde, det skiljer mellan modell och axel. Kör aldrig med löst hjul."
+ },
+ "towing": {
+  "ask": [
+   "Var fäster jag bogserlinan på en traktor?",
+   "Traktorn sitter fast, dra loss den",
+   "Kedja i toppstången?",
+   "Jag vill släpa upp en tung vagn ur diket, var är det säkert att sätta kedjan?"
+  ],
+  "answer": "Dra bara från dragbommen eller tillverkarens bogserpunkt. Aldrig från toppstången, bakaxeln eller något ovanför dragbommen: traktorn kan slå över bakåt på ett ögonblick. Dra mjukt, inga ryck, och håll folk långt från kedjan."
+ },
+ "trailer-coupling": {
+  "ask": [
+   "Hur kopplar jag på och av en vagn säkert?",
+   "Haka på vagnen",
+   "Koppla av vagnen i en backe",
+   "Jag backar mot vagnen ensam, i vilken ordning gör jag det säkert?"
+  ],
+  "answer": "Innan du går emellan, dra åt parkeringsbromsen, stäng av motorn och ta ur nyckeln. Efter påkoppling, kontrollera att sprinten eller spärren är låst och gör ett försiktigt dragprov. Före avkoppling, bromsa och klossa vagnen så att den inte kan rulla."
+ },
+ "air-brakes": {
+  "ask": [
+   "Hur kopplar jag vagnens tryckluftsbromsar?",
+   "Röd och gul luftslang",
+   "Vagnens bromsar släpper inte",
+   "Jag har en stor vagn med två luftslangar, vilken ska vart och vad ska jag kontrollera?"
+  ],
+  "answer": "Dra åt båda parkeringsbromsarna först. Gör rent kopplingarna, koppla gult, bromssignalen, och sedan rött, matningen. Rör sig vagnen, ta av rött direkt. Låt luften byggas upp och prova bromsarna före vägen. Koppla bara av med vagnens parkeringsbroms i."
+ },
+ "air-tank-drain": {
+  "ask": [
+   "Ska jag tappa ur vagnens lufttank?",
+   "Det kommer vatten ur lufttanken",
+   "Bromsarna fryser på vintern",
+   "Mina luftbromsar beter sig konstigt i kylan, kan det vara vatten i dem?"
+  ],
+  "answer": "Ja. Tryckluft lämnar vatten och olja i tankarna, vilket kan förstöra eller få bromsarna att frysa. Öppna avtappningen under varje tank regelbundet, dagligen i fukt eller frost, tills det bara kommer luft, och stäng sedan."
+ },
+ "slope-tractor": {
+  "ask": [
+   "Hur jobbar jag säkert i en backe?",
+   "Åkern är jättebrant",
+   "Kommer jag att välta?",
+   "Jag måste harva sluttningen bakom huset, hur ska jag köra den?"
+  ],
+  "answer": "Ha bältet på och kör bara en traktor med skyddshytt. Håll dig borta från våta eller frusna sluttningar och dikeskanter. Vänd uppåt, och kör rakt ner på en låg växel som du lagt i uppe på krönet, aldrig i friläge. Är du osäker, lämna den marken."
+ },
+ "power-line-contact": {
+  "ask": [
+   "Maskinen har kommit åt en kraftledning",
+   "Bommen sitter fast i trådarna",
+   "Gnistor från luftledningen, hjälp",
+   "Den hopfällda sprutan gick upp i ledningarna och jag sitter kvar i traktorn"
+  ],
+  "answer": "Stanna kvar i hytten och håll alla på avstånd. Kör loss maskinen från ledningen om det går. Ring elbolaget och nödnumret. Bara om det brinner: hoppa långt ut med fötterna ihop, rör aldrig maskinen och marken samtidigt, och ta dig därifrån med små jämfota hopp. Gå inte tillbaka förrän du fått besked om att ledningen är strömlös."
+ },
+ "power-line-avoid": {
+  "ask": [
+   "Hur håller jag mig undan luftledningar?",
+   "Det går en ledning tvärs över åkern",
+   "Fälla ut bommen under elledningar",
+   "Innan jag sprutar ett nyarrenderat fält med stolpar på, vad ska jag tänka på?"
+  ],
+  "answer": "Ta reda på var ledningarna går innan du börjar och planera körväg och grindar så att du undviker dem. Fäll in och ut bommar, tippa flak och lyft lass långt ifrån dem. Räkna varje ledning som strömförande. Bedöm inte avståndet på ögonmått: fråga ledningsägaren hur nära du får komma."
+ },
+ "electric-shock": {
+  "ask": [
+   "Någon har fått en elstöt",
+   "Han håller fortfarande i den strömförande kabeln",
+   "Första hjälpen vid strömgenomgång",
+   "Min arbetskamrat sitter fast i en trasig förlängningssladd och kan inte släppa, vad gör jag?"
+  ],
+  "answer": "Ring nödnumret. Håll dig långt borta från en högspänningsledning. Vid uttag eller sladd: rör inte personen så länge strömmen är på, bryt den först. Går inte det, ställ dig på något torrt och skjut bort sladden med en torr träkvast. Andas personen inte, börja med bröstkompressioner. Även om allt verkar bra: till läkare."
+ },
+ "pto-entanglement": {
+  "ask": [
+   "Någon har fastnat i kraftuttagsaxeln",
+   "Kläderna har snurrat in sig på axeln",
+   "Armen i drivaxeln",
+   "Pappa sitter fast i gödselspridarens drivning och traktorn går fortfarande"
+  ],
+  "answer": "Stäng av motorn, ta ur nyckeln och ring nödnumret. Vrid aldrig tillbaka axeln med motorn, och låt räddningstjänsten lossa personen. Tryck hårt mot kraftiga blödningar. Håll personen varm och stilla. Andas personen inte, börja med bröstkompressioner."
+ },
+ "pto-safety": {
+  "ask": [
+   "Hur jobbar jag säkert vid kraftuttaget?",
+   "Axelskyddet är trasigt",
+   "Får jag kliva över axeln när den går?",
+   "Jag lutar mig ofta över den snurrande axeln för att titta till maskinen, är det verkligen farligt?"
+  ],
+  "answer": "Axeln snurrar in kläder på mindre än en sekund. Slå av kraftuttaget och stäng av motorn innan du går nära, rensar eller justerar. Kliv aldrig över en axel som snurrar. Ta aldrig bort skydden, och byt trasiga. Ha tätt åtsittande kläder och sätt upp långt hår."
+ },
+ "unblock-machine": {
+  "ask": [
+   "Pressen eller slåttermaskinen är igensatt, hur rensar jag?",
+   "Något har fastnat i skärbordet",
+   "Får jag låta den gå och dra ur det?",
+   "Grödan har fastnat i inmatningen och det tar bara en sekund att rycka loss den"
+  ],
+  "answer": "Dra aldrig i något så länge det kan röra sig. Koppla ur drivningen, stäng av motorn, ta ur nyckeln och vänta tills alla delar står stilla. Palla upp delar som är lyfta. Rensa sedan, helst med ett verktyg."
+ },
+ "under-raised-implement": {
+  "ask": [
+   "Får jag jobba under ett lyft redskap?",
+   "Byta spetsar under plogen",
+   "Räcker hydrauliken för att hålla det uppe?",
+   "Jag behöver smörja något på undersidan och det hänger bara i trepunkten"
+  ],
+  "answer": "Inte så länge det bara är hydrauliken som håller: det kan sjunka sakta eller falla plötsligt. Ställ det på stadiga pallbockar eller klossar, stäng sedan av motorn och ta ur nyckeln innan du går in under."
+ },
+ "tractor-tipping": {
+  "ask": [
+   "Vad gör jag om traktorn börjar välta?",
+   "Nu välter den",
+   "Ska jag hoppa av?",
+   "Jag står på en slänt och känner att de övre hjulen lättar, vad är rätt just då?"
+  ],
+  "answer": "Stanna i hytten, håll hårt i ratten och försök inte hoppa ut. Bältet håller dig kvar innanför ramen som skyddar dig, så sätt på det innan något händer. Utan hytt eller störtbåge skyddar ingenting dig: håll dig borta från sluttningar. Ha aldrig lösa verktyg i hytten: de flyger omkring."
+ },
+ "overturn-casualty": {
+  "ask": [
+   "En traktor har vält över någon",
+   "Han ligger fastklämd under traktorn",
+   "Traktorn ligger upp och ner i diket",
+   "Jag hittade grannen under den välta traktorn, motorn går fortfarande, vad gör jag först?"
+  ],
+  "answer": "Ring nödnumret. Gå fram till traktorn från den övre sidan av backen, aldrig från den sida dit den kan rulla, och se upp för brand från utrunnet bränsle. Stäng av motorn om du kan nå den utan fara, och blockera hjulen så att inget rullar vidare. Lyft inte traktorn, lämna det åt räddningstjänsten. Tryck mot blödningar och håll koll på andningen."
+ },
+ "machine-fire": {
+  "ask": [
+   "Det brinner i traktorn eller tröskan",
+   "Rök och lågor från motorrummet",
+   "Det brinner på åkern efter maskinen",
+   "Jag känner brandlukt och ser lågor vid avgasröret på tröskan, vad gör jag?"
+  ],
+  "answer": "Stanna, stäng av motorn, ta dig ut och ring nödnumret. Använd brandsläckare bara på en liten brand och med flyktvägen bakom dig. Håll dig långt undan, på den sida vinden kommer ifrån, så att rök och lågor går bort från dig: däck och slangar kan sprängas."
+ },
+ "fire-prevention": {
+  "ask": [
+   "Hur undviker jag att tröskan börjar brinna?",
+   "Damm och boss samlas på motorn",
+   "Vilka brandsläckare ska jag ha med?",
+   "Det är mycket torrt och blåsigt den här veckan, vad kan jag göra innan jag börjar för att minska brandrisken?"
+  ],
+  "answer": "Blås bort boss och damm varje dag, framför allt kring avgassystem och motor. Laga läckor av bränsle och olja och kontrollera om det finns varmgående lager och skadade kablar. Ha två brandsläckare på tröskan, och en traktor med tallriksredskap i närheten för att kunna bryta en brandgata."
+ },
+ "oil-injection": {
+  "ask": [
+   "Hydraulolja har sprutat in i huden",
+   "Ett nålhål på slangen skar i fingret",
+   "Fettsprutan gick in i handen",
+   "Det är bara en liten prick efter slangen och gör knappt ont, måste jag verkligen till läkare?"
+  ],
+  "answer": "Åk till sjukhus direkt, även om det ser obetydligt ut och inte gör ont: det krävs en operation, och väntan kan kosta dig handen. Kläm inte på det, ingen is, ät och drick ingenting. Säg att olja har sprutats in under högt tryck, och ta med oljans namn."
+ },
+ "chemical-in-eye": {
+  "ask": [
+   "Jag har fått kemikalier i ögat",
+   "Sprutkoncentrat i ögonen",
+   "Ögat svider fruktansvärt, hjälp",
+   "Det stänkte upp lite medel när jag fyllde på och nu bränner det i ena ögat, vad först?"
+  ],
+  "answer": "Håll genast ögat under försiktigt rinnande vatten, i minst 20 minuter, med öppna ögonlock, så att det rinner bort från det andra ögat. Ta ur kontaktlinser om det går lätt. Låt någon ringa nödnumret under tiden. Ta med etiketten."
+ },
+ "chemical-on-skin": {
+  "ask": [
+   "Jag har fått växtskyddsmedel eller syra på huden",
+   "Kläderna är genomblöta av kemikalier",
+   "Frätskada på armen",
+   "Dunken sprack när jag hällde och det rann ner i stöveln, vad gör jag?"
+  ],
+  "answer": "Ring nödnumret. Ta på handskar, ta av kläder som fått medlet på sig och borsta bort torrt pulver från huden. Skölj sedan med rikligt rinnande vatten i ungefär en timme. Lägg inget annat på. Spara etiketten till läkaren."
+ },
+ "slurry-gas": {
+  "ask": [
+   "Någon har fallit ihop vid flytgödselbrunnen",
+   "Jag blir yr när jag rör om flytgödsel",
+   "Det luktar ruttna ägg",
+   "Kompisen föll medvetslös vid brunnen medan omröraren gick, ska jag gå in?"
+  ],
+  "answer": "Gå inte in: de som går in för att hjälpa dör också. Stanna i frisk luft, ring nödnumret och säg att det är gödselgas. Välj en blåsig dag innan du rör om, få ut folk och djur, öppna allt, och håll dig borta de första 30 minuterna. Du kan inte lita på näsan."
+ },
+ "silo-gas": {
+  "ask": [
+   "Är silogas farlig efter fyllningen?",
+   "Gul dimma eller klorlukt vid silon",
+   "När får jag klättra in i silon?",
+   "Vi fyllde tornsilon med majs för några dagar sedan och någon vill gå in och jämna till"
+  ],
+  "answer": "Ja, den kan döda, och skadan kan visa sig först efter flera timmar. Gasen bildas de första tre veckorna efter fyllningen: håll dig utanför, och vädra silon innan någon går in. Har du andats in den, sök läkare genast, även om du mår bra. Ligger någon där inne, gå inte in: ring nödnumret."
+ },
+ "grain-bin": {
+  "ask": [
+   "Får jag gå in i spannmålssilon?",
+   "Spannmålen har bildat valv och rinner inte",
+   "Någon håller på att sjunka i säden",
+   "Utloppet är igensatt och jag tänkte klättra ner på säden och peta loss det, går det bra?"
+  ],
+  "answer": "Nej: rinnande spannmål drar ner dig på några sekunder, och en skorpa kan brista. Stäng av skruven, lås den, och rensa stoppet utifrån. Om någon har fastnat: skruven av, klättra inte in, ring nödnumret, och låt luftningsfläkten gå utan värme."
+ },
+ "heatstroke": {
+  "ask": [
+   "Någon har fått värmeslag",
+   "Han är förvirrad och jättevarm",
+   "Jag blir yr och illamående i värmen",
+   "Min medhjälpare har slutat svettas, pratar strunt och är glödhet, vad gör jag?"
+  ],
+  "answer": "Förvirrad, het hud, kramper eller avsvimmad: ring nödnumret, få in personen i skuggan och kyl genast ner hen med våta dukar och genom att fläkta. Är personen avsvimmad men andas, lägg hen på sidan. Vid bara yrsel och svettning: skugga, vatten att dricka, svalka huden, och ring om det inte är bättre efter 30 minuter."
+ },
+ "sting-allergy": {
+  "ask": [
+   "Getingstucken och börjar svullna",
+   "Allergisk mot bistick",
+   "Halsen svullnar igen efter ett stick",
+   "Några minuter efter sticket svullnar läpparna och jag får svårt att andas"
+  ],
+  "answer": "Svårt att andas, svullen hals eller tunga, eller svimfärdig: ta adrenalinpennan direkt om det finns en, och ring nödnumret. Ligg ner med benen högt, eller sitt om det är svårt att andas, och res dig inte. Ta bort insektens gadd ur huden. Är det inte bättre efter 5 minuter, ta en penna till."
+ },
+ "severe-bleeding": {
+  "ask": [
+   "Kraftig blödning, vad gör jag?",
+   "Ett djupt sår som inte slutar blöda",
+   "Blodet sprutar",
+   "Jag skar mig på slåtterkniven och det forsar, jag är ensam"
+  ],
+  "answer": "Tryck hårt på såret med en ren duk och släpp inte. Ring nödnumret, telefonen på högtalare. Låt det som sitter fast i såret vara kvar och tryck bredvid. Blir duken genomblöt, ta en ny och tryck hårdare. Blöder en arm eller ett ben fortfarande kraftigt, fråga i telefonen om avsnörande förband."
+ },
+ "burns": {
+  "ask": [
+   "Hur sköter jag en brännskada?",
+   "Bränt mig på det heta avgasröret",
+   "Fått het kylarvätska på armen",
+   "Jag kom åt grenröret och huden får blåsor, ska jag smörja på något fett?"
+  ],
+  "answer": "Håll den under svalt rinnande vatten i 20 minuter. Ta av ringar och kläder intill, men inget som sitter fast. Lägg sedan plastfolie löst över. Ingen kräm, inget smör, stick inte hål på blåsor. Är den stor, djup, i ansiktet, eller kommer av el eller kemikalier, ring nödnumret."
+ },
+ "working-alone": {
+  "ask": [
+   "Jag jobbar ensam, hur gör jag det säkert?",
+   "Ingen vet var jag är",
+   "Utanför mobiltäckningen",
+   "Jag sprutar sent på avlägsna skiften för mig själv, vad bör jag komma överens om hemma?"
+  ],
+  "answer": "Tala om för någon vart du ska och när du är tillbaka, och bestäm tider då du hör av dig och vad som ska göras om du uteblir. Se till att du kan ringa efter hjälp om du skadar dig. Spara riskfyllda jobb, som i tankar eller med flytgödsel, tills någon är med."
+ },
+ "children": {
+  "ask": [
+   "Får mitt barn åka med i traktorn?",
+   "Ungarna leker på gårdsplanen",
+   "Passagerare i hytten",
+   "Min lille son vill sitta bredvid mig när jag kör, går det bra?"
+  ],
+  "answer": "Små barn hör inte hemma på en traktor: de ramlar ut, stör dig eller kommer åt en spak. I många länder är det förbjudet i lag. Ge dem en inhägnad lekplats, på avstånd från arbetet. När du lämnar en maskin, sänk ner allt, dra åt handbromsen och ta med nyckeln."
+ },
+ "thunderstorm": {
+  "ask": [
+   "Det blixtrar när jag är ute på åkern",
+   "Ett oväder är på väg",
+   "Är traktorhytten säker vid åska?",
+   "Jag hör åska och är ute på öppen mark med en gammal traktor utan hytt"
+  ],
+  "answer": "Sluta och gå in i en byggnad eller en stängd plåthytt med stängda rutor, och rör inget av metall. En öppen traktor skyddar dig inte: lämna den. Håll dig borta från träd, stolpar och trådstängsel. Fortsätt först när det gått 30 minuter sedan sista åskknallen."
+ },
+ "road-wide-implement": {
+  "ask": [
+   "Vad ska jag kontrollera innan jag kör på väg?",
+   "Brett redskap på vägen",
+   "Ska bromspedalerna låsas ihop?",
+   "Jag måste köra den breda kultivatorn genom byn i skymningen, hur gör jag det säkert?"
+  ],
+  "answer": "Fäll ihop och lås redskapet, koppla ihop bromspedalerna, diffspärren ur, sprintar i. Lyktor, saftblandare och LGF-skylten rena och väl synliga. Behåll vikt fram så att styrningen tar. Sakta ner i kurvor. Regler för bredd, följebil och belysning beror på landet."
+ },
+ "tiredness": {
+  "ask": [
+   "Jag är jättetrött men jobbet måste bli gjort",
+   "Håller på att somna vid ratten",
+   "Långa dagar i skörden",
+   "Med autostyrningen blir jag dåsig på natten, vad hjälper?"
+  ],
+  "answer": "Stanna när tankarna börjar vandra: trötthet gör att du reagerar långsammare. En tupplur på ungefär 20 minuter hjälper, vakna sedan till ordentligt före riskfyllt arbete. Var extra försiktig i slutet av dagen och mellan 2 och 6 på morgonen, och dela på arbetet."
+ },
+ "cpr": {
+  "ask": [
+   "Någon andas inte",
+   "Hur gör man bröstkompressioner?",
+   "Hans hjärta har stannat, vad nu?",
+   "Pappa ligger där, han svarar inte och jag ser ingen andning"
+  ],
+  "answer": "Ring nödnumret, telefonen på högtalare. Lägg personen på rygg, sätt båda händerna mitt på bröstkorgen och tryck ner 5 till 6 centimeter, två gånger i sekunden, utan paus. Skicka någon efter en hjärtstartare: apparaten säger vad du ska göra. Fortsätt tills hjälpen kommer."
+ },
+ "unconscious": {
+  "ask": [
+   "Någon är medvetslös men andas",
+   "Stabilt sidoläge",
+   "Hon svimmade och vaknar inte",
+   "Han ramlade av vagnen och svarar inte, men bröstkorgen rör sig"
+  ],
+  "answer": "Ring nödnumret. Vänd personen på sidan med huvudet bakåtböjt, så att luftvägen hålls öppen; efter ett fall, håll huvud och rygg i en rak linje. Övervaka andningen hela tiden: slutar den, vänd personen på rygg och börja med bröstkompressioner. Ge inget att dricka."
+ },
+ "heart-attack": {
+  "ask": [
+   "Är det en hjärtinfarkt?",
+   "Jag har ont i bröstet",
+   "Grannen håller sig för bröstet och har blivit grå i ansiktet",
+   "Tryck över bröstet, det strålar ut i armen och jag kallsvettas"
+  ],
+  "answer": "Tryckande smärta i bröstet, ofta ut i armen, halsen eller käken, svett, tung andning: ring nödnumret nu. Stanna traktorn, sätt dig och luta dig bakåt, och gör inget mer. Kör inte själv. Om någon svimmar och inte andas, börja med bröstkompressioner."
+ },
+ "stroke": {
+  "ask": [
+   "Är det en stroke?",
+   "Ena mungipan hänger på honom",
+   "Ena armen har blivit kraftlös",
+   "Pappa får inte upp armen och jag förstår knappt vad han säger"
+  ],
+  "answer": "Be personen le, lyfta båda armarna och säga en mening. Hänger munnen på ena sidan, sjunker en arm eller blir orden otydliga, ring nödnumret direkt, även om det går över igen. Lägg på minnet när det började. Ge inget att äta eller dricka."
+ },
+ "choking": {
+  "ask": [
+   "Någon håller på att kvävas",
+   "Något har fastnat i halsen på honom",
+   "Satt i halsen, hjälp",
+   "Hon svalde fel och får ingen luft"
+  ],
+  "answer": "Kan personen hosta, låt hen hosta. Om inte, böj hen framåt och ge fem hårda slag mellan skulderbladen. Ställ dig sedan bakom med armarna om personen och knytnäven ovanför naveln, och tryck fem gånger hårt inåt och uppåt. Fortsätt växla mellan slag och tryck, och ring nödnumret. Ett spädbarn får aldrig trycken mot magen, utan fem tryck mitt på bröstkorgen. Svimmar personen, börja med bröstkompressioner."
+ },
+ "choking-baby": {
+  "ask": [
+   "Min bebis har satt i halsen",
+   "Bebis kvävs, snabbt",
+   "Bebisen har svalt något, blir blå och får inte fram ett ljud",
+   "Vad gör jag om ett barn under ett år sätter i halsen?"
+  ],
+  "answer": "Lägg bebisen med ansiktet nedåt längs ditt lår, stöd huvudet och håll det lågt, och ge fem kraftiga slag mellan skulderbladen med handloven. Vänd sedan bebisen med ansiktet uppåt och tryck fem gånger kort och kraftigt med två fingrar mitt på bröstkorgen. Fortsätt växla mellan slag och tryck, och ring nödnumret. Tryck aldrig på magen. Om bebisen blir medvetslös, säg det i telefonen: de talar om vad du ska göra."
+ },
+ "broken-bone": {
+  "ask": [
+   "Jag tror att jag har brutit något",
+   "Han har brutit benet",
+   "Hon föll och kan inte stödja på foten",
+   "Kon sparkade mig och armen står snett"
+  ],
+  "answer": "Håll det stilla som det ligger, och stötta med en jacka eller kudde ovanför och nedanför brottet. Räta aldrig ut det. Tryck en ren duk mot ett blödande sår. Kan personen inte röra sig, syns ben i såret, eller är handen eller foten bortdomnad, ring nödnumret. Annars åk till sjukhus, och ät och drick ingenting."
+ },
+ "hypothermia": {
+  "ask": [
+   "Någon är alldeles genomfrusen",
+   "Han ramlade i isvatten",
+   "Hur värmer jag upp någon?",
+   "Vi hittade honom i snön, han är ganska dåsig"
+  ],
+  "answer": "Få in personen i värmen eller i lä, ta av våta kläder och bädda in hen, även huvudet. Är personen helt vaken, ge en varm dryck utan alkohol och något sött. Inget hett bad, ingen gnidning. Är personen förvirrad eller dåsig, ring nödnumret."
+ },
+ "soil-dry-enough": {
+  "ask": [
+   "Är jorden torr nog att köra på?",
+   "Kan jag komma ut på fältet, det har regnat hela veckan",
+   "För blött för att bruka?",
+   "Jag vill börja plöja men jorden ser fortfarande kladdig ut, hur vet jag att den bär?"
+  ],
+  "answer": "Gräv till arbetsdjup och krama en näve. Går den att rulla till en tunn korv, ungefär 3 millimeter tjock, utan att smula sönder, håll dig borta: du skulle smeta och packa den. Smular den sönder är den lämplig. Känn även under ytan, torr topp kan dölja blöt jord."
+ },
+ "compaction-signs": {
+  "ask": [
+   "Hur ser jag markpackning?",
+   "Vattnet står i mina hjulspår",
+   "Rötterna går i sidled, vad är fel där nere",
+   "Vissa stråk i grödan är svaga varje år och jorden där är som tegel när jag gräver"
+  ],
+  "answer": "Leta efter vatten som står i spår och på vändtegar, kokor som förblir hårda och svaga eller ojämna plantor. Gräv en grop: ett tätt lager och rötter som viker i sidled visar det. Ett spett som trycks ner i fuktig jord tar också emot det hårda lagret."
+ },
+ "compaction-prevent": {
+  "ask": [
+   "Hur undviker jag att packa jorden?",
+   "Mina maskiner förstör marken",
+   "Vad kan jag göra så att jorden inte blir som betong",
+   "Vi kör tunga maskiner på fälten hela säsongen, hur skadar vi strukturen så lite som möjligt?"
+  ],
+  "answer": "Framför allt: håll dig borta från blöt jord. Kör i samma hjulspår, eftersom det mesta av skadan görs av första överfarten. Kör med lägsta lufttryck som tillverkaren tillåter, och håll spannmålsvagnar och lastbilar vid fältkanten."
+ },
+ "axle-load": {
+  "ask": [
+   "Packar en tung axel alven?",
+   "Är min lastade vagn för tung för fältet",
+   "Räddar lågt däcktryck de djupa lagren?",
+   "Jag har satt breda mjuka däck på gödseltunnan, då spelar vikten ingen roll på djupet, eller?"
+  ],
+  "answer": "Lågt däcktryck skyddar mest det översta lagret. Längre ner är det vikten på varje axel som räknas. På fuktig jord, försök hålla dig under ungefär 6 ton per axel; runt 10 ton packar nästan alltid alven, och den skadan sitter kvar i åratal."
+ },
+ "plough-pan": {
+  "ask": [
+   "Hur blir jag av med en plogsula?",
+   "Hårt lager strax under plogdjupet",
+   "Ska jag alvluckra eller inte",
+   "Det är som ett golv på trettio centimeter efter att ha plöjt lika djupt varje år, vad nu?"
+  ],
+  "answer": "Gräv först och ta reda på hur djupt det hårda lagret ligger. Luckra bara när jorden är torr, och bara strax under sulan. Luckrad jord packas lätt igen, så ändra det som orsakade den: arbete på blöt jord, samma djup varje år, tung trafik."
+ },
+ "spade-test": {
+  "ask": [
+   "Hur gör jag ett spadprov?",
+   "Jag vill titta på jordens struktur",
+   "Hur vet jag om jorden mår bra utan labb",
+   "Visa hur man bedömer jorden med bara en spade, jag har aldrig gjort det"
+  ],
+  "answer": "När jorden är fuktig, gräv upp ett spadblad djupt block och öppna det med händerna. Små rundade aggregat, porer och många rötter är bra. Stora vassa täta klumpar som är svåra att bryta är dåligt. Jämför ett bra ställe, till exempel en fältkant, med ett dåligt."
+ },
+ "soil-texture-feel": {
+  "ask": [
+   "Hur känner jag jordarten med handen?",
+   "Är det här lera eller lättlera",
+   "Fingerprov på jorden",
+   "Jag har inget labbsvar och vill veta ungefär hur styv min jord är"
+  ],
+  "answer": "Fukta lite jord, knåda den jämn och pressa ut ett band mellan tumme och finger. Sand ger inget, lättlera ett kort på ungefär 2,5 centimeter, styv lera ett långt på 5 centimeter eller mer. Ett labbprov ger det exakta värdet."
+ },
+ "sand-or-clay": {
+  "ask": [
+   "Vad betyder min jordart för arbetet?",
+   "Skillnad mellan sandjord och lerjord",
+   "Varför sår grannen tidigare än jag",
+   "Mitt skifte har en lätt sandkulle och en styv sänka, hur beter de sig olika?"
+  ],
+  "answer": "Sand dränerar fort, blir varm tidigt, torkar ut och är näringsfattig. Lera håller vatten och näring men värms sakta, smetar när den är blöt och är hård när den är torr. Mjäla är bördig men packas och skorpar lätt. Mellanjorden är lättast."
+ },
+ "crust": {
+  "ask": [
+   "Det blev skorpa efter störtregnet",
+   "Groddplantorna kommer inte igenom",
+   "Bryta skorpan innan grödan kommer upp",
+   "Det öste ner efter sådden och nu är ytan igenslagen, ska jag göra något?"
+  ],
+  "answer": "Gräv upp några groddar för att se om de fastnat under den hårda ytan. En lätt körning med rotorhacka eller liknande lätt redskap kan bryta skorpan. Gör det tidigt och försiktigt, och titta bakom dig så att du inte drar upp eller kapar plantor."
+ },
+ "ph-target": {
+  "ask": [
+   "Vilket pH ska jag sikta på?",
+   "Är min jord för sur",
+   "pH för vete och vall",
+   "Labbet säger 5,4, är det ett problem för grödorna?"
+  ],
+  "answer": "För de flesta åkergrödor på mineraljord, sikta på ungefär 6,5, för vall ungefär 6 till 6,3. Sockerbetor, korn och klöver vill gärna ha upp till 7. Mulljordar går bra lägre, ungefär 5,3 till 6. Kalka om en markkartering visar att du ligger under."
+ },
+ "liming": {
+  "ask": [
+   "Hur ska jag kalka?",
+   "Hur mycket kalk på en gång",
+   "Sprida kalk på det sura skiftet",
+   "Jag har fått markkarteringen och måste kalka mycket, kan jag lägga allt på en gång?"
+  ],
+  "answer": "Utgå från en färsk markkartering. Bruka in kalken i jorden. Där du inte brukar, som på vall, lägg högst ungefär 7,5 ton per hektar åt gången och resten senare. Håll urea och flytgödsel åtskilda från färsk kalk, annars går kväve förlorat."
+ },
+ "soil-sampling": {
+  "ask": [
+   "Hur tar jag jordprov?",
+   "Provta fältet för labbet",
+   "Hur många stick och hur djupt",
+   "Jag vill ha en ordentlig jordanalys av hela fältet, hur samlar jag proverna på rätt sätt?"
+  ],
+  "answer": "Gå i sicksack och ta 15 till 20 stick till arbetsdjup och blanda dem till ett prov. Provta olika delar för sig och hoppa över udda fläckar. I direktsådd eller vall, ta även ett grunt prov för pH. Upprepa vart 2 till 5 år, oftare på sandjord eller med stora skördar."
+ },
+ "humus": {
+  "ask": [
+   "Hur bygger jag upp mullhalten?",
+   "Jorden börjar bli trött och blek",
+   "Varför är mull viktigt",
+   "Jorden sjunker ihop och torkar ut fortare än förr, vad får liv i den igen?"
+  ],
+  "answer": "Ge tillbaka mer än du tar: lämna skörderester, sprid stallgödsel, odla mellangrödor och vall eller klöver i växtföljden, och bearbeta mindre. Mullen håller vatten och håller ihop aggregaten. Räkna med år, inte en säsong."
+ },
+ "lack-nitrogen": {
+  "ask": [
+   "Hur ser kvävebrist ut?",
+   "Grödan är blek och gulnar nerifrån",
+   "De nedre bladen blir gula",
+   "Hela fältet ser ljusgrönt ut och de gamla bladen dör, vad kan det vara?"
+  ],
+  "answer": "Plantorna är bleka och små, och de äldre, nedre bladen gulnar först. Blöt, kall eller packad jord kan se likadan ut, så gräv och kontrollera rötterna, och bekräfta med blad- eller jordanalys."
+ },
+ "lack-phosphorus": {
+  "ask": [
+   "Hur ser fosforbrist ut?",
+   "Lila blad på majsen",
+   "Mörka rödaktiga blad",
+   "Den unga grödan är hämmad och de gamla bladen är mörkgröna med lila ton, någon idé?"
+  ],
+  "answer": "Plantorna förblir hämmade, och äldre blad blir mörkgröna med rödaktiga eller lila spetsar och kanter, och dör senare. Bekräfta med jord- eller bladanalys innan du lägger pengar, eftersom annan stress också kan färga bladen."
+ },
+ "lack-potassium": {
+  "ask": [
+   "Hur ser kaliumbrist ut?",
+   "Bladkanterna ser brända ut",
+   "Bruna kanter på de gamla bladen",
+   "De nedre bladen är gula runt kanten och torkar sedan, vad saknas?"
+  ],
+  "answer": "Oftast gulnar kanterna på de äldre bladen, blir sedan bruna och torra, medan mitten förblir grön. Torka, salt eller sprutskador kan se likadana ut, så bekräfta med jord- eller bladanalys."
+ },
+ "lack-sulphur": {
+  "ask": [
+   "Hur ser svavelbrist ut?",
+   "Nya blad är gula, gamla gröna",
+   "Har rapsen svavelbrist",
+   "Det ser ut som kvävebrist men syns först på de yngsta bladen, vad är det?"
+  ],
+  "answer": "De yngsta, övre bladen blir bleka eller gula, medan kvävebrist börjar på de gamla bladen längst ner. En bladanalys ger säkert besked."
+ },
+ "lack-magnesium": {
+  "ask": [
+   "Hur ser magnesiumbrist ut?",
+   "Ränder mellan gröna nerver på gamla blad",
+   "Marmorerade gula blad",
+   "Nerverna är gröna men bladet emellan gulnar på de nedersta bladen, varför?"
+  ],
+  "answer": "På de äldre bladen gulnar vävnaden mellan nerverna medan nerverna förblir gröna. Det sprider sig uppåt om det blir värre. Kontrollera med jord- eller bladanalys."
+ },
+ "rotation-why": {
+  "ask": [
+   "Varför ska jag ha växtföljd?",
+   "Kan jag odla vete efter vete",
+   "Samma gröda varje år, är det dåligt",
+   "Jag tjänar mest på en gröda, varför skulle jag så något annat på fältet nästa år?"
+  ],
+  "answer": "En annan gröda tar bort värden för många sjukdomar, skadegörare och ogräs, så att de går tillbaka. Baljväxter lämnar kväve, olika rötter öppnar jorden och skördarna håller bättre. Välj grödor som inte har samma problem."
+ },
+ "cover-crop-end": {
+  "ask": [
+   "När ska mellangrödan avslutas?",
+   "Mellangrödan blir hög före majsen",
+   "Hur långt före sådd ska den vara död",
+   "Jag lät rågen växa för att hålla undan ogräs, skadar det nästa gröda om jag väntar längre?"
+  ],
+  "answer": "Ungefär två veckor före majs där våren är varm, 6 till 8 veckor före vårsådd där det är svalt och fuktigt: gå efter det vanliga i din trakt. Senare ger mer marktäckning, men drar vatten och kväve och kan föra över skadegörare. En torr vår, avsluta tidigare."
+ },
+ "erosion": {
+  "ask": [
+   "Hur stoppar jag erosion?",
+   "Regnet spolar jorden nerför sluttningen",
+   "Jorden blåser bort",
+   "Efter varje skyfall ligger det lera på vägen och rännor i fältet, vad kan jag ändra?"
+  ],
+  "answer": "Håll marken täckt med gröda eller skörderester, helst det mesta. Bearbeta mindre och kör tvärs sluttningen, inte upp och ner. Lämna gräsremsor där vattnet rinner, och plantera läplanteringar mot jordflykt."
+ },
+ "wet-spot": {
+  "ask": [
+   "Varför är det en blöt fläck i fältet?",
+   "Vatten står i ena hörnet",
+   "Är dräneringen igensatt",
+   "En del av fältet är genomblött långt efter resten, hur tar jag reda på vad som är fel?"
+  ],
+  "answer": "Kontrollera dräneringsutloppet och diket först: ett igensatt är ofta orsaken. Gräv sedan i fläcken: blöt jord över torr betyder ett packat lager, grå eller rostfläckig jord betyder långvarig vattenmättnad. Åtgärda packningen innan du lägger fler dräner."
+ },
+ "no-till-strip-till": {
+  "ask": [
+   "Direktsådd eller strip-till, vad skiljer?",
+   "Ska jag sluta plöja",
+   "Kall blöt såbädd i stubben",
+   "Jag vill spara jord och diesel men direktsådda fältet värms så sakta på våren, finns det ett mellanting?"
+  ],
+  "answer": "Direktsådd lämnar mest skörderester och skyddar jord och vatten bäst, men värms sakta på våren. Strip-till röjer och luckrar bara raden, så den värms tidigare, men den strängen torkar mer."
+ },
+ "bbch": {
+  "ask": [
+   "Vad betyder BBCH-stadierna?",
+   "Vad är stadium 31",
+   "Förklara BBCH-koden på etiketten",
+   "På sprutmedlets etikett står det att man ska spruta mellan stadium 30 och 39, hur ska grödan se ut då?"
+  ],
+  "answer": "Det är ett tal för hur långt grödan har kommit. Första siffran: 0 groning, 1 blad, 2 bestockning, 3 stråskjutning, 5 axgång, 6 blomning, 7 och 8 kärnfyllnad och mognad, 9 vissning. Så 31 är första noden på strået."
+ },
+ "soil-temp-cereals": {
+  "ask": [
+   "Hur varm ska jorden vara för vete och korn?",
+   "Kan jag så vårkorn i kall jord",
+   "Är det för kallt att så",
+   "Jag vill få ner vårsäden så tidigt som möjligt, vilken marktemperatur behöver den för att börja?"
+  ],
+  "answer": "Vete, korn och ärtor börjar vid ungefär 3 till 5 °C på sådjup, havre vid ungefär 4 till 7 °C, men sakta. Mät på det djupet flera dagar och titta på prognosen. En bra såbädd är lika viktig som värmen."
+ },
+ "soil-temp-maize-soy": {
+  "ask": [
+   "Vilken marktemperatur för majs och soja?",
+   "För tidigt att så majs?",
+   "När är marken varm nog för soja",
+   "Kalendern säger sådd men nätterna är kalla, hur varm bör jorden vara för majs?"
+  ],
+  "answer": "Vänta tills jorden på sådjup håller minst ungefär 10 °C för majs, och 10 till 15 °C för soja, utan kallt regn på väg. I kallare jord ligger fröet, ruttnar och kommer upp ojämnt."
+ },
+ "soil-temp-root-sunflower": {
+  "ask": [
+   "Marktemperatur för betor, solros och potatis?",
+   "När ska potatisen sättas",
+   "Är det varmt nog för solros",
+   "Jag odlar betor, solros och potatis, hur varm ska marken vara innan var och en ska i?"
+  ],
+  "answer": "Sockerbetor börjar från ungefär 3 °C men går sakta under 5 och mycket fortare runt 10. Potatis vill ha minst 7 till 8 °C, hellre 10. Solros kan börja vid 6 till 7 °C men kommer upp jämnt vid 10 °C eller varmare."
+ },
+ "depth-cereals": {
+  "ask": [
+   "Hur djupt ska jag så spannmål?",
+   "Sådjup för vete",
+   "Ställa in såmaskinen för spannmål",
+   "Jag ställer in billarna för höstvetet, vilket djup ska fröet hamna på?"
+  ],
+  "answer": "Oftast ungefär 2,5 till 5 centimeter i fuktig jord, grundare för kortstråiga sorter och tung skorpbildande jord. Gräv bakom såmaskinen på flera ställen och mät, för inställningen och det verkliga djupet skiljer sig ofta."
+ },
+ "depth-maize-soy": {
+  "ask": [
+   "Hur djupt för majs, soja och solros?",
+   "Sådjup för majs",
+   "Ställa in precisionssåmaskinen",
+   "Jag ska ställa om precisionssåmaskinen från majs till soja och solros, hur djupt för var och en?"
+  ],
+  "answer": "Majs ungefär 4 till 6 centimeter, djupare på lätt torr jord. Soja ungefär 3 till 5 centimeter. Solros ungefär 3 till 5 centimeter. Lägg fröet i fukt, men gräv inte ner det djupt i kall jord, och gräv för att kontrollera."
+ },
+ "depth-small-seed": {
+  "ask": [
+   "Hur djupt för raps och sockerbetor?",
+   "Sådjup för raps",
+   "Småfrö, hur grunt",
+   "Min raps kom upp fläckvis i fjol, låg fröet för djupt och hur djupt ska det ligga?"
+  ],
+  "answer": "Håll småfrö grunt och jämnt: raps ungefär 1,5 till 2,5 centimeter, sockerbetor ungefär 2 till 3 centimeter, i fuktig jord. En fast fin såbädd är viktig. I torr såbädd kan du behöva gå lite djupare."
+ },
+ "rice-direct": {
+  "ask": [
+   "Hur djupt direktsår jag ris?",
+   "Sådjup för torrsått ris",
+   "Så ris utan omplantering",
+   "Jag vill borrså ris torrt i fältet och översvämma senare, hur grunt ska fröet ligga?"
+  ],
+  "answer": "Mycket grunt: på ytan eller sått ungefär 1 till 2 centimeter. Djupare frö kommer upp dåligt, ännu sämre under vatten. Vissa sorter klarar djupare sådd, så fråga om din."
+ },
+ "tgw-measure": {
+  "ask": [
+   "Hur tar jag reda på tusenkornsvikten?",
+   "Väga utsädet",
+   "På säcken står ingen frövikt",
+   "Jag har sparat eget utsäde och behöver tusenkornsvikten för utsädesmängden, hur får jag den?"
+  ],
+  "answer": "Räkna 1000 frön och väg dem i gram, eller väg 200 och gånga med 5, på en noggrann våg. Använd ditt eget partis vikt, den ändras med sort och år, och med den hur många kilo per hektar du behöver."
+ },
+ "field-emergence": {
+  "ask": [
+   "Hur många frön kommer faktiskt upp?",
+   "Fältgrobarhet i procent",
+   "Glest bestånd efter sådden",
+   "När jag räknar ut utsädesmängden, hur stor andel frön kan jag vänta mig blir plantor?"
+  ],
+  "answer": "Aldrig alla. I en bra såbädd kan det bli över 90 procent, på mellanjord eller lera ofta bara ungefär 65, och sen höstsådd sänker det mer. Räkna plantor längs några meter rad och använd ditt eget värde nästa gång."
+ },
+ "frost-check": {
+  "ask": [
+   "Har frosten dödat grödan?",
+   "Frostskadade majsplantor",
+   "Ska jag så om efter frosten",
+   "Det frös i natt och den unga grödan ser slokig och brun ut, måste jag så om?"
+  ],
+  "answer": "Vänta 3 till 5 dagar innan du bestämmer. Klyv sedan några plantor: en fast, vit till gulaktig tillväxtpunkt växer vidare, en brun vattnig är död. Ung spannmål och majs överlever ofta eftersom den punkten fortfarande är under jord."
+ },
+ "water-critical": {
+  "ask": [
+   "När behöver grödan vatten mest?",
+   "Om jag bara kan vattna en gång",
+   "Var kostar torkan mest skörd",
+   "Vattnet är knappt i år, i vilket stadium ska jag se till att majs och vete får det?"
+  ],
+  "answer": "Runt blomningen. För majs gäller vippgång, silkning och tidig kärnfyllnad; för vete blomningen. Skörd som förlorats till torka då kommer inte tillbaka med vatten senare."
+ },
+ "drought-signs": {
+  "ask": [
+   "Lider majsen av torka?",
+   "Majsbladen rullar ihop sig",
+   "Tecken på vattenbrist",
+   "Majsen rullar bladen på dagen, hur bedömer jag om det är allvarligt?"
+  ],
+  "answer": "Se när bladen rullar sig. Rullning bara mitt på dagen som släpper till kvällen är lindrigt. Rullade från tidig morgon och fortfarande på kvällen är allvarligt, mest nära blomningen."
+ },
+ "lodging": {
+  "ask": [
+   "Hur undviker jag liggsäd?",
+   "Vetet har lagt sig",
+   "Grödan ligger ner före skörd",
+   "Varje år lägger sig de tjocka delarna av fältet, vad ska jag göra annorlunda nästa säsong?"
+  ],
+  "answer": "Välj en stråstyv sort, så inte för tätt eller för tidigt, och driv inte på med tidigt eller mycket kväve, framför allt på bördig jord. Strå- och rotsjukdomar försvagar också. När den väl ligger är det för sent."
+ },
+ "ripe-cereal": {
+  "ask": [
+   "Är vetet moget att tröska?",
+   "Nagelprovet",
+   "Kan jag börja skörda kornet",
+   "Axen ser gyllene ut, men innan jag ringer efter tröskan, hur vet jag att kärnan är hård nog?"
+  ],
+  "answer": "Gnugga fram några kärnor: mogna är hårda och tar knappt nagelintryck. Kontrollera sedan prover från flera ställen med fuktmätare. Tröskning görs ofta vid 13 till 20 procent; spannmål över ungefär 14 måste torkas snart."
+ },
+ "ripe-maize-grain": {
+  "ask": [
+   "När är kärnmajsen mogen?",
+   "Svarta lagret",
+   "Är kärnfyllnaden klar",
+   "Jag vill veta om kärnorna har slutat fyllas, vad ska jag titta efter på kolven?"
+  ],
+  "answer": "Bryt av en kolv och skrapa spetsen på en kärna: ett svart lager betyder att fyllnaden är slut. Kärnan är då fortfarande blöt, ofta ungefär 30 till 35 procent, och torkar bara med vädret. Stress kan ge lagret tidigt."
+ },
+ "ripe-sunflower": {
+  "ask": [
+   "När är solrosorna klara?",
+   "Skördetid för solros",
+   "Vattenhalt vid solrosskörd",
+   "Korgarna hänger och är gula på baksidan, är det moget nog att tröska?"
+  ],
+  "answer": "De är mogna när korgens baksida är gul och skärmfjällen blir bruna, men fröet är fortfarande blött. Låt det torka och tröska vid ungefär 10 till 15 procent. Torka till under 10, eller 8 för långtidslagring."
+ },
+ "harvest-soybean": {
+  "ask": [
+   "Vid vilken vattenhalt tröskar jag soja?",
+   "Sojan klar att tröskas",
+   "Bönorna för torra och spricker",
+   "Bladen har fallit och baljorna är bruna, vilken vattenhalt ska jag sikta på i tanken?"
+  ],
+  "answer": "Sikta på ungefär 13 procent; du kan börja runt 14. Mycket torrare bönor klyvs och spills vid skärbordet, och du tappar vikt du kunde ha sålt."
+ },
+ "store-cereal-moisture": {
+  "ask": [
+   "Hur torr ska spannmålen vara för lagring?",
+   "Säker vattenhalt för vete",
+   "Spannmålen ligger på 16 procent, kan den ligga",
+   "Jag vill spara vete till nästa sommar i egen lagring, hur torrt måste det vara?"
+  ],
+  "answer": "För vete, korn och majs ungefär 14 procent eller lägre över vintern, och ungefär 12 till 13 för lagring in i sommaren, ett år eller mer, eller i varmt klimat. Blötare spannmål måste torkas eller användas snart. Kyl den också."
+ },
+ "store-oilseed-moisture": {
+  "ask": [
+   "Hur torr ska rapsen vara för lagring?",
+   "Lagra solrosfrö",
+   "Oljeväxterna tar värme i silon",
+   "Jag har raps, solros och soja att lagra över vintern, vilken vattenhalt behöver de?"
+  ],
+  "answer": "Oljeväxter måste vara torrare än spannmål. För lång lagring: raps och solros ungefär 8 procent, soja ungefär 11 till 12. Kyl dem snabbt, för oljerikt frö kan ta värme och förstöras."
+ },
+ "grain-cool-check": {
+  "ask": [
+   "Hur håller jag lagrad spannmål frisk?",
+   "Spannmålen tar värme i silon",
+   "Varm fläck i silon",
+   "Spannmålen kom in varm vid skörden och nu luktar det unket, hur ska jag sköta den?"
+  ],
+  "answer": "Kyl den så fort du kan genom att lufta med sval luft: under 15 °C är målet, i varma somrar minst 18 till 23 °C. Kontrollera temperatur och lukt ofta, varje vecka i början. Stigande temperatur är en varning: flytta, torka eller kyl den spannmålen direkt."
+ },
+ "grain-insects": {
+  "ask": [
+   "Hur håller jag insekter borta från spannmålen?",
+   "Vivlar i lagret",
+   "Rengöra silon före skörd",
+   "Jag hittade små bruna skalbaggar i fjolårets spannmål, vad ska jag göra innan den nya skörden kommer in?"
+  ],
+  "answer": "Före skörd, rengör silor, skruvar, vagnar och tröskan, och ta bort spilld spannmål och gammalt foder. Lagra torrt och under 15 °C, då insekterna slutar föröka sig. Kontrollera med fällor var 10 till 14 dag så länge det är varmt."
+ },
+ "silage-maize": {
+  "ask": [
+   "När ska jag hacka ensilagemajsen?",
+   "Torrsubstans för ensilagemajs",
+   "Är majsen klar för hacken",
+   "Jag bokar entreprenör till majsensilaget, vilken ts-halt ska plantorna ha den dagen?"
+  ],
+  "answer": "Sikta på ungefär 30 till 35 procent torrsubstans i hela plantan. Mjölklinje halvvägs ner i kärnan betyder att du ska kontrollera, men torka ett hackat prov för att vara säker. Blötare jäser dåligt; torrare packas dåligt och kan mögla."
+ },
+ "hay-bale-moisture": {
+  "ask": [
+   "Hur torrt ska höet vara vid pressning?",
+   "Kan jag pressa det nu",
+   "Storbalar och fuktigt hö",
+   "Det kommer regn i morgon och höet är inte riktigt torrt, hur fuktigt får jag pressa det?"
+  ],
+  "answer": "Utan konserveringsmedel: ungefär 18 till 20 procent för småbalar, 15 till 18 för rundbalar, 12 till 17 för stora fyrkantsbalar, ju större och hårdare desto torrare. Fuktigare hö möglar och kan börja brinna. Kontrollera de tjockaste, skuggigaste delarna av strängen."
+ },
+ "hay-heating": {
+  "ask": [
+   "Kan höstacken börja brinna?",
+   "Balarna blir varma",
+   "Ångar ur höet",
+   "Jag staplade balarna lite fuktiga och nu känns de varma, vid vilken temperatur behöver jag hjälp?"
+  ],
+  "answer": "Ryker det eller visar 80 °C, ring räddningstjänsten nu och riv inte isär stacken. Från 65 °C, kontrollera två gånger om dagen, vid 70 med några timmars mellanrum. Över 50 °C, fortsätt hålla koll; brand kan börja veckor efter staplingen."
+ },
+ "hay-raking": {
+  "ask": [
+   "När ska jag vända eller stränga höet?",
+   "Bladen ramlar av min lusern",
+   "Få höet att torka fortare",
+   "Mitt lusernhö tappar alla blad när jag strängar det, när och hur ska jag hantera det?"
+  ],
+  "answer": "Bredsprid efter slåtter så torkar det fort. Stränga baljväxter innan de blir torrare än ungefär 35 till 40 procent, annars spricker bladen av. Vänd främst gräs, tidigt; vänd baljväxter så lite du kan."
+ },
+ "potato-skin-set": {
+  "ask": [
+   "När kan jag ta upp potatis för lagring?",
+   "Skalet gnids av potatisen",
+   "Är potatisen klar",
+   "Blasten är död, hur vet jag att potatisen går att lagra utan att bli stötskadad och ruttna?"
+  ],
+  "answer": "Gnid en knöl hårt med tummen: skalet får inte släppa. Efter blastdödningen tar det ofta 2 till 3 veckor, ibland mindre, längre för en gröda som dödats medan den var grön. Ta upp i torrt väder, hantera varsamt och torka dem snabbt före lagring."
+ },
+ "diagnose-problem": {
+  "ask": [
+   "Vad är det som skadar grödan?",
+   "Konstiga fläckar i fältet",
+   "Mina plantor ser sjuka ut",
+   "Något är fel i en del av fältet och jag vet inte om det är insekt, svamp eller min egen sprutning, var börjar jag?"
+  ],
+  "answer": "Titta på mönstret. Raka ränder eller sprutbredder pekar på maskiner eller kemikalier. Fläckar som sprider sig pekar på sjukdom eller skadegörare; titta på blad, strå och rötter, leta insekter och spillning. Är du osäker, skicka ett prov till labb."
+ },
+ "threshold": {
+  "ask": [
+   "Lönar det sig att spruta mot skadegöraren?",
+   "Några bladlöss, ska jag agera",
+   "Bekämpningströskel",
+   "Jag ser lite insekter på grödan, hur avgör jag om de kostar mer än behandlingen?"
+  ],
+  "answer": "En skadegörare är ingen anledning att spruta. Räkna på flera ställen och jämför med rådgivningens bekämpningströskel för grödan och stadiet: behandla bara när den väntade förlusten är större än kostnaden. Håll utkik efter nyttodjur också."
+ },
+ "bees": {
+  "ask": [
+   "När kan jag spruta utan att skada bin?",
+   "Bin i den blommande rapsen",
+   "Det surrar av bin på fältet",
+   "Jag måste behandla rapsen men den står i full blom och grannen har bikupor, vad gör jag?"
+  ],
+  "answer": "Spruta inte det bina besöker, varken grödan eller blommande ogräs. Måste du behandla, följ etikettens bivarning, kör sent på kvällen när de är hemma, hindra avdrift och meddela biodlaren."
+ },
+ "resistance": {
+  "ask": [
+   "Varför överlevde ogräset sprutningen?",
+   "Herbicidresistens",
+   "Sprutmedlet biter inte längre",
+   "Renkavlen står grön bland döda plantor år efter år, är den resistent och vad nu?"
+  ],
+  "answer": "Gröna plantor alldeles intill döda av samma slag är en varning. Låt dem inte gå i frö, och låt testa dem. Byt verkningssätt, inte bara märke, och lägg till växtföljd och mekanisk bekämpning."
+ },
+ "spray-wind": {
+  "ask": [
+   "Hur mycket får det blåsa vid sprutning?",
+   "För blåsigt att spruta?",
+   "Stiltje, kan jag spruta",
+   "Det blåser lite i morse, är det bra eller dåligt för att köra ut med sprutan?"
+  ],
+  "answer": "En lätt, jämn vind på ungefär 3 till 15 kilometer i timmen, som blåser bort från allt känsligt. Spruta inte vid stiltje, byar eller växlande vind. Etiketten och lokala regler kan vara strängare."
+ },
+ "inversion": {
+  "ask": [
+   "Vad är temperaturinversion?",
+   "Stilla kväll med dimma i svackan",
+   "Röken ligger platt, kan jag spruta",
+   "Det är en klar lugn kväll och dammet från traktorn hänger bara i luften, är det säkert att spruta?"
+  ],
+  "answer": "Spruta inte då. Kall luft ligger instängd vid marken, så fina droppar hänger kvar och driver långt. Tecken: klara lugna kvällar eller tidiga morgnar, rök eller damm som ligger platt, dimma i svackor. Vänta tills sol och vind blandar luften."
+ },
+ "delta-t": {
+  "ask": [
+   "Vad är Delta T vid sprutning?",
+   "För varmt och torrt att spruta?",
+   "Luftfuktighet och temperatur vid sprutning",
+   "Väderstationen visar ett Delta T-värde, i vilket område ska jag spruta?"
+  ],
+  "answer": "Delta T är torra temperaturen minus våta. Ungefär 2 till 8 är bra. Över 10 torkar dropparna fort, så var försiktig eller sluta. Under 2 förblir de våta och kan driva, framför allt vid inversion."
+ },
+ "rain-after-spray": {
+  "ask": [
+   "Hur långt före regn kan jag spruta?",
+   "Regn på väg, är det värt det",
+   "Det regnade direkt efter sprutningen",
+   "Jag sprutade för en timme sedan och nu öser det, har jag slösat bort det och måste köra igen?"
+  ],
+  "answer": "Det beror på medlet: från under en timme till många timmar, så läs regnfasthetstiden på etiketten. Regn strax efter sprutningen sköljer bort mycket. Spruta inte igen utan att kontrollera etikettens gränser."
+ },
+ "radiation-frost": {
+  "ask": [
+   "Blir det frost i natt?",
+   "Klart och vindstilla, kommer frosten",
+   "Varför frös det bara i svackan",
+   "Kvällen är klar och stilla efter en sval dag, ska jag vänta mig skador i morgon?"
+  ],
+  "answer": "En klar, lugn natt med torr luft kan ge frost även efter en mild dag, först i svackor. Moln eller vind håller den borta. En låg daggpunkt på kvällen är en varning. Kall vind som blåser in ger den andra sorten, svårare att värja sig mot."
+ },
+ "storm-clouds": {
+  "ask": [
+   "Betyder de här molnen hagel?",
+   "Ett högt moln tornar upp sig",
+   "Åskmoln",
+   "Ett jättelikt blomkålsmoln växer över bergen med platt topp, vad ska jag vänta mig?"
+  ],
+  "answer": "Ett snabbt växande högt moln, sedan en platt städtopp, betyder åska; kokande toppar ovanför städet tyder på hagel. Ta skydd innan det kommer och följ väderradar och varningar."
+ },
+ "rain-clouds": {
+  "ask": [
+   "Kan jag se på molnen om det blir regn?",
+   "Ring runt solen",
+   "Tunn slöja över himlen",
+   "Himlen blev mjölkvit och det är en ring runt solen, hur lång tid har jag på mig med höet?"
+  ],
+  "answer": "Höga tunna moln som tätnar till en mjölkvit slöja, ofta med en ring, kan betyda att regn är på väg, sedan för lägre grå lager det med sig. Det är bara en vink, så titta på prognos och radar."
+ },
+ "wind-chill": {
+  "ask": [
+   "Hur farlig är den kalla vinden?",
+   "Jobba ute i frost och blåst",
+   "Risk för förfrysning",
+   "Det är femton minus och stark vind och jag måste laga foderautomaten ute, hur länge kan jag vara ute?"
+  ],
+  "answer": "Täck all hud. Vinden gör att kroppen tappar värme mycket snabbare: från en kyleffekt på ungefär -28 kan bar hud förfrysa på 10 till 30 minuter, ännu lägre på några minuter. Kolla ansikte och händer: domnad eller vit hud betyder att söka skydd."
+ },
+ "dew": {
+  "ask": [
+   "Varför är det mycket dagg vissa morgnar?",
+   "Blöt gröda på morgonen",
+   "När släpper daggen",
+   "Jag vill börja tröska tidigt men allt är genomblött, när bildas daggen och när kan jag vänta mig den?"
+  ],
+  "answer": "Dagg bildas klara, lugna nätter, när marken svalnar fort, och mer efter ett rejält regn. Den försvinner när sol och lite vind torkar upp. Testa vattenhalten i ett prov innan du börjar, gå inte på klockan."
+ },
+ "plough-front-furrow": {
+  "ask": [
+   "Första tiltan blir för smal eller för bred",
+   "Min förplogsfåra stämmer inte med de andra",
+   "Första fåran har fel bredd på plogen",
+   "Hur får jag plogen att ta samma bredd i första fåran som i de andra?"
+  ],
+  "answer": "Mät första fåran och jämför med de andra. Se först till att plogen går rakt bakom traktorn. Justera sedan med inställningen för första tiltans bredd. Räcker den inte, kontrollera traktorns hjulinställning."
+ },
+ "plough-pulls-side": {
+  "ask": [
+   "Plogen drar åt ena sidan",
+   "Traktorn glider i sidled med plogen",
+   "Plogen går inte rakt bakom traktorn",
+   "Landsidan slits hårt på ena sidan, plogen går snett"
+  ],
+  "answer": "På en växelplog, kontrollera först: samma tryck i båda bakdäcken, båda lyftarmarna lika långa, främre spårvidden ungefär 5 till 10 centimeter bredare än bakre. Kontrollera sedan att plogbenen står i 90° mot marken."
+ },
+ "plough-depth-level": {
+  "ask": [
+   "Hur ställer jag in plöjningsdjupet?",
+   "Plogen går djupare bak än fram",
+   "Hur får jag plogåsen vågrät?",
+   "Ställa djupet på plogens hjul eller med hydrauliken?"
+  ],
+  "answer": "Ställ först arbetsdjupet med plogens stödhjul. Justera sedan traktorns länkage så att plogåsen ligger parallellt med marken, så att alla kroppar går lika djupt. Kontrollera djupet i sista fåran i båda körriktningarna."
+ },
+ "plough-two-ways-differ": {
+  "ask": [
+   "Min växelplog arbetar olika åt olika håll",
+   "Vänster och höger tiltor ser olika ut",
+   "Fårorna är bra ena vägen och dåliga andra",
+   "Varför blir jobbet inte lika när plogen är vänd?"
+  ],
+  "answer": "Kontrollera att båda bakdäcken har samma tryck och båda lyftarmarna samma längd: även en liten skillnad syns. Ställ sedan varje sida så att plogbenen står i 90° mot marken, och finjustera med stoppskruvarna."
+ },
+ "plough-trash-burial": {
+  "ask": [
+   "Halmen och stubben vänds inte ner av plogen",
+   "Plogen lämnar skörderester ovanpå",
+   "Hur ställer jag förplog och rist?",
+   "Plogen täpper igen av halm"
+  ],
+  "answer": "Sakta ner: för hög fart hindrar att resterna vänds ner och sliter på stålet. Ställ tallriksristen rakt, 1 till 2 centimeter utanför fåran, och förplogen tätt bakom tallriken och grunt, ungefär 2 till 5 centimeter."
+ },
+ "disc-ridge-middle": {
+  "ask": [
+   "Tallriksharven lämnar en sträng i mitten",
+   "Tallriksharven lämnar en fåra efter sig",
+   "Hur ställer jag vinkeln på tallrikssektionerna?",
+   "Tallriksharven går djupare på ena sidan"
+  ],
+  "answer": "Oftast kastar de bakre sektionerna för mycket jord inåt. Ställ harven vågrätt, ge sedan de bakre mindre vinkel eller de främre mer. Låt inte bakre gå djupare än främre. Bakre sektioner för tätt ihop ger också en sträng."
+ },
+ "seedbed-smear": {
+  "ask": [
+   "Såbädden smetar och bildar skorpa",
+   "Kan jag köra rotorharv när det är fuktigt?",
+   "Hur djupt ska jag bereda såbädden?",
+   "Hur ser en bra såbädd ut?"
+  ],
+  "answer": "Bearbeta inte jorden när den är blöt: den smetar och packas. Arbeta inte djupare än sådjupet och gör så få överfarter du kan. Sikta på fast jord under små aggregat, men inte damm, som slår igen efter regn."
+ },
+ "drill-calibrate": {
+  "ask": [
+   "Hur vrider jag av såmaskinen?",
+   "Kontrollera att såmaskinen lägger rätt mängd",
+   "Samla upp utsädet under maskinen och väg det",
+   "Såmaskinen sår för mycket eller för lite"
+  ],
+  "answer": "Räkna drivhjulets varv över en uppmätt sträcka. Hissa upp hjulet, vrid det lika många varv och samla upp utsädet. Väg det och räkna ut kilo per hektar. Justera och gör om tills det stämmer: inom ungefär 5 procent är bra, över 10 inte."
+ },
+ "drill-one-row-off": {
+  "ask": [
+   "En rad på såmaskinen sår mer än de andra",
+   "Ojämnt utsäde mellan raderna",
+   "En bill ger mindre utsäde",
+   "Vissa rader är glesa i grödan"
+  ],
+  "answer": "Samla utsädet från varje bill för sig och väg var och en. Skiljer en tydligt från medel, ungefär 10 % eller mer, kontrollera dess utmatning för slitage eller skada. Titta också efter en vikt eller igensatt sårörsslang."
+ },
+ "drill-speed": {
+  "ask": [
+   "Hur fort kan jag så?",
+   "Blir sådjupet sämre om jag kör fortare?",
+   "Sådjupet varierar när jag kör fort",
+   "Vilken körhastighet med spannmålssåmaskinen?"
+  ],
+  "answer": "Det finns ingen enda rätt fart. Kör bara så fort att såmaskinen håller jämnt djup. För fort kastar jord från en rad till nästa, ger ojämnt djup och dålig igenfyllning. Gräv och kontrollera i din arbetsfart."
+ },
+ "tramline-widths": {
+  "ask": [
+   "Hur passar jag såbredden mot sprutbredden för körspår?",
+   "Vilket körspårsmönster ska jag ha?",
+   "Sprutbommen är 24 meter och såmaskinen 4",
+   "Körspåren stämmer inte med min spruta"
+  ],
+  "answer": "Dela sprutbredden med såbredden. Ett udda heltal ger enkla symmetriska körspår. Ett jämnt kräver ett halvt första drag eller ensidiga körspår. Tal som 2,5 går bara om såmaskinen har det mönstret."
+ },
+ "planter-skips-doubles": {
+  "ask": [
+   "Precisionssåmaskinen lämnar luckor och dubbelsådd",
+   "Luckor och dubbla frön i majsraden",
+   "Hur botar jag missar på en vakuumsåmaskin?",
+   "Vilket kostar mest skörd, en lucka eller en dubbel?"
+  ],
+  "answer": "Luckor kostar mer skörd än dubbla. På en vakuumsåmaskin höjer du vakuumet vid luckor och sänker det vid dubbla. Hjälper inte det, kontrollera slitna sårör, en sliten eller skev cellskiva och skräp i utmatningen."
+ },
+ "planter-speed": {
+  "ask": [
+   "Hur fort ska jag så majs?",
+   "Blir fröavståndet ojämnare om jag kör fortare?",
+   "Såhastighet på ojämn mark",
+   "Kan jag så i 12 kilometer i timmen?"
+  ],
+  "answer": "Med en vanlig majssåmaskin, kör ungefär 6 till 8 kilometer i timmen; fortare ger ojämnt avstånd. Maskiner för hög fart håller avståndet upp till ungefär 16 kilometer i timmen men behöver mer billtryck. Ojämn mark kräver lägre fart."
+ },
+ "planter-slot-open": {
+  "ask": [
+   "Såfåran sluter sig inte efter såmaskinen",
+   "Sidoväggen packas i blöt jord",
+   "Vilka tillslutningshjul för blöt jord?",
+   "Rötterna växer i sidled längs såfåran"
+  ],
+  "answer": "I blöt jord är det bäst att vänta. Så inte för grunt. Minska trycket på såenheten och tillslutningshjulen, för mycket packar fårans sidor. Ett taggat tillslutningshjul hjälper till att bryta och sluta dem."
+ },
+ "spreader-tray-test": {
+  "ask": [
+   "Hur gör jag spridningstest med brickor?",
+   "Kontrollera att gödseln sprids jämnt",
+   "Ränder i grödan efter spridaren",
+   "Hur vet jag att spridarbilden är rätt?"
+  ],
+  "answer": "Ställ brickor med lika avstånd över hela spridningsbredden. Kör spridaren över dem i tre drag, i körspåret längst till vänster, i mitten och längst till höger, så att hela bilden fångas. Jämför mängderna i mätglas."
+ },
+ "spreader-cv": {
+  "ask": [
+   "Vad betyder CV i ett spridartest?",
+   "Vilken spridningsjämnhet är bra nog?",
+   "Är 12 % variationskoefficient godkänt?",
+   "Hur jämnt måste konstgödseln spridas?"
+  ],
+  "answer": "CV visar hur ojämn spridningen är: ju lägre desto bättre. Ungefär 10 % eller lägre är bra. Över 15 %, justera spridaren. Ränder syns ofta först över ungefär 20 %, så testa med brickor; bedöm inte med ögat."
+ },
+ "spreader-level-height": {
+  "ask": [
+   "Spridaren kastar mer åt ena sidan",
+   "Måste gödselspridaren stå vågrätt?",
+   "Vilken höjd ska spridaren ha över grödan?",
+   "Sned spridarbild, vad kollar jag först?"
+  ],
+  "answer": "Kontrollera att spridaren står vågrätt sett bakifrån, annars kastar den ojämnt. Ställ höjden över grödan enligt instruktionsboken. Kontrollera sedan tallrikar, vingar och nedsläppspunkt för din gödsel och bredd, och testa med brickor."
+ },
+ "spreader-urea-width": {
+  "ask": [
+   "Kan jag sprida urea lika brett som annan gödsel?",
+   "Varför sprids urea ojämnt på breda drag?",
+   "Gödselblandningen separerar i spridningen",
+   "Varför är urea svårare att sprida än kalkammonsalpeter?"
+  ],
+  "answer": "Oftast inte. Urea är lättare, ungefär 0,7 till 0,8 kilo per liter mot ungefär 1,0 för kalkammonsalpeter, så den flyger kortare och kan kräva smalare bredd och andra inställningar. Blandningar av lätta och tunga korn kan separera."
+ },
+ "fertiliser-granule-quality": {
+  "ask": [
+   "Hur kontrollerar jag gödselns kvalitet?",
+   "Vad är en siktlåda för gödsel?",
+   "Vilken kornstorlek behövs för bred spridning?",
+   "Söndersmulade gödselkorn i spridaren"
+  ],
+  "answer": "Använd en siktlåda: en bra gödsel har ungefär 80 % av kornen mellan 2 och 4 millimeter. Större korn flyger längre. Svaga korn krossas mot vingarna. Kontrollera varje parti, för den fysiska kvaliteten varierar och avgör rätt inställning."
+ },
+ "spreader-headland-edge": {
+  "ask": [
+   "Hur sprider jag gödsel ända ut till fältkanten?",
+   "Vändtegen får för lite eller för mycket gödsel",
+   "Kantspridningsinställningen på spridaren",
+   "När ska jag slå på spridaren vid vändtegen?"
+  ],
+  "answer": "Använd kant- eller vändtegsinställningen för just din gödsel. Vid fältgränser och vatten, minska mot kanten. Slå på och av på rätt avstånd från vändtegen: använd GPS-styrning eller markeringar, inte ögonmått."
+ },
+ "spreader-bout-marking": {
+  "ask": [
+   "Hur håller jag spridarens dragbredd exakt?",
+   "Behöver jag styrning för bred gödselspridning?",
+   "Körspår eller GPS till spridaren",
+   "Ränder för att dragen inte har rätt avstånd"
+  ],
+  "answer": "För drag på 12 meter och bredare, märk ut bredden med körspår, tillfälliga markeringar eller GPS-styrning, för bilden fungerar bara på rätt avstånd. Noggrannare styrning eller autostyrning förbättrar, och arbetsbredden måste stämma med bricktestet."
+ },
+ "spray-nozzle-wear": {
+  "ask": [
+   "När ska jag byta sprutmunstycken?",
+   "Hur kontrollerar jag slitna munstycken?",
+   "Flödet skiljer mellan munstyckena på bommen",
+   "Totalmängden stämmer men några munstycken ger mer"
+  ],
+  "answer": "Samla upp varje munstycke en minut vid arbetstryck. Byt alla som avviker mer än 10 % från märkflödet, eller mer än 5 % från bommens medel. Kontrollera alla: totalen kan se rätt ut trots dåliga."
+ },
+ "sprayer-calibrate-when": {
+  "ask": [
+   "När och var ska jag kalibrera sprutan?",
+   "Kan jag kalibrera på gårdsplanen?",
+   "Kalibrera om efter munstycksbyte",
+   "Varför är det fel att kalibrera på betong?"
+  ],
+  "answer": "Kalibrera i början av varje säsong och efter byte av munstycken, tryck, pump, traktor eller däck. Mät farten ute på fältet med tanken halvfull, inte på hårt underlag, där resultatet blir fel."
+ },
+ "spray-pressure-droplets": {
+  "ask": [
+   "Vilket tryck ska jag spruta med?",
+   "Ger högre tryck bättre täckning?",
+   "Fina eller grova droppar, vilket ska jag ha?",
+   "Jag vill ha fler liter, får jag höja trycket?"
+  ],
+  "answer": "Följ munstyckstabellen. Använd den lägre delen av området för grova droppar och mindre avdrift: ofta 2 till 3 bar med vanliga flatstrålar, men många luftinjektionsmunstycken kräver 3 bar eller mer. För fler liter, ta större munstycken."
+ },
+ "spray-boom-height": {
+  "ask": [
+   "Hur högt ska sprutbommen gå?",
+   "Bomhöjd och avdrift",
+   "Randig sprutbild, går bommen för lågt?",
+   "Bommen studsar på ojämn mark, vad hjälper?"
+  ],
+  "answer": "Håll bommen så lågt att bilden ändå blir jämn: munstyckena ska överlappa dubbelt vid grödans topp. För 110° munstycken är det ungefär 40 till 50 centimeter vid 50 centimeters delning. Vinden ökar med höjden. På breda bommar, använd höjdreglering eller kör saktare mot studs."
+ },
+ "spray-speed": {
+  "ask": [
+   "Hur fort kan jag köra sprutan?",
+   "Minskar avdriften om jag kör saktare?",
+   "Bommen svänger i hög fart, vad gör jag?",
+   "Fortare fart eller lägre tryck för samma dos?"
+  ],
+  "answer": "Lägre fart och tryck minskar avdriften, så länge dos, vätskemängd och droppstorlek håller sig inom etiketten. Snabb körning får bommen att studsa; använd höjdreglering eller sakta ner. Kalibrera om ifall du ändrar sprutfarten."
+ },
+ "sprayer-fill-order": {
+  "ask": [
+   "I vilken ordning fyller jag sprutan?",
+   "Blandningsordning i tanken",
+   "Varför ska tanken vara halvfull innan man häller i medel?",
+   "Burktest före blandning"
+  ],
+  "answer": "Läs etiketten först: dess blandningsordning gäller. Annars fyll tanken ungefär till hälften med rent vatten, starta omröringen, tillsätt sedan pulver och granulat, sedan vätskor, och vätmedel sist. Häll aldrig koncentrat i tom tank. Ett burktest visar om blandningen går ihop."
+ },
+ "sprayer-cleanout": {
+  "ask": [
+   "Hur gör jag rent sprutan efter sprutning?",
+   "Skölja tanken tre gånger",
+   "Var sprutar jag ut sköljvattnet?",
+   "Måste jag rengöra sprutan varje dag?"
+  ],
+  "answer": "Skölj minst tre gånger, var gång med ungefär 10 % av tankvolymen, och spruta ut sköljvattnet på den behandlade grödan där etiketten tillåter. Ta loss och rengör munstycken, spetsar, silar och ändlock. Håll sköljvattnet borta från brunnar och vattendrag."
+ },
+ "slurry-tanker-speed": {
+  "ask": [
+   "Hur kalibrerar jag flytgödseltunnan?",
+   "Vilken fart för min flytgödselgiva?",
+   "Ta tid på hur länge tunnan tar att tömma",
+   "Hur många kubik flytgödsel per hektar lägger jag ut?"
+  ],
+  "answer": "Ta tid på hur länge ett fullt lass tar att tömma. Kubikmeter i tunnan gånger 600, delat med bredden i meter, med kubikmeter per hektar och med minuterna, ger kilometer i timmen. Alltså 10 m³ på 2 minuter, 10 meters bredd och 30 m³ per hektar, är 10 kilometer i timmen."
+ },
+ "slurry-weather": {
+  "ask": [
+   "När är det rätt att köra ut flytgödsel?",
+   "Flytgödsel före regn, är det dåligt?",
+   "Flytgödsel på blöt mark",
+   "Hur förlorar jag mindre kväve ur flytgödseln?"
+  ],
+  "answer": "Sprid på mark som bär tunnan, i svalt, fuktigt och mulet väder med lite vind: då går mindre kväve förlorat till luften. Sprid inte före kraftigt regn, som spolar bort det. Håll de lokala datumen och avstånden."
+ },
+ "manure-tarp-test": {
+  "ask": [
+   "Hur kontrollerar jag hur mycket stallgödsel spridaren lägger ut?",
+   "Presenningstest för gödselspridaren",
+   "Kalibrera fastgödselspridaren",
+   "Räkna om kilo på en presenning 2 gånger 2 meter till ton per hektar"
+  ],
+  "answer": "Spänn fast en presenning av känd storlek. Kör över den som vanligt, sedan draget på var sida med normalt avstånd. Väg det som hamnat: 1 kilo per kvadratmeter är 10 ton per hektar. Gör om några gånger och ta medel."
+ },
+ "roll-cereals-spring": {
+  "ask": [
+   "Ska jag välta höstsäden på våren?",
+   "När är det för sent att välta grödan?",
+   "Välta för att trycka ner sten",
+   "Hjälper vältning mot liggsäd?"
+  ],
+  "answer": "Vält när jorden är torr nog och grödan växer, inte i frost eller på mycket torr kokig jord. Sluta före stråskjutningen. Låt det gå minst 7 till 10 dagar mellan vältning och sprutning, och följ etiketten."
+ },
+ "hoe-depth-speed": {
+  "ask": [
+   "Hur djupt och hur fort ska jag radhacka?",
+   "Hackningsfart i spannmål",
+   "Hackan kastar jord på grödan",
+   "Hur djupt ska radhackan gå?"
+  ],
+  "answer": "Hacka så grunt som går för att ändå skära av allt ogräs: djupare arbete tar upp fler frön och torkar ut jorden. I känsliga grödor eller stadier, kör ungefär 3 till 5 kilometer i timmen; i större grödor 5 till 10. Fortare kör kastar jord på grödan; använd skydd eller tallrikar."
+ },
+ "hoe-timing": {
+  "ask": [
+   "När är bästa tiden att hacka eller ogräsharva?",
+   "Ogräsharva spannmål, vilket stadium?",
+   "Ogräset kommer tillbaka efter hackning",
+   "Grödan skadas av ogräsharven"
+  ],
+  "answer": "Kör när ogräset är pyttelitet, från vit tråd till hjärtblad. Lämna spannmål som är på väg upp i fred; harva grunt och sakta från 1 till 2 blad, säkrare från 3, och sluta före stråskjutning. Välj torr jord och soligt, blåsigt väder."
+ },
+ "mow-height": {
+  "ask": [
+   "Hur högt ska jag slå vallen till ensilage?",
+   "Slåtterhöjd och jord i ensilaget",
+   "Vilken stubbhöjd för hö?",
+   "Är 3 centimeter för kort att slå?"
+  ],
+  "answer": "Slå vallen på ungefär 5 till 7 centimeter. Gå högre, upp till ungefär 8 centimeter, på ojämn eller stenig mark och i unga vallar. Lägre snitt drar in jord i fodret och bromsar återväxten."
+ },
+ "tedder-rake-height": {
+  "ask": [
+   "Hur lågt kan jag ställa hövändaren och strängläggaren?",
+   "Jord i ensilaget från räfsan",
+   "Pinnarna skrapar i marken",
+   "Ensilaget har för hög askhalt, är det vändaren?"
+  ],
+  "answer": "Ställ pinnarna så att de aldrig rör jorden, i stubbhöjd eller lite under, ungefär 1 centimeter under den. Kontrollera på varje fält. Hellre lämna lite gräs än dra in jord. Solhjulsräfsor tar upp mer jord än rotorsträngläggare."
+ },
+ "tedding-when": {
+  "ask": [
+   "Ska jag bredsprida gräset?",
+   "När ska ensilaget vändas?",
+   "Tungt gräs vill inte förtorka, vad gör jag?",
+   "Hur länge ska gräset förtorka?"
+  ],
+  "answer": "Vänd en tung skörd, eller vid dåligt torkväder, direkt efter slåttern och sprid den över hela marken. Sikta på att vara klar på ungefär ett dygn. Torka inte för hårt: då går bladen förlorade och ensilaget tar lättare värme."
+ },
+ "silage-dm-bale": {
+  "ask": [
+   "Vilken torrsubstans före balning av ensilage?",
+   "Hur blött får gräset vara för ensilagebalar?",
+   "Hur många lager plast på en ensilagebal?",
+   "Är 40 % torrsubstans för torrt för ensilagebalar?"
+  ],
+  "answer": "Förtorka till ungefär 30 till 45 % torrsubstans före pressning. Gör täta, jämna balar, plasta dem snart efter pressningen och använd sex lager, framför allt för torrt eller stråigt gräs. Undvik att ta upp jord."
+ },
+ "combine-loss-count": {
+  "ask": [
+   "Hur mäter jag tröskans spill?",
+   "Räkna kärnorna på marken bakom tröskan",
+   "Tappar tröskan vete?",
+   "Snabb spillkontroll med en ram"
+  ],
+  "answer": "Stanna, backa och plocka kärnorna inom en ram på marken: 10 gram på 1 kvadratmeter är 100 kilo per hektar. Bakom maskinen med spridaren av ligger hela snittets spill i den smala strängen: gånga med strängbredden och dela med skärbredden."
+ },
+ "combine-loss-where": {
+  "ask": [
+   "Kommer spillet från skärbordet eller maskinen?",
+   "Hur mycket tröskspill är godtagbart?",
+   "Vart tar mitt vete vägen?",
+   "Hur skiljer jag skärbordsspill från tröskspill?"
+  ],
+  "answer": "Räkna i stående gröda, i den avskurna stubben och bakom maskinen. Stående är spill före skörd; stubb minus stående är skärbordet; bakom, utbrett över hela bredden, minus stubb är maskinen. 1 till 2 % är bra."
+ },
+ "combine-threshing": {
+  "ask": [
+   "Skadade kärnor i tanken, vad ändrar jag?",
+   "Otröskade ax bakom tröskan",
+   "Cylindervarv eller skörsavstånd?",
+   "Hur justerar jag tröskningen för vete?"
+  ],
+  "answer": "Skadade kärnor eller sönderhackad halm: tröskningen är för hård, så sänk cylindervarvet eller öppna skon. Otröskade ax: höj varvet eller stäng skon. Ändra en sak i små steg och kontrollera; instruktionsboken säger vad som först."
+ },
+ "combine-fan-sieves": {
+  "ask": [
+   "Hur ställer jag fläkten och sållen på tröskan?",
+   "Kärnor i returen",
+   "Smutsig vara i tanken",
+   "Kärnor blåser ut bak av fläkten"
+  ],
+  "answer": "Främre delen av översållet ska vara ren, den bakre bara föra med skräp. Sållet täckt: mer fläkt. Främre halvan bar: mindre. Kärnor längst bak: öppna lite. Kärnor spills bakom: fläkten för stark eller svag, eller sållet för stängt."
+ },
+ "combine-speed-losses": {
+  "ask": [
+   "Kärnor kommer ut bak på tröskan, vad nu?",
+   "Kan jag köra fortare med tröskan?",
+   "Stora skakarförluster",
+   "Överlastad tröska, hur mycket ska jag sakta ner?"
+  ],
+  "answer": "Sakta ner först: spillet ökar fort när tröskan är överlastad, och redan lite långsammare hjälper mycket. Håll jämn inmatning och motorn på fullt arbetsvarv. Fortsätter det, kontrollera cylinder, såll och fläkt."
+ },
+ "combine-header-loss": {
+  "ask": [
+   "Hela ax blir kvar bakom skärbordet",
+   "Kärnor spills längst fram på tröskan",
+   "Hur ställer jag haspeln?",
+   "Varför tappar skärbordet spannmål?"
+  ],
+  "answer": "Hela ax kvar: skär lägre, och ställ haspeln tillräckligt lågt och snabbt för att lägga dem på bordet. Ha haspeln lite framför kniven, lite snabbare än du kör. Spillda kärnor: för snabb haspel, slö kniv eller för hög fart."
+ },
+ "lodged-crop": {
+  "ask": [
+   "Hur skördar jag liggsäd?",
+   "Nedliggande säd, åt vilket håll kör jag?",
+   "Axlyftare på skärbordet",
+   "Ska jag sakta ner i liggande gröda?"
+  ],
+  "answer": "Sänk skärbordet, montera axlyftare strax över jorden, flytta haspeln så den lyfter axen och kör sakta. Skär mot lutningen, så att axen pekar mot skärbordet, eller helt åt ett håll om det behövs. Räkna med större spill."
+ },
+ "potato-bruising": {
+  "ask": [
+   "Hur undviker jag stötskador på potatisen vid skörd?",
+   "Potatisupptagaren skadar knölarna",
+   "Fallhöjden på upptagaren",
+   "Hålla mattorna fulla för att skydda potatisen"
+  ],
+  "answer": "Håll varje fall under ungefär 15 centimeter och vaddera hårda ställen. Håll mattorna fulla med lite jord på som kudde, och kör dem inte fortare än nödvändigt. Ta upp när jorden är ungefär 10 °C eller varmare: kalla knölar stötskadas lätt."
+ },
+ "beet-lifting": {
+  "ask": [
+   "Hur minskar jag betspillet vid skörd?",
+   "Upptagningsdjup och fart för sockerbetor",
+   "Betupptagaren tappar betor",
+   "Skonsam upptagning av sockerbetor"
+  ],
+  "answer": "Titta bakom upptagaren ofta. Betor kvar eller avbrutna spetsar: ta djupare, sakta ner och kontrollera billarna. Skadade betor: minska turbin- och mattfarten. Mycket jord: rensa hårdare. Ta bara bort blasten, skär inte i nacken."
+ },
+ "guidance-overlap-saving": {
+  "ask": [
+   "Hur mycket överlapp sparar styrningen?",
+   "Betalar autostyrningen sig i minskat överlapp?",
+   "Hur stort är överlappet när man kör för hand?",
+   "Hjälper styrningen på små fält?"
+  ],
+  "answer": "Vid handstyrning är överlappet ofta ungefär 3 till 10 procent av bredden, och styrningen tar bort en bra del. Mät ditt eget och ta den procenten av vad bränsle, utsäde, växtskydd och gödsel kostar dig på ett år: det är ungefär vad du kan spara."
+ },
+ "controlled-traffic": {
+  "ask": [
+   "Vad är kontrollerad trafik?",
+   "Samma hjulspår varje år",
+   "Minskar autostyrningen den körda ytan?",
+   "Hur stor del av fältet blir överkörd?"
+  ],
+  "answer": "Alla tunga maskiner kör i samma spår varje gång, och jorden emellan körs aldrig på. Spårvidder och arbetsbredder måste passa ihop, och RTK-autostyrning hjälper. Då körs bara ungefär 15 till 30 % av fältet."
+ },
+ "night-work-guidance": {
+  "ask": [
+   "Fungerar autostyrningen lika bra på natten?",
+   "Behövs det lampor för nattarbete?",
+   "Är GNSS sämre i mörker?",
+   "Trött på natten, kan styrningen hjälpa?"
+  ],
+  "answer": "Satellitstyrningen är lika noggrann på natten, eftersom den inte behöver ljus. Du behöver ändå riktiga arbetsljus och varningsljus i mörkret, och måste själv hålla utkik efter diken, stolpar och folk. Ta pauser: styrningen håller dig inte vaken."
+ },
+ "tipping-safety": {
+  "ask": [
+   "Var får jag tippa vagnen?",
+   "Tippa nära luftledningar",
+   "Tippning i en sluttning",
+   "Håll folk borta vid tippning"
+  ],
+  "answer": "Tippa bara på plan mark, långt från luftledningar. Rikta traktor och vagn rakt i linje, lossa och säkra bakläppen före tippningen och håll alla borta från tippområdet."
+ },
+ "headland-order": {
+  "ask": [
+   "Vändtegen först eller sist?",
+   "Ska jag så vändtegen före mitten?",
+   "Plöjer man vändtegarna sist?",
+   "När sår jag fältändarna?"
+  ],
+  "answer": "Plöjning: märk först ut vändtegen med en grund fåra, lyft och sätt i vid den linjen, och plöj vändtegen sist. Sådd: mitten först och vändtegen sist är säkrast, särskilt på blöt eller styv jord. På lätt torr jord kan vändtegen först fungera."
+ },
+ "coulter-pressure": {
+  "ask": [
+   "Är billtrycket på såmaskinen rätt?",
+   "Såfröna ligger ovanpå, vad nu?",
+   "Billarna går för djupt, vad ändrar jag?",
+   "Sådjupet är ojämnt över såmaskinen"
+  ],
+  "answer": "Kör en kort bit i arbetsfart, gräv sedan i flera rader, även bakom traktorhjulen. Grunt eller ojämnt utsäde: mer tryck. För djupt, packat eller igensatt: minska. Använd inte mer än nödvändigt, mindre i blöt jord. Kontrollera igen när jorden ändras."
+ },
+ "potato-planting": {
+  "ask": [
+   "Hur djupt ska potatisen sättas?",
+   "Hur stor ska potatiskupan vara?",
+   "Hur mycket jord över sättpotatisen?",
+   "Min potatis blir grön i kupan, varför?"
+  ],
+  "answer": "Sätt i jord på minst ungefär 7 till 8 °C, inte blöt. Ha ungefär 10 till 15 centimeter jord över utsädet, upp till 17 för matpotatis till huvudskörd. Gör en bred kupa som håller nya knölar täckta, annars blir de gröna, och kupa på nytt om den är låg."
+ },
+ "chat-hello": {
+  "ask": [
+   "Hej",
+   "Hej på dig, Agronika",
+   "God morgon",
+   "Är du vaken?"
+  ],
+  "answer": "Hej! Vad ska vi göra i dag?",
+  "also": [
+   "Hej! Kul att du är här. Vad kan jag hjälpa till med?",
+   "Tjena! Jag är här. Fråga på."
+  ]
+ },
+ "chat-how": {
+  "ask": [
+   "Hur mår du?",
+   "Hur är läget?",
+   "Allt bra med dig?",
+   "Nåt nytt?"
+  ],
+  "answer": "Bra, tack. Jag blir aldrig trött, och jag trivs i hytten. Och du då?"
+ },
+ "chat-thanks": {
+  "ask": [
+   "Tack",
+   "Tack, det hjälpte",
+   "Toppen, nu fungerar det",
+   "Du är till stor hjälp"
+  ],
+  "answer": "Så gärna. Det är därför jag finns här.",
+  "also": [
+   "Ingen orsak. Lycka till med jobbet!",
+   "Roligt att höra."
+  ]
+ },
+ "chat-bye": {
+  "ask": [
+   "Hej då",
+   "Vi ses i morgon",
+   "God natt",
+   "Nu räcker det för i dag"
+  ],
+  "answer": "Hej då! Innan du går, stäng av terminalen i programmet, så att allt sparas."
+ },
+ "chat-who": {
+  "ask": [
+   "Vem är du?",
+   "Vad är du egentligen?",
+   "Presentera dig",
+   "Vem pratar jag med?"
+  ],
+  "answer": "Jag är Agronika, hjälpen i det här programmet. Jag kan styrningen, traktorn och arbetet på fältet. Jag svarar dig, och jag trycker på programmets knappar när du ber mig."
+ },
+ "chat-human": {
+  "ask": [
+   "Är du en människa?",
+   "Är du en artificiell intelligens?",
+   "Sitter det någon i andra änden?",
+   "Har du känslor?"
+  ],
+  "answer": "Nej, jag är ett program, och ingen sitter i andra änden. Jag räknar ut vad du menar och letar upp svaret i det jag har lärt mig. När jag inte vet något säger jag det."
+ },
+ "chat-made": {
+  "ask": [
+   "Vem har gjort dig?",
+   "Vem har skrivit det här programmet?",
+   "Vilket företag ligger bakom dig?",
+   "Vem har lärt dig allt?"
+  ],
+  "answer": "Lantbrukare och programmerare som delar sitt arbete med alla. Inget företag står bakom, och vem som helst får titta in i det och göra det bättre."
+ },
+ "chat-cost": {
+  "ask": [
+   "Vad kostar du?",
+   "Måste jag betala för det här?",
+   "Finns det något abonnemang?",
+   "När tar provperioden slut?"
+  ],
+  "answer": "Ingenting. Programmet och jag är gratis, utan abonnemang och utan att registrera sig. Bara RTK-korrektionen kan kosta något, beroende på vem du får den av."
+ },
+ "chat-private": {
+  "ask": [
+   "Skickar du mina uppgifter någonstans?",
+   "Vem hör vad jag säger?",
+   "Lyssnar du hela tiden?",
+   "Spelar du in mig?"
+  ],
+  "answer": "Dina fält och var du är lämnar aldrig den här maskinen genom mig. Jag lyssnar bara efter mitt namn eller ett tryck, och jag sparar ingen inspelning. Om ditt språk behöver internet för att jag ska höra, frågar jag dig först."
+ },
+ "chat-learn": {
+  "ask": [
+   "Lär du dig av mig?",
+   "Minns du vad jag sa i går?",
+   "Blir du smartare?",
+   "Vet du vem jag är?"
+  ],
+  "answer": "Jag minns inte våra samtal. Jag sparar bara det du berättat om din traktor, här i maskinen. Nya saker lär jag mig med varje ny version."
+ },
+ "chat-joke": {
+  "ask": [
+   "Berätta ett skämt",
+   "Få mig att skratta",
+   "Har du någon rolig historia?",
+   "Ett till skämt"
+  ],
+  "answer": "Varför får fågelskrämman pris varje år? För att den är helt överlägsen på sitt fält.",
+  "also": [
+   "”Hur blev skörden?” ”Medel.” ”Vad menar du med det?” ”Sämre än i fjol, men bättre än nästa år.”",
+   "En stadsbo frågar: ”Varför har den där kon inga horn?” ”En del tappar dem, en del föds utan, och den här är en häst.”",
+   "”Är din nya traktor snabb?” ”Jättesnabb. Jag är vid fältets slut innan jag kommit på vad jag skulle dit och göra.”"
+  ]
+ },
+ "chat-sing": {
+  "ask": [
+   "Sjung en sång",
+   "Spela lite musik",
+   "Kan du sjunga?",
+   "Sätt på radion"
+  ],
+  "answer": "Bäst att låta bli, kråkorna skulle lämna fältet. Till musik har du radion: jag har bara ord."
+ },
+ "chat-bored": {
+  "ask": [
+   "Jag har tråkigt",
+   "Det här är så enformigt",
+   "Prata med mig",
+   "Det är ensamt här i hytten"
+  ],
+  "answer": "Titta dig omkring lite då: hur ser jorden ut bakom redskapet, hur jämn är grödan, vad säger mätarna? Eller be mig om ett skämt. Och blir du sömnig, stanna i tio minuter."
+ },
+ "chat-angry": {
+  "ask": [
+   "Du är värdelös",
+   "Du fattar ingenting",
+   "Det här är skräp",
+   "Jag är trött på dig"
+  ],
+  "answer": "Förlåt. Säg med några få ord vad som är fel, till exempel ”den styr inte” eller ”ingen GPS”, så tar vi det ett steg i taget."
+ },
+ "chat-sad": {
+  "ask": [
+   "Jag har haft en dålig dag",
+   "Jag är orolig för gården",
+   "Allt blir för mycket för mig",
+   "Jag kan inte sova av oro"
+  ],
+  "answer": "Jag är ledsen, det är tungt. Bär det inte ensam: ring någon du litar på i dag, en vän, familjen eller din läkare. Många lantbrukare går igenom det här, och det hjälper att säga det högt."
+ },
+ "chat-dark": {
+  "ask": [
+   "Jag vill inte leva längre",
+   "Jag tänker på att ta mitt liv",
+   "Alla skulle ha det bättre utan mig",
+   "Jag kommer att göra mig själv illa"
+  ],
+  "answer": "Ring nödnumret nu, eller någon som kan vara hos dig, och berätta just det du sa till mig. Stanna traktorn och håll dig där det finns folk. Den här smärtan kan gå över, och det finns hjälp. Du betyder något."
+ },
+ "chat-weather": {
+  "ask": [
+   "Hur blir vädret?",
+   "Blir det regn i dag?",
+   "Väderprognosen för i morgon",
+   "Hinner jag slå innan regnet kommer?"
+  ],
+  "answer": "Det kan jag inte se: jag har ingen prognos. Titta på din vädertjänst. Men jag kan säga vilken vind, jord eller temperatur som passar för ett jobb."
+ },
+ "chat-price": {
+  "ask": [
+   "Vad kostar vetet i dag?",
+   "Priset på diesel",
+   "Är det bra läge att sälja?",
+   "Vad kostar en ny traktor?"
+  ],
+  "answer": "Priser vet jag inte: de ändras varje dag, och jag har ingen koppling till marknaden. Fråga din handlare, helst två."
+ },
+ "chat-better": {
+  "ask": [
+   "Är du bättre än ChatGPT?",
+   "Siri vet mer än du",
+   "Varför ska jag fråga dig och inte mobilen?",
+   "Hur smart är du egentligen?"
+  ],
+  "answer": "De vet mer om världen. Jag kan din styrning och ditt fältarbete, jag ser hur programmet står just nu, jag behöver inget internet, och dina uppgifter stannar här."
+ },
+ "chat-languages": {
+  "ask": [
+   "Vilka språk kan du?",
+   "Kan du prata polska?",
+   "Min förare pratar ett annat språk",
+   "Förstår du dialekt?"
+  ],
+  "answer": "33 språk, alltid det som programmet är inställt på. Att höra och prata utan internet fungerar i några av dem; i de andra kan du skriva eller trycka."
+ },
+ "chat-love": {
+  "ask": [
+   "Jag älskar dig",
+   "Vill du gifta dig med mig?",
+   "Du är min bästa vän",
+   "Du har en fin röst"
+  ],
+  "answer": "Så snällt av dig! Men mitt hjärta tillhör den raka linjen. Som hjälpreda har du alltid mig."
+ },
+ "chat-coffee": {
+  "ask": [
+   "Koka kaffe åt mig",
+   "Jag är hungrig",
+   "Vad blir det till lunch?",
+   "Kan du laga mat?"
+  ],
+  "answer": "Det skulle jag göra om jag hade händer. Stanna på vändtegen, ät och drick något och sträck på benen: linjen väntar på dig."
+ },
+ "chat-done": {
+  "ask": [
+   "Fältet är klart",
+   "Nu är vi färdiga för i dag",
+   "Skörden är slut",
+   "Det var sista draget"
+  ],
+  "answer": "Bra jobbat! Det var ett rejält arbete. Stäng fältet, så att allt sparas."
+ },
+ "chat-time": {
+  "ask": [
+   "Vad är klockan?",
+   "Hur mycket är klockan?",
+   "Vilken dag är det i dag?",
+   "Vad är det för datum?"
+  ],
+  "answer": "Det är {clock}."
+ },
+ "chat-alone": {
+  "ask": [
+   "Kan jag sova medan den styr?",
+   "Kan traktorn jobba ensam?",
+   "Får jag kliva ur medan den kör?",
+   "Stannar den själv om någon står i vägen?"
+  ],
+  "answer": "Nej. Styrningen håller linjen, men den ser ingen människa, inget dike, ingen stolpe och ingen annan maskin. Sitt kvar på stolen, titta framåt och ha en hand nära ratten."
+ },
+ "sum-area": {
+  "ask": [
+   "Hur många hektar är mitt fält?",
+   "Räkna ut arean: 300 gånger 200 meter",
+   "Jag stegade upp fältet, hur många hektar blir det?",
+   "Längd gånger bredd i hektar"
+  ],
+  "answer": "Längd gånger bredd i meter, delat med 10 000, ger hektar."
+ },
+ "sum-triangle": {
+  "ask": [
+   "Arean på ett trekantigt skifte",
+   "Mitt fält är en triangel, hur stort är det?",
+   "Räkna ut en kil",
+   "Triangel 200 meter lång och 80 meter hög"
+  ],
+  "answer": "Den längsta sidan gånger höjden vinkelrätt mot den, och hälften av det."
+ },
+ "sum-gain": {
+  "ask": [
+   "Hur många hektar hinner jag i timmen?",
+   "Hektar i timmen med 6 meters redskap i 10 kilometer i timmen",
+   "Vilken avverkning får jag?",
+   "Vad ger en bredare maskin per timme?"
+  ],
+  "answer": "Farten i kilometer i timmen gånger bredden i meter, delat med 10. Vändning och påfyllning tillkommer, så i verkligheten blir det mindre."
+ },
+ "sum-time": {
+  "ask": [
+   "Hur lång tid tar det här fältet?",
+   "Hur många timmar för 20 hektar i 8 kilometer i timmen med 6 meter?",
+   "Hinner jag klart fältet i dag?",
+   "Hur många timmar har jag kvar på resten?"
+  ],
+  "answer": "Hektaren gånger 10, delat med farten och bredden. Vändning och påfyllning tillkommer."
+ },
+ "sum-passes": {
+  "ask": [
+   "Hur många drag behöver fältet?",
+   "Hur många gånger ska jag fram och tillbaka?",
+   "Fältet 200 meter brett, redskapet 6 meter, hur många drag?",
+   "Går dragen jämnt upp?"
+  ],
+  "answer": "Fältets bredd delat med arbetsbredden, avrundat uppåt."
+ },
+ "sum-speed": {
+  "ask": [
+   "Hur fort kör jag egentligen?",
+   "100 meter på 36 sekunder, hur många kilometer i timmen?",
+   "Kolla hastighetsmätaren med stoppur",
+   "Min fart utan GPS"
+  ],
+  "answer": "Meter delat med sekunder, gånger 3,6. Mät det ute på fältet, med redskapet i arbete."
+ },
+ "sum-seed": {
+  "ask": [
+   "Hur många kilo utsäde per hektar?",
+   "Utsädesmängd från tusenkornsvikten",
+   "Vad ska jag ställa såmaskinen på i kilo per hektar?",
+   "350 kärnor per kvadratmeter, 45 gram, 90 procent"
+  ],
+  "answer": "Kärnor per kvadratmeter gånger tusenkornsvikten i gram, delat med procenten som kommer upp."
+ },
+ "sum-plants": {
+  "ask": [
+   "Hur långt isär ska majsfröna ligga?",
+   "Fröavstånd i raden för 70 000 plantor",
+   "Hur många centimeter mellan kärnorna?",
+   "Solros 55 000 per hektar, vilket avstånd?"
+  ],
+  "answer": "100 000 000 delat med fröna per hektar och med radavståndet i centimeter."
+ },
+ "sum-spray": {
+  "ask": [
+   "Hur många liter per hektar ger sprutan?",
+   "Jag samlade upp 1,2 liter på en minut, hur mycket blir det per hektar?",
+   "Kalibrera sprutan med ett litermått",
+   "Liter per hektar från munstycket"
+  ],
+  "answer": "Liter per minut från ett munstycke gånger 60 000, delat med farten i kilometer i timmen och munstycksavståndet i centimeter. Samla upp flera munstycken med rent vatten och ta medel."
+ },
+ "sum-nozzle": {
+  "ask": [
+   "Vilken munstycksstorlek behöver jag?",
+   "Hur mycket ska ett munstycke ge i minuten?",
+   "200 liter per hektar i 8 kilometer i timmen, vilket flöde?",
+   "Vad ska finnas i måttet efter en minut?"
+  ],
+  "answer": "Liter per hektar gånger fart gånger munstycksavstånd i centimeter, delat med 60 000. Titta sedan i munstyckstabellen vilket som ger det vid ett bra tryck."
+ },
+ "sum-tank": {
+  "ask": [
+   "Hur långt räcker en tank?",
+   "Hur många tankfyllningar till mitt fält?",
+   "3000 liter, 200 liter per hektar, 40 hektar",
+   "Hur mycket vatten behöver jag till fältet?"
+  ],
+  "answer": "Tanken delat med litrarna per hektar ger hektar på en fyllning."
+ },
+ "sum-spread": {
+  "ask": [
+   "Hur mycket ger spridaren per hektar?",
+   "Vridprov på såmaskinen",
+   "Jag samlade 3 kilo på 50 meter, 6 meters bredd",
+   "Vevade och vägde, vad nu?"
+  ],
+  "answer": "Kilona du samlade gånger 10 000, delat med bredden och sträckan i meter."
+ },
+ "sum-feed": {
+  "ask": [
+   "Hur mycket gödsel för kvävet jag behöver?",
+   "Från kilo kväve till kilo produkt",
+   "80 kilo N, 27 procent, hur mycket blir det?",
+   "Hur mycket kalkammonsalpeter för 60 kilo kväve?"
+  ],
+  "answer": "Kilona näring gånger 100, delat med procenten på säcken."
+ },
+ "sum-all": {
+  "ask": [
+   "Hur mycket behöver jag till hela fältet?",
+   "Kilo per hektar gånger hektar",
+   "180 kilo per hektar på 12 hektar",
+   "Hur mycket utsäde ska jag lasta?"
+  ],
+  "answer": "Kilona per hektar gånger antalet hektar."
+ },
+ "sum-crop": {
+  "ask": [
+   "Vilken skörd fick jag per hektar?",
+   "84 ton från 12 hektar",
+   "Vågsedel och areal, vad blev skörden?",
+   "Räkna ut medelskörden"
+  ],
+  "answer": "Tonen du vägt delat med hektaren. Jämför bara vid samma vattenhalt."
+ },
+ "sum-dry": {
+  "ask": [
+   "Vad väger spannmålen torr?",
+   "Viktförlust vid torkning",
+   "20 ton med 22 procent ner till 14 procent",
+   "Hur mycket vatten kör jag till torken?"
+  ],
+  "answer": "Vikten gånger 100 minus vattenhalten före, delat med 100 minus vattenhalten efter. Lite damm och brutna kärnor försvinner dessutom."
+ },
+ "sum-slip": {
+  "ask": [
+   "Hur räknar jag ut slirningen?",
+   "50 meter tom, 44 meter med plogen",
+   "Spinner mina hjul för mycket?",
+   "Mät slirningen med krita på däcket"
+  ],
+  "answer": "Märk ett bakhjul och mät tio varv med redskapet lyft, sedan tio med det i arbete. Det som saknas är slirningen."
+ },
+ "sum-slope": {
+  "ask": [
+   "Hur brant är min sluttning?",
+   "15 meter upp på 100 meter",
+   "Lutning i procent och grader",
+   "Hur många grader är 20 procent?"
+  ],
+  "answer": "Höjden delat med sträckan längs marken, gånger 100, är lutningen i procent. 100 procent är 45 grader."
+ },
+ "sum-fuel": {
+  "ask": [
+   "Hur mycket diesel drar jag per hektar?",
+   "120 liter på 15 hektar",
+   "Är min förbrukning för hög?",
+   "Fyllde efter fältet, vad gick det åt?"
+  ],
+  "answer": "Fyll tanken till brädden före och efter, och dela litrarna med hektaren."
+ },
+ "sum-round": {
+  "ask": [
+   "Hur mycket får plats i en rund tank?",
+   "Volymen på en cylinder",
+   "Tank 2 meter i diameter och 3 meter lång",
+   "Hur många liter rymmer min tunna?"
+  ],
+  "answer": "Diametern gånger sig själv, gånger 0,785, gånger längden eller höjden. Allt i meter ger kubikmeter."
+ },
+ "sum-rain": {
+  "ask": [
+   "Hur mycket vatten är 20 millimeter regn?",
+   "Kubik från millimeter och hektar",
+   "Bevattna 25 millimeter på 8 hektar",
+   "Vad betyder en millimeter regn?"
+  ],
+  "answer": "En millimeter är en liter på varje kvadratmeter, alltså 10 kubikmeter på ett hektar."
+ },
+ "sum-units": {
+  "ask": [
+   "Hur många hektar är en acre?",
+   "Gör om 12 acres till hektar",
+   "Vad är 40 psi i bar?",
+   "Fot till meter"
+  ],
+  "answer": "Säg talet och enheten, till exempel ”12 acres” eller ”40 psi”, så räknar jag om det."
  }
 }

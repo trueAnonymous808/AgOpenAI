@@ -632,7 +632,6 @@
   "ask": [
    "Koliko ima satelita?",
    "Gdje vidim GPS podatke?",
-   "Starost korekcije",
    "Pokaži mi HDOP",
    "Broj satelita na vidiku",
    "Koliko su svježi podaci korekcije?",
@@ -1709,17 +1708,14 @@
  },
  "what-can-you": {
   "ask": [
-   "Što sve znaš?",
-   "Što te smijem pitati?",
-   "Tko si ti?",
-   "Bok",
+   "Što znaš raditi?",
+   "Što te mogu pitati?",
+   "U čemu mi možeš pomoći?",
    "Pomozi mi",
-   "Jesi li robot ili čovjek?",
-   "Za što si dobar?",
-   "Daj mi primjer pitanja",
-   "Možeš li voziti umjesto mene ili samo pričaš?"
+   "Daj primjer pitanja",
+   "Znaš li i nešto napraviti ili samo pričaš?"
   ],
-  "answer": "Poznajem ovaj terminal: upravljanje, GPS, linije, parcele, mreže i postavke. Objasnim i pokažem gdje dodirnuti. Nikad ništa sam ne upravljam, ne uključujem i ne mijenjam."
+  "answer": "Znam ovaj program, vaš traktor i posao na polju. Pitajte ili recite što da napravim: „uključi autopilot“, „izračunaj površinu“, „kamo ide senzor kuta kotača?“. Znam i prvu pomoć."
  },
  "tractor-check": {
   "ask": [
@@ -1759,5 +1755,3420 @@
    "Recite mi što da popravim"
   ],
   "answer": "Vrijednosti su u prozoru {app:Auto Steer Configuration} lijevo od karte. Mijenjajte jednu po jednu, u malim koracima, i isprva vozite polako."
+ },
+ "fit-plan": {
+  "ask": [
+   "Pomozi mi ugraditi to na traktor",
+   "Kamo ide koji dio?",
+   "Imam kutiju punu dijelova, što sad?",
+   "Upute za ugradnju"
+  ],
+  "answer": "Recite mi što imate, a ja vam kažem kamo ide koji dio i zašto."
+ },
+ "fit-sensor": {
+  "ask": [
+   "Kamo ide senzor kuta kotača?",
+   "Na rukavac ili na cilindar sa senzorom?",
+   "Kako pričvrstiti WAS na osovinu?",
+   "Najbolje mjesto za senzor kotača"
+  ],
+  "answer": "Programu više puta u sekundi javlja kamo gledaju kotači. Zato ide tamo gdje se upravlja i mora to pratiti bez ikakve zračnosti."
+ },
+ "fit-sensor-kind": {
+  "ask": [
+   "Koji senzor kuta kupiti?",
+   "Koja žica senzora kamo ide?",
+   "Može li potenciometar za kut kotača?",
+   "Treba li senzoru 5 volti?"
+  ],
+  "answer": "Onaj koji radi na 5 volti i vraća 0 do 5 volti. Ovi se najviše koriste; brojevi su pinovi senzora i velikog utikača na kutiji."
+ },
+ "fit-box": {
+  "ask": [
+   "Kamo ide upravljačka kutija?",
+   "Smije li kutija stajati naopako?",
+   "Može li kutija labavo ležati pod sjedalom?",
+   "Gdje u kabini montirati kutiju?"
+  ],
+  "answer": "U kabinu, nisko, na primjer kraj sjedala. Čvrsto pričvršćena, vodoravno i ravno po duljini traktora."
+ },
+ "fit-inside": {
+  "ask": [
+   "Što je unutar kutije?",
+   "Čemu služi Teensy?",
+   "Koji su čipovi na All-in-One pločici?",
+   "Otvorio sam kutiju, što to gledam?"
+  ],
+  "answer": "Pločica All-in-One, a na njoj ovi dijelovi:"
+ },
+ "fit-plug": {
+  "ask": [
+   "Što je na kojem pinu velikog utikača?",
+   "Shema spajanja kutije",
+   "Raspored pinova AMPSEAL",
+   "Koji pin ide na motor?"
+  ],
+  "answer": "Dodirnite pin i reći ću vam čemu služi."
+ },
+ "fit-antenna": {
+  "ask": [
+   "Gdje na krov staviti antenu?",
+   "Smije li antena na haubu?",
+   "Treba li anteni metalna pločica?",
+   "Najbolje mjesto za GPS gljivu"
+  ],
+  "answer": "Na krov, izvana, s čistim pogledom na cijelo nebo, na uzdužnoj sredini traktora."
+ },
+ "fit-two-antennas": {
+  "ask": [
+   "Trebam li jednu ili dvije antene?",
+   "Čemu služi druga antena?",
+   "Koliko razmaknute moraju biti dvije antene?",
+   "Dvostruka antena, isplati li se?"
+  ],
+  "answer": "Jedna je dovoljna, zajedno sa senzorom nagiba u kutiji."
+ },
+ "fit-drive": {
+  "ask": [
+   "Što da vrti volan?",
+   "Električni motor ili hidraulični ventil?",
+   "Koji upravljački motor odabrati?",
+   "Što odgovara starom traktoru za upravljanje?"
+  ],
+  "answer": "Prvo pogledajte što traktor već ima."
+ },
+ "fit-hydraulic": {
+  "ask": [
+   "Kako spojiti hidraulični upravljački ventil?",
+   "Četiri ili pet crijeva na servu?",
+   "Koji ventilski blok trebam?",
+   "Otvoreni centar ili load sensing?"
+  ],
+  "answer": "Prebrojite crijeva na servoupravljaču ispod volana."
+ },
+ "fit-power": {
+  "ask": [
+   "Odakle kutija dobiva struju?",
+   "Koji osigurač treba kutiji?",
+   "Mogu li je napajati iz upaljača?",
+   "Traktor mi je na 24 volta"
+  ],
+  "answer": "Izravno s akumulatora, preko osigurača i prekidača dohvatljivog sa sjedala."
+ },
+ "fit-override": {
+  "ask": [
+   "Kako zna da sam uhvatio volan?",
+   "Kako ga natjerati da pusti volan?",
+   "Tlačni senzor ili senzor struje?",
+   "Zaustavljanje upravljanja u nuždi"
+  ],
+  "answer": "Čim uhvatite volan, mora ga pustiti. Ne vozite s njim dok to ne radi."
+ },
+ "fit-switches": {
+  "ask": [
+   "Kako spojiti prekidač upravljanja?",
+   "Gdje spojiti radni prekidač?",
+   "Koji prekidači mogu na kutiju?",
+   "Treba li prekidač dobiti 12 volti?"
+  ],
+  "answer": "Oba samo spajaju svoj pin na masu, pa ne trebaju napon."
+ },
+ "fit-first-test": {
+  "ask": [
+   "Sve je ugrađeno, što prvo ispitati?",
+   "Prvo paljenje nakon ugradnje",
+   "Kako provjeriti jesam li dobro spojio?",
+   "Popis provjera poslije ugradnje"
+  ],
+  "answer": "Jedno po jedno, polako, a upravljanje zadnje:"
+ },
+ "how-steering": {
+  "ask": [
+   "Kako sam upravlja?",
+   "Objasni mi kako radi automatsko upravljanje",
+   "Što se događa od satelita do kotača?",
+   "Zašto treba mrežni kabel?"
+  ],
+  "answer": "Prijamnik kaže gdje je traktor, senzor nagiba kako stoji, a senzor kuta kamo gledaju kotači. Program to uspoređuje s linijom i kaže kutiji koliko zakrenuti. Motor ili ventil to napravi, više puta u sekundi."
+ },
+ "how-rtk": {
+  "ask": [
+   "Kako GPS može biti točan na centimetar?",
+   "Kako radi RTK?",
+   "Zašto trebam korekcijske podatke?",
+   "Zašto je GPS na mobitelu puno lošiji?"
+  ],
+  "answer": "Sam prijamnik griješi za metar ili dva. Stanica blizu vas stoji na točno poznatom mjestu, pa vidi koliko sateliti upravo griješe i javi to vašem prijamniku. Ostane 2 do 3 cm."
+ },
+ "how-tilt": {
+  "ask": [
+   "Čemu služi senzor nagiba?",
+   "Što radi žiroskop?",
+   "Zašto se linija pomiče na kosini?",
+   "Treba li BNO senzor?"
+  ],
+  "answer": "Antena stoji oko 3 m visoko. Kad se traktor nagne samo 1 stupanj, antena je već 5 cm pokraj sredine kotača. Senzor nagiba javlja koliko se nagnuo, a program to oduzme."
+ },
+ "box-data": {
+  "ask": [
+   "Što sad kaže kutija?",
+   "Pročitaj podatke iz kutije",
+   "Je li kutija živa?",
+   "Koliko stupnjeva pokazuju kotači?"
+  ],
+  "answer": "Ovo kutija javlja programu:"
+ },
+ "counts-per-degree": {
+  "ask": [
+   "Što su impulsi po stupnju?",
+   "Kotači se okrenu više ili manje nego što piše na ekranu",
+   "Namjesti mi CPD",
+   "Ugradio sam senzor kuta kotača i sad traži impulse po stupnju, što upisati?"
+  ],
+  "answer": "Pretvara očitanje senzora u stupnjeve. Previsoko, i kotači se okrenu više od traženog; prenisko, okrenu se manje. Ne pogađajte: {app:Steer Wizard} ga izmjeri dok vozite ravnomjeran krug oko 5 km/h s RTK-om."
+ },
+ "ackermann": {
+  "ask": [
+   "Čemu služi Ackermann?",
+   "Lijevo skreće drugačije nego desno",
+   "Popravi mi lijeve zaokrete",
+   "Kad skrećem na jednu stranu izmjereni kut ne odgovara krugu koji stvarno vozim, koja je to postavka?"
+  ],
+  "answer": "Unutarnji i vanjski prednji kotač ne okreću se za isti kut; ova postavka to nadoknađuje. 100 ne mijenja ništa. {app:Steer Wizard} ga izmjeri: vozite ravnomjeran krug ulijevo s oko 20° upravljača i on izračuna vrijednost."
+ },
+ "max-steer-angle": {
+  "ask": [
+   "Što je najveći kut upravljanja?",
+   "Radi preširok zaokret iako bi kotač mogao još",
+   "Kotači lupaju u graničnik kad upravlja",
+   "Koliki najveći kut da pustim automatskom upravljanju na svom traktoru?"
+  ],
+  "answer": "To je najveći kut koji autopilot traži od kotača. Postavite ga tik prije mehaničkog graničnika: manji daje široke zaokrete, veći gura u graničnik. {app:Steer Wizard} ga može pronaći; kotači se tada okreću sami, zato sve držite podalje."
+ },
+ "invert-was": {
+  "ask": [
+   "Senzor pokazuje krivu stranu",
+   "Zabacuje od linije do kraja volana",
+   "Obrni smjer senzora kotača",
+   "Okrenem volan udesno, a broj na ekranu ide u minus, što sad?"
+  ],
+  "answer": "Skretanje udesno mora pokazati pozitivan kut. Ako pokazuje negativan, uključite {app:Invert WAS} u {app:Auto Steer Configuration}, {app:▶ Full}, kartica {app:Hardware Config}. Stojte na mjestu i provjerite prije nego što se koristi autopilot."
+ },
+ "invert-motor": {
+  "ask": [
+   "Motor se vrti na krivu stranu",
+   "Stisnem desno, a kotači idu lijevo",
+   "Upravljanje ide naopako, pomoć",
+   "Senzor čita dobro, ali kad program hoće udesno, volan se vrti ulijevo"
+  ],
+  "answer": "Prvo provjerite da senzor desno pokazuje kao pozitivno. Ako se motor i dalje vrti na krivu stranu, prebacite {app:Invert motor} u {app:Auto Steer Configuration}, {app:▶ Full}, kartica {app:Hardware Config}. Isprobajte dok stojite s {app:Free Drive}, nitko kraj kotača."
+ },
+ "min-pwm": {
+  "ask": [
+   "Što je najmanja snaga za pomak?",
+   "Sitne ispravke se nikad ne dogode",
+   "Motor samo zuji i ništa",
+   "Volan se makne tek kad je traktor već daleko od linije, male greške zanemaruje"
+  ],
+  "answer": "{app:Minimum To Move (low PWM)} je najmanja snaga koja svlada trenje motora ili ventila. Dižite po malo dok kotači tek ne počnu slušati male naredbe. Premalo: ne slušaju ih. Previše: trzavo i nemirno upravljanje."
+ },
+ "max-pwm": {
+  "ask": [
+   "Koja je najveća snaga motora?",
+   "Volan se prežestoko vrti",
+   "Uspori mi motor na volanu",
+   "Motor okreće volan tako brzo i jako da me strah, kako ga ograničiti?"
+  ],
+  "answer": "{app:Max Limit (high PWM)} na kartici {app:Gain / PWM} je najveća snaga koju motor dobiva, pa ograničava brzinu vrtnje volana. Smanjite ako se volan žestoko trza; povećajte ako ga na teškom tlu ne može okrenuti."
+ },
+ "fast-gain": {
+  "ask": [
+   "Drugo pojačanje za veće brzine",
+   "Na polju je dobro, a na brzom radu nervozan",
+   "Neka mekše upravlja kad vozim brzo",
+   "Brzo prskam, a sporo sijem, može li upravljanje na velikoj brzini imati drugo proporcionalno pojačanje?"
+  ],
+  "answer": "Da: {app:Gain above 12 km/h (0: off)} na kartici {app:Gain / PWM}. Do 8 km/h upravlja normalno pojačanje, od 12 km/h ovo, a između je mješavina. S 0 jedno pojačanje vrijedi za sve brzine."
+ },
+ "deadzone": {
+  "ask": [
+   "Što je mrtva zona?",
+   "Motor stalno traži i tiktaka",
+   "Zaustavi neprestano trzanje volana",
+   "Na ravnoj liniji motor nikad ne miruje i stalno gurka naprijed-natrag za dlaku"
+  ],
+  "answer": "Kad su kotači unutar {app:Deadzone Heading (°)} od željenog kuta tijekom zadanog vremena, upravljanje prestaje slati nove kutove i motor miruje. Malo smiri trzavi volan; previše ga ulijeni pa bježi s linije."
+ },
+ "steer-response": {
+  "ask": [
+   "Što radi odziv upravljanja?",
+   "Prenaglo se zabacuje na liniju",
+   "Smiri mi upravljanje",
+   "U Pure Pursuitu ima klizač od brzo do sporo i ne znam što mijenja"
+  ],
+  "answer": "{app:Steer Response} je koliko daleko naprijed na liniji cilja. Prema brzo cilja blizu: hitro, ali može vrludati. Prema sporo cilja daleko: mirno, ali kasno se vraća na liniju. Mijenjajte u malim koracima."
+ },
+ "speed-factor": {
+  "ask": [
+   "Što je faktor brzine?",
+   "Vrluda kad brzo vozim, sporo je dobro",
+   "Neka gleda dalje naprijed pri brzini",
+   "Kad puzim lijepo drži liniju, a što brže vozim više me nosi lijevo-desno"
+  ],
+  "answer": "{app:Look-ahead Speed Factor} na kartici {app:Deadzone / Timing} određuje koliko dalje naprijed Pure Pursuit cilja kad vozite brže. Ako vrluda samo pri brzini, malo ga povećajte; ako na brzini kasno prati, smanjite ga."
+ },
+ "acquire-factor": {
+  "ask": [
+   "Što je faktor hvatanja linije?",
+   "Koliko strmo dolazi na liniju",
+   "Neka se mekše vrati na liniju",
+   "Kad ga uključim metar ili dva od linije, koji broj određuje koliko jako skreće prema njoj?"
+  ],
+  "answer": "Kad ste dosta od linije, koristi se {app:Acquire Factor} puta normalni pogled naprijed. Ispod 1 cilja bliže i vraća se oštrije; iznad 1 vraća se blaže. Promjene isprobajte na otvorenom."
+ },
+ "integral": {
+  "ask": [
+   "Što radi Integral?",
+   "Ostaje par centimetara uz liniju",
+   "Uvuci ga još ono malo na liniju",
+   "Vozi jako mirno, ali uvijek malo na istu stranu i nikad ne zatvori zadnji razmak"
+  ],
+  "answer": "{app:Integral} polako dodaje zakreta dok razmak od linije ne nestane. Prvo nulirajte senzor kotača i nagib, oni su obično uzrok. Tek onda ga povećajte samo malo: previše ga njiše preko linije."
+ },
+ "stanley-sliders": {
+  "ask": [
+   "Dva Stanleyeva klizača",
+   "Stanley prelijeće liniju",
+   "Naštimaj mi Stanley",
+   "Odabrao sam Stanley i ima agresivnost i smanjenje prebačaja, koji kad vrtjeti?"
+  ],
+  "answer": "{app:Aggressiveness} vuče prema liniji: više je brže, ali može prijeći preko. {app:Overshoot Reduction} to koči gledajući vaš smjer. Uskladite ih dok do linije ne dođete brzo i bez njihanja. Jedna po jedna mala promjena."
+ },
+ "side-hill": {
+  "ask": [
+   "Kompenzacija na padini",
+   "Na kosini ide ispod linije",
+   "Neka upravlja uzbrdo na nagibu",
+   "Poprijeko brijega traktor stalno klizi ispod linije, ima li postavka protiv toga?"
+  ],
+  "answer": "{app:Side-hill Compensation} u {app:▶ Full}, kartica {app:Algorithm}, dodaje zakret uzbrdo za svaki stupanj nagiba. Kreće od 0. Prvo provjerite nulu nagiba, zatim ga na poznatoj kosini povećavajte sitnim koracima."
+ },
+ "uturn-compensation": {
+  "ask": [
+   "Kompenzacija U-okreta",
+   "Zaokret ide preširoko ili preusko",
+   "Neka bolje prati okret",
+   "Automatski okret je lijepo nacrtan, ali traktor ide izvan nacrtane putanje, što mijenjati?"
+  ],
+  "answer": "{app:U-Turn Compensation} u {app:▶ Full}, kartica {app:Algorithm}, pomiče upravljanje u zaokretima: prema minusu je šire van, prema plusu uže unutra. Ako traktor ide izvan putanje, malo prema plusu; ako reže unutra, prema minusu."
+ },
+ "min-steer-speed": {
+  "ask": [
+   "Pušta volan kad vozim polako",
+   "Autopilot ispadne nakon par sekundi puzanja",
+   "Neka upravlja i pri puzećoj brzini",
+   "Sadim jako sporo i nakon časa se upravljanje samo isključi"
+  ],
+  "answer": "Ispod {app:Min steer speed} tijekom oko 8 sekundi autopilot se isključuje. Smanjite tu vrijednost ili stavite 0 za bez granice, na kartici {app:Speed Limits}. Iznad {app:Max steer speed} isključuje se odmah."
+ },
+ "wheel-sensors": {
+  "ask": [
+   "Samo pusti volan na neravninama",
+   "Isključenje rukom na volanu je preosjetljivo",
+   "Koliko jako moram uhvatiti da pusti?",
+   "Imam tlačni senzor na upravljanju i isključuje se iako volan nisam ni taknuo"
+  ],
+  "answer": "Na kartici {app:Turn Sensors} svaki senzor ima vrijednost okidanja. Autopilot pušta kad je očitanje dosegne: preniska, i neravnine ga isključuju; previsoka, i morate jako povući. Mijenjajte u malim koracima, pa provjerite da hvatanje i dalje pušta."
+ },
+ "send-save": {
+  "ask": [
+   "Moram li stisnuti Pošalji i spremi?",
+   "Promijenio sam i ništa se ne događa",
+   "Kako postavke doći u kutiju?",
+   "Kad pomaknem klizače upravljanja, kako nove vrijednosti stižu u kutiju pod sjedalom?"
+  ],
+  "answer": "Stisnite {app:Send+Save} ili {app:OK} u {app:Auto Steer Configuration}: sprema vrijednosti i šalje ih upravljačkom modulu. Za to mora upravljanje biti na vašem ekranu. Promijenite jednu stvar, pošaljite, pa je polako isprobajte."
+ },
+ "steer-defaults": {
+  "ask": [
+   "Vrati postavke upravljanja na početne",
+   "Sve sam klizače zabrljao",
+   "Daj mi tvorničke vrijednosti upravljanja",
+   "Toliko sam toga vrtio da sad vozi gore nego prije, mogu li natrag na početak?"
+  ],
+  "answer": "{app:Defaults} u {app:Auto Steer Configuration}, nakon pitanja, vraća postavke upravljanja na početne. Kalibraciju senzora kotača možda treba ponoviti, zato je provjerite prije vožnje. {app:Steer Wizard} vas provede."
+ },
+ "smart-was-needs": {
+  "ask": [
+   "Pametni senzor kotača ne skuplja uzorke",
+   "Gumb za primjenu ostaje siv",
+   "Kako voziti za pametnu nulu senzora?",
+   "Pokrenuo sam pametno nuliranje senzora i vozim okolo, a broj uzoraka jedva raste"
+  ],
+  "answer": "Broji samo s uključenim autopilotom, iznad 2 km/h, blizu linije i na ravnim dijelovima; zaokreti se ne broje. Radite normalno s dugim ravnim prohodima. Stisnite {app:Apply} nakon barem 200 uzoraka i 40% pouzdanosti."
+ },
+ "heading-fusion": {
+  "ask": [
+   "Što je spajanje smjera?",
+   "Strelica treperi na maloj brzini",
+   "Vjeruj više IMU-u",
+   "Ima klizač koji miješa senzor nagiba i satelite za smjer, gdje da stoji?"
+  ],
+  "answer": "{app:Heading fusion} određuje koliko jako GPS ispravlja smjer iz IMU-a. Više brže prati GPS, ali je pri sporoj vožnji nemirnije; manje je glađe, ali sporije ispravlja zanošenje. Počinje od 30 %; mijenjajte malo."
+ },
+ "min-gps-step": {
+  "ask": [
+   "Što je najmanji GPS korak?",
+   "Traktor se na ekranu vrti dok stojim",
+   "Ignoriraj GPS podrhtavanje",
+   "Kad stojim, traktorić na ekranu se stalno okreće amo-tamo, koja postavka pomaže?"
+  ],
+  "answer": "S jednom antenom pomaci manji od {app:Min GPS step} se zanemaruju, pa smjer ne skače dok stojite ili puzite. Malo ga povećajte ako skače; prevelik, i smjer se osvježava kasno."
+ },
+ "fix-to-fix": {
+  "ask": [
+   "Što je razmak od fiksa do fiksa?",
+   "Smjer se sporo osvježava u zavojima",
+   "Neka smjer reagira brže",
+   "Koliko se traktor mora pomaknuti da program shvati kamo gleda?"
+  ],
+  "answer": "Smjer se uzima između dva položaja udaljena najmanje {app:Fix-to-fix dist}. Kraće reagira prije, ali je nemirnije; duže je mirnije, ali sporije. Počinje od pola metra."
+ },
+ "reverse-detection": {
+  "ask": [
+   "Traktor se okrene kad idem unatrag",
+   "Ne primijeti da vozim u rikverc",
+   "Prepoznaj vožnju unatrag",
+   "Kad se vraćam natraške na uvratinu, crtež na ekranu odjednom gleda na drugu stranu"
+  ],
+  "answer": "Uključite {app:Reverse detection} na GPS stranici u {app:Configure Vehicle…}. Program tada iz kretanja i IMU-a vidi da idete unatrag. Ako je smjer svejedno kriv, provezite par metara naprijed."
+ },
+ "dual-antenna-settings": {
+  "ask": [
+   "Postavke za dvije antene",
+   "Traktor gleda postrance s dvije antene",
+   "Podesi mi dvostruku antenu",
+   "Postavio sam dvije antene jednu kraj druge i smjer na ekranu je zakrenut za četvrt kruga"
+  ],
+  "answer": "Uključite {app:Dual GPS} na GPS stranici u {app:Configure Vehicle…}. {app:Heading offset (°)} zakreće izmjereni smjer dok se ne poklopi s traktorom, na primjer kad antene nisu okomito na smjer vožnje. Provjerite na ravnoj vožnji."
+ },
+ "roll-filter": {
+  "ask": [
+   "Što radi filtar nagiba?",
+   "Položaj se trese na neravnom tlu",
+   "Izgladi očitanje nagiba",
+   "Broj nagiba stalno titra preko brazdi i linija se ljulja s njim"
+  ],
+  "answer": "{app:Roll filter} izglađuje očitanje nagiba. Više je mirnije, ali reagira kasnije, pa na promjenjivim kosinama ispravak kasni. Povećajte ga samo koliko treba."
+ },
+ "roll-invert": {
+  "ask": [
+   "Je li nagib na pravu stranu?",
+   "Na kosinama je gore sa senzorom nagiba",
+   "Obrni smjer nagiba",
+   "Kako provjeriti ispravlja li senzor nagiba na pravu stranu?"
+  ],
+  "answer": "Nagnite traktor udesno, na primjer jednu stranu podignite na kladu: nagib mora pokazati pozitivan broj. Ako ode u minus, uključite {app:Invert roll}. S krivom stranom greška položaja na kosinama raste umjesto da pada."
+ },
+ "gps-dot-colours": {
+  "ask": [
+   "Što znače boje GPS točke?",
+   "Točka gore postala je narančasta",
+   "Crvena točka gore, je li to loše?",
+   "Mala okrugla lampica kraj GPS teksta mijenja boju i želim znati što koja znači"
+  ],
+  "answer": "Zelena je RTK fiks, narančasta RTK float, plava DGPS, žuta obični GPS, a crvena nema položaja. Siva znači da GPS podaci uopće ne stižu. Za točan rad čekajte zelenu."
+ },
+ "module-dot": {
+  "ask": [
+   "Lampica modula treperi",
+   "Gore na ekranu nešto bljeska",
+   "Što znači treptava točka?",
+   "Točka za module jučer je bila zelena, a danas stalno treperi"
+  ],
+  "answer": "Stalna zelena: čuju se svi očekivani moduli. Treptava narančasta: neki nedostaju. Treptava crvena: nijedan. Dodirnite je da vidite koji, pa provjerite njegovo napajanje i kabel."
+ },
+ "section-colours": {
+  "ask": [
+   "Što znače boje gumba sekcija?",
+   "Jedan gumb sekcije je čudne boje",
+   "Zašto je sad narančast?",
+   "Red brojeva na dnu je crven, zelen, žut i drugih boja, što je koja?"
+  ],
+  "answer": "Crvena je isključeno, žuta uključeno ručno, zelena uključeno automatski, a siva automatski, ali trenutno ne radi. Narančasta je uključivanje, a tirkizna isključivanje. Dodirnite gumb da mijenjate između isključeno, automatski i uključeno."
+ },
+ "min-coverage": {
+  "ask": [
+   "Što je najmanja pokrivenost?",
+   "Ostavlja male neprskane rupe",
+   "Neka popuni svaku rupu",
+   "Sekcije se opet uključe preko skoro obrađenog ili preskoče male trake, koji je to broj?"
+  ],
+  "answer": "{app:Min coverage (%)} određuje kada se sekcija uključuje preko djelomično obrađenog tla. Kod 100 uključi je i mala rupa: nema propusta, više preklapanja. Niže vrijednosti ostavljaju male rupe i štede sredstvo."
+ },
+ "slow-speed-cutoff": {
+  "ask": [
+   "Sekcije se gase kad usporim",
+   "Ništa ne radi kad puzim ili idem unatrag",
+   "Pri kojoj brzini se sekcije gase?",
+   "Kad skoro stanem ili idem natrag, sve automatske sekcije se zatvore, mogu li promijeniti pri kojoj brzini?"
+  ],
+  "answer": "Ispod {app:Slow speed cutoff} automatske sekcije se gase, a i dok vozite unatrag. Stavite niže ako radite jako sporo, na stranici alata {app:Sections}. Sekcije uključene ručno ostaju uključene."
+ },
+ "coverage-margin": {
+  "ask": [
+   "Što je rub pokrivenosti?",
+   "Tanke neobojane trake između prohoda",
+   "Zatvori sitne praznine na karti",
+   "Na karti se vide jako uske prazne pruge između prohoda, a vozio sam točno po liniji"
+  ],
+  "answer": "{app:Coverage margin} proširuje obojano sa svake strane za par centimetara, pa podrhtavanje GPS-a ne ostavlja sitne praznine. Mijenja samo zapis i uključivanje, ne vašu vožnju. Velika vrijednost skriva stvarne propuste."
+ },
+ "boundary-sections": {
+  "ask": [
+   "Sekcije na rubu parcele",
+   "Prska preko međe ili ostavlja traku",
+   "Drži sredstvo unutar parcele",
+   "Treba li se sekcija ugasiti čim joj jedan kraj strši preko međe ili ostati duže uključena?"
+  ],
+  "answer": "{app:Off outside boundary} gasi sekciju kad izađe van. {app:On while half inside} drži je uključenu dok je barem pola unutra: uz rub ne ostaje traka, ali nešto ide preko. Kraj vode ili susjeda držite drugu opciju isključenom."
+ },
+ "turn-off-delay": {
+  "ask": [
+   "Što je odgoda gašenja?",
+   "Hoću da sekcija radi još malo",
+   "Gasi se prerano na kraju",
+   "Ima li načina da sekcije ostanu otvorene sekundu nakon naredbe za zatvaranje?"
+  ],
+  "answer": "{app:Turn off delay (s)} drži sekciju uključenom toliko nakon naredbe za gašenje. Radi samo kad je pogled unaprijed za gašenje 0: koristite jedno ili drugo, ne oboje."
+ },
+ "zones": {
+  "ask": [
+   "Sekcije grupirane u zone",
+   "Previše mi je dizni da ih tapkam jednu po jednu",
+   "Više sekcija na jedan gumb",
+   "Široka grana ima puno malih sekcija, može li jedan gumb uključiti cijelu grupu?"
+  ],
+  "answer": "Da: na stranici alata {app:Sections} odaberite {app:Zones}. Postavite do 8 zona i zadnju sekciju svake; zona ima jedan gumb i njezine se sekcije ručno uključuju zajedno."
+ },
+ "work-switch": {
+  "ask": [
+   "Što je radni prekidač?",
+   "Neka sekcije prate spuštanje priključka",
+   "Uključi sekcije kad spustim sijačicu",
+   "Može li prekidač na trozglobu javiti programu da sad radim?"
+  ],
+  "answer": "{app:Work switch} na priključku ili polugama javlja programu kad radite. Na stranici alata {app:Switches} odaberite upravlja li automatskim ili ručnim sekcijama i znači li rad zatvoren ili otvoren. Isprobajte dok stojite."
+ },
+ "tool-type": {
+  "ask": [
+   "Koji tip priključka odabrati?",
+   "Priključak se na karti krivo njiše",
+   "Nošeni ili vučeni, koji gumb?",
+   "Imam pneumatsku sijačicu s kolicima između traktora i sijačice, što odabrati?"
+  ],
+  "answer": "{app:Rear Fixed} za trozglob straga, {app:Front Fixed} naprijed, {app:Trailing} za vučeni na poteznici, {app:TBT} kad su kolica između traktora i alata. Krivi tip stavlja obojanu površinu na krivo mjesto."
+ },
+ "reversible-plough": {
+  "ask": [
+   "Pomak za obrtni plug",
+   "Pomak pluga je na povratku na krivoj strani",
+   "Plug se okrene, a karta ne",
+   "Moj plug radi u jednu stranu i okreće se na svakom kraju, kako to reći programu?"
+  ],
+  "answer": "Na stranici alata {app:Offset} uključite {app:Reversible plough} i upišite pomak kakav je dok vozite od A do B. Program na povratku sam mijenja stranu."
+ },
+ "trailing-pivot": {
+  "ask": [
+   "Alat ispred ili iza svojih kotača?",
+   "Vučeni priključak boji malo prerano ili prekasno",
+   "Gdje alat radi u odnosu na svoju osovinu?",
+   "Moj vučeni priključak radi nešto ispred svojih kotača, gdje to upisati?"
+  ],
+  "answer": "Na stranici alata {app:Pivot} upišite koliko je radna linija od vlastitih kotača alata i odaberite {app:Tool ahead of its wheels} ili iza. Koristi se samo za vučene i TBT alate."
+ },
+ "antenna-behind": {
+  "ask": [
+   "Pivot antene: plus ili minus?",
+   "Antena mi je iza stražnje osovine",
+   "Kako se broji udaljenost antene?",
+   "Od kuda na traktoru mjeriti udaljenost antene prema naprijed, a od kuda na kombajnu?"
+  ],
+  "answer": "{app:Antenna pivot} se na običnom traktoru mjeri od stražnje osovine, naprijed je plus, iza minus. Na kombajnu i zglobnom traktoru mjeri se od prednje osovine."
+ },
+ "hydraulic-times": {
+  "ask": [
+   "Vremena hidrauličnog dizanja",
+   "Priključak se digne samo do pola",
+   "Koliko dugo radi dizalo?",
+   "Poluge se počnu dizati kad sam već na uvratini i ne dignu se do kraja"
+  ],
+  "answer": "Na stranici {app:Machine} postavite {app:Raise time} i {app:Lower time}, koliko sekundi ventil radi, i {app:Look ahead}, koliko ranije počinje. Izmjerite satom i isprobajte bez ikoga kraj poluga."
+ },
+ "relay-pins": {
+  "ask": [
+   "Koji izlaz uključuje koju sekciju?",
+   "Sekcija 1 otvara krivi ventil",
+   "Ventili su sve pomiješani",
+   "Drugi gumb na ekranu uključuje treću grupu dizni, kako to ispraviti?"
+  ],
+  "answer": "Na stranici {app:Machine} otvorite {app:Pin Config}: za svaki pin odaberite sekciju, dizanje ili spuštanje, ili tragove. Zatim stisnite {app:Save Profile}. Izlaze isprobajte dok stojite, bez ikoga kraj pokretnih dijelova."
+ },
+ "turn-radius": {
+  "ask": [
+   "Koji polumjer okreta upisati?",
+   "Okret je uži nego što moj traktor može",
+   "Traktor ne može napraviti tu petlju",
+   "Koji broj upisati kao polumjer automatskog okreta da ne oštetim poteznicu?"
+  ],
+  "answer": "U {app:Radius} upišite krug koji možete ugodno voziti s priključkom: bez zapinjanja poteznice ili kardana, bez diranja guma. Premali ne može pratiti; veći traži više mjesta na svakom kraju."
+ },
+ "settling-distance": {
+  "ask": [
+   "Što je udaljenost smirivanja?",
+   "Nakon okreta je još ukošen kad počne posao",
+   "Daj mu više ravnog poslije okreta",
+   "Okret završi, a priključku treba dugo da krene kako treba po novoj liniji"
+  ],
+  "answer": "{app:Settling distance} je ravni put koji vam na idućem prohodu treba da se poslije okreta vratite na liniju. Dugi vučeni priključak treba više. Kraći omogućuje okrete na više krajeva prohoda."
+ },
+ "max-turn-length": {
+  "ask": [
+   "Što je najveća duljina okreta?",
+   "Piše da je okret predugačak",
+   "Nemoj voziti ogromne okrete",
+   "Program neće okrenuti i kaže da bi okret trebao više metara nego što je dopušteno"
+  ],
+  "answer": "{app:Max Turn Length} je najdulji automatski okret koji smije planirati, u metrima. Dulji se odbija i okrećete ručno. Povećajte ga ako hoćete široke skokove preko više redova; smanjite ako planira velike obilaske."
+ },
+ "tram-width": {
+  "ask": [
+   "Širina tragova i na koju stranu",
+   "Stalni tragovi ispadnu na krivim kotačima",
+   "Upiši širinu prskalice za tragove",
+   "Prskalica mi je 24 metra, a sijačica 4 metra, što upisati da kolotrazi dođu kako treba?"
+  ],
+  "answer": "{app:Tram width} je razmak stalnih tragova, obično širina vaše prskalice. Ako oznake dolaze na krivu stranu sijačice, upotrijebite {app:Swap outer / inner} na stranici {app:Tram}. Prvi prohod provjerite na polju."
+ },
+ "tram-first-pass": {
+  "ask": [
+   "Na kojem prohodu kreću tragovi?",
+   "Prvi stalni trag je u krivom krugu",
+   "Pomakni početak tragova",
+   "Hoću da se prvi trag kotača napravi u drugom krugu, a ne u prvom"
+  ],
+  "answer": "Na stranici {app:Tram} postavite {app:First tram pass} na prohod na kojem tragovi počinju. Brojite od prvog prohoda i provjerite crtež prije sjetve."
+ },
+ "lightbar": {
+  "ask": [
+   "Svjetlosna traka ili traka upravljanja?",
+   "Red lampica gore je pregrub",
+   "Pokaži mi koliko sam promašio",
+   "Gore na karti su lampice dok ručno upravljam, kako promijeniti što pokazuju?"
+  ],
+  "answer": "U {app:Screen & Alerts} pod {app:Guidance Bar} odaberite {app:Light Bar} za udaljenost od linije ili {app:Steer Bar} za kut upravljanja. {app:cm per pixel} podešava svjetlosnu traku: manje reagira na manje greške."
+ },
+ "draw-boundary": {
+  "ask": [
+   "Nacrtaj među bez vožnje",
+   "Nemam vremena obilaziti parcelu",
+   "Međa iz fotelje, može li?",
+   "Mogu li dotaknuti kutove parcele na satelitskoj slici umjesto da je cijelu obiđem?"
+  ],
+  "answer": "Da: u {app:Boundary} odaberite {app:Draw on Map} i dodirnite kutove na satelitskoj slici; treba internet. Slika možda nije točna, zato rub provjerite traktorom prije nego što mu vjerujete kraj jaraka."
+ },
+ "boundary-side": {
+  "ask": [
+   "Snimanje međe s druge strane",
+   "Međa je ispala pomaknuta za pola širine",
+   "Snimaj na rubu priključka",
+   "Kad obilazim parcelu, koju stranu priključka program uzima kao granicu?"
+  ],
+  "answer": "Dok snimate, odaberite {app:Left side} ili {app:Right side} za rub koji ide uz ogradu, i {app:At the tool} ili kod antene. Postavite to prije početka i držite taj rub na pravoj međi."
+ },
+ "contour-paths": {
+  "ask": [
+   "Obriši konturne putanje",
+   "Kontura prati staru krivu putanju",
+   "Zaboravi konturne linije",
+   "S uključenom konturom stalno hvata putanju od prošli put koju više ne želim"
+  ],
+  "answer": "Otvorite izbornik linija dolje i odaberite {app:Delete Contour Paths}. Briše snimljene konturne putanje ove parcele; obrađena površina i AB linije ostaju. Ne može se poništiti."
+ },
+ "import-tracks": {
+  "ask": [
+   "Uzmi linije s druge parcele",
+   "Dvaput sam napravio istu liniju",
+   "Kopiraj AB linije ovamo",
+   "Imam dobre linije spremljene na jednoj parceli i hoću ih na ovoj bez ponovne vožnje"
+  ],
+  "answer": "S otvorenom ovom parcelom dodirnite {app:Field Tools}, zatim {app:Import Tracks}, odaberite drugu parcelu i linije. Ostaju na istom mjestu na zemlji, pa je ovo za isto zemljište, ne za daleku parcelu."
+ },
+ "hotkeys": {
+  "ask": [
+   "Tipke tipkovnice za program",
+   "Imam spojenu tipkovnicu ili gumbe",
+   "Koja tipka uključuje autopilot?",
+   "Mogu li koristiti malu tipkovnicu s pravim gumbima umjesto dodirivanja ekrana?"
+  ],
+  "answer": "Da. Tvornički je A autopilot, M ručne sekcije, N automatske sekcije, G zastavica, P pomiče liniju k vama, T i Y je pomiču malo. Tipke promijenite pod {app:Hotkeys} u izborniku."
+ },
+ "ntrip-port": {
+  "ask": [
+   "Što su NTRIP port i mount?",
+   "Koji broj ide u port?",
+   "Kako popuniti NTRIP polja?",
+   "Pružatelj RTK-a poslao mi je adresu, port i mount point, gdje što ide?"
+  ],
+  "answer": "{app:Host} je adresa poslužitelja, {app:Port} njegov broj, često 2101, {app:Mount} baza ili mreža koju koristite, a {app:User} i {app:Pass} vaša prijava. {app:Find mount points} ih ispiše; mala i velika slova su važna."
+ },
+ "ntrip-fixed-position": {
+  "ask": [
+   "Pošalji casteru stalni položaj",
+   "Spojen je, a korekcije ne stižu",
+   "Javi bazi gdje sam",
+   "Poslužitelj me prihvati, ali ništa ne šalje, netko kaže da mora znati gdje je traktor"
+  ],
+  "answer": "Neke usluge šalju podatke tek kad dobiju vaš položaj; program šalje onaj s prijamnika. Ako morate, označite {app:Tell the caster a fixed position instead of the receiver's} i stisnite {app:Where the tractor is now}. Daleki položaj daje krive korekcije."
+ },
+ "gps-how-it-works": {
+  "ask": [
+   "Kako GPS zna gdje sam?",
+   "Objasni mi satelitsko pozicioniranje",
+   "Kako ona stvar nalazi traktor?",
+   "Zašto trebaju barem četiri satelita?"
+  ],
+  "answer": "Antena mjeri vrijeme signala da zna koliko je daleko svaki satelit i računa gdje se te udaljenosti sijeku. Treba barem četiri satelita, jer mora riješiti i grešku vlastitog sata. Više satelita, dobro raspoređenih po nebu, daje mirniji položaj."
+ },
+ "gps-systems": {
+  "ask": [
+   "Koji sustavi satelita postoje?",
+   "GPS, GLONASS, Galileo, u čemu je razlika?",
+   "Svuda piše GNSS umjesto GPS, je li to nešto drugo?",
+   "Broje li se BeiDou i Galileo?"
+  ],
+  "answer": "GPS je američki, GLONASS ruski, Galileo europski, a BeiDou kineski; sva četiri pokrivaju svijet. Japan i Indija imaju regionalne. GNSS je zajedničko ime za sve. Prijamnik koji koristi više njih vidi više satelita."
+ },
+ "gps-more-satellites": {
+  "ask": [
+   "Zašto je bolje imati više satelita?",
+   "Bilo je gore s malo satelita",
+   "Jedan sat imam puno satelita, drugi malo, smeta li to upravljanju?",
+   "Što su DOP i HDOP?"
+  ],
+  "answer": "Više satelita daje prijamniku veći izbor i bolji raspored po nebu. Bitan je taj raspored: opisuju ga HDOP i PDOP, a manje je bolje. Puno satelita nisko iza drveća ili zgrada ipak može biti loše."
+ },
+ "gps-multipath": {
+  "ask": [
+   "Što je višestruki odraz signala?",
+   "Položaj skače kraj velikog štaglja",
+   "Zašto pliva kraj limenih hala?",
+   "Kad radim blizu silosa i čeličnog krova, linija poludi, što se događa?"
+  ],
+  "answer": "Signali satelita odbijaju se od zidova, hala, metala i vode, a prijamnik duži put uzme kao pravi. Položaj tada skače ili izgubi RTK fiks. Antenu montirajte visoko s čistim pogledom i kraj velikih reflektirajućih predmeta upravljajte rukom."
+ },
+ "gps-trees": {
+  "ask": [
+   "Zašto pod drvećem gubim RTK?",
+   "Fiks pada kod živice",
+   "Uz šumu točnost se raspadne i vrati dalje u polju",
+   "Vidi li kroz lišće?"
+  ],
+  "answer": "Drveće i zgrade zaklanjaju i odbijaju signale, a RTK mora pratiti satelite bez prekida. Padne na float i opet uhvati fiks kad se nebo otvori. Budite spremni ondje upravljati rukom i provjerite liniju prije nego što joj vjerujete."
+ },
+ "gps-solar-storm": {
+  "ask": [
+   "Može li solarna oluja smetati GPS-u?",
+   "Polarna svjetlost, a RTK mi ne valja",
+   "Sve je kao i uvijek, a točnost je očajna po cijelom kraju, je li to od sunca?",
+   "Sunčeva baklja, nema fiksa"
+  ],
+  "answer": "Da. Jaka oluja u gornjoj atmosferi može povećati greške, bez korekcije od otprilike metra do desetaka metara, i može prekinuti RTK. Pogledajte izvještaj o svemirskom vremenu, na primjer od NOAA. Ako je to, pričekajte; ne mijenjajte postavke."
+ },
+ "gps-sbas": {
+  "ask": [
+   "Što su EGNOS i WAAS?",
+   "Besplatna korekcija sa satelita",
+   "Mogu li voziti bez RTK-a na besplatnom signalu?",
+   "Na ekranu piše SBAS ili DGPS, kakva je to korekcija i koliko je dobra?"
+  ],
+  "answer": "To su besplatne korekcije preko satelita: EGNOS u Europi, WAAS u Sjevernoj Americi, druge drugdje. Od prohoda do prohoda očekujte otprilike 15 do 30 cm, a linije se s vremenom pomiču. Dobro za grubo rasipanje, ne za redove."
+ },
+ "gps-ppp": {
+  "ask": [
+   "Što je PPP korekcija?",
+   "Korekcija bez bazne stanice",
+   "Nema baze blizu ni mobilnog signala, ima li drugi način za dobru točnost?",
+   "Zašto PPP tako dugo treba da se smiri?"
+  ],
+  "answer": "PPP ispravlja putanje i satove satelita, pa ne treba bazna stanica u blizini. Doseže od decimetara do nekoliko centimetara, ali prvo se mora ustaliti: od nekoliko minuta do pola sata ili više, ovisno o usluzi. Pričekajte to prije nego što postavljate linije."
+ },
+ "rtk-float-to-fix": {
+  "ask": [
+   "Koliko treba do RTK fiksa?",
+   "Još je float nakon paljenja",
+   "Stojim u dvorištu na floatu i vrijeme teče, čekati ili nešto ne valja?",
+   "Fiks dolazi i odlazi"
+  ],
+  "answer": "S otvorenim nebom i dobrom korekcijom fiks obično dođe za nekoliko sekundi do nekoliko minuta. Ako ostane float, odmaknite se od drveća i zgrada i provjerite stižu li podaci korekcije. Daleka baza ili odrazi to usporavaju."
+ },
+ "rtk-base-distance": {
+  "ask": [
+   "Koliko daleko smije biti RTK baza?",
+   "Baza je 40 km daleko, je li to u redu?",
+   "Uzeo sam besplatnu stanicu daleko i fiks je nestabilan, je li do udaljenosti?",
+   "Najveći domet RTK-a"
+  ],
+  "answer": "Neka bude što bliže; za jednu bazu je uobičajeno udobno otprilike 10 do 20 km. Greška raste s udaljenošću, a fiks postaje sporiji i nestabilniji. Odaberite najbliži mountpoint ili mrežni RTK."
+ },
+ "rtk-correction-age": {
+  "ask": [
+   "Što je starost korekcije?",
+   "Starost stalno raste",
+   "Broj za starost korekcije došao je do trideset i izgubio sam fiks, zašto?",
+   "Stare korekcije"
+  ],
+  "answer": "To je vrijeme otkad je do prijamnika stigla zadnja upotrebljiva korekcija. Obično ostaje na nekoliko sekundi. Ako stalno raste, internetska ili radijska veza je prekinuta; nakon granice, često 60 sekundi, prijamnik je prestaje koristiti."
+ },
+ "rtk-vrs": {
+  "ask": [
+   "Što je VRS ili mrežni RTK?",
+   "Virtualna bazna stanica",
+   "Zašto usluga traži moj položaj?",
+   "Nude jedan mountpoint za cijelu zemlju umjesto stanice kraj mene, kako to radi?"
+  ],
+  "answer": "Usluga koristi više stanica i računa korekcije za mjesto gdje jeste, kao da baza stoji u blizini. Zato prijamnik mora casteru slati svoj položaj. Ako je to slanje isključeno, takav mountpoint možda ne da ništa."
+ },
+ "rtk-radio": {
+  "ask": [
+   "Mogu li preko radija umjesto interneta?",
+   "Nema mobilnog signala na mojim parcelama",
+   "Slabo je pokrivanje, mogu li korekciju sa svoje baze slati izravno?",
+   "Domet radio veze"
+  ],
+  "answer": "Da, vaša baza može korekciju slati radijem. Treba dobar put: brda, drveće i zgrade smanjuju domet, pa radio antenu stavite što više. Koje su frekvencije i snage dopuštene, određuju lokalni propisi."
+ },
+ "rtk-base-place": {
+  "ask": [
+   "Gdje postaviti baznu stanicu?",
+   "Najbolje mjesto za antenu baze",
+   "Hoću svoju bazu na gospodarstvu, na krovu ili silosu, na što paziti?",
+   "Baza daje loš fiks, kamo je premjestiti?"
+  ],
+  "answer": "Antenu stavite visoko, s otvorenim nebom sa svih strana, dalje od metalnih krovova, zidova i drveća koji odbijaju. Držite je podalje od jakih odašiljača i dalekovoda. Učvrstite je kruto: ako se antena i malo pomakne, pomiču se i vaše linije."
+ },
+ "rtk-base-position": {
+  "ask": [
+   "Kako doznati položaj svoje baze?",
+   "Koordinate za vlastitu bazu",
+   "Postavio sam bazu i traži širinu, dužinu i visinu, odakle točne vrijednosti?",
+   "Koji položaj upisati u bazu?"
+  ],
+  "answer": "Najbolja je geodetski izmjerena točka ili koordinate izmjerene korekcijom s druge poznate stanice. Zatim ih upišite u bazu kao fiksni položaj. Svaka greška ondje pomiče sve vaše položaje za isti iznos."
+ },
+ "rtk-survey-in": {
+  "ask": [
+   "Što je survey-in na bazi?",
+   "Baza sama sebe mjeri",
+   "Baza već dugo računa prosjek i neće početi slati, što to radi?",
+   "Koliko traje samomjerenje baze?"
+  ],
+  "answer": "Baza prije slanja usrednjava svoj položaj. Brzo je, ali točno samo na metar ili više, i idući put može ispasti drugačije. Za danas dobro; za linije koje čuvate spremite jedan fiksni položaj i uvijek ga koristite."
+ },
+ "rtk-base-moved": {
+  "ask": [
+   "Linije su se pomaknule nakon premještanja baze",
+   "Stavio sam bazu drugdje i sad ništa ne štima",
+   "Ponovno smo pokrenuli bazu poslije zime i sve su parcele pola metra u stranu, zašto?",
+   "Nova baza, stare linije"
+  ],
+  "answer": "Vaši se položaji mjere od koordinata baze. Ako je baza pomaknuta, ponovno izmjerena ili ste promijenili stanicu, sve se pomakne. Vratite stari položaj ako ste ga spremili ili provjerite na poznatoj oznaci i pomaknite linije."
+ },
+ "gps-f9p-um982": {
+  "ask": [
+   "F9P ili UM982, u čemu je razlika?",
+   "Koji je čip prijamnika bolji?",
+   "Kupujem prijamnik i priča se o F9P i UM982, čime se razlikuju?",
+   "Unicore ili u-blox"
+  ],
+  "answer": "Oba daju RTK na centimetar. u-blox F9P ima jednu antenu po modulu, pa za smjer treba dva modula. Unicore UM982 prima dvije antene na jednom modulu i sam daje smjer. Provjerite da vaša kutija i program podržavaju onaj koji kupujete."
+ },
+ "gps-update-rate": {
+  "ask": [
+   "Koliko položaja u sekundi trebam?",
+   "Položaj se osvježava samo jednom u sekundi",
+   "Traktor na ekranu ide u skokovima, a autopilot kasni, koliko često mora stizati položaj?",
+   "10 Hz"
+  ],
+  "answer": "Za samostalno upravljanje prijamnik treba davati otprilike 10 položaja u sekundi. Kod 1 u sekundi upravljanje kasni i karta skače. Provjerite postavke prijamnika i učitajte mu pravu konfiguraciju."
+ },
+ "gps-shaking-still": {
+  "ask": [
+   "Položaj skače dok stojim",
+   "Traktor na ekranu luta dok je parkiran",
+   "Stojim na njivi, a položaj se sam miče, što provjeriti?",
+   "Stoji, a točka pleše"
+  ],
+  "answer": "Pogledajte imate li RTK fiks; bez njega je nešto lutanja normalno. Zatim provjerite vidi li antena otvoreno nebo, odbija li nešto metalno u blizini, stiže li korekcija i je li prijamnik na 10 položaja u sekundi."
+ },
+ "el-multimeter-volts": {
+  "ask": [
+   "Kako izmjeriti napon?",
+   "Kako koristiti multimetar na traktoru?",
+   "Kupio sam jeftin instrument i hoću vidjeti dolazi li struja do utikača, gdje idu pipalice i okretač?",
+   "Pokaži kako provjeriti ima li struje"
+  ],
+  "answer": "Instrument postavite na istosmjerne volte, crnu pipalicu u COM, crvenu u utičnicu V. Crnu na čistu masu ili minus akumulatora, crvenu na točku koju mjerite. Nikad ne mjerite volte s crvenom u utičnici A: to je kratki spoj."
+ },
+ "el-continuity": {
+  "ask": [
+   "Kako provjeriti je li žica prekinuta?",
+   "Zujalicom na instrumentu",
+   "Sumnjam da je jedna žica u snopu negdje pukla pod izolacijom, kako to dokazati?",
+   "Je li kabel unutra slomljen?"
+  ],
+  "answer": "Prvo isključite struju. Instrument na zujalicu, iskopčajte oba kraja i po jednu pipalicu na svaki kraj iste žice. Pisak znači cijela, nema piska znači prekinuta. Dok slušate, gibajte kabel."
+ },
+ "el-battery-voltage": {
+  "ask": [
+   "Koliki napon mora imati akumulator?",
+   "Je li mi akumulator prazan?",
+   "Elektronika se čudno ponaša, hoću znati je li akumulator pun i radi li alternator",
+   "Napon punjenja"
+  ],
+  "answer": "U mirovanju je oko 12,6 V pun, 12,2 V otprilike pola, 12,0 V ili manje skoro prazan. S upaljenim motorom očekujte oko 13,5 do 14,7 V; ako je dosta izvan toga, neka pregledaju punjenje. Kod strojeva na 24 V brojke su dvostruke."
+ },
+ "el-voltage-drop": {
+  "ask": [
+   "Ekran se ponovno pokreće kad upalim motor",
+   "Sve se resetira dok vergla",
+   "Kad okrenem ključ, tablet i upravljačka kutija se ugase i opet upale, je li nešto pokvareno?",
+   "Struja padne pri paljenju"
+  ],
+  "answer": "Anlaser povuče napon dolje i elektronika se ponovno pokrene. Provjerite napunjenost akumulatora, očistite i pritegnite stezaljke akumulatora i mase i napajanje uzmite izravno s akumulatora. Prvo upalite motor, zatim uključite navođenje."
+ },
+ "el-drop-test": {
+  "ask": [
+   "Kako naći lošu masu?",
+   "Ispitaj spoj na masu",
+   "Svjetla slabe, senzori daju čudne vrijednosti, kvarovi dolaze i odlaze, kako provjeriti masenu traku instrumentom?",
+   "Čudni kvarovi posvuda, možda masa"
+  ],
+  "answer": "Izmjerite volte između minusa akumulatora i mase dijela dok je uključen i vuče struju. Više od otprilike 0,1 do 0,2 V znači lošu masu: rastavite, očistite do golog metala, pritegnite i ponovno izmjerite."
+ },
+ "el-fuse": {
+  "ask": [
+   "Osigurač stalno izgara",
+   "Pregorio osigurač, smijem li staviti jači?",
+   "Novi osigurač ode čim uključim kutiju priključka, da stavim jači da izdrži?",
+   "Opet je skočio osigurač"
+  ],
+  "answer": "Nikad ne stavljajte jači osigurač i ne premošćujte ga: žica se tada može zapaliti. Zamijenite ga istom jakošću, a ako opet pregori, nađite kratki spoj ili preopterećenje. Tražite izguljenu izolaciju, vodu u utikačima i ono što ste zadnje spojili."
+ },
+ "el-relay": {
+  "ask": [
+   "Kako ispitati relej?",
+   "Relej klikne, a ništa se ne događa",
+   "Blokada hidraulike ili relej sekcije ne radi, imam instrument, što mjeriti na pinovima?",
+   "Je li ova mala crna kocka mrtva?"
+  ],
+  "answer": "Pinovi 85 i 86 su zavojnica, često oko 50 do 120 oma. Pinovi 30 i 87 moraju u mirovanju biti otvoreni, a zatvoreni kad na zavojnicu date 12 V. Sam klik ne dokazuje kontakte. Brzi test je zamjena relejem istog tipa."
+ },
+ "el-corroded-plug": {
+  "ask": [
+   "Utikač je pozelenio i korodirao",
+   "Voda ušla u spojnicu",
+   "Kvar se vraća svaki put kad padne kiša, a jedan utikač pod kabinom je iznutra pozelenio, što napraviti?",
+   "Kontakti puni zelene kore"
+  ],
+  "answer": "Isključite struju, otvorite utikač i pustite da se osuši. Očistite pinove sprejem za kontakte i malom četkom; jako nagrižene kleme zamijenite. Dobro ga zabrtvite; malo dielektrične masti pomaže, ali previše može spriječiti kontakt."
+ },
+ "el-crimp": {
+  "ask": [
+   "Kako dobro spojiti žice?",
+   "Stopice ili uviti i izolirati?",
+   "Trebam staviti nove stopice na snop i hoću da izdrži tresenje i vrijeme, kako to napraviti?",
+   "Popravljena žica za tjedan dana opet otkaže"
+  ],
+  "answer": "Upotrijebite pravu stopicu za presjek žice i prava kliješta za stiskanje, ne obična, pa lagano povucite za provjeru. Zabrtvite termoskupljajućim crijevom s ljepilom ili nepropusnim spojnikom. Učvrstite kabel da se ne njiše i ne trlja."
+ },
+ "el-battery-safety": {
+  "ask": [
+   "Koji se kabel akumulatora skida prvi?",
+   "Kako sigurno odspojiti akumulator?",
+   "Moram izvaditi akumulator radi ožičenja, kojim redom da ne iskri?",
+   "Prvo minus?"
+  ],
+  "answer": "Masu, obično minus, skinite prvu i vratite zadnju. Tako nema iskre ako ključem dodirnete metal. Nosite zaštitne naočale i držite plamen dalje: akumulatori ispuštaju plin koji može eksplodirati."
+ },
+ "el-weld": {
+  "ask": [
+   "Zavarivanje na traktoru s elektronikom",
+   "Smijem li variti s ugrađenim navođenjem?",
+   "Moram zavariti puknuti nosač, a upravljačka kutija i terminal su u kabini, hoće li im naštetiti?",
+   "Što iskopčati prije varenja poteznice?"
+  ],
+  "answer": "Prije zavarivanja iskopčajte kabele akumulatora i upravljačke kutije, inače struja zavarivanja može uništiti elektroniku. Kliješta za masu aparata stavite blizu vara. Pogledajte i upute traktora i kutije."
+ },
+ "el-water": {
+  "ask": [
+   "Elektronika se smočila",
+   "Kutija puna vode",
+   "Krov je preko noći procurio i upravljačka kutija stoji u vodi, smijem li je upaliti da vidim?",
+   "Perač pod pritiskom ušao u kutiju u kabini"
+  ],
+  "answer": "Nemojte je upaliti. Isključite struju, iskopčajte, ocijedite i pustite da se potpuno osuši, zatim provjerite ima li prljavštine i korozije na utikačima. Na kutije i spojnice ne usmjeravajte perač pod pritiskom; brtve stare i propuštaju."
+ },
+ "el-interference": {
+  "ask": [
+   "Upravljanje trza kad koristim radiostanicu",
+   "Trzne kad pritisnem tipku na voki-tokiju",
+   "Volan poskoči ili vrijednosti skaču kad je upaljeno rotacijsko svjetlo, ventilator ili radio, je li to smetnja?",
+   "Nešto električno smeta upravljanju"
+  ],
+  "answer": "Sumnjive stvari gasite jednu po jednu da ga nađete. Kabele senzora, antene i podataka držite dalje od kabela struje, motora i radio antena; od antene VHF radija barem 1 m je dobar cilj. Provjerite i mase."
+ },
+ "el-fault-order": {
+  "ask": [
+   "Odakle početi tražiti kvar?",
+   "Ništa ne radi, što prvo?",
+   "Jučer je sve bilo dobro, a danas je napola mrtvo, ne znam odakle krenuti",
+   "Redoslijed traženja kvara"
+  ],
+  "answer": "Pitajte se što se zadnje mijenjalo. Zatim provjerite ovim redom: napajanje i osigurač, masu, utikače i kabele koje vidite, i tek onda kutiju ili postavke. Mijenjajte jednu po jednu stvar i ponovno ispitajte."
+ },
+ "el-battery-drain": {
+  "ask": [
+   "Akumulator se isprazni dok stoji",
+   "Nešto preko noći vuče struju",
+   "Otkad je ugrađeno navođenje traktor ne pali nakon par dana, kako naći što troši struju?",
+   "Mrtav poslije vikenda"
+  ],
+  "answer": "Nešto ostaje uključeno. Provjerite napaja li se kutija navođenja preko prekidača. Da to nađete, dajte izmjeriti struju na akumulatoru sa svime ugašenim, pa vadite osigurače jedan po jedan dok ne padne."
+ },
+ "el-can-60-ohm": {
+  "ask": [
+   "Kako provjeriti otpor CAN sabirnice?",
+   "Ispitivanje terminatora na CAN-u",
+   "Rekli su mi da izmjerim između CAN high i CAN low sa svime ugašenim, koji broj trebam dobiti?",
+   "ISOBUS ili upravljačka sabirnica mrtva, što mjeriti?"
+  ],
+  "answer": "Sa ugašenom strujom mjerite između CAN high i CAN low. Oko 60 oma je dobro: dva krajnja otpornika od 120 oma. Oko 120 znači da jedan nedostaje ili je prekinut, oko 40 jedan previše, blizu nule kratki spoj, bez očitanja otvoren vod."
+ },
+ "el-ethernet-cable": {
+  "ask": [
+   "Na mrežnom kabelu nema veze",
+   "Lampica etherneta ne svijetli",
+   "Spojio sam mrežni kabel između terminala i upravljačke kutije, a na utičnici nema svjetla, što sad?",
+   "Kutija i tablet se ne vide"
+  ],
+  "answer": "Tamna lampica znači da nema fizičke veze: provjerite imaju li oba kraja napajanje, gurnite utikače dok ne kliknu i probajte drugi kabel. Mrežni kabel smije biti do 100 m, ali u kabini su obično krivac vibracije i savijeni pinovi."
+ },
+ "el-wifi-range": {
+  "ask": [
+   "WiFi ne dopire do polja",
+   "Slab WiFi u kabini",
+   "Terminal izgubi hotspot ili mrežu gospodarstva čim se odmaknem ili zatvorim metalna vrata, zašto?",
+   "2,4 ili 5 GHz"
+  ],
+  "answer": "WiFi traži čist pogled; metal, zidovi i udaljenost ga brzo prekidaju. 2,4 GHz obično seže dalje od 5 GHz. Na polju koristite hotspot mobitela ili modem u kabini, ne ruter na gospodarstvu."
+ },
+ "el-usb-12v": {
+  "ask": [
+   "Ne spajajte USB i 12 V zajedno",
+   "Smijem li spojiti laptop dok je kutija pod naponom?",
+   "Hoću laptopom osvježiti softver upravljačke pločice dok je na traktoru, ima li opasnosti?",
+   "Flashanje pločice preko USB-a"
+  ],
+  "answer": "Na uobičajenoj AgOpenGPS All-in-One pločici ne spajajte USB na Teensy dok pločica ima 12 V: može se nešto oštetiti. Prvo isključite 12 V, osim ako je pločica za to prepravljena ili koristite USB izolator."
+ },
+ "iso-what": {
+  "ask": [
+   "Što je ISOBUS?",
+   "Objasni mi ISOBUS jednostavno",
+   "Nova prskalica ima ISOBUS, što mi to daje u usporedbi sa starom s vlastitom kutijom?",
+   "Što znači naljepnica ISOBUS?"
+  ],
+  "answer": "Zajednički jezik za traktore, priključke i terminale, propisan u ISO 11783, da jedan ekran može upravljati priključcima raznih marki. Nema svaki uređaj svaku funkciju: radit će samo ono što svi dijelovi podržavaju."
+ },
+ "iso-ut": {
+  "ask": [
+   "Što je univerzalni terminal?",
+   "UT ili VT na ekranu",
+   "Trgovac priča o UT i virtualnom terminalu, je li to ekran i što radi s priključkom?",
+   "Zašto se na ekranu pojavi izbornik priključka?"
+  ],
+  "answer": "UT, zvan i virtualni terminal, je ekran koji prikazuje stranice samog priključka i prima vaše dodire. Priključak mu šalje stranice, pa jedan terminal može voditi mnogo priključaka."
+ },
+ "iso-task-controller": {
+  "ask": [
+   "Što su TC-BAS, TC-GEO i TC-SC?",
+   "Razine Task Controllera",
+   "U katalogu su tri vrste task controllera, koju trebam za upravljanje sekcijama ili promjenjivu dozu?",
+   "Što trebam za automatske sekcije na ISOBUS-u?"
+  ],
+  "answer": "TC-BAS bilježi ukupne podatke o obavljenom poslu. TC-GEO radi s položajima, kao što su aplikacijske karte. TC-SC automatski uključuje sekcije prema položaju i preklapanju. I terminal i priključak moraju imati onu koju želite."
+ },
+ "iso-aux": {
+  "ask": [
+   "Upravljanje priključkom joystickom",
+   "Što je AUX-N?",
+   "Hoću joystickom traktora ili kutijom s prekidačima sklapati prskalicu i uključivati sekcije, što to mora podržavati?",
+   "Tipke na ručici ne rade ništa na priključku"
+  ],
+  "answer": "Pomoćno upravljanje omogućuje joystiku ili kutiji s prekidačima da rade funkcije priključka; dodjeljujete ih na terminalu. Postoji stari AUX-O i novi AUX-N i međusobno ne rade. Obje strane moraju se poklapati."
+ },
+ "iso-tim": {
+  "ask": [
+   "Što je TIM?",
+   "Priključak upravlja traktorom",
+   "Čuo sam da priključak može sam mijenjati brzinu traktora ili raditi s hidraulikom, kako to?",
+   "Balirka neka sama zaustavi traktor"
+  ],
+  "answer": "TIM, Tractor Implement Management, omogućuje priključku da upravlja funkcijama traktora, kao brzinom ili razvodnicima. I traktor i priključak moraju za to imati certifikat i prije rada se međusobno provjere. Budite spremni preuzeti."
+ },
+ "iso-stop-button": {
+  "ask": [
+   "Čemu služi ISOBUS gumb za zaustavljanje?",
+   "ISB gumb",
+   "U kabini piše ISB, što isključuje ako stranica priključka nije na ekranu?",
+   "Veliki crveni gumb za priključak"
+  ],
+  "answer": "ISB, ISOBUS prečac, isključuje funkcije priključka i kad njegova stranica nije prikazana. Što zaustavlja razlikuje se od priključka do priključka, zato pročitajte upute i isprobajte. Nije potpuno zaustavljanje u nuždi."
+ },
+ "iso-aef-database": {
+  "ask": [
+   "Hoće li priključak raditi s mojim traktorom?",
+   "Provjera u AEF bazi",
+   "Prije kupnje rabljene sijačice hoću znati koje će funkcije raditi s mojim terminalom, gdje to provjeriti?",
+   "AEF certifikat"
+  ],
+  "answer": "Potražite u AEF ISOBUS bazi, na internetu ili u njezinoj aplikaciji: odaberite traktor, terminal i priključak i pokaže koje funkcije rade zajedno. Navedeni proizvodi imaju certifikat; nenaveden možda radi, ali nije dokazano."
+ },
+ "iso-connectors": {
+  "ask": [
+   "Koje ISOBUS utičnice postoje?",
+   "Okrugli utikač s 9 pinova",
+   "Straga je velika okrugla utičnica, a u kabini manja, što kamo ide kod ISOBUS-a?",
+   "Stražnja i kabinska utičnica, razlika"
+  ],
+  "answer": "Priključak se uključuje u 9-pinsku otkidnu utičnicu straga; ona se oslobodi ako se priključak otkači. Utičnica u kabini je za terminal ili dodatnu kutiju. Kad je ne koristite, stavite kapicu i čuvajte je od prljavštine i vode."
+ },
+ "iso-no-show": {
+  "ask": [
+   "Priključak se ne pojavljuje",
+   "Ekran ostaje prazan nakon spajanja",
+   "Prskalica je spojena, ali na terminalu nema stranice već neko vrijeme, što provjeriti?",
+   "ISOBUS priključak se ne vidi"
+  ],
+  "answer": "Prvo pričekajte: prvo učitavanje priključka može trajati nekoliko minuta. Zatim provjerite je li utikač do kraja zabravljen, pinovi čisti, kontakt i napajanje priključka uključeni i osigurače. Ponovno pokrenite dok je spojen i provjerite je li funkcija UT uključena."
+ },
+ "iso-two-terminals": {
+  "ask": [
+   "Imam dva ISOBUS terminala",
+   "Priključak se otvara na krivom ekranu",
+   "Imam ekran traktora i svoj terminal, a stranice priključka uvijek iskaču na onom koji neću",
+   "Premjesti priključak na drugi monitor"
+  ],
+  "answer": "Svaki terminal ima broj na sabirnici. Mnogi priključci imaju postavku poput VT number ili preferred VT koja bira jedan. Postavite je u izborniku priključka ili isključite funkciju terminala na ekranu koji ne želite."
+ },
+ "iso-isoxml": {
+  "ask": [
+   "Što su ISO-XML i TASKDATA?",
+   "Učitaj posao sa sticka",
+   "Program gospodarstva spremio je nešto na USB stick, a terminal ne vidi poslove, što mora biti na sticku?",
+   "Terminal ne nalazi moju datoteku posla"
+  ],
+  "answer": "ISO-XML je format datoteka ISOBUS-a za parcele i poslove, s glavnom datotekom TASKDATA.XML, obično u mapi TASKDATA. Tu mapu stavite na vrh sticka. Ako je odbije, provjerite koju verziju formata terminal prihvaća."
+ },
+ "iso-prescription": {
+  "ask": [
+   "Kako koristiti aplikacijsku kartu?",
+   "Promjenjiva doza prema karti",
+   "Dobio sam kartu sa zonama za gnojivo i hoću da je priključak slijedi, što mi treba?",
+   "Rasipač neka mijenja dozu po zonama parcele"
+  ],
+  "answer": "Treba vam priključak koji prima signal za dozu, terminal s TC-GEO ili vlastitom funkcijom karte i karta u formatu koji čita, ISO-XML ili shapefile. Provjerite jedinice i zadanu dozu i pratite prvi prolaz."
+ },
+ "iso-non-isobus": {
+  "ask": [
+   "Moj priključak nema ISOBUS",
+   "Stara prskalica, mogu li je koristiti?",
+   "Prskalica je stara i ima svoju kutiju s prekidačima, može li navođenje nešto s njom ili moram kupiti novu?",
+   "Sekcije na starom stroju"
+  ],
+  "answer": "Navođenje i karta obrađenog rade sa svakim priključkom. Za automatske sekcije treba imati električne ventile i upravljač koji prima naredbe: ugradbeno ISOBUS računalo ili kutiju za sekcije. Pitajte što odgovara vašem stroju."
+ },
+ "tyre-pressure": {
+  "ask": [
+   "Koji tlak trebaju imati gume na traktoru?",
+   "Gume mi izgledaju mekane, je li to u redu?",
+   "Koliko bara u stražnje gume?",
+   "Vješam težak priključak i ne znam na koliko napumpati"
+  ],
+  "answer": "Ne postoji jedan broj. Nađite opterećenje na svakoj gumi i uzmite tlak iz tablice proizvođača gume za to opterećenje i brzinu. Na polju uzmite najniži koji tablica dopušta, zbog prianjanja i manjeg zbijanja tla. Provjeravajte hladne gume."
+ },
+ "tyre-pressure-road": {
+  "ask": [
+   "Treba li drugi tlak za cestu i polje?",
+   "Da li napumpati prije izlaska na cestu?",
+   "Gume mi se brzo troše na asfaltu",
+   "Pola dana sam na cesti, pola orem, jedan tlak ili dva?"
+  ],
+  "answer": "Da, ako tako piše u tablici guma. Polje traži nizak tlak da čuva tlo i bolje hvata; brza vožnja cestom traži više, zbog topline i trošenja. Prenizak za opterećenje ili brzinu kvari gumu. Mijenjajte ga kad mijenjate posao ili uzmite vrijednost proizvođača za teži slučaj."
+ },
+ "ballast": {
+  "ask": [
+   "Koliko utega staviti naprijed i straga?",
+   "Prednji kraj se olakša kad dignem",
+   "Trebaju li mi utezi na kotačima?",
+   "Sa sijačicom straga volan je kao prazan, što s utezima?"
+  ],
+  "answer": "Samo koliko posao traži. Otprilike, traktor s pogonom na prednje kotače nosi 35 do 40 posto svoje težine naprijed, bez njega 25 do 35. Nošeni priključak traži više naprijed, inače nećete moći upravljati. Previše utega troši gorivo i zbija tlo. Brojke su u uputama."
+ },
+ "wheel-slip-measure": {
+  "ask": [
+   "Kako izmjeriti proklizavanje kotača?",
+   "Proklizavaju li mi kotači previše?",
+   "Kako znam da prazno vrtim?",
+   "Stari traktor nema mjerač proklizavanja, može li se to izračunati na polju?"
+  ],
+  "answer": "Označite stražnju gumu i dvije točke na polju. Izbrojite okretaje između njih s priključkom u radu, pa s podignutim. Oduzmite jedno od drugog, podijelite s prvim brojem i pomnožite sa 100. Kod 10 okretaja u radu i 9 podignutog to je 10 posto."
+ },
+ "wheel-slip-value": {
+  "ask": [
+   "Koliko proklizavanje je dobro?",
+   "Kotači mi vrte kad vučem",
+   "Proklizavanje je 20 posto, što sad?",
+   "Mislio sam da kotači ne smiju nimalo klizati kod obrade, je li tako?"
+  ],
+  "answer": "Nešto proklizavanja je dobro: na polju otprilike 8 do 12 posto s prednjim pogonom, 10 do 15 s pogonom na dva kotača. Više znači dodati težinu, spustiti tlak unutar tablice ili smanjiti teret. Ispod 8 posto obično znači da nosite previše težine."
+ },
+ "power-hop": {
+  "ask": [
+   "Traktor poskakuje kad vuče",
+   "Skače kao konj po suhoj zemlji",
+   "Zaustavi poskakivanje pod opterećenjem",
+   "Kad jako vučem po suhom strnjištu, cijeli traktor počne skakati i moram popustiti"
+  ],
+  "answer": "Odmah popustite, poskakivanje napreže pogon. Zatim sve gume napumpajte po tablici za težinu na svakoj osovini. Ako traktor s prednjim pogonom i dalje skače, povećajte tlak prednjih guma, do najvećeg za gumu, a stražnje držite niske. Provjerite i raspodjelu težine."
+ },
+ "four-wheel-drive": {
+  "ask": [
+   "Kada uključiti pogon na sva četiri?",
+   "Mogu li cijeli dan ostaviti prednji pogon?",
+   "Prednje gume se jako brzo troše",
+   "Vučem prikolicu po mokrom polju pa vozim kući, ostaviti li prednju osovinu uključenu?"
+  ],
+  "answer": "Uključite ga kad trebate vuču: mokro ili rahlo tlo, teška vuča, kosine, utovarivač na mekom. Isključite ga na tvrdoj cesti, gdje se prednje gume brzo troše i napreže pogon. Uključujte kako piše u uputama, ne pri brzini na cesti."
+ },
+ "diff-lock": {
+  "ask": [
+   "Kada koristiti blokadu diferencijala?",
+   "Jedan stražnji kotač vrti, a drugi stoji",
+   "Zaglavio sam i vrti mi jedan kotač, mogu li samo nagaziti blokadu?",
+   "Blokiraj zadnju osovinu"
+  ],
+  "answer": "Koristite je kad jedan stražnji kotač počne proklizavati, pri maloj brzini. Ne uključujte je dok jedan kotač brzo vrti, a drugi stoji; prvo zaustavite kotače. Otpustite prije okretanja i nikad je ne koristite pri cestovnoj brzini, inače nećete moći upravljati."
+ },
+ "hitch-draft-position": {
+  "ask": [
+   "Što su regulacija vuče i položaja?",
+   "Kojom polugom radim kod oranja?",
+   "Poluge stalno idu gore-dolje",
+   "Stavim kosilicu i sama se diže i spušta, koja je postavka kriva?"
+  ],
+  "answer": "Regulacija položaja drži poluge na jednoj visini: za kosilice, rasipače, prskalice i prijevoz. Regulacija vuče malo diže i spušta da vuča bude jednaka, za plugove i kultivatore. Za rad po položaju polugu vuče spustite skroz."
+ },
+ "top-link": {
+  "ask": [
+   "Koliko duga treba biti gornja poluga?",
+   "Priključak mi ne stoji ravno",
+   "Kultivator naprijed kopa dublje nego straga",
+   "Plug ulazi vrhom, a straga jedva dira, što vrtjeti?"
+  ],
+  "answer": "Produljite je ili skratite dok okvir u radnoj dubini ne stoji ravno; prava duljina razlikuje se za svaki priključak. Važne su i rupe na traktoru: gornja rupa čini regulaciju vuče osjetljivijom, donja se obično koristi bez nje. Pogledajte obje upute."
+ },
+ "implement-attach": {
+  "ask": [
+   "Kako sigurno prikačiti nošeni priključak?",
+   "Klinovi poluga se ne poklapaju",
+   "Stojim li između dok vozim natraške?",
+   "Sam sam i moram donje poluge dovesti na klinove rasipača"
+  ],
+  "answer": "Radite na čvrstom ravnom tlu. Nikad ne stojte između traktora i priključka ako ručna nije povučena, i ugasite motor prije stavljanja klinova. Nakon spajanja ga polako podignite i provjerite da ništa ne zapinje, ne hvata kabinu ni ne razvlači kardan."
+ },
+ "pto-speed": {
+  "ask": [
+   "Trebam li 540 ili 1000 na kardanu?",
+   "Vratilo ne ide na izlaz",
+   "Koliko zubi ima 540?",
+   "Kupio sam rabljeni rasipač i ne znam na koliko okretaja ga vrtjeti"
+  ],
+  "answer": "Koristite brzinu za koju je priključak napravljen, piše na njemu ili u uputama. Izlaz 540 obično ima 6 zubi, 1000 ima 20 ili 21. Nikad ih ne spajajte adapterom: stroj za 540 na 1000 može puknuti i bacati dijelove."
+ },
+ "pto-shaft-length": {
+  "ask": [
+   "Koliko dug mora biti kardan?",
+   "Kardan lupa kad dignem",
+   "Vratilo predugačko ili prekratko",
+   "Skroz okrenut i podignut, vratilo se skoro razdvoji ili se nabije do kraja"
+  ],
+  "answer": "Nikad ne smije sjesti do kraja, a razvučen mora zadržati dosta preklopa, kroz cijeli hod dizanja i okretanja. Polako to provjerite s ugašenim motorom. Zaštite ga moraju pokrivati na obje duljine i biti vezane lancem. Skraćujte samo po uputama proizvođača vratila."
+ },
+ "coupler-will-not-connect": {
+  "ask": [
+   "Hidraulična spojka neće ući",
+   "Crijevo se ne da gurnuti u utičnicu",
+   "Muški kraj je tvrd kao kamen",
+   "Crijevo je od jučer na suncu i sad ga ne mogu spojiti na traktor"
+  ],
+  "answer": "Zarobljen je tlak. Spustite priključak, ugasite motor i pomičite polugu tog razvodnika naprijed-natrag. Očistite oba kraja i gurnite ih zajedno. I crijevo koje je ležalo na suncu drži tlak. Nikad ne otpuštajte spoj pod tlakom: ulje prolazi kroz kožu."
+ },
+ "slow-lift": {
+  "ask": [
+   "Hidraulika je spora ili slaba",
+   "Poluge jedva dižu",
+   "Utovarivač nema snage",
+   "Jutros se plug diže jako polako i ponekad trzne, što je?"
+  ],
+  "answer": "Prvo provjerite razinu ulja, zatim hidraulični filtar i usisno sito. Trzavo kretanje znači da ulazi zrak: tražite curenja na usisnoj strani. Ako su ulje i filtri dobri, dajte ispitati tlak pumpe i sigurnosnog ventila."
+ },
+ "hydraulic-oil-warm": {
+  "ask": [
+   "Treba li zagrijati hidraulično ulje?",
+   "Hidraulika trza u hladno jutro",
+   "Debelo je ispod nule, koliko traktor pustiti da radi prije posla?",
+   "Mjenjač je zimi tvrd"
+  ],
+  "answer": "Da. Prije teškog rada pustite motor na otprilike pola okretaja bez opterećenja; kod mnogih traktora isto ulje ide u mjenjač i dizalo i hladan rad ih može oštetiti. Po blagom vremenu dosta je par minuta, po jakom mrazu više od 20. Vremena su u uputama."
+ },
+ "hydraulic-oil-hot": {
+  "ask": [
+   "Hidraulično ulje se jako grije",
+   "Upozorenje na temperaturu hidraulike",
+   "Ventilator i hidromotor rade cijeli dan i ulje je prevruće za dirati",
+   "Zašto ulje kuha na utovarivaču?"
+  ],
+  "answer": "Ne držite polugu kad je cilindar na kraju: ulje tada silom ide kroz sigurnosni ventil i grije se. Očistite hladnjak ulja i sita, provjerite razinu i pogledajte odgovaraju li postavka protoka i povratni priključak priključka uputama."
+ },
+ "hydraulic-leak": {
+  "ask": [
+   "Kako sigurno naći curenje hidraulike?",
+   "Ispod traktora kaplje ulje",
+   "Cijev na cilindru je sva mokra, smijem li samo prijeći rukom po njoj?",
+   "Odakle curi ulje?"
+  ],
+  "answer": "Nikad ga ne tražite rukom: tanki mlaz može probiti kožu. Ugasite motor, spustite priključak, ispustite tlak, pa gledajte. Da nađete prskanje, prijeđite komadom kartona uz cijev. Oštećena crijeva zamijenite; ne krpajte ih."
+ },
+ "save-fuel": {
+  "ask": [
+   "Kako trošiti manje nafte?",
+   "Traktor pije gorivo",
+   "Treba li mi puni gas?",
+   "Drljam velikim traktorom na puni gas, ima li jeftiniji način?"
+  ],
+  "answer": "Kod lake vuče prebacite u viši stupanj i vratite gas na 70 do 80 posto nazivnih okretaja: često uštedi oko 10 posto. Ne tamo gdje kardan treba svoju brzinu. Ako crno dimi ili ne povuče kad dodate gas, vratite stupanj niže."
+ },
+ "engine-does-not-crank": {
+  "ask": [
+   "Okrenem ključ i ništa",
+   "Anlaser samo klikne",
+   "Jutros mrtav traktor",
+   "Okrenem ključ i tišina, lampice gore, a motor se ne miče"
+  ],
+  "answer": "Prvo provjerite sigurnosne blokade: kvačilo ili kočnica pritisnuti, kardan isključen, poluge u leru, vozač na sjedalu. Klikanje ili sporo vrtenje znači slab akumulator ili loš kabel: očistite i pritegnite stezaljke i napunite ga. Nikad ne premošćujte kontakte anlasera, traktor vas može pregaziti."
+ },
+ "cranks-no-start": {
+  "ask": [
+   "Motor vrti, a ne pali",
+   "Vrti i vrti, a ništa",
+   "Akumulator dobar, a neće upaliti",
+   "Jučer je radio, danas lijepo vrti, a neće upaliti, što provjeriti?"
+  ],
+  "answer": "Provjerite ima li goriva i je li slavina otvorena te ispustite vodu iz separatora. Začepljen filtar ili zrak u vodovima također ga zaustavljaju, pogotovo ako je ostao bez goriva. Po hladnom pričekajte da se ugasi lampica grijača. Ne vrtite dugo; pustite anlaser da se ohladi."
+ },
+ "bleed-fuel": {
+  "ask": [
+   "Ostao sam bez nafte, kako odzračiti?",
+   "Zrak u sustavu goriva",
+   "Gasi se nakon promjene filtra goriva",
+   "Spremnik se ispraznio na uvratini, napunio sam ga i još neće"
+  ],
+  "answer": "Napunite spremnik i otvorite slavinu goriva. Mnogi traktori imaju ručnu pumpicu ili se sami odzrače; inače otpustite vijak za odzračivanje na filtru i pumpajte dok ne prestanu mjehurići. Nikad ne otpuštajte cijevi na brizgaljkama: tamošnji tlak probija kožu. Vijak je prikazan u uputama."
+ },
+ "cold-start": {
+  "ask": [
+   "Kako upaliti dizel po jakom mrazu?",
+   "Neće upaliti na hladnoći",
+   "Smijem li mu prsnuti startni sprej?",
+   "Vani je minus petnaest, a stari traktor samo kašlje, kako mu pomoći?"
+  ],
+  "answer": "Upotrijebite grijače ili grijanje i pričekajte lampicu ili uključite grijač bloka nekoliko sati. Držite akumulator punim i koristite zimsko gorivo i ulje. Nikad ne prskajte startni sprej u motor s grijačima ili grijačem usisa: može eksplodirati."
+ },
+ "diesel-gelling": {
+  "ask": [
+   "Nafta se zgusnula od hladnoće",
+   "Filtar goriva se zaparafinirao",
+   "Upali i za minutu se ugasi po mrazu",
+   "Sinoć jak mraz i gorivo ne prolazi, mogu li zagrijati filtar plamenom?"
+  ],
+  "answer": "Na filtar ili spremnik nikad plamen ni plamenik. Uvezite traktor na toplo ili pričekajte blaže vrijeme, zatim stavite novi filtar goriva. Zimsku naftu ulijte prije mraza; dodatak protiv zgušnjavanja pomaže spriječiti, ali se dodaje prije nego se parafin stvori."
+ },
+ "water-in-diesel": {
+  "ask": [
+   "U nafti ima vode",
+   "Puna čašica separatora ili svijetli lampica vode",
+   "Mutno gorivo u staklenoj čašici",
+   "Vidim kapljice i prljavštinu u čašici ispod filtra, kako to izbaciti?"
+  ],
+  "answer": "S ugašenim motorom otvorite ispust ispod separatora vode dok ne poteče čisto gorivo, pa ga nježno zatvorite. Provjeravajte svaki dan. Ako voda stalno dolazi, spremnik ili skladište goriva je onečišćen. Po hladnom vlažnom vremenu držite spremnike pune da se manje rosi."
+ },
+ "overheating": {
+  "ask": [
+   "Motor se pregrijava, što napraviti?",
+   "Kazaljka temperature u crvenom",
+   "Para ispod haube",
+   "Kosim po vrućem danu, kazaljka ide do vrha i pali se upozorenje"
+  ],
+  "answer": "Prestanite raditi, sigurno stanite i pustite motor na leru nekoliko minuta bez opterećenja, zatim ga ugasite. Ne otvarajte čep hladnjaka dok je vruć: prsne vrela para. Kad se ohladi, provjerite rashladnu tekućinu, remen ventilatora i prljavštinu na sitima i hladnjaku. Ako nema tekućine ili remena, stanite odmah."
+ },
+ "radiator-cleaning": {
+  "ask": [
+   "Kako očistiti hladnjak?",
+   "Sita su puna pljeve",
+   "Ispuši hladnjak",
+   "U radu sa slamom temperatura svaki sat polako raste, što i kako čistiti?"
+  ],
+  "answer": "Prvo ugasite motor. Izvadite sita i očistite ih, zatim provjerite hladnjake i radijator iza: začepe se i hladnjaci hidraulike i klime. Koristite nježan zrak ili vodu, jak mlaz savija lamele. U prašini provjeravajte više puta na dan."
+ },
+ "black-smoke": {
+  "ask": [
+   "Iz auspuha ide crni dim",
+   "Dimi crno pod opterećenjem",
+   "Je li crni dim loš?",
+   "Kad vučem teške tanjurače, sukljaju crni oblaci, više nego prije"
+  ],
+  "answer": "Crni dim znači previše goriva za količinu zraka. Prebacite niže ili smanjite teret, zatim provjerite filtar zraka. Ako i dalje dimi, dajte provjeriti kvalitetu goriva i brizgaljke."
+ },
+ "white-smoke": {
+  "ask": [
+   "Iz auspuha ide bijeli dim",
+   "Puše bijelo kad upalim",
+   "Dim smrdi na sirovu naftu",
+   "Po hladnim jutrima ide bijeli dim, je li to problem i kad se brinuti?"
+  ],
+  "answer": "Malo pri hladnom startu što nestane kad se zagrije obično nije ništa. Bijeli dim koji ostaje može biti neizgoreno gorivo od loše brizgaljke ili lošeg goriva, ili rashladna tekućina u motoru. Ako razina tekućine pada, stanite i dajte provjeriti."
+ },
+ "blue-smoke": {
+  "ask": [
+   "Iz auspuha ide plavi dim",
+   "Motor troši ulje",
+   "Stalno dolijevam ulje i dimi plavo",
+   "Od zamjene ulja dimi plavo, jesam li ulio previše?"
+  ],
+  "answer": "Plavi dim je sagorijevanje ulja. Provjerite razinu: može biti previše ulja ili kriva vrsta. Ako je razina dobra, a dimi i dalje, možda su istrošeni klipni prstenovi ili brtve ventila, pa dajte pogledati."
+ },
+ "oil-pressure-lamp": {
+  "ask": [
+   "Upalila se lampica tlaka ulja",
+   "Crvena kantica svijetli tijekom rada",
+   "Upozorenje za ulje, mogu li doma voziti?",
+   "Usred njive crvena lampica ulja zatreperila i ostala, što sad?"
+  ],
+  "answer": "Odmah ugasite motor. Pričekajte, zatim na ravnom provjerite razinu ulja i potražite curenja. Dolijte ako je malo. Ako lampica i dalje svijetli iako je razina dobra, ne palite ga: odvucite ga ili zovite mehaničara, inače motor može otići."
+ },
+ "warning-lamps": {
+  "ask": [
+   "Što znače lampice upozorenja?",
+   "Upalila se lampica na ploči",
+   "Moram li stati zbog ove lampice?",
+   "Zasvijetlio čudan narančasti simbol, a traktor radi normalno, mogu li dalje?"
+  ],
+  "answer": "Crvena znači odmah stati i naći uzrok, najčešće tlak ulja, temperatura ili kočnice. Žuta ili narančasta znači pripazite i provjerite uskoro. Lampicu koja ostane nakon paljenja treba provjeriti. Simbol potražite u uputama, marke se razlikuju."
+ },
+ "charge-lamp": {
+  "ask": [
+   "Lampica akumulatora stalno svijetli",
+   "Alternator ne puni",
+   "Akumulator se prazni u vožnji",
+   "Lampica punjenja gori dok radim, je li sigurno nastaviti?"
+  ],
+  "answer": "Alternator ne puni. Brzo stanite i provjerite remen ventilatora: puknut ili labav remen može i pregrijati motor, zato pratite temperaturu. Provjerite kabele. Ako je remen dobar, dajte popraviti punjenje prije nego što se akumulator isprazni."
+ },
+ "power-loss": {
+  "ask": [
+   "Traktor je izgubio snagu",
+   "Ne vuče kao prije",
+   "Motor se guši pod teretom",
+   "Nekoliko dana je trom i pada na svakoj uzbrdici, odakle krenuti?"
+  ],
+  "answer": "Počnite od zraka i goriva: provjerite filtar zraka i njegov indikator, zatim prljavo gorivo ili malo goriva i filtar goriva. Ako je motor jednostavno preopterećen, prebacite niže ili smanjite teret."
+ },
+ "air-filter": {
+  "ask": [
+   "Koliko često čistiti filtar zraka?",
+   "Indikator filtra zraka pokazuje crveno",
+   "Ispuhati uložak filtra",
+   "Trebam li svaku večer lupnuti filtar o kotač da ispadne prašina?"
+  ],
+  "answer": "Servisirajte ga kad kaže indikator ili uputa, ne iz navike: svako čišćenje ga može oštetiti. Nikad ne lupajte njime. Ako ga ispuhujete, niskim tlakom, najviše oko 2 bar, iznutra, pa prema svjetlu potražite rupe. Zamijenite ako je oštećen ili nakon par čišćenja."
+ },
+ "adblue": {
+  "ask": [
+   "Što trebam znati o AdBlueu?",
+   "Smrznuo se AdBlue",
+   "Kako čuvati AdBlue čistim?",
+   "Može li kanta AdBluea cijelo ljeto stajati na suncu kraj štaglja?"
+  ],
+  "answer": "Držite ga zatvorenog, čistog i podalje od sunca, najbolje ispod 25 stupnjeva. Lijevak i kantu koristite samo za to, prljavština kvari ispušni sustav. Smrzava se na oko minus 11 i nakon odmrzavanja može se opet koristiti. Prolito isperite vodom."
+ },
+ "adblue-in-diesel": {
+  "ask": [
+   "Ulio sam AdBlue u spremnik nafte",
+   "Kriva tekućina u spremniku goriva",
+   "Nafta u spremniku za AdBlue",
+   "Greškom je malo plave tekućine otišlo u gorivo, mogu li to samo potrošiti?"
+  ],
+  "answer": "Ne palite motor ili ga odmah ugasite ako radi. AdBlue je većinom voda i kvari pumpu i brizgaljke. Dajte isprazniti spremnik i provjeriti sustav. Isto ako je nafta otišla u spremnik za AdBlue."
+ },
+ "dpf-regeneration": {
+  "ask": [
+   "Što je regeneracija i smijem li je prekinuti?",
+   "Treperi lampica filtra čestica",
+   "Ispuh se jako grije",
+   "Traži čišćenje filtra čestica, a ja sam na suhom strnjištu, što da radim?"
+  ],
+  "answer": "Ispušni filtar spaljuje svoju čađu i jako se grije. Pustite da završi kad je sigurno i nemojte je stalno odgađati. Ako traži čišćenje u mjestu, prvo izađite na otvoreno, dalje od slame, suhog usjeva i zgrada, i pokrenite ga kako piše u uputama."
+ },
+ "greasing": {
+  "ask": [
+   "Koliko često podmazivati?",
+   "Koje mazalice mazati?",
+   "Klinovi škripe",
+   "Traktor mažem kad se sjetim, kako izgleda razumna rutina?"
+  ],
+  "answer": "Slijedite kartu podmazivanja u uputama: zglobovi prednje osovine i rukavci, podizne poluge, trozglob i zglobovi kardana uobičajene su točke, često svakih 50 sati. Češće po mokrom i blatu te nakon pranja. Na svaku je dosta malo."
+ },
+ "daily-check": {
+  "ask": [
+   "Što provjeriti svako jutro?",
+   "Prije nego što krenem traktorom",
+   "Obilazak oko traktora",
+   "Hoću brzu rutinu da me ništa ne iznenadi na polju"
+  ],
+  "answer": "Obiđite ga: lokve ispod, motorno ulje, rashladna tekućina, hidraulično ulje i gorivo, gume i matice kotača, remen ventilatora, zaštite i štitnik kardana, svjetla, pojas i aparat za gašenje. Zatim provjerite kočnice i volan i pratite gašenje lampica."
+ },
+ "winter-storage": {
+  "ask": [
+   "Kako spremiti traktor za zimu?",
+   "Stajat će mjesecima",
+   "Što napraviti kod dugog stajanja?",
+   "Traktor se neće micati do proljeća, što mu sad napraviti?"
+  ],
+  "answer": "Operite ga, napunite spremnik, provjerite jakost antifriza i zamijenite staro motorno ulje. Podmažite, i premažite gole klipnjače cilindara. Gume napumpajte malo jače. Akumulator napunite i održavajte ili ga izvadite. Kvačilo ostavite otkvačeno ako to savjetuju upute."
+ },
+ "battery-charging": {
+  "ask": [
+   "Kako napuniti akumulator traktora?",
+   "Akumulator prazan nakon stajanja",
+   "Smijem li ga puniti preko noći u zatvorenoj šupi?",
+   "Dolijevanje vode u akumulator"
+  ],
+  "answer": "Punite na zračnom mjestu, dalje od iskri i plamena: ispušta plin koji može eksplodirati. Stezaljke stavljajte i skidajte samo s ugašenim punjačem. Nikad ne punite smrznut akumulator. Ako se ćelije otvaraju, kiselina mora pokrivati ploče; dolijte destiliranu vodu."
+ },
+ "jump-start": {
+  "ask": [
+   "Kako upaliti traktor na kablove?",
+   "Kojim redom se spajaju kablovi?",
+   "Akumulator crko u dvorištu, susjed došao s pickupom pomoći",
+   "Koji kabel ide prvi?"
+  ],
+  "answer": "Samo isti napon, vozila se ne dodiruju, u leru, kočnice povučene. Crveni na plus praznog, pa na plus pomoćnog; crni na minus pomoćnog, zatim na goli metal praznog traktora dalje od njegovog akumulatora. Skidajte obrnutim redom. Nikad ne spajajte na smrznut akumulator; palite sa sjedala."
+ },
+ "air-conditioning": {
+  "ask": [
+   "Klima ne hladi",
+   "Kabina je kao pećnica",
+   "Kondenzator začepljen",
+   "Od žetve klima puše, ali jedva hladnije nego vani"
+  ],
+  "answer": "Očistite sito kondenzatora naprijed i filtre svježeg zraka i recirkulacije u kabini; začepljeni su obično uzrok. Provjerite remen kompresora. Ako je i dalje toplo, neka stručnjak provjeri rashladno sredstvo."
+ },
+ "cab-filter": {
+  "ask": [
+   "Koji filtar kabine za prskanje?",
+   "Osjećam sredstvo u kabini",
+   "Karbonski filtar kabine",
+   "Je li obični filtar za pelud dovoljan kad nanosim zaštitna sredstva?"
+  ],
+  "answer": "Filtar za prašinu ne zaustavlja pare. Za prskanje koristite filtar s aktivnim ugljenom ako to traže vaša kabina i etiketa sredstva i mijenjajte ga kako kaže proizvođač, često svake sezone. Ne čekajte miris. Spremajte ga u vrećici."
+ },
+ "steering-play": {
+  "ask": [
+   "Koliko je zračnosti u volanu previše?",
+   "Volan je labav",
+   "Autopilot vrluda, a volan je razlabavljen",
+   "Volan mogu dosta zakrenuti prije nego se kotači maknu, je li to bitno za automatsko upravljanje?"
+  ],
+  "answer": "Bitno je: zračnost može učiniti da automatsko upravljanje luta ili traži. Lagano vrtite volan amo-tamo i gledajte svaki zglob od volana do kotača: spone, krajeve, oslonac osovine, glavčine. Prije podešavanja upravljanja zamijenite ili pritegnite ono što se miče."
+ },
+ "kingpin-wear": {
+  "ask": [
+   "Kako provjeriti istrošenost prednje osovine?",
+   "Prednji kotač klima",
+   "Zračnost na rukavcu",
+   "Prednje gume se čudno troše i nešto lupa naprijed kad skrećem"
+  ],
+  "answer": "Sigurno parkirajte, ručna povučena, motor ugašen i poduprite osovinu da kotač bude u zraku. Polugom ga dižite i spuštajte i gurajte postrance, gledajući rukavce, ležaj i krajeve spona. Svaka jasna zračnost traži popravak; novo podmazivanje je samo skriva."
+ },
+ "wheel-nuts": {
+  "ask": [
+   "Kada ponovno pritegnuti matice kotača?",
+   "Labava je matica kotača",
+   "Moment pritezanja matica",
+   "Jučer sam mijenjao trag kotača, je li dosta jednom pritegnuti?"
+  ],
+  "answer": "Nakon svakog rada na kotaču ponovno pritegnite nakon prvih sati rada i opet dok matice ne ostanu čvrste, a na novom traktoru provjeravajte često. Koristite momentni ključ i vrijednost iz uputa, razlikuje se po modelu i osovini. Nikad ne vozite s labavim kotačem."
+ },
+ "towing": {
+  "ask": [
+   "Gdje zakačiti sajlu na traktoru?",
+   "Zaglavio mi traktor, izvuci ga",
+   "Lanac na gornju polugu?",
+   "Hoću izvući tešku prikolicu iz jarka, gdje sigurno zakačiti lanac?"
+  ],
+  "answer": "Vucite samo s poteznice ili vučne točke proizvođača. Nikad s gornje poluge, stražnje osovine ili bilo čega iznad poteznice: traktor se u trenu može prevrnuti unatrag. Vucite nježno, bez trzaja, i ljude držite daleko od lanca."
+ },
+ "trailer-coupling": {
+  "ask": [
+   "Kako sigurno spojiti i otkačiti prikolicu?",
+   "Kačenje prikolice",
+   "Stojim li između njih?",
+   "Sam idem natraške prema prikolici, koji je siguran redoslijed?"
+  ],
+  "answer": "Prije ulaska između povucite ručnu, ugasite motor i izvadite ključ. Nakon spajanja provjerite je li svornjak ili zasun zabravljen i lagano povucite za probu. Prije odvajanja zakočite prikolicu i podmetnite klinove da se ne otkotrlja."
+ },
+ "air-brakes": {
+  "ask": [
+   "Kako spojiti zračne kočnice prikolice?",
+   "Crveni i žuti vod zraka",
+   "Kočnice prikolice ne otpuštaju",
+   "Velika prikolica ima dva crijeva za zrak, koje kamo i što provjeriti?"
+  ],
+  "answer": "Prvo povucite obje parkirne kočnice. Očistite spojke, spojite žutu, signal kočenja, a zatim crvenu, napajanje. Ako se prikolica pomakne, odmah skinite crvenu. Pustite da se tlak napuni i isprobajte kočnice prije ceste. Odvajajte samo s povučenom parkirnom kočnicom prikolice."
+ },
+ "air-tank-drain": {
+  "ask": [
+   "Treba li ispuštati spremnik zraka prikolice?",
+   "Iz spremnika zraka ide voda",
+   "Kočnice se zimi smrzavaju",
+   "Zračne kočnice se čudno ponašaju po mrazu, može li u njima biti voda?"
+  ],
+  "answer": "Da. Komprimirani zrak ostavlja vodu i ulje u spremnicima, što može pokvariti ili smrznuti kočnice. Redovito otvarajte ispust ispod svakog spremnika, po vlazi ili mrazu svaki dan, dok ne izađe samo zrak, pa zatvorite."
+ },
+ "slope-tractor": {
+  "ask": [
+   "Kako sigurno raditi na kosini?",
+   "Parcela je jako strma",
+   "Hoću li se prevrnuti?",
+   "Moram obraditi brijeg iza kuće, kako da vozim?"
+  ],
+  "answer": "Vežite pojas i vozite samo traktor sa sigurnosnom kabinom. Klonite se mokrih i smrznutih kosina te rubova jaraka. Okrećite prema gore, a nizbrdo idite ravno u niskom stupnju prijenosa koji ste odabrali na vrhu, nikad u leru. Ako sumnjate, ostavite to zemljište."
+ },
+ "power-line-contact": {
+  "ask": [
+   "Stroj mi je dotaknuo dalekovod",
+   "Grana prskalice zapela je u žicama",
+   "Iskri iz žica iznad mene, pomoć",
+   "Sklopljena prskalica zakačila je struju, a ja još sjedim u traktoru"
+  ],
+  "answer": "Ostanite u kabini i nikome ne dajte blizu. Ako možete, odvezite stroj dalje od žica. Nazovite elektrodistribuciju i hitni broj. Samo ako gori: skočite daleko sa skupljenim nogama, nikad ne dirajte stroj i tlo u isto vrijeme, i dalje idite malim skokovima, skupljenih nogu. Vratite se tek kad vam kažu da je vod bez struje."
+ },
+ "power-line-avoid": {
+  "ask": [
+   "Kako se čuvati nadzemnih vodova?",
+   "Preko moje parcele ide dalekovod",
+   "Rasklapanje grana ispod žica",
+   "Uzeo sam u najam parcelu sa stupovima, na što da mislim prije prskanja?"
+  ],
+  "answer": "Pronađite vodove prije nego što počnete i isplanirajte put i ulaze tako da ih izbjegnete. Grane rasklapajte i sklapajte, prikolicu kipajte i teret dižite daleko od njih. Za svaki vod smatrajte da je pod naponom. Razmak ne procjenjujte od oka: pitajte vlasnika dalekovoda koliko blizu smijete."
+ },
+ "electric-shock": {
+  "ask": [
+   "Nekoga je udarila struja",
+   "Još drži žicu pod naponom",
+   "Prva pomoć kod strujnog udara",
+   "Radnik se zalijepio za oštećeni produžni kabel i ne može ga pustiti, što da radim?"
+  ],
+  "answer": "Nazovite hitni broj. Od visokonaponskog voda ostanite daleko. Kod utičnice ili kabela: osobu ne dirajte dok ima struje, prvo isključite struju. Ako ne možete, stanite na nešto suho i odgurnite kabel suhom drvenom metlom. Ako osoba ne diše, počnite masažu srca. I kad se čini da je sve u redu: idite liječniku."
+ },
+ "pto-entanglement": {
+  "ask": [
+   "Netko je zapeo u kardan",
+   "Odjeća se namotala na vratilo",
+   "Nesreća na kardanu, pomoć",
+   "Tata se zapetljao u pogon rasipača, a traktor još radi"
+  ],
+  "answer": "Ugasite motor, izvadite ključ i nazovite hitni broj. Nikad ne vrtite vratilo natrag motorom, a oslobađanje prepustite spasiocima. Jako krvarenje snažno pritisnite. Ozlijeđenog držite na toplom i neka miruje. Ako nema disanja, počnite masažu srca."
+ },
+ "pto-safety": {
+  "ask": [
+   "Kako se sigurno ponašati oko kardana?",
+   "Puknula je zaštita na kardanu",
+   "Smijem li prekoračiti vratilo koje se vrti?",
+   "Često se naginjem preko kardana dok radi da pogledam stroj, je li to opasno?"
+  ],
+  "answer": "Vratilo namota odjeću oko sebe za manje od sekunde. Isključite kardan i ugasite motor prije nego što priđete, čistite ili namještate. Nikad ne prekoračujte vratilo koje se vrti. Zaštite nikad ne skidajte, a slomljene zamijenite. Nosite pripijenu odjeću i zavežite dugu kosu."
+ },
+ "unblock-machine": {
+  "ask": [
+   "Balirka ili kosilica se začepila, kako očistiti?",
+   "Nešto se zaglavilo u adapteru",
+   "Smijem li povući dok stroj radi?",
+   "Usjev mi je zapeo na ulazu i trebala bi mi samo sekunda da ga iščupam"
+  ],
+  "answer": "Nikad ne povlačite dok se stroj može pokrenuti. Isključite pogon, ugasite motor, izvadite ključ i pričekajte da svi dijelovi stanu. Podignute dijelove poduprite. Tek onda očistite, po mogućnosti alatom."
+ },
+ "under-raised-implement": {
+  "ask": [
+   "Smijem li raditi ispod podignutog priključka?",
+   "Mijenjam lemeše ispod pluga",
+   "Drži li ga hidraulika dovoljno?",
+   "Moram nešto podmazati odozdo, a priključak visi samo na polugama"
+  ],
+  "answer": "Ne dok ga drži samo hidraulika: može polako popustiti ili naglo pasti. Stavite ga na čvrste nogare ili klade, zatim ugasite motor i izvadite ključ prije nego što se zavučete ispod."
+ },
+ "tractor-tipping": {
+  "ask": [
+   "Što ako se traktor počne prevrtati?",
+   "Traktor se naginje, ode na bok",
+   "Trebam li iskočiti?",
+   "Na padini sam i osjećam da se gornji kotači dižu, što da sad radim?"
+  ],
+  "answer": "Ostanite u kabini, čvrsto držite volan i ne pokušavajte iskočiti. Pojas vas zadržava unutar okvira koji vas štiti, zato ga vežite prije nego što se išta dogodi. Bez kabine ili zaštitnog luka ništa vas ne štiti: klonite se kosina. Nikad ne vozite nepričvršćen alat u kabini: leti okolo."
+ },
+ "overturn-casualty": {
+  "ask": [
+   "Traktor se prevrnuo na čovjeka",
+   "Ostao je prignječen ispod traktora",
+   "Traktor je naopačke u jarku",
+   "Našao sam susjeda pod prevrnutim traktorom, motor još radi, što prvo?"
+  ],
+  "answer": "Nazovite hitni broj. Traktoru priđite s gornje strane padine, nikad sa strane na koju bi se mogao otkotrljati, i pazite na požar od prolivenog goriva. Ugasite motor ako je to sigurno i podložite kotače da se ništa dalje ne kotrlja. Ne podižite traktor, to prepustite spasiocima. Pritisnite ranu koja krvari i pratite disanje."
+ },
+ "machine-fire": {
+  "ask": [
+   "Gori mi traktor ili kombajn",
+   "Dim i plamen iz motora",
+   "Zapalila se balirka",
+   "Osjećam paljevinu i vidim plamen kod auspuha na kombajnu, što sad?"
+  ],
+  "answer": "Stanite, ugasite motor, izađite i nazovite hitni broj. Aparatom za gašenje gasite samo mali požar i tako da vam je izlaz iza leđa. Držite se podalje, na strani s koje puše vjetar, da dim i plamen idu od vas: gume i cijevi mogu eksplodirati."
+ },
+ "fire-prevention": {
+  "ask": [
+   "Kako spriječiti da mi se kombajn zapali?",
+   "Prašina i pljeva se skupljaju na motoru",
+   "Koliko aparata za gašenje trebam imati?",
+   "Ovaj tjedan je jako suho i vjetrovito, što napraviti prije početka da smanjim opasnost od požara?"
+  ],
+  "answer": "Svaki dan ispušite pljevu i prašinu, najviše oko auspuha i motora. Popravite curenja goriva i ulja i provjerite pregrijane ležajeve i oštećene žice. Na kombajnu nosite dva aparata za gašenje i neka blizu bude traktor s tanjuračom da preore protupožarni pojas."
+ },
+ "oil-injection": {
+  "ask": [
+   "Hidraulično ulje mi je uštrcano pod kožu",
+   "Mlaz iz sitne rupice na crijevu probio mi je prst",
+   "Mast iz mazalice ušla mi u ruku",
+   "Samo je mala točkica od crijeva i jedva boli, trebam li stvarno liječnika?"
+  ],
+  "answer": "Odmah u bolnicu, čak i ako izgleda sitno i ne boli: treba operacija, a čekanje vas može koštati ruke. Ne stišćite, ne stavljajte led, ništa ne jedite i ne pijte. Recite da je ulje uštrcano pod visokim tlakom i ponesite naziv ulja sa sobom."
+ },
+ "chemical-in-eye": {
+  "ask": [
+   "Kemikalija mi je prsnula u oko",
+   "Koncentrat za prskanje u očima",
+   "Jako me peče oko, pomoć",
+   "Dok sam punio, sredstvo je prsnulo gore i sad me peče jedno oko, što prvo?"
+  ],
+  "answer": "Odmah držite oko pod blagim mlazom vode, najmanje 20 minuta, otvorenih kapaka, tako da voda otječe dalje od drugog oka. Kontaktne leće izvadite ako ide lako. Neka netko za to vrijeme nazove hitni broj. Ponesite etiketu sa sobom."
+ },
+ "chemical-on-skin": {
+  "ask": [
+   "Prolio sam pesticid ili kiselinu po koži",
+   "Odjeća mi je natopljena kemikalijom",
+   "Kiselina na ruci",
+   "Kanistar je puknuo pri točenju i sve mi je ušlo u čizmu, što da radim?"
+  ],
+  "answer": "Nazovite hitni broj. Skinite zagađenu odjeću, u rukavicama, a suhi prah iščetkajte s kože. Zatim ispirite s puno tekuće vode otprilike sat vremena. Ništa drugo ne stavljajte. Sačuvajte etiketu za liječnika."
+ },
+ "slurry-gas": {
+  "ask": [
+   "Netko se srušio kod jame za gnojovku",
+   "Vrti mi se dok miješam gnojovku",
+   "Smrdi na pokvarena jaja",
+   "Kolega je pao u nesvijest kraj jame dok je radila miješalica, da uđem po njega?"
+  ],
+  "answer": "Ne ulazite: tko uđe pomoći, umre i sam. Ostanite na svježem zraku, nazovite hitni broj i recite da je plin iz gnojovke. Prije miješanja odaberite vjetrovit dan, izvedite ljude i životinje, sve otvorite i ne prilazite prvih 30 minuta. Na nos se ne možete osloniti."
+ },
+ "silo-gas": {
+  "ask": [
+   "Je li silosni plin opasan nakon punjenja?",
+   "Žućkasta izmaglica ili miris klora kod silosa",
+   "Kada smijem ući u silos?",
+   "Prije par dana napunili smo toranj silos kukuruzom i netko hoće unutra da poravna"
+  ],
+  "answer": "Da, može ubiti, a posljedice se mogu pokazati tek satima kasnije. Stvara se prva tri tjedna nakon punjenja: ne ulazite i prozračite silos prije nego što itko uđe. Ako ste ga udahnuli, odmah idite liječniku, čak i ako se osjećate dobro. Ako netko leži unutra, ne ulazite: nazovite hitni broj."
+ },
+ "grain-bin": {
+  "ask": [
+   "Smijem li ući u silos sa žitom?",
+   "Žito se zbilo i neće teći",
+   "Netko tone u žitu",
+   "Izlaz je začepljen pa sam mislio sići odozgo i progurati, je li to u redu?"
+  ],
+  "answer": "Ne: žito koje teče povuče vas dolje za nekoliko sekundi, a i tvrda kora se može provaliti. Isključite puž, zaključajte ga i čep uklonite izvana. Ako je žito nekoga zahvatilo: isključite puž, ne ulazite unutra, nazovite hitni broj i pustite ventilator za prozračivanje da radi bez grijanja."
+ },
+ "heatstroke": {
+  "ask": [
+   "Netko ima toplinski udar",
+   "Smeten je i jako vruć",
+   "Vrti mi se i muka mi je od vrućine",
+   "Pomoćnik mi se prestao znojiti, priča gluposti i gori, što da radim?"
+  ],
+  "answer": "Smetenost, vruća koža, grčevi ili nesvijest: nazovite hitni broj, sklonite osobu u hlad i odmah je hladite mokrim krpama i lepezanjem. Ako je u nesvijesti, a diše, okrenite je na bok. Ako je samo vrtoglavica i znojenje: u hlad, dati vode, hladiti kožu i nazvati hitni broj ako nakon 30 minuta nije bolje."
+ },
+ "sting-allergy": {
+  "ask": [
+   "Ubola me osa i otičem",
+   "Alergija na ubod pčele",
+   "Grlo mi se zatvara nakon uboda",
+   "Par minuta nakon uboda usne su mi natekle i teško dišem"
+  ],
+  "answer": "Teško disanje, oteklo grlo ili jezik, ili osjećaj da ćete se onesvijestiti: odmah upotrijebite adrenalinsku brizgalicu ako je ima i nazovite hitni broj. Lezite s podignutim nogama, ili sjednite ako teško dišete, i ne ustajte. Izvadite žalac iz kože. Ako nakon 5 minuta nije bolje, upotrijebite drugu brizgalicu."
+ },
+ "severe-bleeding": {
+  "ask": [
+   "Jako krvarim, što da radim?",
+   "Duboka rana koja ne staje",
+   "Krv šiklja",
+   "Porezao sam se na nož kosilice, jako lije, a sam sam"
+  ],
+  "answer": "Snažno pritisnite ranu čistom krpom i ne puštajte. Nazovite hitni broj, telefon na zvučnik. Ono što strši iz rane ostavite i pritisnite pokraj toga. Ako se krpa natopi, uzmite novu i pritisnite jače. Ako ruka ili noga i dalje jako krvari, pitajte na telefonu za podvezivanje."
+ },
+ "burns": {
+  "ask": [
+   "Kako zbrinuti opeklinu?",
+   "Opekao sam se na vrući auspuh",
+   "Vrela rashladna tekućina po ruci",
+   "Dotaknuo sam ispušnu granu i koža se mjehuri, da namažem nešto masno?"
+  ],
+  "answer": "Držite pod prohladnom tekućom vodom 20 minuta. Skinite prstenje i odjeću u blizini, ali ništa što se zalijepilo. Zatim labavo prekrijte prozirnom folijom za hranu. Bez kreme, bez maslaca, mjehure ne bušite. Ako je velika, duboka, na licu, od struje ili kemikalija, nazovite hitni broj."
+ },
+ "working-alone": {
+  "ask": [
+   "Radim sam, kako biti siguran?",
+   "Nitko ne zna gdje sam",
+   "Nema mobilnog signala na njivi",
+   "Sam prskam daleke parcele do kasno, što da dogovorim doma?"
+  ],
+  "answer": "Javite nekome kamo idete i kad se vraćate, dogovorite vrijeme javljanja i što učiniti ako se ne javite. Osigurajte da možete pozvati pomoć ako se ozlijedite. Opasne poslove, kao oko cisterne ili gnojovke, ostavite za kad je netko s vama."
+ },
+ "children": {
+  "ask": [
+   "Smije li se dijete voziti sa mnom u traktoru?",
+   "Djeca se igraju u dvorištu",
+   "Putnik u kabini",
+   "Sinčić hoće sjediti kraj mene dok vozim, je li to u redu?"
+  ],
+  "answer": "Mala djeca ne spadaju na traktor: mogu ispasti, odvući vam pažnju ili dirnuti ručicu. U mnogim zemljama to je zakonom zabranjeno. Dajte im ograđeno mjesto za igru, daleko od posla. Kad odlazite od stroja, sve spustite, povucite ručnu i izvadite ključ."
+ },
+ "thunderstorm": {
+  "ask": [
+   "Grmljavina, a ja sam na njivi",
+   "Dolazi oluja",
+   "Štiti li me kabina traktora od groma?",
+   "Čujem grmljavinu, a vani sam sa starim traktorom bez kabine"
+  ],
+  "answer": "Stanite i sklonite se u zgradu ili zatvorenu metalnu kabinu, zatvorite prozore i ne dirajte metal. Otvoreni traktor vas ne štiti: odmaknite se od njega. Držite se dalje od stabala, stupova i žičanih ograda. Nastavite tek 30 minuta nakon posljednje grmljavine."
+ },
+ "road-wide-implement": {
+  "ask": [
+   "Što provjeriti prije vožnje po cesti?",
+   "Široki priključak na cesti",
+   "Trebam li spojiti pedale kočnica?",
+   "Moram sa širokim kultivatorom kroz selo u sumrak, kako to sigurno?"
+  ],
+  "answer": "Priključak sklopite i zabravite, spojite pedale kočnica, isključite blokadu diferencijala, klinove priključka umetnite i osigurajte. Svjetla, rotacijsko svjetlo i znak za sporo vozilo neka budu čisti i vidljivi. Ostavite dovoljno težine naprijed da možete upravljati. Usporite u zavojima. Pravila o širini, pratnji i rasvjeti ovise o vašoj zemlji."
+ },
+ "tiredness": {
+  "ask": [
+   "Jako sam umoran, a posao mora biti gotov",
+   "Zaspat ću za volanom",
+   "Stalno klimam glavom",
+   "Noću uz automatsko upravljanje postajem pospan, što pomaže?"
+  ],
+  "answer": "Stanite kad vam pažnja popusti: umor usporava reakcije. Pomaže drijemež od oko 20 minuta, a zatim se dobro razbudite prije opasnog posla. Posebno pazite pri kraju dana i između 2 i 6 ujutro i podijelite posao."
+ },
+ "cpr": {
+  "ask": [
+   "Netko ne diše",
+   "Kako se radi masaža srca?",
+   "Oživljavanje, brzo",
+   "Otac leži, ne odgovara i ne vidim da diše"
+  ],
+  "answer": "Nazovite hitni broj, telefon na zvučnik. Položite osobu na leđa, stavite obje ruke na sredinu prsnog koša i pritišćite 5 do 6 cm duboko, dvaput u sekundi, bez prekida. Pošaljite nekoga po defibrilator: uređaj vam sam govori što da radite. Nastavite dok ne stigne pomoć."
+ },
+ "unconscious": {
+  "ask": [
+   "Netko je u nesvijesti, ali diše",
+   "Bočni položaj",
+   "Onesvijestila se i ne budi se",
+   "Pao je s prikolice i ne odgovara, ali prsa mu se dižu i spuštaju"
+  ],
+  "answer": "Nazovite hitni broj. Okrenite osobu na bok i zabacite joj glavu, da dišni put ostane otvoren; nakon pada glavu i leđa držite u istoj liniji. Stalno pratite disanje: ako stane, okrenite je na leđa i počnite masažu srca. Ne dajte ništa piti."
+ },
+ "heart-attack": {
+  "ask": [
+   "Je li to srčani udar?",
+   "Boli me u prsima",
+   "Pritisak u prsima i boli me ruka",
+   "Susjed se drži za prsa i posivio je"
+  ],
+  "answer": "Stiskajuća bol u prsima, često se širi u ruku, vrat ili čeljust, znojenje, teško disanje: odmah nazovite hitni broj. Zaustavite traktor, sjednite, naslonite se i ne radite ništa više. Ne sjedajte za volan. Ako netko izgubi svijest i ne diše, počnite masažu srca."
+ },
+ "stroke": {
+  "ask": [
+   "Je li to moždani udar?",
+   "Usta mu vise na jednu stranu",
+   "Odjednom priča nerazumljivo",
+   "Ocu je oslabila ruka i jedva ga razumijem"
+  ],
+  "answer": "Neka se osoba nasmije, podigne obje ruke i kaže jednu rečenicu. Ako usta vise na jednu stranu, jedna ruka pada ili su riječi nerazgovijetne, odmah nazovite hitni broj, čak i ako prođe. Zapamtite kad je počelo. Ne dajte ništa jesti ni piti."
+ },
+ "choking": {
+  "ask": [
+   "Netko se guši",
+   "Zapelo mu nešto u grlu",
+   "Zagrcnula se i ne dobiva zrak",
+   "Kako to izvaditi iz dušnika?"
+  ],
+  "answer": "Ako može kašljati, neka kašlje. Ako ne, nagnite osobu naprijed i snažno je udarite pet puta između lopatica, zatim je straga obuhvatite rukama, šaku stavite iznad pupka i pet puta snažno povucite prema unutra i gore. Izmjenjujte udarce i povlačenja i nazovite hitni broj. Bebi nikad ne stišćite trbuh, nego joj pet puta pritisnite sredinu prsnog koša. Ako izgubi svijest, počnite masažu srca."
+ },
+ "choking-baby": {
+  "ask": [
+   "Beba mi se guši",
+   "Guši se dojenče",
+   "Beba je nešto progutala, poplavjela je i ne ispušta ni glasa",
+   "Što da radim ako se guši beba mlađa od godinu dana?"
+  ],
+  "answer": "Položite bebu licem dolje na svoje bedro, uzduž, glavu joj držite niže od tijela i korijenom dlana je pet puta odlučno udarite između lopatica. Zatim je okrenite licem gore i s dva prsta joj pet puta naglo pritisnite sredinu prsnog koša. Nastavite naizmjence i nazovite hitni broj. Nikad joj ne pritišćite trbuh. Ako izgubi svijest, recite to na telefon: reći će vam što da radite."
+ },
+ "broken-bone": {
+  "ask": [
+   "Mislim da je kost slomljena",
+   "Slomio je nogu",
+   "Pala je i ne može stati na nogu",
+   "Krava me udarila i ruka mi stoji krivo"
+  ],
+  "answer": "Držite mirno kako leži i poduprite jaknom ili jastukom iznad i ispod prijeloma. Nikad ne ispravljajte. Ranu koja krvari pritisnite čistom krpom. Ako se ne može micati, ako se vidi kost ili su šaka ili stopalo utrnuli, nazovite hitni broj. Inače idite u bolnicu i ništa ne jedite ni pijte."
+ },
+ "hypothermia": {
+  "ask": [
+   "Netko je jako promrznuo",
+   "Pao je u ledenu vodu",
+   "Kako nekoga ugrijati?",
+   "Našli smo ga u snijegu, dosta je pospan"
+  ],
+  "answer": "Unesite osobu na toplo ili je sklonite od vjetra, skinite mokru odjeću i umotajte je, i glavu. Ako je potpuno budna, dajte topli napitak bez alkohola i nešto slatko. Bez vruće kupke, bez trljanja. Ako je smetena ili pospana, nazovite hitni broj."
+ },
+ "soil-dry-enough": {
+  "ask": [
+   "Je li tlo dovoljno suho za izlazak?",
+   "Mogu li već na njivu, cijeli tjedan je padala kiša?",
+   "Premokro za rad?",
+   "Hoću orati, a zemlja se još sjaji, kako znati da je spremna?"
+  ],
+  "answer": "Iskopajte do radne dubine i stisnite šaku zemlje. Ako je možete zavaljati u tanak crvić debljine oko 3 mm a da se ne mrvi, ne ulazite: zamazali biste i zbili tlo. Ako se mrvi, spremno je. Provjerite i ispod površine, suh vrh može skrivati mokro tlo."
+ },
+ "compaction-signs": {
+  "ask": [
+   "Kako prepoznati zbijeno tlo?",
+   "Voda stoji u tragovima kotača",
+   "Korijen ide postrance, što je dolje?",
+   "Neke su pruge usjeva svake godine slabe, a zemlja je ondje kao cigla"
+  ],
+  "answer": "Tražite vodu u tragovima i na uvratinama, grude koje ostaju tvrde i slabe ili neujednačene biljke. Iskopajte rupu: zbijen sloj i korijen koji skreće postrance to pokazuju. Šipka gurnuta u vlažno tlo također naiđe na tvrdi sloj."
+ },
+ "compaction-prevent": {
+  "ask": [
+   "Kako izbjeći zbijanje tla?",
+   "Strojevi mi uništavaju zemlju",
+   "Da mi se tlo ne pretvori u beton",
+   "Cijelu sezonu vozimo teške strojeve po polju, kako što manje štetiti strukturi?"
+  ],
+  "answer": "Prije svega se klonite mokrog tla. Držite se istih tragova, jer prvi prolaz napravi najviše štete. Gume vozite na najnižem tlaku koji proizvođač dopušta, a prikolice za žito i kamione držite na rubu parcele."
+ },
+ "axle-load": {
+  "ask": [
+   "Zbija li teška osovina podoranični sloj?",
+   "Je li puna prikolica preteška za polje?",
+   "Koliko smije biti teška jedna osovina?",
+   "Stavio sam široke meke gume na cisternu, pa težina dolje više nije bitna, zar ne?"
+  ],
+  "answer": "Nizak tlak u gumama štiti uglavnom gornji sloj. Duboko se broji težina na svakoj osovini. Na vlažnom tlu nastojte ostati ispod otprilike 6 tona po osovini; oko 10 tona gotovo uvijek zbije podoranični sloj, a ta šteta ostaje godinama."
+ },
+ "plough-pan": {
+  "ask": [
+   "Što s tabanom pluga?",
+   "Tvrdi sloj odmah ispod dubine oranja",
+   "Trebam li podrivati?",
+   "Na tridesetak centimetara je kora kao pod od oranja uvijek iste dubine, što sad?"
+  ],
+  "answer": "Prvo iskopajte i nađite koliko je duboko tvrdi sloj. Rahlite samo kad je tlo suho i samo tik ispod tabana. Rahlo se tlo lako opet zbije, zato promijenite uzrok: rad po mokrom, ista dubina svake godine, težak promet."
+ },
+ "spade-test": {
+  "ask": [
+   "Kako napraviti test ašovom?",
+   "Hoću pogledati strukturu tla",
+   "Kako bez laboratorija znati je li mi tlo zdravo?",
+   "Iskopaj i provjeri zemlju"
+  ],
+  "answer": "Kad je tlo vlažno, iskopajte grumen dubine ašova i rastvorite ga rukom. Male okrugle mrvice, pore i puno korijenja su dobri. Velike oštre zbijene grude koje se teško lome su loše. Usporedite dobro mjesto, kao rub parcele, sa slabim."
+ },
+ "soil-texture-feel": {
+  "ask": [
+   "Kako rukom odrediti vrstu tla?",
+   "Je li ovo glina ili ilovača?",
+   "Nemam nalaz, a hoću otprilike znati koliko je teška moja zemlja",
+   "Proba prstima"
+  ],
+  "answer": "Navlažite malo zemlje, umijesite je glatko i istisnite traku između palca i prsta. Pijesak ne daje traku, ilovača kratku od oko 2,5 cm, glina dugu od 5 cm i više. Točan broj daje laboratorij."
+ },
+ "sand-or-clay": {
+  "ask": [
+   "Što moja vrsta tla znači za rad?",
+   "Razlika između pjeskovitog i glinastog tla",
+   "Zašto susjed sije prije mene?",
+   "Imam lagan pjeskovit brežuljak i teško dno, po čemu se razlikuju?"
+  ],
+  "answer": "Pijesak se brzo cijedi, rano se zagrije, a brzo presuši i siromašan je hranjivima. Glina drži vodu i hranjiva, ali se sporo grije, mokra se maže, a suha je tvrda. Prah je plodan, ali se lako zbije i stvara pokoricu. Ilovača je najlakša."
+ },
+ "crust": {
+  "ask": [
+   "Nakon jake kiše stvorila se pokorica",
+   "Klice ne mogu probiti",
+   "Razbiti pokoricu prije nicanja",
+   "Pljusnulo je nakon sjetve i površina se zatvorila, trebam li nešto?"
+  ],
+  "answer": "Iskopajte nekoliko klica i pogledajte jesu li zapele ispod tvrde kore. Lagan prolaz rotacijskom motikom ili sličnim lakim alatom može razbiti pokoricu. Napravite to rano i nježno i provjeravajte iza sebe da ne čupate ni režete biljke."
+ },
+ "ph-target": {
+  "ask": [
+   "Koji pH tla trebam ciljati?",
+   "Je li mi tlo prekiselo?",
+   "Laboratorij kaže 5,4, je li to problem za usjeve?",
+   "Idealni pH za pšenicu i travu"
+  ],
+  "answer": "Za većinu ratarskih kultura na mineralnom tlu ciljajte oko 6,5, za travu oko 6 do 6,3. Šećerna repa, ječam i djetelina vole do 7. Tresetna tla dobro rade niže, oko 5,3 do 6. Kalcizirajte ako analiza pokaže da ste ispod."
+ },
+ "liming": {
+  "ask": [
+   "Kako primijeniti vapno?",
+   "Koliko vapna odjednom?",
+   "Dobio sam analizu i treba puno vapna, mogu li sve odjednom?",
+   "Njiva treba kalcizaciju, ima savjeta?"
+  ],
+  "answer": "Ravnajte se po svježoj analizi tla. Vapno unesite u obrađeno tlo. Gdje ne obrađujete, kao na travnjaku, ne stavljajte više od oko 7,5 t/ha odjednom, a ostatak kasnije. Ureu i gnojovku držite odvojeno od svježeg vapna, inače gubite dušik."
+ },
+ "soil-sampling": {
+  "ask": [
+   "Kako uzeti uzorak tla?",
+   "Uzorkuj mi parcelu za laboratorij",
+   "Koliko uboda i koliko duboko?",
+   "Hoću pravu analizu tla cijele parcele, kako pravilno skupiti uzorak?"
+  ],
+  "answer": "Hodajte cik-cak, uzmite 15 do 20 uboda do radne dubine i pomiješajte u jedan uzorak. Različite dijelove uzorkujte odvojeno, a čudna mjesta preskočite. Kod no-tilla ili trave uzmite i plitki za pH. Ponavljajte svakih 2 do 5 godina, češće na pijesku ili kod intenzivne proizvodnje."
+ },
+ "humus": {
+  "ask": [
+   "Kako povećati humus?",
+   "Tlo mi je umorno i blijedo",
+   "Organska tvar",
+   "Zemlja se sliježe i brže suši nego prije, što joj vraća život?"
+  ],
+  "answer": "Vraćajte više nego što uzimate: ostavljajte ostatke, dajte stajnjak, sijte pokrovne usjeve i travu ili djetelinu u plodoredu i manje obrađujte. Humus drži vodu i mrvice zajedno. Računajte na godine, ne na jednu sezonu."
+ },
+ "lack-nitrogen": {
+  "ask": [
+   "Kako izgleda nedostatak dušika?",
+   "Usjev je blijed i žuti odozdo",
+   "Donji listovi žute",
+   "Cijela je njiva svijetlozelena, a stari listovi odumiru, što može biti?"
+  ],
+  "answer": "Biljke su blijede i male, a stariji, donji listovi prvi požute. Mokro, hladno ili zbijeno tlo može izgledati isto, zato iskopajte i provjerite korijen te potvrdite analizom lista ili tla."
+ },
+ "lack-phosphorus": {
+  "ask": [
+   "Kako izgleda nedostatak fosfora?",
+   "Ljubičasti listovi na kukuruzu",
+   "Fali li fosfata?",
+   "Mlad usjev je zakržljao, stari listovi tamnozeleni s ljubičastim tonom, ima li ideja?"
+  ],
+  "answer": "Biljke ostaju zakržljale, a stariji listovi postaju tamnozeleni s crvenkastim ili ljubičastim vrhovima i rubovima, kasnije odumiru. Potvrdite analizom tla ili lista prije nego što trošite novac, jer i drugi stres može obojiti listove."
+ },
+ "lack-potassium": {
+  "ask": [
+   "Kako izgleda nedostatak kalija?",
+   "Rubovi listova kao spaljeni",
+   "Je li gladan kalija?",
+   "Donji listovi žute uokolo pa se suše, čega mu fali?"
+  ],
+  "answer": "Obično rubovi starijih listova požute, zatim posmeđe i osuše se, a sredina ostaje zelena. Suša, sol ili oštećenje od prskanja mogu izgledati slično, zato potvrdite analizom tla ili lista."
+ },
+ "lack-sulphur": {
+  "ask": [
+   "Kako izgleda nedostatak sumpora?",
+   "Novi listovi žuti, stari zeleni",
+   "Fali li mojoj repici sumpora?",
+   "Liči na glad za dušikom, ali se prvo vidi na najmlađim listovima, što je to?"
+  ],
+  "answer": "Najmlađi, gornji listovi postaju blijedi ili žuti, dok nedostatak dušika počinje na starim listovima dolje. Analiza lista to sigurno kaže."
+ },
+ "lack-magnesium": {
+  "ask": [
+   "Kako izgleda nedostatak magnezija?",
+   "Pruge između zelenih žila na starim listovima",
+   "Je li to magnezij?",
+   "Žile ostaju zelene, a list između njih žuti na donjim listovima, zašto?"
+  ],
+  "answer": "Na starijim listovima tkivo između žila požuti, a žile ostaju zelene. Ako se pogoršava, širi se prema gore. Provjerite analizom tla ili lista."
+ },
+ "rotation-why": {
+  "ask": [
+   "Zašto mijenjati kulture u plodoredu?",
+   "Mogu li sijati pšenicu na pšenicu?",
+   "Ista kultura svake godine, je li loše?",
+   "Najviše zarađujem na jednoj kulturi, zašto bih dogodine na toj parceli sijao drugo?"
+  ],
+  "answer": "Druga kultura oduzima domaćina mnogim bolestima, štetnicima i korovima pa oni nestaju. Mahunarke ostavljaju dušik, različito korijenje otvara tlo, a prinosi se bolje drže. Birajte kulture koje nemaju iste nevolje."
+ },
+ "cover-crop-end": {
+  "ask": [
+   "Kada uništiti pokrovni usjev?",
+   "Pokrovni usjev naraste visok prije kukuruza",
+   "Koliko prije sjetve mora biti mrtav?",
+   "Ostavio sam raž da guši korov, hoće li naštetiti idućoj kulturi ako je još ostavim?"
+  ],
+  "answer": "Otprilike dva tjedna prije kukuruza gdje su proljeća topla, 6 do 8 tjedana prije proljetne sjetve gdje su hladna i vlažna: ravnajte se po običaju u vašem kraju. Kasnije daje više pokrova, ali troši vodu i dušik i može prenijeti štetnike. U suho proljeće uništite ga ranije."
+ },
+ "erosion": {
+  "ask": [
+   "Kako zaustaviti eroziju?",
+   "Kiša mi odnosi zemlju niz padinu",
+   "Vjetar mi odnosi tlo",
+   "Poslije svakog pljuska blato je na cesti i jarci po njivi, što promijeniti?"
+  ],
+  "answer": "Držite tlo pokriveno usjevom ili ostacima, po mogućnosti većinu. Manje obrađujte i radite poprijeko padine, ne gore-dolje. Gdje teče voda ostavite travne pojaseve, a protiv raznošenja vjetrom posadite vjetrobrane."
+ },
+ "wet-spot": {
+  "ask": [
+   "Zašto na njivi imam mokru mrlju?",
+   "Voda stoji u jednom kutu",
+   "Jesu li drenaže začepljene?",
+   "Dio parcele ostaje natopljen dugo nakon ostatka, kako otkriti što ne valja?"
+  ],
+  "answer": "Prvo provjerite ispust drenaže i jarak: začepljen je često uzrok. Zatim iskopajte na mjestu: mokro tlo iznad suhog znači zbijen sloj, sive ili rđave mrlje dugo zadržavanje vode. Riješite zbijanje prije novih drenaža."
+ },
+ "no-till-strip-till": {
+  "ask": [
+   "No-till ili strip-till, koja je razlika?",
+   "Trebam li prestati orati?",
+   "Izravna sjetva",
+   "Hoću čuvati tlo i naftu, ali no-till njiva mi se proljeti sporo grije, ima li sredina?"
+  ],
+  "answer": "No-till ostavlja najviše ostataka i najbolje štiti tlo i vodu, ali se proljeti sporo grije. Strip-till očisti i rahli samo red pa se grije ranije, iako se ta traka više suši."
+ },
+ "bbch": {
+  "ask": [
+   "Što znače BBCH faze rasta?",
+   "Što je faza 31?",
+   "Savjetnik stalno spominje neki broj faze",
+   "Na etiketi piše prskati od faze 30 do 39, kako mi usjev mora izgledati?"
+  ],
+  "answer": "To je broj koji kaže dokle je usjev stigao. Prva znamenka: 0 klijanje, 1 listovi, 2 busanje, 3 vlatanje, 5 klasanje, 6 cvatnja, 7 i 8 nalijevanje i dozrijevanje zrna, 9 odumiranje. Dakle 31 je prvo koljence na stabljici."
+ },
+ "soil-temp-cereals": {
+  "ask": [
+   "Koliko toplo tlo treba pšenica i ječam?",
+   "Smijem li sijati jari ječam u hladnu zemlju?",
+   "Je li prehladno za sijačicu?",
+   "Hoću jare žitarice posijati što ranije, koju temperaturu tla trebaju da krenu?"
+  ],
+  "answer": "Pšenica, ječam i grašak kreću na oko 3 do 5 °C na dubini sjetve, zob na oko 4 do 7 °C, ali sporo. Mjerite na toj dubini nekoliko dana i provjerite prognozu. Dobra sjetvena priprema važna je koliko i toplina."
+ },
+ "soil-temp-maize-soy": {
+  "ask": [
+   "Koja temperatura tla za kukuruz i soju?",
+   "Je li prerano za kukuruz?",
+   "Po kalendaru je sjetva, ali noći su hladne, koliko topla mora biti zemlja za kukuruz?",
+   "Kad je dosta toplo za soju?"
+  ],
+  "answer": "Pričekajte dok tlo na dubini sjetve ne drži barem oko 10 °C za kukuruz, a 10 do 15 °C za soju, bez hladne kiše na vidiku. U hladnijem tlu sjeme leži, trune i niče neujednačeno."
+ },
+ "soil-temp-root-sunflower": {
+  "ask": [
+   "Temperatura za repu, suncokret, krumpir?",
+   "Kada saditi krumpir?",
+   "Je li dovoljno toplo za suncokret?",
+   "Sijem repu, suncokret i sadim krumpir, koliko topla mora biti zemlja za svako?"
+  ],
+  "answer": "Šećerna repa kreće od oko 3 °C, ali ispod 5 je spora, a blizu 10 puno brža. Krumpir traži barem 7 do 8 °C, bolje 10. Suncokret može krenuti na 6 do 7 °C, ali ujednačeno niče na 10 °C ili toplije."
+ },
+ "depth-cereals": {
+  "ask": [
+   "Koliko duboko sijati žitarice?",
+   "Dubina sjetve pšenice",
+   "Ječam, na koliko?",
+   "Namještam ulagače za ozimu pšenicu, na kojoj dubini treba biti sjeme?"
+  ],
+  "answer": "Obično oko 2,5 do 5 cm u vlažno tlo, pliće za sorte kratke stabljike i tlo sklono jakoj pokorici. Iza sijačice iskopajte na više mjesta i izmjerite, jer se postavka i stvarna dubina često razlikuju."
+ },
+ "depth-maize-soy": {
+  "ask": [
+   "Koliko duboko kukuruz, soja, suncokret?",
+   "Dubina sadnje kukuruza",
+   "Na koliko postaviti sijačicu za soju?",
+   "Prebacujem preciznu sijačicu s kukuruza na soju i suncokret, koja dubina za svako?"
+  ],
+  "answer": "Kukuruz oko 4 do 6 cm, dublje na laganom suhom tlu. Soja oko 3 do 5 cm. Suncokret oko 3 do 5 cm. Sjeme stavite u vlagu, ali u hladno tlo ga ne zakopavajte duboko, i iskopajte da provjerite."
+ },
+ "depth-small-seed": {
+  "ask": [
+   "Koliko duboko za repicu i šećernu repu?",
+   "Sjeme sitno, koliko plitko?",
+   "Dubina sjetve repe",
+   "Repica mi je lani niknula mjestimično, je li sjeme bilo preduboko i koliko treba?"
+  ],
+  "answer": "Sitno sjeme držite plitko i ujednačeno: repica oko 1,5 do 2,5 cm, šećerna repa oko 2 do 3 cm, u vlažno tlo. Važna je čvrsta fina sjetvena posteljica. U suhoj možda treba malo dublje."
+ },
+ "rice-direct": {
+  "ask": [
+   "Koliko duboko izravno sijati rižu?",
+   "Sjetva riže na suho",
+   "Riža bez presađivanja",
+   "Hoću rižu posijati suhu u polje i poslije poplaviti, koliko plitko mora biti sjeme?"
+  ],
+  "answer": "Vrlo plitko: na površini ili sijačicom na oko 1 do 2 cm. Dublje sjeme slabo niče, a pod vodom još slabije. Neke sorte podnose dublju sjetvu, pa pitajte za svoju."
+ },
+ "tgw-measure": {
+  "ask": [
+   "Kako izmjeriti masu tisuću zrna?",
+   "Izvaži mi sjeme",
+   "Na vreći ne piše masa sjemena",
+   "Ostavio sam svoje sjeme i treba mi masa 1000 zrna za sijačicu, kako je dobiti?"
+  ],
+  "answer": "Izbrojite 1000 zrna i izvažite ih u gramima ili izvažite 200 i pomnožite s 5, na finoj vagi. Koristite masu vlastite partije, mijenja se po sorti i godini, a s njom i potrebni kilogrami po hektaru."
+ },
+ "field-emergence": {
+  "ask": [
+   "Koliko sjemena stvarno nikne?",
+   "Poljska klijavost u postocima",
+   "Rijedak sklop nakon sjetve",
+   "Kad računam normu sjetve, koji dio sjemenki očekivati da postane biljka?"
+  ],
+  "answer": "Nikad sve. U dobroj sjetvenoj posteljici može preko 90 posto, na ilovači ili glini često samo oko 65, a kasna jesenska sjetva to još spušta. Prebrojite biljke na nekoliko metara reda i idući put koristite svoj broj."
+ },
+ "frost-check": {
+  "ask": [
+   "Je li mraz ubio usjev?",
+   "Kukuruz smrznut",
+   "Listovi pocrnjeli nakon hladne noći",
+   "Noćas je smrzlo i mlad usjev je uveo i smeđ, moram li ponovno sijati?"
+  ],
+  "answer": "Pričekajte 3 do 5 dana prije odluke. Zatim rasijecite nekoliko biljaka: čvrst, bijel do žućkast vegetacijski vrh će potjerati, smeđ vodenast je mrtav. Mlade žitarice i kukuruz često prežive jer je taj vrh još pod zemljom."
+ },
+ "water-critical": {
+  "ask": [
+   "Kada usjevu najviše treba voda?",
+   "Mogu li natapati samo jednom, kada?",
+   "Gdje suša najviše odnese prinos?",
+   "Ove godine vode je malo, u kojoj fazi osigurati da je dobiju kukuruz i pšenica?"
+  ],
+  "answer": "Oko cvatnje. Za kukuruz su to metličanje, svilanje i rano nalijevanje zrna; za pšenicu cvatnja. Prinos izgubljen tada zbog suše kasnije se vodom ne vraća."
+ },
+ "drought-signs": {
+  "ask": [
+   "Pati li mi kukuruz od suše?",
+   "Lišće kukuruza se uvija",
+   "Znakovi nedostatka vode",
+   "Kukuruz danju uvija listove, kako procijeniti je li ozbiljno?"
+  ],
+  "answer": "Gledajte kada se listovi uvijaju. Uvijanje samo oko podneva koje se navečer opet otvori je blago. Uvijeni od ranog jutra do večeri je ozbiljno, najviše blizu cvatnje."
+ },
+ "lodging": {
+  "ask": [
+   "Kako spriječiti polijeganje žitarica?",
+   "Pšenica mi je polegla",
+   "Da ječam ostane stajati",
+   "Svake godine gusti dijelovi njive popadaju, što iduće sezone raditi drukčije?"
+  ],
+  "answer": "Odaberite sortu čvrste stabljike, ne sijte pregusto ni prerano i ne gurajte rani ili jaki dušik, osobito na bogatom tlu. Biljke slabe i bolesti stabljike i korijena. Kad polegne, kasno je."
+ },
+ "ripe-cereal": {
+  "ask": [
+   "Je li pšenica zrela za kombajniranje?",
+   "Test noktom",
+   "Mogu li krenuti na ječam?",
+   "Klasovi su zlatni, ali prije nego zovem kombajn, kako znati je li zrno dosta tvrdo?"
+  ],
+  "answer": "Istrljajte nekoliko zrna: zrela su tvrda i nokat jedva ostavlja trag. Zatim vlagomjerom provjerite uzorke s više mjesta. Često se kombajnira na 13 do 20 posto; zrno iznad oko 14 mora se brzo sušiti."
+ },
+ "ripe-maize-grain": {
+  "ask": [
+   "Kada je kukuruz za zrno zreo?",
+   "Crni sloj",
+   "Je li zrno gotovo s nalijevanjem?",
+   "Hoću znati jesu li se zrna prestala puniti, što gledati na klipu?"
+  ],
+  "answer": "Prelomite klip i ostružite vrh zrna: crni sloj znači da je nalijevanje gotovo. Zrno je tada još mokro, često oko 30 do 35 posto, i suši se samo s vremenom. Stres može sloj donijeti rano."
+ },
+ "ripe-sunflower": {
+  "ask": [
+   "Kada je suncokret spreman?",
+   "Žetva suncokreta",
+   "Glave se okreću, mogu li kombajnirati?",
+   "Glave su se objesile i straga požutjele, je li to dosta zrelo za vršidbu?"
+  ],
+  "answer": "Zreo je kad je stražnja strana glave žuta, a ovojni listići smeđe, ali sjeme je još mokro. Pustite da se suši i kombajnirajte na oko 10 do 15 posto. Osušite ispod 10, ili 8 za dugo skladištenje."
+ },
+ "harvest-soybean": {
+  "ask": [
+   "Na kojoj vlazi žeti soju?",
+   "Soja spremna za kombajn",
+   "Zrno soje presuho i puca",
+   "Listovi su opali i mahune smeđe, koju vlagu ciljati u spremniku?"
+  ],
+  "answer": "Ciljajte oko 13 posto; možete krenuti oko 14. Puno suše zrno puca i rasipa se na hederu, a gubite težinu koju ste mogli prodati."
+ },
+ "store-cereal-moisture": {
+  "ask": [
+   "Koliko suho žito mora biti za skladište?",
+   "Sigurna vlaga za pšenicu",
+   "Žito mi je na 16 posto, može li stajati?",
+   "Hoću pšenicu čuvati do idućeg ljeta u svom skladištu, koliko suha mora biti?"
+  ],
+  "answer": "Za pšenicu, ječam i kukuruz oko 14 posto ili manje za zimu, a oko 12 do 13 za čuvanje do ljeta, godinu i više ili u vrućim krajevima. Vlažnije zrno treba osušiti ili brzo potrošiti. I ohladite ga."
+ },
+ "store-oilseed-moisture": {
+  "ask": [
+   "Koliko suha mora biti repica za skladište?",
+   "Čuvanje suncokreta",
+   "Uljarice se griju u silosu",
+   "Imam repicu, suncokret i soju za preko zime, koju vlagu trebaju?"
+  ],
+  "answer": "Uljarice moraju biti suše od žita. Za dugo skladištenje: repica i suncokret oko 8 posto, soja oko 11 do 12. Brzo ih ohladite, jer se uljno sjeme može zagrijati i pokvariti."
+ },
+ "grain-cool-check": {
+  "ask": [
+   "Kako očuvati uskladišteno žito?",
+   "Žito se grije u silosu",
+   "Vruća točka u silosu",
+   "Zrno je u žetvi ušlo toplo, a sad osjećam ustajali miris, kako ga čuvati?"
+  ],
+  "answer": "Ohladite ga što prije prozračivanjem hladnim zrakom: cilj je ispod 15 °C, po vrućem ljetu barem 18 do 23 °C. Često provjeravajte temperaturu i miris, u početku tjedno. Rast temperature je upozorenje: to zrno odmah premjestite, osušite ili ohladite."
+ },
+ "grain-insects": {
+  "ask": [
+   "Kako zaštititi žito od kukaca?",
+   "Žižak u skladištu",
+   "Očisti silos prije žetve",
+   "Našao sam male smeđe kornjaše u prošlogodišnjem zrnu, što prije ulaska nove žetve?"
+  ],
+  "answer": "Prije žetve očistite silose, pužne transportere, prikolice i kombajn te uklonite prosuto zrno i staru hranu. Skladištite suho i ispod 15 °C, gdje se kukci prestaju množiti. Dok je toplo provjeravajte mamcima svakih 10 do 14 dana."
+ },
+ "silage-maize": {
+  "ask": [
+   "Kada siliranje kukuruza?",
+   "Suha tvar kukuruza za silažu",
+   "Je li kukuruz spreman za silokombajn?",
+   "Rezerviram uslugu za silažu, koliku suhu tvar trebaju imati biljke taj dan?"
+  ],
+  "answer": "Ciljajte oko 30 do 35 posto suhe tvari u cijeloj biljci. Mliječna linija na pola zrna znak je za provjeru, ali za sigurnost osušite uzorak sjeckane mase. Vlažnije slabo fermentira; suše se loše nabija i može plijesniviti."
+ },
+ "hay-bale-moisture": {
+  "ask": [
+   "Koliko suho sijeno za baliranje?",
+   "Vlaga kod baliranja",
+   "Sutra dolazi kiša, a sijeno nije sasvim suho, na kojoj vlazi najviše mogu balirati?",
+   "Mogu li sad balirati?"
+  ],
+  "answer": "Bez konzervansa: oko 18 do 20 posto za male bale, 15 do 18 za okrugle, 12 do 17 za velike četvrtaste, što veće i gušće, to suše. Vlažnije sijeno plijesnivi i može se zapaliti. Provjerite najdeblje, najzasjenjenije dijelove otkosa."
+ },
+ "hay-heating": {
+  "ask": [
+   "Može li se sijeno zapaliti?",
+   "Bale se griju",
+   "Miris dima na sjeniku",
+   "Složio sam malo vlažne bale i sad su tople, na kojoj temperaturi trebam pomoć?"
+  ],
+  "answer": "Ako dimi ili mjeri 80 °C, odmah zovite vatrogasce i nemojte razvaljivati hrpu. Od 65 °C provjeravajte dvaput dnevno, na 70 svakih par sati. Iznad 50 °C pratite; požar može krenuti i tjednima nakon slaganja."
+ },
+ "hay-raking": {
+  "ask": [
+   "Kada okretati ili grabljati sijeno?",
+   "Lucerni opada lišće",
+   "Sijeno da brže suši",
+   "Lucerna mi izgubi sve listove kad je grabljam, kada i kako s njom?"
+  ],
+  "answer": "Nakon košnje ga rasporedite široko da brzo suši. Mahunarke grabljajte prije nego što se osuše ispod oko 35 do 40 posto, inače lišće otpada. Prevrćite uglavnom travu i rano; mahunarke okrećite što manje."
+ },
+ "potato-skin-set": {
+  "ask": [
+   "Kada vaditi krumpir za skladište?",
+   "Kora krumpira se ljušti",
+   "Je li krumpir spreman?",
+   "Cima je mrtva, kako znati hoće li krumpir izdržati, a ne da se gnječi i trune?"
+  ],
+  "answer": "Snažno protrljajte gomolj palcem: kora ne smije kliziti. Nakon uništavanja cime to često traje 2 do 3 tjedna, nekad manje, duže ako je usjev uništen dok je bio zelen. Vadite po suhom, rukujte nježno i brzo osušite prije skladištenja."
+ },
+ "diagnose-problem": {
+  "ask": [
+   "Što mi šteti usjevu?",
+   "Čudne mrlje na njivi",
+   "Bolest, štetnik ili nešto drugo?",
+   "Na dijelu njive nešto ne valja i ne znam je li kukac, gljivica ili moje prskanje, odakle krenuti?"
+  ],
+  "answer": "Gledajte uzorak. Ravne pruge ili širine prskanja upućuju na strojeve ili kemikalije. Mrlje koje se šire upućuju na bolest ili štetnike; pregledajte lišće, stabljiku i korijen, tražite kukce i izmet. Ako niste sigurni, pošaljite uzorak u laboratorij."
+ },
+ "threshold": {
+  "ask": [
+   "Isplati li se prskati protiv štetnika?",
+   "Par lisnih uši, djelovati?",
+   "Prag štetnosti",
+   "Vidim neke kukce na usjevu, kako odlučiti hoće li koštati više od tretmana?"
+  ],
+  "answer": "Jedan štetnik nije razlog za prskanje. Brojite na više mjesta i usporedite s pragom savjetodavne službe za tu kulturu i fazu: tretirajte samo kad je očekivani gubitak veći od troška. Pazite i na korisne kukce."
+ },
+ "bees": {
+  "ask": [
+   "Kada prskati da ne naštetim pčelama?",
+   "Pčele u repici u cvatu",
+   "Prskanje blizu košnica",
+   "Repicu moram tretirati, ali je u punom cvatu, a susjed drži pčele, što učiniti?"
+  ],
+  "answer": "Ne prskajte ono što pčele posjećuju, ni usjev ni rascvale korove. Ako morate, slijedite upozorenje za pčele na etiketi, idite kasno navečer kad su u košnici, spriječite zanošenje i javite pčelaru."
+ },
+ "resistance": {
+  "ask": [
+   "Zašto je korov preživio prskanje?",
+   "Otpornost na herbicide",
+   "Sredstvo više ne djeluje",
+   "Mišji repak svake godine stoji zelen među mrtvim biljkama, je li otporan i što sad?"
+  ],
+  "answer": "Zelene biljke tik uz mrtve iste vrste su upozorenje. Ne dajte im da se osjemene i dajte ih testirati. Mijenjajte mehanizam djelovanja, ne samo marku, i dodajte plodored i mehaničko suzbijanje."
+ },
+ "spray-wind": {
+  "ask": [
+   "Koliko vjetra smije biti za prskanje?",
+   "Prejak vjetar za prskanje?",
+   "Potpuna tišina, smijem li?",
+   "Jutros je lagan povjetarac, je li to dobro ili loše za izlazak s prskalicom?"
+  ],
+  "answer": "Lagan, stalan povjetarac od oko 3 do 15 km/h koji puše od svega osjetljivog. Ne prskajte u potpunoj tišini, na udare ili promjenjiv vjetar. Etiketa i lokalni propisi mogu biti stroži."
+ },
+ "inversion": {
+  "ask": [
+   "Što je temperaturna inverzija?",
+   "Mirna večer, magla u udolini",
+   "Dim se vuče ravno, smijem li prskati?",
+   "Vedra je mirna večer i prašina od traktora samo visi u zraku, je li sigurno prskati?"
+  ],
+  "answer": "Tada ne prskajte. Hladan zrak je zarobljen pri tlu pa sitne kapljice lebde i daleko odlaze. Znakovi: vedre mirne večeri ili rana jutra, dim ili prašina koji stoje ravno, magla u niskim mjestima. Čekajte da sunce i povjetarac promiješaju zrak."
+ },
+ "delta-t": {
+  "ask": [
+   "Što je Delta T kod prskanja?",
+   "Prevruće i presuho za prskanje?",
+   "Kapljice se suše prije nego stignu",
+   "Moja meteorološka stanica pokazuje Delta T, u kojem rasponu prskati?"
+  ],
+  "answer": "Delta T je razlika suhog i mokrog termometra. Od oko 2 do 8 je dobro. Iznad 10 kapljice se brzo suše pa pripazite ili stanite. Ispod 2 ostaju mokre i mogu se zanositi, osobito u inverziji."
+ },
+ "rain-after-spray": {
+  "ask": [
+   "Koliko prije kiše smijem prskati?",
+   "Dolazi kiša, ima li smisla?",
+   "Isprana je kiša",
+   "Prskao sam prije sat vremena, a sad lije, jesam li uzalud i moram li opet?"
+  ],
+  "answer": "Ovisi o sredstvu: od manje od sata do mnogo sati, zato na etiketi pročitajte vrijeme otpornosti na kišu. Kiša brzo nakon prskanja ispere velik dio. Ne prskajte opet bez provjere ograničenja na etiketi."
+ },
+ "radiation-frost": {
+  "ask": [
+   "Hoće li noćas biti mraza?",
+   "Vedro i bez vjetra, dolazi li mraz?",
+   "Zašto se smrzla samo udolina?",
+   "Večer je vedra i mirna nakon hladnog dana, trebam li ujutro očekivati štetu?"
+  ],
+  "answer": "Vedra, mirna noć sa suhim zrakom može donijeti mraz i nakon blagog dana, prvo u udolinama. Oblaci ili vjetar ga zadržavaju. Niska točka rosišta navečer je upozorenje. Hladan vjetar koji dopuše donosi drugu vrstu mraza, s kojom se teže boriti."
+ },
+ "storm-clouds": {
+  "ask": [
+   "Znače li ovi oblaci tuču?",
+   "Diže se visok oblak",
+   "Znakovi upozorenja za tuču",
+   "Nad brdima raste ogroman oblak kao cvjetača s ravnim vrhom, što očekivati?"
+  ],
+  "answer": "Brzo rastući visok oblak, pa ravan vrh poput nakovnja, znači grmljavinu; kipući vrhovi iznad nakovnja upućuju na tuču. Sklonite se prije nego stigne i pratite radar i upozorenja."
+ },
+ "rain-clouds": {
+  "ask": [
+   "Mogu li po oblacima znati dolazi li kiša?",
+   "Kolo oko sunca",
+   "Tanka koprena preko neba",
+   "Nebo je postalo mliječno i oko sunca je prsten, koliko vremena imam za sijeno?"
+  ],
+  "answer": "Visoki tanki oblaci koji se zgušnjavaju u mliječnu koprenu, često s kolom, mogu značiti da dolazi kiša, a donose je zatim niži sivi slojevi. To je samo naznaka, pa provjerite prognozu i radar."
+ },
+ "wind-chill": {
+  "ask": [
+   "Koliko je opasan hladan vjetar?",
+   "Rad vani po mrazu i vjetru",
+   "Utrne mi lice vani",
+   "Minus petnaest i jak vjetar, moram vani popraviti hranilicu, koliko smijem ostati?"
+  ],
+  "answer": "Pokrijte svu kožu. Vjetar puno brže odnosi tjelesnu toplinu: od osjećaja oko -28 gola koža može smrznuti za 10 do 30 minuta, a niže za nekoliko minuta. Provjeravajte lice i ruke: utrnula ili bijela koža znači u zaklon."
+ },
+ "dew": {
+  "ask": [
+   "Zašto neka jutra ima jaka rosa?",
+   "Ujutro mokar usjev",
+   "Zrno prevlažno za rani start",
+   "Hoću rano kombajnirati, a sve je mokro, kada nastaje rosa i kada je očekivati?"
+  ],
+  "answer": "Rosa nastaje u vedrim mirnim noćima, kad se tlo brzo hladi, a više nakon dobre kiše. Nestane kad sunce i malo vjetra posuše. Prije starta izmjerite vlagu uzorka, ne gledajte sat."
+ },
+ "plough-front-furrow": {
+  "ask": [
+   "Prva brazda je preuska ili preširoka",
+   "Prednja brazda ne liči na ostale",
+   "Zašto je prva brazda nakon okretanja šira od drugih?",
+   "Kako da plug u prvoj brazdi reže istu širinu kao u ostalima?"
+  ],
+  "answer": "Izmjerite prvu brazdu i usporedite je s ostalima. Prvo provjerite ide li plug ravno za traktorom. Zatim je uskladite regulatorom širine prve brazde. Ako to nije dovoljno, provjerite namještenost kotača traktora."
+ },
+ "plough-pulls-side": {
+  "ask": [
+   "Plug vuče u stranu",
+   "Traktor bježi postrance s plugom",
+   "Zašto mi plug ide ukoso?",
+   "Luta u brazdi, što provjeriti?"
+  ],
+  "answer": "Kod obrtnog pluga prvo provjerite: isti tlak u obje stražnje gume, obje donje poluge iste duljine, prednji trag oko 5 do 10 cm širi od stražnjeg. Zatim provjerite stoje li stupčići pluga pod 90° na tlo."
+ },
+ "plough-depth-level": {
+  "ask": [
+   "Kako namjestiti dubinu oranja?",
+   "Plug ore dublje straga nego sprijeda",
+   "Kako izravnati gredu pluga?",
+   "Dubinu kotačem pluga ili hidraulikom?"
+  ],
+  "answer": "Radnu dubinu prvo namjestite na potpornom kotaču pluga. Zatim podesite poluge traktora tako da greda pluga stoji paralelno s tlom, da sva tijela rade jednako duboko. Provjerite dubinu zadnje brazde u oba smjera vožnje."
+ },
+ "plough-two-ways-differ": {
+  "ask": [
+   "Obrtni plug radi drukčije u svakom smjeru",
+   "Lijeve i desne brazde izgledaju različito",
+   "U jednom smjeru ore dobro, u drugom loše",
+   "Sastavne brazde se ne poklapaju"
+  ],
+  "answer": "Provjerite imaju li obje stražnje gume isti tlak i obje donje poluge istu duljinu: i mala razlika se vidi. Zatim svaku stranu namjestite da stupčići pluga stoje pod 90° na tlo i fino podesite graničnicima."
+ },
+ "plough-trash-burial": {
+  "ask": [
+   "Plug ne zaorava slamu i strnište",
+   "Ostaju ostaci na površini",
+   "Kako namjestiti pretplužnjak i crtalo?",
+   "Plug se začepljuje slamom"
+  ],
+  "answer": "Usporite: prevelika brzina ne zaorava ostatke i troši metal. Crtalo postavite uspravno, 1 do 2 cm šire od brazde, a pretplužnjak tik iza diska i plitko, oko 2 do 5 cm."
+ },
+ "disc-ridge-middle": {
+  "ask": [
+   "Tanjurača ostavlja brijeg po sredini",
+   "Iza tanjurače ostaje jarak",
+   "Kako namjestiti kut baterija diskova?",
+   "Diskovi rade dublje na jednoj strani"
+  ],
+  "answer": "Obično stražnje baterije bacaju previše zemlje prema unutra. Izravnajte tanjuraču, zatim stražnjim dajte manji kut ili prednjim veći. Stražnje ne smiju rezati dublje od prednjih. I preblizu postavljene stražnje baterije ostavljaju brijeg."
+ },
+ "seedbed-smear": {
+  "ask": [
+   "Sjetvena posteljica se maže i stvara pokoricu",
+   "Smijem li roto drljačom kad je vlažno?",
+   "Koliko duboko pripremati sjetveni sloj?",
+   "Kako izgleda dobra posteljica?"
+  ],
+  "answer": "Ne obrađujte tlo dok je mokro: maže se i zbija. Ne radite dublje od dubine sjetve i prođite što manje puta. Cilj je čvrsto tlo pod sitnim mrvicama, ali ne prah, koji poslije kiše stvara pokoricu."
+ },
+ "drill-calibrate": {
+  "ask": [
+   "Kako kalibrirati sijačicu?",
+   "Provjeriti sije li sijačica pravu količinu",
+   "Sijačica sije previše ili premalo",
+   "Probu okretajima kotača kako napraviti?"
+  ],
+  "answer": "Izbrojite okretaje pogonskog kotača na označenoj udaljenosti. Podignite kotač, okrenite ga toliko puta i uhvatite sjeme. Izvažite ga i izračunajte kg po hektaru. Namještajte i ponavljajte dok ne bude blizu: unutar oko 5 posto je dobro, preko 10 nije."
+ },
+ "drill-one-row-off": {
+  "ask": [
+   "Jedan red sijačice sije više od ostalih",
+   "Nejednako sjeme među redovima",
+   "Jedan ulagač daje manje sjemena",
+   "Koliko se redovi smiju razlikovati?"
+  ],
+  "answer": "Uhvatite sjeme svakog ulagača zasebno i svaki izvažite. Ako jedan jasno odstupa od prosjeka, oko 10% ili više, provjerite istrošenost ili oštećenje njegovog dozatora. Pogledajte i je li cijev za sjeme presavijena ili začepljena."
+ },
+ "drill-speed": {
+  "ask": [
+   "Koliko brzo smijem sijati?",
+   "Kvari li brzina dubinu sjetve?",
+   "Usporiti sa sijačicom?",
+   "Dubina sjemena varira kad brzo vozim"
+  ],
+  "answer": "Nema jedne prave brzine. Vozite samo toliko brzo da sijačica drži jednaku dubinu. Prebrzo baca zemlju s jednog reda na drugi, daje neujednačenu dubinu i loše zatvaranje. Iskopajte i provjerite pri radnoj brzini."
+ },
+ "tramline-widths": {
+  "ask": [
+   "Kako uskladiti sijačicu i prskalicu za tragove?",
+   "Koji ritam stalnih tragova koristiti?",
+   "Prskalica je 24 m, sijačica 4 m",
+   "Tragovi ne odgovaraju mojoj prskalici"
+  ],
+  "answer": "Podijelite širinu prskalice širinom sijačice. Neparan cijeli broj daje jednostavne simetrične tragove. Paran traži prvi prohod pola širine ili jednostrane tragove. Brojevi poput 2,5 rade samo ako sijačica ima takav raspored."
+ },
+ "planter-skips-doubles": {
+  "ask": [
+   "Sijačica preskače i sije dvostruko",
+   "Praznine i duplići u redu kukuruza",
+   "Kako ukloniti preskoke na pneumatskoj sijačici?",
+   "Sklop kukuruza ima rupe, što provjeriti?"
+  ],
+  "answer": "Preskoci koštaju više prinosa nego duplići. Kod pneumatske sijačice na podtlak povećajte podtlak protiv preskoka, smanjite protiv duplića. Ako ne pomaže, provjerite istrošene cijevi, istrošenu ili iskrivljenu sjetvenu ploču i smeće u aparatu."
+ },
+ "planter-speed": {
+  "ask": [
+   "Koliko brzo sijati kukuruz?",
+   "Brzina i razmak sjemena",
+   "Smijem li sijati na 12 km/h?",
+   "Na neravnom, kojom brzinom?"
+  ],
+  "answer": "S običnom sijačicom za kukuruz vozite oko 6 do 8 km/h; brže daje neujednačen razmak. Sijačice za velike brzine drže razmak do oko 16 km/h, ali trebaju veći pritisak. Neravno tlo znači sporije."
+ },
+ "planter-slot-open": {
+  "ask": [
+   "Brazdica iza sijačice se ne zatvara",
+   "Zbijene stijenke u mokrom tlu",
+   "Pritisni kotači ostavljaju otvorenu brazdu",
+   "Korijen raste postrance uz sjetvenu brazdu"
+  ],
+  "answer": "U mokrom tlu najbolje je pričekati. Ne sijte preplitko. Smanjite pritisak na sjetvenu sekciju i pritisne kotače, jer previše zbija stijenke brazde. Šiljasti zatvarački kotač pomaže ih razbiti i zatvoriti."
+ },
+ "spreader-tray-test": {
+  "ask": [
+   "Kako napraviti test posudama za rasipač?",
+   "Rasipa li gnojivo ravnomjerno?",
+   "Pruge u usjevu od rasipača",
+   "Koja je proba za neravnomjerno rasipanje?"
+  ],
+  "answer": "Postavite posude na jednakim razmacima po cijeloj radnoj širini. Prijeđite rasipačem u tri prohoda, po lijevom, srednjem i desnom tragu, da uhvatite cijelu sliku. Usporedite količine u menzurama."
+ },
+ "spreader-cv": {
+  "ask": [
+   "Što znači CV kod testa rasipača?",
+   "Koeficijent varijacije rasipanja",
+   "Je li CV od 12% prihvatljiv?",
+   "Kako ravnomjerno treba biti rasipano gnojivo?"
+  ],
+  "answer": "CV pokazuje koliko je rasipanje neravnomjerno: što niže, to bolje. Oko 10% ili manje je dobro. Iznad 15% podesite rasipač. Pruge se često vide tek iznad oko 20%, zato testirajte posudama; ne sudite od oka."
+ },
+ "spreader-level-height": {
+  "ask": [
+   "Rasipač baca više na jednu stranu",
+   "Mora li rasipač biti vodoravan?",
+   "Na kojoj visini rasipač iznad usjeva?",
+   "Neravna slika rasipanja, što prvo provjeriti?"
+  ],
+  "answer": "Provjerite je li rasipač vodoravan gledano straga, inače rasipa neravnomjerno. Visinu iznad usjeva namjestite po uputama. Zatim provjerite diskove, lopatice i mjesto pada za vaše gnojivo i širinu i testirajte posudama."
+ },
+ "spreader-urea-width": {
+  "ask": [
+   "Mogu li ureu rasipati jednako široko kao drugo gnojivo?",
+   "Zašto urea neravnomjerno leti na velikoj širini?",
+   "Druga postavka rasipača za ureu",
+   "Miješano gnojivo se odvaja pri rasipanju"
+  ],
+  "answer": "Obično ne. Urea je lakša, oko 0,7 do 0,8 kg po litri prema oko 1,0 za KAN, pa leti manje daleko i možda traži manju širinu i druge postavke. Mješavine lakih i teških granula mogu se razdvojiti."
+ },
+ "fertiliser-granule-quality": {
+  "ask": [
+   "Kako provjeriti kvalitetu gnojiva?",
+   "Čemu služi sito kutija za gnojivo?",
+   "Zdrobljene granule u rasipaču",
+   "Treba li provjeriti svaku partiju gnojiva?"
+  ],
+  "answer": "Upotrijebite sito kutiju: dobro gnojivo ima oko 80% granula između 2 i 4 mm. Veće granule lete dalje. Slabe se granule mrve na lopaticama. Provjerite svaku partiju, jer fizička kvaliteta varira i određuje pravu postavku rasipača."
+ },
+ "spreader-headland-edge": {
+  "ask": [
+   "Kako rasipati gnojivo do ruba parcele?",
+   "Na uvratini premalo ili previše",
+   "Kada uključiti rasipač na uvratini?",
+   "Gnojivo leti preko međe"
+  ],
+  "answer": "Upotrijebite rubnu ili uvratinsku postavku napravljenu za vaše gnojivo. Uz među i vodu smanjite prema rubu. Uključujte i isključujte na pravoj udaljenosti od uvratine: GPS upravljanjem ili oznakama, ne od oka."
+ },
+ "spreader-bout-marking": {
+  "ask": [
+   "Kako držati točnu širinu prohoda rasipača?",
+   "Treba li mi navođenje za široko rasipanje?",
+   "Pruge jer prohodi nisu na pravom razmaku",
+   "Je li dosta svjetlosna traka za rasipanje?"
+  ],
+  "answer": "Za širine od 12 m naviše označite razmak tragovima, privremenim markerima ili GPS navođenjem, jer slika rasipanja radi samo na pravom razmaku. Točnije navođenje ili autopilot to poboljšava, a radna širina mora odgovarati testu posudama."
+ },
+ "spray-nozzle-wear": {
+  "ask": [
+   "Kada zamijeniti dizne prskalice?",
+   "Kako provjeriti istrošene dizne?",
+   "Ukupna doza je dobra, a neke dizne prskaju više",
+   "Koliko smije dizna odstupati?"
+  ],
+  "answer": "Hvatajte svaku diznu jednu minutu na radnom tlaku. Zamijenite svaku koja odstupa više od 10% od deklariranog protoka ili više od 5% od prosjeka grane. Provjerite sve: zbroj može izgledati dobro i s lošima."
+ },
+ "sprayer-calibrate-when": {
+  "ask": [
+   "Kada i gdje kalibrirati prskalicu?",
+   "Mogu li kalibrirati u dvorištu?",
+   "Koliko često se kalibrira prskalica?",
+   "Zašto je kalibracija na betonu pogrešna?"
+  ],
+  "answer": "Kalibrirajte na početku svake sezone i nakon zamjene dizni, tlaka, pumpe, traktora ili guma. Brzinu mjerite na polju sa spremnikom napola punim, a ne na tvrdoj cesti, gdje rezultat ispadne kriv."
+ },
+ "spray-pressure-droplets": {
+  "ask": [
+   "Na kojem tlaku prskati?",
+   "Daje li veći tlak bolju pokrivenost?",
+   "Sitne ili krupne kapi?",
+   "Hoću više litara, smijem li dignuti tlak?"
+  ],
+  "answer": "Slijedite tablicu dizni. Koristite donji dio raspona za krupne kapi i manje zanošenja: često 2 do 3 bar kod običnih lepezastih, ali mnoge injektorske dizne trebaju 3 bar ili više. Za više litara koristite veće dizne."
+ },
+ "spray-boom-height": {
+  "ask": [
+   "Koliko visoko treba biti grana prskalice?",
+   "Visina grane i zanošenje",
+   "Grana skače po neravnom, što pomaže?",
+   "Slika prskanja je prugasta, je li grana preniska?"
+  ],
+  "answer": "Granu držite što niže dok je slika ravnomjerna: mlazovi se trebaju dvaput preklapati na vrhu usjeva. Za dizne od 110° to je otprilike 40 do 50 cm kod razmaka od 50 cm. Vjetar raste s visinom. Kod širokih grana koristite kontrolu visine ili vozite sporije da ne skače."
+ },
+ "spray-speed": {
+  "ask": [
+   "Koliko brzo voziti prskalicu?",
+   "Smanjuje li sporija vožnja zanošenje?",
+   "Grana se ljulja kad brzo vozim",
+   "Manja brzina uz rub parcele?"
+  ],
+  "answer": "Manja brzina i tlak smanjuju zanošenje, sve dok doza, količina vode i kvaliteta mlaza ostaju unutar etikete. Brza vožnja tjera granu da skače; koristite kontrolu visine ili usporite. Ako promijenite radnu brzinu, ponovno kalibrirajte."
+ },
+ "sprayer-fill-order": {
+  "ask": [
+   "Kojim redom puniti spremnik prskalice?",
+   "Redoslijed miješanja",
+   "Voda ide prva?",
+   "Kad miješam dva sredstva, što prvo?"
+  ],
+  "answer": "Prvo pročitajte etiketu: njezin redoslijed miješanja ima prednost. Inače napunite spremnik otprilike napola čistom vodom, uključite miješanje, dodajte prah i granule, zatim tekućine, a okvašivač zadnji. Nikad ne lijte koncentrat u prazan spremnik. Proba u staklenci pokaže slaže li se mješavina."
+ },
+ "sprayer-cleanout": {
+  "ask": [
+   "Kako oprati prskalicu nakon prskanja?",
+   "Isperite spremnik tri puta",
+   "Kamo s vodom od ispiranja?",
+   "Treba li prskalicu čistiti svaki dan?"
+  ],
+  "answer": "Isperite najmanje tri puta, svaki put s otprilike 10% volumena spremnika, i tu vodu poprskajte po tretiranom usjevu gdje etiketa dopušta. Skinite i očistite dizne, mlaznice, sita i krajnje čepove. Vodu od ispiranja držite dalje od bunara i potoka."
+ },
+ "slurry-tanker-speed": {
+  "ask": [
+   "Kako kalibrirati cisternu za gnojovku?",
+   "Koja brzina za moju dozu gnojovke?",
+   "Koliko gnojovke po hektaru izbacujem?",
+   "Izmjerite vrijeme pražnjenja cisterne"
+  ],
+  "answer": "Izmjerite koliko traje pražnjenje punog tereta. Kubike u cisterni puta 600, podijelite širinom u metrima, kubicima po hektaru i minutama i dobijete km/h. Dakle 10 m³ u 2 minute, širina 10 metara i 30 m³ po hektaru je 10 km/h."
+ },
+ "slurry-weather": {
+  "ask": [
+   "Kada je pravo vrijeme za gnojovku?",
+   "Gnojovka prije kiše, je li loše?",
+   "Kako izgubiti manje dušika iz gnojovke?",
+   "Po hladnom ili toplom?"
+  ],
+  "answer": "Razvozite po tlu koje nosi cisternu, po hladnom, vlažnom, oblačnom vremenu s malo vjetra: manje dušika ode u zrak. Ne razvozite pred jaku kišu, koja ga ispere. Držite se lokalnih zabranjenih razdoblja i razmaka."
+ },
+ "manure-tarp-test": {
+  "ask": [
+   "Koliko stajnjaka izbacuje rasipač?",
+   "Proba ceradom za rasipač stajnjaka",
+   "Važem stajnjak s cerade, koliko je to tona po hektaru?",
+   "Kalibracija rasipača krutog gnoja"
+  ],
+  "answer": "Zakvačite ceradu poznate veličine. Prijeđite preko nje kao obično, pa sa svake strane prohod na normalnom razmaku. Izvažite što je palo: 1 kg po m² je 10 t/ha. Ponovite nekoliko puta i uzmite prosjek."
+ },
+ "roll-cereals-spring": {
+  "ask": [
+   "Trebam li proljeti valjati ozime žitarice?",
+   "Kada je prekasno za valjanje?",
+   "Glatki ili prstenasti valjak?",
+   "Pomaže li valjanje protiv polijeganja?"
+  ],
+  "answer": "Valjajte kad je tlo dovoljno suho i usjev raste, ne po mrazu ili na jako suhom grudastom tlu. Prestanite prije vlatanja. Između valjanja i prskanja ostavite barem 7 do 10 dana i slijedite etiketu."
+ },
+ "hoe-depth-speed": {
+  "ask": [
+   "Koliko duboko i brzo okopavati?",
+   "Brzina okopavanja u žitaricama",
+   "Kultivator zatrpava usjev zemljom",
+   "Koliko duboko međuredni kultivator?"
+  ],
+  "answer": "Okopavajte što pliće, samo da presiječete sav korov: dublji rad izvlači više sjemena i suši tlo. U osjetljivim usjevima ili fazama vozite oko 3 do 5 km/h; u većim 5 do 10 km/h. Brža vožnja baca zemlju na usjev; koristite štitnike ili diskove."
+ },
+ "hoe-timing": {
+  "ask": [
+   "Kada je najbolje okopavati ili drljati?",
+   "U kojoj fazi drljati žitarice?",
+   "Korov se vraća nakon okopavanja",
+   "Drljača mi je oštetila usjev"
+  ],
+  "answer": "Krenite kad su korovi sitni, od bijele niti do kotiledona. Usjev koji niče ne dirajte; drljajte plitko i polako od 1 do 2 lista, sigurnije od 3, i završite prije vlatanja. Birajte suho tlo i sunčano, vjetrovito vrijeme."
+ },
+ "mow-height": {
+  "ask": [
+   "Na kojoj visini kositi travu za silažu?",
+   "Zemlja u silaži od preniske košnje",
+   "Je li 3 cm prenisko?",
+   "Visina strništa nakon košnje novih travnjaka"
+  ],
+  "answer": "Travu kosite na oko 5 do 7 cm. Više, do oko 8 cm, na neravnom ili kamenitom tlu i na mladim travnjacima. Niža košnja unosi zemlju u krmu i usporava ponovni rast."
+ },
+ "tedder-rake-height": {
+  "ask": [
+   "Koliko nisko namjestiti rastresač i grablje?",
+   "Zemlja u silaži od grablji",
+   "Zupci grebu po tlu",
+   "Silaža ima previše pepela, je li rastresač?"
+  ],
+  "answer": "Zupce namjestite da nikad ne dodiruju zemlju, na visini strništa ili malo ispod, oko 1 cm. Provjerite na svakoj parceli. Bolje ostaviti malo trave nego unijeti zemlju. Kotačne grablje skupljaju više zemlje od rotacijskih."
+ },
+ "tedding-when": {
+  "ask": [
+   "Trebam li rastresati travu?",
+   "Kada rastresati silažu?",
+   "Teška trava ne vene, što učiniti?",
+   "Je li dulje venuće bolje?"
+  ],
+  "answer": "Težak otkos, ili kad je sušenje slabo, rastresite odmah nakon košnje i rasporedite po cijeloj površini. Ciljajte da bude gotovo za otprilike dan. Ne sušite predugo: gubi se lišće, a silaža se lakše grije."
+ },
+ "silage-dm-bale": {
+  "ask": [
+   "Koja suha tvar prije baliranja silaže?",
+   "Koliko mokra smije biti trava za balirane silaže?",
+   "Koliko slojeva folije na balu?",
+   "Je li 40% suhe tvari presuho za bale?"
+  ],
+  "answer": "Uvenite na oko 30 do 45% suhe tvari prije baliranja. Radite guste, ujednačene bale, omotajte ih brzo nakon baliranja i koristite šest slojeva, osobito za suhu ili stabljikastu travu. Izbjegavajte kupljenje zemlje."
+ },
+ "combine-loss-count": {
+  "ask": [
+   "Kako izmjeriti gubitke kombajna?",
+   "Izbroji zrna na tlu iza kombajna",
+   "Gubi li mi kombajn pšenicu?",
+   "Brza provjera gubitaka okvirom"
+  ],
+  "answer": "Stanite, vratite se unatrag i skupite zrna unutar okvira na tlu: 10 g na 1 m² je 100 kg po hektaru. Iza stroja s isključenim rasipačem gubitak cijelog zahvata leži u uskom otkosu: pomnožite sa širinom otkosa i podijelite sa širinom reza."
+ },
+ "combine-loss-where": {
+  "ask": [
+   "Je li gubitak na hederu ili u stroju?",
+   "Koliko gubitka kombajna je prihvatljivo?",
+   "Kamo mi odlazi pšenica?",
+   "Kako razlikovati gubitak rezanja od vršidbe?"
+  ],
+  "answer": "Brojite u usjevu koji stoji, u pokošenom strništu i iza stroja. U stajaćem je gubitak prije žetve; strnište minus stajaće je heder; iza, raspoređeno po cijeloj širini, minus strnište je stroj. 1 do 2% je dobro."
+ },
+ "combine-threshing": {
+  "ask": [
+   "Puknuto zrno u spremniku, što mijenjati?",
+   "Neizvršeni klasovi iza kombajna",
+   "Bubanj ili podbubanj, što prvo?",
+   "Kako namjestiti vršidbu za pšenicu?"
+  ],
+  "answer": "Puknuto zrno ili sjeckana slama: vršidba je pregruba, pa usporite bubanj ili otvorite podbubanj. Klasovi neizvršeni: ubrzajte bubanj ili zatvorite podbubanj. Mijenjajte jednu stvar malim koracima i provjerite; u uputama piše koju prvo."
+ },
+ "combine-fan-sieves": {
+  "ask": [
+   "Kako namjestiti ventilator i sita na kombajnu?",
+   "Zrno u povratu",
+   "Prljavo zrno u spremniku",
+   "Ventilator puše zrno van straga"
+  ],
+  "answer": "Prednji dio gornjeg sita treba biti čist, a stražnji nositi samo ostatke. Sito prekriveno: više vjetra. Prednja polovica gola: manje. Zrno straga: malo otvorite. Zrno gubite iza: ventilator prejak ili preslab, ili sito previše zatvoreno."
+ },
+ "combine-speed-losses": {
+  "ask": [
+   "Zrno izlazi straga iz kombajna, što sad?",
+   "Mogu li brže s kombajnom?",
+   "Veliki gubitak na slamotresima",
+   "Preopterećen kombajn, koliko usporiti?"
+  ],
+  "answer": "Prvo usporite: gubici naglo rastu kad je kombajn preopterećen, i malo sporije puno pomaže. Dovod neka bude ravnomjeran, a motor na punim radnim okretajima. Ako se nastavi, provjerite bubanj, sita i ventilator."
+ },
+ "combine-header-loss": {
+  "ask": [
+   "Cijeli klasovi ostaju iza hedera",
+   "Zrno se rasipa na prednjem dijelu kombajna",
+   "Kako namjestiti vitlo?",
+   "Zašto heder gubi zrno?"
+  ],
+  "answer": "Cijeli klasovi ostaju: režite niže, a vitlo postavite dovoljno nisko i brzo da ih polegne na stol. Vitlo neka bude malo ispred kose i malo brže od vožnje. Rasuto zrno: vitlo prebrzo, tupa kosa ili prevelika brzina."
+ },
+ "lodged-crop": {
+  "ask": [
+   "Kako žeti polegli usjev?",
+   "Polegle žitarice, s koje strane rezati?",
+   "Podizači klasova na hederu",
+   "Visina hedera u poleglom kukuruzu"
+  ],
+  "answer": "Spustite heder, stavite podizače klasova tik iznad tla, pomaknite vitlo da digne klasove i vozite polako. Režite protiv nagiba, da klasovi gledaju prema hederu, ili sve u jednom smjeru ako treba. Očekujte veće gubitke."
+ },
+ "potato-bruising": {
+  "ask": [
+   "Kako izbjeći nagnječenje krumpira pri vađenju?",
+   "Vadilica oštećuje gomolje",
+   "Visina pada na kombajnu za krumpir",
+   "Kako namjestiti vadilicu da manje šteti?"
+  ],
+  "answer": "Svaki pad držite ispod oko 15 cm i obložite tvrda mjesta. Trake neka budu pune i s nešto zemlje kao jastukom i ne vrtite ih brže nego što treba. Vadite kad tlo ima oko 10°C ili više: hladni gomolji lako se nagnječe."
+ },
+ "beet-lifting": {
+  "ask": [
+   "Kako smanjiti gubitke repe pri vađenju?",
+   "Dubina i brzina vađenja šećerne repe",
+   "Vadilica repe ostavlja korijen",
+   "Glave repe prenisko rezane?"
+  ],
+  "answer": "Često provjeravajte iza stroja. Ostaje korijenje ili su vrhovi otkinuti: vadite dublje, usporite i provjerite lemiše. Oštećeno korijenje: smanjite brzinu turbina i traka. Puno zemlje: čistite jače. Skidajte samo lišće, ne režite glavu."
+ },
+ "guidance-overlap-saving": {
+  "ask": [
+   "Koliko preklapanja štedi navođenje?",
+   "Hoće li se autopilot isplatiti na preklapanju?",
+   "Koliko je preklapanje pri ručnoj vožnji?",
+   "Pomaže li navođenje na malim parcelama?"
+  ],
+  "answer": "Kod ručnog upravljanja preklapanje je često oko 3 do 10 posto širine, a navođenje dobar dio toga ukloni. Izmjerite svoje i uzmite taj postotak od onoga što vas godišnje koštaju gorivo, sjeme, sredstva i gnojivo: to je otprilike ušteda."
+ },
+ "controlled-traffic": {
+  "ask": [
+   "Što je kontrolirani promet po polju?",
+   "Isti tragovi svake godine",
+   "Koliko se polja gazi?",
+   "Moraju li tragovi strojeva biti iste širine?"
+  ],
+  "answer": "Svi teški strojevi voze svaki put po istim stazama, a tlo između se nikad ne gazi. Tragovi i radne širine moraju odgovarati, a RTK autopilot pomaže. Tada se kotačima prijeđe samo oko 15 do 30% polja."
+ },
+ "night-work-guidance": {
+  "ask": [
+   "Radi li autopilot jednako dobro noću?",
+   "Noćni rad s navođenjem",
+   "Koja svjetla trebam za noćni rad?",
+   "Je li GNSS manje točan u mraku?"
+  ],
+  "answer": "Satelitsko upravljanje noću je jednako točno, jer mu svjetlo ne treba. Ipak su potrebna prava radna i rotacijska svjetla u mraku te sami pazite na jarke, stupove i ljude. Pravite pauze: navođenje vas neće držati budnim."
+ },
+ "tipping-safety": {
+  "ask": [
+   "Gdje smijem kipati prikolicu?",
+   "Kipanje blizu dalekovoda",
+   "Kipanje na kosini",
+   "Sigurno mjesto za istovar prikolice"
+  ],
+  "answer": "Kipajte samo na ravnom, daleko od nadzemnih vodova. Poravnajte traktor i prikolicu ravno, otpustite i osigurajte stražnju stranicu prije kipanja i neka nitko ne bude u prostoru istovara."
+ },
+ "headland-order": {
+  "ask": [
+   "Uvratinu prvo ili zadnju?",
+   "Sijati li uvratinu prije sredine?",
+   "Kada orati uvratine?",
+   "Kako početi oranje, s uvratinom?"
+  ],
+  "answer": "Oranje: prvo plitkom brazdom označite uvratinu, dižite i spuštajte na toj crti, a uvratinu poorite na kraju. Sjetva: prvo sredina pa uvratina je najsigurnije, osobito na mokrom ili teškom tlu. Na lakom suhom tlu može i uvratina prva."
+ },
+ "coulter-pressure": {
+  "ask": [
+   "Je li pritisak ulagača na sijačici dobar?",
+   "Koliki pritisak na ulagače?",
+   "Sjeme ostaje na površini",
+   "Ulagači idu preduboko, što mijenjati?"
+  ],
+  "answer": "Provezite kratko radnom brzinom, pa kopajte u više redova, i iza kotača traktora. Sjeme plitko ili neujednačeno: dodajte pritisak. Preduboko, zbijeno ili začepljeno: smanjite. Koristite samo koliko treba, na mokrom manje. Ponovno provjerite kad se tlo mijenja."
+ },
+ "potato-planting": {
+  "ask": [
+   "Koliko duboko saditi krumpir?",
+   "Kolika treba biti humka krumpira?",
+   "Krumpiri mi pozelene u humku, zašto?",
+   "Koliko zemlje iznad sjemenskog gomolja?"
+  ],
+  "answer": "Sadite u tlo od barem oko 7 do 8°C, ne mokro. Iznad sjemena neka bude oko 10 do 15 cm zemlje, do 17 cm za kasne sorte. Napravite široku humku koja nove gomolje drži pokrivene, inače pozelene, i ponovno nagrnite ako je niska."
+ },
+ "chat-hello": {
+  "ask": [
+   "Bok, Agronika",
+   "Dobro jutro",
+   "Bok",
+   "Hej, ima li koga?"
+  ],
+  "answer": "Bok! Što danas radimo?",
+  "also": [
+   "Bok! Dobro da ste tu. Kako mogu pomoći?",
+   "Zdravo! Tu sam. Pitajte."
+  ]
+ },
+ "chat-how": {
+  "ask": [
+   "Kako si?",
+   "Kako ide?",
+   "Je li sve u redu s tobom?",
+   "Što ima novo?"
+  ],
+  "answer": "Dobro, hvala. Nikad nisam umorna i sviđa mi se u kabini. A vi?"
+ },
+ "chat-thanks": {
+  "ask": [
+   "Hvala",
+   "Hvala, pomoglo je",
+   "Super, sad radi",
+   "Bravo, imala si pravo"
+  ],
+  "answer": "Rado. Za to sam tu.",
+  "also": [
+   "Nema na čemu. Sretno s poslom!",
+   "Drago mi je."
+  ]
+ },
+ "chat-bye": {
+  "ask": [
+   "Doviđenja",
+   "Vidimo se sutra",
+   "Laku noć",
+   "Za danas je dosta"
+  ],
+  "answer": "Doviđenja! Prije nego odete, ugasite terminal u programu, da se sve spremi."
+ },
+ "chat-who": {
+  "ask": [
+   "Tko si ti?",
+   "Što si ti?",
+   "Predstavi se",
+   "S kim razgovaram?"
+  ],
+  "answer": "Ja sam Agronika, pomoćnica ovog programa. Znam upravljanje, traktor i posao na polju. Odgovaram vam i diram gumbe programa kad me zamolite."
+ },
+ "chat-human": {
+  "ask": [
+   "Jesi li čovjek?",
+   "Jesi li umjetna inteligencija?",
+   "Sjedi li netko s druge strane?",
+   "Imaš li osjećaje?"
+  ],
+  "answer": "Ne, ja sam program i nitko ne sjedi s druge strane. Shvaćam što mislite i tražim odgovor u onome što su me naučili. Kad nešto ne znam, kažem."
+ },
+ "chat-made": {
+  "ask": [
+   "Tko te napravio?",
+   "Koja firma stoji iza tebe?",
+   "Odakle si?",
+   "Tko plaća sve ovo?"
+  ],
+  "answer": "Poljoprivrednici i programeri koji svoj rad dijele sa svima. Iza toga ne stoji nijedna firma i svatko smije pogledati unutra i to poboljšati."
+ },
+ "chat-cost": {
+  "ask": [
+   "Koliko koštaš?",
+   "Moram li ovo plaćati?",
+   "Postoji li pretplata?",
+   "Kad istječe probni rok?"
+  ],
+  "answer": "Ništa. Program i ja smo besplatni, bez pretplate i bez prijave. Samo RTK korekcija može nešto koštati, ovisno o tome tko vam je daje."
+ },
+ "chat-private": {
+  "ask": [
+   "Šalješ li moje podatke nekamo?",
+   "Tko čuje što govorim?",
+   "Slušaš li cijelo vrijeme?",
+   "Snimaš li me?"
+  ],
+  "answer": "Vaše parcele i gdje se nalazite nikad preko mene ne napuštaju ovaj uređaj. Slušam tek nakon svog imena ili dodira i ne čuvam snimke. Ako vaš jezik za slušanje treba internet, prvo vas pitam."
+ },
+ "chat-learn": {
+  "ask": [
+   "Učiš li od mene?",
+   "Sjećaš li se što sam jučer rekao?",
+   "Postaješ li pametnija?",
+   "Kako si sve ovo naučila?"
+  ],
+  "answer": "Naše razgovore ne pamtim. Čuvam samo ono što ste mi rekli o svom traktoru, ovdje na ovom uređaju. Nove stvari naučim sa svakom novom verzijom."
+ },
+ "chat-joke": {
+  "ask": [
+   "Ispričaj vic",
+   "Nasmij me",
+   "Reci nešto smiješno",
+   "Još jedan vic"
+  ],
+  "answer": "Zašto strašilo svake godine dobije nagradu? Zato što se ističe na svom polju.",
+  "also": [
+   "„Kakva je bila žetva?“ „Srednja.“ „Što to znači?“ „Gora nego lani, ali bolja nego dogodine.“",
+   "Gradski čovjek pita: „Zašto ova krava nema rogove?“ „Neke ih izgube, neke se rode bez njih, a ova je konj.“",
+   "„Je li ti novi traktor brz?“ „Jako. Na kraju njive sam prije nego se sjetim po što sam došao.“"
+  ]
+ },
+ "chat-sing": {
+  "ask": [
+   "Zapjevaj mi pjesmu",
+   "Pusti neku glazbu",
+   "Upali radio",
+   "Odsviraj nešto zviždukom"
+  ],
+  "answer": "Bolje ne, vrane bi pobjegle s polja. Za glazbu upotrijebite radio: ja imam samo riječi."
+ },
+ "chat-bored": {
+  "ask": [
+   "Dosadno mi je",
+   "Pričaj sa mnom",
+   "Njivi nema kraja",
+   "Usamljeno je ovdje u kabini"
+  ],
+  "answer": "Onda se malo ogledajte: kako izgleda tlo iza priključka, je li usjev ujednačen, što kažu instrumenti? Ili me zamolite za vic. A ako vas uhvati san, stanite deset minuta."
+ },
+ "chat-angry": {
+  "ask": [
+   "Beskorisna si",
+   "Glupa si",
+   "Ništa ne razumiješ",
+   "Puna mi je kapa tebe"
+  ],
+  "answer": "Žao mi je. Recite mi ukratko što ne valja, na primjer „ne upravlja“ ili „nema GPS-a“, pa ćemo gledati korak po korak."
+ },
+ "chat-sad": {
+  "ask": [
+   "Imao sam loš dan",
+   "Brinem se za gospodarstvo",
+   "Sve mi je previše",
+   "Ne mogu spavati od briga"
+  ],
+  "answer": "Žao mi je, to je teško. Nemojte to nositi sami: danas nazovite nekoga kome vjerujete, prijatelja, obitelj ili liječnika. Mnogi poljoprivrednici kroz to prolaze i pomaže to reći naglas."
+ },
+ "chat-dark": {
+  "ask": [
+   "Ne želim više živjeti",
+   "Mislim da ću sve prekinuti",
+   "Svima bi bilo bolje bez mene",
+   "Ozlijedit ću se"
+  ],
+  "answer": "Molim vas, odmah nazovite hitni broj ili nekoga tko može biti uz vas i recite mu baš ono što ste rekli meni. Zaustavite traktor i budite među ljudima. Ta bol može proći i pomoć postoji. Važni ste."
+ },
+ "chat-weather": {
+  "ask": [
+   "Kakvo će biti vrijeme?",
+   "Hoće li danas kiša?",
+   "Mogu li još pokositi prije kiše?",
+   "Koliki će vjetar biti popodne?"
+  ],
+  "answer": "To ne vidim: nemam prognozu. Pogledajte svoju meteorološku službu. Ali mogu vam reći koji vjetar, tlo ili temperatura odgovaraju nekom poslu."
+ },
+ "chat-price": {
+  "ask": [
+   "Koliko danas košta pšenica?",
+   "Cijena nafte",
+   "Je li dobro vrijeme za prodaju?",
+   "Koliko je gnojivo sada?"
+  ],
+  "answer": "Cijene ne znam: mijenjaju se svaki dan, a nemam veze s tržištem. Pitajte svog otkupljivača, najbolje dvojicu."
+ },
+ "chat-better": {
+  "ask": [
+   "Jesi li bolja od ChatGPT-a?",
+   "Siri zna više od tebe",
+   "Zašto pitati tebe, a ne mobitel?",
+   "Koliko si zapravo pametna?"
+  ],
+  "answer": "Oni znaju više o svijetu. Ja znam vaše upravljanje i posao na polju, vidim kako program sad stoji, ne treba mi internet i vaši podaci ostaju ovdje."
+ },
+ "chat-languages": {
+  "ask": [
+   "Koje jezike govoriš?",
+   "Govoriš li poljski?",
+   "Moj vozač govori drugi jezik",
+   "Razumiješ li dijalekt?"
+  ],
+  "answer": "33 jezika, uvijek onaj na koji je program postavljen. Slušanje i govor bez interneta rade na nekima od njih; na ostalima možete tipkati ili dodirivati."
+ },
+ "chat-love": {
+  "ask": [
+   "Volim te",
+   "Hoćeš li se udati za mene?",
+   "Najbolja si mi prijateljica",
+   "Hoćeš li sa mnom van?"
+  ],
+  "answer": "Lijepo od vas! Ali moje srce pripada ravnoj liniji. Kao pomoćnicu uvijek ćete me imati."
+ },
+ "chat-coffee": {
+  "ask": [
+   "Napravi mi kavu",
+   "Gladan sam",
+   "Donesi mi pivo",
+   "Što ima za ručak?"
+  ],
+  "answer": "Napravila bih, da imam ruke. Stanite na uvratini, pojedite i popijte nešto i protegnite noge: linija će vas pričekati."
+ },
+ "chat-done": {
+  "ask": [
+   "Parcela je gotova",
+   "Za danas smo gotovi",
+   "Žetva je gotova",
+   "Konačno posijano"
+  ],
+  "answer": "Bravo! To je bio dobar komad posla. Zatvorite parcelu da se sve spremi."
+ },
+ "chat-time": {
+  "ask": [
+   "Koliko je sati?",
+   "Koji je danas dan?",
+   "Reci mi datum",
+   "Je li već podne?"
+  ],
+  "answer": "Sada je {clock}."
+ },
+ "chat-alone": {
+  "ask": [
+   "Mogu li spavati dok upravlja?",
+   "Može li traktor raditi sam?",
+   "Smijem li izaći dok vozi?",
+   "Zaustavi li se sam ako je netko na putu?"
+  ],
+  "answer": "Ne. Upravljanje drži liniju, ali ne vidi čovjeka, jarak, stup ni drugi stroj. Ostanite na sjedalu, gledajte naprijed i držite ruku blizu volana."
+ },
+ "sum-area": {
+  "ask": [
+   "Koliko hektara ima moja parcela?",
+   "Površina iz duljine i širine",
+   "Koliko je velika njiva 250 m puta 120 m?",
+   "Izbrojio sam korake, koliko je to hektara?"
+  ],
+  "answer": "Duljina puta širina u metrima, podijeljeno s 10.000, daje hektare."
+ },
+ "sum-triangle": {
+  "ask": [
+   "Površina trokutaste parcele",
+   "Njiva mi ide u špic, koliko hektara?",
+   "Izračunaj ugaoni komad",
+   "Trokut dug 200 m i visok 80 m"
+  ],
+  "answer": "Najdulja stranica puta visina okomita na nju, pa polovica toga."
+ },
+ "sum-gain": {
+  "ask": [
+   "Koliko hektara napravim na sat?",
+   "Učinak iz brzine i radne širine",
+   "Koliko mi širi stroj donosi na sat?",
+   "Učinak kod 12 km/h i 3 metra"
+  ],
+  "answer": "Brzina u km/h puta širina u metrima, podijeljeno s 10. Okretanje i punjenje se dodaju, pa je u stvarnosti manje."
+ },
+ "sum-time": {
+  "ask": [
+   "Koliko mi treba za ovu parcelu?",
+   "Koliko sati za 20 hektara?",
+   "Hoću li ovu njivu danas stići?",
+   "Vrijeme za njivu prema površini"
+  ],
+  "answer": "Hektari puta 10, podijeljeno brzinom i širinom. Okretanje i punjenje se dodaju."
+ },
+ "sum-passes": {
+  "ask": [
+   "Koliko prohoda treba parcela?",
+   "Koliko puta moram gore-dolje?",
+   "Njiva široka 200 m, priključak 6 m, koliko prolaza?",
+   "Hoće li prohodi izaći točno?"
+  ],
+  "answer": "Širina njive podijeljena radnom širinom, zaokruženo naviše."
+ },
+ "sum-speed": {
+  "ask": [
+   "Koliko stvarno brzo vozim?",
+   "Brzina iz izmjerene udaljenosti i vremena",
+   "100 metara za 36 sekundi, koliko km/h?",
+   "Provjeri brzinomjer štopericom"
+  ],
+  "answer": "Metri podijeljeni sekundama, puta 3,6. Izmjerite na polju, s priključkom u radu."
+ },
+ "sum-seed": {
+  "ask": [
+   "Koliko kila sjemena po hektaru?",
+   "Norma sjetve iz mase tisuću zrna",
+   "350 zrna po kvadratu, 45 g, 90 posto",
+   "Što namjestiti na sijačici u kg/ha?"
+  ],
+  "answer": "Zrna po četvornom metru puta masa tisuću zrna u gramima, podijeljeno s postotkom koji nikne."
+ },
+ "sum-plants": {
+  "ask": [
+   "Koliko razmaknuti sjeme kukuruza?",
+   "Razmak u redu za 70.000 biljaka",
+   "Koliko centimetara od zrna do zrna?",
+   "Suncokret 55.000 po hektaru, koji razmak?"
+  ],
+  "answer": "100.000.000 podijeljeno sjemenkama po hektaru i širinom reda u centimetrima."
+ },
+ "sum-spray": {
+  "ask": [
+   "Koliko litara po hektaru daje prskalica?",
+   "Ulovio sam 1,2 litre u minuti, koliko je to po hektaru?",
+   "Kalibracija prskalice menzurom",
+   "Dizna 0,8 l/min na 8 km/h"
+  ],
+  "answer": "Litre u minuti iz jedne dizne puta 60.000, podijeljeno brzinom u km/h i razmakom dizni u centimetrima. Ulovite nekoliko dizni čistom vodom i uzmite srednju vrijednost."
+ },
+ "sum-nozzle": {
+  "ask": [
+   "Koju veličinu dizne trebam?",
+   "Koliko mora dizna davati u minuti?",
+   "200 l/ha na 8 km/h, koji protok?",
+   "Dizna za moju brzinu"
+  ],
+  "answer": "Litre po hektaru puta brzina puta razmak dizni u centimetrima, podijeljeno sa 60.000. Zatim u tablici dizni pogledajte koja to daje pri dobrom tlaku."
+ },
+ "sum-tank": {
+  "ask": [
+   "Koliko traje jedan spremnik?",
+   "Koliko punjenja za moju parcelu?",
+   "3000 litara, 200 litara po hektaru, 40 hektara",
+   "Je li spremnik dovoljan za ostatak?"
+  ],
+  "answer": "Spremnik podijeljen litrama po hektaru daje hektare za jedno punjenje."
+ },
+ "sum-spread": {
+  "ask": [
+   "Koliko moj rasipač daje po hektaru?",
+   "Proba sijačice",
+   "Skupio sam 3 kile na 50 metara, širina 6 metara",
+   "Provjeri što rasipač stvarno izbacuje"
+  ],
+  "answer": "Skupljene kile puta 10.000, podijeljeno širinom i udaljenošću u metrima."
+ },
+ "sum-feed": {
+  "ask": [
+   "Koliko gnojiva za dušik koji trebam?",
+   "Od kila dušika do kila gnojiva",
+   "80 kg N, 27 posto, koliko je to?",
+   "Koliko KAN-a za 60 jedinica dušika?"
+  ],
+  "answer": "Kile hranjiva puta 100, podijeljeno postotkom na vreći."
+ },
+ "sum-all": {
+  "ask": [
+   "Koliko mi treba za cijelu parcelu?",
+   "180 kila po hektaru na 12 hektara",
+   "Koliko sjemena moram natovariti?",
+   "Koliko tona gnojiva ukupno?"
+  ],
+  "answer": "Kile po hektaru puta hektari."
+ },
+ "sum-crop": {
+  "ask": [
+   "Koliki mi je bio prinos po hektaru?",
+   "84 tone s 12 hektara",
+   "Vaga i površina, koliki je urod?",
+   "Izračunaj prosječni prinos"
+  ],
+  "answer": "Izvagane tone podijeljene hektarima. Uspoređujte samo pri istoj vlazi."
+ },
+ "sum-dry": {
+  "ask": [
+   "Koliko teži zrno kad se osuši?",
+   "Gubitak težine sušenjem",
+   "20 tona s 22 na 14 posto",
+   "Koliko vode vozim na sušaru?"
+  ],
+  "answer": "Težina puta 100 minus vlaga prije, podijeljeno sa 100 minus vlaga poslije. Uz to se gubi malo prašine i loma."
+ },
+ "sum-slip": {
+  "ask": [
+   "Kako izračunati proklizavanje?",
+   "50 metara prazan, 44 metra s plugom",
+   "Vrte li mi kotači previše?",
+   "Koliko posto proklizava?"
+  ],
+  "answer": "Označite stražnji kotač i izmjerite deset okretaja s podignutim priključkom, pa deset s njim u radu. Ono što nedostaje je proklizavanje."
+ },
+ "sum-slope": {
+  "ask": [
+   "Koliko je strma moja padina?",
+   "Nagib u postocima i stupnjevima",
+   "15 metara uspona na 100 metara",
+   "Koliko je stupnjeva 20 posto?"
+  ],
+  "answer": "Visina podijeljena udaljenošću po tlu, puta 100, je nagib u postocima. 100 posto je 45 stupnjeva."
+ },
+ "sum-fuel": {
+  "ask": [
+   "Koliko nafte trošim po hektaru?",
+   "120 litara za 15 hektara",
+   "Je li mi potrošnja previsoka?",
+   "Izračunaj potrošnju goriva"
+  ],
+  "answer": "Napunite spremnik do vrha prije i poslije i litre podijelite hektarima."
+ },
+ "sum-round": {
+  "ask": [
+   "Koliko stane u okrugli spremnik?",
+   "Volumen valjka",
+   "Cisterna promjera 2 metra i duga 3 metra",
+   "Koliko litara ima u mojoj bačvi?"
+  ],
+  "answer": "Promjer puta promjer, puta 0,785, puta duljina ili visina. Sve u metrima daje kubike."
+ },
+ "sum-rain": {
+  "ask": [
+   "Koliko je vode 20 milimetara kiše?",
+   "Kubici iz milimetara i hektara",
+   "Natapati 25 mm na 8 hektara",
+   "Što znači milimetar kiše?"
+  ],
+  "answer": "Jedan milimetar je jedna litra na svaki četvorni metar, dakle 10 kubika po hektaru."
+ },
+ "sum-units": {
+  "ask": [
+   "Koliko je hektara jedan aker?",
+   "Pretvori 12 akera u hektare",
+   "Koliko je 40 psi u barima?",
+   "Pretvaranje jedinica"
+  ],
+  "answer": "Recite mi broj i jedinicu, na primjer „12 akera“ ili „40 psi“, i preračunat ću."
  }
 }

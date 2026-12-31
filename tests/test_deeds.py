@@ -68,6 +68,8 @@ class Ways(unittest.TestCase):
         # As the recogniser writes them: "стоп" and "ок" came back in Latin letters. A Pole's "no" is "well, yes", and much too near to "nie".
         for lang, said, yes in (("uk", "Stop!", False), ("uk", "Ok.", True), ("hu", "Állj!", False), ("hu", "Nem, köszönöm.", False), ("de", "Stop!", False), ("pl", "No.", None), ("pl", "No tak.", True)):
             self.assertIs(DEEDS[lang].answer(said), yes, (lang, said))
+        for lang, said, like in (("en", "Do it.", True), ("en", "Yes.", False), ("en", "Don't.", False), ("hu", "Csináld!", True), ("hu", "Igen.", False), ("hu", "Mehet.", False), ("de", "Ja.", False)):
+            self.assertIs(DEEDS[lang].nearly_no(said), like, (lang, said))
 
 
 class Heard(unittest.TestCase):
@@ -133,6 +135,16 @@ class Heard(unittest.TestCase):
     def test_a_small_mistake_is_asked_back(self):
         self.assertEqual(DEEDS["hu"].heard("Kapcsol be a kormányzást"), {"id": "steer-on", "cm": None, "sure": False})
         self.assertEqual(DEEDS["hu"].heard("Kapcsol ki a kormányzást"), {"id": "steer-off", "cm": None, "sure": True})      # off: nearly is enough
+
+    def test_a_word_that_was_hardly_heard(self):
+        """It is asked back when another word that sounds nearly the same would make another thing of it, and only then. A number always is such a word."""
+        for lang, text, doubt, sure in (("hu", "Kapcsold be a kontúrt.", ["be"], False), ("hu", "Kapcsold be a kontúrt.", ["kapcsold", "a", "kontúrt"], True), ("hu", "Kapcsold be a kontúrt.", [], True),
+                                        ("hu", "Rakd a nyomot jobb felé hét centit.", ["hét"], False), ("hu", "Rakd a nyomot jobb felé 7 centit.", ["7"], False), ("hu", "Rakd a nyomot jobb felé hét centit.", ["nyomot"], True),
+                                        ("en", "Switch the contour on.", ["on"], False), ("en", "Switch the contour on.", ["switch"], True), ("de", "Schalte die Lenkung ein.", ["schalte"], True)):
+            got = DEEDS[lang].heard(text, doubt=doubt)
+            self.assertEqual(got and got["sure"], sure, (text, doubt, got))
+        # Letting go of the steering never takes a second try.
+        self.assertTrue(DEEDS["hu"].heard("Kapcsold ki a kormányzást!", doubt=["ki"])["sure"])
 
     def test_start_is_asked_back(self):
         """A driver said "stop steering", and it was written down as "Start steering."."""

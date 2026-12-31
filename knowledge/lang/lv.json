@@ -632,7 +632,6 @@
   "ask": [
    "Cik ir satelītu?",
    "Kur redzēt GPS datus?",
-   "Korekcijas vecums",
    "Parādi HDOP",
    "Redzamo satelītu skaits",
    "Cik svaigi ir korekcijas dati?",
@@ -1711,15 +1710,11 @@
   "ask": [
    "Ko tu proti?",
    "Ko es tev drīkstu jautāt?",
-   "Kas tu esi?",
-   "Sveiks",
    "Palīdzi man",
-   "Vai tu esi robots vai cilvēks?",
-   "Kam tu noderi?",
-   "Iedod jautājuma piemēru",
-   "Vai vari braukt manā vietā vai tikai runāt?"
+   "Dod piemēra jautājumu",
+   "Vai tu māki arī ko darīt vai tikai runāt?"
   ],
-  "answer": "Es pazīstu šo termināli: stūrēšanu, GPS, līnijas, laukus, tīklus un iestatījumus. Paskaidroju un parādu, kur pieskarties. Es nekad nestūrēju, neko nepārslēdzu un nemainu."
+  "answer": "Es zinu šo programmu, jūsu traktoru un lauka darbus. Jautājiet vai sakiet, ko darīt: „ieslēdz stūrēšanu”, „aprēķini platību”, „kur liekams riteņu leņķa sensors?”. Zinu arī pirmo palīdzību."
  },
  "tractor-check": {
   "ask": [
@@ -1760,5 +1755,3420 @@
    "Pasakiet, ko uzlabot"
   ],
   "answer": "Vērtības ir kreisajā pusē, „{app:Auto Steer Configuration}”. Mainiet pa vienai, maziem soļiem, un sākumā brauciet lēni."
+ },
+ "fit-plan": {
+  "ask": [
+   "Palīdzi man to uzstādīt uz traktora",
+   "Kur kas jāliek?",
+   "Man ir kaste ar detaļām, ko tālāk?",
+   "Uzstādīšanas pamācība"
+  ],
+  "answer": "Pastāstiet, kas jums ir, un es pateikšu, kur katra daļa liekama un kāpēc."
+ },
+ "fit-sensor": {
+  "ask": [
+   "Kur liek riteņu leņķa sensoru?",
+   "Kurā tilta pusē montēt leņķa sensoru?",
+   "Stūrēšanas sensora stiprinājums pie tilta",
+   "Sensora uzstādīšana šarnīrtraktorā"
+  ],
+  "answer": "Tas daudzas reizes sekundē pasaka programmai, kurp skatās riteņi. Tāpēc tas jāliek tur, kur stūre griežas, un tam jāseko bez mazākās vaļības."
+ },
+ "fit-sensor-kind": {
+  "ask": [
+   "Kuru riteņu leņķa sensoru pirkt?",
+   "Kā pieslēgt leņķa sensora vadus?",
+   "Vai der potenciometrs riteņu leņķim?",
+   "Vai sensoram vajag 5 voltus?"
+  ],
+  "answer": "Tādu, kas darbojas ar 5 voltiem un atdod 0 līdz 5 voltus. Šos lieto visvairāk; skaitļi ir sensora un kastes lielā spraudņa kontakti."
+ },
+ "fit-box": {
+  "ask": [
+   "Kur liek vadības kasti?",
+   "Kurā vietā kabīnē likt kasti?",
+   "Vai kasti drīkst likt otrādi?",
+   "Kāpēc kaste jāpiestiprina tik stingri?"
+  ],
+  "answer": "Kabīnē, zemu, piemēram, blakus sēdeklim. Pieskrūvēta stingri, līmenī un taisni gar traktoru."
+ },
+ "fit-inside": {
+  "ask": [
+   "Kas ir kastes iekšā?",
+   "Ko dara Teensy?",
+   "Kādi čipi ir uz All-in-One plates?",
+   "Atvēru kasti, ko es redzu?"
+  ],
+  "answer": "All-in-One plate ar šīm daļām uz tās:"
+ },
+ "fit-plug": {
+  "ask": [
+   "Kas ir uz kura lielā spraudņa kontakta?",
+   "Kastes elektriskā shēma",
+   "AMPSEAL kontaktu izvietojums",
+   "Kurā kontaktā iet motors?"
+  ],
+  "answer": "Pieskarieties kontaktam, un es pateikšu, kam tas domāts."
+ },
+ "fit-antenna": {
+  "ask": [
+   "Kur uz jumta liek antenu?",
+   "Labākā vieta GPS antenai",
+   "Vai antenu drīkst likt uz motora pārsega?",
+   "Vai antenai vajag metāla plāksni?"
+  ],
+  "answer": "Uz jumta, ārpusē, ar brīvu skatu uz visām debesīm, uz traktora viduslīnijas."
+ },
+ "fit-two-antennas": {
+  "ask": [
+   "Vajag vienu antenu vai divas?",
+   "Ko dod otra antena?",
+   "Vai ar vienu antenu pietiek?",
+   "Cik tālu viena no otras jābūt divām antenām?"
+  ],
+  "answer": "Pietiek ar vienu kopā ar slīpuma sensoru kastē."
+ },
+ "fit-drive": {
+  "ask": [
+   "Kas lai groza stūri?",
+   "Elektromotors vai hidraulikas vārsts?",
+   "Kuru stūrēšanas motoru izvēlēties?",
+   "Kas der vecam traktoram stūrēšanai?"
+  ],
+  "answer": "Vispirms paskatieties, kas traktoram jau ir."
+ },
+ "fit-hydraulic": {
+  "ask": [
+   "Kā pieslēgt hidraulisko stūrēšanas vārstu?",
+   "Četras vai piecas šļūtenes pie stūres agregāta",
+   "Kādu vārstu bloku man vajag?",
+   "Kur hidraulikā liek stūrēšanas vārstu?"
+  ],
+  "answer": "Saskaitiet šļūtenes pie stūres agregāta zem stūres rata."
+ },
+ "fit-power": {
+  "ask": [
+   "No kurienes kaste ņem barošanu?",
+   "Kādu drošinātāju vajag kastei?",
+   "Man traktoram ir 24 volti",
+   "Cik resniem jābūt vadiem?"
+  ],
+  "answer": "Tieši no akumulatora, caur drošinātāju un slēdzi, ko var aizsniegt no sēdekļa."
+ },
+ "fit-override": {
+  "ask": [
+   "Kā tas pamana, ka satveru stūri?",
+   "Ko darīt, ja pats griežu, kamēr tas stūrē?",
+   "Spiediena sensors vai strāvas sensors?",
+   "Kam zobots disks uz stūres statņa?"
+  ],
+  "answer": "Tiklīdz satverat stūri, tam tā jāatlaiž. Nebrauciet ar to, kamēr tas nenotiek."
+ },
+ "fit-switches": {
+  "ask": [
+   "Kā pieslēgt stūrēšanas slēdzi?",
+   "Kur pieslēgt darba slēdzi?",
+   "Poga vai slēdzis stūrēšanai?",
+   "Gribu pogu uz sviras, lai sāktu stūrēt"
+  ],
+  "answer": "Abi tikai savieno savu kontaktu ar masu, tāpēc spriegumu tiem nevajag."
+ },
+ "fit-first-test": {
+  "ask": [
+   "Viss iebūvēts, ko pārbaudīt vispirms?",
+   "Pirmā ieslēgšana pēc montāžas",
+   "Kādā secībā izmēģināt?",
+   "Kontrolsaraksts pēc uzstādīšanas"
+  ],
+  "answer": "Vienu pēc otra, lēnām, un stūrēšanu pēdējo:"
+ },
+ "how-steering": {
+  "ask": [
+   "Kā tas stūrē pats?",
+   "Izskaidro, kā strādā automātiskā stūrēšana",
+   "Kas notiek starp satelītu un riteni?",
+   "Kāpēc vajag tīkla kabeli?"
+  ],
+  "answer": "Uztvērējs pasaka, kur traktors ir, slīpuma sensors, kā tas sasveries, un riteņu leņķa sensors, kurp skatās riteņi. Programma to salīdzina ar jūsu līniju un pasaka kastei, cik tālu stūrēt. Motors vai vārsts to izdara, daudzas reizes sekundē."
+ },
+ "how-rtk": {
+  "ask": [
+   "Kā GPS var būt precīzs līdz centimetram?",
+   "Kā strādā RTK?",
+   "Kam vajag korekcijas datus?",
+   "Kāpēc telefona GPS ir daudz sliktāks?"
+  ],
+  "answer": "Viens pats uztvērējs kļūdās par metru vai diviem. Tuvumā esoša stacija stāv precīzi zināmā vietā, tāpēc redz, cik satelīti šobrīd kļūdās, un pasaka to jūsu uztvērējam. Paliek 2 līdz 3 cm."
+ },
+ "how-tilt": {
+  "ask": [
+   "Kam vajag slīpuma sensoru?",
+   "Ko dara žiroskops?",
+   "Kā tas strādā nogāzē?",
+   "Kas ir IMU kastē?"
+  ],
+  "answer": "Antena atrodas apmēram 3 m augstumā. Kad traktors sasveras tikai par 1 grādu, antena jau ir 5 cm sāņus no riteņu vidus. Slīpuma sensors pasaka, cik tas sasveries, un programma to atņem."
+ },
+ "box-data": {
+  "ask": [
+   "Ko kaste saka tagad?",
+   "Nolasi datus no kastes",
+   "Cik grādus rāda riteņi?",
+   "Vai vadības kaste vispār dzīva?"
+  ],
+  "answer": "Lūk, ko kaste pasaka programmai:"
+ },
+ "counts-per-degree": {
+  "ask": [
+   "Kas ir impulsi uz grādu?",
+   "Riteņi pagriežas vairāk vai mazāk, nekā rāda ekrāns",
+   "Iestatiet man CPD",
+   "Uzliku riteņu leņķa sensoru, ko ierakstīt impulsos uz grādu?"
+  ],
+  "answer": "Tas sensora rādījumu pārvērš grādos. Par lielu: riteņi griežas vairāk, nekā prasīts, par mazu: mazāk. Neminiet: „{app:Steer Wizard}” to izmēra, kamēr braucat vienmērīgu apli ar apmēram 5 km/h ar RTK."
+ },
+ "ackermann": {
+  "ask": [
+   "Ko dara Akermana iestatījums?",
+   "Pa kreisi griežas citādi nekā pa labi",
+   "Salabot kreisos pagriezienus",
+   "Vienā pusē izmērītais leņķis neatbilst īstajam aplim, kurš iestatījums?"
+  ],
+  "answer": "Iekšējais un ārējais priekšējais ritenis negriežas vienā leņķī; šis iestatījums to izlīdzina. 100 neko nemaina. „{app:Steer Wizard}” to izmēra: braucat vienmērīgu apli pa kreisi ar apmēram 20° stūres pagriezienu, un tā aprēķina vērtību."
+ },
+ "max-steer-angle": {
+  "ask": [
+   "Kas ir lielākais stūrēšanas leņķis?",
+   "Griežas par plašu, lai gan stūre varētu vairāk",
+   "Ļaut griezties asāk",
+   "Riteņi sitas atdurē, kad autostūre stūrē"
+  ],
+  "answer": "Tas ir lielākais leņķis, ko autostūrēšana prasa no riteņiem. Uzstādiet tieši mazliet pirms mehāniskās atdures: mazāks dara pagriezienus platus, lielāks spiež atdurē. „{app:Steer Wizard}” to var atrast; tad riteņi griežas paši, tāpēc visiem jāturas tālāk."
+ },
+ "invert-was": {
+  "ask": [
+   "Sensors rāda nepareizo pusi",
+   "Tas stūrē prom no līnijas līdz galam",
+   "Apgriezt riteņu sensora virzienu",
+   "Griežu pa labi, bet skaitlis ekrānā kļūst negatīvs"
+  ],
+  "answer": "Griežot pa labi, leņķim jābūt pozitīvam. Ja rāda negatīvu, ieslēdziet „{app:Invert WAS}” sadaļā „{app:Auto Steer Configuration}”, „{app:▶ Full}”, lapā „{app:Hardware Config}”. Stāviet uz vietas un pārbaudiet, pirms lietojat autostūrēšanu."
+ },
+ "invert-motor": {
+  "ask": [
+   "Motors griežas uz nepareizo pusi",
+   "Spiežu pa labi, riteņi iet pa kreisi",
+   "Mainīt motora griešanās virzienu",
+   "Sensors rāda pareizi, bet stūre griežas pretēji"
+  ],
+  "answer": "Vispirms pārliecinieties, ka sensors labo pusi rāda pozitīvu. Ja motors joprojām griež nepareizi, pārslēdziet „{app:Invert motor}” sadaļā „{app:Auto Steer Configuration}”, „{app:▶ Full}”, lapā „{app:Hardware Config}”. Pārbaudiet stāvot ar „{app:Free Drive}”, neviena pie riteņiem."
+ },
+ "min-pwm": {
+  "ask": [
+   "Kas ir minimālā jauda, lai izkustētos?",
+   "Sīkās korekcijas nenotiek",
+   "Uzstādīt motora zemo jaudu",
+   "Motors tikai dūc un neko nedara"
+  ],
+  "answer": "„{app:Minimum To Move (low PWM)}” ir mazākā jauda, kas pārvar motora vai vārsta berzi. Palieliniet pa mazumam, līdz riteņi tikko atbild uz sīkām komandām. Par mazu: tie tās neņem vērā. Par lielu: raustīga, nemierīga stūrēšana."
+ },
+ "max-pwm": {
+  "ask": [
+   "Kāds ir motora jaudas limits?",
+   "Stūre griežas pārāk mežonīgi",
+   "Palēnināt motoru",
+   "Motors griež stūri tik strauji, ka bail, kā ierobežot?"
+  ],
+  "answer": "„{app:Max Limit (high PWM)}” lapā „{app:Gain / PWM}” ir lielākā jauda, ko motors saņem, tātad tā ierobežo, cik ātri tas griež stūri. Samaziniet, ja stūre raujas; palieliniet, ja smagā zemē nespēj pagriezt."
+ },
+ "fast-gain": {
+  "ask": [
+   "Otrs pastiprinājums lielākam ātrumam",
+   "Laukā labi, bet ātrā darbā nervozi",
+   "Stūrēt maigāk, braucot ātri",
+   "Līkumo tikai, kad braucu žigli"
+  ],
+  "answer": "Jā: „{app:Gain above 12 km/h (0: off)}” lapā „{app:Gain / PWM}”. Līdz 8 km/h stūrē parastais pastiprinājums, no 12 km/h šis, pa vidu abu sajaukums. Ar 0 viens pastiprinājums der visiem ātrumiem."
+ },
+ "deadzone": {
+  "ask": [
+   "Kas ir nejutības zona?",
+   "Motors visu laiku raustās un tikšķ",
+   "Apturēt nemitīgo stūres kustināšanu",
+   "Taisnā līnijā motors nekad neapstājas un kustas šurpu turpu"
+  ],
+  "answer": "Ja riteņi iestatīto aizturi ir „{app:Deadzone Heading (°)}” robežās no vēlamā leņķa, stūrēšana vairs nesūta jaunus leņķus un motors atpūšas. Mazliet nomierina raustīgu stūri; par daudz padara to slinku, un tā noslīd no līnijas."
+ },
+ "steer-response": {
+  "ask": [
+   "Ko dara stūrēšanas atsaucība?",
+   "Tas pārāk asi iegriežas uz līniju",
+   "Padarīt stūrēšanu mierīgāku",
+   "Ātri vai lēni, uz kuru pusi spiest?"
+  ],
+  "answer": "„{app:Steer Response}” nosaka, cik tālu uz priekšu pa līniju tā tēmē. Uz „ātri” tēmē tuvu: žigli, bet var līkumot. Uz „lēni” tēmē tālu: mierīgi, bet vēlu atgriežas uz līnijas. Mainiet maziem soļiem."
+ },
+ "speed-factor": {
+  "ask": [
+   "Kas ir ātruma koeficients?",
+   "Ātri braucot līkumo, lēni viss labi",
+   "Skatīties tālāk uz priekšu lielā ātrumā",
+   "Jo ātrāk braucu, jo vairāk šūpojas no malas uz malu"
+  ],
+  "answer": "„{app:Look-ahead Speed Factor}” lapā „{app:Deadzone / Timing}” nosaka, cik daudz tālāk Pure Pursuit tēmē, kad braucat ātrāk. Ja līkumo tikai ātrumā, mazliet palieliniet; ja ātri braucot kūtri seko, samaziniet."
+ },
+ "acquire-factor": {
+  "ask": [
+   "Kas ir piebraukšanas koeficients?",
+   "Cik stāvi tas iebrauc uz līniju",
+   "Maigāk atgriezties uz līniju",
+   "Uzbrūk līnijai kā traks vērsis"
+  ],
+  "answer": "Kad esat krietni nost no līnijas, lieto „{app:Acquire Factor}” reiz parasto skatīšanos uz priekšu. Zem 1 tēmē tuvāk un atgriežas asāk; virs 1 atgriežas maigāk. Izmēģiniet izmaiņas atklātā vietā."
+ },
+ "integral": {
+  "ask": [
+   "Ko dara integrālis?",
+   "Tas turas pāris centimetrus blakus līnijai",
+   "Pievilkt pēdējo gabaliņu uz līnijas",
+   "Vienmēr mazliet uz vienu pusi"
+  ],
+  "answer": "„{app:Integral}” lēni pieliek stūrēšanu, līdz attālums līdz līnijai pazūd. Vispirms noregulējiet nulli riteņu sensoram un sānsverei, parasti vaina ir tur. Tad palieliniet tikai mazliet: par daudz liek šūpoties pāri līnijai."
+ },
+ "stanley-sliders": {
+  "ask": [
+   "Abi Stanley slīdņi",
+   "Stanley pārlec pāri līnijai",
+   "Noregulējiet man Stanley",
+   "Ir Aggressiveness un Overshoot Reduction, kuru kad griezt?"
+  ],
+  "answer": "„{app:Aggressiveness}” velk uz līniju: vairāk ir ātrāk, bet var pāršaut pāri. „{app:Overshoot Reduction}” tam stūrē pretī, sekojot braukšanas virzienam. Līdzsvarojiet abus, līdz uz līniju nonākat ātri un bez šūpošanās. Pa vienai mazai izmaiņai."
+ },
+ "side-hill": {
+  "ask": [
+   "Nogāzes kompensācija",
+   "Nogāzē traktors slīd zemāk par līniju",
+   "Stūrēt pret kalnu slīpumā",
+   "Šķērsojot nogāzi, traktors slīd lejā, vai ir iestatījums pret to?"
+  ],
+  "answer": "„{app:Side-hill Compensation}” sadaļā „{app:▶ Full}”, lapā „{app:Algorithm}”, pieliek stūrēšanu pret kalnu par katru sānsveres grādu. Sākumā tā ir 0. Vispirms pārbaudiet sānsveres nulli, tad palieliniet pa drusciņai pazīstamā nogāzē."
+ },
+ "uturn-compensation": {
+  "ask": [
+   "U pagrieziena kompensācija",
+   "Pagrieziens sanāk par plašu vai par šauru",
+   "Lai labāk ievēro pagriezienu",
+   "Zīmēts labi, bet traktors brauc ārpus līnijas, ko mainīt?"
+  ],
+  "answer": "„{app:U-Turn Compensation}” sadaļā „{app:▶ Full}”, lapā „{app:Algorithm}”, pabīda stūrēšanu pagriezienos: uz mīnusu vairāk uz āru, uz plusu ciešāk uz iekšu. Ja traktors iet ārpus ceļa, ejiet mazliet uz plusu; ja griež iekšā, uz mīnusu."
+ },
+ "min-steer-speed": {
+  "ask": [
+   "Lēni braucot, autostūre atslēdzas",
+   "Pēc pāris sekundēm rāpus tempā tā izkrīt",
+   "Turēt stūrēšanu arī gliemeža ātrumā",
+   "Braucu ļoti lēni ar stādāmo mašīnu un stūrēšana pati izslēdzas"
+  ],
+  "answer": "Ja ātrums ir zem „{app:Min steer speed}” apmēram 8 sekundes, autostūrēšana izslēdzas. Samaziniet vērtību vai ielieciet 0 bez limita, lapā „{app:Speed Limits}”. Virs „{app:Max steer speed}” tā izslēdzas uzreiz."
+ },
+ "wheel-sensors": {
+  "ask": [
+   "Uz grambām tā pati atlaiž stūri",
+   "Atslēgšana, turot roku, ir pārāk jūtīga",
+   "Uzstādīt, cik stipri jāsatver, lai atlaiž",
+   "Uz katra bedres atslēdzas, kaut stūri neaiztiku"
+  ],
+  "answer": "Lapā „{app:Turn Sensors}” katram sensoram ir nostrādes vērtība. Autostūrēšana atlaiž, kad rādījums to sasniedz: par zemu, un grambas to izslēdz, par augstu, un jārauj stipri. Celiet vai samaziniet maziem soļiem un pārbaudiet, vai satverot vēl atlaiž."
+ },
+ "send-save": {
+  "ask": [
+   "Vai jāspiež Send+Save?",
+   "Mainīju, bet nekas nenotiek",
+   "Kā nosūtīt iestatījumus uz kastīti",
+   "Kā jaunās vērtības tiek līdz vadības blokam zem sēdekļa?"
+  ],
+  "answer": "Nospiediet „{app:Send+Save}” vai „{app:OK}” sadaļā „{app:Auto Steer Configuration}”: tā saglabā vērtības un nosūta stūrēšanas modulim. Tam vajag vadību jūsu ekrānā. Mainiet vienu lietu, nosūtiet, tad lēnām izmēģiniet."
+ },
+ "steer-defaults": {
+  "ask": [
+   "Atiestatīt stūrēšanas iestatījumus",
+   "Esmu sajaucis visus slīdņus",
+   "Atjaunot rūpnīcas stūrēšanas vērtības",
+   "Saregulēju tā, ka brauc sliktāk nekā agrāk, vai var atgriezties?"
+  ],
+  "answer": "„{app:Defaults}” sadaļā „{app:Auto Steer Configuration}” pēc jautājuma atliek stūrēšanas iestatījumus uz sākuma vērtībām. Riteņu sensora kalibrācija var būt jāatkārto, tāpēc pārbaudiet pirms braukšanas. „{app:Steer Wizard}” jūs izvadīs cauri."
+ },
+ "smart-was-needs": {
+  "ask": [
+   "Smart WAS nevāc paraugus",
+   "Smart WAS poga Apply paliek pelēka",
+   "Kā braukt Smart WAS kalibrācijai?",
+   "Paraugu skaits gandrīz nepieaug, lai gan braukāju"
+  ],
+  "answer": "Tas skaita tikai ar ieslēgtu autostūrēšanu, virs 2 km/h, tuvu līnijai un taisnos posmos; pagriezieni neskaitās. Strādājiet parasti ar gariem taisniem gājieniem. Nospiediet „{app:Apply}” pēc vismaz 200 paraugiem un 40% ticamības."
+ },
+ "heading-fusion": {
+  "ask": [
+   "Kas ir virziena sapludināšana?",
+   "Bultiņa trīc mazā ātrumā",
+   "Vairāk uzticēties IMU sensoram",
+   "Virziens lēkā kā traks"
+  ],
+  "answer": "„{app:Heading fusion}” nosaka, cik stipri GPS koriģē IMU virzienu. Vairāk: ātrāk seko GPS, bet lēni braucot nemierīgāk; mazāk: gludāk, bet lēni labo noslīdi. Sākumā ir 30 %; mainiet maz."
+ },
+ "min-gps-step": {
+  "ask": [
+   "Kas ir mazākais GPS solis?",
+   "Stāvot traktors ekrānā griežas",
+   "Neņemt vērā GPS ņirbēšanu",
+   "Kad apstājos, karte apgriežas"
+  ],
+  "answer": "Ar vienu antenu pārvietojumi, mazāki par „{app:Min GPS step}”, netiek ņemti vērā, lai virziens neleca, stāvot vai rāpojot. Ja lēkā, mazliet palieliniet; par lielu, un virziens atjaunojas vēlu."
+ },
+ "fix-to-fix": {
+  "ask": [
+   "Kas ir attālums starp pozīcijām virzienam?",
+   "Līkumos virziens atjaunojas lēni",
+   "Lai virziens reaģē ātrāk",
+   "Cik tālu jānobrauc, lai programma saprastu, uz kurieni skatās?"
+  ],
+  "answer": "Virzienu nosaka starp divām pozīcijām, starp kurām ir vismaz „{app:Fix-to-fix dist}”. Īsāks reaģē ātrāk, bet ir trokšņaināks; garāks ir stabilāks, bet lēnāks. Sākumā tas ir pusmetrs."
+ },
+ "reverse-detection": {
+  "ask": [
+   "Braucot atpakaļgaitā, traktors apgriežas",
+   "Tas nepamana, ka braucu atpakaļ",
+   "Atpazīt atpakaļgaitu",
+   "Dodot atpakaļ, zīmējums pēkšņi skatās otrā virzienā"
+  ],
+  "answer": "Ieslēdziet „{app:Reverse detection}” sadaļas „{app:Configure Vehicle…}” GPS lapā. Tad programma pēc kustības un IMU redz, ka dodat atpakaļ. Ja virziens tomēr ir nepareizs, pabrauciet pāris metrus uz priekšu."
+ },
+ "dual-antenna-settings": {
+  "ask": [
+   "Iestatījumi divām antenām",
+   "Ar divām antenām traktors rāda sāņus",
+   "Uzstādīt manu dubulto antenu",
+   "Antenas liku blakus un virziens ir nogriezts par ceturtdaļapli"
+  ],
+  "answer": "Ieslēdziet „{app:Dual GPS}” sadaļas „{app:Configure Vehicle…}” GPS lapā. „{app:Heading offset (°)}” pagriež izmērīto virzienu, līdz tas sakrīt ar traktoru, piemēram, ja antenas nav taisnā leņķī pret braukšanu. Pārbaudiet, braucot taisni."
+ },
+ "roll-filter": {
+  "ask": [
+   "Ko dara sānsveres filtrs?",
+   "Uz nelīdzenas zemes pozīcija trīc",
+   "Nogludināt slīpuma rādījumu",
+   "Slīpuma skaitlis visu laiku mirgo pāri vagām"
+  ],
+  "answer": "„{app:Roll filter}” nogludina sānsveres rādījumu. Vairāk ir mierīgāk, bet reaģē vēlāk, tāpēc mainīgās nogāzēs korekcija nāk ar kavēšanos. Palieliniet tikai, cik vajag."
+ },
+ "roll-invert": {
+  "ask": [
+   "Vai sānsvere ir pareizajā virzienā?",
+   "Nogāzē ar slīpuma sensoru kļūst sliktāk",
+   "Apgriezt sānsveres virzienu",
+   "Kā pārbaudīt, vai sensors koriģē uz pareizo pusi?"
+  ],
+  "answer": "Nosveriet traktoru pa labi, piemēram, vienu pusi uzbraucot uz kluča: sānsverei jārāda pozitīvs skaitlis. Ja rāda negatīvu, ieslēdziet „{app:Invert roll}”. Ar nepareizu pusi nogāzēs pozīcijas kļūda kļūst lielāka, nevis mazāka."
+ },
+ "gps-dot-colours": {
+  "ask": [
+   "Ko nozīmē GPS punkta krāsas?",
+   "Punkts augšā kļuvis dzintara krāsā",
+   "Sarkans punkts augšā, vai slikti?",
+   "Aplītis pie GPS teksta maina krāsu, ko katra nozīmē?"
+  ],
+  "answer": "Zaļš ir RTK fix, dzintara RTK float, zils DGPS, dzeltens parasts GPS un sarkans nozīmē, ka pozīcijas nav. Pelēks nozīmē, ka GPS dati vispār nepienāk. Precīzam darbam gaidiet zaļu."
+ },
+ "module-dot": {
+  "ask": [
+   "Moduļu lampiņa mirgo",
+   "Ekrāna augšā zibsnī gaismiņa",
+   "Ko nozīmē mirgojošais punkts?",
+   "Vakar moduļu punkts bija zaļš, šodien visu laiku mirgo"
+  ],
+  "answer": "Vienmērīgi zaļš: dzird visus gaidītos moduļus. Mirgo dzintara krāsā: daži trūkst. Mirgo sarkans: neviena. Pieskarieties, lai redzētu, kurš, un pārbaudiet tā barošanu un kabeli."
+ },
+ "section-colours": {
+  "ask": [
+   "Ko nozīmē sekciju pogu krāsas?",
+   "Vienai sekcijas pogai dīvaina krāsa",
+   "Kāpēc tagad tā ir oranža?",
+   "Numurētās pogas apakšā ir sarkanas, zaļas, dzeltenas, ko katra nozīmē?"
+  ],
+  "answer": "Sarkans ir izslēgts, dzeltens ieslēgts ar roku, zaļš ieslēgts automātiski un pelēks automātisks, bet šobrīd nestrādā. Oranžs ieslēdzas un gaišzils izslēdzas. Pieskarieties pogai, lai mainītu starp izslēgtu, automātisku un ieslēgtu."
+ },
+ "min-coverage": {
+  "ask": [
+   "Kas ir mazākais pārklājums?",
+   "Paliek mazas neapsmidzinātas spraugas",
+   "Lai aizpilda katru spraugu",
+   "Sekcijas atkal ieslēdzas pār gandrīz apstrādātu zemi, kurš tas skaitlis?"
+  ],
+  "answer": "„{app:Min coverage (%)}” nosaka, kad sekcija ieslēdzas pār daļēji apstrādātu zemi. Pie 100 to ieslēdz pat maza sprauga: nekas netiek izlaists, bet vairāk pārklāšanās. Mazākas vērtības atstāj sīkas spraugas un taupa preparātu."
+ },
+ "slow-speed-cutoff": {
+  "ask": [
+   "Palēninot, sekcijas izslēdzas",
+   "Rāpojot vai atpakaļgaitā nekas nestrādā",
+   "Sekciju izslēgšanas ātrums",
+   "Gandrīz apstājoties, visas automātiskās sekcijas aizveras, kur maina ātrumu?"
+  ],
+  "answer": "Zem „{app:Slow speed cutoff}” automātiskās sekcijas izslēdzas, arī braucot atpakaļgaitā. Ja strādājat ļoti lēni, ielieciet mazāku, agregāta lapā „{app:Sections}”. Ar roku ieslēgtās paliek ieslēgtas."
+ },
+ "coverage-margin": {
+  "ask": [
+   "Kas ir pārklājuma rezerve?",
+   "Starp gājieniem tievas neiekrāsotas strēmeles",
+   "Aizvērt matu spraugas kartē",
+   "Kartē baltas šauras joslas, lai gan braucu tieši pa līniju"
+  ],
+  "answer": "„{app:Coverage margin}” paplašina iekrāsoto joslu katrā pusē par dažiem centimetriem, lai GPS ņirbēšana neatstāj matu spraugas. Maina tikai pierakstu un pārslēgšanu, ne braukšanu. Liela vērtība paslēpj īstus izlaidumus."
+ },
+ "boundary-sections": {
+  "ask": [
+   "Sekcijas pie lauka malas",
+   "Smidzina pāri robežai vai atstāj strēmeli",
+   "Noturēt preparātu laukā",
+   "Vai sekcijai jāizslēdzas, tiklīdz viens gals iziet pār robežu?"
+  ],
+  "answer": "„{app:Off outside boundary}” aizver sekciju, kad tā iziet ārpusē. „{app:On while half inside}” to tur ieslēgtu, kamēr vismaz puse ir iekšā: gar malu nepaliek strēmele, bet drusku aiziet pāri. Pie ūdens vai kaimiņa otro neieslēdziet."
+ },
+ "turn-off-delay": {
+  "ask": [
+   "Kas ir izslēgšanas aizture?",
+   "Gribu, lai sekcija strādā mazliet ilgāk",
+   "Galā par agru nogriežas",
+   "Vai var sekcijas turēt vaļā sekundi pēc komandas aizvērt?"
+  ],
+  "answer": "„{app:Turn off delay (s)}” tur sekciju ieslēgtu šādu laiku pēc komandas izslēgt. Tā darbojas tikai, ja izslēgšanas apsteigums ir 0: lietojiet vienu no abiem, ne abus."
+ },
+ "zones": {
+  "ask": [
+   "Sekcijas, sagrupētas zonās",
+   "Par daudz sprauslu, lai spaidītu pa vienai",
+   "48 pogas ir vājprāts, sagrupējiet tās",
+   "Vai viena poga var ieslēgt veselu sekciju grupu?"
+  ],
+  "answer": "Jā: agregāta lapā „{app:Sections}” izvēlieties „{app:Zones}”. Iestatiet līdz 8 zonām un katras pēdējo sekciju; zonai ir viena poga un tās sekcijas ar roku pārslēdzas kopā."
+ },
+ "work-switch": {
+  "ask": [
+   "Kas ir darba slēdzis?",
+   "Sekcijām jāseko agregāta nolaišanai",
+   "Ieslēgt sekcijas, kad nolaižu sējmašīnu",
+   "Vai slēdzis uz trīspunktu uzkares var pateikt programmai, ka strādāju?"
+  ],
+  "answer": "„{app:Work switch}” uz agregāta vai uzkares pasaka programmai, kad strādājat. Agregāta lapā „{app:Switches}” izvēlieties, vai tas vada automātiskās vai manuālās sekcijas un vai aizvērts vai vaļā nozīmē darbu. Izmēģiniet stāvot."
+ },
+ "tool-type": {
+  "ask": [
+   "Kuru agregāta veidu izvēlēties?",
+   "Kartē agregāts šūpojas nepareizi",
+   "Uzkarināms vai piekabināms, kuru pogu?",
+   "Man starp traktoru un sējmašīnu velkas ratiņi ar tvertni, ko izvēlēties?"
+  ],
+  "answer": "„{app:Rear Fixed}” trīspunktu aizmugurē, „{app:Front Fixed}” priekšā, „{app:Trailing}” piekabināmam uz sakabes, „{app:TBT}”, ja starp traktoru un agregātu ir ratiņi. Nepareizs veids iekrāsoto laukumu noliek nepareizā vietā."
+ },
+ "reversible-plough": {
+  "ask": [
+   "Nobīde maiņarklam",
+   "Atpakaļceļā arkla nobīde ir nepareizajā pusē",
+   "Apgriezt nobīdi katrā lauka galā",
+   "Arkls apgriežas katrā galā, kā to pateikt programmai?"
+  ],
+  "answer": "Agregāta lapā „{app:Offset}” ieslēdziet „{app:Reversible plough}” un ierakstiet nobīdi, kāda tā ir, braucot no A uz B. Tad programma atpakaļceļā pati maina pusi."
+ },
+ "trailing-pivot": {
+  "ask": [
+   "Agregāts priekšā vai aiz saviem riteņiem?",
+   "Piekabināmais iekrāso mazliet par agru vai par vēlu",
+   "Kur agregāts strādā no savas ass",
+   "Mans piekabinātais strādā priekšā saviem riteņiem, kur to ierakstīt?"
+  ],
+  "answer": "Agregāta lapā „{app:Pivot}” ierakstiet, cik tālu darba līnija ir no agregāta riteņiem, un izvēlieties „{app:Tool ahead of its wheels}” vai aiz. To lieto tikai piekabināmiem un TBT agregātiem."
+ },
+ "antenna-behind": {
+  "ask": [
+   "Antenas attālums: plus vai mīnuss?",
+   "Antena man ir aiz aizmugures ass",
+   "Uz kuru pusi skaitīt antenas attālumu?",
+   "No kurienes mērīt antenu uz priekšu traktoram un kombainam?"
+  ],
+  "answer": "„{app:Antenna pivot}” parastam traktoram mēra no aizmugures ass, uz priekšu ir plus, atpakaļ mīnuss. Kombainam un šarnīrtraktoram to mēra no priekšējās ass."
+ },
+ "hydraulic-times": {
+  "ask": [
+   "Hidraulikas celšanas laiki",
+   "Agregāts paceļas tikai līdz pusei",
+   "Cik ilgi darbina uzkari",
+   "Galā sāk celt par vēlu un netiek līdz augšai"
+  ],
+  "answer": "Lapā „{app:Machine}” iestatiet „{app:Raise time}” un „{app:Lower time}”, cik sekundes darbojas vārsts, un „{app:Look ahead}”, cik agri sāk. Mēriet ar pulksteni un izmēģiniet, kad pie uzkares neviena nav."
+ },
+ "relay-pins": {
+  "ask": [
+   "Kura izeja pārslēdz kuru sekciju?",
+   "Pirmā sekcija atver nepareizo vārstu",
+   "Mašīnas moduļa kontaktu piešķiršana",
+   "Otrā poga ekrānā pārslēdz trešo sprauslu grupu, kā salabot?"
+  ],
+  "answer": "Lapā „{app:Machine}” atveriet „{app:Pin Config}”: katram kontaktam izvēlieties sekciju, celšanu, nolaišanu vai tehnoloģisko sliedi. Tad nospiediet „{app:Save Profile}”. Izejas pārbaudiet stāvot, neviena pie kustīgām daļām."
+ },
+ "turn-radius": {
+  "ask": [
+   "Kādu pagrieziena rādiusu ierakstīt?",
+   "Pagrieziens ir šaurāks, nekā traktors var",
+   "Iestatīt griešanās apli",
+   "Kādu rādiusu likt, lai jūgstienis nesalūzt?"
+  ],
+  "answer": "Sadaļā „{app:Radius}” ierakstiet apli, ko ar agregātu varat ērti izbraukt: jūgstienis un jūgvārpsta nesaspīlējas, riepas neko neskar. Par mazu, un traktors nespēj sekot; lielākam vajag vairāk vietas katrā galā."
+ },
+ "settling-distance": {
+  "ask": [
+   "Kas ir iztaisnošanās attālums?",
+   "Pēc pagrieziena, sākot darbu, vēl ir šķībi",
+   "Vairāk taisnā gabala pēc pagrieziena",
+   "Agregāts ilgi brauc, līdz kārtīgi seko jaunajai līnijai"
+  ],
+  "answer": "„{app:Settling distance}” ir taisnais ceļš, kas vajadzīgs nākamajā gājienā, lai pēc pagrieziena atgrieztos uz līnijas. Garam piekabināmam agregātam vajag vairāk. Īsāks ļauj pagriezienus ietilpināt vairāk galos."
+ },
+ "max-turn-length": {
+  "ask": [
+   "Kas ir lielākais pagrieziena garums?",
+   "Saka, ka pagrieziens ir par garu",
+   "Nebraukt milzīgus lokus",
+   "Programma negriežas un saka, ka vajag vairāk metru, nekā atļauts"
+  ],
+  "answer": "„{app:Max Turn Length}” ir garākais automātiskais pagrieziens, ko tā drīkst plānot, metros. Garāku tā noraida, un jāgriežas ar roku. Palieliniet, ja gribat lēkt pāri daudzām rindām; samaziniet, ja tā plāno lielus līkumus."
+ },
+ "tram-width": {
+  "ask": [
+   "Sliežu platums un puse",
+   "Sliedes sanāk pie nepareizajiem riteņiem",
+   "Uzstādīt manu smidzinātāja platumu",
+   "Smidzinātājs 24 metri, sējmašīna 4 metri, ko ierakstīt?"
+  ],
+  "answer": "„{app:Tram width}” ir attālums starp tehnoloģiskajām sliedēm, parasti jūsu smidzinātāja platums. Ja atzīmes iznāk nepareizajā sējmašīnas pusē, lapā „{app:Tram}” lietojiet „{app:Swap outer / inner}”. Pirmo gājienu pārbaudiet laukā."
+ },
+ "tram-first-pass": {
+  "ask": [
+   "Kurā gājienā sākas sliedes?",
+   "Pirmā sliede ir nepareizā aplī",
+   "Pabīdīt, kur sākas sliedes",
+   "Gribu, lai pirmās riteņu pēdas ir otrajā aplī, nevis pirmajā"
+  ],
+  "answer": "Lapā „{app:Tram}” iestatiet „{app:First tram pass}” uz to gājienu, kurā sākas tehnoloģiskās sliedes. Skaitiet no pirmā gājiena un pirms sējas pārbaudiet zīmējumu."
+ },
+ "lightbar": {
+  "ask": [
+   "Gaismas josla vai stūres josla?",
+   "Lampiņu rinda augšā ir par rupju",
+   "Padarīt punktus jūtīgākus",
+   "Augšā virs kartes ir lampiņas, kad stūrēju ar roku, kā mainīt, ko tās rāda?"
+  ],
+  "answer": "Sadaļā „{app:Screen & Alerts}” zem „{app:Guidance Bar}” izvēlieties „{app:Light Bar}” attālumam no līnijas vai „{app:Steer Bar}” stūres leņķim. „{app:cm per pixel}” iestata gaismas joslu: mazāks reaģē uz mazākām kļūdām."
+ },
+ "draw-boundary": {
+  "ask": [
+   "Uzzīmēt robežu bez braukšanas",
+   "Nav laika apbraukt lauku",
+   "Zīmēt robežu satelītattēlā",
+   "Vai var uzklikšķināt lauka stūrus attēlā, nevis braukt apkārt?"
+  ],
+  "answer": "Jā: sadaļā „{app:Boundary}” izvēlieties „{app:Draw on Map}” un pieskarieties stūriem satelītattēlā; vajag internetu. Attēls var precīzi nesakrist, tāpēc malu pārbaudiet ar traktoru, pirms paļaujaties uz to pie grāvjiem."
+ },
+ "boundary-side": {
+  "ask": [
+   "Ierakstīt robežu otrā pusē",
+   "Robeža iznāca pusplatumu nobīdīta",
+   "Ierakstīt pa agregāta malu",
+   "Apbraucot lauku, kuru agregāta pusi programma ņem par robežu?"
+  ],
+  "answer": "Ierakstot izvēlieties „{app:Left side}” vai „{app:Right side}” malai, kas iet gar žogu, un „{app:At the tool}” vai pie antenas. Iestatiet pirms sākuma un turiet šo malu uz īstās robežas."
+ },
+ "contour-paths": {
+  "ask": [
+   "Dzēst kontūras ceļus",
+   "Kontūra seko vecam nepareizam ceļam",
+   "Aizmirst kontūras līnijas",
+   "Veci kontūru mēsli, ārā ar tiem"
+  ],
+  "answer": "Atveriet līniju izvēlni apakšā un izvēlieties „{app:Delete Contour Paths}”. Tā izdzēš šī lauka ierakstītos kontūras ceļus; pārklājums un AB līnijas paliek. To nevar atsaukt."
+ },
+ "import-tracks": {
+  "ask": [
+   "Izmantot cita lauka līnijas",
+   "Uzliku to pašu līniju divreiz",
+   "Pārkopēt AB līnijas",
+   "Aizņemties līnijas no blakus lauka"
+  ],
+  "answer": "Ar atvērtu šo lauku pieskarieties „{app:Field Tools}”, tad „{app:Import Tracks}”, izvēlieties otru lauku un līnijas. Tās saglabā vietu uz zemes, tāpēc der tai pašai zemei, ne tālam laukam."
+ },
+ "hotkeys": {
+  "ask": [
+   "Tastatūras taustiņi programmai",
+   "Man pieslēgta tastatūra vai pogas",
+   "Kurš taustiņš ieslēdz autostūrēšanu?",
+   "Vai var lietot mazu pogu bloku, nevis spaidīt ekrānu?"
+  ],
+  "answer": "Jā. Sākumā A ir autostūrēšana, M manuālās sekcijas, N automātiskās sekcijas, G karodziņš, P pārceļ līniju pie jums, T un Y to pabīda. Taustiņus maina izvēlnē sadaļā „{app:Hotkeys}”."
+ },
+ "ntrip-port": {
+  "ask": [
+   "Kas ir NTRIP ports un mount?",
+   "Kuru skaitli likt portā?",
+   "Aizpildīt NTRIP laukus",
+   "Operators atsūtīja adresi, portu un mount point, kur katru rakstīt?"
+  ],
+  "answer": "„{app:Host}” ir servera adrese, „{app:Port}” tā numurs, bieži 2101, „{app:Mount}” bāze vai tīkls, ko lietojat, un „{app:User}” un „{app:Pass}” jūsu pieteikšanās. „{app:Find mount points}” tos uzskaita; lielie un mazie burti ir svarīgi."
+ },
+ "ntrip-fixed-position": {
+  "ask": [
+   "Nosūtīt casteram fiksētu pozīciju",
+   "Pieslēgts, bet korekcijas nenāk",
+   "Pateikt bāzei, kur esmu",
+   "Serveris mani pieņem, bet neko nesūta, kāds teica, ka tam jāzina traktora vieta"
+  ],
+  "answer": "Daži dienesti sūta datus tikai, kad saņem jūsu pozīciju; programma sūta uztvērēja pozīciju. Ja vajag, atzīmējiet „{app:Tell the caster a fixed position instead of the receiver's}” un nospiediet „{app:Where the tractor is now}”. Tāla pozīcija dod nepareizas korekcijas."
+ },
+ "gps-how-it-works": {
+  "ask": [
+   "Kā GPS zina, kur es esmu?",
+   "Izskaidro satelītu pozicionēšanu",
+   "Kā tā lieta atrod traktoru?",
+   "Kāpēc vajag vismaz četrus satelītus?"
+  ],
+  "answer": "Antena mēra signālu laiku, lai noteiktu attālumu līdz katram satelītam, un aprēķina, kur šie attālumi satiekas. Vajag vismaz četrus satelītus, jo jāatrisina arī pašas antenas pulksteņa kļūda. Vairāk satelītu, labi izkaisītu pa debesīm, dod stabilāku pozīciju."
+ },
+ "gps-systems": {
+  "ask": [
+   "Kādas satelītu sistēmas ir?",
+   "GPS, GLONASS, Galileo, kāda atšķirība?",
+   "Visur raksta GNSS, vai tas ir kas cits?",
+   "Vai Beidou un Galileo skaitās?"
+  ],
+  "answer": "GPS ir amerikāņu, GLONASS krievu, Galileo eiropiešu un BeiDou ķīniešu; visas četras aptver pasauli. Japānai un Indijai ir reģionālās. GNSS ir kopīgais nosaukums visām. Uztvērējs, kas lieto vairākas, redz vairāk satelītu."
+ },
+ "gps-more-satellites": {
+  "ask": [
+   "Kāpēc vairāk satelītu ir labāk?",
+   "Ar maz satelītiem bija sliktāk",
+   "Kas ir DOP vai HDOP?",
+   "Vienu stundu satelītu daudz, nākamajā maz, vai tas ietekmē stūrēšanu?"
+  ],
+  "answer": "Vairāk satelītu uztvērējam dod lielāku izvēli un labāku izvietojumu debesīs. Svarīgs ir izvietojums: to apraksta HDOP un PDOP, un mazāk ir labāk. Liels skaits zemu aiz kokiem vai ēkām vēl var būt vājš."
+ },
+ "gps-multipath": {
+  "ask": [
+   "Kas ir signāla atstarošanās?",
+   "Pie lielā šķūņa pozīcija lēkā",
+   "Kāpēc pie metāla angāriem tā noslīd?",
+   "Strādājot tuvu tornim ar tērauda jumtu, līnija trako, kas notiek?"
+  ],
+  "answer": "Satelītu signāli atsitas pret sienām, šķūņiem, metālu un ūdeni, un uztvērējs garāko ceļu uzskata par īsto. Pozīcija var lēkt vai zaudēt RTK fix. Antenu lieciet augstu, ar brīvu skatu, un pie lieliem atstarojošiem priekšmetiem stūrējiet ar roku."
+ },
+ "gps-trees": {
+  "ask": [
+   "Kāpēc zem kokiem pazūd RTK?",
+   "Pie krūmu joslas fix krīt",
+   "Gar meža malu RTK vienmēr nobrūk",
+   "Vai tas redz caur lapām?"
+  ],
+  "answer": "Koki un ēkas aizsedz un atstaro signālus, bet RTK vajag sekot satelītiem bez pārtraukumiem. Tā nokrīt uz float un atkal dabū fix, kad debesis atveras. Tur esiet gatavi stūrēt ar roku un pārbaudiet līniju, pirms uz to paļaujaties."
+ },
+ "gps-solar-storm": {
+  "ask": [
+   "Vai saules vētra var traucēt GPS?",
+   "Ziemeļblāzma un RTK slikts",
+   "Kosmiskie laikapstākļi un GPS",
+   "Viss kā vienmēr, bet precizitāte šodien visā apkārtnē briesmīga, vai tā var būt saule?"
+  ],
+  "answer": "Jā. Spēcīga vētra augšējā atmosfērā var palielināt kļūdu no apmēram metra līdz desmitiem metru bez korekcijas un var pārraut RTK. Pārbaudiet kosmisko laikapstākļu ziņas, piemēram, NOAA. Ja vainīgs tas, gaidiet; nemainiet iestatījumus."
+ },
+ "gps-sbas": {
+  "ask": [
+   "Kas ir EGNOS vai WAAS?",
+   "Bezmaksas korekcija no satelīta",
+   "Vai var braukt bez RTK ar bezmaksas signālu?",
+   "Ekrānā redzu SBAS vai DGPS, cik laba tā korekcija?"
+  ],
+  "answer": "Tās ir bezmaksas korekcijas, ko sūta satelīts: EGNOS Eiropā, WAAS Ziemeļamerikā, citur citas. No gājiena uz gājienu var rēķināties ar apmēram 15 līdz 30 cm, un līnijas laika gaitā pārvietojas. Der rupjai izkliedei, ne rindām."
+ },
+ "gps-ppp": {
+  "ask": [
+   "Kas ir PPP korekcija?",
+   "Korekcija bez bāzes stacijas",
+   "PPP pret RTK",
+   "Nav bāzes tuvumā un nav mobilā signāla, vai ir cits veids labai precizitātei?"
+  ],
+  "answer": "PPP koriģē satelītu orbītas un pulksteņus, tāpēc tuvu bāzes staciju nevajag. Tā sasniedz decimetrus līdz dažus centimetrus, bet vispirms jāsakonverģē: no dažām minūtēm līdz pusstundai vai ilgāk, atkarībā no pakalpojuma. Sagaidiet to, pirms liekat līnijas."
+ },
+ "rtk-float-to-fix": {
+  "ask": [
+   "Cik ilgi jāgaida RTK fix?",
+   "Pēc ieslēgšanas vēl rāda float",
+   "Šorīt fix nāk mūžīgi ilgi",
+   "Fix te ir, te nav"
+  ],
+  "answer": "Ar atklātām debesīm un labu korekciju fix parasti parādās dažās sekundēs līdz pāris minūtēs. Ja paliek float, pabrauciet tālāk no kokiem un ēkām un pārbaudiet, vai korekcijas dati pienāk. Tāla bāze vai atstarojumi to palēnina."
+ },
+ "rtk-base-distance": {
+  "ask": [
+   "Cik tālu drīkst būt RTK bāze?",
+   "Bāze ir 40 km attālumā, vai der?",
+   "Vai attālumam līdz stacijai ir nozīme?",
+   "Izvēlējos tālu bezmaksas casteru, fix ir nestabils, vai vainīgs attālums?"
+  ],
+  "answer": "Cik tuvu vien iespējams; vienai bāzei parasti ērts attālums ir apmēram 10 līdz 20 km. Kļūda aug ar attālumu, un fix kļūst lēnāks un nestabilāks. Izvēlieties tuvāko mountpoint vai tīkla RTK pakalpojumu."
+ },
+ "rtk-correction-age": {
+  "ask": [
+   "Kas ir korekcijas vecums?",
+   "Vecums visu laiku aug",
+   "Cik sekundes vecai korekcijai jābūt?",
+   "Vecuma skaitlis uzskrēja līdz trīsdesmit, tad pazuda fix, kāpēc?"
+  ],
+  "answer": "Tas ir laiks, kopš uztvērējs saņēmis pēdējo derīgo korekciju. Parasti tas paliek pie dažām sekundēm. Ja tas aug, interneta vai radio saite pārtrūkusi; pēc robežas, bieži 60 sekundēm, uztvērējs to vairs neizmanto."
+ },
+ "rtk-vrs": {
+  "ask": [
+   "Kas ir VRS jeb tīkla RTK?",
+   "Virtuālā bāzes stacija",
+   "Kāpēc dienests prasa manu pozīciju?",
+   "Piedāvā vienu mountpoint visai valstij, nevis staciju tuvumā, kā tas strādā?"
+  ],
+  "answer": "Dienests izmanto vairākas stacijas un sagatavo korekciju jūsu atrašanās vietai, it kā bāze stāvētu blakus. Tāpēc uztvērējam jāsūta pozīcija casteram. Ja sūtīšana ir izslēgta, šāds mountpoint var nedot neko."
+ },
+ "rtk-radio": {
+  "ask": [
+   "Vai var lietot radio, nevis internetu?",
+   "Manos laukos nav mobilā signāla",
+   "RTK pa radio",
+   "Kā no savas bāzes sūtīt korekciju tieši?"
+  ],
+  "answer": "Jā, jūsu bāze korekciju var sūtīt pa radio. Vajag labu ceļu: pakalni, koki un ēkas saīsina sniedzamību, tāpēc radio antenu lieciet cik augstu var. Kādu frekvenci un jaudu drīkst, nosaka vietējie noteikumi."
+ },
+ "rtk-base-place": {
+  "ask": [
+   "Kur likt bāzes staciju?",
+   "Labākā vieta bāzes antenai",
+   "Mana bāze dod vāju fix, kurp pārcelt?",
+   "Gribu bāzi saimniecībā uz jumta vai torņa, kam pievērst uzmanību?"
+  ],
+  "answer": "Antenu lieciet augstu, ar atklātām debesīm visapkārt, prom no metāla jumtiem, sienām un kokiem, kas atstaro. Turiet to tālāk no jaudīgiem raidītājiem un elektrolīnijām. Piestipriniet stingri: ja antena pakustas kaut mazliet, līdzi pakustas jūsu līnijas."
+ },
+ "rtk-base-position": {
+  "ask": [
+   "Kā noteikt savas bāzes pozīciju?",
+   "Koordinātes pašu bāzei",
+   "Ko ierakstīt bāzē kā atrašanās vietu?",
+   "Bāze prasa platumu, garumu un augstumu, kur dabūt precīzus?"
+  ],
+  "answer": "Vislabāk uzmērīts punkts vai koordinātes, kas izmērītas ar korekciju no citas zināmas stacijas. Tad ierakstiet tās bāzē kā fiksētu pozīciju. Jebkura kļūda tur pabīda visas jūsu pozīcijas par tikpat."
+ },
+ "rtk-survey-in": {
+  "ask": [
+   "Kas ir bāzes survey-in?",
+   "Bāze pati sevi mēra",
+   "Cik ilgi notiek survey-in?",
+   "Bāze jau mūžīgi vidējo un nesāk raidīt, ko tā dara?"
+  ],
+  "answer": "Bāze pirms raidīšanas vidējo savu pozīciju. Tas ir ātri, bet precīzi tikai līdz metram vai sliktāk, un nākamreiz var iznākt citādi. Šodienai der; līnijām, ko glabāsiet, saglabājiet vienu fiksētu pozīciju un vienmēr to lietojiet."
+ },
+ "rtk-base-moved": {
+  "ask": [
+   "Pēc bāzes pārcelšanas līnijas nobīdījušās",
+   "Kopš bāze pārlikta, visi gājieni šķībi",
+   "Pēc ziemas visi lauki pusmetru sāņus, kāpēc?",
+   "Jauna bāze un vecas līnijas"
+  ],
+  "answer": "Pozīcijas mēra no bāzes koordinātēm. Ja bāze pārvietota, uzmērīta par jaunu vai mainījāt staciju, viss nobīdās. Atlieciet veco pozīciju, ja to saglabājāt, vai pārbaudiet pie zināmas atzīmes un pabīdiet līnijas."
+ },
+ "gps-f9p-um982": {
+  "ask": [
+   "Ar ko atšķiras F9P un UM982?",
+   "Kurš uztvērēja čips ir labāks?",
+   "Pirkšu uztvērēju, kas tos atšķir?",
+   "Unicore vai u-blox"
+  ],
+  "answer": "Abi dod centimetru RTK. u-blox F9P ir viena antena uz moduli, tāpēc virzienam vajag divus moduļus. Unicore UM982 ņem divas antenas uz viena moduļa un pats dod virzienu. Pārbaudiet, vai jūsu kaste un programma atbalsta to, ko pērkat."
+ },
+ "gps-update-rate": {
+  "ask": [
+   "Kāds GPS atjaunošanas biežums vajadzīgs?",
+   "Pozīcija atjaunojas tikai reizi sekundē",
+   "Karte raustās un stūrēšana ir slinka",
+   "Traktors ekrānā kustas pa solīšiem un autostūre reaģē vēlu, cik bieži jānāk pozīcijai?"
+  ],
+  "answer": "Automātiskai stūrēšanai uztvērējam jādod apmēram 10 pozīcijas sekundē. Ar 1 sekundē stūrēšana reaģē vēlu un karte lēkā. Pārbaudiet uztvērēja iestatījumus un ielādējiet tajā pareizo konfigurāciju."
+ },
+ "gps-shaking-still": {
+  "ask": [
+   "Stāvot uz vietas, pozīcija lēkā",
+   "Noparkots traktors ekrānā klīst",
+   "Stāvu, bet punkts dejo",
+   "Esmu apstājies laukā, bet pozīcija pati kustas, ko pārbaudīt?"
+  ],
+  "answer": "Paskatieties, vai ir RTK fix; bez tā neliela klīšana ir normāla. Tad pārbaudiet, vai antena redz atklātas debesis, tuvumā nav metāla, kas atstaro, korekcija pienāk un uztvērējs iestatīts uz 10 pozīcijām sekundē."
+ },
+ "el-multimeter-volts": {
+  "ask": [
+   "Kā izmērīt spriegumu?",
+   "Kā lietot multimetru uz traktora?",
+   "Pārbaudīt, vai ir strāva",
+   "Nopirku lētu testeri, gribu redzēt, vai strāva tiek līdz kontaktam, kur likt vadus?"
+  ],
+  "answer": "Testeri ieslēdziet līdzstrāvas voltos, melno vadu COM, sarkano V ligzdā. Melno uz tīras masas vai akumulatora mīnusa, sarkano uz pārbaudāmā punkta. Nekad nemēriet voltus ar sarkano vadu A ligzdā: tā sanāk īsslēgums."
+ },
+ "el-continuity": {
+  "ask": [
+   "Kā pārbaudīt, vai vads nav pārtrūcis?",
+   "Pīkstienu tests ar testeri",
+   "Vai kabelis iekšā salauzts?",
+   "Domāju, ka viens vads instalācijā pārtrūcis zem izolācijas, kā to pierādīt?"
+  ],
+  "answer": "Vispirms atslēdziet strāvu. Testeri ieslēdziet pīkstiena režīmā, atvienojiet abus galus un ar taustiem pieskarieties viena vada abiem galiem. Pīkst, vads vesels, nepīkst, pārtrūcis. Klausoties kustiniet kabeli."
+ },
+ "el-battery-voltage": {
+  "ask": [
+   "Kādam jābūt akumulatora spriegumam?",
+   "Vai akumulators ir tukšs?",
+   "Lādēšanas spriegums",
+   "Elektronika uzvedas dīvaini, gribu zināt, vai akumulators uzlādēts un ģenerators strādā"
+  ],
+  "answer": "Miera stāvoklī ap 12,6 V ir pilns, 12,2 V ap pusi, 12,0 V vai mazāk gandrīz tukšs. Ar darbojošos motoru gaidiet apmēram 13,5 līdz 14,7 V; ja krietni ārpus tā, pārbaudiet lādēšanu. 24 V mašīnām skaitļi divkāršojas."
+ },
+ "el-voltage-drop": {
+  "ask": [
+   "Iedarbinot motoru, ekrāns pārstartējas",
+   "Griežot starteri, viss restartējas",
+   "Pagriežot atslēgu, planšete un stūres kaste nodziest un atgriežas",
+   "Spriegums krīt startējot"
+  ],
+  "answer": "Starteris nosēdina spriegumu un elektronika pārstartējas. Pārbaudiet akumulatora uzlādi, notīriet un pievelciet akumulatora un masas spailes un ņemiet barošanu tieši no akumulatora. Vispirms iedarbiniet motoru, tad ieslēdziet navigāciju."
+ },
+ "el-drop-test": {
+  "ask": [
+   "Kā atrast sliktu masu?",
+   "Pārbaudīt masas savienojumu",
+   "Dīvainas kļūmes visur, varbūt masa?",
+   "Gaismas blāvo, sensori melo, kā ar testeri pārbaudīt masas vadu?"
+  ],
+  "answer": "Mēriet voltus starp akumulatora mīnusu un detaļas masu, kamēr tā ieslēgta un ņem strāvu. Vairāk par apmēram 0,1 līdz 0,2 V liecina par sliktu masu: izjauciet, notīriet līdz tīram metālam, pievelciet un izmēriet vēlreiz."
+ },
+ "el-fuse": {
+  "ask": [
+   "Drošinātājs visu laiku izdeg",
+   "Vai var likt lielāku drošinātāju?",
+   "Atkal izsita drošinātāju",
+   "Jauno izsit, tiklīdz ieslēdzu agregāta kasti, vai likt stiprāku?"
+  ],
+  "answer": "Nekad nelieciet lielāku drošinātāju vai tiltiņu: tad var degt vads. Nomainiet ar tāda paša stipruma, un, ja izdeg atkal, meklējiet īsslēgumu vai pārslodzi. Apskatiet noberztu izolāciju, ūdeni kontaktos un to, ko pieslēdzāt pēdējo."
+ },
+ "el-relay": {
+  "ask": [
+   "Kā pārbaudīt releju?",
+   "Relejs klikšķ, bet nekas nenotiek",
+   "Vai tas melnais klucītis ir beigts?",
+   "Releja 30 85 86 87 kontakti, ko mērīt?"
+  ],
+  "answer": "Kontakti 85 un 86 ir spole, bieži apmēram 50 līdz 120 omi. Kontaktiem 30 un 87 miera stāvoklī jābūt vaļā un jāsaslēdzas, kad uz spoles pieliek 12 V. Klikšķis viens nepierāda, ka kontakti strādā. Ātrs tests ir nomainīt ar tāda paša tipa releju."
+ },
+ "el-corroded-plug": {
+  "ask": [
+   "Kontaktspraudnis zaļš un sarūsējis",
+   "Savienojumā ticis ūdens",
+   "Kā notīrīt korodētu kontaktu?",
+   "Kļūda atgriežas katru lietu, viens spraudnis zem kabīnes iekšā zaļš, ko darīt?"
+  ],
+  "answer": "Atslēdziet strāvu, atveriet spraudni un ļaujiet izžūt. Kontaktus notīriet ar kontaktu tīrītāju un mazu birstīti; stipri sagrauztos nomainiet. Kārtīgi noblīvējiet; mazliet dielektriskās smēres palīdz, bet par daudz var traucēt kontaktu."
+ },
+ "el-crimp": {
+  "ask": [
+   "Kā kārtīgi savienot vadus?",
+   "Presēt vai savīt un aptīt ar lenti?",
+   "Salabotais vads pēc nedēļas atkal nestrādā",
+   "Jāliek jauni uzgaļi, lai iztur kratīšanos un laikapstākļus"
+  ],
+  "answer": "Lietojiet vada izmēram atbilstošu uzgali un īstas presēšanas knaibles, nevis plakanknaibles, tad viegli pavelciet. Noblīvējiet ar līmējošu termocauruli vai hermētisku savienotāju. Nostipriniet kabeli, lai nešūpojas un nerīvējas."
+ },
+ "el-battery-safety": {
+  "ask": [
+   "Kuru akumulatora vadu noņemt pirmo?",
+   "Droši atvienot akumulatoru",
+   "Akumulators, vispirms mīnuss?",
+   "Kādā kārtībā ņemt ārā akumulatoru, lai nedzirksteļo?"
+  ],
+  "answer": "Vispirms noņemiet masas vadu, parasti mīnusu, un pieslēdziet to pēdējo. Tā nebūs dzirksteles, ja atslēga pieskaras metālam. Valkājiet acu aizsargus un neturiet tuvu liesmu: akumulatori izdala gāzi, kas var sprāgt."
+ },
+ "el-weld": {
+  "ask": [
+   "Metināšana uz traktora ar elektroniku",
+   "Vai var metināt, kad navigācija uzlikta?",
+   "Ko atvienot pirms metināšanas?",
+   "Jāmetina ieplīsis kronšteins, kabīnē stūres kaste un terminālis, vai tiem nekaitēs?"
+  ],
+  "answer": "Pirms metināšanas atvienojiet akumulatora vadus un atslēdziet vadības blokus, citādi metināšanas strāva var sabojāt elektroniku. Metinātāja masas spaili lieciet tuvu šuvei. Izlasiet arī traktora un bloku instrukcijas."
+ },
+ "el-water": {
+  "ask": [
+   "Elektronika samirkusi",
+   "Kaste pilna ar ūdeni",
+   "Augstspiediena mazgātājs ielēja ūdeni kabīnes kastē",
+   "Naktī tecēja jumts un vadības kaste stāv ūdenī, vai drīkst ieslēgt?"
+  ],
+  "answer": "Neieslēdziet. Atslēdziet strāvu, atvienojiet, nolejiet un ļaujiet pilnīgi izžūt, tad pārbaudiet kontaktus, vai nav netīrumu un korozijas. Nemērķējiet augstspiediena mazgātāju uz kastēm un savienotājiem; blīves noveco un tek."
+ },
+ "el-interference": {
+  "ask": [
+   "Lietojot rāciju, stūre raustās",
+   "Traucējumi stūrēšanā",
+   "Kaut kas elektrisks jauc autostūri",
+   "Kad ieslēdzu bākuguni, ventilatoru vai radio, vērtības lēkā, vai tie ir trokšņi?"
+  ],
+  "answer": "Atslēdziet aizdomīgās lietas pa vienai, lai atrastu vaininieku. Sensoru, antenas un datu kabeļus turiet prom no barošanas vadiem, motoriem un radio antenām; labs mērķis ir vismaz 1 m no UKV radio antenas. Pārbaudiet arī masas."
+ },
+ "el-fault-order": {
+  "ask": [
+   "Kur sākt meklēt kļūmi?",
+   "Nekas nestrādā, ko vispirms?",
+   "Soļi elektriskas problēmas atrašanai",
+   "Vakar viss gāja, šodien pusmiris, nezinu, no kā sākt"
+  ],
+  "answer": "Pajautājiet, kas pēdējo reizi mainīts. Tad pārbaudiet šādā secībā: barošanu un drošinātāju, masu, redzamos spraudņus un kabeļus, un tikai tad kasti vai iestatījumus. Mainiet pa vienai lietai un pārbaudiet vēlreiz."
+ },
+ "el-battery-drain": {
+  "ask": [
+   "Stāvot izlādējas akumulators",
+   "Kaut kas pa nakti izsūc akumulatoru",
+   "Pēc brīvdienām beigts",
+   "Kopš uzstādīta navigācija, pēc pāris dienām traktors nelec, kā atrast, kas ēd strāvu?"
+  ],
+  "answer": "Kaut kas paliek ieslēgts. Pārbaudiet, vai navigācijas kaste barojas caur slēdzi. Lai atrastu, izmēriet strāvu pie akumulatora ar visu izslēgtu, tad izņemiet pa vienam drošinātāju, līdz strāva nokrīt."
+ },
+ "el-can-60-ohm": {
+  "ask": [
+   "Kā pārbaudīt CAN kopnes pretestību?",
+   "CAN terminatora tests",
+   "ISOBUS vai stūres kopne beigta, ko mērīt?",
+   "Mēru starp CAN high un CAN low, visam izslēgtam, kādam jābūt skaitlim?"
+  ],
+  "answer": "Ar atslēgtu strāvu mēriet starp CAN high un CAN low. Pareizi ir apmēram 60 omi: divi 120 omu gala rezistori. Apmēram 120 nozīmē, ka viens trūkst vai ir bojāts, apmēram 40, ka viens lieks, gandrīz nulle īsslēgums, nav rādījuma pārtraukta līnija."
+ },
+ "el-ethernet-cable": {
+  "ask": [
+   "Tīkla kabelis neiedegas",
+   "Tīkla lampiņa paliek tumša",
+   "Kaste un planšete neredz viena otru",
+   "Iespraudu tīkla kabeli starp termināli un stūres kasti, pie ligzdas nav gaismiņas, ko tālāk?"
+  ],
+  "answer": "Tumša savienojuma lampiņa nozīmē, ka fiziska savienojuma nav: pārbaudiet, vai abiem galiem ir barošana, iespiediet spraudņus, līdz noklikšķ, un pamēģiniet citu kabeli. Tīkla kabelis var būt līdz 100 m, bet kabīnē parasti vaina ir vibrācija un saliektas tapas."
+ },
+ "el-wifi-range": {
+  "ask": [
+   "WiFi nesniedz līdz laukam",
+   "Kabīnē vājš WiFi",
+   "Terminālis zaudē tīklāju vai mājas tīklu, tiklīdz aizbraucu vai aizveru metāla durvis",
+   "2,4 vai 5 GHz"
+  ],
+  "answer": "WiFi grib brīvu redzamību; metāls, sienas un attālums to ātri pārrauj. 2,4 GHz parasti sniedzas tālāk nekā 5 GHz. Laukā lietojiet telefona tīklāju vai modemu kabīnē, nevis saimniecības rūteri."
+ },
+ "el-usb-12v": {
+  "ask": [
+   "Nepieslēdziet USB un 12 V reizē",
+   "Flašot plati caur USB",
+   "Teensy USB un barošana",
+   "Gribu ar klēpjdatoru atjaunināt stūres plates programmaparatūru uz traktora, vai bīstami?"
+  ],
+  "answer": "Uz parastās AgOpenGPS All-in-One plates nepieslēdziet USB pie Teensy, kamēr platei ir 12 V: var sabojāt. Vispirms atslēdziet 12 V, ja vien plate nav tam pārveidota vai nelietojat USB izolatoru."
+ },
+ "iso-what": {
+  "ask": [
+   "Kas ir ISOBUS?",
+   "Izskaidro ISOBUS vienkārši",
+   "Ko nozīmē ISOBUS uzlīme?",
+   "Jaunais smidzinātājs esot ISOBUS, ko tas man dod pret veco ar savu kasti?"
+  ],
+  "answer": "Kopīga valoda traktoriem, agregātiem un termināļiem, noteikta standartā ISO 11783, lai viens ekrāns varētu vadīt dažādu ražotāju agregātus. Ne katrai ierīcei ir visas funkcijas: strādās tikai tas, ko atbalsta visas daļas."
+ },
+ "iso-ut": {
+  "ask": [
+   "Kas ir universālais terminālis?",
+   "UT vai VT ekrānā",
+   "Kāpēc manā ekrānā parādās agregāta izvēlne?",
+   "Dīleris runā par UT un virtuālo termināli, vai tas ir ekrāns un ko tas dara ar agregātu?"
+  ],
+  "answer": "UT, saukts arī par virtuālo termināli, ir ekrāns, kas rāda agregāta paša lapas un pieņem jūsu pieskārienus. Agregāts lapas nosūta tam, tāpēc viens terminālis var vadīt daudzus agregātus."
+ },
+ "iso-task-controller": {
+  "ask": [
+   "Kas ir TC-BAS, TC-GEO, TC-SC?",
+   "Task Controller līmeņi",
+   "Ko vajag automātiskām sekcijām ar ISOBUS?",
+   "Prospektā trīs veidu uzdevumu kontrolieri, kuru vajag sekcijām vai mainīgai devai?"
+  ],
+  "answer": "TC-BAS pieraksta darba kopsummas. TC-GEO strādā ar pozīcijām, piemēram, aplikāciju kartēm. TC-SC pārslēdz sekcijas automātiski pēc pozīcijas un pārklāšanās. Gan terminālim, gan agregātam vajag to, ko gribat."
+ },
+ "iso-aux": {
+  "ask": [
+   "Lietot kursorsviru agregātam",
+   "Kas ir AUX-N?",
+   "Sviras pogas agregātā neko nedara",
+   "Gribu no kursorsviras vai slēdžu kastes locīt smidzinātāju un slēgt sekcijas, kam jāatbalsta?"
+  ],
+  "answer": "Papildvadība ļauj ar kursorsviru vai slēdžu kasti darbināt agregāta funkcijas; tās piešķir terminālī. Ir vecā, AUX-O, un jaunā, AUX-N, un tās savstarpēji nestrādā. Abām pusēm jāsakrīt."
+ },
+ "iso-tim": {
+  "ask": [
+   "Kas ir TIM?",
+   "Agregāts vada traktoru",
+   "Lai prese pati aptur traktoru",
+   "Dzirdēju, ka agregāts var pats mainīt traktora ātrumu vai darbināt hidrauliku, kā tas notiek?"
+  ],
+  "answer": "TIM, Tractor Implement Management, ļauj agregātam vadīt traktora funkcijas, piemēram, ātrumu vai hidraulikas vārstus. Gan traktoram, gan agregātam jābūt sertificētiem, un tie pirms darba pārbauda viens otru. Esiet gatavi pārņemt vadību."
+ },
+ "iso-stop-button": {
+  "ask": [
+   "Kas ir ISOBUS stop poga?",
+   "ISB poga",
+   "Lielā sarkanā poga agregātam",
+   "Kabīnē ir poga ISB, ko tā izslēdz, ja agregāta lapa nav ekrānā?"
+  ],
+  "answer": "ISB, ISOBUS saīsnes poga, izslēdz agregāta funkcijas, pat ja tā lapa netiek rādīta. Ko tieši tā aptur, katram agregātam atšķiras, tāpēc izlasiet instrukciju un izmēģiniet. Tā nav pilna avārijas apturēšana."
+ },
+ "iso-aef-database": {
+  "ask": [
+   "Vai mans agregāts strādās ar traktoru?",
+   "Pārbaude AEF datubāzē",
+   "ISOBUS saderība",
+   "Pirms pērku lietotu sējmašīnu, gribu zināt, kuras funkcijas strādās ar manu termināli"
+  ],
+  "answer": "Pārbaudiet AEF ISOBUS datubāzē, internetā vai lietotnē: izvēlieties traktoru, termināli un agregātu, un tā parāda, kuras funkcijas strādā kopā. Sarakstā esošie ir sertificēti; neesošs var strādāt, bet nav pierādīts."
+ },
+ "iso-connectors": {
+  "ask": [
+   "Kādi ISOBUS spraudņi ir?",
+   "Apaļais 9 kontaktu spraudnis",
+   "ISOBUS ligzda",
+   "Aizmugurē liela apaļa ligzda un kabīnē mazāka, ko kur spraust?"
+  ],
+  "answer": "Agregātu sprauž 9 kontaktu atraušanās ligzdā aizmugurē; tā atbrīvojas, ja uzkare atvienojas. Kabīnes ligzda ir terminālim vai papildu kastei. Neizmantojot uzlieciet vāciņu un sargiet no netīrumiem un ūdens."
+ },
+ "iso-no-show": {
+  "ask": [
+   "Mans agregāts neparādās",
+   "ISOBUS agregāts netiek rādīts",
+   "Iespraudu, bet ekrāns paliek tukšs",
+   "Smidzinātājs pieslēgts, bet terminālī lapa neparādās, ko pārbaudīt?"
+  ],
+  "answer": "Vispirms pagaidiet: pirmā agregāta ielāde var ilgt vairākas minūtes. Tad pārbaudiet, vai spraudnis pilnībā nofiksēts, kontakti tīri, aizdedze un agregāta barošana ieslēgta, un drošinātājus. Restartējiet ar iespraustu un pārbaudiet, vai UT funkcija ieslēgta."
+ },
+ "iso-two-terminals": {
+  "ask": [
+   "Man ir divi ISOBUS termināļi",
+   "Agregāts atveras nepareizajā ekrānā",
+   "Pārcelt agregātu uz otru monitoru",
+   "Ir traktora ekrāns un mans terminālis, un agregāta lapas vienmēr nāk tur, kur negribu"
+  ],
+  "answer": "Katram terminālim uz kopnes ir numurs. Daudziem agregātiem ir iestatījums, piemēram, „VT number” vai „preferred VT”, kas izvēlas vienu. Iestatiet to agregāta izvēlnē vai izslēdziet termināļa funkciju nevēlamajā ekrānā."
+ },
+ "iso-isoxml": {
+  "ask": [
+   "Kas ir ISO-XML un TASKDATA?",
+   "Ielādēt uzdevumu no zibatmiņas",
+   "Terminālis neatrod manu uzdevumu failu",
+   "Saimniecības programma eksportēja uz USB, bet terminālis rāda tukšu, kam jābūt zibatmiņā?"
+  ],
+  "answer": "ISO-XML ir ISOBUS faila formāts laukiem un uzdevumiem ar galveno failu TASKDATA.XML, parasti mapē TASKDATA. Šo mapi lieciet zibatmiņas augšējā līmenī. Ja to noraida, pārbaudiet, kādu formāta versiju terminālis pieņem."
+ },
+ "iso-prescription": {
+  "ask": [
+   "Kā lietot aplikāciju karti?",
+   "Mainīga deva pēc kartes",
+   "Lai kliedētājs maina devu pa lauka zonām",
+   "Man ir mēslojuma zonu karte, gribu, lai agregāts tai seko, ko vajag?"
+  ],
+  "answer": "Vajag agregātu, kas pieņem devas signālu, termināli ar TC-GEO vai savu karšu funkciju un karti tā lasāmā formātā, ISO-XML vai shapefile. Pārbaudiet mērvienības un noklusēto devu un uzmaniet pirmo gājienu."
+ },
+ "iso-non-isobus": {
+  "ask": [
+   "Manam agregātam nav ISOBUS",
+   "Vai vecu smidzinātāju var lietot?",
+   "Sekciju vadība vecai mašīnai",
+   "Smidzinātājs vecs ar savu slēdžu kasti, vai navigācija tam ko var vai jāpērk jauns?"
+  ],
+  "answer": "Navigācija un pārklājuma karte strādā ar jebkuru agregātu. Automātiskām sekcijām vajag elektriskus vārstus un kontrolieri, kas pieņem komandas: papildus uzstādītu ISOBUS darba datoru vai sekciju kasti. Jautājiet, kas der jūsu mašīnai."
+ },
+ "tyre-pressure": {
+  "ask": [
+   "Kādam jābūt spiedienam traktora riepās?",
+   "Riepas izskatās mīkstas, vai tā var būt?",
+   "Cik bāru aizmugurējās riepās?",
+   "Uzkarinu smagu agregātu, cik lai pumpēju?"
+  ],
+  "answer": "Viena skaitļa nav. Uzziniet svaru uz katras riepas un ņemiet spiedienu no riepu ražotāja tabulas šai slodzei un ātrumam. Laukā lietojiet zemāko, ko tabula atļauj, lai labāk ķer un mazāk blīvē augsni. Pārbaudiet aukstām riepām."
+ },
+ "tyre-pressure-road": {
+  "ask": [
+   "Vai uz ceļa un laukā vajag dažādu spiedienu?",
+   "Vai pirms ceļa jāpiepumpē?",
+   "Uz asfalta riepas ātri nodilst",
+   "Pusi dienas pa ceļu, pusi aru, viens spiediens vai divi?"
+  ],
+  "answer": "Jā, ja tā saka riepu tabula. Laukā vajag zemu spiedienu, lai saudzētu augsni un labāk ķertu; ātrai braukšanai pa ceļu vajag lielāku, pret karšanu un nodilumu. Par zems slodzei vai ātrumam bojā riepu. Noregulējiet, mainot darbu, vai lietojiet ražotāja skaitli smagākajam gadījumam."
+ },
+ "ballast": {
+  "ask": [
+   "Cik balasta likt priekšā un aizmugurē?",
+   "Ceļot, priekšgals kļūst viegls",
+   "Vai vajag riteņu atsvarus?",
+   "Ar sējmašīnu aizmugurē stūre kā tukša, ko darīt ar svaru?"
+  ],
+  "answer": "Tikai tik, cik darbam vajag. Orientējoši traktoram ar dzenošiem priekšējiem riteņiem priekšā ir 35 līdz 40 procenti svara, bez tiem 25 līdz 35. Uzkarinātam agregātam priekšā vajag vairāk, citādi nevar stūrēt. Par daudz svara tērē degvielu un blīvē augsni. Skaitļi ir instrukcijā."
+ },
+ "wheel-slip-measure": {
+  "ask": [
+   "Kā izmērīt riteņu izslīdi?",
+   "Vai riteņi nebuksē par daudz?",
+   "Kā zināt, ka buksēju?",
+   "Vecajā traktorā nav izslīdes mērītāja, kā to aprēķināt laukā?"
+  ],
+  "answer": "Atzīmējiet aizmugurējo riepu un divus punktus laukā. Saskaitiet apgriezienus starp tiem ar agregātu darbā, tad vēlreiz ar paceltu. Atņemiet vienu no otra, daliet ar pirmo skaitu un reiziniet ar 100. Ar 10 apgriezieniem darbā un 9 paceltu tas ir 10 procenti."
+ },
+ "wheel-slip-value": {
+  "ask": [
+   "Cik liela riteņu izslīde ir laba?",
+   "Velkot riteņi griežas uz vietas",
+   "Izslīde 20 procenti, ko tagad?",
+   "Vai tiešām riteņiem nemaz nevajag buksēt, kultivējot?"
+  ],
+  "answer": "Neliela izslīde ir pareiza: laukā apmēram 8 līdz 12 procenti ar priekšējo piedziņu, 10 līdz 15 ar divu riteņu piedziņu. Vairāk nozīmē: pielieciet svaru, samaziniet spiedienu riepu tabulas robežās vai atvieglojiet slodzi. Zem 8 procentiem parasti vadājat lieku svaru."
+ },
+ "power-hop": {
+  "ask": [
+   "Velkot traktors lēkā un šūpojas",
+   "Tas lec kā zirgs sausā zemē",
+   "Kā apturēt lēkāšanu zem slodzes?",
+   "Velkot sausā rugainē, viss traktors sāk dauzīties un jāatlaiž"
+  ],
+  "answer": "Uzreiz atlaidiet, lēkāšana slogo transmisiju. Tad visās riepās ielieciet tabulas spiedienu svaram uz katras ass. Ja traktors ar priekšējo piedziņu vēl lēkā, paceliet priekšējo riepu spiedienu līdz riepas maksimumam un aizmugurē turiet zemu. Pārbaudiet arī svara sadalījumu."
+ },
+ "four-wheel-drive": {
+  "ask": [
+   "Kad lietot pilnpiedziņu?",
+   "Vai priekšējo tiltu var atstāt ieslēgtu visu dienu?",
+   "Priekšējās riepas ļoti ātri nodilst",
+   "Vedīšu piekabi pa slapju lauku un tad mājās, vai atstāt priekšējo tiltu ieslēgtu?"
+  ],
+  "answer": "Ieslēdziet, kad vajag vilkmi: slapja vai irdena zeme, smaga vilkšana, nogāzes, iekrāvēja darbs mīkstā zemē. Uz cietiem ceļiem izslēdziet, tur priekšējās riepas ātri nodilst un transmisija tiek slogota. Ieslēdziet, kā teikts instrukcijā, ne ceļa ātrumā."
+ },
+ "diff-lock": {
+  "ask": [
+   "Kad lietot diferenciāļa bloķēšanu?",
+   "Viens aizmugurējais ritenis griežas, otrs stāv",
+   "Bloķēt aizmugurējo tiltu",
+   "Esmu iestidzis, viens ritenis griežas, vai vienkārši uzkāpt uz bloķētāja?"
+  ],
+  "answer": "Lietojiet, kad viens aizmugurējais ritenis sāk slīdēt, mazā ātrumā. Neieslēdziet, kamēr viens ritenis strauji griežas un otrs stāv; vispirms apturiet riteņus. Atlaidiet pirms pagrieziena un nekad nelietojiet ceļa ātrumā, citādi nevar stūrēt."
+ },
+ "hitch-draft-position": {
+  "ask": [
+   "Kas ir spēka un pozīcijas regulēšana?",
+   "Kuru sviru lietot aršanai?",
+   "Uzkare visu laiku kustas augšā lejā",
+   "Pļaujmašīna pati ceļas un nolaižas, kurš iestatījums nepareizs?"
+  ],
+  "answer": "Pozīcijas regulēšana tur uzkari vienā augstumā: lietojiet pļaujmašīnām, kliedētājiem, smidzinātājiem un transportam. Spēka regulēšana mazliet paceļ un nolaiž, lai vilkšana būtu vienmērīga, arkliem un kultivatoriem. Pozīcijas darbam spēka sviru nolaidiet līdz galam."
+ },
+ "top-link": {
+  "ask": [
+   "Cik garai jābūt augšējam stienim?",
+   "Agregāts nestāv līmenī",
+   "Kultivatora priekša ķeras dziļāk par aizmuguri",
+   "Arkls priekšgalā ieiet, bet aizmugure tikko skar, ko griezt?"
+  ],
+  "answer": "Pagariniet vai saīsiniet, līdz rāmis darba dziļumā stāv līmenī; pareizais garums katram agregātam cits. Svarīgi ir arī caurumi traktorā: augšējā caurumā spēka regulēšana reaģē vairāk, zemākos parasti lieto bez tās. Skatiet abas instrukcijas."
+ },
+ "implement-attach": {
+  "ask": [
+   "Kā droši piekabināt uzkarināmo agregātu?",
+   "Stieņu tapas nesakrīt",
+   "Vai drīkst stāvēt pa vidu, kamēr brauc atpakaļ?",
+   "Esmu viens, jādabū apakšējie stieņi uz kliedētāja tapām"
+  ],
+  "answer": "Strādājiet uz cieta, līdzena pamata. Nekad nestāviet starp traktoru un agregātu, ja nav ievilkta rokas bremze, un pirms tapu ielikšanas apturiet motoru. Pēc pievienošanas lēnām paceliet un pārbaudiet, ka nekas nespiežas, neķeras kabīnē un neizrauj jūgvārpstu."
+ },
+ "pto-speed": {
+  "ask": [
+   "540 vai 1000 jūgvārpsta, kuru vajag?",
+   "Kardāns neder uz izvada",
+   "Cik rievu ir 540 jūgvārpstai?",
+   "Nopirku lietotu kliedētāju un nezinu, ar kādiem apgriezieniem to griezt"
+  ],
+  "answer": "Lietojiet apgriezienus, kam agregāts būvēts, tie norādīti uz tā vai instrukcijā. 540 izvadam parasti ir 6 rievas, 1000 izvadam 20 vai 21. Nekad nelietojiet adapteri, lai tos savienotu: 540 mašīna ar 1000 var salūzt un izsviest detaļas."
+ },
+ "pto-shaft-length": {
+  "ask": [
+   "Cik garai jābūt kardānvārpstai?",
+   "Ceļot jūgvārpsta sit",
+   "Vai kardāns jāapzāģē?",
+   "Pilnā pagriezienā un paceltā stāvoklī kardāns gandrīz izjūk vai saduras"
+  ],
+  "answer": "Tā nedrīkst sasist galā un izvilktā stāvoklī vēl krietni jāpārklājas visā celšanas un pagriešanas diapazonā. Pārbaudiet lēnām ar izslēgtu motoru. Aizsargiem tā jānosedz abos garumos un jābūt piesietiem ar ķēdēm. Saīsiniet tikai pēc vārpstas ražotāja norādēm."
+ },
+ "coupler-will-not-connect": {
+  "ask": [
+   "Hidraulikas ātrjūgs neiet iekšā",
+   "Šļūtene neiespiežas ligzdā",
+   "Šļūtenē iesprostots spiediens",
+   "Šļūtene kopš vakardienas gulēja saulē, tagad nevaru iespraust traktorā"
+  ],
+  "answer": "Spiediens ir iesprostots. Nolaidiet agregātu, apturiet motoru un pakustiniet tā vārsta sviru šurpu turpu. Notīriet abus galus un saspiediet kopā. Arī saulē gulējusi šļūtene tur spiedienu. Nekad neatskrūvējiet savienojumu zem spiediena: eļļa iziet caur ādu."
+ },
+ "slow-lift": {
+  "ask": [
+   "Hidraulika lēna vai vāja",
+   "Uzkare gandrīz neceļ",
+   "Iekrāvējam nav spēka",
+   "Šorīt arkls ceļas tik lēni un reizēm raustās, kas vainas?"
+  ],
+  "answer": "Vispirms pārbaudiet eļļas līmeni, tad hidraulikas filtru un sūkšanas sietu. Raustīga kustība nozīmē, ka sūcas gaiss: meklējiet noplūdes sūkšanas pusē. Ja eļļa un filtri labi, lai pārbauda sūkņa un drošības vārsta spiedienu."
+ },
+ "hydraulic-oil-warm": {
+  "ask": [
+   "Vai hidraulikas eļļa jāuzsilda?",
+   "Aukstā rītā hidraulika raustās",
+   "Ziemā pārnesumkārba stīva",
+   "Krietni zem nulles, cik ilgi traktoram jādarbojas pirms darba?"
+  ],
+  "answer": "Jā. Pirms smaga darba darbiniet motoru ap pusapgriezieniem bez slodzes; daudzos traktoros tā pati eļļa baro pārnesumkārbu un uzkari, un auksta slodze tās var sabojāt. Siltā laikā var pietikt ar dažām minūtēm, stiprā salā vairāk par 20. Laikus dod instrukcija."
+ },
+ "hydraulic-oil-hot": {
+  "ask": [
+   "Hidraulikas eļļa ļoti sakarst",
+   "Brīdinājums par eļļas temperatūru",
+   "Svira turēta un tas kauc",
+   "Ventilators un hidromotors griežas visu dienu, eļļa karsta, ka nevar pieskarties"
+  ],
+  "answer": "Neturiet sviru, kad cilindrs jau galā: tad eļļa spiežas caur drošības vārstu un karst. Notīriet eļļas radiatoru un sietus, pārbaudiet eļļas līmeni un skatieties, vai agregāta plūsmas iestatījums un atpakaļplūsmas pieslēgums atbilst instrukcijai."
+ },
+ "hydraulic-leak": {
+  "ask": [
+   "Kā droši atrast hidraulikas noplūdi?",
+   "Zem traktora pil eļļa",
+   "Šļūtene tek",
+   "Caurule pie cilindra visa slapja, vai var vienkārši pataustīt ar roku?"
+  ],
+  "answer": "Nekad netaustiet ar roku: sīka strūkliņa var caurdurt ādu. Apturiet motoru, nolaidiet agregātu, nolaidiet spiedienu, tad skatieties. Strūklu meklējiet, velkot gar vadu kartona gabalu. Bojātas šļūtenes nomainiet; nelāpiet."
+ },
+ "save-fuel": {
+  "ask": [
+   "Kā tērēt mazāk dīzeļdegvielas?",
+   "Traktors rij degvielu",
+   "Augstāks pārnesums, mazāk gāzes",
+   "Ecēju ar lielu traktoru pilnā gāzē, vai var braukt lētāk?"
+  ],
+  "answer": "Vieglā vilkšanā pārslēdziet augstāku pārnesumu un samaziniet gāzi līdz 70 līdz 80 procentiem no nominālajiem apgriezieniem: bieži ietaupa ap 10 procentus. Ne tur, kur jūgvārpstai vajag savus apgriezienus. Ja kūp melns vai nepaātrinās, dodot gāzi, pārslēdziet zemāk."
+ },
+ "engine-does-not-crank": {
+  "ask": [
+   "Griežu atslēgu, bet nekas nenotiek",
+   "Starteris tikai klikšķ",
+   "Motors griežas ļoti lēni",
+   "Lampiņas deg, bet motors nekustas ne par milimetru"
+  ],
+  "answer": "Vispirms pārbaudiet drošības slēdžus: izspiests sajūgs vai bremze, jūgvārpsta izslēgta, sviras neitrālā, sēdeklī sēž. Klikšķi vai lēna griešana nozīmē vāju akumulatoru vai sliktu vadu: notīriet un pievelciet spailes un uzlādējiet. Nekad nesavienojiet startera kontaktus, traktors var pārbraukt jūs."
+ },
+ "cranks-no-start": {
+  "ask": [
+   "Motors griežas, bet nelec",
+   "Griežu un griežu, bet neķeras",
+   "Dīzelis neaizdegas",
+   "Vakar gāja labi, šodien griež spēcīgi, bet neķer, ko pārbaudīt?"
+  ],
+  "answer": "Pārbaudiet, vai ir degviela un krāns vaļā, un nolejiet ūdeni no separatora. Arī aizsērējis filtrs vai gaiss vados to aptur, īpaši pēc tukšas bākas. Aukstumā gaidiet, līdz kvēlsveces lampiņa nodziest. Negrieziet ilgi; starp mēģinājumiem ļaujiet starterim atdzist."
+ },
+ "bleed-fuel": {
+  "ask": [
+   "Beidzās dīzelis, kā atgaisot?",
+   "Gaiss degvielas sistēmā",
+   "Pēc filtra maiņas noslāpst",
+   "Bāka iztukšojās laukmalā, piepildīju, bet vienalga neiet"
+  ],
+  "answer": "Piepildiet bāku un atveriet krānu. Daudziem traktoriem ir rokas sūknis vai tie atgaisojas paši; citādi atveriet atgaisošanas skrūvi pie filtra un sūknējiet, līdz nav burbuļu. Nekad neatskrūvējiet vadus uz sprauslām: tur spiediens iziet caur ādu. Skrūvi rāda instrukcija."
+ },
+ "cold-start": {
+  "ask": [
+   "Kā iedarbināt dīzeli stiprā salā?",
+   "Aukstumā nelec",
+   "Vai drīkst pūst iekšā starta aerosolu?",
+   "Ārā mīnus piecpadsmit, vecais traktors tikai klepo, kā palīdzēt?"
+  ],
+  "answer": "Lietojiet kvēlsveces vai sildītāju un gaidiet lampiņu, vai pieslēdziet bloka sildītāju uz pāris stundām. Turiet akumulatoru uzlādētu un lietojiet ziemas degvielu un eļļu. Nekad nepūtiet starta aerosolu motorā ar kvēlsvecēm vai ieplūdes sildītāju: var sprāgt."
+ },
+ "diesel-gelling": {
+  "ask": [
+   "Dīzeļdegviela salā sabiezējusi",
+   "Degvielas filtrs aizsalis ar parafīnu",
+   "Salā iedarbojas un pēc minūtes noslāpst",
+   "Naktī stiprs sals, degviela neiet cauri, vai filtru var sasildīt ar liesmu?"
+  ],
+  "answer": "Nekad nesildiet filtru vai bāku ar liesmu vai gāzes lampu. Ievediet traktoru siltumā vai gaidiet maigāku laiku, tad ielieciet jaunu degvielas filtru. Pirms sala ielejiet ziemas dīzeli; antigels palīdz to novērst, bet jāpielej, pirms degviela sarecē."
+ },
+ "water-in-diesel": {
+  "ask": [
+   "Dīzeļdegvielā ir ūdens",
+   "Separatora trauciņš pilns ar ūdeni",
+   "Nolaist degvielas filtru",
+   "Trauciņā zem filtra redzu pilienus un netīrumus, kā dabūt ārā?"
+  ],
+  "answer": "Ar izslēgtu motoru atveriet noteci zem ūdens separatora, līdz tek tīra degviela, tad uzmanīgi aizveriet. Pārbaudiet katru dienu. Ja ūdens nāk atkal, piesārņota bāka vai degvielas krātuve. Aukstā mitrā laikā turiet bāku pilnu, lai mazāk kondensāta."
+ },
+ "overheating": {
+  "ask": [
+   "Motors pārkarst, ko darīt?",
+   "Temperatūras rādītājs sarkanā zonā",
+   "No motora pārsega nāk tvaiks",
+   "Pļaujot karstā dienā, bultiņa uzkāpj augšā un iedegas brīdinājums"
+  ],
+  "answer": "Pārtrauciet darbu, droši nostājieties un ļaujiet pāris minūtes darboties tukšgaitā bez slodzes, tad izslēdziet. Neveriet radiatora vāciņu, kamēr karsts: izšļāksies verdošs tvaiks. Kad atdzisis, pārbaudiet dzesēšanas šķidrumu, ķīļsiksnu un netīrumus sietos un radiatorā. Ja šķidrums vai siksna pazudusi, apturiet uzreiz."
+ },
+ "radiator-cleaning": {
+  "ask": [
+   "Kā iztīrīt radiatoru?",
+   "Sieti pilni ar pelavām",
+   "Izpūst dzesētāju",
+   "Salmu darbos temperatūra katru stundu lien augšā, ko un kā tīrīt?"
+  ],
+  "answer": "Vispirms apturiet motoru. Izvelciet sietus un notīriet, tad pārbaudiet dzesētājus un radiatoru aiz tiem: aizsērē arī hidraulikas un kondicioniera radiatori. Lietojiet saudzīgu gaisu vai ūdeni, stipra strūkla saliec ribas. Putekļos pārbaudiet daudzreiz dienā."
+ },
+ "black-smoke": {
+  "ask": [
+   "No izpūtēja nāk melni dūmi",
+   "Slodzē kūp melns",
+   "Vai melni dūmi ir slikti?",
+   "Velkot smago disku ecēšu, gāž melnus mākoņus, vairāk nekā agrāk"
+  ],
+  "answer": "Melni dūmi nozīmē par daudz degvielas pret gaisu. Pārslēdziet zemāk vai atvieglojiet slodzi, tad pārbaudiet gaisa filtru. Ja vēl kūp, lai pārbauda degvielas kvalitāti un sprauslas."
+ },
+ "white-smoke": {
+  "ask": [
+   "No izpūtēja nāk balti dūmi",
+   "Iedarbinot pūš baltu",
+   "Dūmi ož pēc jēla dīzeļa",
+   "Aukstos rītos balti dūmi, vai tā ir problēma un kad uztraukties?"
+  ],
+  "answer": "Mazliet, iedarbinot aukstu, kas silstot pazūd, parasti nav nekas. Balti dūmi, kas neizzūd, var būt nesadegusi degviela no sliktas sprauslas vai sliktas degvielas, vai dzesēšanas šķidrums motorā. Ja šķidruma līmenis krīt, apturiet un lai pārbauda."
+ },
+ "blue-smoke": {
+  "ask": [
+   "No izpūtēja zili dūmi",
+   "Motors ēd eļļu",
+   "Zilgana dūmaka",
+   "Kopš eļļas maiņas kūp zils, vai ielēju par daudz?"
+  ],
+  "answer": "Zili dūmi ir degoša eļļa. Pārbaudiet līmeni: par daudz eļļas vai nepareiza marka var to izraisīt. Ja līmenis pareizs un tas turpinās, var būt nodiluši virzuļa gredzeni vai vārstu blīves, tāpēc lai apskata."
+ },
+ "oil-pressure-lamp": {
+  "ask": [
+   "Iedegās eļļas spiediena lampiņa",
+   "Darba laikā sarkana eļļas kanniņa",
+   "Vai ar eļļas brīdinājumu var aizbraukt mājās?",
+   "Lauka vidū sarkanā eļļas lampiņa mirgoja un palika degam, ko tagad?"
+  ],
+  "answer": "Uzreiz apturiet motoru. Pagaidiet, tad uz līdzenas vietas pārbaudiet eļļas līmeni un meklējiet noplūdes. Ja par maz, pielejiet. Ja lampiņa deg, lai gan līmenis pareizs, nedarbiniet: velciet vai sauciet mehāniķi, citādi motoru var sabojāt."
+ },
+ "warning-lamps": {
+  "ask": [
+   "Ko nozīmē brīdinājuma lampiņas?",
+   "Panelī iedegās lampiņa",
+   "Vai šīs lampiņas dēļ jāapstājas?",
+   "Iedegās dīvains oranžs simbols, bet traktors iet labi, vai var turpināt?"
+  ],
+  "answer": "Sarkana nozīmē: apstājieties tūlīt un atrodiet cēloni, lielākoties eļļas spiediens, temperatūra vai bremzes. Dzeltena vai oranža: uzmanīgi un drīz pārbaudiet. Lampiņa, kas pēc iedarbināšanas nenodziest, jāpārbauda. Simbolu meklējiet instrukcijā, markām atšķiras."
+ },
+ "charge-lamp": {
+  "ask": [
+   "Akumulatora lampiņa nedziest",
+   "Ģenerators nelādē",
+   "Sarkans akumulatora simbols",
+   "Strādājot kvēlo lādēšanas lampiņa, vai droši turpināt?"
+  ],
+  "answer": "Ģenerators nelādē. Drīz apstājieties un pārbaudiet ķīļsiksnu: pārtrūkusi vai vaļīga siksna var arī pārkarsēt motoru, tāpēc vērojiet temperatūru. Pārbaudiet vadus. Ja siksna kārtībā, salabojiet lādēšanu, pirms akumulators izlādējas."
+ },
+ "power-loss": {
+  "ask": [
+   "Traktors zaudējis jaudu",
+   "Nevelk, ko agrāk vilka",
+   "Slodzē motors smok",
+   "Jau pāris dienas gauss un katrā kalniņā noslāpst, ar ko sākt?"
+  ],
+  "answer": "Sāciet ar gaisu un degvielu: pārbaudiet gaisa filtru un tā indikatoru, tad netīru vai maz degvielas un degvielas filtru. Ja motors vienkārši pārslogots, pārslēdziet zemāk vai atvieglojiet slodzi."
+ },
+ "air-filter": {
+  "ask": [
+   "Cik bieži tīrīt gaisa filtru?",
+   "Gaisa filtra indikators rāda sarkanu",
+   "Izpūst filtra elementu",
+   "Vai katru vakaru filtru padauzīt pret riteni, lai izbirst putekļi?"
+  ],
+  "answer": "Apkopiet, kad to saka indikators vai instrukcija, ne aiz ieraduma: katra tīrīšana var to sabojāt. Nekad nedauziet. Ja pūšat, lietojiet zemu spiedienu, ne vairāk kā ap 2 bar, no iekšpuses, tad pret gaismu meklējiet caurumus. Nomainiet, ja bojāts vai pēc dažām tīrīšanām."
+ },
+ "adblue": {
+  "ask": [
+   "Kas jāzina par AdBlue?",
+   "AdBlue sasala",
+   "Kā uzglabāt AdBlue?",
+   "Vai AdBlue kanna var visu vasaru stāvēt saulē pie šķūņa?"
+  ],
+  "answer": "Turiet noslēgtu, tīru un ēnā, vislabāk zem 25 grādiem. Piltuvi un kannu nelietojiet citam, netīrumi bojā izplūdes sistēmu. Tas sasalst ap mīnus 11 un pēc atkušanas atkal derīgs. Noplūdes noskalojiet ar ūdeni."
+ },
+ "adblue-in-diesel": {
+  "ask": [
+   "Ielēju AdBlue dīzeļa bākā",
+   "Bākā nepareizs šķidrums",
+   "Dīzelis AdBlue bākā",
+   "Nejauši degvielā iešļakstījās zilais šķidrums, vai var vienkārši izdedzināt?"
+  ],
+  "answer": "Neiedarbiniet motoru, vai, ja darbojas, uzreiz apturiet. AdBlue lielākoties ir ūdens un bojā sūkni un sprauslas. Lai bāku iztukšo un sistēmu pārbauda. Tāpat, ja dīzelis nokļuvis AdBlue bākā."
+ },
+ "dpf-regeneration": {
+  "ask": [
+   "Kas ir reģenerācija un vai drīkst to pārtraukt?",
+   "Mirgo izplūdes filtra lampiņa",
+   "Izpūtējs ļoti sakarst",
+   "Prasa tīrīt kvēpu filtru, bet esmu sausā rugainē, ko darīt?"
+  ],
+  "answer": "Izplūdes filtrs izdedzina sodrējus un ļoti sakarst. Ļaujiet tam pabeigt, kad tas ir droši, un neatlieciet visu laiku. Ja prasa tīrīšanu uz vietas, vispirms izbrauciet klajumā, prom no salmiem, sausas labības un ēkām, un sāciet, kā teikts instrukcijā."
+ },
+ "greasing": {
+  "ask": [
+   "Cik bieži jāsmērē?",
+   "Kuras smērnipeles smērēt?",
+   "Tapas čīkst",
+   "Smērēju traktoru, kad atceros, kāda būtu saprātīga kārtība?"
+  ],
+  "answer": "Sekojiet instrukcijas shēmai: priekšējā tilta šarnīri un pagriežamās dūres, celšanas stieņi, uzkare un kardāna krustiņi ir parastās vietas, bieži ik pēc 50 stundām. Slapjumā un dubļos un pēc mazgāšanas smērējiet biežāk. Katrā pietiek ar mazumiņu."
+ },
+ "daily-check": {
+  "ask": [
+   "Ko pārbaudīt katru rītu?",
+   "Pirms izbraukšanas ar traktoru",
+   "Apiet apkārt traktoram",
+   "Gribu īsu kārtību, lai laukā nekas nepārsteigtu"
+  ],
+  "answer": "Apejiet apkārt: peļķes zem tā, motora eļļa, dzesēšanas šķidrums, hidraulikas eļļa un degviela, riepas un riteņu uzgriežņi, ķīļsiksna, aizsargi un jūgvārpstas vairogs, gaismas, drošības josta un ugunsdzēsības aparāts. Tad pārbaudiet bremzes un stūri un vērojiet, vai lampiņas nodziest."
+ },
+ "winter-storage": {
+  "ask": [
+   "Kā noglabāt traktoru ziemai?",
+   "Stāvēs nelietots mēnešiem",
+   "Konservēt mašīnu",
+   "Kombaina traktors nekustēsies līdz pavasarim, ko ar to tagad darīt?"
+  ],
+  "answer": "Notīriet, piepildiet bāku, pārbaudiet antifrīza stiprumu un nomainiet veco motoreļļu. Ieziediet, arī pārklājiet kailos cilindru kātus. Riepas piepumpējiet mazliet cietāk. Uzlādējiet akumulatoru un turiet uzlādētu vai izņemiet. Ja instrukcija iesaka, atstājiet sajūgu atslēgtu."
+ },
+ "battery-charging": {
+  "ask": [
+   "Kā uzlādēt traktora akumulatoru?",
+   "Akumulators pēc stāvēšanas tukšs",
+   "Uzturēt akumulatoru ziemā",
+   "Vai var lādēt aizvērtā šķūnī pa nakti?"
+  ],
+  "answer": "Lādējiet labi vēdinātā vietā, prom no dzirkstelēm un liesmas: tas izdala sprādzienbīstamu gāzi. Spailes uzlieciet un noņemiet tikai ar izslēgtu lādētāju. Nekad nelādējiet sasalušu akumulatoru. Ja elementus var atvērt, skābei jānosedz plates; pielejiet destilētu ūdeni."
+ },
+ "jump-start": {
+  "ask": [
+   "Kā iedarbināt traktoru ar startvadiem?",
+   "Piekūpināt akumulatoru no cita auto",
+   "Startvadu secība",
+   "Akumulators pagalmā tukšs, kaimiņš atbraucis ar pikapu palīgā"
+  ],
+  "answer": "Tikai vienāds spriegums, mašīnas nesaskaras, neitrālā, rokas bremze ievilkta. Sarkano pie tukšā plusa, tad pie palīga plusa; melno pie palīga mīnusa, tad pie kaila metāla uz tukšā traktora, prom no tā akumulatora. Noņemiet pretējā secībā. Nekad nepiekūpiniet sasalušu akumulatoru; iedarbiniet no sēdekļa."
+ },
+ "air-conditioning": {
+  "ask": [
+   "Kondicionieris nedzesē",
+   "Kabīnē kā krāsnī",
+   "Vājš kondicionieris",
+   "Kopš ražas sākuma pūš, bet gandrīz tikpat silts kā ārā"
+  ],
+  "answer": "Notīriet kondensatora sietu priekšā un kabīnes svaigā gaisa un recirkulācijas filtrus; aizsērējuši ir parastais cēlonis. Pārbaudiet kompresora siksnu. Ja vēl silts, lai speciālists pārbauda aukstuma aģentu."
+ },
+ "cab-filter": {
+  "ask": [
+   "Kāds kabīnes filtrs vajadzīgs smidzināšanai?",
+   "Kabīnē jūtu preparāta smaku",
+   "Ogles kabīnes filtrs",
+   "Vai pietiek ar parasto putekšņu filtru, smidzinot augu aizsardzības līdzekļus?"
+  ],
+  "answer": "Putekļu filtrs neaiztur tvaikus. Smidzinot lietojiet aktīvās ogles filtru, ja to prasa kabīne un produkta etiķete, un mainiet, kā saka ražotājs, bieži katru sezonu. Negaidiet smaku. Glabājiet maisā."
+ },
+ "steering-play": {
+  "ask": [
+   "Cik liela stūres brīvkustība ir par daudz?",
+   "Stūre vaļīga",
+   "Uz ceļa tas klīst",
+   "Stūri var krietni pagriezt, pirms riteņi kustas, vai tas traucē autostūrei?"
+  ],
+  "answer": "Tam ir nozīme: brīvkustība liek autostūrei klīst vai meklēt. Maigi grieziet stūri šurpu turpu un vērojiet katru savienojumu no stūres mehānisma līdz riteņiem: stieņus, uzgaļus, tilta šarnīru, rumbas. Pirms regulējat stūrēšanu, nomainiet vai pievelciet to, kas kustas."
+ },
+ "kingpin-wear": {
+  "ask": [
+   "Kā pārbaudīt priekšējā tilta nodilumu?",
+   "Priekšējais ritenis ļodzās",
+   "Šarnīru brīvkustība",
+   "Priekšējās riepas dīvaini nodilst un griežot priekšā klaudz"
+  ],
+  "answer": "Droši nostājieties, ievelciet rokas bremzi, izslēdziet motoru un atbalstiet tiltu, lai ritenis ir virs zemes. Ar lauzni kustiniet riteni augšā lejā un spiediet no sāniem, vērojot šarnīrus, gultni un stūres stieņu uzgaļus. Skaidra vaļība jāremontē; svaiga smēre to tikai paslēpj."
+ },
+ "wheel-nuts": {
+  "ask": [
+   "Kad pievilkt riteņu uzgriežņus?",
+   "Riteņa uzgrieznis vaļīgs",
+   "Riteņu uzgriežņu pievilkšanas moments",
+   "Vakar mainīju sliežu platumu, vai pietiek pievilkt vienreiz?"
+  ],
+  "answer": "Pēc jebkura darba pie riteņa pievelciet pēc pirmajām darba stundām un atkal, līdz uzgriežņi turas, un jaunam traktoram pārbaudiet bieži. Lietojiet dinamometrisko atslēgu un instrukcijas skaitli, tas atšķiras pēc modeļa un ass. Nekad nebrauciet ar vaļīgu riteni."
+ },
+ "towing": {
+  "ask": [
+   "Kur piesiet vilkšanas trosi traktoram?",
+   "Traktors iestidzis, izvelc to",
+   "Aizvilkt salūzušu traktoru",
+   "Gribu izraut smagu piekabi no grāvja, kur droši piesiet ķēdi?"
+  ],
+  "answer": "Velciet tikai no vilkšanas stieņa vai ražotāja vilkšanas punkta. Nekad no augšējā stieņa, aizmugurējās ass vai kā virs vilkšanas stieņa: traktors mirklī var apmest kūleni atpakaļ. Velciet maigi, bez rāvieniem, un turiet cilvēkus tālu no ķēdes."
+ },
+ "trailer-coupling": {
+  "ask": [
+   "Kā droši piekabināt un atkabināt piekabi?",
+   "Piekabes sakabināšana",
+   "Atkabināt piekabi nogāzē",
+   "Braucu atpakaļ pie piekabes viens, kāda ir drošā secība?"
+  ],
+  "answer": "Pirms ejat pa vidu, ievelciet rokas bremzi, apturiet motoru un izņemiet atslēgu. Pēc sakabināšanas pārbaudiet, vai tapa vai fiksators ir aizslēgts, un viegli pavelciet. Pirms atkabināšanas iebremzējiet piekabi un palieciet ķīļus, lai tā neripo."
+ },
+ "air-brakes": {
+  "ask": [
+   "Kā pieslēgt piekabes gaisa bremzes?",
+   "Sarkanā un dzeltenā gaisa šļūtene",
+   "Piekabes bremzes neatlaižas",
+   "Lielai piekabei divas gaisa šļūtenes, kura kur jāliek un ko pārbaudīt?"
+  ],
+  "answer": "Vispirms ievelciet abas stāvbremzes. Notīriet savienojumus, pieslēdziet dzelteno, bremžu signālu, un tad sarkano, padevi. Ja piekabe sakustas, uzreiz noņemiet sarkano. Ļaujiet sakrāties gaisam un pirms ceļa izmēģiniet bremzes. Atkabiniet tikai ar ieslēgtu piekabes stāvbremzi."
+ },
+ "air-tank-drain": {
+  "ask": [
+   "Vai jānolaiž piekabes gaisa tvertne?",
+   "No gaisa tvertnes tek ūdens",
+   "Ziemā bremzes aizsalst",
+   "Salā gaisa bremzes uzvedas dīvaini, vai tur var būt ūdens?"
+  ],
+  "answer": "Jā. Saspiests gaiss atstāj tvertnēs ūdeni un eļļu, kas var sabojāt vai sasaldēt bremzes. Regulāri atveriet noteci zem katras tvertnes, mitrā vai salā laikā katru dienu, līdz nāk tikai gaiss, tad aizveriet."
+ },
+ "slope-tractor": {
+  "ask": [
+   "Kā droši strādāt nogāzē?",
+   "Lauks ir ļoti stāvs",
+   "Vai es neapgāzīšos?",
+   "Lejā no kalna ar piekabi"
+  ],
+  "answer": "Piesprādzējieties un brauciet tikai ar traktoru, kam ir drošības kabīne. Nebrauciet pa slapjām vai sasalušām nogāzēm un gar grāvju malām. Griezieties pret kalnu, lejā brauciet taisni, zemā pārnesumā, kas ieslēgts jau augšā, nekad neitrālā. Ja šaubāties, atstājiet to zemi."
+ },
+ "power-line-contact": {
+  "ask": [
+   "Mana tehnika aizķēra elektrolīniju",
+   "Izlice ieķērusies vados",
+   "Dzirksteles no augšējiem vadiem, palīgā",
+   "Uzbraucu elektrības līnijai"
+  ],
+  "answer": "Palieciet kabīnē un nelaidiet nevienu klāt. Ja varat, aizbrauciet ar mašīnu prom no vadiem. Zvaniet elektrotīklam un uz ārkārtas numuru. Tikai ja deg: leciet tālu ārā ar abām kājām kopā, nekad nepieskarieties mašīnai un zemei reizē, un virzieties prom maziem lēcieniem, kājas kopā. Neejiet atpakaļ, kamēr jums nav pateikts, ka līnijā nav sprieguma."
+ },
+ "power-line-avoid": {
+  "ask": [
+   "Kā neaizķert gaisa vadus?",
+   "Pār manu lauku iet elektrolīnija",
+   "Izlocīt stieni zem vadiem",
+   "Cik augsta tehnika drīkst braukt zem līnijas?"
+  ],
+  "answer": "Pirms sākat, atrodiet līnijas un plānojiet ceļu un vārtus tā, lai tās apbrauktu. Stieņus izlokiet vai salokiet, piekabes paceliet un kravas celiet tālu no vadiem. Katru līniju uzskatiet par zem sprieguma esošu. Attālumu nevērtējiet ar aci: jautājiet līnijas īpašniekam, cik tuvu drīkst braukt."
+ },
+ "electric-shock": {
+  "ask": [
+   "Cilvēku ir situsi strāva",
+   "Viņš vēl tur strāvas vadu rokā",
+   "Pirmā palīdzība pie elektrotraumas",
+   "Kolēģis pielipis pie bojāta pagarinātāja"
+  ],
+  "answer": "Zvaniet uz ārkārtas numuru. No augstsprieguma līnijas turieties tālu. Pie rozetes vai kabeļa: nepieskarieties cilvēkam, kamēr strāva ieslēgta, vispirms to atslēdziet. Ja nevarat, nostājieties uz kaut kā sausa un ar sausu koka slotu atbīdiet vadu. Ja nav elpošanas, sāciet krūškurvja kompresijas. Pie ārsta jābrauc arī tad, ja viss šķiet labi."
+ },
+ "pto-entanglement": {
+  "ask": [
+   "Cilvēku ierāvis jūgvārpstā",
+   "Drēbes aptinušās ap vārpstu",
+   "Roka piedziņas vārpstā",
+   "Tēvs sapinies kliedētāja piedziņā, traktors vēl darbojas"
+  ],
+  "answer": "Apturiet motoru, izņemiet atslēgu un zvaniet uz ārkārtas numuru. Nekad negrieziet vārpstu atpakaļ ar motoru, un atbrīvošanu atstājiet glābējiem. Ja stipri asiņo, cieši spiediet uz brūces. Turiet cietušo siltumā un mierā. Ja nav elpošanas, sāciet krūškurvja kompresijas."
+ },
+ "pto-safety": {
+  "ask": [
+   "Kā droši strādāt pie jūgvārpstas?",
+   "Vārpstas aizsargs salūzis",
+   "Vai var kāpt pāri rotējošai vārpstai?",
+   "Bieži pārliecos pāri vārpstai, vai tas bīstami?"
+  ],
+  "answer": "Vārpsta aptin drēbes ap sevi ātrāk nekā sekundē. Pirms ejat klāt, tīrāt vai regulējat, atslēdziet jūgvārpstu un apturiet motoru. Nekad nekāpiet pāri rotējošai vārpstai. Nekad nenoņemiet aizsargus, un salūzušos nomainiet. Valkājiet piegulošas drēbes un sasieniet garus matus."
+ },
+ "unblock-machine": {
+  "ask": [
+   "Prese vai pļaujmašīna aizsērējusi, kā iztīrīt?",
+   "Kaut kas iesprūdis hederā",
+   "Vai var vilkt ārā, kamēr darbojas?",
+   "Aptinusies aukla, kā dabūt nost?"
+  ],
+  "answer": "Nekad nevelciet, kamēr mašīna var kustēties. Atslēdziet piedziņu, apturiet motoru, izņemiet atslēgu un gaidiet, līdz viss apstājas. Paceltās daļas atbalstiet. Tad iztīriet, ja var, ar kādu rīku."
+ },
+ "under-raised-implement": {
+  "ask": [
+   "Vai drīkst strādāt zem pacelta agregāta?",
+   "Mainīt lemešus zem arkla",
+   "Vai hidraulika viena noturēs?",
+   "Jāiesmērē kaut kas apakšā, bet tas karājas tikai uzkarē"
+  ],
+  "answer": "Nē, ja to tur tikai hidraulika: tā var lēnām noslīdēt vai pēkšņi nokrist. Uzlieciet to uz stingriem balstiem vai klučiem, tad apturiet motoru un izņemiet atslēgu, pirms lienat apakšā."
+ },
+ "tractor-tipping": {
+  "ask": [
+   "Ko darīt, ja traktors sāk gāzties?",
+   "Tas gāžas",
+   "Vai lēkt ārā?",
+   "Jūtu, ka augšējie riteņi ceļas gaisā"
+  ],
+  "answer": "Palieciet kabīnē, cieši turiet stūri un nemēģiniet lēkt ārā. Josta notur jūs rāmī, kas jūs sargā, tāpēc piesprādzējieties, pirms kaut kas notiek. Bez kabīnes vai drošības loka nekas nesargā: nebrauciet nogāzēs. Nekad nevadājiet kabīnē nenostiprinātus instrumentus: tie lido apkārt."
+ },
+ "overturn-casualty": {
+  "ask": [
+   "Traktors uzgāzies cilvēkam virsū",
+   "Viņš iespiests zem traktora",
+   "Traktors grāvī ar riteņiem gaisā",
+   "Atradu kaimiņu zem apgāzta traktora, motors vēl darbojas"
+  ],
+  "answer": "Zvaniet uz ārkārtas numuru. Ejiet pie traktora no nogāzes augšpuses, nekad no tās puses, uz kuru tas var ripot, un uzmanieties no ugunsgrēka, ja izlijusi degviela. Apturiet motoru, ja to var droši aizsniegt, un nobloķējiet riteņus, lai nekas neripo tālāk. Neceliet traktoru, to atstājiet glābējiem. Spiediet uz asiņojošo vietu un sekojiet elpošanai."
+ },
+ "machine-fire": {
+  "ask": [
+   "Deg traktors vai kombains",
+   "Dūmi un liesmas no motortelpas",
+   "Aizdegusies prese",
+   "Jūtu deguma smaku, pie kombaina izpūtēja redzu liesmas"
+  ],
+  "answer": "Apstājieties, izslēdziet motoru, izkāpiet un zvaniet uz ārkārtas numuru. Ugunsdzēsības aparātu lietojiet tikai mazai ugunij un tā, lai aiz muguras ir ceļš prom. Turieties tālu, tajā pusē, no kuras pūš vējš, lai dūmi un liesmas iet prom no jums: riepas un caurules var plīst."
+ },
+ "fire-prevention": {
+  "ask": [
+   "Kā pasargāt kombainu no aizdegšanās?",
+   "Uz motora krājas putekļi un pelavas",
+   "Kādus ugunsdzēsības aparātus vest līdzi?",
+   "Ļoti sauss un vējains laiks, ko darīt pirms sākt?"
+  ],
+  "answer": "Katru dienu nopūtiet pelavas un putekļus, īpaši pie izpūtēja un motora. Novērsiet degvielas un eļļas noplūdes un meklējiet karstus gultņus un bojātus vadus. Uz kombaina vediet divus ugunsdzēsības aparātus, un tuvumā turiet traktoru ar disku ecēšām, lai izartu aizsargjoslu."
+ },
+ "oil-injection": {
+  "ask": [
+   "Hidrauliskā eļļa iesitās zem ādas",
+   "Sīka šļūtenes sūce sagrieza pirkstu",
+   "Smērpistole iešāva rokā",
+   "Tikai maziņš punktiņš, gandrīz nesāp, vai tiešām vajag ārstu?"
+  ],
+  "answer": "Uzreiz brauciet uz slimnīcu, pat ja izskatās sīkums un nesāp: vajag operāciju, un gaidīšana var maksāt roku. Nespiediet brūci, nelieciet ledu, neko neēdiet un nedzeriet. Pasakiet, ka eļļa iešauta ar augstu spiedienu, un paņemiet līdzi eļļas nosaukumu."
+ },
+ "chemical-in-eye": {
+  "ask": [
+   "Ķimikālija iešļakstījās acī",
+   "Smidzinājuma koncentrāts acīs",
+   "Acs ķīmiskais apdegums",
+   "Lejot iešļakstījās, viena acs svilst, ko vispirms?"
+  ],
+  "answer": "Uzreiz turiet aci zem maigi tekoša ūdens vismaz 20 minūtes, ar atvērtiem plakstiņiem, tā, lai ūdens tek prom no otras acs. Kontaktlēcas izņemiet, ja tas ir viegli. Lai kāds tikmēr zvana uz ārkārtas numuru. Paņemiet līdzi etiķeti."
+ },
+ "chemical-on-skin": {
+  "ask": [
+   "Uzlēju sev uz ādas pesticīdu vai skābi",
+   "Drēbes piesūkušās ar ķimikāliju",
+   "Ķīmiskais apdegums uz ādas",
+   "Kanna pārplīsa un viss ietecēja zābakā"
+  ],
+  "answer": "Zvaniet uz ārkārtas numuru. Uzvelciet cimdus, novelciet notraipītās drēbes un ar birsti notīriet sauso pulveri no ādas. Tad skalojiet ar lielu daudzumu tekoša ūdens apmēram stundu. Neko citu neuzlieciet. Saglabājiet etiķeti ārstam."
+ },
+ "slurry-gas": {
+  "ask": [
+   "Kāds sabruka pie vircas bedres",
+   "Maisot vircu, reibst galva",
+   "Smaržo pēc sapuvušām olām",
+   "Draugs nokrita bez samaņas pie tvertnes, maisītājs gāja, vai iet iekšā?"
+  ],
+  "answer": "Neejiet iekšā: arī tie, kas iet palīgā, iet bojā. Palieciet svaigā gaisā, zvaniet uz ārkārtas numuru un pasakiet, ka tā ir vircas gāze. Pirms maisīšanas izvēlieties vējainu dienu, izvediet cilvēkus un dzīvniekus, atveriet visu un pirmās 30 minūtes neejiet klāt. Uz savu degunu paļauties nevar."
+ },
+ "silo-gas": {
+  "ask": [
+   "Vai skābbarības torņa gāze ir bīstama?",
+   "Dzeltena migla vai hlora smaka pie torņa",
+   "Slāpekļa dioksīds skābbarības tornī",
+   "Pirms dažām dienām piepildījām torni ar kukurūzu, kāds grib līst iekšā"
+  ],
+  "answer": "Jā, tā var nogalināt, un kaitējums var parādīties tikai pēc vairākām stundām. Gāze rodas pirmajās trīs nedēļās pēc piepildīšanas: neejiet iekšā un izvēdiniet torni, pirms kāds tur kāpj. Ja ieelpojāt, uzreiz brauciet pie ārsta, pat ja jūtaties labi. Ja tur kāds ir sabrucis, neejiet iekšā: zvaniet uz ārkārtas numuru."
+ },
+ "grain-bin": {
+  "ask": [
+   "Vai drīkst kāpt graudu bunkurā?",
+   "Graudi salipuši velvē un netek",
+   "Kāds grimst graudos",
+   "Izeja aizsprostota, gribēju kāpt no augšas un izbakstīt"
+  ],
+  "answer": "Nē: plūstoši graudi ierauj jūs dažās sekundēs, un garoza var ielūzt. Izslēdziet transportieri, nobloķējiet to un aizsprostojumu tīriet no ārpuses. Ja kāds iestidzis: izslēdziet transportieri, nekāpiet iekšā, zvaniet uz ārkārtas numuru un ļaujiet ventilatoram darboties bez sildīšanas."
+ },
+ "heatstroke": {
+  "ask": [
+   "Kādam ir karstuma dūriens",
+   "Viņš ir apjucis un ļoti karsts",
+   "Karstumā reibst galva un metas nelabi",
+   "Palīgs vairs nesvīst, runā blēņas un deg karstumā"
+  ],
+  "answer": "Ja apjukums, karsta āda, krampji vai samaņas zudums: zvaniet uz ārkārtas numuru, nogādājiet cilvēku ēnā un uzreiz atvēsiniet ar slapjām drānām un vēdinot gaisu. Ja viņš ir bez samaņas, bet elpo, apgrieziet uz sāniem. Ja tikai reibonis un sviedri: ēnā, dzert ūdeni, vēsināt ādu, un zvaniet, ja pēc 30 minūtēm nav labāk."
+ },
+ "sting-allergy": {
+  "ask": [
+   "Iedzēla lapsene un sāk pampt",
+   "Alerģija pret bišu dzēlienu",
+   "Pēc dzēliena aizžņaudzas rīkle",
+   "Pēc dažām minūtēm pietūkst lūpas un grūti elpot"
+  ],
+  "answer": "Ja grūti elpot, pietūkst rīkle vai mēle vai metas ģībonis: uzreiz lietojiet adrenalīna autoinjektoru, ja tāds ir, un zvaniet uz ārkārtas numuru. Noguldieties ar paceltām kājām, vai sēdiet, ja grūti elpot, un necelieties. Izņemiet kukaiņa dzeloni no ādas. Ja pēc 5 minūtēm nav labāk, lietojiet otru autoinjektoru."
+ },
+ "severe-bleeding": {
+  "ask": [
+   "Stipra asiņošana, ko darīt?",
+   "Dziļš grieziens, kas nebeidz asiņot",
+   "Asinis šļācas strūklā",
+   "Sagriezos ar pļaujmašīnas nazi, tek stipri, esmu viens"
+  ],
+  "answer": "Cieši spiediet uz brūces tīru drānu un nelaidiet vaļā. Zvaniet uz ārkārtas numuru, telefonu ieslēdziet skaļrunī. Ja brūcē kaut kas iestrēdzis, atstājiet to un spiediet blakus. Ja drāna piesūkusies, ņemiet jaunu un spiediet stiprāk. Ja roka vai kāja vēl stipri asiņo, pa telefonu jautājiet par žņaugu."
+ },
+ "burns": {
+  "ask": [
+   "Kā apkopt apdegumu?",
+   "Apdedzinājos pie karsta izpūtēja",
+   "Applaucējos ar radiatora šķidrumu",
+   "Āda metas čulgās, vai uzziest kādu taukvielu?"
+  ],
+  "answer": "Turiet to zem vēsa tekoša ūdens 20 minūtes. Noņemiet gredzenus un drēbes tuvumā, bet neko, kas pielipis. Tad brīvi uzlieciet pārtikas plēvi. Nelieciet ne krēmu, ne sviestu, nepārduriet tulznas. Ja apdegums liels, dziļš, uz sejas vai no elektrības vai ķimikālijām, zvaniet uz ārkārtas numuru."
+ },
+ "working-alone": {
+  "ask": [
+   "Strādāju viens, kā būt drošībā?",
+   "Neviens nezina, kur esmu",
+   "Laukā nav telefona zonas",
+   "Vēlu smidzinu tālos laukos viens, ko sarunāt mājās?"
+  ],
+  "answer": "Pasakiet kādam, kurp braucat un kad būsiet atpakaļ, un sarunājiet, kad atzvanīsiet un ko darīt, ja neatzvanāt. Parūpējieties, lai ievainots varētu izsaukt palīdzību. Riskantus darbus, piemēram, tvertnē vai pie vircas, atstājiet laikam, kad kāds ir līdzās."
+ },
+ "children": {
+  "ask": [
+   "Vai bērns drīkst braukt ar mani traktorā?",
+   "Bērni spēlējas pagalmā",
+   "Pasažieris kabīnē",
+   "Mazais dēliņš grib sēdēt blakus, kamēr braucu"
+  ],
+  "answer": "Maziem bērniem traktorā nav vietas: viņi izkrīt, novērš uzmanību vai aiztiek kādu sviru. Daudzās valstīs likums to aizliedz. Ierīkojiet viņiem iežogotu spēļu vietu, tālāk no darba. Atstājot mašīnu, nolaidiet visu, ievelciet rokas bremzi un izņemiet atslēgu."
+ },
+ "thunderstorm": {
+  "ask": [
+   "Zibens, kamēr esmu laukā",
+   "Nāk negaiss",
+   "Vai traktora kabīne negaisā ir droša?",
+   "Dzirdu pērkonu, esmu klajā laukā ar traktoru bez kabīnes"
+  ],
+  "answer": "Pārtrauciet darbu un ejiet ēkā vai slēgtā metāla kabīnē ar aizvērtiem logiem, un nepieskarieties metālam. Traktors bez kabīnes nesargā: pametiet to. Turieties tālu no kokiem, stabiem un stiepļu žogiem. Atsāciet darbu tikai tad, kad kopš pēdējā pērkona pagājušas 30 minūtes."
+ },
+ "road-wide-implement": {
+  "ask": [
+   "Kas jāpārbauda pirms braukšanas pa ceļu?",
+   "Plats agregāts uz ceļa",
+   "Vai bremžu pedāļi jāsaslēdz?",
+   "Mijkrēslī jāizved plats kultivators cauri ciemam"
+  ],
+  "answer": "Salokiet un nofiksējiet agregātu, saslēdziet bremžu pedāļus, izslēdziet diferenciāļa bloķēšanu, ielieciet tapas. Lukturiem, bākugunij un lēngaitas zīmei jābūt tīriem un redzamiem. Priekšā turiet balastu, lai var stūrēt. Līkumos samaziniet ātrumu. Platuma, pavadības un apgaismojuma noteikumi atkarīgi no valsts."
+ },
+ "tiredness": {
+  "ask": [
+   "Esmu ļoti noguris, bet darbs jāpabeidz",
+   "Aizmiegu pie stūres",
+   "Garas dienas ražas laikā",
+   "Ar autostūrēšanu naktī nāk miegs, kas palīdz?"
+  ],
+  "answer": "Apstājieties, kad uzmanība sāk klīst: nogurums palēnina reakciju. Palīdz apmēram 20 minūšu snauda, pēc tam kārtīgi pamostieties, pirms ķeraties pie riskanta darba. Īpaši uzmanieties dienas beigās un no 2 līdz 6 no rīta, un dalieties darbā."
+ },
+ "cpr": {
+  "ask": [
+   "Cilvēks neelpo",
+   "Kā veikt krūškurvja kompresijas?",
+   "Viņš sabruka un vairs neelpo",
+   "Tēvs guļ, neatbild un neredzu, ka elpotu"
+  ],
+  "answer": "Zvaniet uz ārkārtas numuru, telefonu ieslēdziet skaļrunī. Noguldiet cilvēku uz muguras, uzlieciet abas rokas uz krūškurvja vidus un spiediet 5 līdz 6 cm dziļi, divreiz sekundē, bez pārtraukuma. Aizsūtiet kādu pēc defibrilatora: ierīce pateiks, kas jādara. Turpiniet, līdz atbrauc palīdzība."
+ },
+ "unconscious": {
+  "ask": [
+   "Cilvēks ir bez samaņas, bet elpo",
+   "Stabila sānu poza",
+   "Viņa noģība un nemostas",
+   "Viņš nokrita no piekabes un neatbild, bet krūtis cilājas"
+  ],
+  "answer": "Zvaniet uz ārkārtas numuru. Pagrieziet cilvēku uz sāniem ar atliektu galvu, lai elpceļi paliek vaļā; pēc kritiena turiet galvu un muguru vienā līnijā. Visu laiku sekojiet elpošanai: ja tā apstājas, apgrieziet uz muguras un sāciet krūškurvja kompresijas. Neko nedodiet dzert."
+ },
+ "heart-attack": {
+  "ask": [
+   "Vai tas ir infarkts?",
+   "Man sāp krūtīs",
+   "Spiež krūtīs un sāp kreisā roka",
+   "Kaimiņš tur roku pie krūtīm un ir pelēks"
+  ],
+  "answer": "Spiedošas sāpes krūtīs, bieži uz roku, kaklu vai žokli, sviedri, grūta elpošana: zvaniet uz ārkārtas numuru tūlīt. Apturiet traktoru, apsēdieties, atlaidieties atpakaļ un vairs neko nedariet. Nesēdieties pie stūres. Ja cilvēks zaudē samaņu un neelpo, sāciet krūškurvja kompresijas."
+ },
+ "stroke": {
+  "ask": [
+   "Vai tas ir insults?",
+   "Viņam viena mutes puse noslīdējusi",
+   "Viņa pēkšņi runā nesakarīgi",
+   "Tēvs nevar pacelt roku un viņu gandrīz nesaprot"
+  ],
+  "answer": "Palūdziet cilvēkam pasmaidīt, pacelt abas rokas un pateikt teikumu. Ja mute vienā pusē nokarājas, viena roka slīd lejā vai vārdi jūk, uzreiz zvaniet uz ārkārtas numuru, pat ja tas pāriet. Atcerieties, kad tas sākās. Nedodiet ne ēst, ne dzert."
+ },
+ "choking": {
+  "ask": [
+   "Cilvēks aizrijies",
+   "Kaut kas iestrēdzis rīklē",
+   "Viņš ēda un tagad nevar paelpot",
+   "Kā dabūt ārā no elpvada?"
+  ],
+  "answer": "Ja cilvēks var klepot, lai klepo. Ja ne, salieciet viņu uz priekšu un piecas reizes stipri uzsitiet starp lāpstiņām. Tad no aizmugures aplieciet viņam rokas, dūri turiet virs nabas un piecas reizes stipri raujiet uz iekšu un augšu. Turpiniet pārmaiņus sitienus un rāvienus un zvaniet uz ārkārtas numuru. Zīdainim šos rāvienus vēderā nekad neveiciet, bet piecas reizes uzspiediet krūškurvja vidū. Ja cilvēks zaudē samaņu, sāciet krūškurvja kompresijas."
+ },
+ "choking-baby": {
+  "ask": [
+   "Mans mazulis aizrijies",
+   "Zīdainis smok, ātri",
+   "Mazulis kaut ko norijis, kļūst zils un neizdod ne skaņu",
+   "Ko darīt, ja aizrijas zīdainis līdz gada vecumam?"
+  ],
+  "answer": "Noguldiet mazuli ar seju uz leju gareniski uz sava augšstilba, pieturiet galvu, lai tā ir zemāk, un ar plaukstas pamatni piecas reizes strauji uzsitiet starp lāpstiņām. Tad pagrieziet viņu ar seju uz augšu un ar diviem pirkstiem piecas reizes strauji uzspiediet krūškurvja vidū. Turpiniet pārmaiņus un zvaniet uz ārkārtas numuru. Nekad nespiediet vēderu. Ja mazulis zaudē samaņu, pasakiet to pa telefonu: jums pateiks, ko darīt."
+ },
+ "broken-bone": {
+  "ask": [
+   "Šķiet, ka kauls lauzts",
+   "Viņš salauza kāju",
+   "Govs iespēra un roka ir šķība",
+   "Viņa nokrita un nevar stāvēt uz pēdas"
+  ],
+  "answer": "Turiet to mierā tā, kā tā ir, un atbalstiet ar jaku vai spilvenu virs un zem lūzuma vietas. Nekad netaisnojiet. Uz asiņojošas brūces spiediet tīru drānu. Ja cilvēks nevar pakustēties, ja redzams kauls vai ja plauksta vai pēda ir nejūtīga, zvaniet uz ārkārtas numuru. Citādi brauciet uz slimnīcu un neko neēdiet un nedzeriet."
+ },
+ "hypothermia": {
+  "ask": [
+   "Cilvēks ir pārsalis",
+   "Viņš iekrita ledainā ūdenī",
+   "Kā sasildīt nosalušu cilvēku?",
+   "Atradām viņu sniegā, ļoti miegains"
+  ],
+  "answer": "Nogādājiet cilvēku siltumā vai prom no vēja, novelciet slapjās drēbes un ietiniet viņu, arī galvu. Ja viņš ir pilnīgi nomodā, dodiet siltu dzērienu bez alkohola un kaut ko saldu. Nekādas karstas vannas, nekādas berzēšanas. Ja apjucis vai miegains, zvaniet uz ārkārtas numuru."
+ },
+ "soil-dry-enough": {
+  "ask": [
+   "Vai augsne jau pietiekami sausa, lai brauktu?",
+   "Visu nedēļu lija, vai var tikt laukā?",
+   "Vai par slapju darbam?",
+   "Gribu art, bet zeme vēl spīd, kā zināt, vai gatava?"
+  ],
+  "answer": "Izrociet līdz darba dziļumam un saspiediet sauju. Ja var sarullēt tievā desiņā, ap 3 mm resnā, un tā nedrūp, nebrauciet: jūs to smērētu un sablīvētu. Ja drūp, der. Pārbaudiet arī zem virsas, sausa virskārta var slēpt slapju zemi."
+ },
+ "compaction-signs": {
+  "ask": [
+   "Kā redzēt augsnes sablīvējumu?",
+   "Sliedēs stāv ūdens",
+   "Saknes iet sāņus, kas tur lejā vainas?",
+   "Dažās joslās ražība vāja katru gadu un zeme rokot kā ķieģelis"
+  ],
+  "answer": "Meklējiet ūdeni sliedēs un laukmalās, cietas pikas un vājus vai nevienādus augus. Izrociet bedri: blīvs slānis un sāņus pagriezušās saknes to parāda. Mitrā zemē iedurts stienis arī atduras cietajā slānī."
+ },
+ "compaction-prevent": {
+  "ask": [
+   "Kā nesablīvēt augsni?",
+   "Manas mašīnas bojā zemi",
+   "Ko darīt, lai augsne nepārvērstos betonā?",
+   "Smaga tehnika visu sezonu, kā mazāk kaitēt struktūrai?"
+  ],
+  "answer": "Galvenais, nebrauciet pa slapju zemi. Turieties pie vienām un tām pašām sliedēm, jo lielāko kaitējumu nodara pirmais brauciens. Riepās turiet zemāko ražotāja atļauto spiedienu un graudu piekabes un kravas auto atstājiet lauka malā."
+ },
+ "axle-load": {
+  "ask": [
+   "Vai smaga ass blīvē dziļos slāņus?",
+   "Vai pilna piekabe laukam par smagu?",
+   "Cik smaga drīkst būt viena ass?",
+   "Uzliku cisternai platas mīkstas riepas, tad apakšā svaram vairs nav nozīmes, ja?"
+  ],
+  "answer": "Zems riepu spiediens sargā galvenokārt virskārtu. Dziļumā izšķir svars uz katras ass. Mitrā zemē mēģiniet palikt zem apmēram 6 tonnām uz asi; ap 10 tonnām gandrīz vienmēr sablīvē apakškārtu, un tas paliek gadiem."
+ },
+ "plough-pan": {
+  "ask": [
+   "Ko darīt ar arkla zoli?",
+   "Ciets slānis tieši zem aršanas dziļuma",
+   "Irdināt dziļi vai nē?",
+   "No aršanas vienā dziļumā 30 cm dziļumā ir kā grīda, ko tagad?"
+  ],
+  "answer": "Vispirms izrociet un noskaidrojiet, cik dziļi ir cietais slānis. Irdiniet tikai sausā zemē un tikai tieši zem zoles. Irdināta zeme viegli sablīvējas atkal, tāpēc mainiet cēloni: darbu slapjā zemē, vienu dziļumu katru gadu, smagu satiksmi."
+ },
+ "spade-test": {
+  "ask": [
+   "Kā veikt lāpstas testu?",
+   "Gribu apskatīt augsnes struktūru",
+   "Kā bez laboratorijas zināt, vai augsne vesela?",
+   "Parādi, kā novērtēt augsni ar lāpstu"
+  ],
+  "answer": "Kad zeme ir mitra, izrociet lāpstas dziļuma bluķi un atveriet ar rokām. Labi ir mazi apaļi kunkuļi, poras un daudz sakņu. Slikti ir lieli asi blīvi gabali, kas grūti lūst. Salīdziniet labu vietu, piemēram, lauka malu, ar sliktu."
+ },
+ "soil-texture-feel": {
+  "ask": [
+   "Kā noteikt augsnes veidu ar rokām?",
+   "Vai tas ir māls vai smilšmāls?",
+   "Pirkstu tests augsnei",
+   "Nav analīžu, gribu zināt, cik smaga man zeme"
+  ],
+  "answer": "Samitriniet mazliet augsnes, izmīciet gludu un starp īkšķi un pirkstu izspiediet lentīti. Smilts to neveido, smilšmāls īsu, ap 2,5 cm, māls garu, 5 cm vai vairāk. Precīzu skaitli dod laboratorija."
+ },
+ "sand-or-clay": {
+  "ask": [
+   "Ko augsnes veids nozīmē darbam?",
+   "Kāda atšķirība starp smilts un māla zemi?",
+   "Kāpēc kaimiņš sēj agrāk par mani?",
+   "Laukā viegls smilts paugurs un smaga ieplaka, kā tie uzvedas?"
+  ],
+  "answer": "Smilts ātri notek, agri sasilst, ātri izkalst un ir nabaga ar barības vielām. Māls tur ūdeni un barību, bet lēni sasilst, slapjš smērējas un sauss ir ciets. Putekļu augsne ir auglīga, bet viegli blīvējas un veido garozu. Smilšmāls ir visvieglākais."
+ },
+ "crust": {
+  "ask": [
+   "Pēc stipra lietus izveidojusies garoza",
+   "Dīgsti netiek cauri",
+   "Salauzt garozu, pirms uzdīgst sējums",
+   "Pēc sējas gāza lietus un virsa aizlipusi, vai kaut ko darīt?"
+  ],
+  "answer": "Izrociet dažus dīgstus un paskatieties, vai tie iesprūduši zem cietās kārtas. Viegla pārbraukšana ar rotējošo ecēšu vai līdzīgu vieglu rīku var salauzt garozu. Dariet to agri, saudzīgi, un pārbaudiet aiz sevis, vai neraujat vai negriežat augus."
+ },
+ "ph-target": {
+  "ask": [
+   "Kādu augsnes pH mērķēt?",
+   "Vai mana zeme nav par skābu?",
+   "pH kviešiem un zālei",
+   "Analīzēs 5,4, vai tā ir problēma kultūrām?"
+  ],
+  "answer": "Vairumam aramkultūru minerālaugsnē mērķējiet ap 6,5, zālei ap 6 līdz 6,3. Cukurbietēm, miežiem un āboliņam patīk līdz 7. Kūdras augsnēs labi aug zemāk, ap 5,3 līdz 6. Kaļķojiet, ja augsnes analīze rāda, ka esat zemāk."
+ },
+ "liming": {
+  "ask": [
+   "Kā kaļķot augsni?",
+   "Cik kaļķa vienā reizē?",
+   "Izkliedēt kaļķi skābā laukā",
+   "Analīzes rāda, ka daudz jākaļķo, vai var visu uzreiz?"
+  ],
+  "answer": "Vadieties pēc nesenas augsnes analīzes. Iestrādājiet kaļķi apstrādātā augsnē. Kur neapstrādā, piemēram, zālājā, vienā reizē ne vairāk par apmēram 7,5 t/ha, pārējo vēlāk. Urīnvielu un vircu turiet atstatus no svaiga kaļķa, citādi zūd slāpeklis."
+ },
+ "soil-sampling": {
+  "ask": [
+   "Kā ņemt augsnes paraugu?",
+   "Paraugs laboratorijai no mana lauka",
+   "Cik bedrīšu un cik dziļi?",
+   "Gribu kārtīgu analīzi visam laukam, kā pareizi savākt?"
+  ],
+  "answer": "Ejiet zigzagā, ņemiet 15 līdz 20 urbumus darba dziļumā un samaisiet vienā paraugā. Atšķirīgas daļas ņemiet atsevišķi un dīvainas vietas izlaidiet. Bezaršanā vai zālājā ņemiet arī seklu paraugu pH noteikšanai. Atkārtojiet ik pēc 2 līdz 5 gadiem, smiltī vai intensīvā saimniekošanā biežāk."
+ },
+ "humus": {
+  "ask": [
+   "Kā vairot trūdvielas?",
+   "Augsne kļūst nogurusi un bāla",
+   "Organiskā viela",
+   "Zeme saplok un izkalst ātrāk nekā agrāk, kā atdzīvināt?"
+  ],
+  "answer": "Atdodiet vairāk, nekā ņemat: atstājiet augu atliekas, kliedējiet kūtsmēslus, audzējiet starpkultūras un zāli vai āboliņu augu sekā un apstrādājiet mazāk. Trūdvielas tur ūdeni un kunkuļus. Rēķinieties ar gadiem, ne vienu sezonu."
+ },
+ "lack-nitrogen": {
+  "ask": [
+   "Kā izskatās slāpekļa trūkums?",
+   "Sējums bāls un no apakšas dzeltē",
+   "Apakšējās lapas paliek dzeltenas",
+   "Viss lauks gaišzaļš un vecās lapas nīkst, kas tas var būt?"
+  ],
+  "answer": "Augi ir bāli un mazi, un vecākās, apakšējās lapas dzeltē pirmās. Slapja, auksta vai sablīvēta augsne var izskatīties tāpat, tāpēc izrociet un pārbaudiet saknes, un apstipriniet ar lapu vai augsnes analīzi."
+ },
+ "lack-phosphorus": {
+  "ask": [
+   "Kā izskatās fosfora trūkums?",
+   "Kukurūzai violetas lapas",
+   "Tumši sarkanīgas lapas",
+   "Jaunie augi panīkuši, vecās lapas tumšzaļas ar violetu nokrāsu, kāpēc?"
+  ],
+  "answer": "Augi paliek panīkuši, un vecākās lapas kļūst tumšzaļas ar sarkanīgiem vai violetiem galiem un malām, vēlāk atmirst. Pirms tērējat naudu, apstipriniet ar augsnes vai lapu analīzi, jo arī cits stress var krāsot lapas."
+ },
+ "lack-potassium": {
+  "ask": [
+   "Kā izskatās kālija trūkums?",
+   "Lapu malas kā apdedzinātas",
+   "Brūnas apmales vecajām lapām",
+   "Apakšējām lapām dzeltē mala un tad nokalst, kā trūkst?"
+  ],
+  "answer": "Parasti vecāko lapu malas kļūst dzeltenas, tad brūnas un sausas, bet vidus paliek zaļš. Sausums, sāls vai smidzinājuma bojājums var izskatīties līdzīgi, tāpēc apstipriniet ar augsnes vai lapu analīzi."
+ },
+ "lack-sulphur": {
+  "ask": [
+   "Kā izskatās sēra trūkums?",
+   "Jaunās lapas dzeltenas, vecās zaļas",
+   "Auga galotne kļūst bāla",
+   "Izskatās pēc slāpekļa bada, bet vispirms jaunākajās lapās, kas tas ir?"
+  ],
+  "answer": "Jaunākās, augšējās lapas kļūst bālas vai dzeltenas, bet slāpekļa trūkums sākas vecajās lapās apakšā. Droši pasaka lapu analīze."
+ },
+ "lack-magnesium": {
+  "ask": [
+   "Kā izskatās magnija trūkums?",
+   "Svītras starp zaļām dzīslām vecajās lapās",
+   "Marmorētas dzeltenas lapas",
+   "Dzīslas zaļas, bet pa vidu apakšējās lapas dzeltē, kāpēc?"
+  ],
+  "answer": "Vecākajās lapās audi starp dzīslām dzeltē, bet dzīslas paliek zaļas. Ja kļūst sliktāk, izplatās uz augšu. Pārbaudiet ar augsnes vai lapu analīzi."
+ },
+ "rotation-why": {
+  "ask": [
+   "Kāpēc jāievēro augu seka?",
+   "Vai var sēt kviešus pēc kviešiem?",
+   "Katru gadu viena kultūra, vai tas ir slikti?",
+   "Vislabāk pelnu ar vienu kultūru, kāpēc nākamgad sēt ko citu?"
+  ],
+  "answer": "Cita kultūra atņem saimnieku daudzām slimībām, kaitēkļiem un nezālēm, tāpēc tās iet mazumā. Tauriņzieži atstāj slāpekli, dažādas saknes uzirdina augsni, un ražas turas labāk. Izvēlieties kultūras, kam nav tās pašas bēdas."
+ },
+ "cover-crop-end": {
+  "ask": [
+   "Kad iznīcināt starpkultūru?",
+   "Zaļmēslojums pirms kukurūzas aug garš",
+   "Cik ilgi pirms sējas tam jābūt beigtam?",
+   "Ļauju rudziem augt pret nezālēm, vai nekaitēs nākamajai kultūrai, ja ilgāk?"
+  ],
+  "answer": "Kur pavasari silti, ap divām nedēļām pirms kukurūzas, kur vēsi un mitri, 6 līdz 8 nedēļas pirms pavasara sējas: skatieties, kā pie jums pieņemts. Vēlāk dod vairāk seguma, bet tērē ūdeni un slāpekli un var pārnest kaitēkļus. Sausā pavasarī pabeidziet agrāk."
+ },
+ "erosion": {
+  "ask": [
+   "Kā apturēt eroziju?",
+   "Lietus noskalo augsni lejā pa nogāzi",
+   "Vējš aizpūš zemi",
+   "Pēc katra gāziena uz ceļa dubļi un laukā gultnes, ko mainīt?"
+  ],
+  "answer": "Turiet zemi segtu ar augiem vai atliekām, vislabāk lielāko daļu. Apstrādājiet mazāk un šķērsām nogāzei, ne augšup lejup. Kur tek ūdens, atstājiet zāles joslas, un pret vēja pūstu augsni stādiet vējlauzes."
+ },
+ "wet-spot": {
+  "ask": [
+   "Kāpēc laukā ir slapja vieta?",
+   "Vienā stūrī stāv ūdens",
+   "Vai drenāža aizsērējusi?",
+   "Daļa lauka stāv izmirkusi ilgi pēc pārējā, kā noskaidrot, kas vainas?"
+  ],
+  "answer": "Vispirms pārbaudiet drenu izteku un grāvi: aizsērējums bieži ir cēlonis. Tad izrociet tur: slapja augsne virs sausas nozīmē blīvu slāni, pelēki vai rūsaini plankumi ilgstošu pārmitrumu. Vispirms novērsiet sablīvējumu, tikai tad lieciet drenas."
+ },
+ "no-till-strip-till": {
+  "ask": [
+   "No-till vai strip-till, kāda atšķirība?",
+   "Vai beigt art?",
+   "Tiešā sēja rugainē",
+   "Gribu taupīt augsni un dīzeli, bet bezaršanā pavasarī lēni silst, vai ir vidusceļš?"
+  ],
+  "answer": "No-till atstāj visvairāk atlieku un vislabāk sargā augsni un ūdeni, bet pavasarī lēni silst. Strip-till attīra un uzirdina tikai rindu, tāpēc tā sasilst agrāk, lai gan šī josla vairāk izžūst."
+ },
+ "bbch": {
+  "ask": [
+   "Ko nozīmē BBCH attīstības stadijas?",
+   "Kas ir 31. stadija?",
+   "Izskaidro BBCH kodu uz etiķetes",
+   "Uz etiķetes rakstīts smidzināt starp 30 un 39, kādam jābūt sējumam?"
+  ],
+  "answer": "Tas ir skaitlis, cik tālu kultūra tikusi. Pirmais cipars: 0 dīgšana, 1 lapas, 2 cerošana, 3 stiebrošana, 5 vārpošana, 6 ziedēšana, 7 un 8 graudu pildīšanās un gatavošanās, 9 atmiršana. Tātad 31 ir pirmais mezgls uz stiebra."
+ },
+ "soil-temp-cereals": {
+  "ask": [
+   "Cik siltai jābūt augsnei kviešiem un miežiem?",
+   "Vai var sēt vasaras miežus aukstā zemē?",
+   "Zirņi un auzas agrā pavasarī",
+   "Gribu iesēt vasarājus pēc iespējas agrāk, kādu temperatūru vajag?"
+  ],
+  "answer": "Kvieši, mieži un zirņi sāk dīgt apmēram 3 līdz 5 °C sējas dziļumā, auzas apmēram 4 līdz 7 °C, bet lēni. Mēriet šajā dziļumā vairākas dienas un skatieties prognozi. Laba sēklas gultne ir tikpat svarīga kā siltums."
+ },
+ "soil-temp-maize-soy": {
+  "ask": [
+   "Kāda augsnes temperatūra kukurūzai un sojai?",
+   "Vai nav par agru sēt kukurūzu?",
+   "Kad zeme pietiekami silta sojai?",
+   "Kalendārs saka sēt, bet naktis aukstas, cik siltai zemei jābūt kukurūzai?"
+  ],
+  "answer": "Gaidiet, līdz augsne sējas dziļumā stabili ir vismaz ap 10 °C kukurūzai un 10 līdz 15 °C sojai un nenāk auksts lietus. Aukstākā zemē sēkla guļ, pūst un uzdīgst nevienmērīgi."
+ },
+ "soil-temp-root-sunflower": {
+  "ask": [
+   "Augsnes temperatūra bietēm, saulespuķēm, kartupeļiem?",
+   "Kad stādīt kartupeļus?",
+   "Vai jau silts saulespuķēm?",
+   "Audzēju bietes, saulespuķes un kartupeļus, cik siltai zemei jābūt katrai?"
+  ],
+  "answer": "Cukurbietes sāk dīgt no apmēram 3 °C, bet zem 5 lēni un ap 10 daudz ātrāk. Kartupeļiem vajag vismaz 7 līdz 8 °C, labāk 10. Saulespuķes var sākt 6 līdz 7 °C, bet vienmērīgi uzdīgst 10 °C vai siltāk."
+ },
+ "depth-cereals": {
+  "ask": [
+   "Cik dziļi sēt graudaugus?",
+   "Kviešu sējas dziļums",
+   "Iestatīt sējmašīnu graudiem",
+   "Regulēju lemesīšus ziemas kviešiem, cik dziļi jānonāk sēklai?"
+  ],
+  "answer": "Parasti apmēram 2,5 līdz 5 cm mitrā augsnē, seklāk īsstiebru šķirnēm un smagā, garozu veidojošā zemē. Vairākās vietās aiz sējmašīnas atrociet un izmēriet, jo iestatījums un īstais dziļums bieži atšķiras."
+ },
+ "depth-maize-soy": {
+  "ask": [
+   "Cik dziļi sēt kukurūzu, soju, saulespuķes?",
+   "Kukurūzas sējas dziļums",
+   "Iestatīt precīzās sējmašīnas dziļumu",
+   "Pārregulēju no kukurūzas uz soju un saulespuķēm, cik dziļi katrai?"
+  ],
+  "answer": "Kukurūzu apmēram 4 līdz 6 cm, dziļāk vieglā sausā zemē. Soju apmēram 3 līdz 5 cm. Saulespuķes apmēram 3 līdz 5 cm. Lieciet sēklu mitrumā, bet aukstā zemē neierociet dziļi un atrokot pārbaudiet."
+ },
+ "depth-small-seed": {
+  "ask": [
+   "Cik dziļi sēt rapsi un cukurbietes?",
+   "Biešu sējas dziļums",
+   "Sīka sēkla, cik sekli?",
+   "Pērn rapsis uzdīga plankumaini, vai sēju par dziļu un kāds vajadzīgs?"
+  ],
+  "answer": "Sīko sēklu sējiet sekli un vienmērīgi: rapsi apmēram 1,5 līdz 2,5 cm, cukurbietes apmēram 2 līdz 3 cm, mitrā augsnē. Svarīga blīva smalka sēklas gultne. Sausā var vajadzēt mazliet dziļāk."
+ },
+ "rice-direct": {
+  "ask": [
+   "Cik dziļi sēt rīsus tiešajā sējā?",
+   "Sausā sētu rīsu dziļums",
+   "Sēt rīsus bez pārstādīšanas",
+   "Gribu sēt rīsus sausā zemē un vēlāk appludināt, cik sekli?"
+  ],
+  "answer": "Ļoti sekli: uz virsas vai ar sējmašīnu apmēram 1 līdz 2 cm. Dziļāk sēta sēkla uzdīgst slikti, un vēl sliktāk zem ūdens. Dažas šķirnes panes dziļāku sēju, tāpēc pajautājiet par savējo."
+ },
+ "tgw-measure": {
+  "ask": [
+   "Kā noteikt tūkstoš graudu masu?",
+   "Nosvērt savu sēklu",
+   "Uz maisa nav sēklas svara",
+   "Ņemu pašu sēklu, vajag TGM izsējas normai, kā dabūt?"
+  ],
+  "answer": "Saskaitiet 1000 sēklas un nosveriet gramos, vai nosveriet 200 un reiziniet ar 5, uz precīziem svariem. Lietojiet savas partijas svaru, tas mainās pa šķirnēm un gadiem, un līdz ar to vajadzīgie kilogrami uz hektāru."
+ },
+ "field-emergence": {
+  "ask": [
+   "Cik sēklu patiesībā uzdīgst?",
+   "Lauka dīdzība procentos",
+   "Pēc sējas rets sējums",
+   "Aprēķinot izsējas normu, cik daļu sēklu rēķināt par augiem?"
+  ],
+  "answer": "Nekad ne visas. Labā sēklas gultnē var būt virs 90 procentiem, smilšmālā vai mālā bieži tikai ap 65, un vēla rudens sēja to vēl samazina. Saskaitiet augus dažos rindas metros un nākamreiz lietojiet savu skaitli."
+ },
+ "frost-check": {
+  "ask": [
+   "Vai salna nogalēja sējumu?",
+   "Apsalušas kukurūzas dīgsti",
+   "Pēc aukstas nakts lapas melnas",
+   "Naktī sala un jaunie augi novītuši un brūni, vai jāpārsēj?"
+  ],
+  "answer": "Pirms lemjat, pagaidiet 3 līdz 5 dienas. Tad pārgrieziet dažus augus: stingrs, balts līdz iedzeltens augšanas konuss ataugs, brūns ūdeņains ir beigts. Jaunie graudaugi un kukurūza bieži izdzīvo, jo konuss vēl ir zem zemes."
+ },
+ "water-critical": {
+  "ask": [
+   "Kad kultūrai ūdens vajadzīgs visvairāk?",
+   "Ja varu apliet tikai vienreiz",
+   "Kurā stadijā sausums maksā visvairāk ražas?",
+   "Šogad ūdens maz, kad to noteikti dot kukurūzai un kviešiem?"
+  ],
+  "answer": "Ap ziedēšanu. Kukurūzai tā ir skarošana, drīksnu parādīšanās un graudu pildīšanās sākums; kviešiem ziedēšana. Toreiz sausumā zaudēto ražu vēlāks ūdens neatdod."
+ },
+ "drought-signs": {
+  "ask": [
+   "Vai kukurūzai trūkst ūdens?",
+   "Kukurūzas lapas saritinās",
+   "Ūdens stresa pazīmes",
+   "Kukurūza pa dienu rullē lapas, cik tas ir nopietni?"
+  ],
+  "answer": "Skatieties, kad lapas saritinās. Ja tikai ap pusdienlaiku un vakarā atkal atveras, tas ir viegli. Ja saritinātas no agra rīta līdz vakaram, tas ir nopietni, īpaši ap ziedēšanu."
+ },
+ "lodging": {
+  "ask": [
+   "Kā novērst graudaugu veldri?",
+   "Mani kvieši sagūlušies",
+   "Lai mieži turas stāvus",
+   "Katru gadu biezās vietas sakrīt, ko nākamsezon darīt citādi?"
+  ],
+  "answer": "Izvēlieties stingrstiebru šķirni, nesējiet par biezu un par agru un nedodiet agru vai lielu slāpekļa devu, īpaši auglīgā zemē. Augus vājina arī stiebru un sakņu slimības. Kad jau veldrē, ir par vēlu."
+ },
+ "ripe-cereal": {
+  "ask": [
+   "Vai kvieši gatavi kulšanai?",
+   "Naga tests",
+   "Vai jau var sākt kult miežus?",
+   "Vārpas zeltainas, bet kā pirms kombaina zināt, vai graudi pietiekami cieti?"
+  ],
+  "answer": "Izberziet dažus graudus: gatavi ir cieti un nagam gandrīz nepadodas. Tad ar mitruma mērītāju pārbaudiet paraugus no vairākām vietām. Kuļ bieži pie 13 līdz 20 procentiem; graudi virs apmēram 14 drīz jāžāvē."
+ },
+ "ripe-maize-grain": {
+  "ask": [
+   "Kad graudu kukurūza ir gatava?",
+   "Melnais slānis",
+   "Vai graudi beiguši pildīties?",
+   "Kad kult kukurūzu graudiem, ko meklēt uz vālītes?"
+  ],
+  "answer": "Pārlauziet vālīti un nokasiet grauda galu: melns slānis nozīmē, ka pildīšanās beigusies. Graudi tad vēl ir mitri, bieži ap 30 līdz 35 procentiem, un žūst tikai atkarībā no laika. Stress var slāni atnest agrāk."
+ },
+ "ripe-sunflower": {
+  "ask": [
+   "Kad saulespuķes gatavas?",
+   "Saulespuķu novākšanas laiks",
+   "Galviņas nokārušās, vai var kult?",
+   "Galviņas aizmugurē dzeltenas, vai tas jau pietiek kulšanai?"
+  ],
+  "answer": "Tās ir gatavas, kad galviņas aizmugure dzeltena un seglapas brūnē, bet sēklas vēl mitras. Ļaujiet apžūt un kuliet pie apmēram 10 līdz 15 procentiem. Izžāvējiet zem 10, bet ilgai glabāšanai līdz 8."
+ },
+ "harvest-soybean": {
+  "ask": [
+   "Kādā mitrumā kult soju?",
+   "Soja gatava kombainam",
+   "Pupas par sausu un šķeļas",
+   "Lapas nobirušas un pākstis brūnas, uz kādu mitrumu tēmēt bunkurā?"
+  ],
+  "answer": "Tēmējiet uz apmēram 13 procentiem; var sākt ap 14. Daudz sausākas pupas šķeļas un birst pie hedera, un jūs zaudējat svaru, ko varētu pārdot."
+ },
+ "store-cereal-moisture": {
+  "ask": [
+   "Cik sausiem jābūt graudiem glabāšanai?",
+   "Drošs kviešu mitrums",
+   "Graudiem 16 procenti, vai var tā stāvēt?",
+   "Gribu glabāt kviešus līdz nākamajai vasarai, cik sausiem jābūt?"
+  ],
+  "answer": "Kviešiem, miežiem un kukurūzai ziemai apmēram 14 procenti vai mazāk, un apmēram 12 līdz 13 glabāšanai līdz vasarai, gadu vai ilgāk, vai karstā klimatā. Mitrāki graudi jāžāvē vai drīz jāizlieto. Arī atdzesējiet."
+ },
+ "store-oilseed-moisture": {
+  "ask": [
+   "Cik sausam jābūt rapsim glabāšanai?",
+   "Saulespuķu sēklu glabāšana",
+   "Eļļas sēklas bunkurā silst",
+   "Man jāglabā rapsis, saulespuķes un soja pār ziemu, kādu mitrumu vajag?"
+  ],
+  "answer": "Eļļas augu sēklām jābūt sausākām par graudiem. Ilgai glabāšanai: rapsim un saulespuķēm apmēram 8 procenti, sojai apmēram 11 līdz 12. Ātri atdzesējiet, jo eļļainas sēklas var sakarst un sabojāties."
+ },
+ "grain-cool-check": {
+  "ask": [
+   "Kā saglabāt graudus veselus noliktavā?",
+   "Graudi bunkurā silst",
+   "Karsts perēklis tornī",
+   "Graudus iebēra siltus un tagad jūtu piemētātu smaku, kā tos uzraudzīt?"
+  ],
+  "answer": "Atdzesējiet tos, cik drīz var, vēdinot ar vēsu gaisu: mērķis ir zem 15 °C. Kur vasaras karstas, nolaidiet vismaz līdz 18 līdz 23 °C. Bieži pārbaudiet temperatūru un smaku, sākumā katru nedēļu. Augoša temperatūra ir brīdinājums: uzreiz šos graudus pārvietojiet, žāvējiet vai dzesējiet."
+ },
+ "grain-insects": {
+  "ask": [
+   "Kā pasargāt graudus no kaitēkļiem?",
+   "Noliktavā smecernieki",
+   "Iztīrīt torni pirms ražas",
+   "Pērnajos graudos atradu sīkas brūnas vabolītes, ko darīt pirms jaunās ražas?"
+  ],
+  "answer": "Pirms ražas iztīriet bunkurus, transportierus, piekabes un kombainu un izvāciet izbirušos graudus un veco lopbarību. Glabājiet sausus un zem 15 °C, kur kukaiņi nevairojas. Siltā laikā pārbaudiet ar lamatām ik pēc 10 līdz 14 dienām."
+ },
+ "silage-maize": {
+  "ask": [
+   "Kad smalcināt skābbarības kukurūzu?",
+   "Skābbarības kukurūzas sausna",
+   "Piena līnija līdz pusei",
+   "Pasūtu pakalpojumu skābbarībai, kādai sausnai augiem jābūt tajā dienā?"
+  ],
+  "answer": "Tēmējiet uz apmēram 30 līdz 35 procentiem sausnas visā augā. Piena līnija līdz grauda pusei rāda, ka jāpārbauda, bet drošībai izžāvējiet sasmalcinātu paraugu. Mitrāka slikti rūgst; sausāka slikti blietējas un var pelēt."
+ },
+ "hay-bale-moisture": {
+  "ask": [
+   "Cik sausam jābūt sienam presēšanai?",
+   "Vai var jau presēt?",
+   "Lielās ķīpas un mitrs siens",
+   "Rīt līs, siens nav gluži sauss, ar cik lielu mitrumu drīkst presēt?"
+  ],
+  "answer": "Bez konservanta: apmēram 18 līdz 20 procenti mazām ķīpām, 15 līdz 18 ruļļiem, 12 līdz 17 lielām taisnstūra, jo lielākas un blīvākas, jo sausāk. Mitrāks siens pelē un var aizdegties. Pārbaudiet biezākās, ēnainākās vāla vietas."
+ },
+ "hay-heating": {
+  "ask": [
+   "Vai siena krautne var aizdegties?",
+   "Ķīpas silst",
+   "Šķūnī kūp siens un ož pēc dūmiem",
+   "Sakrāvu mazliet mitras ķīpas, tagad siltas, pie kādas temperatūras vajag palīdzību?"
+  ],
+  "answer": "Ja kūp vai rāda 80 °C, zvaniet ugunsdzēsējiem tūlīt un neārdiet krautni. No 65 °C pārbaudiet divreiz dienā, pie 70 ik pēc dažām stundām. Virs 50 °C turpiniet uzraudzīt; ugunsgrēks var izcelties nedēļas pēc sakraušanas."
+ },
+ "hay-raking": {
+  "ask": [
+   "Kad ārdīt vai vālot sienu?",
+   "Lucernai birst lapas",
+   "Kā ātrāk izžāvēt sienu?",
+   "Lucernas siens vālojot zaudē visas lapas, kad un kā ar to rīkoties?"
+  ],
+  "answer": "Pēc pļaušanas izklājiet plati, lai ātri žūst. Tauriņziežus vālojiet, pirms tie sausāki par apmēram 35 līdz 40 procentiem, citādi lapas nobirst. Ārdiet galvenokārt zāli, agri; tauriņziežus kustiniet pēc iespējas maz."
+ },
+ "potato-skin-set": {
+  "ask": [
+   "Kad rakt kartupeļus glabāšanai?",
+   "Kartupeļiem lobās miza",
+   "Novākt pēc lakstu iznīcināšanas",
+   "Laksti beigti, kā zināt, ka kartupeļi glabāsies un nesasitīsies un nepūs?"
+  ],
+  "answer": "Stipri paberziet bumbuli ar īkšķi: miza nedrīkst slīdēt. Pēc lakstu iznīcināšanas tas bieži prasa 2 līdz 3 nedēļas, reizēm mazāk, ilgāk, ja iznīcināja vēl zaļus. Rociet sausos apstākļos, apejieties saudzīgi un pirms glabāšanas ātri apžāvējiet."
+ },
+ "diagnose-problem": {
+  "ask": [
+   "Kas bojā manu sējumu?",
+   "Dīvaini plankumi laukā",
+   "Slimība, kaitēklis vai kas cits?",
+   "Daļā lauka kaut kas nav labi, nesaprotu, vai kukainis, sēne vai mans smidzinājums, ar ko sākt?"
+  ],
+  "answer": "Paskatieties uz rakstu. Taisnas svītras vai smidzinātāja platumi norāda uz mašīnām vai ķimikālijām. Plankumi, kas plešas, uz slimību vai kaitēkļiem; pārbaudiet lapas, stiebru un saknes, meklējiet kukaiņus un izkārnījumus. Ja neskaidrs, sūtiet paraugu uz laboratoriju."
+ },
+ "threshold": {
+  "ask": [
+   "Vai ir vērts smidzināt pret šo kaitēkli?",
+   "Dažas laputis, vai rīkoties?",
+   "Kaitīguma slieksnis",
+   "Redzu kādus kukaiņus sējumā, kā izlemt, vai tie maksās vairāk par apstrādi?"
+  ],
+  "answer": "Viens kaitēklis nav iemesls smidzināt. Saskaitiet vairākās vietās un salīdziniet ar konsultāciju dienesta slieksni šai kultūrai un stadijai: apstrādājiet tikai tad, ja gaidāmais zaudējums ir lielāks par izmaksām. Vērojiet arī derīgos kukaiņus."
+ },
+ "bees": {
+  "ask": [
+   "Kad smidzināt, lai nekaitētu bitēm?",
+   "Bites ziedošā rapsī",
+   "Smidzināšanas laiks pie stropiem",
+   "Rapsis pilnos ziedos un kaimiņš tur bites, bet jāapstrādā, ko darīt?"
+  ],
+  "answer": "Nesmidziniet to, ko bites apmeklē, ne kultūru, ne ziedošas nezāles. Ja jāapstrādā, ievērojiet bīstamības bitēm norādi uz etiķetes, brauciet vēlu vakarā, kad tās mājās, neļaujiet smidzinājumam nest un pasakiet biškopim."
+ },
+ "resistance": {
+  "ask": [
+   "Kāpēc nezāle pārdzīvoja smidzinājumu?",
+   "Herbicīdu rezistence",
+   "Preparāts vairs neiedarbojas",
+   "Gadu no gada lapsastes stāv zaļas starp beigtiem augiem, vai rezistentas un ko tagad?"
+  ],
+  "answer": "Zaļi augi tieši blakus beigtiem tās pašas sugas augiem ir brīdinājums. Neļaujiet tiem izsēklot un lieciet pārbaudīt. Mainiet iedarbības veidu, ne tikai zīmolu, un pievienojiet augu seku un mehānisku apkarošanu."
+ },
+ "spray-wind": {
+  "ask": [
+   "Cik lielā vējā var smidzināt?",
+   "Vai par vējainu smidzināšanai?",
+   "Pilnīgs bezvējš, vai var?",
+   "Šorīt neliela vēsma, vai tas ir labi vai slikti smidzinātājam?"
+  ],
+  "answer": "Vieglā, vienmērīgā vējā, apmēram 3 līdz 15 km/h, kas pūš prom no jutīgā. Nesmidziniet pilnīgā bezvējā, brāzmās vai mainīgā vējā. Etiķete un vietējie noteikumi var būt stingrāki."
+ },
+ "inversion": {
+  "ask": [
+   "Kas ir temperatūras inversija?",
+   "Kluss vakars un migla ieplakā",
+   "Dūmi stāv plakani, vai var smidzināt?",
+   "Skaidrs rāms vakars un putekļi no traktora karājas gaisā, vai droši smidzināt?"
+  ],
+  "answer": "Tad nesmidziniet. Vēss gaiss ir iesprostots pie zemes, tāpēc sīkās pilītes karājas un aizpeld tālu. Pazīmes: skaidri rāmi vakari vai agri rīti, plakani karājas dūmi vai putekļi, migla zemās vietās. Gaidiet, līdz saule un vēsma sajauc gaisu."
+ },
+ "delta-t": {
+  "ask": [
+   "Kas ir Delta T smidzināšanā?",
+   "Vai par karstu un sausu smidzināt?",
+   "Gaisa mitrums un temperatūra smidzināšanai",
+   "Meteostacija rāda Delta T skaitli, kādā diapazonā smidzināt?"
+  ],
+  "answer": "Delta T ir sausā termometra un mitrā termometra starpība. Apmēram 2 līdz 8 ir labi. Virs 10 pilītes ātri izžūst, tāpēc uzmanieties vai pārtrauciet. Zem 2 tās paliek mitras un var aiznest, īpaši inversijā."
+ },
+ "rain-after-spray": {
+  "ask": [
+   "Cik ilgi pirms lietus var smidzināt?",
+   "Nāk lietus, vai ir vērts?",
+   "Lietusizturības laiks",
+   "Nosmidzināju pirms stundas un tagad gāž, vai velti un jābrauc vēlreiz?"
+  ],
+  "answer": "Atkarīgs no preparāta: no mazāk par stundu līdz daudzām stundām, tāpēc izlasiet lietusizturības laiku uz etiķetes. Lietus drīz pēc smidzināšanas noskalo lielu daļu. Nesmidziniet atkal, nepārbaudījuši etiķetes ierobežojumus."
+ },
+ "radiation-frost": {
+  "ask": [
+   "Vai šonakt būs salna?",
+   "Skaidrs un bezvējš, vai nāk sals?",
+   "Kāpēc nosala tikai ieplaka?",
+   "Vakars skaidrs un rāms pēc vēsas dienas, vai no rīta gaidīt bojājumus?"
+  ],
+  "answer": "Skaidra, rāma nakts ar sausu gaisu var atnest salnu pat pēc siltas dienas, vispirms ieplakās. Mākoņi vai vējš to attur. Zems rasas punkts vakarā ir brīdinājums. Ieplūstošs auksts vējš nes otru sala veidu, pret ko grūtāk cīnīties."
+ },
+ "storm-clouds": {
+  "ask": [
+   "Vai šie mākoņi nozīmē krusu?",
+   "Ceļas augsts mākonis",
+   "Krusas brīdinājuma pazīmes",
+   "Pār pakalniem aug milzīgs puķkāposta mākonis ar plakanu virsu, ko gaidīt?"
+  ],
+  "answer": "Ātri augošs augsts mākonis, tad plakana laktas virsotne nozīmē negaisu; burbuļojošas galotnes virs laktas liecina par krusu. Paslēpieties, pirms tas pienāk, un sekojiet lietus radaram un brīdinājumiem."
+ },
+ "rain-clouds": {
+  "ask": [
+   "Vai pēc mākoņiem var redzēt, ka līs?",
+   "Gredzens ap sauli",
+   "Plāns plīvurs pāri debesīm",
+   "Debesis pienainas un ap sauli aplis, cik laika man ar sienu?"
+  ],
+  "answer": "Augsti plāni mākoņi, kas sabiezē pienainā plīvurā, bieži ar halo, var nozīmēt, ka tuvojas lietus, tad to atnes zemāki pelēki slāņi. Tā ir tikai pazīme, tāpēc pārbaudiet prognozi un radaru."
+ },
+ "wind-chill": {
+  "ask": [
+   "Cik bīstams ir aukstais vējš?",
+   "Darbs ārā salā un vējā",
+   "Apsaldēšanās risks",
+   "Mīnus piecpadsmit ar stipru vēju un jāsalabo barotava, cik ilgi var būt ārā?"
+  ],
+  "answer": "Nosedziet visu ādu. Vējā ķermenis zaudē siltumu daudz ātrāk: no vēja dzesēšanas ap -28 kaila āda var apsalt 10 līdz 30 minūtēs, vēl zemāk dažās minūtēs. Pārbaudiet seju un rokas: nejūtīga vai balta āda nozīmē, ka jāiet patvērumā."
+ },
+ "dew": {
+  "ask": [
+   "Kāpēc dažos rītos stipra rasa?",
+   "No rīta slapjš sējums",
+   "Kad rasa nožūs?",
+   "Gribu agri sākt kult, bet viss slapjš, kad veidojas rasa un kad tā pazūd?"
+  ],
+  "answer": "Rasa veidojas skaidrās, rāmās naktīs, kad zeme ātri atdziest, un vairāk pēc kārtīga lietus. Tā pazūd, kad saule un mazs vējš visu apžāvē. Pirms sākat, pārbaudiet parauga mitrumu, ne pulksteni."
+ },
+ "plough-front-furrow": {
+  "ask": [
+   "Pirmā vaga par šauru vai par platu",
+   "Pirmā vaga neatbilst pārējām",
+   "Iestatīt arkla priekšējās vagas platumu",
+   "Kā panākt, lai pirmais korpuss grieztu tāpat kā citi?"
+  ],
+  "answer": "Izmēriet pirmo vagu un salīdziniet ar pārējām. Vispirms pārliecinieties, ka arkls iet taisni aiz traktora. Tad pieskaņojiet ar pirmās vagas platuma regulatoru. Ja ar to nepietiek, pārbaudiet traktora riteņu iestatījumu."
+ },
+ "plough-pulls-side": {
+  "ask": [
+   "Arkls velk uz vienu pusi",
+   "Ar arklu traktors slīd sāņus",
+   "Arkls negrib iet taisni aiz traktora",
+   "Lemešu balsts no vienas puses dilst stipri, arkls iet šķībi"
+  ],
+  "answer": "Maiņarklam vispirms pārbaudiet: vienāds spiediens abās aizmugurējās riepās, abas celšanas stieņi vienā garumā, priekšējo riteņu platums apmēram 5 līdz 10 cm lielāks par aizmugurējo. Tad pārbaudiet, vai korpusu kāti stāv 90° pret zemi."
+ },
+ "plough-depth-level": {
+  "ask": [
+   "Kā iestatīt aršanas dziļumu?",
+   "Arkls aizmugurē dziļāk nekā priekšā",
+   "Kā nolīmeņot arkla rāmi?",
+   "Arkls neiet līmenī, ko griezt?"
+  ],
+  "answer": "Vispirms darba dziļumu iestatiet ar arkla atbalsta riteni. Tad noregulējiet traktora uzkari, lai arkla rāmis ir paralēls zemei un visi korpusi strādā vienā dziļumā. Pārbaudiet aizmugurējās vagas dziļumu abos braukšanas virzienos."
+ },
+ "plough-two-ways-differ": {
+  "ask": [
+   "Maiņarkls katrā virzienā strādā citādi",
+   "Kreisās un labās vagas izskatās atšķirīgas",
+   "Turp smuka vaga, atpakaļ slikti",
+   "Savienojuma vagas nesakrīt"
+  ],
+  "answer": "Pārbaudiet, vai abām aizmugurējām riepām vienāds spiediens un abiem celšanas stieņiem vienāds garums: redzama pat maza atšķirība. Tad katru pusi iestatiet tā, lai korpusu kāti stāv 90° pret zemi, smalki regulējot ar gala atdurēm."
+ },
+ "plough-trash-burial": {
+  "ask": [
+   "Arkls neapar salmus un rugaines",
+   "Atliekas paliek virspusē",
+   "Kā iestatīt priekšlobītāju un disku nazi?",
+   "Cik ātri drīkst art, lai aprakta atliekas?"
+  ],
+  "answer": "Brauciet lēnāk: par liels ātrums traucē aprakt atliekas un dilina metālu. Disku nazi iestatiet stāvus, 1 līdz 2 cm platāk par vagu, un priekšlobītāju tieši aiz diska un sekli, apmēram 2 līdz 5 cm."
+ },
+ "disc-ridge-middle": {
+  "ask": [
+   "Disku ecēšas vidū atstāj valni",
+   "Aiz disku ecēšas paliek vaga vai ieplaka",
+   "Kā iestatīt disku sekciju leņķi?",
+   "Disku ecēšas strādā dziļāk vienā pusē"
+  ],
+  "answer": "Parasti aizmugurējās sekcijas met pārāk daudz zemes uz iekšu. Nolīmeņojiet ecēšas, tad aizmugurei iestatiet mazāku leņķi vai priekšai lielāku. Neļaujiet aizmugurei griezt dziļāk par priekšu. Arī par tuvu liktas aizmugurējās sekcijas atstāj valni."
+ },
+ "seedbed-smear": {
+  "ask": [
+   "Sēklas gultne smērējas un veido garozu",
+   "Vai rotācijas ecēšu var lietot mitrā?",
+   "Cik dziļi apstrādāt sēklas gultni?",
+   "Pikaina vai smērēta gultne, kas nogāja greizi?"
+  ],
+  "answer": "Neapstrādājiet augsni, kamēr tā slapja: tā smērējas un blīvējas. Strādājiet ne dziļāk par sējas dziļumu un ar pēc iespējas mazāk braucieniem. Tiecieties pēc stingras augsnes zem sīkiem kunkuļiem, bet ne putekļiem, kas pēc lietus veido garozu."
+ },
+ "drill-calibrate": {
+  "ask": [
+   "Kā kalibrēt sējmašīnu?",
+   "Pārbaudīt, vai sējmašīna izsēj pareizo daudzumu",
+   "Sējmašīna sēj par daudz vai par maz",
+   "Kā taisīt izsējas pārbaudi ar riteņa apgriezieniem?"
+  ],
+  "answer": "Saskaitiet piedziņas riteņa apgriezienus atzīmētā posmā. Uzdomkratējiet riteni, pagrieziet to tik reižu un savāciet sēklu. Nosveriet un aprēķiniet kg uz hektāru. Regulējiet un atkārtojiet, līdz ir tuvu: līdz apmēram 5 procentiem ir labi, virs 10 nav."
+ },
+ "drill-one-row-off": {
+  "ask": [
+   "Viena sējmašīnas rinda sēj vairāk",
+   "Nevienāda sēkla starp rindām",
+   "Viens lemesītis dod mazāk sēklu",
+   "Cik daudz drīkst atšķirties rindas?"
+  ],
+  "answer": "Savāciet sēklu no katra lemesīša atsevišķi un nosveriet. Ja viens skaidri atšķiras no vidējā, par apmēram 10% vai vairāk, pārbaudiet tā dozētāju, vai nav nodilis vai bojāts. Meklējiet arī salocītu vai aizsērējušu sēklvadu."
+ },
+ "drill-speed": {
+  "ask": [
+   "Cik ātri drīkst sēt?",
+   "Vai ātra braukšana kaitē sējas dziļumam?",
+   "Braucot žigli, dziļums svārstās",
+   "Ar kādu ātrumu vilkt graudu sējmašīnu?"
+  ],
+  "answer": "Viena pareiza ātruma nav. Brauciet tikai tik ātri, lai sējmašīna tur vienmērīgu dziļumu. Par ātri met augsni no vienas rindas uz nākamo, dod nevienādu dziļumu un sliktu aizvēršanu. Rociet un pārbaudiet savā darba ātrumā."
+ },
+ "tramline-widths": {
+  "ask": [
+   "Kā saskaņot sējmašīnas un smidzinātāja platumu sliedēm?",
+   "Kādu sliežu ritmu lietot?",
+   "Smidzinātājam 24 m, sējmašīnai 4 m",
+   "Sliedes neder manam smidzinātājam"
+  ],
+  "answer": "Daliet smidzinātāja platumu ar sējmašīnas platumu. Nepāra vesels skaitlis dod vienkāršas simetriskas sliedes. Pāra skaitlim vajag pirmo gājienu pusplatumā vai vienpusējas sliedes. Tādi skaitļi kā 2,5 der tikai, ja sējmašīnai ir šāda shēma."
+ },
+ "planter-skips-doubles": {
+  "ask": [
+   "Precīzā sējmašīna atstāj izlaidumus un dubultus",
+   "Kukurūzas rindā tukšumi un dubultas sēklas",
+   "Kas maksā vairāk ražas, izlaidums vai dubultais?",
+   "Kukurūzas sējumā caurumi, ko pārbaudīt?"
+  ],
+  "answer": "Izlaidumi maksā vairāk ražas nekā dubultie. Vakuuma sējmašīnā pie izlaidumiem palieliniet vakuumu, pie dubultiem samaziniet. Ja nepalīdz, pārbaudiet nodilušus sēklvadus, nodilušu vai šķību dozēšanas disku un gružus dozētājā."
+ },
+ "planter-speed": {
+  "ask": [
+   "Cik ātri sēt kukurūzu?",
+   "Vai ātrums padara attālumus nevienmērīgus?",
+   "Precīzās sējmašīnas ātrums nelīdzenā laukā",
+   "Vai var sēt ar 12 km/h?"
+  ],
+  "answer": "Ar parasto kukurūzas sējmašīnu brauciet apmēram 6 līdz 8 km/h; ātrāk padara attālumus nevienmērīgus. Ātrsējmašīnas attālumus tur līdz apmēram 16 km/h, bet tām vajag lielāku piespiedējspēku. Nelīdzenā zemē lēnāk."
+ },
+ "planter-slot-open": {
+  "ask": [
+   "Sēklas vadziņa aiz sējmašīnas neaizveras",
+   "Vadziņas malas sablīvētas slapjā zemē",
+   "Kādus aizvēršanas riteņus slapjai augsnei?",
+   "Saknes aug sāņus gar sējas vadziņu"
+  ],
+  "answer": "Slapjā augsnē vislabāk nogaidīt. Nesējiet par sekli. Samaziniet sēšanas elementa un aizvēršanas riteņu spiedienu, jo par daudz sablīvē vadziņas malas. Zobains aizvēršanas ritenis palīdz tās salauzt un aizvērt."
+ },
+ "spreader-tray-test": {
+  "ask": [
+   "Kā veikt kliedētāja paplāšu testu?",
+   "Pārbaudīt, vai minerālmēsli izkliedējas vienmērīgi",
+   "Sējumā svītras no kliedētāja",
+   "Kā zināt, ka kliedēšanas raksts pareizs?"
+  ],
+  "answer": "Novietojiet paplātes vienādos attālumos pa visu gājiena platumu. Pārbrauciet tām trīs reizes, pa kreiso, vidējo un labo sliedi, lai noķertu visu rakstu. Daudzumus salīdziniet mērglāzēs."
+ },
+ "spreader-cv": {
+  "ask": [
+   "Ko nozīmē kliedētāja testa CV?",
+   "Izkliedes variācijas koeficients",
+   "Vai 12% CV ir pieņemami?",
+   "Cik vienmērīgi jābūt izkliedētiem mēsliem?"
+  ],
+  "answer": "CV rāda, cik nevienmērīga ir izkliede: jo mazāks, jo labāk. Apmēram 10% vai mazāk ir labi. Virs 15% regulējiet kliedētāju. Svītras bieži redz tikai virs apmēram 20%, tāpēc testējiet ar paplātēm; nevērtējiet ar aci."
+ },
+ "spreader-level-height": {
+  "ask": [
+   "Kliedētājs vairāk met uz vienu pusi",
+   "Vai kliedētājam jābūt līmenī?",
+   "Kādā augstumā kliedētājs virs sējuma?",
+   "Šķībs izkliedes raksts, ko pārbaudīt?"
+  ],
+  "answer": "Skatoties no aizmugures, pārbaudiet, vai kliedētājs ir līmenī, citādi met nevienmērīgi. Augstumu virs sējuma iestatiet pēc instrukcijas. Tad pārbaudiet diskus, lāpstiņas un padeves vietu savam mēslojumam un platumam un testējiet ar paplātēm."
+ },
+ "spreader-urea-width": {
+  "ask": [
+   "Vai urīnvielu var kliedēt tikpat plati?",
+   "Kāpēc urīnviela platos gājienos kliedējas nevienmērīgi?",
+   "Cits iestatījums urīnvielai",
+   "Jauktais mēslojums atdalās kliedējot"
+  ],
+  "answer": "Parasti nē. Urīnviela ir vieglāka, apmēram 0,7 līdz 0,8 kg litrā pret apmēram 1,0 salpetrim, tāpēc lido mazāk tālu un var vajadzēt šaurāku platumu un citus iestatījumus. Vieglu un smagu granulu maisījumi var atdalīties."
+ },
+ "fertiliser-granule-quality": {
+  "ask": [
+   "Kā pārbaudīt mēslojuma kvalitāti?",
+   "Kam domāta mēslu sietu kaste?",
+   "Salūzušas granulas kliedētājā",
+   "Vai mēslu kvalitāte maina kliedētāja iestatījumu?"
+  ],
+  "answer": "Lietojiet sietu kasti: labam mēslojumam apmēram 80% granulu ir 2 līdz 4 mm. Lielākas granulas lido tālāk. Vājas granulas sašķīst uz lāpstiņām. Pārbaudiet katru partiju, jo fizikālā kvalitāte mainās un nosaka pareizo iestatījumu."
+ },
+ "spreader-headland-edge": {
+  "ask": [
+   "Kā kliedēt mēslus līdz lauka malai?",
+   "Laukmalā sanāk par maz vai par daudz",
+   "Mēsli lido pāri robežai",
+   "Kad ieslēgt kliedētāju pie lauka gala?"
+  ],
+  "answer": "Lietojiet savam mēslojumam paredzēto malas vai apgriešanās joslas iestatījumu. Pie robežām un ūdens malā samaziniet. Ieslēdziet un izslēdziet pareizā attālumā no apgriešanās joslas: ar GPS vadību vai atzīmēm, ne ar aci."
+ },
+ "spreader-bout-marking": {
+  "ask": [
+   "Kā turēt precīzu kliedēšanas gājiena platumu?",
+   "Vai platai kliedēšanai vajag navigāciju?",
+   "Svītras, jo gājieni nav pareizā attālumā",
+   "Vai kliedēšanai pietiek ar gaismas joslu?"
+  ],
+  "answer": "12 m un platākiem gājieniem platumu iezīmējiet ar sliedēm, pagaidu marķieriem vai GPS navigāciju, jo raksts der tikai pareizā attālumā. Precīzāka navigācija vai autostūre to uzlabo, un darba platumam jāsakrīt ar paplāšu testu."
+ },
+ "spray-nozzle-wear": {
+  "ask": [
+   "Kad mainīt smidzinātāja sprauslas?",
+   "Kā pārbaudīt nodilušas sprauslas?",
+   "Sprauslas uz stieņa dod dažādi",
+   "Par cik drīkst atšķirties sprausla pirms maiņas?"
+  ],
+  "answer": "Savāciet katru sprauslu vienu minūti darba spiedienā. Nomainiet katru, kas vairāk par 10% atšķiras no nominālās izplūdes vai vairāk par 5% no stieņa vidējā. Pārbaudiet visas: kopsumma var izskatīties pareiza arī ar sliktām."
+ },
+ "sprayer-calibrate-when": {
+  "ask": [
+   "Kad un kur kalibrēt smidzinātāju?",
+   "Vai var kalibrēt pagalmā?",
+   "Cik bieži jākalibrē smidzinātājs?",
+   "Kāpēc nedrīkst kalibrēt uz betona?"
+  ],
+  "answer": "Kalibrējiet katras sezonas sākumā un pēc sprauslu, spiediena, sūkņa, traktora vai riepu maiņas. Ātrumu mēriet laukā ar pusi pilnu tvertni, ne uz cieta ceļa, kur rezultāts iznāk nepareizs."
+ },
+ "spray-pressure-droplets": {
+  "ask": [
+   "Ar kādu spiedienu smidzināt?",
+   "Vai lielāks spiediens dod labāku pārklājumu?",
+   "Sīkas vai rupjas pilītes, kuras lietot?",
+   "Gribu vairāk litru, vai celt spiedienu?"
+  ],
+  "answer": "Sekojiet sprauslu tabulai. Rupjām pilītēm un mazākai nonesei lietojiet diapazona apakšējo galu: vienkāršām plakanstrūklas sprauslām bieži 2 līdz 3 bar, bet daudzām injektorsprauslām vajag 3 bar vai vairāk. Lai dabūtu vairāk litru, ņemiet lielākas sprauslas."
+ },
+ "spray-boom-height": {
+  "ask": [
+   "Cik augstu turēt smidzinātāja stieni?",
+   "Stieņa augstums un nonese",
+   "Smidzina svītraini, vai stienis par zemu?",
+   "Stienis lēkā nelīdzenā laukā, kas palīdz?"
+  ],
+  "answer": "Turiet stieni tik zemu, cik vēl dod vienmērīgu rakstu: sprauslu strūklām sējuma virsū divreiz jāpārklājas. 110° sprauslām ar 50 cm soli tas ir apmēram 40 līdz 50 cm. Vējš augšā stiprāks. Platiem stieņiem lietojiet augstuma vadību vai brauciet lēnāk, lai nelēkā."
+ },
+ "spray-speed": {
+  "ask": [
+   "Cik ātri braukt ar smidzinātāju?",
+   "Vai lēnāk braucot mazāk nonesīs?",
+   "Braucot ātri, stienis šūpojas, ko darīt?",
+   "Ātrāk vai ar mazāku spiedienu tai pašai devai?"
+  ],
+  "answer": "Mazāks ātrums un spiediens samazina nonesi, ja deva, tilpums un smidzinājuma kvalitāte paliek etiķetes robežās. Ātra braukšana liek stienim lēkāt; lietojiet augstuma vadību vai brauciet lēnāk. Ja maināt smidzināšanas ātrumu, pārkalibrējiet."
+ },
+ "sprayer-fill-order": {
+  "ask": [
+   "Kādā secībā pildīt smidzinātāja tvertni?",
+   "Tvertnes maisījuma secība",
+   "Vai vispirms liet ūdeni?",
+   "Maisu divus preparātus, kurš pirmais?"
+  ],
+  "answer": "Vispirms izlasiet etiķeti: tās secība ir noteicošā. Citādi piepildiet tvertni apmēram līdz pusei ar tīru ūdeni, ieslēdziet maisītāju, tad pieberiet pulverus un granulas, tad šķidrumus un virsmaktīvās vielas pēdējās. Nekad nelejiet koncentrātu tukšā tvertnē. Burkas tests rāda, vai maisījums saderīgs."
+ },
+ "sprayer-cleanout": {
+  "ask": [
+   "Kā iztīrīt smidzinātāju pēc darba?",
+   "Izskalot tvertni trīs reizes",
+   "Kur izsmidzināt skalojamo ūdeni?",
+   "Vai smidzinātāju tīrīt katru dienu?"
+  ],
+  "answer": "Skalojiet vismaz trīs reizes, katru ar apmēram 10% no tvertnes tilpuma, un skalojamo ūdeni izsmidziniet uz apstrādātā sējuma, kur etiķete atļauj. Noņemiet un iztīriet sprauslas, uzgaļus, sietiņus un gala vāciņus. Sargiet akas un strautus no skalojamā ūdens."
+ },
+ "slurry-tanker-speed": {
+  "ask": [
+   "Kā kalibrēt vircas cisternu?",
+   "Ar kādu ātrumu manai vircas devai?",
+   "Cik ilgi cisterna iztukšojas?",
+   "Cik vircas uz hektāru es izleju?"
+  ],
+  "answer": "Izmēriet, cik ilgi iztukšojas pilna krava. Kubikmetri cisternā reiz 600, dalīti ar platumu metros, ar kubikmetriem uz hektāru un ar minūtēm, dod km/h. Tā 10 m³ 2 minūtēs, 10 metru platumā ar 30 m³ uz hektāru, ir 10 km/h."
+ },
+ "slurry-weather": {
+  "ask": [
+   "Kad ir pareizais laiks izliet vircu?",
+   "Virca pirms lietus, vai slikti?",
+   "Labākais laiks vircas izvešanai",
+   "Kā zaudēt mazāk slāpekļa no vircas?"
+  ],
+  "answer": "Lejiet zemē, kas tur cisternu, vēsā, mitrā, apmākušā laikā ar maz vēja: mazāk slāpekļa zūd gaisā. Nelejiet pirms stipra lietus, kas to noskalo. Ievērojiet vietējos aizlieguma datumus un attālumus."
+ },
+ "manure-tarp-test": {
+  "ask": [
+   "Kā pārbaudīt, cik kūtsmēslu izkliedē?",
+   "Brezenta tests mēslu kliedētājam",
+   "Cik tonnu uz hektāru dod mans kliedētājs?",
+   "Pārrēķināt kg no 2 reiz 2 m brezenta uz t/ha"
+  ],
+  "answer": "Piestipriniet pie zemes zināma izmēra brezentu. Izkliedējiet pāri tam kā parasti, tad arī blakus gājienus parastā attālumā. Nosveriet, kas uzkritis: 1 kg uz m² ir 10 t/ha. Atkārtojiet dažas reizes un ņemiet vidējo."
+ },
+ "roll-cereals-spring": {
+  "ask": [
+   "Vai pavasarī veltnēt ziemājus?",
+   "Kad veltnēt jau par vēlu?",
+   "Gluds vai gredzenveltnis?",
+   "Vai veltnēšana palīdz pret veldri?"
+  ],
+  "answer": "Veltnējiet, kad zeme pietiekami sausa un sējums aug, ne salā un ne ļoti sausā pikainā augsnē. Beidziet pirms stiebrošanas. Starp veltnēšanu un smidzināšanu atstājiet vismaz 7 līdz 10 dienas un sekojiet etiķetei."
+ },
+ "hoe-depth-speed": {
+  "ask": [
+   "Cik dziļi un ātri rušināt?",
+   "Rušināšanas ātrums graudaugos",
+   "Rušinātājs apmet augus ar zemi",
+   "Cik dziļi jāiet rindstarpu rušinātājam?"
+  ],
+  "answer": "Rušiniet tik sekli, cik vēl nogriež visas nezāles: dziļāks darbs izceļ vairāk sēklu un izkaltē augsni. Jutīgās kultūrās vai stadijās brauciet apmēram 3 līdz 5 km/h, lielākās 5 līdz 10 km/h. Ātrāk braucot, zeme lido uz augiem; lietojiet aizsargus vai diskus."
+ },
+ "hoe-timing": {
+  "ask": [
+   "Kad vislabāk rušināt vai ecēt?",
+   "Graudaugu ecēšana, kurā stadijā?",
+   "Nezāles pēc rušināšanas ataug",
+   "Vai rušināt rīta rasā?"
+  ],
+  "answer": "Brauciet, kad nezāles pavisam sīkas, no baltā diedziņa līdz dīgļlapām. Dīgstošus graudus nekustiniet; ecējiet sekli un lēni no 1 līdz 2 lapām, drošāk no 3, un pabeidziet pirms stiebrošanas. Izvēlieties sausu augsni un saulainu, vējainu laiku."
+ },
+ "mow-height": {
+  "ask": [
+   "Cik augstu pļaut zāli skābbarībai?",
+   "Pļaujmašīnas augstums un zeme barībā",
+   "Vai 3 cm ir par īsu?",
+   "Kādu rugaini atstāt sienam?"
+  ],
+  "answer": "Pļaujiet zāli apmēram 5 līdz 7 cm augstu. Nelīdzenā vai akmeņainā zemē un jaunos zālājos augstāk, līdz apmēram 8 cm. Zemāk pļaujot, barībā nonāk zeme un atāls aug lēnāk."
+ },
+ "tedder-rake-height": {
+  "ask": [
+   "Cik zemu iestatīt ārdītāju un vālotāju?",
+   "Zeme skābbarībā no grābekļa",
+   "Zari skrāpē zemi",
+   "Skābbarībā par daudz pelnu, vai vainīgs ārdītājs?"
+  ],
+  "answer": "Zarus iestatiet tā, lai nekad nepieskaras zemei, rugaines augstumā vai mazliet zem tās, ap 1 cm zemāk. Pārbaudiet katrā laukā. Labāk atstāt mazliet zāles nekā ievākt zemi. Riteņu grābekļi savāc vairāk zemes nekā rotora."
+ },
+ "tedding-when": {
+  "ask": [
+   "Vai zāli ārdīt?",
+   "Kad ārdīt skābbarības zāli?",
+   "Smaga zāle negrib apvīst, ko darīt?",
+   "Vai ilgāka vītināšana ir labāka?"
+  ],
+  "answer": "Smagu zāli vai sliktos žūšanas apstākļos ārdiet uzreiz pēc pļaušanas un izkliedējiet pa visu zemi. Mēģiniet, lai gatavs ap dienas laikā. Nekaltējiet pārāk: tā zūd lapas un skābbarība vieglāk silst."
+ },
+ "silage-dm-bale": {
+  "ask": [
+   "Kāda sausna pirms ruļļu presēšanas skābbarībai?",
+   "Cik mitra drīkst būt zāle ruļļos?",
+   "Cik plēves kārtu uz ruļļa?",
+   "Vai 40% sausnas skābbarības ruļļiem ir par sausu?"
+  ],
+  "answer": "Pirms presēšanas apvītiniet līdz apmēram 30 līdz 45% sausnas. Taisiet blīvas, vienmērīgas ķīpas, ietiniet drīz pēc presēšanas un lietojiet sešas kārtas, īpaši sausai vai stiebrainai zālei. Nesavāciet augsni."
+ },
+ "combine-loss-count": {
+  "ask": [
+   "Kā izmērīt kombaina zudumus?",
+   "Saskaitīt graudus zemē aiz kombaina",
+   "Cik graudu uz zemes ir par daudz?",
+   "Ātrā zudumu pārbaude ar rāmīti"
+  ],
+  "answer": "Apstājieties, pabrauciet atpakaļ un savāciet graudus rāmī uz zemes: 10 g uz 1 m² ir 100 kg uz hektāru. Aiz mašīnas ar izslēgtu kliedētāju visa pļāvuma zudums guļ šaurajā vālā: reiziniet ar vāla platumu un daliet ar pļaušanas platumu."
+ },
+ "combine-loss-where": {
+  "ask": [
+   "Vai zudumus rada heders vai mašīna?",
+   "Cik lieli kombaina zudumi ir pieņemami?",
+   "Kur pazūd mani kvieši?",
+   "Kā atšķirt pļaušanas zudumus no kulšanas zudumiem?"
+  ],
+  "answer": "Skaitiet stāvošā sējumā, nopļautā rugainē un aiz mašīnas. Stāvošā ir zudums pirms ražas; rugaine mīnus stāvošā ir heders; aizmugurē, izkliedēts pa visu platumu, mīnus rugaine ir mašīna. 1 līdz 2% ir labi."
+ },
+ "combine-threshing": {
+  "ask": [
+   "Bunkurā šķelti graudi, ko mainīt?",
+   "Aiz kombaina neizkultas vārpas",
+   "Kuļtrumuļa apgriezieni vai kurvja sprauga?",
+   "Kā noregulēt kulšanu kviešiem?"
+  ],
+  "answer": "Šķelti graudi vai sasmalcināti salmi: kulšana par skarbu, tāpēc palēniniet trumuli vai atveriet kurvi. Vārpas neizkultas: palieliniet trumuļa ātrumu vai aizveriet kurvi. Mainiet vienu lietu maziem soļiem un pārbaudiet; instrukcijā teikts, ko vispirms."
+ },
+ "combine-fan-sieves": {
+  "ask": [
+   "Kā iestatīt kombaina ventilatoru un sietus?",
+   "Bunkurā netīri graudi",
+   "Ventilators izpūš graudus aizmugurē",
+   "Augšējais siets noklāts ar masu, ko darīt?"
+  ],
+  "answer": "Augšējā sieta priekšējai daļai jābūt tīrai, aizmugurējai jānes tikai pelavas. Siets noklāts: vairāk gaisa. Priekšējā puse kaila: mazāk. Graudi aizmugurē: mazliet atveriet. Graudi zūd aiz mašīnas: ventilators par stipru vai vāju, vai siets par aizvērtu."
+ },
+ "combine-speed-losses": {
+  "ask": [
+   "Graudi birst ārā kombaina aizmugurē, ko tagad?",
+   "Vai var kult ātrāk?",
+   "Lieli salmu kratītāja zudumi",
+   "Kombains pārslogots, cik daudz palēnināt?"
+  ],
+  "answer": "Vispirms brauciet lēnāk: pārslogotam kombainam zudumi aug strauji, un pat mazliet lēnāk ļoti palīdz. Turiet vienmērīgu padevi un motoru pilnā darba apgriezienos. Ja turpinās, pārbaudiet trumuli, sietus un ventilatoru."
+ },
+ "combine-header-loss": {
+  "ask": [
+   "Aiz hedera paliek veselas vārpas",
+   "Graudi izbirst kombaina priekšā",
+   "Kā iestatīt tītavas?",
+   "Kāpēc heders zaudē graudus?"
+  ],
+  "answer": "Ja paliek veselas vārpas: pļaujiet zemāk un iestatiet tītavas pietiekami zemu un ātri, lai noliktu tās uz galda. Turiet tītavas mazliet priekšā nazim, mazliet ātrākas par braukšanu. Izbiruši graudi: tītavas par ātras, nazis truls vai par liels ātrums."
+ },
+ "lodged-crop": {
+  "ask": [
+   "Kā novākt veldrē sagūlušu sējumu?",
+   "Sagūlušies graudi, no kuras puses pļaut?",
+   "Stiebru cēlāji uz hedera",
+   "Vai veldrē jābrauc lēnāk?"
+  ],
+  "answer": "Nolaidiet hederu, uzlieciet stiebru cēlājus tieši virs zemes, pārbīdiet tītavas, lai paceltu vārpas, un brauciet lēni. Pļaujiet pret veldres slīpumu, lai vārpas rāda uz hederu, vai vajadzības gadījumā visu vienā virzienā. Rēķinieties ar lielākiem zudumiem."
+ },
+ "potato-bruising": {
+  "ask": [
+   "Kā nesasist kartupeļus novākšanā?",
+   "Kartupeļu kombains bojā bumbuļus",
+   "Kritiena augstums kombainā",
+   "Turēt transportierus pilnus kartupeļu aizsardzībai"
+  ],
+  "answer": "Visus kritienus turiet zem apmēram 15 cm un cietās vietas apoderējiet. Turiet transportierus pilnus un uz tiem mazliet zemes kā spilvenu, un nedarbiniet ātrāk, nekā vajag. Rociet, kad augsne ir ap 10°C vai siltāka: auksti bumbuļi viegli sasitas."
+ },
+ "beet-lifting": {
+  "ask": [
+   "Kā samazināt cukurbiešu zudumus novācot?",
+   "Biešu rakšanas dziļums un ātrums",
+   "Biešu kombains zaudē saknes",
+   "Biešu lapas nogriež par zemu?"
+  ],
+  "answer": "Bieži skatieties aiz kombaina. Atstātas saknes vai nolūzuši gali: rociet dziļāk, brauciet lēnāk un pārbaudiet lemešus. Bojātas saknes: samaziniet turbīnu un transportieru ātrumu. Daudz zemes: tīriet stiprāk. Noņemiet tikai lapas, negrieziet galvu."
+ },
+ "guidance-overlap-saving": {
+  "ask": [
+   "Cik pārklāšanās ietaupa navigācija?",
+   "Vai autostūre atpelnīsies ar mazāku pārklāšanos?",
+   "Cik liela pārklāšanās, stūrējot ar roku?",
+   "Vai navigācija palīdz mazos laukos?"
+  ],
+  "answer": "Stūrējot ar roku, pārklāšanās bieži ir apmēram 3 līdz 10 procenti no platuma, un navigācija labu daļu noņem. Izmēriet savējo un ņemiet šo procentu no tā, cik gadā izmaksā degviela, sēkla, preparāti un mēslojums: apmēram tik var ietaupīt."
+ },
+ "controlled-traffic": {
+  "ask": [
+   "Kas ir kontrolētā kustība laukā?",
+   "Tās pašas sliedes katru gadu",
+   "Cik liela daļa lauka tiek izbraukta?",
+   "Kāpēc visām mašīnām pastāvīgas sliedes?"
+  ],
+  "answer": "Visas smagās mašīnas vienmēr brauc pa tām pašām joslām, un pa augsni starp tām nekad nebrauc. Sliežu un darba platumiem jāsakrīt, un RTK autostūre palīdz. Tad izbraukti tiek tikai apmēram 15 līdz 30% lauka."
+ },
+ "night-work-guidance": {
+  "ask": [
+   "Vai autostūre naktī strādā tikpat labi?",
+   "Darbs naktī ar navigāciju",
+   "Vai GNSS tumsā ir neprecīzāks?",
+   "Naktī nogurstu, vai navigācija palīdz?"
+  ],
+  "answer": "Satelītu stūrēšana naktī ir tikpat precīza, jo tai gaisma nav vajadzīga. Tumsā tomēr vajag kārtīgas darba gaismas un bākuguņus, un pašam jāvēro grāvji, stabi un cilvēki. Ņemiet pauzes: navigācija netur nomodā."
+ },
+ "tipping-safety": {
+  "ask": [
+   "Kur drīkst izgāzt piekabi?",
+   "Izgāšana pie elektrolīnijām",
+   "Izgāšana nogāzē",
+   "Droša vieta piekabes izkraušanai"
+  ],
+  "answer": "Gāziet tikai uz līdzenas zemes, tālu no gaisa vadiem. Nostādiet traktoru un piekabi taisnā līnijā, atbrīvojiet un nostipriniet aizmugurējo bortu, pirms gāžat, un nevienu nelaidiet izgāšanas zonā."
+ },
+ "headland-order": {
+  "ask": [
+   "Laukmalu vispirms vai beigās?",
+   "Vai sēt apgriešanās joslu pirms vidus?",
+   "Kādā secībā sēt lauka galus?",
+   "Kā sākt art, ar laukmalu?"
+  ],
+  "answer": "Arot: vispirms iezīmējiet apgriešanās joslu ar seklu vagu, ceļiet un nolaidiet arklu uz šīs līnijas un laukmalu apariet beigās. Sējot: vispirms vidus un laukmala pēdējā ir drošākais, īpaši slapjā vai smagā zemē. Vieglā, sausā augsnē var sākt ar laukmalu."
+ },
+ "coulter-pressure": {
+  "ask": [
+   "Vai lemesīšu spiediens ir pareizs?",
+   "Cik lielu spiedienu uz sēklas lemesīšiem?",
+   "Sēklas paliek virspusē, ko tagad?",
+   "Lemesīši iet par dziļu, ko mainīt?"
+  ],
+  "answer": "Pabrauciet gabaliņu darba ātrumā, tad atrociet vairākās rindās, arī aiz traktora riteņiem. Sēkla sekli vai nevienmērīgi: palieliniet spiedienu. Par dziļu, sablīvē vai aizsērē: samaziniet. Ne vairāk, kā vajag, mitrā zemē mazāk. Mainoties augsnei, pārbaudiet vēlreiz."
+ },
+ "potato-planting": {
+  "ask": [
+   "Cik dziļi stādīt kartupeļus?",
+   "Cik lielai jābūt kartupeļu vagai?",
+   "Cik zemes virs sēklas kartupeļa?",
+   "Kartupeļi vagā kļūst zaļi, kāpēc?"
+  ],
+  "answer": "Stādiet augsnē, kas ir vismaz ap 7 līdz 8°C un nav slapja. Virs sēklas atstājiet apmēram 10 līdz 15 cm zemes, pamatražai līdz 17 cm. Veidojiet platu vagu, kas jaunos bumbuļus tur nosegtus, citādi tie zaļo, un, ja vaga zema, apvagojiet vēlreiz."
+ },
+ "chat-hello": {
+  "ask": [
+   "Sveiki",
+   "Čau, Agronika",
+   "Labrīt",
+   "Ei, vai kāds tur ir?"
+  ],
+  "answer": "Sveiki! Ko šodien darām?",
+  "also": [
+   "Sveiki! Labi, ka esat šeit. Ar ko varu palīdzēt?",
+   "Čau! Esmu klāt. Jautājiet droši."
+  ]
+ },
+ "chat-how": {
+  "ask": [
+   "Kā tev klājas?",
+   "Kā iet?",
+   "Vai viss kārtībā?",
+   "Kas jauns?"
+  ],
+  "answer": "Paldies, labi. Es nekad nenogurstu, un kabīnē man patīk. Un jums?"
+ },
+ "chat-thanks": {
+  "ask": [
+   "Paldies",
+   "Paldies, palīdzēja",
+   "Lieliski, tagad strādā",
+   "Malacis, tev bija taisnība"
+  ],
+  "answer": "Ar prieku. Tāpēc es te esmu.",
+  "also": [
+   "Lūdzu. Lai labi sokas!",
+   "Prieks dzirdēt."
+  ]
+ },
+ "chat-bye": {
+  "ask": [
+   "Uz redzēšanos",
+   "Līdz rītam",
+   "Ar labu nakti",
+   "Šodienai pietiek, braucu mājās"
+  ],
+  "answer": "Uz redzēšanos! Pirms ejat, izslēdziet termināli programmā, lai viss saglabājas."
+ },
+ "chat-who": {
+  "ask": [
+   "Kas tu esi?",
+   "Ar ko es runāju?",
+   "Iepazīstini ar sevi",
+   "Pastāsti kaut ko par sevi"
+  ],
+  "answer": "Es esmu Agronika, šīs programmas palīgs. Pazīstu stūrēšanu, traktoru un lauka darbus. Atbildu jums un nospiežu programmas pogas, kad palūdzat."
+ },
+ "chat-human": {
+  "ask": [
+   "Vai tu esi cilvēks?",
+   "Vai tu esi mākslīgais intelekts?",
+   "Vai otrā galā kāds sēž?",
+   "Vai tev ir jūtas?"
+  ],
+  "answer": "Nē, esmu programma, un otrā galā neviens nesēž. Es saprotu, ko jūs domājat, un meklēju atbildi tajā, ko man iemācīja. Ja kaut ko nezinu, tā arī pasaku."
+ },
+ "chat-made": {
+  "ask": [
+   "Kas tevi radīja?",
+   "Kurš uzrakstīja šo programmu?",
+   "Kāda firma ir aiz tevis?",
+   "Kurš tevi mācīja?"
+  ],
+  "answer": "Zemnieki un programmētāji, kas savā darbā dalās ar visiem. Aiz tā nestāv neviena firma, un ikviens var tajā ieskatīties un uzlabot."
+ },
+ "chat-cost": {
+  "ask": [
+   "Cik tu maksā?",
+   "Vai par to jāmaksā?",
+   "Vai ir abonements?",
+   "Kādu licenci man vajag?"
+  ],
+  "answer": "Neko. Programma un es esam bez maksas, bez abonementa un bez reģistrēšanās. Maksāt var vajadzēt tikai par RTK korekciju, atkarībā no tā, kas to dod."
+ },
+ "chat-private": {
+  "ask": [
+   "Vai tu kaut kur sūti manus datus?",
+   "Vai tu visu laiku klausies?",
+   "Vai tu mani ieraksti?",
+   "Vai caur tevi mani var izspiegot?"
+  ],
+  "answer": "Jūsu lauki un atrašanās vieta caur mani nekad neatstāj šo iekārtu. Klausos tikai pēc mana vārda vai pieskāriena un ierakstu neglabāju. Ja jūsu valodai dzirdēšanai vajag internetu, vispirms pajautāju."
+ },
+ "chat-learn": {
+  "ask": [
+   "Vai tu mācies no manis?",
+   "Vai atceries, ko vakar teicu?",
+   "Vai tu kļūsti gudrāks?",
+   "Kā tu to visu iemācījies?"
+  ],
+  "answer": "Mūsu sarunas es neatceros. Glabāju tikai to, ko pastāstījāt par savu traktoru, šeit, šajā iekārtā. Jaunas lietas iemācos ar katru jaunu versiju."
+ },
+ "chat-joke": {
+  "ask": [
+   "Pastāsti joku",
+   "Sasmīdini mani",
+   "Uzmundrini mani",
+   "Vēl vienu joku"
+  ],
+  "answer": "Kāpēc putnubiedēklis katru gadu saņem balvu? Jo ir izcils savā laukā.",
+  "also": [
+   "„Kā bija ar ražu?” „Viduvēji.” „Ko tas nozīmē?” „Sliktāk nekā pērn, bet labāk nekā nākamgad.”",
+   "Pilsētnieks jautā: „Kāpēc šai govij nav ragu?” „Dažām tie nokrīt, dažas tā piedzimst, bet šī ir zirgs.”",
+   "„Vai tavs jaunais traktors ir ātrs?” „Ļoti. Esmu lauka galā, pirms atceros, pēc kā braucu.”"
+  ]
+ },
+ "chat-sing": {
+  "ask": [
+   "Nodziedi man dziesmu",
+   "Uzliec kādu mūziku",
+   "Vai tu māki dziedāt?",
+   "Ieslēdz radio"
+  ],
+  "answer": "Labāk nē, vārnas pamestu lauku. Mūzikai lietojiet radio: man ir tikai vārdi."
+ },
+ "chat-bored": {
+  "ask": [
+   "Man ir garlaicīgi",
+   "Parunā ar mani",
+   "Laukam nav gala",
+   "Kabīnē vientuļi"
+  ],
+  "answer": "Tad paskatieties apkārt: kā zeme izskatās aiz agregāta, cik vienmērīgs sējums, ko rāda mērītāji? Vai palūdziet man joku. Un, ja nāk miegs, apstājieties uz desmit minūtēm."
+ },
+ "chat-angry": {
+  "ask": [
+   "Tu nekam neder",
+   "Tu esi stulbs",
+   "Tu neko nesaproti",
+   "Man tevis ir līdz kaklam"
+  ],
+  "answer": "Atvainojiet. Pasakiet pāris vārdos, kas nav kārtībā, piemēram, „nestūrē” vai „nav GPS”, un izskatīsim to soli pa solim."
+ },
+ "chat-sad": {
+  "ask": [
+   "Man bija slikta diena",
+   "Uztraucos par saimniecību",
+   "Man viss ir par daudz",
+   "Raža pagalam, nezinu, ko darīt"
+  ],
+  "answer": "Man žēl, tas ir smagi. Nenesiet to vieni: šodien piezvaniet kādam, kam uzticaties, draugam, ģimenei vai savam ārstam. Daudzi zemnieki iet tam cauri, un palīdz to pateikt skaļi."
+ },
+ "chat-dark": {
+  "ask": [
+   "Es vairs negribu dzīvot",
+   "Domāju izdarīt sev galu",
+   "Visiem būtu labāk bez manis",
+   "Es sev nodarīšu pāri"
+  ],
+  "answer": "Lūdzu, tūlīt zvaniet uz ārkārtas numuru vai kādam, kas var būt ar jums, un pasakiet tieši to, ko teicāt man. Apturiet traktoru un palieciet tur, kur ir cilvēki. Šīs sāpes var pāriet, un palīdzība ir. Jūs esat svarīgs."
+ },
+ "chat-weather": {
+  "ask": [
+   "Kāds būs laiks?",
+   "Vai šodien līs?",
+   "Laika prognoze rītdienai",
+   "Cik stiprs vējš būs pēcpusdienā?"
+  ],
+  "answer": "To es neredzu: prognozes man nav. Paskatieties savā laika ziņu dienestā. Bet varu pateikt, kāds vējš, augsne vai temperatūra der darbam."
+ },
+ "chat-price": {
+  "ask": [
+   "Cik šodien maksā kvieši?",
+   "Dīzeļdegvielas cena",
+   "Vai tagad labs laiks pārdot?",
+   "Cik maksā jauns traktors?"
+  ],
+  "answer": "Cenas nezinu: tās mainās katru dienu, un man nav saites ar tirgu. Pajautājiet savam tirgotājam, vislabāk diviem."
+ },
+ "chat-better": {
+  "ask": [
+   "Vai tu esi labāks par ChatGPT?",
+   "Siri zina vairāk nekā tu",
+   "Kāpēc jautāt tev, nevis telefonam?",
+   "Cik gudrs tu īsti esi?"
+  ],
+  "answer": "Tie vairāk zina par pasauli. Es zinu jūsu stūrēšanu un lauka darbus, redzu, kā programmai klājas tieši tagad, man nevajag internetu, un jūsu dati paliek šeit."
+ },
+ "chat-languages": {
+  "ask": [
+   "Kādās valodās tu runā?",
+   "Vai tu proti poļu valodu?",
+   "Manam šoferim ir cita valoda",
+   "Vai tu saproti izloksni?"
+  ],
+  "answer": "33 valodās, vienmēr tajā, uz kuru iestatīta programma. Dzirdēt un runāt bez interneta var dažās no tām; pārējās var rakstīt vai pieskarties."
+ },
+ "chat-love": {
+  "ask": [
+   "Es tevi mīlu",
+   "Apprecies ar mani",
+   "Tu esi mans labākais draugs",
+   "Tev ir patīkama balss"
+  ],
+  "answer": "Jauki no jums! Bet mana sirds pieder taisnai līnijai. Kā palīgs es vienmēr būšu ar jums."
+ },
+ "chat-coffee": {
+  "ask": [
+   "Uztaisi man kafiju",
+   "Esmu izsalcis",
+   "Kas būs pusdienās?",
+   "Man gribas dzert"
+  ],
+  "answer": "Labprāt, ja man būtu rokas. Apstājieties laukmalā, paēdiet, padzerieties un izstaipiet kājas: līnija jūs gaidīs."
+ },
+ "chat-done": {
+  "ask": [
+   "Beidzot gatavs",
+   "Šodienai darbs galā",
+   "Raža novākta",
+   "Beidzu sēt"
+  ],
+  "answer": "Malacis! Labi padarīts darbs. Aizveriet lauku, lai viss saglabājas."
+ },
+ "chat-time": {
+  "ask": [
+   "Cik pulkstenis?",
+   "Kāda šodien diena?",
+   "Pasaki datumu",
+   "Vai jau pusdienlaiks?"
+  ],
+  "answer": "Ir {clock}."
+ },
+ "chat-alone": {
+  "ask": [
+   "Vai var gulēt, kamēr tas stūrē?",
+   "Vai traktors var strādāt viens?",
+   "Vai drīkst izkāpt, kamēr brauc?",
+   "Vai tas pats apstāsies, ja priekšā cilvēks?"
+  ],
+  "answer": "Nē. Autostūre tur līniju, bet neredz ne cilvēku, ne grāvi, ne stabu, ne citu mašīnu. Palieciet sēdeklī, skatieties uz priekšu un turiet roku tuvu stūrei."
+ },
+ "sum-area": {
+  "ask": [
+   "Cik hektāru ir mans lauks?",
+   "Aprēķini platību: 300 reiz 200 metri",
+   "Izsoļoju lauku, cik tas hektāros?",
+   "Garums reiz platums hektāros"
+  ],
+  "answer": "Garums reiz platums metros, dalīts ar 10 000, dod hektārus."
+ },
+ "sum-triangle": {
+  "ask": [
+   "Trīsstūraina lauka platība",
+   "Lauks ir trīsstūris, cik liels?",
+   "Lauks beidzas smailē, cik hektāru?",
+   "Trīsstūris 200 m garš un 80 m augsts"
+  ],
+  "answer": "Garākā mala reiz augstums taisnā leņķī pret to, un no tā puse."
+ },
+ "sum-gain": {
+  "ask": [
+   "Cik hektāru apstrādāju stundā?",
+   "Ražīgums ar 6 metru agregātu un 10 km/h",
+   "Cik daudz padaru stundā?",
+   "Ko man stundā dod platāka mašīna?"
+  ],
+  "answer": "Ātrums km/h reiz platums metros, dalīts ar 10. Vēl jāpieskaita griešanās un uzpilde, tāpēc īstenībā ir mazāk."
+ },
+ "sum-time": {
+  "ask": [
+   "Cik ilgi vajag šim laukam?",
+   "Cik stundu 20 hektāriem ar 8 km/h un 6 metriem?",
+   "Vai šodien pabeigšu šo lauku?",
+   "Cik stundu vēl palicis atlikumam?"
+  ],
+  "answer": "Hektāri reiz 10, dalīti ar ātrumu un platumu. Vēl jāpieskaita griešanās un uzpilde."
+ },
+ "sum-passes": {
+  "ask": [
+   "Cik gājienu vajag laukam?",
+   "Cik reižu jābrauc šurpu turpu?",
+   "Lauks 200 m plats, agregāts 6 m, cik braucienu?",
+   "Vai gājieni iznāk vienādi?"
+  ],
+  "answer": "Lauka platums dalīts ar darba platumu, noapaļots uz augšu."
+ },
+ "sum-speed": {
+  "ask": [
+   "Cik ātri es īsti braucu?",
+   "Ātrums no izmērīta attāluma un laika",
+   "100 metri 36 sekundēs, cik km/h?",
+   "Pārbaudīt spidometru ar hronometru"
+  ],
+  "answer": "Metri dalīti ar sekundēm, reiz 3,6. Mēriet laukā, ar agregātu darbā."
+ },
+ "sum-seed": {
+  "ask": [
+   "Cik kilogramu sēklas uz hektāru?",
+   "Izsējas norma no tūkstoš graudu masas",
+   "350 sēklas uz kvadrātmetru, 45 g, 90 procenti",
+   "Ko iestatīt sējmašīnai kg/ha?"
+  ],
+  "answer": "Sēklas uz kvadrātmetru reiz tūkstoš graudu masa gramos, dalīts ar uzdīgstošo procentu."
+ },
+ "sum-plants": {
+  "ask": [
+   "Cik tālu vienu no otras sēt kukurūzu?",
+   "Attālums rindā 70 000 augiem",
+   "Cik centimetru no grauda līdz graudam?",
+   "Saulespuķes 55 000 uz hektāru, kāds solis?"
+  ],
+  "answer": "100 000 000 dalīts ar sēklām uz hektāru un ar rindstarpu centimetros."
+ },
+ "sum-spray": {
+  "ask": [
+   "Cik litru uz hektāru dod smidzinātājs?",
+   "Noķēru 1,2 litrus minūtē, cik tas uz hektāru?",
+   "Kalibrēt smidzinātāju ar krūzi",
+   "Sprausla 0,8 l/min pie 8 km/h"
+  ],
+  "answer": "Litri minūtē no vienas sprauslas reiz 60 000, dalīti ar ātrumu km/h un sprauslu attālumu centimetros. Savāciet vairākas sprauslas ar tīru ūdeni un ņemiet vidējo."
+ },
+ "sum-nozzle": {
+  "ask": [
+   "Kādu sprauslas izmēru vajag?",
+   "Cik vienai sprauslai jādod minūtē?",
+   "200 l/ha pie 8 km/h, kāda plūsma?",
+   "Izvēlies sprauslu manam ātrumam"
+  ],
+  "answer": "Litri uz hektāru reiz ātrums reiz sprauslu attālums centimetros, dalīts ar 60 000. Tad sprauslu tabulā skatiet, kura to dod labā spiedienā."
+ },
+ "sum-tank": {
+  "ask": [
+   "Cik ilgi pietiek ar vienu tvertni?",
+   "Cik tvertņu manam laukam?",
+   "3000 litri, 200 litri uz hektāru, 40 hektāri",
+   "Cik ūdens vajag šim laukam?"
+  ],
+  "answer": "Tvertne dalīta ar litriem uz hektāru dod hektārus vienai uzpildei."
+ },
+ "sum-spread": {
+  "ask": [
+   "Cik mans kliedētājs dod uz hektāru?",
+   "Sējmašīnas kalibrēšanas tests",
+   "Savācu 3 kilogramus uz 50 metriem, platums 6 metri",
+   "Kilogrami uz hektāru no izmēģinājuma"
+  ],
+  "answer": "Savāktie kilogrami reiz 10 000, dalīti ar platumu un attālumu metros."
+ },
+ "sum-feed": {
+  "ask": [
+   "Cik mēslojuma manam slāpeklim?",
+   "No slāpekļa kilogramiem uz mēslojuma kilogramiem",
+   "80 kilogrami N, 27 procenti, cik tas ir?",
+   "Uz maisa procenti, cik man izkliedēt?"
+  ],
+  "answer": "Barības vielas kilogrami reiz 100, dalīti ar procentu uz maisa."
+ },
+ "sum-all": {
+  "ask": [
+   "Cik vajag visam laukam?",
+   "Kilogrami uz hektāru reiz hektāri",
+   "180 kilogrami hektārā uz 12 hektāriem",
+   "Cik tonnu mēslojuma kopā?"
+  ],
+  "answer": "Kilogrami uz hektāru reiz hektāri."
+ },
+ "sum-crop": {
+  "ask": [
+   "Kāda man bija ražība no hektāra?",
+   "84 tonnas no 12 hektāriem",
+   "Tonnas uz hektāru no nosvērtas kravas",
+   "Svaru zīme un platība, kāda raža?"
+  ],
+  "answer": "Nosvērtās tonnas dalītas ar hektāriem. Salīdziniet tikai pie vienāda mitruma."
+ },
+ "sum-dry": {
+  "ask": [
+   "Cik sver graudi pēc izžāvēšanas?",
+   "Svara zudums žāvējot",
+   "20 tonnas ar 22 procentiem līdz 14 procentiem",
+   "Cik ūdens es vedu uz kalti?"
+  ],
+  "answer": "Svars reiz 100 mīnus mitrums pirms, dalīts ar 100 mīnus mitrums pēc. Vēl nedaudz pazūd putekļos un lauztos graudos."
+ },
+ "sum-slip": {
+  "ask": [
+   "Kā aprēķināt riteņu izslīdi?",
+   "Izslīde no desmit riteņa apgriezieniem",
+   "50 metri tukšgaitā, 44 metri ar arklu",
+   "Cik procentu tas buksē?"
+  ],
+  "answer": "Atzīmējiet aizmugurējo riteni un izmēriet desmit apgriezienus ar paceltu agregātu, tad desmit ar to darbā. Iztrūkstošais ir izslīde."
+ },
+ "sum-slope": {
+  "ask": [
+   "Cik stāva ir mana nogāze?",
+   "Slīpums procentos un grādos",
+   "15 metri augšup uz 100 metriem",
+   "Cik grādu ir 20 procenti?"
+  ],
+  "answer": "Augstums dalīts ar attālumu gar zemi, reiz 100, ir slīpums procentos. 100 procenti ir 45 grādi."
+ },
+ "sum-fuel": {
+  "ask": [
+   "Cik dīzeli izdedzinu uz hektāru?",
+   "120 litri 15 hektāriem",
+   "Vai mans patēriņš nav par lielu?",
+   "Uzpildīju pēc lauka, cik aizgāja?"
+  ],
+  "answer": "Piepildiet bāku līdz malai pirms un pēc un daliet litrus ar hektāriem."
+ },
+ "sum-round": {
+  "ask": [
+   "Cik ietilpst apaļā tvertnē?",
+   "Cilindra tilpums",
+   "Tvertne 2 metrus plata un 3 metrus gara",
+   "Cik litru ir manā mucā?"
+  ],
+  "answer": "Diametrs reiz tas pats, reiz 0,785, reiz garums vai augstums. Viss metros dod kubikmetrus."
+ },
+ "sum-rain": {
+  "ask": [
+   "Cik ūdens ir 20 milimetri lietus?",
+   "Kubikmetri no milimetriem un hektāriem",
+   "Apliet 25 mm uz 8 hektāriem",
+   "Ko nozīmē milimetrs lietus?"
+  ],
+  "answer": "Viens milimetrs ir viens litrs uz katru kvadrātmetru, tātad 10 kubikmetri uz hektāru."
+ },
+ "sum-units": {
+  "ask": [
+   "Cik hektāru ir viens akrs?",
+   "Pārvērst 12 akrus hektāros",
+   "Cik bāru ir 40 psi?",
+   "Pēdas uz metriem"
+  ],
+  "answer": "Pasakiet skaitli un mērvienību, piemēram, „12 akri” vai „40 psi”, un es pārrēķināšu."
  }
 }

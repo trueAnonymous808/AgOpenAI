@@ -632,7 +632,6 @@
   "ask": [
    "Kiek palydovų?",
    "Kur matyti GPS duomenis?",
-   "Pataisų amžius",
    "Parodykite HDOP",
    "Kiek matomų palydovų",
    "Ar šviežios pataisos?",
@@ -1711,15 +1710,10 @@
   "ask": [
    "Ką tu moki?",
    "Ko galiu tavęs klausti?",
-   "Kas tu toks?",
-   "Labas",
    "Padėk man",
-   "Ar tu robotas, ar žmogus?",
-   "Kam tu tinki?",
-   "Duok klausimo pavyzdį",
-   "Ar gali vairuoti už mane, ar tik kalbi?"
+   "Duok klausimo pavyzdį"
   ],
-  "answer": "Išmanau šį terminalą: vairavimą, GPS, linijas, laukus, tinklus ir nustatymus. Paaiškinu ir parodau, kur paliesti. Niekada nevairuoju, nieko neperjungiu ir nekeičiu."
+  "answer": "Išmanau šią programą, jūsų traktorių ir lauko darbus. Klauskite arba sakykite, ką daryti: „įjunk vairavimą“, „apskaičiuok plotą“, „kur dedamas rato kampo jutiklis?“. Moku ir pirmąją pagalbą."
  },
  "tractor-check": {
   "ask": [
@@ -1759,5 +1753,3420 @@
    "Pasakykite, ką pagerinti"
   ],
   "answer": "Reikšmės yra kairėje, „{app:Auto Steer Configuration}“. Keiskite po vieną, mažais žingsniais, ir iš pradžių važiuokite lėtai."
+ },
+ "fit-plan": {
+  "ask": [
+   "Padėkite sumontuoti ant traktoriaus",
+   "Noriu įsidėti vairavimą į traktorių",
+   "Turiu dėžę detalių, ką dabar?",
+   "Kur ką reikia tvirtinti?"
+  ],
+  "answer": "Papasakokite, ką turite, o aš pasakysiu, kur eina kiekviena detalė ir kodėl."
+ },
+ "fit-sensor": {
+  "ask": [
+   "Kur dėti rato kampo jutiklį?",
+   "Kaip pritvirtinti kampo jutiklį prie ašies?",
+   "Geriausia vieta rato jutikliui",
+   "Jutiklį prie šerdeso ar prie vairo cilindro?"
+  ],
+  "answer": "Jis daug kartų per sekundę praneša programai, kur nukreipti ratai. Todėl jis dedamas ten, kur sukama, ir turi sekti judesį be jokio laisvumo."
+ },
+ "fit-sensor-kind": {
+  "ask": [
+   "Kokį rato kampo jutiklį pirkti?",
+   "Kaip prijungti kampo jutiklio laidus?",
+   "Ar jutikliui reikia 5 voltų?",
+   "Land Rover aukščio jutiklis vietoj vairo jutiklio"
+  ],
+  "answer": "Tokį, kuris maitinamas 5 voltais ir grąžina 0–5 voltus. Šie naudojami dažniausiai; skaičiai – jutiklio ir didžiojo dėžutės kištuko kontaktai."
+ },
+ "fit-box": {
+  "ask": [
+   "Kur dėti valdymo dėžutę?",
+   "Kurioje kabinos vietoje dėti dėžutę?",
+   "Ar galima dėžutę montuoti aukštyn kojom?",
+   "Ar dėžutė gali laisvai gulėti po sėdyne?"
+  ],
+  "answer": "Kabinoje, žemai, pavyzdžiui, šalia sėdynės. Tvirtai prisukta, lygiai ir tiesiai išilgai traktoriaus."
+ },
+ "fit-inside": {
+  "ask": [
+   "Kas yra dėžutės viduje?",
+   "Ką daro Teensy?",
+   "Kam reikalingas Cytron?",
+   "Atidariau dėžutę, į ką aš žiūriu?"
+  ],
+  "answer": "All-in-One plokštė su šiomis dalimis:"
+ },
+ "fit-plug": {
+  "ask": [
+   "Kas ant kurio didžiojo kištuko kontakto?",
+   "Dėžutės jungimo schema",
+   "AMPSEAL kontaktų išdėstymas",
+   "Kam skirtas 7 kontaktas?"
+  ],
+  "answer": "Palieskite kontaktą, ir pasakysiu, kam jis skirtas."
+ },
+ "fit-antenna": {
+  "ask": [
+   "Kurioje stogo vietoje dėti anteną?",
+   "Geriausia vieta GPS antenai",
+   "Ar galima anteną dėti ant kapoto?",
+   "Ar antenai reikia metalinės plokštelės?"
+  ],
+  "answer": "Ant stogo, lauke, laisvai matant visą dangų, ant traktoriaus vidurio linijos."
+ },
+ "fit-two-antennas": {
+  "ask": [
+   "Reikia vienos ar dviejų antenų?",
+   "Kam reikalinga antra antena?",
+   "Ar užtenka vienos antenos?",
+   "Ar verta dviguba antena?"
+  ],
+  "answer": "Pakanka vienos kartu su posvyrio jutikliu dėžutėje."
+ },
+ "fit-drive": {
+  "ask": [
+   "Kas turi sukti vairą?",
+   "Elektrinis variklis ar hidraulinis vožtuvas?",
+   "Kokį vairavimo variklį rinktis?",
+   "Kas tinka senam traktoriui vairuoti?"
+  ],
+  "answer": "Pirma pažiūrėkite, ką traktorius jau turi."
+ },
+ "fit-hydraulic": {
+  "ask": [
+   "Kaip prijungti hidraulinį vairavimo vožtuvą?",
+   "Keturios ar penkios žarnos prie vairo bloko",
+   "Kokio vožtuvų bloko reikia?",
+   "Kurią žarną kur jungti prie orbitrolio?"
+  ],
+  "answer": "Suskaičiuokite žarnas prie vairo bloko po vairu."
+ },
+ "fit-power": {
+  "ask": [
+   "Iš kur dėžutė gauna maitinimą?",
+   "Kokio saugiklio reikia dėžutei?",
+   "Ar galiu maitinti iš cigarečių degiklio?",
+   "Mano traktorius 24 voltų"
+  ],
+  "answer": "Tiesiai iš akumuliatoriaus, per saugiklį ir jungiklį, pasiekiamą iš sėdynės."
+ },
+ "fit-override": {
+  "ask": [
+   "Kaip jis pajunta, kad griebiu vairą?",
+   "O jei pats pasuku vairą, kol vairuoja?",
+   "Kaip priversti atleisti vairą?",
+   "Slėgio ar srovės jutiklis?"
+  ],
+  "answer": "Vos griebiate vairą, jis turi atleisti. Kol to nedaro, su juo nevažiuokite."
+ },
+ "fit-switches": {
+  "ask": [
+   "Kaip prijungti vairavimo jungiklį?",
+   "Kur jungti darbo jungiklį?",
+   "Mygtukas ar jungiklis vairavimui?",
+   "Jungiklis, pranešantis, kad padargas nuleistas"
+  ],
+  "answer": "Abu tik sujungia savo kontaktą su mase, todėl įtampos jiems nereikia."
+ },
+ "fit-first-test": {
+  "ask": [
+   "Viskas sumontuota, ką tikrinti pirma?",
+   "Pirmas paleidimas po montavimo",
+   "Kaip patikrinti, ar gerai sujungiau?",
+   "Kokia eile viską išbandyti?"
+  ],
+  "answer": "Po vieną, lėtai, o vairavimas paskutinis:"
+ },
+ "how-steering": {
+  "ask": [
+   "Kaip jis pats vairuoja?",
+   "Kaip visa tai veikia?",
+   "Iš kur traktorius žino, kur važiuoti?",
+   "Kaip dėžutė ir planšetė susikalba?"
+  ],
+  "answer": "Imtuvas pasako, kur traktorius, posvyrio jutiklis – kaip pasviręs, o rato kampo jutiklis – kur nukreipti ratai. Programa tai palygina su linija ir nurodo dėžutei, kiek sukti. Variklis ar vožtuvas tai daro daug kartų per sekundę."
+ },
+ "how-rtk": {
+  "ask": [
+   "Kaip GPS gali būti centimetro tikslumo?",
+   "Kaip veikia RTK?",
+   "Kam reikalingi pataisų duomenys?",
+   "Ką daro bazinė stotis?"
+  ],
+  "answer": "Vienas imtuvas klysta metrą ar du. Netoliese stotis stovi tiksliai žinomoje vietoje, todėl mato, kiek dabar klysta palydovai, ir pasako jūsų imtuvui. Lieka 2–3 cm."
+ },
+ "how-tilt": {
+  "ask": [
+   "Kam posvyrio jutiklis?",
+   "Ką daro giroskopas?",
+   "Kodėl reikia žinoti, kad traktorius pasviręs?",
+   "Kas yra roll?"
+  ],
+  "answer": "Antena stovi apie 3 m aukštyje. Traktoriui pasvirus vos 1 laipsniu, antena jau 5 cm į šoną nuo ratų vidurio. Posvyrio jutiklis pasako, kiek pasvirta, ir programa tai atima."
+ },
+ "box-data": {
+  "ask": [
+   "Ką dabar rodo dėžutė?",
+   "Nuskaityk dėžutės duomenis",
+   "Ar dėžutė gyva?",
+   "Ką dabar rodo rato kampo jutiklis?"
+  ],
+  "answer": "Štai ką dėžutė praneša programai:"
+ },
+ "counts-per-degree": {
+  "ask": [
+   "Kas yra impulsai laipsniui?",
+   "Ratai pasisuka daugiau ar mažiau, negu rodo ekranas",
+   "Koks CPD skaičius?",
+   "Įmontavau rato kampo jutiklį, ką įrašyti į counts per degree?"
+  ],
+  "answer": "Šis skaičius jutiklio rodmenį paverčia laipsniais. Per didelis – ratai pasisuka labiau, nei prašoma, per mažas – mažiau. Nespėliokite: „{app:Steer Wizard}“ jį išmatuoja, kol su RTK važiuojate pastoviu ratu apie 5 kilometrus per valandą."
+ },
+ "ackermann": {
+  "ask": [
+   "Ką daro Akermano nustatymas?",
+   "Į kairę suka kitaip nei į dešinę",
+   "Kas tas Akermanas?",
+   "Sukant į vieną pusę matuojamas kampas nesutampa su tikruoju ratu"
+  ],
+  "answer": "Vidinis ir išorinis priekinis ratas pasisuka ne vienodu kampu; šis nustatymas tai kompensuoja. 100 nieko nekeičia. „{app:Steer Wizard}“ jį išmatuoja: važiuojate pastoviu ratu į kairę, pasukę vairą apie 20 laipsnių, ir jis apskaičiuoja reikšmę."
+ },
+ "max-steer-angle": {
+  "ask": [
+   "Kas yra didžiausias vairavimo kampas?",
+   "Suka per plačiai, nors ratai galėtų daugiau",
+   "Ratai trenkiasi į atramą, kai vairuoja pats",
+   "Kokį didžiausią kampą leisti autopilotui mano traktoriuje?"
+  ],
+  "answer": "Tai didžiausias kampas, kurio autopilotas prašo iš ratų. Nustatykite kiek mažesnį už mechaninę atramą: per mažas – posūkiai platūs, per didelis – spaudžia į atramą. „{app:Steer Wizard}“ gali jį rasti; tada ratai sukasi patys, tad niekas tegul nesiartina."
+ },
+ "invert-was": {
+  "ask": [
+   "Jutiklis rodo priešingą pusę",
+   "Nusuka nuo linijos iki galo",
+   "Apversti rato kampo jutiklį",
+   "Suku vairą į dešinę, o skaičius ekrane neigiamas"
+  ],
+  "answer": "Sukant į dešinę, kampas turi būti teigiamas. Jei rodo neigiamą, įjunkite „{app:Invert WAS}“: „{app:Auto Steer Configuration}“, „{app:▶ Full}“, kortelė „{app:Hardware Config}“. Patikrinkite stovėdami, prieš naudodami autopilotą."
+ },
+ "invert-motor": {
+  "ask": [
+   "Variklis sukasi į priešingą pusę",
+   "Spaudžiu dešinėn, o ratai eina kairėn",
+   "Apversti variklio kryptį",
+   "Vairuoja atvirkščiai, padėkite"
+  ],
+  "answer": "Pirma įsitikinkite, kad jutiklis dešinę rodo kaip teigiamą. Jei variklis vis tiek sukasi ne ton pusėn, perjunkite „{app:Invert motor}“: „{app:Auto Steer Configuration}“, „{app:▶ Full}“, kortelė „{app:Hardware Config}“. Bandykite stovėdami su „{app:Free Drive}“, prie ratų nieko neturi būti."
+ },
+ "min-pwm": {
+  "ask": [
+   "Kas yra mažiausia galia judinti?",
+   "Mažos pataisos niekada neįvyksta",
+   "Variklis tik zvimbia ir nieko nedaro",
+   "Vairas pajuda tik toli nuėjus nuo linijos"
+  ],
+  "answer": "„{app:Minimum To Move (low PWM)}“ – tai mažiausia galia, įveikianti variklio ar vožtuvo trintį. Kelkite po truputį, kol ratai ims klausyti smulkių komandų. Per maža – jų nepaiso. Per didelė – vairas trūkčioja ir nerimsta."
+ },
+ "max-pwm": {
+  "ask": [
+   "Kas yra variklio galios viršutinė riba?",
+   "Vairas sukasi per smarkiai",
+   "Sulėtinti vairo variklį",
+   "Variklis taip greitai suka vairą, kad baisu, kaip apriboti?"
+  ],
+  "answer": "„{app:Max Limit (high PWM)}“ kortelėje „{app:Gain / PWM}“ – tai didžiausia variklio galia, taigi ji riboja vairo sukimo greitį. Jei vairas juda smarkiai, mažinkite; jei sunkioje žemėje nepasuka, didinkite."
+ },
+ "fast-gain": {
+  "ask": [
+   "Antras stiprinimas didesniam greičiui",
+   "Lauke gerai, o greitai važiuojant nervinga",
+   "Švelnesnis vairavimas greitai važiuojant",
+   "Purškiu greitai, sėju lėtai, ar gali būti kitas stiprinimas dideliam greičiui?"
+  ],
+  "answer": "Taip: „{app:Gain above 12 km/h (0: off)}“ kortelėje „{app:Gain / PWM}“. Iki 8 kilometrų per valandą vairuoja įprastas stiprinimas, nuo 12 – šis, tarp jų mišinys. Su 0 vienas stiprinimas tinka visam greičiui."
+ },
+ "deadzone": {
+  "ask": [
+   "Kas yra nejautrumo zona?",
+   "Variklis visą laiką trūkčioja ir tiksi",
+   "Sustabdyti nuolatinį vairo krutėjimą",
+   "Tiesėje variklis nerimsta ir stumdo vairą po plauką"
+  ],
+  "answer": "Kai ratai nustatytą laiką yra „{app:Deadzone Heading (°)}“ ribose nuo norimo kampo, naujų kampų nebesiunčiama ir variklis ilsisi. Šiek tiek nuramina trūkčiojantį vairą; per daug – vairavimas tingus ir nuklysta nuo linijos."
+ },
+ "steer-response": {
+  "ask": [
+   "Ką daro vairavimo reakcija?",
+   "Per staigiai įsikerta į liniją",
+   "Padaryti vairavimą ramesnį",
+   "Yra slankiklis tarp greitai ir lėtai, ką jis keičia?"
+  ],
+  "answer": "„{app:Steer Response}“ – kaip toli priekyje ant linijos taikomasi. Link greitai taikosi arti: vikru, bet gali vingiuoti. Link lėtai taikosi toli: ramu, bet į liniją grįžta vėliau. Keiskite mažais žingsniais."
+ },
+ "speed-factor": {
+  "ask": [
+   "Kas yra greičio daugiklis?",
+   "Vingiuoja greitai, o lėtai gerai",
+   "Žiūrėti toliau į priekį važiuojant greitai",
+   "Lėtai laiko liniją gražiai, o kuo greičiau, tuo labiau mėtosi"
+  ],
+  "answer": "„{app:Look-ahead Speed Factor}“ kortelėje „{app:Deadzone / Timing}“ nusako, kiek toliau Pure Pursuit taikosi didėjant greičiui. Jei vingiuoja tik greitai, truputį didinkite; jei greitai važiuojant vėluoja, mažinkite."
+ },
+ "acquire-factor": {
+  "ask": [
+   "Kas yra sugrįžimo daugiklis?",
+   "Per staigiai lekia į liniją",
+   "Švelniau grįžti prie linijos",
+   "Įjungus per porą metrų nuo linijos, kas lemia, kaip staigiai suks į ją?"
+  ],
+  "answer": "Kai esate gerokai nuo linijos, naudojamas „{app:Acquire Factor}“, padaugintas iš įprasto žiūrėjimo atstumo. Mažiau nei 1 – taikosi arčiau ir grįžta staigiau; daugiau nei 1 – švelniau. Bandykite atvirame plote."
+ },
+ "integral": {
+  "ask": [
+   "Ką daro integralas?",
+   "Važiuoja keliais centimetrais šalia linijos",
+   "Pritraukti paskutinį gabaliuką prie linijos",
+   "Važiuoja ramiai, bet visada truputį į tą pačią pusę"
+  ],
+  "answer": "„{app:Integral}“ pamažu prideda vairo, kol atstumas iki linijos dingsta. Pirma nustatykite jutiklio nulį ir posvyrį, dažniausiai kalti jie. Tada kelkite tik truputį: per daug – ima mėtytis per liniją."
+ },
+ "stanley-sliders": {
+  "ask": [
+   "Du Stanley slankikliai",
+   "Stanley prašoka liniją",
+   "Suderinti man Stanley",
+   "Pasirinkau Stanley, yra agresyvumas ir prašokimo mažinimas, ką kada sukti?"
+  ],
+  "answer": "„{app:Aggressiveness}“ traukia į liniją: daugiau – greičiau, bet gali prašokti. „{app:Overshoot Reduction}“ tai stabdo, stebėdamas jūsų kryptį. Derinkite, kol liniją pasieksite greitai ir nesiūbuodami. Po vieną mažą pakeitimą."
+ },
+ "side-hill": {
+  "ask": [
+   "Šlaito kompensavimas",
+   "Šlaite traktorius važiuoja žemiau linijos",
+   "Vairuoti į įkalnę šlaituose",
+   "Skersai kalvos vis slysta žemyn, ar yra nustatymas prieš tai?"
+  ],
+  "answer": "„{app:Side-hill Compensation}“, „{app:▶ Full}“, kortelėje „{app:Algorithm}“, už kiekvieną posvyrio laipsnį prideda vairo į įkalnę. Pradžioje 0. Pirma patikrinkite posvyrio nulį, tada žinomame šlaite kelkite labai mažais žingsniais."
+ },
+ "uturn-compensation": {
+  "ask": [
+   "Apsisukimo kompensavimas",
+   "Posūkį važiuoja per plačiai ar per siaurai",
+   "Kad geriau sektų posūkį",
+   "Posūkis nubrėžtas gerai, o traktorius važiuoja išorėje"
+  ],
+  "answer": "„{app:U-Turn Compensation}“, „{app:▶ Full}“, kortelėje „{app:Algorithm}“, pastumia vairą posūkiuose: į minusą – platyn, į pliusą – siauryn. Jei traktorius važiuoja išorėje, truputį į pliusą; jei kerta vidun, į minusą."
+ },
+ "min-steer-speed": {
+  "ask": [
+   "Atleidžia vairą, kai važiuoju lėtai",
+   "Šliaužiant po kelių sekundžių autopilotas atsijungia",
+   "Vairuoti ir labai lėtai",
+   "Su sodinamąja važiuoju lėtai, ir vairavimas pats išsijungia"
+  ],
+  "answer": "Važiuojant lėčiau nei „{app:Min steer speed}“ apie 8 sekundes, autopilotas išsijungia. Kortelėje „{app:Speed Limits}“ sumažinkite reikšmę arba įrašykite 0, tada ribos nėra. Viršijus „{app:Max steer speed}“, išsijungia iškart."
+ },
+ "wheel-sensors": {
+  "ask": [
+   "Ant nelygumų pats atsijungia",
+   "Per jautrus atjungimas paėmus vairą",
+   "Kaip stipriai reikia griebti vairą, kad atleistų",
+   "Turiu slėgio jutiklį, ir atsijungia vairo nė nelietus"
+  ],
+  "answer": "Kortelėje „{app:Turn Sensors}“ kiekvienas jutiklis turi atjungimo ribą. Autopilotas atleidžia, kai rodmuo ją pasiekia: per žema – išjungia nelygumai, per aukšta – reikia traukti stipriai. Keiskite mažais žingsniais ir patikrinkite, ar griebiant vis dar atleidžia."
+ },
+ "send-save": {
+  "ask": [
+   "Ar reikia spausti siųsti ir išsaugoti?",
+   "Pakeičiau, o nieko nevyksta",
+   "Kaip nustatymus perduoti į dėžutę?",
+   "Pajudinu slankiklius, kaip reikšmės patenka į bloką po sėdyne?"
+  ],
+  "answer": "Paspauskite „{app:Send+Save}“ arba „{app:OK}“ lange „{app:Auto Steer Configuration}“: reikšmės išsaugomos ir nusiunčiamos į vairavimo modulį. Tam reikia valdymo teisės jūsų ekrane. Keiskite po vieną dalyką, siųskite ir išbandykite lėtai."
+ },
+ "steer-defaults": {
+  "ask": [
+   "Atstatyti vairavimo nustatymus",
+   "Sugadinau visus slankiklius",
+   "Grąžinti gamyklinius vairavimo nustatymus",
+   "Tiek prisukinėjau, kad vairuoja blogiau, ar galima grąžinti pradinius?"
+  ],
+  "answer": "„{app:Defaults}“ lange „{app:Auto Steer Configuration}“, paklausęs, grąžina pradines vairavimo reikšmes. Gali reikėti iš naujo kalibruoti rato jutiklį, tad prieš važiuodami patikrinkite. „{app:Steer Wizard}“ padės žingsnis po žingsnio."
+ },
+ "smart-was-needs": {
+  "ask": [
+   "Išmanusis jutiklis nerenka mėginių",
+   "Taikymo mygtukas lieka pilkas",
+   "Kaip važiuoti išmaniajam jutiklio nuliui?",
+   "Paspaudžiau pradėti ir važinėju, o mėginių skaičius beveik neauga"
+  ],
+  "answer": "Skaičiuoja tik įjungus autopilotą, greičiau nei 2 kilometrai per valandą, arti linijos ir tiesiose atkarpose; posūkiai neskaičiuojami. Dirbkite įprastai ilgais tiesiais pravažiavimais. „{app:Apply}“ spauskite po bent 200 mėginių ir 40 procentų patikimumo."
+ },
+ "heading-fusion": {
+  "ask": [
+   "Kas yra krypties sujungimas?",
+   "Rodyklė virpa važiuojant lėtai",
+   "Labiau pasitikėti posvyrio jutikliu",
+   "Yra slankiklis, maišantis IMU ir palydovų kryptį, kur jį laikyti?"
+  ],
+  "answer": "„{app:Heading fusion}“ nusako, kaip stipriai GPS taiso IMU kryptį. Daugiau – GPS sekamas greičiau, bet lėtai važiuojant virpa; mažiau – lygiau, bet dreifas taisomas lėčiau. Pradžioje 30 procentų; keiskite nedaug."
+ },
+ "min-gps-step": {
+  "ask": [
+   "Kas yra mažiausias GPS žingsnis?",
+   "Stovint traktorius ekrane sukasi",
+   "Nepaisyti GPS drebėjimo",
+   "Sustojus mažas traktoriukas vartosi į visas puses, ką nustatyti?"
+  ],
+  "answer": "Su viena antena mažesni nei „{app:Min GPS step}“ pajudėjimai nepaisomi, todėl stovint ar šliaužiant kryptis nešokinėja. Jei šokinėja, truputį didinkite; per didelis – kryptis atsinaujina pavėluotai."
+ },
+ "fix-to-fix": {
+  "ask": [
+   "Kas yra atstumas tarp padėčių?",
+   "Kreivėse kryptis atsinaujina lėtai",
+   "Kad kryptis reaguotų greičiau",
+   "Kiek traktorius turi pajudėti, kad programa suprastų, kur žiūri?"
+  ],
+  "answer": "Kryptis imama tarp dviejų padėčių, nutolusių bent „{app:Fix-to-fix dist}“. Trumpesnis – reaguoja greičiau, bet triukšmingiau; ilgesnis – ramiau, bet lėčiau. Pradžioje pusė metro."
+ },
+ "reverse-detection": {
+  "ask": [
+   "Važiuojant atbulai traktorius apsisuka ekrane",
+   "Nepastebi, kad važiuoju atbulas",
+   "Atpažinti atbulinę pavarą",
+   "Atbulom grįžtant prie galulaukės brėžinys staiga pasisuka į kitą pusę"
+  ],
+  "answer": "Įjunkite „{app:Reverse detection}“ lango „{app:Configure Vehicle…}“ puslapyje GPS. Programa iš judėjimo ir IMU supranta, kad važiuojate atbuli. Jei kryptis vis tiek neteisinga, pavažiuokite porą metrų pirmyn."
+ },
+ "dual-antenna-settings": {
+  "ask": [
+   "Dviejų antenų nustatymai",
+   "Su dviem antenom traktorius rodomas šonu",
+   "Sutvarkyti dvigubą anteną",
+   "Sumontavau dvi antenas viena šalia kitos, o kryptis pasukta ketvirčiu rato"
+  ],
+  "answer": "Įjunkite „{app:Dual GPS}“ lango „{app:Configure Vehicle…}“ puslapyje GPS. „{app:Heading offset (°)}“ pasuka matuojamą kryptį, kol ji sutampa su traktoriaus, pavyzdžiui, kai antenos ne stačiu kampu į važiavimą. Patikrinkite važiuodami tiesiai."
+ },
+ "roll-filter": {
+  "ask": [
+   "Ką daro posvyrio filtras?",
+   "Ant nelygios žemės padėtis dreba",
+   "Išlyginti posvyrio rodmenį",
+   "Posvyrio skaičius vis mirga vagose, o linija šokinėja"
+  ],
+  "answer": "„{app:Roll filter}“ išlygina posvyrio rodmenį. Daugiau – ramiau, bet reaguoja vėliau, todėl kintančiuose šlaituose pataisa vėluoja. Kelkite tik tiek, kiek reikia."
+ },
+ "roll-invert": {
+  "ask": [
+   "Ar posvyris į teisingą pusę?",
+   "Su posvyrio jutikliu šlaituose tik blogiau",
+   "Apversti posvyrio kryptį",
+   "Kaip patikrinti, ar jutiklis taiso į teisingą pusę?"
+  ],
+  "answer": "Palenkite traktorių į dešinę, pavyzdžiui, vieną šoną užkelkite ant trinkelės: posvyris turi būti teigiamas. Jei neigiamas, įjunkite „{app:Invert roll}“. Su neteisinga puse padėties paklaida šlaituose didėja, o ne mažėja."
+ },
+ "gps-dot-colours": {
+  "ask": [
+   "Ką reiškia GPS taško spalvos?",
+   "Taškas viršuje pasidarė geltonas",
+   "Raudonas taškas viršuje, ar blogai?",
+   "Apvalus žiburėlis prie GPS keičia spalvą, ką reiškia kiekviena?"
+  ],
+  "answer": "Žalia – RTK fix, gintarinė – RTK float, mėlyna – DGPS, geltona – paprastas GPS, raudona – padėties nėra. Pilka – GPS duomenų visai negaunama. Tiksliems darbams palaukite žalios."
+ },
+ "module-dot": {
+  "ask": [
+   "Mirksi modulių lemputė",
+   "Ekrano viršuje blyksi lemputė",
+   "Ką reiškia mirksintis taškas?",
+   "Modulių taškas vakar buvo žalias, o šiandien vis mirksi"
+  ],
+  "answer": "Nuolat žalia: girdimi visi laukiami moduliai. Mirksi gintarine: kai kurių trūksta. Mirksi raudonai: nėra nė vieno. Palieskite, kad pamatytumėte, kurio, tada patikrinkite jo maitinimą ir laidą."
+ },
+ "section-colours": {
+  "ask": [
+   "Ką reiškia sekcijų mygtukų spalvos?",
+   "Vienas sekcijos mygtukas keistos spalvos",
+   "Kodėl dabar oranžinis?",
+   "Sunumeruoti mygtukai apačioje būna raudoni, žali, geltoni, ką reiškia?"
+  ],
+  "answer": "Raudona – išjungta, geltona – įjungta ranka, žalia – įjungta automatiškai, pilka – automatinė, bet dabar nedirba. Oranžinė – įsijungia, žydra – išsijungia. Palieskite mygtuką, kad keistumėte: išjungta, automatinė, įjungta."
+ },
+ "min-coverage": {
+  "ask": [
+   "Kas yra mažiausias padengimas?",
+   "Lieka maži nenupurkšti tarpai",
+   "Kad užpildytų kiekvieną tarpą",
+   "Sekcijos vėl įsijungia ant beveik apdirbtos žemės arba praleidžia juosteles"
+  ],
+  "answer": "„{app:Min coverage (%)}“ lemia, kada sekcija įsijungia ant iš dalies apdirbtos žemės. Ties 100 įjungia net mažas tarpas: praleidimų nėra, daugiau persidengimo. Mažesnės reikšmės palieka tarpelius ir taupo produktą."
+ },
+ "slow-speed-cutoff": {
+  "ask": [
+   "Sekcijos išsijungia, kai sulėtinu",
+   "Šliaužiant ar atbulom niekas neveikia",
+   "Sekcijų išsijungimo greitis",
+   "Beveik sustojus užsidaro visos automatinės sekcijos, ar galima keisti greitį?"
+  ],
+  "answer": "Važiuojant lėčiau nei „{app:Slow speed cutoff}“ automatinės sekcijos išsijungia, taip pat važiuojant atbulai. Jei dirbate labai lėtai, sumažinkite padargo puslapyje „{app:Sections}“. Ranka įjungtos lieka įjungtos."
+ },
+ "coverage-margin": {
+  "ask": [
+   "Kas yra padengimo atsarga?",
+   "Tarp pravažiavimų lieka plonos neužpildytos juostelės",
+   "Užglaistyti plauko plyšius žemėlapyje",
+   "Važiavau lygiai linija, o žemėlapyje matyti siauri tušti ruoželiai"
+  ],
+  "answer": "„{app:Coverage margin}“ keliais centimetrais praplečia nuspalvintą plotą abipus, kad GPS drebėjimas nepaliktų plyšelių. Keičiasi tik įrašas ir perjungimas, ne važiavimas. Didelė reikšmė paslepia tikrus praleidimus."
+ },
+ "boundary-sections": {
+  "ask": [
+   "Sekcijos lauko pakraštyje",
+   "Purškia už ribos arba palieka juostą",
+   "Kad produktas liktų lauke",
+   "Ar sekcija turi išsijungti vos galui išlindus už ribos, ar dirbti ilgiau?"
+  ],
+  "answer": "„{app:Off outside boundary}“ uždaro sekciją, kai ji išlenda už ribos. „{app:On while half inside}“ laiko įjungtą, kol bent pusė viduje: pakraštyje juostos nelieka, bet dalis patenka už jo. Prie vandens ar kaimyno antrą palikite išjungtą."
+ },
+ "turn-off-delay": {
+  "ask": [
+   "Kas yra išjungimo delsa?",
+   "Noriu, kad sekcija dar truputį veiktų",
+   "Per anksti nutraukia gale",
+   "Ar galima, kad sekcija užsidarytų sekunde vėliau?"
+  ],
+  "answer": "„{app:Turn off delay (s)}“ tiek laiko laiko sekciją įjungtą po komandos išsijungti. Veikia tik tada, kai išsijungimo žiūrėjimas į priekį yra 0: naudokite vieną iš dviejų, ne abu."
+ },
+ "zones": {
+  "ask": [
+   "Sekcijos, sugrupuotos į zonas",
+   "Per daug purkštukų, kad spaudyčiau po vieną",
+   "48 mygtukai – beprotybė, sugrupuokite",
+   "Platus sparnas su daug mažų sekcijų, ar vienas mygtukas gali jungti grupę?"
+  ],
+  "answer": "Taip: padargo puslapyje „{app:Sections}“ rinkitės „{app:Zones}“. Nustatote iki 8 zonų ir kiekvienos paskutinę sekciją; zona turi vieną mygtuką, ir jos sekcijas ranka jungiate kartu."
+ },
+ "work-switch": {
+  "ask": [
+   "Kas yra darbo jungiklis?",
+   "Kad sekcijos įsijungtų nuleidus padargą",
+   "Kad pats pradėtų, kai nuleidžiu pakabą",
+   "Ar jungiklis ant tritaškės pakabos gali pranešti programai, kad dirbu?"
+  ],
+  "answer": "„{app:Work switch}“ ant padargo ar pakabos praneša programai, kada dirbate. Padargo puslapyje „{app:Switches}“ pasirinkite, ar jis valdo automatines, ar rankines sekcijas ir ar darbą reiškia uždaryta, ar atvira. Išbandykite stovėdami."
+ },
+ "tool-type": {
+  "ask": [
+   "Kokį padargo tipą pasirinkti?",
+   "Žemėlapyje padargas mėtosi neteisingai",
+   "Pakabinamas ar prikabinamas, kurį spausti?",
+   "Tarp traktoriaus ir sėjamosios velku bunkerio vežimėlį, ką rinktis?"
+  ],
+  "answer": "„{app:Rear Fixed}“ – ant tritaškės gale, „{app:Front Fixed}“ – priekyje, „{app:Trailing}“ – velkamas už prikabinimo skersinio, „{app:TBT}“ – kai tarp traktoriaus ir padargo eina vežimėlis. Neteisingas tipas nuspalvina ne tą vietą."
+ },
+ "reversible-plough": {
+  "ask": [
+   "Apverčiamo plūgo poslinkis",
+   "Grįžtant plūgo poslinkis ne toje pusėje",
+   "Keisti poslinkį kiekvienoje galulaukėje",
+   "Plūgas verčiasi kiekviename gale, kaip tai pasakyti programai?"
+  ],
+  "answer": "Padargo puslapyje „{app:Offset}“ įjunkite „{app:Reversible plough}“ ir įrašykite poslinkį tokį, koks jis važiuojant iš A į B. Grįžtant programa pati pakeičia pusę."
+ },
+ "trailing-pivot": {
+  "ask": [
+   "Darbinė linija prieš ratus ar už jų?",
+   "Prikabinamas padargas dažo truputį per anksti ar per vėlai",
+   "Kam tas padargo ašies nustatymas?",
+   "Padargas dirba kiek priekiau savo ratų, kur tai įrašyti?"
+  ],
+  "answer": "Padargo puslapyje „{app:Pivot}“ įrašykite, kiek darbinė linija nutolusi nuo paties padargo ratų, ir pasirinkite „{app:Tool ahead of its wheels}“ arba už jų. Naudojama tik prikabinamiems ir TBT padargams."
+ },
+ "antenna-behind": {
+  "ask": [
+   "Antenos atstumas: pliusas ar minusas?",
+   "Antena už galinės ašies",
+   "Į kurią pusę skaičiuoti antenos atstumą?",
+   "Nuo kur matuoti antenos atstumą traktoriuje, o kaip kombaine?"
+  ],
+  "answer": "„{app:Antenna pivot}“ įprastame traktoriuje matuojamas nuo galinės ašies: į priekį – pliusas, atgal – minusas. Kombaine ir lankstomos sandaros traktoriuje matuojama nuo priekinės ašies."
+ },
+ "hydraulic-times": {
+  "ask": [
+   "Hidraulikos kėlimo laikai",
+   "Padargas pakyla tik iki pusės",
+   "Kiek laiko turi veikti kėlimas",
+   "Pakaba ima kelti jau galulaukėje ir nepakelia iki galo"
+  ],
+  "answer": "Puslapyje „{app:Machine}“ nustatykite „{app:Raise time}“ ir „{app:Lower time}“, kiek sekundžių veikia vožtuvas, ir „{app:Look ahead}“, kiek anksčiau pradeda. Išmatuokite laikrodžiu ir bandykite, kai prie pakabos nieko nėra."
+ },
+ "relay-pins": {
+  "ask": [
+   "Kuris išėjimas jungia kurią sekciją?",
+   "1 sekcija atidaro ne tą vožtuvą",
+   "Sumaišyti visi vožtuvai",
+   "Antras mygtukas ekrane jungia trečią purkštukų grupę, kaip sutvarkyti?"
+  ],
+  "answer": "Puslapyje „{app:Machine}“ atverkite „{app:Pin Config}“: kiekvienam kontaktui parinkite sekciją, kėlimą, nuleidimą ar technologines vėžes. Tada spauskite „{app:Save Profile}“. Išėjimus bandykite stovėdami, kai prie judančių dalių nieko nėra."
+ },
+ "turn-radius": {
+  "ask": [
+   "Kokį posūkio spindulį įrašyti?",
+   "Posūkis siauresnis, nei traktorius gali",
+   "Nustatyti apsisukimo ratą",
+   "Kokį apsisukimo spindulį įrašyti, kad nesugadinčiau prikabinimo?"
+  ],
+  "answer": "Į „{app:Radius}“ įrašykite ratą, kurį su padargu nuvažiuojate laisvai: neužkliūva prikabinimo skersinis ir kardanas, padangos nieko neliečia. Per mažas – nespės nusekti; didesniam reikia daugiau vietos kiekviename gale."
+ },
+ "settling-distance": {
+  "ask": [
+   "Kas yra išsilyginimo atstumas?",
+   "Po posūkio pradedant darbą dar kreivai",
+   "Duoti daugiau tiesės po posūkio",
+   "Posūkiui pasibaigus padargas ilgai negrįžta į naują liniją"
+  ],
+  "answer": "„{app:Settling distance}“ – tiesi atkarpa, kurios reikia kitame pravažiavime, kad po posūkio grįžtumėte ant linijos. Ilgam prikabinamam padargui reikia daugiau. Trumpesnė leidžia posūkiams tilpti daugiau galų."
+ },
+ "max-turn-length": {
+  "ask": [
+   "Kas yra didžiausias posūkio ilgis?",
+   "Rašo, kad posūkis per ilgas",
+   "Nedaryti milžiniškų posūkių",
+   "Programa nesisuka ir sako, kad posūkiui reikėtų daugiau metrų, nei leista"
+  ],
+  "answer": "„{app:Max Turn Length}“ – ilgiausias automatinis posūkis metrais, kurį ji gali suplanuoti. Ilgesnis atmetamas ir sukate ranka. Jei norite plačių šuolių per daug eilių, didinkite; jei planuoja didelius lankus, mažinkite."
+ },
+ "tram-width": {
+  "ask": [
+   "Technologinių vėžių plotis ir pusė",
+   "Vėžės išeina ne ties tais ratais",
+   "Įrašyti purkštuvo plotį vėžėms",
+   "Purkštuvas 24 metrai, sėjamoji 4 metrai, ką įrašyti, kad vėžės būtų gerai?"
+  ],
+  "answer": "„{app:Tram width}“ – atstumas tarp technologinių linijų, paprastai purkštuvo plotis. Jei žymės išeina ne toje sėjamosios pusėje, puslapyje „{app:Tram}“ naudokite „{app:Swap outer / inner}“. Pirmą pravažiavimą patikrinkite lauke."
+ },
+ "tram-first-pass": {
+  "ask": [
+   "Nuo kurio pravažiavimo prasideda vėžės?",
+   "Pirma technologinė vėžė ne tame rate",
+   "Perkelti vėžių pradžią",
+   "Noriu, kad pirma ratų vėžė būtų antrame rate, o ne pirmame"
+  ],
+  "answer": "Puslapyje „{app:Tram}“ nustatykite „{app:First tram pass}“ tą pravažiavimą, nuo kurio prasideda vėžės. Skaičiuokite nuo pirmo pravažiavimo ir prieš sėdami patikrinkite brėžinį."
+ },
+ "lightbar": {
+  "ask": [
+   "Šviesos juosta ar vairo juosta?",
+   "Lemputės viršuje rodo per grubiai",
+   "Parodyti, kiek nukrypau",
+   "Vairuojant ranka viršuje dega lemputės, kaip keisti, ką jos rodo?"
+  ],
+  "answer": "Skiltyje „{app:Screen & Alerts}“ ties „{app:Guidance Bar}“ rinkitės „{app:Light Bar}“ atstumui nuo linijos arba „{app:Steer Bar}“ vairo kampui. „{app:cm per pixel}“ nustato šviesos juostą: mažiau – reaguoja į mažesnes paklaidas."
+ },
+ "draw-boundary": {
+  "ask": [
+   "Nubraižyti ribą nevažiuojant",
+   "Nėra laiko apvažiuoti lauko",
+   "Ar galima ribą nupiešti iš namų?",
+   "Ar galiu spustelėti lauko kampus palydovinėje nuotraukoje, o ne važiuoti aplink?"
+  ],
+  "answer": "Taip: lange „{app:Boundary}“ rinkitės „{app:Draw on Map}“ ir palieskite kampus palydovinėje nuotraukoje; reikia interneto. Nuotrauka gali tiksliai nesutapti, tad prie griovių pirma patikrinkite kraštą traktoriumi."
+ },
+ "boundary-side": {
+  "ask": [
+   "Įrašyti ribą kitu kraštu",
+   "Riba išėjo pasislinkusi per pusę pločio",
+   "Įrašyti ties padargo kraštu",
+   "Apvažiuojant lauką, kurį padargo kraštą programa laiko riba?"
+  ],
+  "answer": "Įrašydami rinkitės „{app:Left side}“ arba „{app:Right side}“ tam kraštui, kuris eina palei tvorą, ir „{app:At the tool}“ arba ties antena. Nustatykite prieš pradėdami ir laikykite tą kraštą ant tikrosios ribos."
+ },
+ "contour-paths": {
+  "ask": [
+   "Ištrinti kontūro takus",
+   "Kontūras seka seną neteisingą taką",
+   "Pamiršti kontūro linijas",
+   "Įjungus kontūrą vis pagauna kažkada važiuotą taką, kurio nebenoriu"
+  ],
+  "answer": "Apačioje atverkite linijų meniu ir rinkitės „{app:Delete Contour Paths}“. Ištrinami šio lauko įrašyti kontūro takai; apdirbtas plotas ir AB linijos lieka. Atšaukti negalima."
+ },
+ "import-tracks": {
+  "ask": [
+   "Panaudoti kito lauko linijas",
+   "Tą pačią liniją nubrėžiau du kartus",
+   "Nukopijuoti AB linijas",
+   "Turiu geras linijas viename lauke ir noriu jų naujame be važiavimo"
+  ],
+  "answer": "Atvėrę šį lauką, palieskite „{app:Field Tools}“, tada „{app:Import Tracks}“, pasirinkite kitą lauką ir linijas. Jos lieka toje pačioje vietoje žemėje, todėl tinka tam pačiam plotui, ne tolimam laukui."
+ },
+ "hotkeys": {
+  "ask": [
+   "Klaviatūros klavišai programai",
+   "Turiu prijungtą klaviatūrą ar mygtukus",
+   "Koks klavišas įjungia autopilotą?",
+   "Ar galima vietoj lietimo naudoti mažą klaviatūrą su tikrais mygtukais?"
+  ],
+  "answer": "Taip. Iš karto: A – autopilotas, M – rankinės sekcijos, N – automatinės, G – vėliavėlė, P pritraukia liniją prie jūsų, T ir Y ją pastumia. Klavišus keiskite meniu „{app:Hotkeys}“."
+ },
+ "ntrip-port": {
+  "ask": [
+   "Kas yra NTRIP prievadas ir bazė?",
+   "Kurį skaičių rašyti į prievadą",
+   "Užpildyti NTRIP laukelius",
+   "RTK tiekėjas atsiuntė adresą, prievadą ir bazės vardą, kur ką rašyti?"
+  ],
+  "answer": "„{app:Host}“ – serverio adresas, „{app:Port}“ – jo numeris, dažnai 2101, „{app:Mount}“ – bazė ar tinklas, kurį naudojate, o „{app:User}“ ir „{app:Pass}“ – prisijungimas. „{app:Find mount points}“ juos išvardija; didžiosios ir mažosios raidės svarbios."
+ },
+ "ntrip-fixed-position": {
+  "ask": [
+   "Siųsti casteriui pastovią padėtį",
+   "Prisijungė, o pataisos neateina",
+   "Pasakyti bazei, kur aš esu",
+   "Serveris priima, bet nieko nesiunčia, sako, jam reikia žinoti traktoriaus vietą"
+  ],
+  "answer": "Kai kurios tarnybos siunčia duomenis tik gavusios jūsų padėtį; programa siunčia imtuvo padėtį. Jei būtina, pažymėkite „{app:Tell the caster a fixed position instead of the receiver's}“ ir spauskite „{app:Where the tractor is now}“. Tolima padėtis duoda neteisingas pataisas."
+ },
+ "gps-how-it-works": {
+  "ask": [
+   "Kaip GPS žino, kur aš esu?",
+   "Paaiškinkite palydovinį padėties nustatymą",
+   "Ką tie palydovai iš tikrųjų daro?",
+   "Kam reikia bent keturių palydovų?"
+  ],
+  "answer": "Jūsų antena matuoja signalų laiką, taip sužino atstumą iki kiekvieno palydovo ir apskaičiuoja, kur tie atstumai susikerta. Reikia bent keturių palydovų, nes reikia išspręsti ir savo laikrodžio paklaidą. Daugiau ir gerai pasiskirsčiusių danguje – pastoviau."
+ },
+ "gps-systems": {
+  "ask": [
+   "Kokios yra palydovų sistemos?",
+   "Kuo skiriasi GPS, GLONASS ir Galileo?",
+   "Kodėl visur rašo GNSS, o ne GPS?",
+   "Ar BeiDou ir Galileo irgi skaičiuojasi?"
+  ],
+  "answer": "GPS – amerikiečių, GLONASS – rusų, Galileo – europiečių, o BeiDou – kinų; visos keturios apima visą pasaulį. Japonija ir Indija turi regionines. GNSS – bendras visų pavadinimas. Kelias sistemas naudojantis imtuvas mato daugiau palydovų."
+ },
+ "gps-more-satellites": {
+  "ask": [
+   "Kodėl daugiau palydovų geriau?",
+   "Su mažai palydovų buvo prasčiau",
+   "Kas yra DOP ar HDOP?",
+   "Vieną valandą palydovų daug, kitą mažai, ar tai svarbu vairavimui?"
+  ],
+  "answer": "Daugiau palydovų imtuvui duoda daugiau pasirinkimo ir geresnį pasiskirstymą danguje. Svarbiausia tas pasiskirstymas: jį nusako HDOP ir PDOP, kuo mažiau, tuo geriau. Daug palydovų žemai už medžių ar pastatų vis tiek gali būti prastai."
+ },
+ "gps-multipath": {
+  "ask": [
+   "Kas yra atspindėtas signalas?",
+   "Padėtis šokteli prie didelio daržinės",
+   "Signalas atsimuša nuo visko",
+   "Dirbant prie siloso bokšto ir skardinio stogo linija pasiunta, kas vyksta?"
+  ],
+  "answer": "Palydovų signalai atsimuša nuo sienų, pašiūrių, metalo ir vandens, o imtuvas ilgesnį kelią laiko tikru. Tada padėtis gali šokti ar dingti RTK fix. Anteną montuokite aukštai su atviru vaizdu, o prie didelių atspindinčių daiktų vairuokite ranka."
+ },
+ "gps-trees": {
+  "ask": [
+   "Kodėl po medžiais dingsta RTK?",
+   "Ties gyvatvore pradingsta fix",
+   "Prie miško krašto RTK kaskart numiršta",
+   "Ar antena mato pro lapus?"
+  ],
+  "answer": "Medžiai ir pastatai užstoja ir atspindi signalus, o RTK reikia sekti palydovus be pertrūkių. Ji nukrenta į float ir vėl susiriša, kai dangus atsiveria. Ten būkite pasiruošę vairuoti ranka ir prieš pasitikėdami patikrinkite liniją."
+ },
+ "gps-solar-storm": {
+  "ask": [
+   "Ar Saulės audra gali trikdyti GPS?",
+   "Pašvaistė danguje, o RTK prastas",
+   "Gal šiandien kalta Saulė?",
+   "Viskas kaip visada, o tikslumas visame rajone baisus, ar gali būti Saulė?"
+  ],
+  "answer": "Taip. Stipri audra viršutinėje atmosferoje be pataisų gali padidinti paklaidą nuo maždaug metro iki dešimčių metrų ir nutraukti RTK. Pažiūrėkite kosminių orų prognozę, pavyzdžiui, NOAA. Jei dėl to, palaukite; nustatymų nekeiskite."
+ },
+ "gps-sbas": {
+  "ask": [
+   "Kas yra EGNOS ar WAAS?",
+   "Nemokamos pataisos iš palydovo",
+   "Ar užtenka EGNOS purškimui?",
+   "Ekrane matau DGPS, kokia čia pataisa ir kiek ji gera?"
+  ],
+  "answer": "Tai nemokamos palydovu siunčiamos pataisos: Europoje EGNOS, Šiaurės Amerikoje WAAS, kitur kitos. Tarp pravažiavimų tikėkitės maždaug 15–30 cm, o linijos laikui bėgant slenka. Tinka grubiam barstymui, eilėms ne."
+ },
+ "gps-ppp": {
+  "ask": [
+   "Kas yra PPP pataisos?",
+   "Pataisos be bazinės stoties",
+   "Kodėl PPP taip ilgai nusistovi?",
+   "Nėra nei bazės šalia, nei mobiliojo ryšio, ar galima kitaip gauti gerą tikslumą?"
+  ],
+  "answer": "PPP taiso palydovų orbitas ir laikrodžius, todėl netoliese bazės nereikia. Pasiekia nuo decimetrų iki kelių centimetrų, bet pirma turi nusistovėti: nuo kelių minučių iki pusvalandžio ar ilgiau, pagal paslaugą. Palaukite, prieš nustatydami linijas."
+ },
+ "rtk-float-to-fix": {
+  "ask": [
+   "Kiek laukti RTK fix?",
+   "Įjungus vis dar float",
+   "Šįryt amžinai niekaip nesusiriša",
+   "Stoviu kieme su float, laikas eina, ar laukti, ar kažkas negerai?"
+  ],
+  "answer": "Atvirame danguje su geromis pataisomis fix paprastai atsiranda per kelias sekundes ar minutes. Jei lieka float, patraukite nuo medžių bei pastatų ir patikrinkite, ar ateina pataisos. Tolima bazė ar atspindžiai tai sulėtina."
+ },
+ "rtk-base-distance": {
+  "ask": [
+   "Kaip toli gali būti RTK bazė?",
+   "Bazė už 40 km, ar gerai?",
+   "Ar svarbu atstumas iki stoties?",
+   "Pasirinkau nemokamą stotį labai toli, o fix nepastovus, ar kaltas atstumas?"
+  ],
+  "answer": "Laikykite kuo arčiau; vienai bazei patogu maždaug 10–20 km. Paklaida auga su atstumu, o fix atsiranda lėčiau ir būna nepastovesnis. Rinkitės artimiausią bazę arba tinklinę RTK paslaugą."
+ },
+ "rtk-correction-age": {
+  "ask": [
+   "Kas yra pataisų amžius?",
+   "Amžius vis auga",
+   "Seni pataisų duomenys",
+   "Skaičiukas, rodantis pataisos senumą, pakilo iki trisdešimties ir dingo fix, kodėl?"
+  ],
+  "answer": "Tai laikas nuo paskutinės imtuvą pasiekusios tinkamos pataisos. Paprastai laikosi ties keliomis sekundėmis. Jei vis auga, nutrūko interneto ar radijo ryšys; po ribos, dažnai 60 sekundžių, imtuvas jos nebenaudoja."
+ },
+ "rtk-vrs": {
+  "ask": [
+   "Kas yra VRS ar tinklinis RTK?",
+   "Virtuali bazinė stotis",
+   "Kodėl paslaugai reikia mano padėties?",
+   "Tiekėjas duoda vieną bazę visai šaliai, o ne stotį šalia, kaip tai veikia?"
+  ],
+  "answer": "Paslauga naudoja kelias stotis ir sukuria pataisas būtent jūsų vietai, lyg bazė stovėtų šalia. Todėl imtuvas turi siųsti savo padėtį casteriui. Jei siuntimas išjungtas, tokia bazė gali neduoti nieko."
+ },
+ "rtk-radio": {
+  "ask": [
+   "Ar vietoj interneto galima radijas?",
+   "Mano laukuose nėra mobiliojo ryšio",
+   "RTK per radiją",
+   "Ryšio beveik nėra, ar galima pataisas siųsti tiesiai iš savo bazės?"
+  ],
+  "answer": "Taip, sava bazė gali siųsti pataisas radijo ryšiu. Reikia gero kelio: kalvos, medžiai ir pastatai mažina nuotolį, todėl radijo anteną kelkite kuo aukščiau. Kokie dažniai ir galia leidžiami, nustato vietos taisyklės."
+ },
+ "rtk-base-place": {
+  "ask": [
+   "Kur statyti bazinę stotį?",
+   "Geriausia vieta bazės antenai",
+   "Bazė duoda prastą fix, kur perkelti?",
+   "Noriu savo bazę ūkyje ant stogo ar bokšto, į ką žiūrėti?"
+  ],
+  "answer": "Jos anteną statykite aukštai, su atviru dangumi aplink, toliau nuo skardinių stogų, sienų ir medžių, kurie atspindi. Toliau nuo stiprių siųstuvų ir elektros linijų. Pritvirtinkite tvirtai: jei antena nors kiek pajuda, pajuda ir jūsų linijos."
+ },
+ "rtk-base-position": {
+  "ask": [
+   "Kaip sužinoti savo bazės padėtį?",
+   "Koordinatės savai bazei",
+   "Ką įrašyti į bazę kaip vietą?",
+   "Pastačiau bazę, ji prašo platumos, ilgumos ir aukščio, kur gauti tikslius?"
+  ],
+  "answer": "Geriausia – geodeziškai išmatuotas taškas arba koordinatės, išmatuotos su pataisomis iš kitos žinomos stoties. Tada įrašykite jas į bazę kaip pastovią padėtį. Bet kokia klaida ten tiek pat pastumia visas jūsų padėtis."
+ },
+ "rtk-survey-in": {
+  "ask": [
+   "Kas yra bazės savimatavimas?",
+   "Bazė pati save matuoja",
+   "Bazė vis dar vidurkina ir nepradeda siųsti",
+   "Kiek trunka survey-in?"
+  ],
+  "answer": "Bazė prieš pradėdama siųsti vidurkina savo padėtį. Tai greita, bet tikslu tik iki metro ar blogiau, o kitą kartą gali išeiti kitaip. Šiandienai tinka; išliekančioms linijoms išsaugokite vieną pastovią padėtį ir visada ją naudokite."
+ },
+ "rtk-base-moved": {
+  "ask": [
+   "Perkėlus bazę pasislinko linijos",
+   "Nuo bazės perstatymo visi pravažiavimai nukrypę",
+   "Nauja bazė, senos linijos",
+   "Po žiemos paleidom bazę ir visi išsaugoti laukai pasislinkę per pusmetrį, kodėl?"
+  ],
+  "answer": "Jūsų padėtys matuojamos nuo bazės koordinačių. Jei bazė perkelta, iš naujo save išsimatavo ar pakeitėte stotį, viskas pasislenka. Grąžinkite seną padėtį, jei ją išsaugojote, arba patikrinkite ant žinomo ženklo ir pastumkite linijas."
+ },
+ "gps-f9p-um982": {
+  "ask": [
+   "Kuo skiriasi F9P ir UM982?",
+   "Kuri imtuvo mikroschema geresnė?",
+   "Unicore ar u-blox?",
+   "Ruošiuosi pirkti imtuvą ir žmonės kalba apie F9P ir UM982, kas juos skiria?"
+  ],
+  "answer": "Abu duoda centimetrinį RTK. u-blox F9P – viena antena viename modulyje, todėl krypčiai reikia dviejų modulių. Unicore UM982 ima dvi antenas viename modulyje ir pats duoda kryptį. Patikrinkite, ar jūsų dėžutė ir programa palaiko tai, ką perkate."
+ },
+ "gps-update-rate": {
+  "ask": [
+   "Kokio GPS dažnio reikia?",
+   "Padėtis atsinaujina tik kartą per sekundę",
+   "10 Hz",
+   "Traktorius ekrane juda šuoliais ir autopilotas reaguoja vėlai, kaip dažnai turi ateiti padėtis?"
+  ],
+  "answer": "Kad pats vairuotų, imtuvas turėtų duoti apie 10 padėčių per sekundę. Esant 1 per sekundę vairavimas reaguoja vėlai, o žemėlapis šokinėja. Patikrinkite imtuvo nustatymus ir įkelkite į jį tinkamą konfigūraciją."
+ },
+ "gps-shaking-still": {
+  "ask": [
+   "Stovint padėtis šokinėja",
+   "Pastačius traktorių jis ekrane klaidžioja",
+   "Stoviu, o taškas šoka",
+   "Sustojau lauke, o padėtis pati juda aplink, ką patikrinti?"
+  ],
+  "answer": "Pažiūrėkite, ar turite RTK fix; be jo šiek tiek klaidžioti normalu. Tada patikrinkite, ar antena mato atvirą dangų, ar šalia nėra atspindinčio metalo, ar ateina pataisos ir ar imtuve nustatyta iki 10 padėčių per sekundę."
+ },
+ "el-multimeter-volts": {
+  "ask": [
+   "Kaip išmatuoti įtampą?",
+   "Kaip patikrinti, ar yra srovė kištuke?",
+   "Matuoti voltus multimetru",
+   "Nusipirkau pigų testerį, kur jungti laidus ir kaip pasukti ratuką?"
+  ],
+  "answer": "Nustatykite testerį į nuolatinės įtampos voltus, juodą laidą į COM, raudoną į V lizdą. Juodą dėkite ant švarios masės ar akumuliatoriaus minuso, raudoną – ant tikrinamo taško. Niekada nematuokite voltų raudonu laidu A lizde: bus trumpasis jungimas."
+ },
+ "el-continuity": {
+  "ask": [
+   "Kaip patikrinti, ar laidas nenutrūkęs?",
+   "Testo pypsėjimas su multimetru",
+   "Įtariu, kad pynėje laidas trūkęs po izoliacija, kaip įrodyti?",
+   "Patikrinti kabelį omais"
+  ],
+  "answer": "Pirma išjunkite maitinimą. Testerį nustatykite į pratekėjimo tikrinimą, atjunkite abu galus ir po vieną zondą dėkite prie abiejų to paties laido galų. Pypsi – laidas sveikas, nepypsi – nutrūkęs. Klausydami pajudinkite kabelį."
+ },
+ "el-battery-voltage": {
+  "ask": [
+   "Kokia turi būti akumuliatoriaus įtampa?",
+   "Ar akumuliatorius nusėdęs?",
+   "Akumuliatorius rodo mažai, ką dabar?",
+   "Elektronika keistai elgiasi, kaip sužinoti, ar akumuliatorius įkrautas ir generatorius dirba?"
+  ],
+  "answer": "Ramybėje apie 12,6 V – pilnas, 12,2 V – apie pusę, 12,0 V ar mažiau – beveik tuščias. Varikliui dirbant tikėkitės maždaug 13,5–14,7 V; gerokai kitaip – patikrinkite įkrovimo sistemą. 24 V technikoje skaičiai dvigubi."
+ },
+ "el-voltage-drop": {
+  "ask": [
+   "Užvedant variklį ekranas persikrauna",
+   "Sukant starterį viskas užgęsta",
+   "Dėžutė persikrauna kaskart sukant raktą",
+   "Pasuku raktelį, planšetė ir vairavimo dėžutė aptemsta ir sugrįžta, ar kas sugedo?"
+  ],
+  "answer": "Starteris numuša įtampą ir elektronika persikrauna. Patikrinkite akumuliatoriaus įkrovą, nuvalykite ir priveržkite akumuliatoriaus bei masės gnybtus ir maitinimą imkite tiesiai iš akumuliatoriaus. Pirma užveskite variklį, tada įjunkite navigaciją."
+ },
+ "el-drop-test": {
+  "ask": [
+   "Kaip rasti blogą masę?",
+   "Patikrinti įžeminimo jungtį",
+   "Blyksi šviesos, keistos jutiklių reikšmės ir gedimai tai atsiranda, tai dingsta, kaip patikrinti masės laidą?",
+   "Įtampos kritimo testas"
+  ],
+  "answer": "Matuokite voltus tarp akumuliatoriaus minuso ir įrenginio masės, kai jis įjungtas ir ima srovę. Daugiau nei maždaug 0,1–0,2 V rodo blogą masę: išardykite, nuvalykite iki gryno metalo, priveržkite ir matuokite dar kartą."
+ },
+ "el-fuse": {
+  "ask": [
+   "Vis perdega saugiklis",
+   "Ar galima dėti stipresnį saugiklį?",
+   "Ir vėl išmušė saugiklį",
+   "Naujas saugiklis dingsta vos įjungus padargo dėžutę, dėti stipresnį, kad laikytų?"
+  ],
+  "answer": "Niekada nedėkite stipresnio saugiklio ir nejunkite jo aplink: gali užsidegti laidas. Keiskite tokio pat dydžio, o jei vėl perdega, ieškokite trumpojo jungimo ar perkrovos. Žiūrėkite, ar nenutrinta izoliacija, ar nėra vandens kištukuose ir ką prijungėte paskutinį."
+ },
+ "el-relay": {
+  "ask": [
+   "Kaip patikrinti relę?",
+   "Relė spragsi, bet nieko nevyksta",
+   "Ar šitas juodas kubelis sugedęs?",
+   "Neveikia sekcijos relė, turiu testerį, ką matuoti ant kontaktų?"
+  ],
+  "answer": "Kontaktai 85 ir 86 – ritė, dažnai apie 50–120 omų. 30 ir 87 ramybėje turi būti atviri, o padavus į ritę 12 V – susijungti. Vien spragtelėjimas kontaktų neįrodo. Greitas testas – įstatyti to paties tipo relę."
+ },
+ "el-corroded-plug": {
+  "ask": [
+   "Kištukas pažaliavęs ir surūdijęs",
+   "Į jungtį pateko vandens",
+   "Kontaktai pilni žalių apnašų",
+   "Po lietaus vis grįžta gedimas, o vienas kištukas po kabina viduje pažaliavo, ką daryti?"
+  ],
+  "answer": "Išjunkite maitinimą, atidarykite kištuką ir leiskite išdžiūti. Kontaktus nuvalykite kontaktų valikliu ir šepetėliu; labai suėstus pakeiskite. Gerai užsandarinkite; truputis dielektrinio tepalo padeda, bet per daug gali trukdyti kontaktui."
+ },
+ "el-crimp": {
+  "ask": [
+   "Kaip patikimai sujungti laidus?",
+   "Presuoti ar susukti ir apvynioti juosta?",
+   "Suremontuotas laidas po savaitės vėl sugenda",
+   "Reikia ant pynės uždėti naujus antgalius, kad atlaikytų drebėjimą ir orą, kaip?"
+  ],
+  "answer": "Naudokite laido storiui tinkamą antgalį ir tikrą presavimo įrankį, o ne reples, tada švelniai patraukite ir patikrinkite. Užsandarinkite klijais dengta termovamzdele ar sandaria jungtimi. Pritvirtinkite kabelį, kad nesiūbuotų ir nesitrintų."
+ },
+ "el-battery-safety": {
+  "ask": [
+   "Kurį akumuliatoriaus laidą nuimti pirmą?",
+   "Saugiai atjungti akumuliatorių",
+   "Pirma minusą?",
+   "Reikia išimti akumuliatorių dirbant su laidais, kokia tvarka, kad nekibirkščiuotų?"
+  ],
+  "answer": "Pirma nuimkite masės laidą, paprastai minusą, ir uždėkite paskutinį. Taip raktui palietus metalą nebus kibirkšties. Saugokite akis ir laikykite toliau nuo liepsnos: akumuliatoriai išskiria sprogias dujas."
+ },
+ "el-weld": {
+  "ask": [
+   "Suvirinimas traktoriuje su elektronika",
+   "Ar galima virinti su įmontuota navigacija?",
+   "Ką atjungti prieš virinant grąžulą?",
+   "Reikia suvirinti įtrūkusį laikiklį, o vairavimo dėžutė ir planšetė kabinoje, ar jiems nepakenks?"
+  ],
+  "answer": "Prieš virinant atjunkite akumuliatoriaus laidus ir ištraukite valdymo dėžučių kištukus, kitaip suvirinimo srovė gali sunaikinti elektroniką. Masės gnybtą dėkite arti siūlės. Pasižiūrėkite ir traktoriaus bei dėžučių instrukcijas."
+ },
+ "el-water": {
+  "ask": [
+   "Sušlapo elektronika",
+   "Dėžutė pilna vandens",
+   "Aukšto slėgio plovykla pateko į kabinos dėžutę",
+   "Naktį stogas praleido, valdymo dėžutė mirksta vandenyje, ar įjungti ir pažiūrėti?"
+  ],
+  "answer": "Neįjunkite. Išjunkite maitinimą, ištraukite kištukus, išpilkite vandenį ir leiskite visiškai išdžiūti, tada patikrinkite, ar kištukuose nėra purvo ir rūdžių. Nenukreipkite aukšto slėgio plovyklos į dėžutes ir jungtis: sandarikliai sensta ir praleidžia."
+ },
+ "el-interference": {
+  "ask": [
+   "Vairas trūkčioja, kai naudoju raciją",
+   "Kažkas elektrinio trikdo vairavimą",
+   "Triukšmingi signalai",
+   "Įjungus švyturėlį, ventiliatorių ar radiją vairas spiria ar šokinėja reikšmės, ar tai trikdžiai?"
+  ],
+  "answer": "Įtariamus daiktus išjunkinėkite po vieną, kol rasite. Jutiklių, antenos ir duomenų laidus laikykite toliau nuo maitinimo laidų, variklių ir radijo antenų; nuo VHF radijo antenos siekite bent 1 m. Patikrinkite ir mases."
+ },
+ "el-fault-order": {
+  "ask": [
+   "Nuo ko pradėti ieškoti gedimo?",
+   "Nieko neveikia, ką pirma?",
+   "Vakar sistema veikė, šiandien pusgyvė, nežinau nuo ko pradėti",
+   "Gedimų paieškos eiliškumas"
+  ],
+  "answer": "Paklauskite, kas paskutinį kartą pasikeitė. Tada tikrinkite tokia tvarka: maitinimas ir saugiklis, masė, matomi kištukai ir laidai, ir tik tada dėžutė ar nustatymai. Keiskite po vieną dalyką ir vėl bandykite."
+ },
+ "el-battery-drain": {
+  "ask": [
+   "Stovint išsikrauna akumuliatorius",
+   "Per naktį kažkas išsiurbia akumuliatorių",
+   "Po savaitgalio neužsiveda",
+   "Nuo navigacijos įmontavimo po kelių dienų traktorius neužsiveda, kaip rasti, kas ėda srovę?"
+  ],
+  "answer": "Kažkas lieka įjungta. Patikrinkite, ar navigacijos dėžutė maitinama per jungiklį. Kad rastumėte, pamatuokite srovę prie akumuliatoriaus, kai viskas išjungta, tada traukite po vieną saugiklį, kol srovė nukris."
+ },
+ "el-can-60-ohm": {
+  "ask": [
+   "Kaip patikrinti CAN magistralės varžą?",
+   "60 omų CAN terminatoriaus testas",
+   "ISOBUS ar vairavimo magistralė negyva, ką matuoti?",
+   "Liepė matuoti tarp CAN high ir CAN low viską išjungus, koks skaičius turi būti?"
+  ],
+  "answer": "Išjungę maitinimą matuokite tarp CAN high ir CAN low. Apie 60 omų gerai: du 120 omų galiniai rezistoriai. Apie 120 – vieno trūksta ar sugedęs, apie 40 – vienas per daug, apie nulį – trumpasis jungimas, nieko – nutrūkusi linija."
+ },
+ "el-ethernet-cable": {
+  "ask": [
+   "Tinklo kabelis nerodo ryšio",
+   "Ethernet lemputė nedega",
+   "Planšetė ir dėžutė viena kitos nemato",
+   "Įkišau tinklo laidą tarp planšetės ir vairavimo dėžutės, o prie lizdo nedega lemputė, ką daryti?"
+  ],
+  "answer": "Nedeganti ryšio lemputė reiškia, kad nėra fizinio sujungimo: patikrinkite, ar abu galai gauna maitinimą, įkiškite kištukus, kol spragtelės, ir pabandykite kitą laidą. Tinklo laidas gali būti iki 100 m, bet kabinoje dažniausiai kalti drebėjimas ir sulenkti kontaktai."
+ },
+ "el-wifi-range": {
+  "ask": [
+   "WiFi nesiekia lauko",
+   "Kabinoje silpnas WiFi",
+   "2,4 ar 5 GHz?",
+   "Kai tik nuvažiuoju ar užveriu metalines duris, planšetė pameta tinklą, kodėl?"
+  ],
+  "answer": "WiFi mėgsta tiesioginį matomumą; metalas, sienos ir atstumas greitai jį nutraukia. 2,4 GHz paprastai siekia toliau nei 5 GHz. Lauke naudokite telefono prieigos tašką ar modemą kabinoje, o ne ūkio maršrutizatorių."
+ },
+ "el-usb-12v": {
+  "ask": [
+   "Nejunkite USB ir 12 V kartu",
+   "Programuoti plokštę per USB",
+   "Ar galima jungti nešiojamą, kai dėžutė maitinama?",
+   "Noriu nešiojamuoju atnaujinti vairavimo plokštės programą tiesiai traktoriuje, ar pavojinga?"
+  ],
+  "answer": "Įprastoje AgOpenGPS All-in-One plokštėje nejunkite USB prie Teensy, kol plokštė turi 12 V: galima sugadinti. Pirma išjunkite 12 V, nebent plokštė tam perdaryta arba naudojate USB izoliatorių."
+ },
+ "iso-what": {
+  "ask": [
+   "Kas yra ISOBUS?",
+   "Paaiškinkite ISOBUS paprastai",
+   "Ką reiškia ISOBUS lipdukas?",
+   "Naujas purkštuvas su ISOBUS, ką tai duoda, palyginti su senu, turinčiu savo dėžutę?"
+  ],
+  "answer": "Bendra traktorių, padargų ir ekranų kalba, aprašyta standarte ISO 11783, kad vienas ekranas galėtų valdyti skirtingų gamintojų padargus. Ne kiekvienas įrenginys turi visas funkcijas: veiks tik tai, ką palaiko visos dalys."
+ },
+ "iso-ut": {
+  "ask": [
+   "Kas yra universalusis terminalas?",
+   "UT ar VT ekrane",
+   "Kodėl mano ekrane iššoka padargo meniu?",
+   "Pardavėjas kalba apie virtualų terminalą, ar tai ekranas ir ką jis daro su padargu?"
+  ],
+  "answer": "UT, dar vadinamas virtualiu terminalu, yra ekranas, kuris rodo paties padargo puslapius ir priima jūsų lietimus. Padargas puslapius siunčia į jį, todėl vienas ekranas gali valdyti daug padargų."
+ },
+ "iso-task-controller": {
+  "ask": [
+   "Kas yra TC-BAS, TC-GEO ir TC-SC?",
+   "Užduočių valdiklio lygiai",
+   "Ko reikia automatinėms sekcijoms per ISOBUS?",
+   "Brošiūroje trys užduočių valdiklio rūšys, kurios reikia sekcijoms ar kintamai normai?"
+  ],
+  "answer": "TC-BAS įrašo atlikto darbo suvestinę. TC-GEO dirba su padėtimis, pavyzdžiui, tręšimo žemėlapiais. TC-SC sekcijas perjungia automatiškai pagal padėtį ir persidengimą. Reikiamą turi turėti ir terminalas, ir padargas."
+ },
+ "iso-aux": {
+  "ask": [
+   "Valdyti padargą kraunama svirtele",
+   "Kas yra AUX-N?",
+   "Svirties mygtukai padargui nieko nedaro",
+   "Noriu traktoriaus svirtimi ar mygtukų dėžute lankstyti purkštuvą ir jungti sekcijas, ką jis turi palaikyti?"
+  ],
+  "answer": "Pagalbinis valdymas leidžia svirtimi ar mygtukų dėžute valdyti padargo funkcijas; jas priskiriate terminale. Yra senasis AUX-O ir naujasis AUX-N, ir jie vienas su kitu neveikia. Abi pusės turi sutapti."
+ },
+ "iso-tim": {
+  "ask": [
+   "Kas yra TIM?",
+   "Padargas valdo traktorių",
+   "Kad presas pats sustabdytų traktorių",
+   "Girdėjau, padargas gali pats keisti traktoriaus greitį ar valdyti hidrauliką, kaip tai daroma?"
+  ],
+  "answer": "TIM, angliškai Tractor Implement Management, leidžia padargui valdyti traktoriaus funkcijas, pavyzdžiui, greitį ar hidraulikos vožtuvus. Abu turi būti tam sertifikuoti ir prieš veikdami vienas kitą patikrina. Būkite pasiruošę perimti valdymą."
+ },
+ "iso-stop-button": {
+  "ask": [
+   "Kas yra ISOBUS sustabdymo mygtukas?",
+   "Didelis raudonas mygtukas padargui",
+   "Ką daro ISB mygtukas?",
+   "Kabinoje yra ISB mygtukas, ką jis išjungia, jei padargo puslapis ne ekrane?"
+  ],
+  "answer": "ISB, ISOBUS greitasis mygtukas, išjungia padargo funkcijas net kai jo puslapis neparodytas. Ką jis stabdo, kiekvienam padargui skiriasi, tad perskaitykite instrukciją ir išbandykite. Tai ne pilnas avarinis stabdymas."
+ },
+ "iso-aef-database": {
+  "ask": [
+   "Ar mano padargas veiks su traktoriumi?",
+   "AEF duomenų bazės patikra",
+   "ISOBUS suderinamumas",
+   "Prieš pirkdamas naudotą sėjamąją noriu žinoti, kurios funkcijos veiks su mano terminalu, kur patikrinti?"
+  ],
+  "answer": "Pažiūrėkite AEF ISOBUS duomenų bazėje internete ar programėlėje: pasirinkite traktorių, terminalą ir padargą, ir ji parodys, kurios funkcijos veikia kartu. Sąraše esantys gaminiai sertifikuoti; nesantis gali veikti, bet neįrodyta."
+ },
+ "iso-connectors": {
+  "ask": [
+   "Kokie yra ISOBUS kištukai?",
+   "Apvalus 9 kontaktų kištukas",
+   "Kuo skiriasi lizdas gale ir kabinoje?",
+   "Gale didelis apvalus lizdas, o kabinoje mažesnis, kas kur jungiasi?"
+  ],
+  "answer": "Padargas jungiamas į 9 kontaktų atsiskiriantį lizdą gale; jis atsilaisvina, jei atsikabina prikabinimas. Kabinos lizdas skirtas terminalui ar papildomai dėžutei. Nenaudodami uždėkite dangtelį, saugokite nuo purvo ir vandens."
+ },
+ "iso-no-show": {
+  "ask": [
+   "Ekrane neatsiranda mano padargas",
+   "Įkišau, o ekranas tuščias",
+   "ISOBUS padargas nerodomas",
+   "Purkštuvas prijungtas, bet terminale puslapis jau seniai neatsiranda, ką tikrinti?"
+  ],
+  "answer": "Pirma palaukite: padargo pirmas įkėlimas gali trukti kelias minutes. Tada patikrinkite, ar kištukas iki galo užfiksuotas, kontaktai švarūs, ar įjungtas degimas ir padargo maitinimas, saugiklius. Perkraukite su įjungtu kištuku ir patikrinkite, ar UT funkcija įjungta."
+ },
+ "iso-two-terminals": {
+  "ask": [
+   "Turiu du ISOBUS ekranus",
+   "Padargas atsidaro ne tame ekrane",
+   "Perkelti padargą į kitą monitorių",
+   "Yra traktoriaus ekranas ir mano paties, o padargo puslapiai vis atsidaro ne tame, kurio noriu"
+  ],
+  "answer": "Kiekvienas terminalas magistralėje turi numerį. Daug padargų turi nustatymą, pavyzdžiui, „VT number“ ar „preferred VT“, kuris parenka terminalą. Nustatykite jį padargo meniu arba nereikalingame ekrane išjunkite terminalo funkciją."
+ },
+ "iso-isoxml": {
+  "ask": [
+   "Kas yra ISO-XML ir TASKDATA?",
+   "Įkelti užduotį iš atmintinės",
+   "Terminalas neranda užduoties failo",
+   "Ūkio programa eksportavo į USB, o terminale užduočių nėra, kas turi būti atmintinėje?"
+  ],
+  "answer": "ISO-XML – tai ISOBUS laukų ir užduočių formatas su pagrindiniu failu TASKDATA.XML, paprastai aplanke TASKDATA. Tą aplanką dėkite atmintinės viršuje. Jei atmetama, patikrinkite, kokią formato versiją priima terminalas."
+ },
+ "iso-prescription": {
+  "ask": [
+   "Kaip naudoti tręšimo žemėlapį?",
+   "Kintama norma pagal žemėlapį",
+   "Barstytuvas turi keisti normą pagal zonas",
+   "Gavau trąšų zonų žemėlapį ir noriu, kad padargas jo laikytųsi, ko reikia?"
+  ],
+  "answer": "Reikia padargo, priimančio normos signalą, terminalo su TC-GEO ar sava žemėlapių funkcija ir žemėlapio formatu, kurį jis skaito, ISO-XML ar shapefile. Patikrinkite vienetus ir numatytąją normą ir pirmą kartą stebėkite."
+ },
+ "iso-non-isobus": {
+  "ask": [
+   "Mano padargas be ISOBUS",
+   "Senas purkštuvas, ar galiu naudoti?",
+   "Sekcijų valdymas senam padargui",
+   "Purkštuvas senas su sava jungiklių dėžute, ar navigacija ką gali, ar reikia pirkti naują?"
+  ],
+  "answer": "Navigacija ir padengimo žemėlapis veikia su bet kokiu padargu. Automatinėms sekcijoms reikia elektrinių vožtuvų ir komandas priimančio valdiklio: pritaikyto ISOBUS kompiuterio ar sekcijų dėžutės. Paklauskite, kas tinka jūsų technikai."
+ },
+ "tyre-pressure": {
+  "ask": [
+   "Kokio slėgio turi būti traktoriaus padangos?",
+   "Padangos atrodo minkštos, ar gerai?",
+   "Kiek barų galinėse?",
+   "Kabinu sunkų padargą ir nežinau, kiek pripūsti"
+  ],
+  "answer": "Vieno skaičiaus nėra. Sužinokite, koks svoris tenka kiekvienai padangai, ir imkite slėgį iš gamintojo lentelės pagal apkrovą ir greitį. Lauke naudokite mažiausią lentelėje leistiną – geresnis sukibimas ir mažiau suslegiama dirva. Tikrinkite šaltas padangas."
+ },
+ "tyre-pressure-road": {
+  "ask": [
+   "Ar kelyje ir lauke slėgis turi skirtis?",
+   "Ar pripūsti prieš išvažiuojant į kelią?",
+   "Ant asfalto greitai dyla padangos",
+   "Pusę dienos kelyje, pusę ariu, vienas slėgis ar du?"
+  ],
+  "answer": "Taip, jei taip rodo padangų lentelė. Laukui reikia mažo slėgio, kad taupytumėte dirvą ir geriau kibtų; greitam važiavimui keliu – didesnio, nuo karščio ir dilimo. Per mažas apkrovai ar greičiui gadina padangą. Keiskite keisdami darbą arba laikykitės gamintojo skaičiaus sunkesniam atvejui."
+ },
+ "ballast": {
+  "ask": [
+   "Kiek svorių dėti priekyje ir gale?",
+   "Keliant padargą priekis lengvėja",
+   "Ar reikia svorių ratuose?",
+   "Su sėjamąja gale vairo visai nejaučiu, ką daryti dėl svorio?"
+  ],
+  "answer": "Tik tiek, kiek reikia darbui. Orientacinė taisyklė: traktoriaus su varomais priekiniais ratais priekyje būna 35–40 procentų svorio, be jų – 25–35. Kabinamam padargui priekyje reikia daugiau, kitaip nevairuosite. Per daug svorio degina kurą ir slegia dirvą. Skaičiai jūsų instrukcijoje."
+ },
+ "wheel-slip-measure": {
+  "ask": [
+   "Kaip išmatuoti ratų buksavimą?",
+   "Ar ratai per daug buksuoja?",
+   "Kaip sužinoti, ar buksuoju?",
+   "Sename traktoriuje nėra buksavimo matuoklio, ar galima apskaičiuoti lauke?"
+  ],
+  "answer": "Pažymėkite galinę padangą ir du taškus lauke. Suskaičiuokite apsisukimus tarp jų su dirbančiu padargu, tada su pakeltu. Atimkite antrą iš pirmo, padalykite iš pirmo ir padauginkite iš 100. Jei su darbu 10 apsisukimų, o pakėlus 9, tai 10 procentų."
+ },
+ "wheel-slip-value": {
+  "ask": [
+   "Koks buksavimas yra normalus?",
+   "Traukiant sukasi ratai vietoje",
+   "Buksuoja 20 procentų, ką daryti?",
+   "Visada maniau, kad kultivuojant ratai neturi buksuoti visai, ar tiesa?"
+  ],
+  "answer": "Šiek tiek buksuoti reikia: lauke apie 8–12 procentų su varoma priekine ašimi, 10–15 su galiniais varančiais. Jei daugiau, pridėkite svorio, sumažinkite slėgį pagal padangų lentelę arba lengvinkite apkrovą. Mažiau nei 8 procentai paprastai reiškia per didelį svorį."
+ },
+ "power-hop": {
+  "ask": [
+   "Traukiant traktorius šokinėja",
+   "Šokuoja kaip arklys sausoje žemėje",
+   "Sustabdyti šokinėjimą su apkrova",
+   "Smarkiai traukiant sausą ražieną visas traktorius ima daužytis, tenka atleisti"
+  ],
+  "answer": "Tuoj pat atleiskite, šokinėjimas krauna transmisiją. Tada visose padangose nustatykite lentelės slėgį pagal ašių svorį. Jei su varoma priekine ašimi vis tiek šokinėja, didinkite priekinių slėgį iki padangos maksimumo, o galines laikykite minkštas. Patikrinkite ir svorio pasiskirstymą."
+ },
+ "four-wheel-drive": {
+  "ask": [
+   "Kada jungti priekinį varantį tiltą?",
+   "Ar galima visą dieną važiuoti su priekine pavara?",
+   "Ar keturi varantys kenkia kelyje?",
+   "Priekinės padangos labai greitai dyla"
+  ],
+  "answer": "Junkite, kai reikia traukos: šlapia ar puri žemė, sunkus darbas, šlaitai, krautuvo darbai minkštoje vietoje. Ant kietų kelių išjunkite – priekinės padangos greit dyla ir apkraunama transmisija. Junkite taip, kaip liepia instrukcija, ne kelio greičiu."
+ },
+ "diff-lock": {
+  "ask": [
+   "Kada jungti diferencialo blokavimą?",
+   "Vienas galinis ratas sukasi, kitas stovi",
+   "Užblokuoti galinį tiltą",
+   "Įklimpau, sukasi vienas ratas, ar galiu tiesiog užminti blokavimą?"
+  ],
+  "answer": "Junkite, kai vienas galinis ratas ima slysti, mažu greičiu. Nejunkite, kol vienas ratas greitai sukasi, o kitas stovi: pirma sustabdykite ratus. Prieš sukdami atjunkite ir niekada nenaudokite kelio greičiu, kitaip nepasuksite."
+ },
+ "hitch-draft-position": {
+  "ask": [
+   "Kas yra traukos ir padėties reguliavimas?",
+   "Kurią svirtį naudoti ariant?",
+   "Pakaba visą laiką kilnojasi",
+   "Uždėjau šienapjovę, o ji pati kyla ir leidžiasi, kas ne taip?"
+  ],
+  "answer": "Padėties reguliavimas laiko pakabą viename aukštyje: šienapjovėms, barstytuvams, purkštuvams ir pervežimui. Traukos reguliavimas truputį kilnoja, kad trauka būtų tolygi: plūgams ir kultivatoriams. Dirbdami padėtimi, traukos svirtį nuleiskite iki galo."
+ },
+ "top-link": {
+  "ask": [
+   "Kokio ilgio turi būti viršutinė trauklė?",
+   "Padargas stovi nelygiai",
+   "Kultivatoriaus priekis lenda giliau nei galas",
+   "Į kurią viršutinės trauklės skylę jungti?"
+  ],
+  "answer": "Ilginkite ar trumpinkite, kol rėmas darbiniame gylyje stovės lygiai; kiekvienam padargui ilgis kitoks. Svarbios ir skylės traktoriuje: viršutinėje traukos reguliavimas reaguoja labiau, apatinė naudojama be jo. Pažiūrėkite abiejų instrukcijas."
+ },
+ "implement-attach": {
+  "ask": [
+   "Kaip saugiai prikabinti kabinamą padargą?",
+   "Nesutampa pirštai su traukių akimis",
+   "Kaip prikabinti padargą ant tritaškės?",
+   "Vienas pats turiu užkelti apatines traukes ant barstytuvo pirštų"
+  ],
+  "answer": "Dirbkite ant tvirtos lygios žemės. Niekada nestovėkite tarp traktoriaus ir padargo, nebent įjungtas stovėjimo stabdis, o prieš dėdami pirštus išjunkite variklį. Prikabinę kelkite lėtai ir žiūrėkite, ar niekas nekliūva, neliečia kabinos ir neištraukia kardano."
+ },
+ "pto-speed": {
+  "ask": [
+   "540 ar 1000 apsisukimų, ko reikia?",
+   "Velenas netinka ant galo",
+   "Kiek šlicų turi 540?",
+   "Nupirkau naudotą barstytuvą ir nežinau, kokiu greičiu sukti"
+  ],
+  "answer": "Naudokite greitį, kuriam padargas pagamintas, nurodytą ant jo ar instrukcijoje. 540 galas paprastai turi 6 šlicus, 1000 – 20 ar 21. Niekada nejunkite jų adapteriu: 540 padargas su 1000 gali sulūžti ir mėtyti dalis."
+ },
+ "pto-shaft-length": {
+  "ask": [
+   "Kokio ilgio turi būti kardanas?",
+   "Keliant trinkteli kardanas",
+   "Ar reikia trumpinti veleną?",
+   "Iki galo pasukus ir pakėlus kardanas, atrodo, tuoj išsiskirs ar įsirems"
+  ],
+  "answer": "Jis niekada neturi įsiremti, o ištemptas turi likti gerai užėjęs per visą kėlimo ir sukimo eigą. Tai patikrinkite lėtai, išjungę variklį. Apsaugos turi dengti abiem ilgiais ir likti prikabintos grandinėle. Trumpinkite tik pagal veleno gamintojo nurodymus."
+ },
+ "coupler-will-not-connect": {
+  "ask": [
+   "Hidraulikos movos neįsikiša",
+   "Žarna nelenda į lizdą",
+   "Antgalis kietas kaip akmuo",
+   "Žarna gulėjo saulėje nuo vakar, o dabar niekaip neįkišu į traktorių"
+  ],
+  "answer": "Užsilikęs slėgis. Nuleiskite padargą, išjunkite variklį ir pajudinkite to vožtuvo svirtį pirmyn atgal. Nuvalykite abu galus ir sustumkite. Saulėje gulėjusi žarna irgi laiko slėgį. Niekada neatlaisvinkite jungties su slėgiu: alyva perveria odą."
+ },
+ "slow-lift": {
+  "ask": [
+   "Hidraulika lėta ar silpna",
+   "Pakaba vos kelia",
+   "Krautuvas neturi jėgos",
+   "Šįryt plūgas kyla labai lėtai ir kartais trūkčioja, kas negerai?"
+  ],
+  "answer": "Pirma patikrinkite alyvos lygį, tada hidraulikos filtrą ir siurbimo tinklelį. Trūkčiojimas reiškia, kad patenka oro: ieškokite nesandarumų siurbimo pusėje. Jei alyva ir filtrai geri, patikrinkite siurblio ir apsauginio vožtuvo slėgį."
+ },
+ "hydraulic-oil-warm": {
+  "ask": [
+   "Ar reikia pašildyti hidraulinę alyvą?",
+   "Šaltą rytą hidraulika trūkčioja",
+   "Žiemą kieta pavarų dėžė",
+   "Lauke gerokai žemiau nulio, kiek traktorius turi dirbti prieš darbą?"
+  ],
+  "answer": "Taip. Prieš sunkų darbą leiskite varikliui dirbti maždaug puse apsisukimų be apkrovos; daug traktorių ta pati alyva maitina dėžę ir pakėlimą, ir šalta gali juos sugadinti. Švelniu oru užtenka kelių minučių, speige virš 20. Laikai instrukcijoje."
+ },
+ "hydraulic-oil-hot": {
+  "ask": [
+   "Labai įkaista hidraulinė alyva",
+   "Hidraulikos temperatūros įspėjimas",
+   "Laikant svirtį cypia",
+   "Visą dieną sukasi ventiliatorius ir hidromotoras, alyvos neįmanoma paliesti"
+  ],
+  "answer": "Nelaikykite svirties, kai cilindras jau gale: alyva spraudžiasi pro apsauginį vožtuvą ir kaista. Išvalykite alyvos aušintuvą ir tinklelius, patikrinkite lygį ir ar padargo srauto nustatymas bei grįžimo jungtis atitinka jo instrukciją."
+ },
+ "hydraulic-leak": {
+  "ask": [
+   "Kaip saugiai rasti hidraulikos nuotėkį?",
+   "Po traktoriumi laša alyva",
+   "Iš vamzdelio purškia smulki dulksna",
+   "Cilindro vamzdis visas šlapias, ar galiu pabraukti ranka?"
+  ],
+  "answer": "Niekada neieškokite ranka: plona srovelė perveria odą. Išjunkite variklį, nuleiskite padargą, išleiskite slėgį ir tik tada žiūrėkite. Purslui rasti veskite kartono gabalą palei vamzdį. Pažeistas žarnas keiskite, nelopykite."
+ },
+ "save-fuel": {
+  "ask": [
+   "Kaip sunaudoti mažiau dyzelino?",
+   "Traktorius geria kurą",
+   "Ar reikia visų apsisukimų?",
+   "Akėju dideliu traktoriumi pilnu gazu, ar yra pigesnis būdas?"
+  ],
+  "answer": "Lengvame traukimo darbe perjunkite aukštesnę pavarą ir sumažinkite gazą iki 70–80 procentų vardinių apsisukimų: dažnai sutaupo apie 10 procentų. Ne ten, kur kardanui reikia greičio. Jei rūksta juodai ar padavus gazo neįsibėgėja, junkite žemesnę."
+ },
+ "engine-does-not-crank": {
+  "ask": [
+   "Pasukus raktą niekas nevyksta",
+   "Starteris tik spragsi",
+   "Variklis sukasi labai lėtai",
+   "Pasuku raktą, lemputės dega, o variklis nė nepajuda"
+  ],
+  "answer": "Pirma patikrinkite apsaugas: numinta sankaba ar stabdys, kardanas išjungtas, svirtys neutralioje, sėdite. Spragsėjimas ar lėtas sukimas – silpnas akumuliatorius ar blogas laidas: nuvalykite, priveržkite gnybtus ir įkraukite. Niekada nejunkite starterio gnybtų: traktorius gali jus pervažiuoti."
+ },
+ "cranks-no-start": {
+  "ask": [
+   "Variklis sukasi, bet neužsiveda",
+   "Suka ir suka, o neužkuria",
+   "Akumuliatorius geras, o neužveda",
+   "Vakar ėjo gerai, šiandien sukasi, bet niekaip neužsiveda, ką tikrinti?"
+  ],
+  "answer": "Patikrinkite, ar yra kuro ir atsuktas čiaupas, ir išleiskite vandenį iš separatoriaus. Kliūtis – užsikimšęs filtras ar oras sistemoje, ypač baigus kurą. Šaltyje palaukite, kol užges kaitinimo lemputė. Nesukite ilgai; leiskite starteriui atvėsti."
+ },
+ "bleed-fuel": {
+  "ask": [
+   "Baigėsi dyzelinas, kaip nuorinti?",
+   "Oras kuro sistemoje",
+   "Pakeitus kuro filtrą užgęsta",
+   "Galulaukėje ištuštėjo bakas, pripyliau, o vis tiek neina"
+  ],
+  "answer": "Pripildykite baką ir atsukite čiaupą. Daug traktorių turi rankinį siurbliuką ar patys nusiorina; kitu atveju atsukite nuorinimo varžtą prie filtro ir pumpuokite, kol nebebus burbulų. Niekada neatsukite purkštukų vamzdelių: ten slėgis perveria odą. Varžtas parodytas instrukcijoje."
+ },
+ "cold-start": {
+  "ask": [
+   "Kaip užvesti dyzelį per speigą?",
+   "Šaltyje neužsiveda",
+   "Ar galima purkšti paleidimo skysčio?",
+   "Lauke minus penkiolika, o senas traktorius tik kosėja, kaip padėti?"
+  ],
+  "answer": "Naudokite kaitinimo žvakes ar šildytuvą ir palaukite lemputės arba kelioms valandoms įjunkite variklio šildytuvą. Laikykite akumuliatorių įkrautą ir pilkite žieminį kurą bei alyvą. Niekada nepurkškite paleidimo skysčio į variklį su žvakėmis ar įsiurbimo šildytuvu: gali sprogti."
+ },
+ "diesel-gelling": {
+  "ask": [
+   "Šaltyje dyzelinas sutirštėjo",
+   "Kuro filtras užšalo parafinu",
+   "Šaltį užveda ir po minutės užgęsta",
+   "Po stipraus šalčio neteka kuras, ar galima filtrą pašildyti liepsna?"
+  ],
+  "answer": "Niekada nešildykite filtro ar bako liepsna ar degikliu. Traktorių įstumkite į šilumą ar palaukite atšilimo, tada įdėkite naują kuro filtrą. Žieminio dyzelino pripilkite prieš šalčius; priedas nuo stingimo padeda, bet jį pila, kol kuras dar nesustingo."
+ },
+ "water-in-diesel": {
+  "ask": [
+   "Dyzeline vandens",
+   "Dega vandens lemputė, stiklinėje vanduo",
+   "Drumstas kuras stikliniame indelyje",
+   "Po filtru indelyje matau lašus ir purvą, kaip išleisti?"
+  ],
+  "answer": "Išjungę variklį atsukite vandens separatoriaus išleidimą, kol bėgs švarus kuras, tada švelniai užsukite. Tikrinkite kasdien. Jei vanduo vis atsiranda, užterštas bakas ar jūsų atsargos. Šaltu drėgnu oru laikykite bakus pilnus, kad mažiau rasotų."
+ },
+ "overheating": {
+  "ask": [
+   "Perkaito variklis, ką daryti?",
+   "Temperatūros rodyklė raudonoje",
+   "Verda radiatorius, iš po kapoto garai",
+   "Karštą dieną šienaujant rodyklė pakyla iki galo ir užsidega įspėjimas"
+  ],
+  "answer": "Nutraukite darbą, saugiai pastatykite, kelias minutes leiskite dirbti tuščiai, tada išjunkite. Karšto radiatoriaus dangtelio neatidarykite: trykšta verdantis garas. Atvėsus patikrinkite aušinimo skystį, diržą, tinklelių ir radiatoriaus purvą. Jei nėra skysčio ar diržo, iškart sustokite."
+ },
+ "radiator-cleaning": {
+  "ask": [
+   "Kaip išvalyti radiatorių?",
+   "Tinkleliai pilni pelų",
+   "Dulkės užkimšo groteles",
+   "Kuliant šiaudus temperatūra kas valandą kyla, ką valyti ir kaip?"
+  ],
+  "answer": "Pirma išjunkite variklį. Ištraukite ir išvalykite tinklelius, tada apžiūrėkite už jų esančius aušintuvus ir radiatorių: hidraulikos ir kondicionieriaus aušintuvai irgi kemšasi. Valykite švelniu oru ar vandeniu, stipri srovė sulenkia briauneles. Dulkėse tikrinkite daug kartų per dieną."
+ },
+ "black-smoke": {
+  "ask": [
+   "Iš išmetimo eina juodi dūmai",
+   "Su apkrova rūksta juodai",
+   "Ar juodi dūmai blogai?",
+   "Traukiant sunkią lėkštinę verčiasi juodi debesys, daugiau nei anksčiau"
+  ],
+  "answer": "Juodi dūmai reiškia per daug kuro oro atžvilgiu. Junkite žemesnę pavarą ar mažinkite apkrovą, tada patikrinkite oro filtrą. Jei vis tiek rūksta, patikrinkite kuro kokybę ir purkštukus."
+ },
+ "white-smoke": {
+  "ask": [
+   "Balti dūmai iš išmetimo",
+   "Užvedus rūksta baltai",
+   "Baltas debesis neišsisklaido",
+   "Šaltais rytais balti dūmai, ar tai bėda ir kada nerimauti?"
+  ],
+  "answer": "Truputis užvedus šaltą ir išnykstantis sušilus paprastai nieko. Neišnykstantys balti dūmai gali būti nesudegęs kuras dėl blogo purkštuko ar prasto kuro arba aušinimo skystis variklyje. Jei skysčio lygis krenta, sustokite ir duokite patikrinti."
+ },
+ "blue-smoke": {
+  "ask": [
+   "Mėlyni dūmai iš išmetimo",
+   "Variklis ėda alyvą",
+   "Melsvi dūmai, vis pilu alyvos",
+   "Po alyvos keitimo rūksta mėlynai, gal per daug pripyliau?"
+  ],
+  "answer": "Mėlyni dūmai – dega alyva. Patikrinkite lygį: taip būna nuo per daug alyvos ar netinkamos klasės. Jei lygis geras, o rūksta toliau, gali būti susidėvėję stūmoklių žiedai ar vožtuvų sandarikliai, tad duokite apžiūrėti."
+ },
+ "oil-pressure-lamp": {
+  "ask": [
+   "Užsidegė alyvos slėgio lemputė",
+   "Dirbant užsidegė raudona alyvos ikona",
+   "Žemas alyvos slėgis, ar parvažiuoti namo?",
+   "Lauko vidury mirktelėjo ir liko degti raudona alyvos lemputė, ką daryti?"
+  ],
+  "answer": "Tuoj pat išjunkite variklį. Palaukite, lygioje vietoje patikrinkite alyvos lygį ir ieškokite nuotėkių. Jei mažai, pripilkite. Jei lygis geras, o lemputė dega, neveskite: vilkite ar kvieskite mechaniką, kitaip variklis gali suiri."
+ },
+ "warning-lamps": {
+  "ask": [
+   "Ką reiškia įspėjamosios lemputės?",
+   "Skydelyje užsidegė lemputė",
+   "Ar sustoti dėl šitos lemputės?",
+   "Užsidegė keistas oranžinis ženklas, o traktorius dirba gerai, ar tęsti?"
+  ],
+  "answer": "Raudona – sustokite ir raskite priežastį, dažniausiai alyvos slėgį, temperatūrą ar stabdžius. Geltona ar oranžinė – atsargiai ir greit patikrinkite. Po užvedimo likusią degti lemputę reikia tikrinti. Ženklą raskite instrukcijoje, markės skiriasi."
+ },
+ "charge-lamp": {
+  "ask": [
+   "Dega akumuliatoriaus lemputė",
+   "Generatorius nekrauna",
+   "Raudonas akumuliatoriaus ženklas",
+   "Dirbant švyti įkrovimo lemputė, ar saugu tęsti?"
+  ],
+  "answer": "Generatorius nekrauna. Greit sustokite ir patikrinkite diržą: nutrūkęs ar laisvas diržas gali ir perkaitinti variklį, tad žiūrėkite temperatūrą. Patikrinkite laidus. Jei diržas geras, sutaisykite įkrovimo sistemą, kol neišsikrovė akumuliatorius."
+ },
+ "power-loss": {
+  "ask": [
+   "Traktorius neteko galios",
+   "Netraukia kaip anksčiau",
+   "Su apkrova variklis springsta",
+   "Kelias dienas vangus ir ant kiekvieno kalniuko gęsta, nuo ko pradėti?"
+  ],
+  "answer": "Pradėkite nuo oro ir kuro: patikrinkite oro filtrą ir jo indikatorių, tada purvą ar mažai kuro ir kuro filtrą. Jei variklis tiesiog perkrautas, junkite žemesnę pavarą ar lengvinkite apkrovą."
+ },
+ "air-filter": {
+  "ask": [
+   "Kaip dažnai valyti oro filtrą?",
+   "Oro filtro indikatorius raudonas",
+   "Išpūsti filtrą",
+   "Ar kas vakarą padaužyti filtrą į ratą, kad iškristų dulkės?"
+  ],
+  "answer": "Tvarkykite, kai rodo indikatorius ar instrukcija, o ne iš įpročio: kiekvienas valymas gali pažeisti. Niekada jo netrankykite. Jei pučiate, mažu slėgiu, daugiausiai apie 2 barus, iš vidaus, tada žiūrėkite prieš šviesą, ar nėra skylių. Pažeistą ar kelis kartus valytą keiskite."
+ },
+ "adblue": {
+  "ask": [
+   "Ką reikia žinoti apie AdBlue?",
+   "Užšalo AdBlue",
+   "Kaip laikyti AdBlue švarų",
+   "Ar kanistras AdBlue gali visą vasarą stovėti saulėje prie daržinės?"
+  ],
+  "answer": "Laikykite uždarytą, švarų ir ne saulėje, geriausia žemiau 25 laipsnių. Piltuvą ir indą naudokite tik jam, purvas gadina išmetimo sistemą. Užšąla ties maždaug minus 11, atšilęs vėl tinka. Išsiliejusį nuplaukite vandeniu."
+ },
+ "adblue-in-diesel": {
+  "ask": [
+   "Įpyliau AdBlue į dyzelino baką",
+   "Bake netinkamas skystis",
+   "Dyzelinas AdBlue bakelyje",
+   "Per klaidą į kurą pliūpsnis mėlyno skysčio, ar galima tiesiog išvažinėti?"
+  ],
+  "answer": "Neveskite variklio, o jei dirba, tuoj pat išjunkite. AdBlue daugiausiai vanduo ir gadina siurblį bei purkštukus. Baką reikia išleisti ir sistemą patikrinti. Tas pats, jei dyzelino pateko į AdBlue bakelį."
+ },
+ "dpf-regeneration": {
+  "ask": [
+   "Kas yra regeneracija ir ar galima ją stabdyti?",
+   "Mirksi išmetimo filtro lemputė",
+   "DPF regeneracija stovint",
+   "Prašo išvalyti kietųjų dalelių filtrą, o aš sausoje ražienoje, ką daryti?"
+  ],
+  "answer": "Išmetimo filtras degina suodžius ir labai įkaista. Leiskite baigti, kai saugu, ir neatidėliokite. Jei prašo valyti stovint, pirma išvažiuokite į atvirą vietą, toliau nuo šiaudų, sausų pasėlių ir pastatų, ir paleiskite taip, kaip nurodo instrukcija."
+ },
+ "greasing": {
+  "ask": [
+   "Kaip dažnai tepti?",
+   "Kuriuos tepimo antgalius tepti?",
+   "Cypia pirštai",
+   "Tepu traktorių tik kai prisimenu, kaip atrodytų protinga tvarka?"
+  ],
+  "answer": "Laikykitės instrukcijos schemos: priekinės ašies šarnyrai ir vairo kumščiai, kėlimo trauklės, pakaba ir kardano kryžmės – įprasti taškai, dažnai kas 50 valandų. Šlapiai, purve ir po plovimo tepkite dažniau. Į kiekvieną pakanka truputį."
+ },
+ "daily-check": {
+  "ask": [
+   "Ką patikrinti kas rytą?",
+   "Prieš išvažiuojant su traktoriumi",
+   "Apeiti aplink traktorių",
+   "Noriu greitos tvarkos, kad lauke niekas nenustebintų"
+  ],
+  "answer": "Apeikite aplink: balos po apačia, variklio alyva, aušinimo skystis, hidraulikos alyva ir kuras, padangos ir ratų veržlės, diržas, apsaugos ir kardano skydas, žibintai, saugos diržas ir gesintuvas. Tada išbandykite stabdžius, vairą ir žiūrėkite, ar užgęsta lemputės."
+ },
+ "winter-storage": {
+  "ask": [
+   "Kaip paruošti traktorių žiemai?",
+   "Stovės nenaudojamas kelis mėnesius",
+   "Pastatyti techniką žiemoti",
+   "Traktorius nejudės iki pavasario, ką dabar padaryti?"
+  ],
+  "answer": "Nuvalykite, pripilkite kuro baką, patikrinkite antifrizo stiprumą ir pakeiskite seną variklio alyvą. Sutepkite, padenkite ir plikus cilindrų kotus. Padangas pripūskite kiek kiečiau. Akumuliatorių įkraukite ir palaikykite įkrautą arba išimkite. Sankabą palikite atjungtą, jei taip pataria instrukcija."
+ },
+ "battery-charging": {
+  "ask": [
+   "Kaip įkrauti traktoriaus akumuliatorių?",
+   "Po stovėjimo akumuliatorius tuščias",
+   "Pripilti akumuliatoriaus vandens",
+   "Ar galima per naktį krauti uždaroje pašiūrėje?"
+  ],
+  "answer": "Kraukite vėdinamoje vietoje, toliau nuo kibirkščių ir liepsnos: išsiskiria sprogios dujos. Gnybtus dėkite ir nuimkite tik išjungę įkroviklį. Niekada nekraukite užšalusio akumuliatoriaus. Jei celės atidaromos, rūgštis turi dengti plokšteles; pripilkite distiliuoto vandens."
+ },
+ "jump-start": {
+  "ask": [
+   "Kaip užvesti traktorių nuo kito akumuliatoriaus?",
+   "Užvesti laidais",
+   "Kurį laidą jungti pirmą?",
+   "Kieme akumuliatorius nusėdo, o kaimynas atvažiavo pikapu padėti"
+  ],
+  "answer": "Tik ta pati įtampa, mašinos nesiliečia, neutrali pavara, stabdžiai įjungti. Raudoną – ant tuščio pliuso, tada ant padėjėjo pliuso; juodą – ant padėjėjo minuso, tada ant gryno metalo nusėdusiame traktoriuje toliau nuo akumuliatoriaus. Atjunkite atvirkščiai. Užšalusio niekada nejunkite; veskite nuo sėdynės."
+ },
+ "air-conditioning": {
+  "ask": [
+   "Kondicionierius nešaldo",
+   "Kabinoje kaip krosnyje",
+   "Iš kondicionieriaus nepučia šalto",
+   "Nuo pjūties pradžios šaldymas pučia, bet vos šalčiau nei lauke"
+  ],
+  "answer": "Išvalykite priekyje esantį kondensatoriaus tinklelį ir kabinos gryno bei recirkuliuojamo oro filtrus; dažniausiai kalti užsikimšę. Patikrinkite kompresoriaus diržą. Jei vis tiek šilta, tegul šaltnešį patikrina kvalifikuotas meistras."
+ },
+ "cab-filter": {
+  "ask": [
+   "Kokio kabinos filtro reikia purškiant?",
+   "Kabinoje jaučiu purškalo kvapą",
+   "Anglinis kabinos filtras",
+   "Ar užtenka paprasto žiedadulkių filtro dirbant su augalų apsaugos priemonėmis?"
+  ],
+  "answer": "Dulkių filtras garų nesulaiko. Purškiant naudokite aktyvintos anglies filtrą, jei to reikalauja kabina ir produkto etiketė, ir keiskite kaip nurodo gamintojas, dažnai kas sezoną. Nelaukite kvapo. Laikykite maiše."
+ },
+ "steering-play": {
+  "ask": [
+   "Kiek vairo laisvumo jau per daug?",
+   "Laisvas vairas",
+   "Kelyje nardo",
+   "Vairą pasukti galima gerokai, kol pajuda priekiniai ratai, ar tai svarbu autopilotui?"
+  ],
+  "answer": "Svarbu: dėl laisvumo autopilotas gali klaidžioti ar trūkčioti. Švelniai sukite vairą pirmyn atgal ir stebėkite visus sujungimus nuo vairo dėžės iki ratų: trauklės, šarnyrai, tilto ašis, stebulės. Laisvus pakeiskite ar priveržkite prieš derindami vairavimą."
+ },
+ "kingpin-wear": {
+  "ask": [
+   "Kaip patikrinti priekinės ašies susidėvėjimą?",
+   "Priekinis ratas klibinasi",
+   "Traukės galo patikra",
+   "Priekinės padangos keistai dyla ir sukant kažkas beldžia"
+  ],
+  "answer": "Saugiai pastatykite, įjunkite stabdį, išjunkite variklį ir paremkite ašį, kad ratas būtų pakeltas. Laužtuvu judinkite ratą aukštyn žemyn ir į šonus, stebėdami šerdesius, guolį ir traukių galus. Aiškų laisvumą reikia taisyti; šviežias tepalas tik paslepia."
+ },
+ "wheel-nuts": {
+  "ask": [
+   "Kada priveržti ratų veržles?",
+   "Atsilaisvino ratų veržlė",
+   "Ar tikrinti pakeitus ratą?",
+   "Vakar pakeičiau vėžės plotį, ar užtenka priveržti vieną kartą?"
+  ],
+  "answer": "Po bet kokio darbo su ratais priveržkite po pirmų darbo valandų ir dar kartą, kol veržlės nebeatsilaisvins, o naujame traktoriuje tikrinkite dažnai. Naudokite dinamometrinį raktą ir instrukcijos skaičių, jis skiriasi pagal modelį ir ašį. Niekada nevažiuokite su laisvu ratu."
+ },
+ "towing": {
+  "ask": [
+   "Kur traktoriuje kabinti vilkimo lyną?",
+   "Traktorius įstrigo, ištraukite",
+   "Vilkti sugedusį traktorių",
+   "Noriu ištraukti sunkią priekabą iš griovio, kur saugu kabinti grandinę?"
+  ],
+  "answer": "Traukite tik už prikabinimo skersinio ar gamintojo vilkimo taško. Niekada už viršutinės trauklės, galinės ašies ar ko nors virš skersinio: traktorius akimirksniu gali apvirsti atgal. Traukite švelniai, be trūktelėjimų, žmones laikykite toli nuo grandinės."
+ },
+ "trailer-coupling": {
+  "ask": [
+   "Kaip saugiai prikabinti ir atkabinti priekabą?",
+   "Prikabinti priekabą",
+   "Atkabinti priekabą šlaite",
+   "Vienas atbulas privažiuoju prie priekabos, kokia saugi eiga?"
+  ],
+  "answer": "Prieš lįsdami tarp jų įjunkite stovėjimo stabdį, išjunkite variklį ir pasiimkite raktelį. Prikabinę patikrinkite, ar užfiksuotas kaištis ar fiksatorius, ir švelniai patraukite. Prieš atkabindami priekabą užstabdykite ir paremkite ratus, kad nenuriedėtų."
+ },
+ "air-brakes": {
+  "ask": [
+   "Kaip prijungti priekabos pneumatinius stabdžius?",
+   "Raudona ir geltona oro žarnos",
+   "Priekabos stabdžiai neatsileidžia",
+   "Didelė priekaba su dviem oro žarnomis, kas kur jungiasi ir ką patikrinti?"
+  ],
+  "answer": "Pirma įjunkite abu stovėjimo stabdžius. Nuvalykite jungtis, junkite geltoną – stabdžių signalą, tada raudoną – maitinimą. Jei priekaba pajuda, raudoną tuoj pat atjunkite. Leiskite prisipildyti orui ir prieš kelią išbandykite stabdžius. Atjunkite tik įjungę priekabos stovėjimo stabdį."
+ },
+ "air-tank-drain": {
+  "ask": [
+   "Ar išleisti priekabos oro balioną?",
+   "Iš oro baliono bėga vanduo",
+   "Žiemą užšąla stabdžiai",
+   "Šaltyje pneumatiniai stabdžiai keistai elgiasi, gal juose vanduo?"
+  ],
+  "answer": "Taip. Suspaustas oras balionuose palieka vandenį ir alyvą, kurie gali sugadinti ar užšaldyti stabdžius. Reguliariai atsukite kiekvieno baliono išleidimą, drėgnu ar šaltu oru kasdien, kol eis tik oras, tada užsukite."
+ },
+ "slope-tractor": {
+  "ask": [
+   "Kaip saugiai dirbti šlaite?",
+   "Laukas labai status, ar neapvirsiu?",
+   "Važiavimas nuokalne su priekaba",
+   "Reikia įdirbti kalvą už namo, kaip važiuoti?"
+  ],
+  "answer": "Prisisekite saugos diržą ir važiuokite tik traktoriumi su apsaugine kabina. Venkite šlapių ar įšalusių šlaitų ir griovių kraštų. Sukite į įkalnę, o žemyn važiuokite tiesiai žema pavara, parinkta dar viršuje, niekada neįjunkite neutralios. Jei abejojate, ten nevažiuokite."
+ },
+ "power-line-contact": {
+  "ask": [
+   "Technika užkabino elektros liniją",
+   "Strėlė įsipainiojo į laidus",
+   "Žiežirbos nuo laidų, padėkite!",
+   "Purkštuvas pakėlė sparnus į laidus, o aš dar traktoriuje"
+  ],
+  "answer": "Likite kabinoje ir nieko neleiskite artyn. Jei galite, neišlipdami nuvažiuokite su technika nuo laidų. Skambinkite elektros tinklų bendrovei ir skubios pagalbos numeriu. Tik jei dega: iššokite toli abiem suglaustomis kojomis, niekada nelieskite technikos ir žemės vienu metu ir tolkite mažais šuoliukais suglaustomis kojomis. Grįžkite tik tada, kai jums pasakys, kad įtampa išjungta."
+ },
+ "power-line-avoid": {
+  "ask": [
+   "Kaip saugiai dirbti prie elektros linijų?",
+   "Per mano lauką eina aukštos įtampos laidai",
+   "Purkštuvo sparnų skleidimas po laidais",
+   "Ką apgalvoti prieš purškiant nuomotą lauką su stulpais?"
+  ],
+  "answer": "Prieš pradėdami raskite linijas ir suplanuokite maršrutą bei įvažiavimus, kad jų išvengtumėte. Sparnus skleiskite ir glauskite, priekabos kėbulą ir krovinius kelkite toli nuo laidų. Laikykite, kad kiekvienoje linijoje yra įtampa. Atstumo nevertinkite iš akies: paklauskite linijos savininko, kaip arti galima privažiuoti."
+ },
+ "electric-shock": {
+  "ask": [
+   "Žmogų nutrenkė elektra",
+   "Jis vis dar laiko laidą su įtampa",
+   "Pirmoji pagalba nutrenkus suvirinimo aparatui",
+   "Draugas prikibo prie pažeisto ilgintuvo ir negali paleisti"
+  ],
+  "answer": "Skambinkite skubios pagalbos numeriu. Nuo aukštos įtampos linijos laikykitės toli. Prie rozetės ar laido: kol eina srovė, žmogaus nelieskite, pirma ją išjunkite. Jei negalite, atsistokite ant ko nors sauso ir nustumkite laidą sausa medine šluota. Jei nekvėpuoja, pradėkite krūtinės paspaudimus. Net jei atrodo, kad viskas gerai: pas gydytoją."
+ },
+ "pto-entanglement": {
+  "ask": [
+   "Žmogų įtraukė kardaninis velenas",
+   "Drabužis apsivijo apie veleną",
+   "Ranka kardane, padėkite!",
+   "Tėvą įsuko barstytuvo pavara, o traktorius dar dirba"
+  ],
+  "answer": "Išjunkite variklį, ištraukite raktelį ir skambinkite skubios pagalbos numeriu. Veleno niekada nesukite atgal varikliu, o išlaisvinti palikite gelbėtojams. Smarkiai kraujuojančią vietą stipriai spauskite. Žmogų šiltai apklokite ir nejudinkite. Jei nekvėpuoja, pradėkite krūtinės paspaudimus."
+ },
+ "pto-safety": {
+  "ask": [
+   "Kaip saugiai elgtis prie kardano?",
+   "Sulūžo veleno apsauga",
+   "Ar galima peržengti besisukantį veleną?",
+   "Dažnai pasilenkiu per veleną pažiūrėti mašinos, ar tai pavojinga?"
+  ],
+  "answer": "Velenas apvynioja drabužį greičiau nei per sekundę. Prieš artindamiesi, valydami ar reguliuodami išjunkite veleną ir variklį. Niekada neženkite per besisukantį veleną. Niekada nenuimkite apsaugų, sulūžusias pakeiskite. Vilkėkite prigludusius drabužius, ilgus plaukus suriškite."
+ },
+ "unblock-machine": {
+  "ask": [
+   "Užsikimšo presas ar šienapjovė, kaip išvalyti?",
+   "Kažkas įstrigo pjaunamojoje",
+   "Traukti apsivijusią virvę",
+   "Masė įstrigo padavime, juk tik akimirka ją išplėšti"
+  ],
+  "answer": "Niekada netraukite, kol mašina gali pajudėti. Išjunkite pavarą ir variklį, pasiimkite raktelį ir palaukite, kol viskas sustos. Pakeltas dalis paremkite. Tada valykite, jei įmanoma, įrankiu."
+ },
+ "under-raised-implement": {
+  "ask": [
+   "Ar galima lįsti po pakeltu padargu?",
+   "Keisti noragus po pakeltu plūgu",
+   "Ar užtenka, kad laiko hidraulika?",
+   "Reikia sutepti iš apačios, o padargas kabo tik ant pakabos"
+  ],
+  "answer": "Ne, kol jį laiko tik hidraulika: padargas gali palengva nusėsti ar staiga nukristi. Padėkite jį ant tvirtų atramų ar trinkelių, tada prieš lįsdami išjunkite variklį ir pasiimkite raktelį."
+ },
+ "tractor-tipping": {
+  "ask": [
+   "Ką daryti, jei traktorius ima virsti?",
+   "Verčiasi!",
+   "Ar šokti iš traktoriaus, kai jis virsta?",
+   "Jaučiu, kaip šlaite kyla viršutiniai ratai, ką daryti?"
+  ],
+  "answer": "Likite kabinoje, stipriai laikykitės vairo ir nebandykite šokti. Diržas išlaiko jus apsauginio rėmo viduje, todėl prisisekite jį iš anksto. Be kabinos ar apsauginio rėmo niekas neapsaugo: nevažiuokite į šlaitus. Kabinoje niekada nevežkite palaidų įrankių: jie laksto."
+ },
+ "overturn-casualty": {
+  "ask": [
+   "Traktorius apvirto ant žmogaus",
+   "Žmogus prispaustas po traktoriumi",
+   "Traktorius aukštyn kojom griovyje, viduje žmogus",
+   "Radau kaimyną po apvirtusiu traktoriumi, variklis dar dirba"
+  ],
+  "answer": "Skambinkite skubios pagalbos numeriu. Prie traktoriaus eikite iš aukštesnės šlaito pusės, niekada ne iš tos, į kurią jis gali nuriedėti, ir saugokitės gaisro dėl išsiliejusių degalų. Jei tai saugu, išjunkite variklį ir užblokuokite ratus, kad niekas nenuriedėtų. Traktoriaus nekelkite, palikite tai gelbėtojams. Spauskite kraujuojančią vietą ir stebėkite kvėpavimą."
+ },
+ "machine-fire": {
+  "ask": [
+   "Dega traktorius ar kombainas",
+   "Dūmai ir liepsnos iš variklio skyriaus",
+   "Lauke užsidegė presas",
+   "Užuodžiu svilėsius ir matau liepsną prie kombaino išmetimo"
+  ],
+  "answer": "Sustokite, išjunkite variklį, išlipkite ir skambinkite skubios pagalbos numeriu. Gesintuvu gesinkite tik mažą ugnį ir tik kai už nugaros turite kelią atsitraukti. Laikykitės toliau, toje pusėje, iš kurios pučia vėjas, kad dūmai ir liepsna eitų nuo jūsų: padangos ir vamzdžiai gali sprogti."
+ },
+ "fire-prevention": {
+  "ask": [
+   "Kaip apsaugoti kombainą nuo gaisro?",
+   "Ant variklio kaupiasi dulkės ir pelai",
+   "Kokius gesintuvus vežtis per pjūtį?",
+   "Sausa ir vėjuota savaitė, kaip sumažinti gaisro pavojų?"
+  ],
+  "answer": "Kasdien nupūskite pelus ir dulkes, ypač prie išmetimo ir variklio. Sutaisykite degalų ir alyvos nuotėkius, patikrinkite, ar nekaista guoliai ir ar nepažeisti laidai. Kombaine vežkitės du gesintuvus, o netoliese turėkite traktorių su lėkštiniu skutikliu priešgaisrinei juostai suarti."
+ },
+ "oil-injection": {
+  "ask": [
+   "Hidraulinė alyva įsišvirkštė po oda",
+   "Plona srovelė iš žarnos pradūrė pirštą",
+   "Tepimo švirkštas suleido tepalą į ranką",
+   "Tik mažas taškelis ir beveik neskauda, ar reikia gydytojo?"
+  ],
+  "answer": "Tuoj pat važiuokite į ligoninę, net jei žaizdelė atrodo maža ir neskauda: reikia operacijos, delsiant galima netekti rankos. Nespauskite, nedėkite ledo, nieko nevalgykite ir negerkite. Pasakykite, kad alyva po oda įšvirkšta dideliu slėgiu, ir pasiimkite užrašytą alyvos pavadinimą."
+ },
+ "chemical-in-eye": {
+  "ask": [
+   "Chemikalas užtiško į akį",
+   "Purškimo koncentratas pateko į akis",
+   "Skystos trąšos akyje, labai peršti",
+   "Pilant purškalą aptaškė, dabar dega viena akis, ką daryti?"
+  ],
+  "answer": "Tuoj pat plaukite akį švelnia tekančio vandens srove bent 20 minučių, laikydami ją atmerktą, kad vanduo netekėtų į kitą akį. Jei lengva, išimkite kontaktinius lęšius. Tuo metu paprašykite, kad kas nors paskambintų skubios pagalbos numeriu. Pasiimkite etiketę."
+ },
+ "chemical-on-skin": {
+  "ask": [
+   "Apsipyliau pesticidu ar rūgštimi",
+   "Drabužiai permirkę chemikalu",
+   "Cheminis nudegimas ant rankos",
+   "Pilant trūko kanistras ir pribėgo pilnas batas, ką daryti?"
+  ],
+  "answer": "Skambinkite skubios pagalbos numeriu. Mūvėdami pirštines nusirenkite užterštus drabužius ir nubraukite sausus miltelius nuo odos. Tada maždaug valandą gausiai plaukite tekančiu vandeniu. Nieko kito netepkite. Etiketę išsaugokite gydytojui."
+ },
+ "slurry-gas": {
+  "ask": [
+   "Žmogus sukniubo prie srutų duobės",
+   "Maišant srutas svaigsta galva",
+   "Srutų dujos, smirda supuvusiais kiaušiniais",
+   "Draugas prarado sąmonę prie rezervuaro, kol sukosi maišytuvas, ar eiti?"
+  ],
+  "answer": "Neikite į vidų: tie, kurie eina padėti, irgi žūsta. Likite gryname ore, skambinkite skubios pagalbos numeriu ir pasakykite, kad tai srutų dujos. Maišyti rinkitės vėjuotą dieną, išveskite žmones ir gyvulius, viską atidarykite ir pirmas 30 maišymo minučių nesiartinkite. Uosle pasikliauti negalima."
+ },
+ "silo-gas": {
+  "ask": [
+   "Ar pavojingos siloso dujos po užpildymo?",
+   "Gelsva migla ar chloro kvapas prie siloso bokšto",
+   "Kada galima lipti į siloso bokštą?",
+   "Prieš kelias dienas pripylėm bokštą kukurūzų, nori lipti išlyginti"
+  ],
+  "answer": "Taip, jos gali užmušti, o žala gali išryškėti tik po kelių valandų. Jos susidaro pirmas tris savaites po užpildymo: neikite vidun, o prieš ką nors įleisdami išvėdinkite bokštą. Jei įkvėpėte, tuoj pat kreipkitės į gydytoją, net jei jaučiatės gerai. Jei viduje kas nors guli, neikite vidun: skambinkite skubios pagalbos numeriu."
+ },
+ "grain-bin": {
+  "ask": [
+   "Ar galima lipti į grūdų bokštą?",
+   "Grūdai sulipo skliautu ir nebyra",
+   "Žmogus grimzta į grūdus",
+   "Užsikimšo išėjimas, galvoju užlipti ir pabaksnoti iš viršaus, ar galima?"
+  ],
+  "answer": "Ne: byrantys grūdai per kelias sekundes įtraukia, o susidariusi pluta gali įlūžti. Išjunkite ir užrakinkite sraigtą, kamštį šalinkite iš išorės. Jei grūdai ką nors įtraukė: sraigtą išjunkite, nelipkite vidun, skambinkite skubios pagalbos numeriu ir leiskite dirbti vėdinimo ventiliatoriui be šildymo."
+ },
+ "heatstroke": {
+  "ask": [
+   "Žmogų ištiko šilumos smūgis",
+   "Per karštį svaigsta galva ir pykina",
+   "Padėjėjas sutrikęs, karštas kaip ugnis",
+   "Perkaito saulėje grėbdamas šieną, nebeprakaituoja ir nusišneka"
+  ],
+  "answer": "Sumišimas, karšta oda, traukuliai ar prarasta sąmonė: skambinkite skubios pagalbos numeriu, perkelkite žmogų į pavėsį ir tuoj pat vėsinkite drėgnais audiniais bei vėduokite. Jei be sąmonės, bet kvėpuoja, paverskite ant šono. Jei tik svaigsta galva ir prakaituoja: į pavėsį, duokite gerti vandens, vėsinkite odą, o jei po 30 minučių nepagerėja, skambinkite."
+ },
+ "sting-allergy": {
+  "ask": [
+   "Įgėlė vapsva ir ištino",
+   "Alergija bičių įgėlimams",
+   "Po įgėlimo užsiveria gerklė",
+   "Po kelių minučių nuo įgėlimo tinsta lūpos ir sunku kvėpuoti"
+  ],
+  "answer": "Sunku kvėpuoti, tinsta gerklė ar liežuvis, jaučiate, kad alpstate: jei turite adrenalino švirkštiklį, tuoj pat jį panaudokite ir skambinkite skubios pagalbos numeriu. Gulkitės pakeltomis kojomis, o jei sunku kvėpuoti, sėskite, ir nesikelkite. Išimkite iš odos vabzdžio geluonį. Jei po 5 minučių nepagerėja, panaudokite antrą švirkštiklį."
+ },
+ "severe-bleeding": {
+  "ask": [
+   "Stipriai kraujuoja, ką daryti?",
+   "Gili žaizda, kraujas nesustoja",
+   "Kraujas trykšta iš kojos",
+   "Įsipjoviau į šienapjovės peilį, bėga upeliu, o aš vienas"
+  ],
+  "answer": "Stipriai spauskite žaizdą švariu audiniu ir nepaleiskite. Skambinkite skubios pagalbos numeriu, įjunkite garsiakalbį. Žaizdoje įstrigusio daikto netraukite, spauskite šalia jo. Jei audinys permirko, dėkite naują ir spauskite stipriau. Jei ranka ar koja vis tiek smarkiai kraujuoja, telefonu paklauskite apie turniketą."
+ },
+ "burns": {
+  "ask": [
+   "Kaip gydyti nudegimą?",
+   "Nusideginau į karštą duslintuvą",
+   "Apsiplikiau radiatoriaus aušinimo skysčiu",
+   "Prisiliečiau prie kolektoriaus, oda pūslėjasi, ar tepti riebalais?"
+  ],
+  "answer": "20 minučių laikykite po vėsiu tekančiu vandeniu. Nuimkite žiedus ir drabužius aplink, bet netraukite to, kas prilipo. Tada laisvai uždėkite maistinę plėvelę. Jokio kremo, jokio sviesto, pūslių nepradurkite. Jei nudegimas didelis, gilus, ant veido, nuo elektros ar chemikalų, skambinkite skubios pagalbos numeriu."
+ },
+ "working-alone": {
+  "ask": [
+   "Dirbu vienas, kaip nerizikuoti?",
+   "Niekas nežino, kur aš esu",
+   "Laukas be telefono ryšio",
+   "Vėlai purškiu tolimus laukus vienas, ką sutarti su namiškiais?"
+  ],
+  "answer": "Pasakykite kam nors, kur važiuojate ir kada grįšite, sutarkite, kada atsiliepsite ir ką daryti, jei neatsiliepsite. Pasirūpinkite, kad susižeidę galėtumėte išsikviesti pagalbą. Pavojingus darbus, kaip prie rezervuarų ar srutų, palikite tam laikui, kai kas nors bus šalia."
+ },
+ "children": {
+  "ask": [
+   "Ar vaikas gali važiuoti su manim traktoriumi?",
+   "Vaikai žaidžia kieme tarp technikos",
+   "Keleivis kabinoje – vaikas",
+   "Mažasis nori sėdėti šalia, kol vairuoju, ar galima?"
+  ],
+  "answer": "Mažiems vaikams ne vieta traktoriuje: jie iškrinta, blaško ar paliečia svirtį. Daugelyje šalių tai draudžia įstatymai. Įrenkite jiems aptvertą vietą žaisti toliau nuo darbų. Palikdami techniką viską nuleiskite, užtraukite stabdį ir pasiimkite raktelį."
+ },
+ "thunderstorm": {
+  "ask": [
+   "Lauke užklupo perkūnija",
+   "Artėja audra",
+   "Ar traktoriaus kabina saugi žaibuojant?",
+   "Girdžiu griaustinį, o aš atvirame traktoriuje be kabinos"
+  ],
+  "answer": "Nutraukite darbą ir eikite į pastatą ar uždarą metalinę kabiną užvertais langais, nelieskite metalo. Atviras traktorius neapsaugo: palikite jį. Laikykitės toliau nuo medžių, stulpų ir vielinių tvorų. Dirbti tęskite tik tada, kai po paskutinio griaustinio praeina 30 minučių."
+ },
+ "road-wide-implement": {
+  "ask": [
+   "Ką patikrinti prieš išvažiuojant į kelią?",
+   "Platus padargas kelyje",
+   "Ar reikia sujungti stabdžių pedalus?",
+   "Sutemus reikia pervežti platų kultivatorių per kaimą, kaip saugiai?"
+  ],
+  "answer": "Suglauskite ir užfiksuokite padargą, sujunkite stabdžių pedalus, išjunkite diferencialo blokavimą, įstatykite jungčių kaiščius. Žibintai, švyturėlis ir lėtaeigės transporto priemonės ženklas turi būti švarūs ir matomi. Priekyje palikite svorio, kad klausytų vairo. Prieš posūkius pristabdykite. Pločio, palydos ir apšvietimo taisyklės priklauso nuo šalies."
+ },
+ "tiredness": {
+  "ask": [
+   "Labai pavargau, o darbą reikia baigti",
+   "Užmiegu prie vairo",
+   "Ilgos pjūties dienos, vis snaudžiu",
+   "Su autopilotu naktį ima miegas, kas padeda?"
+  ],
+  "answer": "Sustokite, kai dėmesys ima slysti: nuovargis lėtina reakciją. Padeda maždaug 20 minučių snustelėjimas, po jo gerai prasibudinkite prieš pavojingą darbą. Ypač saugokitės dienos pabaigoje ir nuo 2 iki 6 valandos ryto, darbą pasidalykite."
+ },
+ "cpr": {
+  "ask": [
+   "Žmogus nekvėpuoja",
+   "Kaip daryti krūtinės paspaudimus?",
+   "Sustojo širdis, ką daryti?",
+   "Tėtis guli, neatsako ir nematau, kad kvėpuotų"
+  ],
+  "answer": "Skambinkite skubios pagalbos numeriu, įjunkite garsiakalbį. Paguldykite žmogų ant nugaros, abi rankas dėkite ant krūtinės vidurio ir spauskite 5–6 centimetrų gyliu, du kartus per sekundę, be pertraukų. Nusiųskite ką nors defibriliatoriaus: pats prietaisas balsu pasakys, ką daryti. Tęskite, kol atvyks pagalba."
+ },
+ "unconscious": {
+  "ask": [
+   "Žmogus be sąmonės, bet kvėpuoja",
+   "Nualpo ir neatsibunda",
+   "Kaip paversti į stabilią šoninę padėtį?",
+   "Iškrito iš priekabos, neatsako, bet krūtinė kilnojasi"
+  ],
+  "answer": "Skambinkite skubios pagalbos numeriu. Paverskite žmogų ant šono, atloškite galvą, kad kvėpavimo takai liktų atviri; po kritimo galvą ir nugarą laikykite vienoje linijoje. Nuolat stebėkite kvėpavimą: jei sustoja, paverskite ant nugaros ir pradėkite krūtinės paspaudimus. Nieko neduokite gerti."
+ },
+ "heart-attack": {
+  "ask": [
+   "Ar tai infarktas?",
+   "Skauda krūtinę",
+   "Spaudžia krūtinę, skauda kairę ranką, pila prakaitas",
+   "Kaimynas laikosi už krūtinės ir pabalo kaip popierius"
+  ],
+  "answer": "Spaudžiantis skausmas krūtinėje, dažnai plintantis į ranką, kaklą ar žandikaulį, prakaitas, sunku kvėpuoti: tuoj pat skambinkite skubios pagalbos numeriu. Sustabdykite traktorių, atsisėskite atsilošę ir nieko daugiau nedarykite. Patys nevairuokite. Jei žmogus praranda sąmonę ir nekvėpuoja, pradėkite krūtinės paspaudimus."
+ },
+ "stroke": {
+  "ask": [
+   "Ar tai insultas?",
+   "Perkreipė burną į vieną pusę",
+   "Staiga ėmė nusišnekėti, nusilpo ranka",
+   "Tėvas nepakelia rankos ir vos suprantu, ką sako"
+  ],
+  "answer": "Paprašykite žmogaus nusišypsoti, pakelti abi rankas ir pasakyti sakinį. Jei viena burnos pusė nukarusi, viena ranka leidžiasi ar kalba neaiški, tuoj pat skambinkite skubios pagalbos numeriu, net jei praeina. Įsiminkite, kada prasidėjo. Neduokite nei valgyti, nei gerti."
+ },
+ "choking": {
+  "ask": [
+   "Žmogus springsta",
+   "Kažkas įstrigo gerklėje",
+   "Užspringo valgydamas ir negali kvėpuoti",
+   "Kąsnis pateko ne į tą gerklę ir neįeina oras"
+  ],
+  "answer": "Jei gali kosėti, tegul kosėja. Jei ne, palenkite į priekį ir stipriai suduokite penkis kartus tarp menčių, tada iš nugaros, apkabinę, kumštį laikydami virš bambos, penkis kartus staigiai paspauskite į vidų ir aukštyn. Smūgius ir pilvo paspaudimus kaitaliokite ir skambinkite skubios pagalbos numeriu. Kūdikiui pilvo niekada nespauskite, o penkis kartus paspauskite krūtinės vidurį. Jei žmogus praranda sąmonę, pradėkite krūtinės paspaudimus."
+ },
+ "choking-baby": {
+  "ask": [
+   "Mano kūdikis springsta",
+   "Kūdikis dūsta, greičiau",
+   "Kūdikis kažką prarijo, mėlsta ir neišleidžia garso",
+   "Ką daryti, kai užspringa kūdikis iki vienerių metų?"
+  ],
+  "answer": "Paguldykite kūdikį veidu žemyn išilgai savo šlaunies, prilaikykite galvą, kad būtų žemai, ir delno pagrindu penkis kartus staigiai suduokite tarp menčių. Tada apverskite jį veidu aukštyn ir dviem pirštais penkis kartus staigiai paspauskite krūtinės vidurį. Toliau kaitaliokite smūgius ir paspaudimus ir skambinkite skubios pagalbos numeriu. Niekada nespauskite pilvo. Jei kūdikis praranda sąmonę, pasakykite tai telefonu: jums pasakys, ką daryti."
+ },
+ "broken-bone": {
+  "ask": [
+   "Atrodo, lūžo kaulas",
+   "Susilaužė koją",
+   "Karvė įspyrė ir ranka kreiva",
+   "Krito ir negali atsistoti ant pėdos"
+  ],
+  "answer": "Laikykite ramiai taip, kaip guli, aukščiau ir žemiau lūžio paremkite striuke ar pagalvėle. Niekada netiesinkite. Kraujuojančią žaizdą prispauskite švariu audiniu. Jei negali pajudėti, matosi kaulas arba tirpsta plaštaka ar pėda, skambinkite skubios pagalbos numeriu. Kitais atvejais vykite į ligoninę ir nieko nevalgykite bei negerkite."
+ },
+ "hypothermia": {
+  "ask": [
+   "Žmogus sušalęs į ragą",
+   "Įkrito į ledinį vandenį",
+   "Kaip sušildyti sušalusį?",
+   "Radom sniege, labai apsnūdęs"
+  ],
+  "answer": "Įneškite žmogų į šilumą ar bent į užuovėją, nurenkite šlapius drabužius ir gerai apklokite, ir galvą. Jei visiškai sąmoningas, duokite šilto nealkoholinio gėrimo ir ko nors saldaus. Jokios karštos vonios, netrinkite. Jei sumišęs ar mieguistas, skambinkite skubios pagalbos numeriu."
+ },
+ "soil-dry-enough": {
+  "ask": [
+   "Ar dirva jau tinkama važiuoti?",
+   "Visą savaitę lijo, ar jau galima į lauką?",
+   "Kaip patikrinti, ar neperšlapus?",
+   "Noriu pradėti arti, bet žemė dar blizga, kaip sužinoti, ar tinkama?"
+  ],
+  "answer": "Iškaskite iki darbinio gylio ir suspauskite saują. Jei susivolioja į ploną, apie 3 mm, netrupantį voleliuką, nevažiuokite: užteptumėte ir suslėgtumėte. Jei trupa, tinka. Patikrinkite ir giliau, sausas viršus gali slėpti šlapią žemę."
+ },
+ "compaction-signs": {
+  "ask": [
+   "Kaip atpažinti suslėgtą dirvą?",
+   "Vėžėse stovi vanduo",
+   "Šaknys eina į šoną, kas ten apačioje?",
+   "Kai kurios lauko juostos kasmet silpnos, o žemė ten kieta kaip plyta"
+  ],
+  "answer": "Žiūrėkite, ar vėžėse ir galulaukėse stovi vanduo, ar yra kietų grumstų ir silpnų, nelygių augalų. Iškaskite duobę: tankus sluoksnis ir į šoną sukančios šaknys tai parodys. Į drėgną žemę įsmeigtas virbas irgi atsirems į kietą sluoksnį."
+ },
+ "compaction-prevent": {
+  "ask": [
+   "Kaip nesuslėgti dirvos?",
+   "Technika gadina man žemę",
+   "Kad dirva nevirstų betonu",
+   "Visą sezoną važinėjam sunkia technika, kaip kuo mažiau pakenkti struktūrai?"
+  ],
+  "answer": "Svarbiausia – nevažiuokite šlapia žeme. Laikykitės tų pačių vėžių, nes daugiausia žalos padaro pirmas pravažiavimas. Padangose laikykite mažiausią gamintojo leidžiamą slėgį, o grūdų priekabas ir sunkvežimius palikite lauko pakraštyje."
+ },
+ "axle-load": {
+  "ask": [
+   "Ar sunki ašis suslegia podirvį?",
+   "Ar pakrauta priekaba per sunki laukui?",
+   "Kiek gali sverti viena ašis?",
+   "Uždėjau plačias minkštas padangas ant cisternos, tai svoris gilumoje nebesvarbu, taip?"
+  ],
+  "answer": "Mažas padangų slėgis saugo daugiausia viršutinį sluoksnį. Gilumoje lemia kiekvienai ašiai tenkantis svoris. Drėgnoje žemėje stenkitės neviršyti maždaug 6 tonų ašiai; apie 10 tonų beveik visada suslegia podirvį, ir ši žala lieka metams."
+ },
+ "plough-pan": {
+  "ask": [
+   "Ką daryti su arimo padu?",
+   "Kietas sluoksnis iškart po arimo gyliu",
+   "Ar giluminiu purentuvu eiti, ar ne?",
+   "Trisdešimties centimetrų gylyje kieta kaip grindys nuo to paties arimo kasmet, ką dabar?"
+  ],
+  "answer": "Pirma iškaskite ir sužinokite, kokiame gylyje kietas sluoksnis. Purenkite tik kai dirva sausa ir tik šiek tiek žemiau pado. Supurenta žemė vėl lengvai susislegia, tad pakeiskite priežastį: darbą šlapiu oru, tą patį gylį kasmet, sunkų važinėjimą."
+ },
+ "spade-test": {
+  "ask": [
+   "Kaip atlikti kastuvo testą?",
+   "Noriu apžiūrėti dirvos struktūrą",
+   "Kaip be laboratorijos sužinoti, ar dirva sveika?",
+   "Parodykite, kaip vertinti dirvą tik su kastuvu, niekada nedariau"
+  ],
+  "answer": "Kai dirva drėgna, iškaskite kastuvo gylio luitą ir atskleiskite rankomis. Maži apvalūs trupiniai, poros ir daug šaknų – gerai. Dideli aštrūs tankūs grumstai, sunkiai lūžtantys, – blogai. Palyginkite gerą vietą, kaip pakraštį, su prasta."
+ },
+ "soil-texture-feel": {
+  "ask": [
+   "Kaip rankomis nustatyti dirvos tipą?",
+   "Ar čia molis, ar priemolis?",
+   "Pirštų testas dirvai",
+   "Laboratorijos neturiu, noriu maždaug žinoti, kokia sunki mano žemė"
+  ],
+  "answer": "Sudrėkinkite žemės, išminkykite ir išspauskite juostelę tarp nykščio ir piršto. Smėlis juostelės nesudaro, priemolis – trumpą, apie 2,5 cm, molis – ilgą, 5 cm ar daugiau. Tikslų skaičių duoda laboratorija."
+ },
+ "sand-or-clay": {
+  "ask": [
+   "Ką dirvos tipas reiškia darbui?",
+   "Kuo skiriasi smėlis ir molis?",
+   "Kodėl kaimynas sėja anksčiau už mane?",
+   "Lauke smėlėta kalvelė ir sunki žemuma, kuo jos skiriasi?"
+  ],
+  "answer": "Smėlis greitai nuteka, anksti įšyla, bet greit išdžiūsta ir skurdus maisto medžiagomis. Molis laiko vandenį ir maistą, bet šyla lėtai, šlapias tepasi, sausas kietas. Dulkis derlingas, bet lengvai susislegia ir pluta apsitraukia. Priemolis lengviausias."
+ },
+ "crust": {
+  "ask": [
+   "Po liūties susidarė pluta",
+   "Daigai neprasimuša",
+   "Suardyti plutą, kol neišdygo",
+   "Po sėjos pliaupė ir paviršius užsidarė, ar ką daryti?"
+  ],
+  "answer": "Iškaskite kelis daigus ir pažiūrėkite, ar neįstrigo po kietu sluoksniu. Lengvas pravažiavimas rotacine akėčia ar panašiu lengvu padargu gali plutą suardyti. Darykite anksti, švelniai ir žiūrėkite, ar neišraunate ir nenupjaunate augalų."
+ },
+ "ph-target": {
+  "ask": [
+   "Kokio dirvos pH siekti?",
+   "Ar mano dirva per rūgšti?",
+   "Koks pH kviečiams ir žolei?",
+   "Laboratorija rodo 5,4, ar tai bėda pasėliams?"
+  ],
+  "answer": "Daugumai javų mineralinėje dirvoje siekite apie 6,5, žolei apie 6–6,3. Cukriniai runkeliai, miežiai ir dobilai mėgsta iki 7. Durpžemiuose užtenka mažiau, apie 5,3–6. Kalkinkite, jei dirvos tyrimas rodo mažiau."
+ },
+ "liming": {
+  "ask": [
+   "Kaip kalkinti lauką?",
+   "Kiek kalkių per kartą?",
+   "Barstyti kalkes rūgščiame lauke",
+   "Tyrimas parodė, kad reikia daug kalkių, ar galima viską iškart?"
+  ],
+  "answer": "Remkitės naujausiu dirvos tyrimu. Kalkes įterpkite į įdirbtą dirvą. Kur nedirbate, pavyzdžiui, žolėje, vienu kartu barstykite ne daugiau nei maždaug 7,5 tonos į hektarą, likusį vėliau. Karbamidą ar srutas laikykite atskirai nuo šviežių kalkių, antraip prarasite azotą."
+ },
+ "soil-sampling": {
+  "ask": [
+   "Kaip paimti dirvos mėginį?",
+   "Mėginiai laboratorijai",
+   "Kiek dūrių ir kaip giliai?",
+   "Noriu tinkamos viso lauko analizės, kaip teisingai surinkti?"
+  ],
+  "answer": "Eikite zigzagu ir paimkite 15–20 dūrių iki darbinio gylio, juos sumaišykite į vieną mėginį. Skirtingas lauko dalis imkite atskirai, keistas vietas praleiskite. Be arimo ar žolėje paimkite ir seklų mėginį pH. Kartokite kas 2–5 metus, smėlyje ar intensyviai auginant dažniau."
+ },
+ "humus": {
+  "ask": [
+   "Kaip pagausinti humusą?",
+   "Dirva pavargusi ir išblyškusi",
+   "Organinė medžiaga dirvoje",
+   "Žemė sėda ir džiūsta greičiau nei anksčiau, kas ją atgaivintų?"
+  ],
+  "answer": "Grąžinkite daugiau nei paimate: palikite liekanas, tręškite mėšlu, auginkite tarpinius pasėlius ir žolę ar dobilus sėjomainoje, mažiau dirbkite. Humusas laiko vandenį ir trupinius. Reikės metų, ne vieno sezono."
+ },
+ "lack-nitrogen": {
+  "ask": [
+   "Kaip atrodo azoto trūkumas?",
+   "Pasėlis blyškus ir geltonas iš apačios",
+   "Gelsta apatiniai lapai",
+   "Visas laukas šviesiai žalias, seni lapai džiūsta, kas čia gali būti?"
+  ],
+  "answer": "Augalai blyškūs ir maži, pirmiausia pagelsta seni apatiniai lapai. Šlapia, šalta ar suslėgta dirva atrodo panašiai, tad iškaskite ir patikrinkite šaknis, patvirtinkite lapų ar dirvos tyrimu."
+ },
+ "lack-phosphorus": {
+  "ask": [
+   "Kaip atrodo fosforo trūkumas?",
+   "Kukurūzų lapai violetiniai",
+   "Tamsiai rausvi lapai",
+   "Jauni augalai skursta, seni lapai tamsiai žali su violetiniu atspalviu, ką tai reiškia?"
+  ],
+  "answer": "Augalai lieka žemi, seni lapai patamsėja, galai ir kraštai parausta ar pamėlsta, vėliau džiūsta. Prieš išleisdami pinigus patvirtinkite dirvos ar lapų tyrimu, nes lapus nuspalvina ir kitas stresas."
+ },
+ "lack-potassium": {
+  "ask": [
+   "Kaip atrodo kalio trūkumas?",
+   "Lapų kraštai lyg apdegę",
+   "Rudi senų lapų apvadai",
+   "Apatinių lapų kraštai pagelsta, paskui sudžiūsta, ko trūksta?"
+  ],
+  "answer": "Paprastai senų lapų kraštai pagelsta, paskui parunda ir sudžiūsta, o vidurys lieka žalias. Sausra, druska ar purškimo žala atrodo panašiai, tad patvirtinkite dirvos ar lapų tyrimu."
+ },
+ "lack-sulphur": {
+  "ask": [
+   "Kaip atrodo sieros trūkumas?",
+   "Nauji lapai geltoni, seni žali",
+   "Šviesėja augalo viršūnė",
+   "Panašu į azoto badą, bet matosi pirma ant jauniausių lapų, kas tai?"
+  ],
+  "answer": "Šviesėja ar gelsta jauniausi viršutiniai lapai, o azoto trūkumas prasideda senuose apačioje. Tiksliai pasako lapų tyrimas."
+ },
+ "lack-magnesium": {
+  "ask": [
+   "Kaip atrodo magnio trūkumas?",
+   "Juostos tarp žalių gyslų senuose lapuose",
+   "Marmuriškai gelstantys lapai",
+   "Gyslos lieka žalios, o tarp jų apatiniai lapai gelsta, kodėl?"
+  ],
+  "answer": "Senuose lapuose audinys tarp gyslų pagelsta, o gyslos lieka žalios. Blogėjant kyla aukštyn. Patikrinkite dirvos ar lapų tyrimu."
+ },
+ "rotation-why": {
+  "ask": [
+   "Kam reikalinga sėjomaina?",
+   "Ar galima kviečius po kviečių?",
+   "Tas pats pasėlis kasmet, ar blogai?",
+   "Iš vieno pasėlio uždirbu daugiausiai, kam kitą sėti tame lauke kitąmet?"
+  ],
+  "answer": "Kitas augalas atima šeimininką daugeliui ligų, kenkėjų ir piktžolių, todėl jų sumažėja. Ankštiniai palieka azoto, skirtingos šaknys atveria dirvą, derlius laikosi geriau. Rinkitės augalus be bendrų bėdų."
+ },
+ "cover-crop-end": {
+  "ask": [
+   "Kada sunaikinti tarpinį pasėlį?",
+   "Prieš kukurūzus tarpinis pasėlis išaugo aukštas",
+   "Kiek prieš sėją jis turi būti negyvas?",
+   "Auginu rugius piktžolėms slopinti, ar pakenks kitam pasėliui, jei paliksiu ilgiau?"
+  ],
+  "answer": "Kur pavasaris šiltas, maždaug dvi savaites prieš kukurūzus, o kur vėsus ir drėgnas – 6–8 savaites prieš pavasario sėją: žiūrėkite, kas įprasta pas jus. Vėliau daugiau dangos, bet eikvoja vandenį ir azotą, gali pernešti kenkėjus. Sausą pavasarį baikite anksčiau."
+ },
+ "erosion": {
+  "ask": [
+   "Kaip sustabdyti eroziją?",
+   "Lietus nuplauna dirvą į šlaito apačią",
+   "Vėjas nupusto žemę",
+   "Po kiekvienos liūties purvas kelyje ir grioveliai lauke, ką keisti?"
+  ],
+  "answer": "Dirvą laikykite uždengtą pasėliu ar liekanomis, geriausia didžiąją dalį. Mažiau dirbkite ir dirbkite skersai šlaito, ne aukštyn žemyn. Palikite žolės juostas, kur bėga vanduo, o nuo vėjo sodinkite apsaugines juostas."
+ },
+ "wet-spot": {
+  "ask": [
+   "Kodėl lauke šlapia dėmė?",
+   "Viename kampe telkšo vanduo",
+   "Ar neužsikimšęs drenažas?",
+   "Dalis lauko lieka permirkusi ilgai po likusio, kaip sužinoti, kas negerai?"
+  ],
+  "answer": "Pirma patikrinkite drenažo žiotis ir griovį: dažnai kalta užsikimšusi vieta. Tada kaskite dėmėje: šlapia virš sausos reiškia suslėgtą sluoksnį, pilkos ar rūdžių dėmės – ilgą užmirkimą. Prieš klodami drenažą sutvarkykite suslėgimą."
+ },
+ "no-till-strip-till": {
+  "ask": [
+   "Kuo skiriasi tiesioginė sėja ir juostinis dirbimas?",
+   "Ar nebearti?",
+   "Sėja į ražieną, šalta ir šlapia",
+   "Noriu taupyti dirvą ir dyzeliną, bet pavasarį neariamas laukas šyla lėtai, ar yra vidurys?"
+  ],
+  "answer": "Tiesioginė sėja palieka daugiausiai liekanų ir geriausiai saugo dirvą bei vandenį, bet pavasarį šyla lėtai. Juostinis dirbimas išvalo ir supurena tik eilę, todėl ji šyla greičiau, nors juosta labiau džiūsta."
+ },
+ "bbch": {
+  "ask": [
+   "Ką reiškia BBCH augimo tarpsniai?",
+   "Kas yra 31 tarpsnis?",
+   "BBCH kodas etiketėje",
+   "Etiketėje rašo purkšti tarp 30 ir 39 tarpsnio, kaip turi atrodyti pasėlis?"
+  ],
+  "answer": "Tai skaičius, rodantis, kiek pasėlis pažengęs. Pirmas skaitmuo: 0 – dygimas, 1 – lapai, 2 – krūmijimasis, 3 – stiebo augimas, 5 – plaukėjimas, 6 – žydėjimas, 7 ir 8 – grūdų pildymas ir brendimas, 9 – nudžiūvimas. Taigi 31 – pirmas bamblys ant stiebo."
+ },
+ "soil-temp-cereals": {
+  "ask": [
+   "Kokios šilumos reikia kviečiams ar miežiams?",
+   "Ar galima vasarinius miežius sėti į šaltą žemę?",
+   "Ar dar per šalta sėti?",
+   "Noriu kuo anksčiau pasėti vasarinius javus, kokios dirvos temperatūros reikia?"
+  ],
+  "answer": "Kviečiai, miežiai ir žirniai pradeda dygti maždaug 3–5 °C sėjos gylyje, avižos – apie 4–7 °C, bet lėtai. Matuokite tame gylyje kelias dienas ir pasižiūrėkite prognozę. Tinkamas sėklos guolis svarbus kaip šiluma."
+ },
+ "soil-temp-maize-soy": {
+  "ask": [
+   "Kokios temperatūros reikia kukurūzams ir sojai?",
+   "Ar dar anksti sėti kukurūzus?",
+   "Kada žemė pakankamai šilta sojai?",
+   "Kalendorius rodo sėjos laiką, o naktys šaltos, kiek šilta turi būti dirva kukurūzams?"
+  ],
+  "answer": "Palaukite, kol dirva sėjos gylyje laikysis bent apie 10 °C kukurūzams, o sojai 10–15 °C, ir nenumatomas šaltas lietus. Šaltesnėje žemėje sėkla guli, pūva ir sudygsta nelygiai."
+ },
+ "soil-temp-root-sunflower": {
+  "ask": [
+   "Dirvos šiluma runkeliams, saulėgrąžoms, bulvėms?",
+   "Kada sodinti bulves?",
+   "Ar jau šilta saulėgrąžoms?",
+   "Auginu runkelius, saulėgrąžas ir bulves, kokios šilumos reikia kiekvienam?"
+  ],
+  "answer": "Cukriniai runkeliai dygsta nuo maždaug 3 °C, bet žemiau 5 lėtai, arti 10 daug greičiau. Bulvėms reikia bent 7–8 °C, geriau 10. Saulėgrąžos gali pradėti nuo 6–7 °C, bet tolygiai sudygsta nuo 10 °C."
+ },
+ "depth-cereals": {
+  "ask": [
+   "Kokiu gyliu sėti javus?",
+   "Sėjamosios gylis kviečiams",
+   "Ar per giliai, ar per sekliai kviečius?",
+   "Reguliuoju noragėlius žieminiams kviečiams, kokiame gylyje turi atsidurti sėkla?"
+  ],
+  "answer": "Paprastai apie 2,5–5 cm į drėgną dirvą, sekliau trumpašiaudėms veislėms ir sunkiai, plutą sudarančiai žemei. Pakaskite už sėjamosios keliose vietose ir išmatuokite, nes nustatymas ir tikras gylis dažnai skiriasi."
+ },
+ "depth-maize-soy": {
+  "ask": [
+   "Kaip giliai sėti kukurūzus, soją, saulėgrąžas?",
+   "Kukurūzų sėjos gylis",
+   "Nustatyti tikslios sėjos sėjamosios gylį",
+   "Perstatau sėjamąją iš kukurūzų į soją ir saulėgrąžas, koks gylis kiekvienam?"
+  ],
+  "answer": "Kukurūzai apie 4–6 cm, giliau lengvoje sausoje žemėje. Soja apie 3–5 cm. Saulėgrąžos apie 3–5 cm. Sėklą dėkite į drėgmę, bet šaltoje žemėje nekiškite giliai, ir patikrinkite pakasę."
+ },
+ "depth-small-seed": {
+  "ask": [
+   "Kokiu gyliu sėti rapsus ir runkelius?",
+   "Rapsų sėjos gylis",
+   "Smulki sėkla, kaip sekliai?",
+   "Pernai rapsai sudygo lopais, gal sėjau per giliai, koks turi būti gylis?"
+  ],
+  "answer": "Smulkią sėklą dėkite sekliai ir tolygiai: rapsus apie 1,5–2,5 cm, cukrinius runkelius apie 2–3 cm, į drėgną dirvą. Svarbus tvirtas smulkus sėklos guolis. Sausame gali reikėti kiek giliau."
+ },
+ "rice-direct": {
+  "ask": [
+   "Kaip giliai sėti ryžius tiesiai?",
+   "Sausų ryžių sėjos gylis",
+   "Ryžiai be persodinimo",
+   "Noriu sėti ryžius sausai, o vėliau užlieti, kaip sekliai turi būti sėkla?"
+  ],
+  "answer": "Labai sekliai: ant paviršiaus arba įterpiant apie 1–2 cm. Giliau pasėta sėkla dygsta prastai, ypač po vandeniu. Kai kurios veislės pakelia gilesnę sėją, tad paklauskite apie savąją."
+ },
+ "tgw-measure": {
+  "ask": [
+   "Kaip sužinoti tūkstančio grūdų masę?",
+   "Pasverti savo sėklą",
+   "Ant maišo nėra sėklos svorio",
+   "Pasilikau savo sėklos ir reikia tūkstančio grūdų masės normai nustatyti, kaip?"
+  ],
+  "answer": "Suskaičiuokite 1000 sėklų ir pasverkite gramais arba pasverkite 200 ir padauginkite iš 5, tikslia svarstykle. Naudokite savo partijos svorį – jis skiriasi pagal veislę ir metus, o su juo ir reikalingi kilogramai į hektarą."
+ },
+ "field-emergence": {
+  "ask": [
+   "Kiek sėklų iš tikrųjų sudygsta?",
+   "Lauko daigumas procentais",
+   "Po sėjos retas pasėlis",
+   "Skaičiuoju sėklos normą, kokios dalies sėklų tikėtis augalais?"
+  ],
+  "answer": "Niekada ne visos. Geroje dirvoje gali būti daugiau nei 90 procentų, priemolyje ar molyje dažnai tik apie 65, o vėlyva rudens sėja dar mažina. Suskaičiuokite augalus keliuose eilės metruose ir kitą kartą naudokite savo skaičių."
+ },
+ "frost-check": {
+  "ask": [
+   "Ar šalna pražudė pasėlį?",
+   "Kukurūzų daigai pašalę",
+   "Po šaltos nakties lapai pajuodo",
+   "Naktį šalo, pasėlis nuvytęs ir rudas, ar atsėti?"
+  ],
+  "answer": "Prieš spręsdami palaukite 3–5 dienas. Tada perpjaukite kelis augalus: tvirtas baltas ar gelsvas augimo kūgelis ataugs, rudas vandeningas – žuvęs. Jauni javai ir kukurūzai dažnai išgyvena, nes kūgelis dar po žeme."
+ },
+ "water-critical": {
+  "ask": [
+   "Kada pasėliui labiausiai reikia vandens?",
+   "Jei galiu palaistyti tik kartą",
+   "Kurio tarpsnio sausra brangiausiai kainuoja?",
+   "Šiemet vandens mažai, kuriuo tarpsniu kukurūzams ir kviečiams jį duoti?"
+  ],
+  "answer": "Apie žydėjimą. Kukurūzams – šluotelių ir purkų pasirodymas bei pradinis grūdų pildymas, kviečiams – žydėjimas. Tuomet dėl sausros prarastas derlius vėlesniu vandeniu negrįžta."
+ },
+ "drought-signs": {
+  "ask": [
+   "Ar kukurūzams trūksta vandens?",
+   "Sukasi kukurūzų lapai",
+   "Lapai susisukę kaip svogūno laiškai",
+   "Dieną kukurūzai suka lapus, kaip įvertinti, ar rimta?"
+  ],
+  "answer": "Stebėkite, kada lapai sukasi. Jei tik apie vidurdienį ir vakare išsitiesia, nedidelė bėda. Jei susisukę nuo ankstyvo ryto iki vakaro, rimta, ypač arti žydėjimo."
+ },
+ "lodging": {
+  "ask": [
+   "Kaip apsaugoti javus nuo išgulimo?",
+   "Kviečiai išgulė",
+   "Pasėlis guli prieš pjūtį",
+   "Kasmet tankiausios lauko vietos išvirsta, ką kitą sezoną daryti kitaip?"
+  ],
+  "answer": "Rinkitės tvirto stiebo veislę, nesėkite per tankiai ar per anksti, neskubėkite su ankstyvu ar dideliu azotu, ypač derlingoje žemėje. Stiebų ir šaknų ligos irgi silpnina. Išgulus jau per vėlu."
+ },
+ "ripe-cereal": {
+  "ask": [
+   "Ar kviečiai jau tinkami kulti?",
+   "Testas su nykščio nagu",
+   "Iš kur žinoti, kad grūdas prinokęs?",
+   "Varpos auksinės, bet prieš kviečiant kombainą kaip sužinoti, ar grūdas pakankamai kietas?"
+  ],
+  "answer": "Ištrinkite kelis grūdus: prinokę kieti ir vos įsispaudžia nagu. Tada kelių vietų mėginius patikrinkite drėgmės matuokliu. Kuliama dažnai esant 13–20 procentų; virš maždaug 14 grūdus reikia greit džiovinti."
+ },
+ "ripe-maize-grain": {
+  "ask": [
+   "Kada grūdiniai kukurūzai subrendę?",
+   "Juodasis sluoksnis",
+   "Ar kukurūzų grūdai jau prisipildė?",
+   "Noriu žinoti, ar grūdai baigė pildytis, ko ieškoti burbuolėje?"
+  ],
+  "answer": "Nulaužkite burbuolę ir nugramdykite grūdo galą: juodas sluoksnis reiškia, kad pildymas baigtas. Grūdai dar drėgni, dažnai apie 30–35 procentus, džiūsta tik nuo oro. Stresas juodąjį sluoksnį paankstina."
+ },
+ "ripe-sunflower": {
+  "ask": [
+   "Kada saulėgrąžos paruoštos?",
+   "Saulėgrąžų pjūties laikas",
+   "Kokios drėgmės kulti saulėgrąžas?",
+   "Graižai nusvirę ir gelsvi iš apačios, ar jau galima kulti?"
+  ],
+  "answer": "Jos subrendę, kai graižo nugarėlė geltona, o pažiedlapiai paruduoja, bet sėklos dar drėgnos. Leiskite išdžiūti ir kulkite esant apie 10–15 procentų. Ilgai laikyti džiovinkite žemiau 10, o dar ilgiau – iki 8."
+ },
+ "harvest-soybean": {
+  "ask": [
+   "Kokios drėgmės kulti soją?",
+   "Soja paruošta kombainui",
+   "Pupelės per sausos ir skyla",
+   "Lapai nukrito, ankštys rudos, kokios drėgmės siekti bunkeryje?"
+  ],
+  "answer": "Siekite apie 13 procentų; pradėti galima nuo maždaug 14. Daug sausesnės pupelės skyla ir byra pjaunamojoje, ir prarandate svorį, kurį būtumėte pardavę."
+ },
+ "store-cereal-moisture": {
+  "ask": [
+   "Kokio sausumo grūdus laikyti?",
+   "Saugi kviečių drėgmė",
+   "Mano grūdai 16 procentų, ar gali stovėti?",
+   "Noriu kviečius savo sandėlyje laikyti iki kitos vasaros, kiek sausi turi būti?"
+  ],
+  "answer": "Kviečiams, miežiams ir kukurūzams žiemai apie 14 procentų ar mažiau, o vasarai, metams ar karštame klimate – apie 12–13. Drėgnesnius reikia džiovinti ar greit sunaudoti. Taip pat juos atvėsinkite."
+ },
+ "store-oilseed-moisture": {
+  "ask": [
+   "Kokio sausumo rapsus laikyti?",
+   "Saulėgrąžų sėklų sandėliavimas",
+   "Aliejinės sėklos kaista bunkeryje",
+   "Turiu rapsų, saulėgrąžų ir sojos žiemai, kokios drėgmės reikia?"
+  ],
+  "answer": "Aliejinės sėklos turi būti sausesnės nei grūdai. Ilgai laikyti: rapsai ir saulėgrąžos apie 8 procentus, soja apie 11–12. Greit atvėsinkite, nes riebios sėklos gali kaisti ir gesti."
+ },
+ "grain-cool-check": {
+  "ask": [
+   "Kaip išlaikyti sandėlio grūdus sveikus?",
+   "Grūdai kaista bunkeryje",
+   "Karšta vieta bokšte",
+   "Grūdai supilti šilti, o dabar kvepia pelėsiu, kaip juos prižiūrėti?"
+  ],
+  "answer": "Kuo greičiau atvėsinkite vėdindami vėsiu oru: siekite žemiau 15 °C. Kur vasaros karštos, bent iki 18–23 °C. Dažnai tikrinkite temperatūrą ir kvapą, pradžioje kas savaitę. Kylanti temperatūra – įspėjimas: tuos grūdus tuoj pat perkelkite, džiovinkite ar vėsinkite."
+ },
+ "grain-insects": {
+  "ask": [
+   "Kaip apsaugoti grūdus nuo vabzdžių?",
+   "Straubliukai sandėlyje",
+   "Vabalai kviečiuose",
+   "Pernykščiuose grūduose radau mažų rudų vabaliukų, ką daryti prieš naują derlių?"
+  ],
+  "answer": "Prieš pjūtį išvalykite bunkerius, sraigtus, priekabas ir kombainą, pašalinkite išbyrėjusius grūdus ir seną pašarą. Laikykite sausai ir žemiau 15 °C, ten vabzdžiai nesidaugina. Kol šilta, tikrinkite gaudyklėmis kas 10–14 dienų."
+ },
+ "silage-maize": {
+  "ask": [
+   "Kada pjauti silosinius kukurūzus?",
+   "Silosinių kukurūzų sausoji medžiaga",
+   "Pieno linija ties viduriu",
+   "Užsakau rangovą kukurūzų silosui, kiek sausųjų medžiagų turi būti tą dieną?"
+  ],
+  "answer": "Siekite apie 30–35 procentus sausųjų medžiagų visame augale. Pieno linija ties grūdo viduriu rodo, kad laikas tikrinti, bet tiksliai pasako išdžiovintas smulkintas mėginys. Drėgnesni prastai rūgsta, sausesni blogai susispaudžia ir gali pelyti."
+ },
+ "hay-bale-moisture": {
+  "ask": [
+   "Kokio sausumo šieną presuoti?",
+   "Ar jau galima presuoti?",
+   "Dideli ryšuliai ir drėgnas šienas",
+   "Rytoj lis, o šienas ne visai sausas, kokia didžiausia drėgmė presavimui?"
+  ],
+  "answer": "Be konservanto: apie 18–20 procentų mažiems ryšuliams, 15–18 ritiniams, 12–17 dideliems stačiakampiams – kuo didesnis ir tankesnis, tuo sausiau. Drėgnesnis šienas pelija ir gali užsidegti. Patikrinkite storiausias, pavėsingiausias pradalgės vietas."
+ },
+ "hay-heating": {
+  "ask": [
+   "Ar šieno rietuvė gali užsidegti?",
+   "Ryšuliai kaista",
+   "Garuojanti šieno rietuvė",
+   "Sukroviau drėgnokus ryšulius ir dabar šilti, prie kokios temperatūros kviesti pagalbą?"
+  ],
+  "answer": "Jei rūksta ar rodo 80 °C, tuoj pat kvieskite ugniagesius ir rietuvės neardykite. Nuo 65 °C tikrinkite du kartus per dieną, ties 70 – kas kelias valandas. Virš 50 °C stebėkite; gaisras gali kilti praėjus savaitėms po sukrovimo."
+ },
+ "hay-raking": {
+  "ask": [
+   "Kada vartyti ar grėbti šieną?",
+   "Krenta liucernos lapai",
+   "Greičiau išdžiovinti šieną",
+   "Grėbiant liucerną nubyra visi lapai, kada ir kaip ją tvarkyti?"
+  ],
+  "answer": "Nupjovę paskleiskite plačiai, kad greitai džiūtų. Ankštinius grėbkite, kol ne sausesni nei maždaug 35–40 procentų, antraip lapai nubyra. Vartykite daugiausia žolę ir anksti; ankštinius – kuo mažiau."
+ },
+ "potato-skin-set": {
+  "ask": [
+   "Kada kasti bulves sandėliavimui?",
+   "Trinasi bulvių odelė",
+   "Ar bulvės jau paruoštos?",
+   "Lapai nudžiūvę, kaip sužinoti, kad bulvės išsilaikys ir nesutrinta nepus?"
+  ],
+  "answer": "Stipriai patrinkite gumbą nykščiu: odelė neturi nusitrinti. Sunaikinus lapus tai dažnai trunka 2–3 savaites, kartais mažiau, o dar žalias nudžiovintas – ilgiau. Kaskite sausu oru, elkitės švelniai ir prieš sandėliuodami greitai nudžiovinkite."
+ },
+ "diagnose-problem": {
+  "ask": [
+   "Kas kenkia mano pasėliui?",
+   "Keistos dėmės lauke",
+   "Liga, kenkėjas ar kas kita?",
+   "Lauko dalyje kažkas negerai, nežinau, ar vabalas, grybelis, ar mano purškimas, nuo ko pradėti?"
+  ],
+  "answer": "Žiūrėkite į raštą. Tiesios juostos ar purkštuvo pločio ruožai rodo techniką ar chemikalus. Plintančios dėmės – ligas ar kenkėjus: patikrinkite lapus, stiebą ir šaknis, ieškokite vabzdžių ir išmatų. Jei abejojate, siųskite mėginį į laboratoriją."
+ },
+ "threshold": {
+  "ask": [
+   "Ar verta purkšti nuo šio kenkėjo?",
+   "Keli amarai, ar veikti?",
+   "Kenksmingumo riba",
+   "Matau vabzdžių pasėlyje, kaip nuspręsti, ar jie kainuos daugiau nei purškimas?"
+  ],
+  "answer": "Vienas kenkėjas dar ne priežastis purkšti. Skaičiuokite keliose vietose ir palyginkite su konsultantų nurodyta riba tam pasėliui ir tarpsniui: purkškite tik kai nuostolis didesnis už kainą. Stebėkite ir naudingus vabzdžius."
+ },
+ "bees": {
+  "ask": [
+   "Kada purkšti, kad nekenkčiau bitėms?",
+   "Bitės žydinčiuose rapsuose",
+   "Apsaugoti apdulkintojus",
+   "Rapsus reikia purkšti, bet jie pilnai žydi, o kaimynas laiko bites, ką daryti?"
+  ],
+  "answer": "Nepurkškite to, ką lanko bitės, nei pasėlio, nei žydinčių piktžolių. Jei būtina, laikykitės etiketės įspėjimo dėl bičių, purkškite vėlai vakare, kai jos namie, neleiskite dulksnai nunešti ir praneškite bitininkui."
+ },
+ "resistance": {
+  "ask": [
+   "Kodėl piktžolė liko gyva po purškimo?",
+   "Atsparumas herbicidams",
+   "Vėl ta pati piktžolės dėmė",
+   "Pelinės pašiaušėlės stovi žalios tarp žuvusių metai iš metų, ar jos atsparios ir ką daryti?"
+  ],
+  "answer": "Žali augalai šalia žuvusių tos pačios rūšies – įspėjimas. Neleiskite jiems subrandinti sėklų ir atiduokite ištirti. Keiskite veikimo būdą, ne tik prekės ženklą, ir naudokite sėjomainą bei mechaninę kontrolę."
+ },
+ "spray-wind": {
+  "ask": [
+   "Prie kokio vėjo galima purkšti?",
+   "Ar per vėjuota purkšti?",
+   "Visiška tyla, ar purkšti?",
+   "Šįryt pučia šiek tiek vėjelio, gerai ar blogai išvažiuoti su purkštuvu?"
+  ],
+  "answer": "Lengvas pastovus vėjelis, apie 3–15 kilometrų per valandą, pučiantis nuo jautrių vietų. Nepurkškite visiškoje tyloje, gūsiuose ar kintant vėjui. Etiketė ir vietos taisyklės gali būti griežtesnės."
+ },
+ "inversion": {
+  "ask": [
+   "Kas yra temperatūros inversija?",
+   "Ramus vakaras, rūkas žemumoje",
+   "Dūmai kabo horizontaliai, ar purkšti?",
+   "Giedras ramus vakaras, traktoriaus dulkės tik kybo ore, ar saugu purkšti?"
+  ],
+  "answer": "Tada nepurkškite. Vėsus oras įstrigęs prie žemės, todėl smulkūs lašeliai kybo ir nuskrenda toli. Požymiai: giedri ramūs vakarai ar ankstyvi rytai, horizontaliai kabantys dūmai ar dulkės, rūkas žemumose. Palaukite, kol saulė ir vėjelis išmaišys orą."
+ },
+ "delta-t": {
+  "ask": [
+   "Kas yra Delta T purškiant?",
+   "Ar per karšta ir sausa purkšti?",
+   "Delta T reikšmė",
+   "Meteostotis rodo Delta T, kokiame intervale purkšti?"
+  ],
+  "answer": "Delta T – tai sauso ir šlapio termometro temperatūrų skirtumas. Apie 2–8 gerai. Virš 10 lašeliai greit išdžiūsta, tad atsargiai ar sustokite. Žemiau 2 lieka šlapi ir gali nunešti, ypač per inversiją."
+ },
+ "rain-after-spray": {
+  "ask": [
+   "Kiek prieš lietų galima purkšti?",
+   "Artėja lietus, ar verta?",
+   "Nupurškus iškart palijo",
+   "Purškiau prieš valandą ir dabar pliaupia, ar sugadinau ir ar kartoti?"
+  ],
+  "answer": "Priklauso nuo produkto: nuo mažiau nei valandos iki daugelio valandų, tad etiketėje perskaitykite atsparumo lietui laiką. Greit po purškimo lijęs lietus daug nuplauna. Nepurkškite iš naujo, nepatikrinę etiketės ribų."
+ },
+ "radiation-frost": {
+  "ask": [
+   "Ar šiąnakt bus šalna?",
+   "Giedra ir tylu, ar bus šalna?",
+   "Kodėl pašalo tik žemumoje?",
+   "Po vėsios dienos vakaras giedras ir ramus, ar rytą laukti žalos?"
+  ],
+  "answer": "Giedra, tyli naktis su sausu oru gali atnešti šalną net po šiltos dienos, pirmiausia žemumose. Debesys ar vėjas ją sulaiko. Žemas rasos taškas vakare – įspėjimas. Šaltas įsiveržęs vėjas atneša kitokį šalnų tipą, su kuriuo kovoti sunkiau."
+ },
+ "storm-clouds": {
+  "ask": [
+   "Ar tie debesys reiškia krušą?",
+   "Auga aukštas debesis",
+   "Krušos požymiai",
+   "Virš kalvų auga milžiniškas žiedkopūsčio debesis plokščiu viršumi, ko laukti?"
+  ],
+  "answer": "Greitai augantis aukštas debesis, paskui plokščia priekalo viršūnė, reiškia perkūniją; virš priekalo verdančios viršūnės rodo krušą. Pasislėpkite iki jai ateinant ir sekite orų radarą bei įspėjimus."
+ },
+ "rain-clouds": {
+  "ask": [
+   "Ar iš debesų matyti, kad lis?",
+   "Ratas aplink saulę",
+   "Plona migla danguje",
+   "Dangus pabalo ir aplink saulę ratas, kiek turiu laiko su šienu?"
+  ],
+  "answer": "Aukšti ploni debesys, tirštėjantys į pieno baltumo šydą, dažnai su ratu, gali reikšti artėjantį lietų, o jį atneša paskui žemesni pilki sluoksniai. Tai tik užuomina, tad patikrinkite prognozę ir radarą."
+ },
+ "wind-chill": {
+  "ask": [
+   "Kuo pavojingas šaltas vėjas?",
+   "Darbas lauke šaltyje ir vėjyje",
+   "Nušalimo pavojus",
+   "Minus penkiolika ir stiprus vėjas, o reikia taisyti šėryklą lauke, kiek galiu būti?"
+  ],
+  "answer": "Uždenkite visą odą. Vėjas greitina šilumos netekimą: kai juntama temperatūra apie -28, nuoga oda gali nušalti per 10–30 minučių, o dar žemiau – per kelias. Tikrinkite veidą ir rankas: nutirpusi ar pabalusi oda – eikite į šilumą."
+ },
+ "dew": {
+  "ask": [
+   "Kodėl kartais rytais gausi rasa?",
+   "Pasėlis rytą šlapias",
+   "Kada rasa nudžius?",
+   "Noriu anksti pradėti kulti, bet viskas permirkę, kada rasa susidaro ir ko tikėtis?"
+  ],
+  "answer": "Rasa susidaro giedromis ramiomis naktimis, kai žemė greit vėsta, o po gero lietaus jos daugiau. Ji dingsta, kai saulė ir vėjelis nudžiovina. Prieš pradėdami patikrinkite mėginio drėgmę, ne laikrodį."
+ },
+ "plough-front-furrow": {
+  "ask": [
+   "Pirma vaga per siaura ar per plati",
+   "Pirma vaga nesutampa su kitomis",
+   "Kaip nustatyti priekinės vagos plotį?",
+   "Po apsisukimo pradinė vaga platesnė už kitas, kodėl?"
+  ],
+  "answer": "Išmatuokite pirmą vagą ir palyginkite su kitomis. Pirma įsitikinkite, kad plūgas eina tiesiai už traktoriaus. Tada suderinkite priekinės vagos pločio reguliatoriumi. Jei juo nepasiekiate, patikrinkite traktoriaus ratų nustatymą."
+ },
+ "plough-pulls-side": {
+  "ask": [
+   "Plūgas traukia į vieną šoną",
+   "Su plūgu traktorių neša į šoną",
+   "Plūgas neina tiesiai už traktoriaus",
+   "Vienoje pusėje labai dyla šoninės plokštės, plūgas eina kreivai"
+  ],
+  "answer": "Apverčiamo plūgo pirma patikrinkite: abiejose galinėse padangose vienodas slėgis, abi kėlimo traukės vienodo ilgio, priekinė vėžė apie 5–10 cm platesnė už galinę. Tada patikrinkite, ar plūgo statramsčiai stovi 90° kampu į žemę."
+ },
+ "plough-depth-level": {
+  "ask": [
+   "Kaip nustatyti arimo gylį?",
+   "Plūgas gale giliau nei priekyje",
+   "Gylį nustatyti ratu ar hidraulika?",
+   "Plūgas eina nelygiai, ką sukti?"
+  ],
+  "answer": "Pirma darbinį gylį nustatykite plūgo atraminiu ratu. Tada reguliuokite traktoriaus pakabą, kad plūgo sija būtų lygiagreti žemei ir visi korpusai dirbtų vienodu gyliu. Galinės vagos gylį patikrinkite abiem važiavimo kryptimis."
+ },
+ "plough-two-ways-differ": {
+  "ask": [
+   "Apverčiamas plūgas dirba skirtingai į abi puses",
+   "Kairės ir dešinės vagos atrodo nevienodai",
+   "Pirmyn gerai, atgal blogai ariasi",
+   "Kodėl arimas nevienodas abiejose apsisukimo pusėse?"
+  ],
+  "answer": "Patikrinkite, ar abiejose galinėse padangose vienodas slėgis ir abi kėlimo traukės vienodo ilgio: matyti net mažas skirtumas. Tada abi puses nustatykite, kad plūgo statramsčiai stovėtų 90° kampu į žemę, tiksliai derindami atramomis."
+ },
+ "plough-trash-burial": {
+  "ask": [
+   "Plūgas neužverčia šiaudų ir ražienų",
+   "Liekanos lieka ant viršaus",
+   "Plūgas kemšasi šiaudais",
+   "Kaip nustatyti priešpjovį ir diskinį peilį?"
+  ],
+  "answer": "Sulėtinkite: per didelis greitis neleidžia užversti liekanų ir dėvi metalą. Diskinį peilį pastatykite stačiai, 1–2 cm plačiau nei vaga, o priešpjovį arti už disko ir sekliai, apie 2–5 cm."
+ },
+ "disc-ridge-middle": {
+  "ask": [
+   "Lėkštinė palieka gūbrį viduryje",
+   "Po lėkščiavimo lieka vaga ar duburys",
+   "Diskai sumeta žemę į liniją",
+   "Kaip nustatyti lėkštinės diskų kampą?"
+  ],
+  "answer": "Paprastai galinės eilės per daug meta žemę į vidų. Išlyginkite akėčias, tada galinei eilei duokite mažesnį kampą arba priekinei didesnį. Galinė neturi pjauti giliau už priekinę. Per arti suartintos galinės eilės irgi palieka gūbrį."
+ },
+ "seedbed-smear": {
+  "ask": [
+   "Sėklos guolis tepasi ir apsitraukia pluta",
+   "Ar galima akėti drėgną?",
+   "Kaip giliai dirbti sėklos guolį?",
+   "Grumstuotas ar užteptas guolis, kas ne taip?"
+  ],
+  "answer": "Nedirbkite šlapios žemės: ji tepasi ir susislegia. Dirbkite ne giliau nei sėjos gylis ir kuo mažiau pravažiavimų. Siekite tvirto pagrindo po smulkiais trupiniais, bet ne dulkių, kurios po lietaus apsitraukia pluta."
+ },
+ "drill-calibrate": {
+  "ask": [
+   "Kaip kalibruoti sėjamąją?",
+   "Patikrinti, ar sėjamoji išberia tiek, kiek reikia",
+   "Sėjamoji sėja per daug arba per mažai",
+   "Kaip atlikti sėjos testą sukant ratą?"
+  ],
+  "answer": "Suskaičiuokite varomojo rato apsisukimus per pažymėtą atstumą. Pakelkite ratą, tiek kartų pasukite ir surinkite sėklą. Pasverkite ir apskaičiuokite kilogramus į hektarą. Reguliuokite ir kartokite, kol priartės: iki maždaug 5 procentų gerai, virš 10 ne."
+ },
+ "drill-one-row-off": {
+  "ask": [
+   "Viena sėjamosios eilė sėja daugiau",
+   "Sėkla tarp eilių nevienoda",
+   "Vienas noragėlis duoda mažiau",
+   "Kiek eilės gali skirtis viena nuo kitos?"
+  ],
+  "answer": "Surinkite sėklą iš kiekvieno noragėlio atskirai ir pasverkite. Jei kuris aiškiai skiriasi nuo vidurkio, apie 10% ar daugiau, patikrinkite jo dozavimo mazgą, ar nesusidėvėjęs ir nepažeistas. Pažiūrėkite, ar sėklos vamzdelis nesulenktas ir neužsikimšęs."
+ },
+ "drill-speed": {
+  "ask": [
+   "Kaip greitai galima sėti?",
+   "Ar greitas važiavimas kenkia sėjos gyliui?",
+   "Javų sėjamosios greitis",
+   "Greičiau važiuojant sėklos gylis šokinėja"
+  ],
+  "answer": "Vieno teisingo greičio nėra. Važiuokite tik tiek greitai, kad gylis liktų vienodas. Per greitai – žemė mėtoma iš eilės į kitą, gylis nelygus ir blogai užsidaro vaga. Pakaskite ir patikrinkite darbiniu greičiu."
+ },
+ "tramline-widths": {
+  "ask": [
+   "Kaip suderinti sėjamosios ir purkštuvo plotį vėžėms?",
+   "Kokį technologinių vėžių ritmą naudoti?",
+   "Purkštuvas 24 m, sėjamoji 4 m",
+   "Vėžės netinka mano purkštuvui"
+  ],
+  "answer": "Purkštuvo plotį padalykite iš sėjamosios pločio. Nelyginis sveikas skaičius duoda paprastas simetriškas vėžes. Lyginiam reikia pusės pločio pirmo pravažiavimo ar vienos pusės vėžių. Tokie kaip 2,5 veikia tik jei sėjamoji turi tokį ritmą."
+ },
+ "planter-skips-doubles": {
+  "ask": [
+   "Sėjamoji palieka praleidimus ir dvigubus",
+   "Tarpai ir dvigubos sėklos kukurūzų eilėje",
+   "Kaip pašalinti praleidimus vakuuminėje sėjamojoje?",
+   "Kukurūzų pasėlis skylėtas, ką tikrinti?"
+  ],
+  "answer": "Praleidimai kainuoja daugiau derliaus nei dvigubi. Vakuuminėje sėjamojoje praleidimams didinkite vakuumą, o dvigubiems mažinkite. Jei nepadeda, patikrinkite, ar nesusidėvėję sėklos vamzdeliai, nesusidėvėjęs ar nesulinkęs dozavimo diskas ir ar nėra šiukšlių dozatoriuje."
+ },
+ "planter-speed": {
+  "ask": [
+   "Kaip greitai sėti kukurūzus?",
+   "Sėjos greitis ir sėklų atstumas",
+   "Tikslios sėjos sėjamosios greitis",
+   "Ar galiu sėti 12 kilometrų per valandą?"
+  ],
+  "answer": "Įprasta kukurūzų sėjamąja važiuokite apie 6–8 km/h; greičiau – atstumai nelygūs. Didelio greičio sėjamosios išlaiko atstumus iki maždaug 16 km/h, bet joms reikia didesnės prispaudimo jėgos. Nelygia žeme – lėčiau."
+ },
+ "planter-slot-open": {
+  "ask": [
+   "Už sėjamosios neužsidaro vagutė",
+   "Šlapiai žemei suspaustos vagos sienelės",
+   "Kokie uždarymo ratai šlapiai žemei?",
+   "Šaknys auga į šoną palei sėjos vagutę"
+  ],
+  "answer": "Šlapioje žemėje geriausia palaukti. Nesėkite per sekliai. Sumažinkite sėjos sekcijos ir uždarymo ratų spaudimą, nes per didelis suspaudžia vagos sieneles. Dygliuotas uždarymo ratas padeda jas suardyti ir uždaryti."
+ },
+ "spreader-tray-test": {
+  "ask": [
+   "Kaip atlikti barstytuvo padėklų testą?",
+   "Patikrinti, ar trąšos pasklinda tolygiai",
+   "Kaip žinoti, ar barstymo raštas teisingas?",
+   "Pasėlyje juostos nuo barstytuvo"
+  ],
+  "answer": "Sustatykite padėklus vienodais atstumais per visą darbinį plotį. Važiuokite su barstytuvu tris kartus: kraštine kaire, vidurine ir kraštine dešine vėže, kad surinktumėte visą raštą. Kiekius palyginkite matavimo cilindruose."
+ },
+ "spreader-cv": {
+  "ask": [
+   "Ką reiškia barstytuvo testo CV?",
+   "Koks barstymo tolygumas pakankamai geras?",
+   "Ar 12% variacija priimtina?",
+   "Kaip tolygiai turi būti barstomos trąšos?"
+  ],
+  "answer": "CV rodo barstymo netolygumą: kuo mažiau, tuo geriau. Apie 10% ar mažiau gerai. Virš 15% reguliuokite barstytuvą. Juostos dažnai matyti tik virš maždaug 20%, tad testuokite padėklais, ne iš akies."
+ },
+ "spreader-level-height": {
+  "ask": [
+   "Barstytuvas daugiau meta į vieną pusę",
+   "Ar barstytuvas turi stovėti lygiai?",
+   "Kokiame aukštyje laikyti barstytuvą virš pasėlio?",
+   "Nelygus barstymo raštas, ką pirma tikrinti?"
+  ],
+  "answer": "Žiūrėkite iš galo, ar barstytuvas lygus, kitaip meta nelygiai. Aukštį virš pasėlio nustatykite, kaip nurodo instrukcija. Tada patikrinkite diskus, mentes ir byrėjimo vietą pagal trąšas ir plotį, o testuokite padėklais."
+ },
+ "spreader-urea-width": {
+  "ask": [
+   "Ar karbamidą galima barstyti tokiu pat pločiu?",
+   "Kodėl karbamidas plačiai pasklinda nelygiai?",
+   "Karbamidas ir vėjas barstant",
+   "Mišrios trąšos barstant atsiskiria"
+  ],
+  "answer": "Paprastai ne. Karbamidas lengvesnis, apie 0,7–0,8 kg litre, o amonio salietra su kalkėmis apie 1,0, tad lekia trumpiau ir gali reikėti siauresnio pločio bei kitų nustatymų. Lengvų ir sunkių granulių mišiniai gali atsiskirti."
+ },
+ "fertiliser-granule-quality": {
+  "ask": [
+   "Kaip patikrinti trąšų kokybę?",
+   "Kam trąšų sietų dėžutė?",
+   "Kokio granulių dydžio reikia plačiam barstymui?",
+   "Ar trąšų kokybė keičia barstytuvo nustatymą?"
+  ],
+  "answer": "Naudokite sietų dėžutę: geros trąšos turi apie 80% granulių tarp 2 ir 4 mm. Stambesnės lekia toliau. Silpnos granulės dūžta į mentes. Tikrinkite kiekvieną partiją, nes fizinė kokybė kinta ir lemia teisingą nustatymą."
+ },
+ "spreader-headland-edge": {
+  "ask": [
+   "Kaip barstyti iki lauko krašto?",
+   "Galulaukėje trąšų per mažai ar per daug",
+   "Trąšos nuskrieja už ribos",
+   "Kada įjungti barstytuvą galulaukėje?"
+  ],
+  "answer": "Naudokite savo trąšoms skirtą kraštinį ar galulaukės nustatymą. Prie ribų ir vandens link krašto mažinkite. Įjunkite ir išjunkite reikiamu atstumu nuo galulaukės: GPS valdymu ar žymomis, ne iš akies."
+ },
+ "spreader-bout-marking": {
+  "ask": [
+   "Kaip tiksliai išlaikyti barstymo plotį?",
+   "Ar platiems barstymams reikia navigacijos?",
+   "Vėžės ar GPS barstytuvui?",
+   "Juostos, nes pravažiavimai ne tuo atstumu"
+  ],
+  "answer": "Jei barstymo plotis 12 m ir daugiau, žymėkite jį technologinėmis vėžėmis, laikinomis žymomis ar GPS navigacija, nes raštas veikia tik teisingu atstumu. Tikslesnė navigacija ar autopilotas pagerina, o darbinis plotis turi atitikti padėklų testą."
+ },
+ "spray-nozzle-wear": {
+  "ask": [
+   "Kada keisti purkštuvo purkštukus?",
+   "Kaip patikrinti susidėvėjusius purkštukus?",
+   "Purkštukų išpurškimas skiriasi išilgai sijos",
+   "Bendras kiekis teisingas, bet kai kurie purkštukai purškia daugiau"
+  ],
+  "answer": "Kiekvieną purkštuką gaudykite vieną minutę darbiniu slėgiu. Keiskite tuos, kurie nuo nominalo skiriasi daugiau nei 10% arba nuo sijos vidurkio daugiau nei 5%. Tikrinkite visus: su blogais bendras kiekis gali atrodyti teisingas."
+ },
+ "sprayer-calibrate-when": {
+  "ask": [
+   "Kada ir kur kalibruoti purkštuvą?",
+   "Ar galima kalibruoti kieme?",
+   "Kalibruoti iš naujo pakeitus purkštukus",
+   "Kodėl kalibruoti ant betono negerai?"
+  ],
+  "answer": "Kalibruokite kiekvieno sezono pradžioje ir pakeitę purkštukus, slėgį, siurblį, traktorių ar padangas. Greitį matuokite lauke su pusiau pilnu baku, ne ant kieto kelio, kur rezultatas išeina neteisingas."
+ },
+ "spray-pressure-droplets": {
+  "ask": [
+   "Kokiu slėgiu purkšti?",
+   "Ar didesnis slėgis duoda geresnį padengimą?",
+   "Smulkūs ar stambūs lašai?",
+   "Noriu daugiau litrų, ar galiu kelti slėgį?"
+  ],
+  "answer": "Laikykitės purkštukų lentelės. Stambiems lašams ir mažesniam nunešimui naudokite apatinę ribą: paprastiems plyšiniams dažnai 2–3 barai, bet daugeliui injektorinių reikia 3 barų ar daugiau. Daugiau litrų – stambesni purkštukai."
+ },
+ "spray-boom-height": {
+  "ask": [
+   "Kokiame aukštyje laikyti sijas?",
+   "Purškimas dryžuotas, ar sija per žemai?",
+   "Sija šokinėja ant nelygios žemės",
+   "Koks teisingas aukštis virš pasėlio?"
+  ],
+  "answer": "Siją laikykite kuo žemiau, kol raštas lygus: virš pasėlio viršaus purkštukai turi dvigubai persidengti. 110° purkštukams tai maždaug 40–50 cm, kai tarpas 50 cm. Aukščiau vėjas stipresnis. Plačiai sijai naudokite aukščio valdymą ar važiuokite lėčiau."
+ },
+ "spray-speed": {
+  "ask": [
+   "Kaip greitai galima važiuoti su purkštuvu?",
+   "Ar lėtesnis važiavimas mažina nunešimą?",
+   "Greitai važiuojant sija siūbuoja",
+   "Ar pakraštyje važiuoti lėčiau?"
+  ],
+  "answer": "Mažesnis greitis ir slėgis mažina nunešimą, kol norma, tūris ir purškimo kokybė atitinka etiketę. Greitai važiuojant sija šokinėja; naudokite aukščio valdymą ar lėtinkite. Pakeitę purškimo greitį kalibruokite iš naujo."
+ },
+ "sprayer-fill-order": {
+  "ask": [
+   "Kokia eile pildyti purkštuvo baką?",
+   "Ar pirma pilti vandenį?",
+   "Maišant du produktus, kurį pilti pirmą?",
+   "Stiklainio testas prieš maišymą"
+  ],
+  "answer": "Pirma perskaitykite etiketę: jos maišymo eilė svarbiausia. Kitu atveju pripilkite maždaug pusę bako švaraus vandens, įjunkite maišytuvą, dėkite miltelius ir granules, tada skysčius, o paviršiaus aktyviąsias medžiagas paskutines. Niekada nepilkite koncentrato į tuščią baką. Stiklainio testas parodo, ar mišinys suderinamas."
+ },
+ "sprayer-cleanout": {
+  "ask": [
+   "Kaip išplauti purkštuvą po purškimo?",
+   "Plauti baką tris kartus",
+   "Kur išpurkšti plovimo vandenį?",
+   "Ar valyti purkštuvą kasdien?"
+  ],
+  "answer": "Skalaukite bent tris kartus, kiekvieną maždaug 10% bako tūrio, ir skalavimo vandenį išpurkškite ant apdoroto pasėlio, kur leidžia etiketė. Išsukite ir išvalykite purkštukus, tinklelius ir galų dangtelius. Vandenį laikykite toliau nuo šulinių ir upelių."
+ },
+ "slurry-tanker-speed": {
+  "ask": [
+   "Kaip kalibruoti srutovežį?",
+   "Kokiu greičiu važiuoti norimai srutų normai?",
+   "Matuoti, per kiek laiko ištuštėja cisterna",
+   "Kiek srutų išpilu į hektarą?"
+  ],
+  "answer": "Pamatuokite, per kiek ištuštėja pilna cisterna. Kubinius metrus padauginkite iš 600, padalykite iš pločio metrais, iš kubų į hektarą ir iš minučių – gausite km/h. Taigi 10 m³ per 2 minutes, 10 metrų plotis ir 30 m³ į hektarą – tai 10 km/h."
+ },
+ "slurry-weather": {
+  "ask": [
+   "Kada tinka paskleisti srutas?",
+   "Srutos prieš lietų, ar blogai?",
+   "Kaip prarasti mažiau azoto iš srutų?",
+   "Skleisti srutas vėsiu ar šiltu oru?"
+  ],
+  "answer": "Skleiskite ant žemės, kuri išlaiko cisterną, vėsiu, drėgnu, apniukusiu oru su mažu vėju: mažiau azoto nueina į orą. Neskleiskite prieš smarkų lietų, kuris nuplauna. Laikykitės vietos draudžiamų datų ir atstumų."
+ },
+ "manure-tarp-test": {
+  "ask": [
+   "Kaip patikrinti, kiek mėšlo išbarsto barstytuvas?",
+   "Brezento testas mėšlo barstytuvui",
+   "Kalibruoti tirštojo mėšlo barstytuvą",
+   "Kiek tonų į hektarą barsto mano mėšlo kratytuvas?"
+  ],
+  "answer": "Prismeikite žinomo dydžio brezentą. Barstykite per jį kaip įprastai, tada pravažiavimus abipus įprastu atstumu. Pasverkite, kas nukrito: 1 kg į m² – tai 10 t/ha. Pakartokite kelis kartus ir imkite vidurkį."
+ },
+ "roll-cereals-spring": {
+  "ask": [
+   "Ar pavasarį voluoti žieminius javus?",
+   "Kada jau per vėlu voluoti?",
+   "Lygus ar žiedinis volas?",
+   "Ar voluoti padeda nuo išgulimo?"
+  ],
+  "answer": "Voluokite, kai žemė pakankamai sausa ir pasėlis auga, ne per šalną ir ne labai sausoje grumstuotoje žemėje. Baikite iki stiebo augimo. Tarp volavimo ir purškimo palikite bent 7–10 dienų ir laikykitės etiketės."
+ },
+ "hoe-depth-speed": {
+  "ask": [
+   "Kaip giliai ir greitai purenti tarpueilius?",
+   "Kaupimo greitis javuose",
+   "Kaupikas užmeta žemę ant pasėlio",
+   "Spyruoklinės akėčios ar kaupikas seklioms piktžolėms?"
+  ],
+  "answer": "Purenkite kuo sekliau, kad dar nukirstų visas piktžoles: gilesnis darbas iškelia daugiau sėklų ir džiovina žemę. Jautriuose pasėliuose ar tarpsniuose važiuokite apie 3–5 km/h, didesniuose 5–10 km/h. Greičiau mėto žemę ant pasėlio; naudokite apsaugas ar diskus."
+ },
+ "hoe-timing": {
+  "ask": [
+   "Kada geriausia kaupti ar akėti?",
+   "Javų akėjimas: kuriame tarpsnyje?",
+   "Po kaupimo piktžolės atsigauna",
+   "Akėčios pažeidė pasėlį"
+  ],
+  "answer": "Važiuokite, kai piktžolės smulkios, nuo baltų siūlelių iki sėklalapių. Dygstančių javų nelieskite; akėkite sekliai ir lėtai nuo 1–2 lapų, saugiau nuo 3, ir baikite iki stiebo augimo. Rinkitės sausą žemę ir saulėtą, vėjuotą orą."
+ },
+ "mow-height": {
+  "ask": [
+   "Kokiu aukščiu pjauti žolę silosui?",
+   "Per žemai pjaunant gadinasi pašaras",
+   "Koks ražienos aukštis šienui?",
+   "Ar 3 cm per žemai pjauti?"
+  ],
+  "answer": "Žolę pjaukite maždaug 5–7 cm aukštyje. Aukščiau, iki maždaug 8 cm, ant nelygios ar akmeningos žemės ir jaunuose žolynuose. Žemiau į pašarą patenka žemių ir žolė lėčiau atželia."
+ },
+ "tedder-rake-height": {
+  "ask": [
+   "Kaip žemai nustatyti vartytuvą ir grėblį?",
+   "Grėblys į silosą prikrauna žemių",
+   "Spyruoklės drasko žemę",
+   "Silose per daug pelenų, ar kaltas vartytuvas?"
+  ],
+  "answer": "Pirštus nustatykite, kad niekada neliestų žemės: ties ražienos aukščiu ar kiek žemiau, apie 1 cm. Patikrinkite kiekviename lauke. Geriau palikti truputį žolės, nei atsivežti žemių. Ratiniai grėbliai prikabina daugiau žemių nei rotoriniai."
+ },
+ "tedding-when": {
+  "ask": [
+   "Ar vartyti žolę?",
+   "Kada vartyti silosui?",
+   "Sunki žolė nevysta, ką daryti?",
+   "Kiek laiko žolė turi vytinti?"
+  ],
+  "answer": "Sunkų derlių arba prastu džiūvimo oru vartykite iškart po šienavimo ir paskleiskite per visą plotą. Siekite, kad būtų paruošta maždaug per parą. Neperdžiovinkite: prarandami lapai ir silosas lengviau kaista."
+ },
+ "silage-dm-bale": {
+  "ask": [
+   "Kiek sausųjų medžiagų prieš presuojant silosą?",
+   "Kokio drėgnumo žolė silosiniams ritiniams?",
+   "Kiek plėvelės sluoksnių ant ritinio?",
+   "Ar 40% sausųjų medžiagų per sausa siloso ryšuliams?"
+  ],
+  "answer": "Prieš presuodami išvytinkite iki maždaug 30–45% sausųjų medžiagų. Darykite tankius lygius ryšulius, apvyniokite greit po presavimo ir naudokite šešis sluoksnius, ypač sausai ar stiebuotai žolei. Venkite pakelti žemių."
+ },
+ "combine-loss-count": {
+  "ask": [
+   "Kaip išmatuoti kombaino nuostolius?",
+   "Kiek grūdų ant žemės jau per daug?",
+   "Ar mano kombainas barsto kviečius?",
+   "Greitas nuostolių patikrinimas su rėmeliu"
+  ],
+  "answer": "Sustokite, pavažiuokite atbulas ir surinkite grūdus rėmelyje ant žemės: 10 g ant 1 m² – tai 100 kg į hektarą. Už mašinos, išjungus smulkintuvo sklaidytuvą, viso pjovimo nuostolis guli siauroje pradalgėje: padauginkite iš pradalgės pločio ir padalykite iš pjovimo pločio."
+ },
+ "combine-loss-where": {
+  "ask": [
+   "Nuostoliai nuo pjaunamosios ar nuo mašinos?",
+   "Kiek kombaino nuostolių priimtina?",
+   "Kur dingsta mano kviečiai?",
+   "Kaip atskirti pjovimo ir kūlimo nuostolį?"
+  ],
+  "answer": "Suskaičiuokite nepjautame pasėlyje, ražienoje ir už mašinos. Nepjautame – nuostolis iki pjūties; ražiena minus nepjautas – pjaunamoji; už mašinos, paskleista per visą plotį, minus ražiena – mašina. 1–2% gerai."
+ },
+ "combine-threshing": {
+  "ask": [
+   "Bunkeryje skaldyti grūdai, ką keisti?",
+   "Už kombaino neiškultos varpos",
+   "Pobūgnis ir būgno greitis: ką pirma?",
+   "Kaip reguliuoti kūlimą kviečiams?"
+  ],
+  "answer": "Skaldyti grūdai ar susmulkinti šiaudai: kuliama per smarkiai, tad lėtinkite būgną ar praverkite pobūgnį. Neiškultos varpos: greitinkite būgną ar pritraukite pobūgnį. Keiskite po vieną mažu žingsniu ir tikrinkite; instrukcija nurodo, ką pirmą."
+ },
+ "combine-fan-sieves": {
+  "ask": [
+   "Kaip nustatyti kombaino ventiliatorių ir sietus?",
+   "Grūdų grįžtamoje dalyje",
+   "Grūdus išpučia atgal ventiliatorius",
+   "Viršutinis sietas apkrautas medžiaga"
+  ],
+  "answer": "Viršutinio sieto priekis turi būti švarus, galas neštis tik šiukšles. Sietas uždengtas – daugiau vėjo. Priekinė pusė plika – mažiau. Grūdai gale – truputį praverkite. Grūdai nuostoliuose: ventiliatorius per stiprus ar silpnas arba sietas per uždarytas."
+ },
+ "combine-speed-losses": {
+  "ask": [
+   "Grūdai krenta iš kombaino galo, ką dabar?",
+   "Ar galiu su kombainu važiuoti greičiau?",
+   "Dideli kratytuvų nuostoliai",
+   "Kombainas perkrautas, kiek lėtinti?"
+  ],
+  "answer": "Pirma sulėtinkite: perkrautam kombainui nuostoliai sparčiai auga, ir net truputį lėčiau labai padeda. Laikykite tolygų padavimą ir pilnas darbines variklio apsukas. Jei tęsiasi, patikrinkite būgną, sietus ir ventiliatorių."
+ },
+ "combine-header-loss": {
+  "ask": [
+   "Už pjaunamosios lieka ištisos varpos",
+   "Grūdai byra kombaino priekyje",
+   "Kaip nustatyti lenktuvą?",
+   "Kodėl pjaunamoji praranda grūdus?"
+  ],
+  "answer": "Lieka varpos: pjaukite žemiau, o lenktuvą nustatykite pakankamai žemai ir greitai, kad paguldytų jas ant stalo. Lenktuvą laikykite kiek priekyje peilio ir truputį greičiau nei važiuojate. Byra grūdai: per greitas lenktuvas, atšipęs peilis ar per didelis greitis."
+ },
+ "lodged-crop": {
+  "ask": [
+   "Kaip nukulti išgulusį pasėlį?",
+   "Išgulę javai, kuria kryptimi pjauti?",
+   "Varpų kėlikliai ant pjaunamosios",
+   "Ar sulėtinti išgulusiame pasėlyje?"
+  ],
+  "answer": "Nuleiskite pjaunamąją, įtaisykite varpų kėliklius kiek virš žemės, lenktuvą patraukite, kad keltų varpas, ir važiuokite lėtai. Pjaukite prieš pasvirimą, kad varpos būtų link pjaunamosios, arba, jei reikia, viena kryptimi. Tikėkitės didesnių nuostolių."
+ },
+ "potato-bruising": {
+  "ask": [
+   "Kaip nesudaužyti bulvių kasant?",
+   "Bulvių kombainas žaloja gumbus",
+   "Kritimo aukštis kombaine",
+   "Nustatyti bulvių kombainą, kad mažiau žalotų"
+  ],
+  "answer": "Kiekvieną kritimą laikykite mažesnį nei apie 15 cm ir paminkštinkite kietas vietas. Transporteriai turi būti pilni ir su truputį žemių kaip pagalve, nesukite jų greičiau, nei reikia. Kaskite, kai žemė apie 10°C ar šiltesnė: šalti gumbai lengvai susimuša."
+ },
+ "beet-lifting": {
+  "ask": [
+   "Kaip sumažinti runkelių nuostolius kasant?",
+   "Cukrinių runkelių kasimo gylis ir greitis",
+   "Runkelių kombainas palieka šaknis",
+   "Ar ne per žemai nupjaunami lapai?"
+  ],
+  "answer": "Dažnai tikrinkite už kombaino. Liko šaknų ar nulaužti galai: kaskite giliau, lėtinkite ir patikrinkite noragus. Pažeistos šaknys: mažinkite turbinų ir transporterių greitį. Daug žemių: valykite stipriau. Nuimkite tik lapus, galvos nepjaukite."
+ },
+ "guidance-overlap-saving": {
+  "ask": [
+   "Kiek persidengimo sutaupo navigacija?",
+   "Ar autopilotas atsipirks dėl persidengimo?",
+   "Koks persidengimas vairuojant ranka?",
+   "Ar navigacija padeda mažuose laukuose?"
+  ],
+  "answer": "Vairuojant ranka persidengimas dažnai apie 3–10 procentų pločio, o navigacija nemažą dalį nukerta. Išsimatuokite savąjį ir paskaičiuokite tą procentą nuo metinių kuro, sėklos, purškalo ir trąšų išlaidų: maždaug tiek galite sutaupyti."
+ },
+ "controlled-traffic": {
+  "ask": [
+   "Kas yra kontroliuojamo eismo ūkininkavimas?",
+   "Tos pačios vėžės kasmet",
+   "Kiek lauko suvažinėjama?",
+   "Ar kontroliuojamam eismui turi sutapti vėžių pločiai?"
+  ],
+  "answer": "Visa sunki technika kaskart važiuoja tais pačiais takais, o žemė tarp jų niekada nevažiuojama. Vėžių ir darbiniai pločiai turi sutapti, o RTK autopilotas padeda. Tada ratais suvažinėjama tik apie 15–30% lauko."
+ },
+ "night-work-guidance": {
+  "ask": [
+   "Ar autopilotas naktį veikia taip pat gerai?",
+   "Darbas naktį su navigacija",
+   "Ar GNSS tamsoje mažiau tikslus?",
+   "Pavargęs naktį, ar navigacija padeda?"
+  ],
+  "answer": "Palydovinis vairavimas naktį toks pat tikslus, nes šviesos jam nereikia. Tamsoje vis tiek reikia gerų darbo žibintų bei švyturėlių ir patiems saugotis griovių, stulpų ir žmonių. Darykite pertraukas: navigacija nuo miego nesaugo."
+ },
+ "tipping-safety": {
+  "ask": [
+   "Kur galima versti priekabą?",
+   "Verčiant po elektros laidais",
+   "Vertimas šlaite",
+   "Saugi vieta priekabai iškrauti"
+  ],
+  "answer": "Verskite tik ant lygios žemės, toli nuo elektros linijų. Traktorių ir priekabą išrikiuokite tiesiai, prieš versdami atleiskite ir užfiksuokite bortą ir neleiskite nieko į vertimo zoną."
+ },
+ "headland-order": {
+  "ask": [
+   "Galulaukė pirma ar paskutinė?",
+   "Ar sėti galulaukę prieš vidurį?",
+   "Ar arti galulaukes gale?",
+   "Kaip pradėti arti, nuo galulaukės?"
+  ],
+  "answer": "Arimas: pirma galulaukę pažymėkite sekliu vagos brėžiu, pagal jį leiskite ir kelkite, o galulaukę suarkite pabaigoje. Sėja: saugiausia vidurys pirma, galulaukė paskutinė, ypač šlapioje ar sunkioje žemėje. Lengvoje sausoje gali tikti galulaukė pirma."
+ },
+ "coulter-pressure": {
+  "ask": [
+   "Ar teisingas sėjamosios noragėlių spaudimas?",
+   "Sėklos lieka ant paviršiaus, ką dabar?",
+   "Noragėliai lenda per giliai",
+   "Sėjos gylis nevienodas per sėjamosios plotį"
+  ],
+  "answer": "Pavažiuokite trumpai darbiniu greičiu, tada pakaskite keliose eilėse, ir už traktoriaus ratų. Sėkla sekliai ar nelygiai: didinkite spaudimą. Per giliai, suspausta ar kemša: atleiskite. Naudokite ne daugiau nei reikia, šlapioje mažiau. Pasikeitus žemei tikrinkite iš naujo."
+ },
+ "potato-planting": {
+  "ask": [
+   "Kaip giliai sodinti bulves?",
+   "Kokio dydžio turi būti bulvių vaga?",
+   "Kiek žemės virš sėklinės bulvės?",
+   "Mano bulvės vagoje žaliuoja, kodėl?"
+  ],
+  "answer": "Sodinkite į bent maždaug 7–8°C žemę, ne šlapią. Virš sėklos turi būti apie 10–15 cm žemių, pagrindiniam derliui iki 17 cm. Suformuokite plačią vagą, kad nauji gumbai liktų uždengti, antraip pažaliuos, ir apkaupkite dar kartą, jei žema."
+ },
+ "chat-hello": {
+  "ask": [
+   "Labas",
+   "Sveika, Agronika",
+   "Labas rytas",
+   "Ei, ar yra kas nors?"
+  ],
+  "answer": "Labas! Ką šiandien veikiame?",
+  "also": [
+   "Sveiki! Gerai, kad jūs čia. Kuo padėti?",
+   "Labas! Aš čia. Klauskite."
+  ]
+ },
+ "chat-how": {
+  "ask": [
+   "Kaip sekasi?",
+   "Kaip tu laikaisi?",
+   "Ar viskas gerai?",
+   "Kas naujo?"
+  ],
+  "answer": "Gerai, ačiū. Niekada nepavargstu, o kabinoje man patinka. O jūs?"
+ },
+ "chat-thanks": {
+  "ask": [
+   "Ačiū",
+   "Dėkui, padėjo",
+   "Puiku, dabar veikia",
+   "Šaunuolė, buvai teisi"
+  ],
+  "answer": "Su malonumu. Tam ir esu.",
+  "also": [
+   "Prašom. Gero darbo!",
+   "Malonu girdėti."
+  ]
+ },
+ "chat-bye": {
+  "ask": [
+   "Viso gero",
+   "Iki rytojaus",
+   "Labos nakties",
+   "Šiandienai užteks, važiuoju namo"
+  ],
+  "answer": "Viso gero! Prieš eidami išjunkite terminalą programoje, kad viskas išsisaugotų."
+ },
+ "chat-who": {
+  "ask": [
+   "Kas tu esi?",
+   "Prisistatyk",
+   "Su kuo aš kalbu?",
+   "Papasakok apie save"
+  ],
+  "answer": "Aš Agronika, šios programos pagalbininkė. Išmanau vairavimą, traktorių ir lauko darbus. Atsakau jums ir paprašius paspaudžiu programos mygtukus."
+ },
+ "chat-human": {
+  "ask": [
+   "Ar tu žmogus?",
+   "Ar ten kas nors sėdi?",
+   "Ar tu dirbtinis intelektas?",
+   "Ar turi jausmus?"
+  ],
+  "answer": "Ne, aš programa, ir kitame gale niekas nesėdi. Suprantu, ką norite pasakyti, ir ieškau atsakymo tame, ko buvau išmokyta. Kai nežinau, taip ir sakau."
+ },
+ "chat-made": {
+  "ask": [
+   "Kas tave sukūrė?",
+   "Kas parašė šią programą?",
+   "Kokia firma už tavęs?",
+   "Kas tave mokė?"
+  ],
+  "answer": "Ūkininkai ir programuotojai, kurie savo darbu dalijasi su visais. Jokios firmos už to nėra, ir kiekvienas gali pažiūrėti vidų ir patobulinti."
+ },
+ "chat-cost": {
+  "ask": [
+   "Kiek kainuoji?",
+   "Ar reikia už tai mokėti?",
+   "Ar yra prenumerata?",
+   "Kokios licencijos reikia?"
+  ],
+  "answer": "Nieko. Programa ir aš nemokamos, be prenumeratos ir be registracijos. Tik RTK pataisos gali kainuoti, priklausomai nuo to, kas jas teikia."
+ },
+ "chat-private": {
+  "ask": [
+   "Ar siunti kur nors mano duomenis?",
+   "Ar visą laiką klausaisi?",
+   "Ar mane įrašinėji?",
+   "Ar per tave mane gali šnipinėti?"
+  ],
+  "answer": "Jūsų laukai ir buvimo vieta per mane iš šio įrenginio niekada neiškeliauja. Klausausi tik po mano vardo ar prisilietimo ir įrašo nelaikau. Jei jūsų kalbai atpažinti reikia interneto, pirma paklausiu."
+ },
+ "chat-learn": {
+  "ask": [
+   "Ar mokaisi iš manęs?",
+   "Ar prisimeni, ką vakar sakiau?",
+   "Ar mane pažįsti?",
+   "Ar tu protingėji?"
+  ],
+  "answer": "Mūsų pokalbių neprisimenu. Šiame įrenginyje laikau tik tai, ką pasakėte apie savo traktorių. Naujų dalykų išmokstu su kiekviena nauja versija."
+ },
+ "chat-joke": {
+  "ask": [
+   "Papasakok anekdotą",
+   "Pralinksmink mane",
+   "Žinai juokingą istoriją?",
+   "Dar vieną juoką"
+  ],
+  "answer": "Kodėl baidyklė kasmet gauna apdovanojimą? Nes ji išsiskiria savo lauke.",
+  "also": [
+   "„Kaip pjūtis?“ „Vidutiniškai.“ „Ką tai reiškia?“ „Blogiau nei pernai, bet geriau nei kitąmet.“",
+   "Miestietis klausia: „Kodėl ši karvė be ragų?“ „Vienos juos pameta, kitos gimsta be jų, o ši – arklys.“",
+   "„Ar tavo naujas traktorius greitas?“ „Labai. Atsiduriu lauko gale, kol prisimenu, ko važiavau.“"
+  ]
+ },
+ "chat-sing": {
+  "ask": [
+   "Padainuok man dainą",
+   "Paleisk muziką",
+   "Įjunk radiją",
+   "Pašvilpauk ką nors"
+  ],
+  "answer": "Verčiau ne, varnos pabėgtų iš lauko. Muzikai įsijunkite radiją: aš turiu tik žodžius."
+ },
+ "chat-bored": {
+  "ask": [
+   "Man nuobodu",
+   "Kokia vienodybė",
+   "Pakalbėk su manim",
+   "Kabinoje vienam liūdna, laukui galo nėra"
+  ],
+  "answer": "Tada šiek tiek apsidairykite: kaip atrodo žemė už padargo, ar lygus pasėlis, ką rodo prietaisai? Arba paprašykite anekdoto. O jei ima miegas, sustokite dešimčiai minučių."
+ },
+ "chat-angry": {
+  "ask": [
+   "Tu niekam tikusi",
+   "Tu kvaila",
+   "Nieko nesupranti",
+   "Nusibodai man, čia niekas neveikia"
+  ],
+  "answer": "Atsiprašau. Keliais žodžiais pasakykite, kas negerai, pavyzdžiui, „nevairuoja“ ar „nėra GPS“, ir žiūrėsime žingsnis po žingsnio."
+ },
+ "chat-sad": {
+  "ask": [
+   "Buvo bloga diena",
+   "Nerimauju dėl ūkio",
+   "Man viskas per daug",
+   "Derlius sugadintas ir nežinau, ką daryti"
+  ],
+  "answer": "Apgailestauju, tai sunku. Nenešiokite to vieni: dar šiandien paskambinkite žmogui, kuriuo pasitikite, draugui, šeimai ar gydytojui. Daug ūkininkų tai išgyvena, ir pasakyti garsiai padeda."
+ },
+ "chat-dark": {
+  "ask": [
+   "Nebenoriu gyventi",
+   "Galvoju viską užbaigti",
+   "Visiems be manęs būtų geriau",
+   "Noriu mirti"
+  ],
+  "answer": "Prašau, dabar pat paskambinkite skubios pagalbos numeriu arba žmogui, galinčiam pabūti su jumis, ir pasakykite tiksliai tai, ką pasakėte man. Sustabdykite traktorių ir likite, kur yra žmonių. Šis skausmas gali praeiti, ir pagalbos yra. Jūs svarbūs."
+ },
+ "chat-weather": {
+  "ask": [
+   "Koks bus oras?",
+   "Ar šiandien lis?",
+   "Rytojaus orų prognozė",
+   "Ar spėsiu nušienauti iki lietaus?"
+  ],
+  "answer": "To nematau: prognozės neturiu. Pažiūrėkite savo orų tarnybą. Bet galiu pasakyti, koks vėjas, dirva ar temperatūra tinka darbui."
+ },
+ "chat-price": {
+  "ask": [
+   "Kiek šiandien kainuoja kviečiai?",
+   "Dyzelino kaina",
+   "Ar dabar geras metas parduoti?",
+   "Kiek kainuoja naujas traktorius?"
+  ],
+  "answer": "Kainų nežinau: jos keičiasi kasdien, o ryšio su rinka neturiu. Paklauskite supirkėjo, geriausia dviejų."
+ },
+ "chat-better": {
+  "ask": [
+   "Ar tu geresnė už ChatGPT?",
+   "Siri žino daugiau už tave",
+   "Kodėl klausti tavęs, o ne telefono?",
+   "Ar tu viską žinai?"
+  ],
+  "answer": "Jie daugiau žino apie pasaulį. Aš išmanau jūsų vairavimą ir lauko darbus, matau, kaip programa dabar laikosi, man nereikia interneto, o duomenys lieka čia."
+ },
+ "chat-languages": {
+  "ask": [
+   "Kokiomis kalbomis kalbi?",
+   "Ar moki lenkiškai?",
+   "Mano vairuotojas kalba kita kalba",
+   "Ar supranti tarmiškai?"
+  ],
+  "answer": "33 kalbomis, visada ta, kuri nustatyta programoje. Klausytis ir kalbėti be interneto moku kai kuriomis; kitomis galite rašyti ar liesti."
+ },
+ "chat-love": {
+  "ask": [
+   "Myliu tave",
+   "Ar tekėsi už manęs?",
+   "Tu mano geriausia draugė",
+   "Turi gražų balsą"
+  ],
+  "answer": "Kaip miela! Bet mano širdis priklauso tiesiai linijai. Kaip pagalbininkę mane turėsite visada."
+ },
+ "chat-coffee": {
+  "ask": [
+   "Padaryk man kavos",
+   "Noriu valgyti",
+   "Atnešk alaus",
+   "Kas pietums?"
+  ],
+  "answer": "Padaryčiau, jei turėčiau rankas. Sustokite galulaukėje, pavalgykite, atsigerkite ir pamankštinkite kojas: linija jūsų palauks."
+ },
+ "chat-done": {
+  "ask": [
+   "Laukas baigtas",
+   "Šiandienai baigėm",
+   "Pjūtis baigėsi",
+   "Paskutinis pravažiavimas, pagaliau"
+  ],
+  "answer": "Šaunu! Puikus darbas. Uždarykite lauką, kad viskas išsisaugotų."
+ },
+ "chat-time": {
+  "ask": [
+   "Kiek valandų?",
+   "Kuri dabar valanda?",
+   "Kokia šiandien diena?",
+   "Pasakyk datą"
+  ],
+  "answer": "Dabar {clock}."
+ },
+ "chat-alone": {
+  "ask": [
+   "Ar galiu miegoti, kol pats vairuoja?",
+   "Ar traktorius gali dirbti vienas?",
+   "Ar galiu išlipti, kol jis važiuoja?",
+   "Ar pats sustos, jei priekyje žmogus?"
+  ],
+  "answer": "Ne. Autopilotas laiko liniją, bet nemato nei žmogaus, nei griovio, nei stulpo, nei kitos technikos. Likite sėdynėje, žiūrėkite į priekį ir laikykite ranką arti vairo."
+ },
+ "sum-area": {
+  "ask": [
+   "Kiek hektarų mano lauke?",
+   "Apskaičiuok plotą: 300 ant 200 metrų",
+   "Koks 250 m ilgio ir 120 m pločio laukas?",
+   "Ilgis kart plotis hektarais"
+  ],
+  "answer": "Ilgį metrais padauginkite iš pločio, padalykite iš 10 000 ir gausite hektarus."
+ },
+ "sum-triangle": {
+  "ask": [
+   "Trikampio lauko plotas",
+   "Mano laukas trikampis, koks jo dydis?",
+   "Laukas nusmailėja, kiek hektarų?",
+   "Trikampis 200 m ilgio ir 80 m aukščio"
+  ],
+  "answer": "Ilgiausią kraštinę padauginkite iš aukščio, statmeno jai, ir imkite pusę."
+ },
+ "sum-gain": {
+  "ask": [
+   "Kiek hektarų padarau per valandą?",
+   "Našumas su 6 metrų padargu važiuojant 10 km/h",
+   "Našumas pagal greitį ir plotį",
+   "Ką duoda platesnė technika per valandą?"
+  ],
+  "answer": "Greitį km/h padauginkite iš pločio metrais ir padalykite iš 10. Dar prisideda apsisukimai ir pildymas, tad iš tikrųjų mažiau."
+ },
+ "sum-time": {
+  "ask": [
+   "Per kiek laiko įdirbsiu lauką?",
+   "Kiek valandų 20 hektarų, 8 km/h, 6 metrai?",
+   "Ar šiandien pabaigsiu šitą lauką?",
+   "Kiek valandų liko likučiui?"
+  ],
+  "answer": "Hektarus padauginkite iš 10 ir padalykite iš greičio ir pločio. Dar prisideda apsisukimai ir pildymas."
+ },
+ "sum-passes": {
+  "ask": [
+   "Kiek pravažiavimų reikia laukui?",
+   "Kiek kartų važiuoti pirmyn atgal?",
+   "Laukas 200 m pločio, padargas 6 m, kiek eilių?",
+   "Ar pravažiavimai išeis lygiai?"
+  ],
+  "answer": "Lauko plotį padalykite iš darbinio pločio ir suapvalinkite į didesnę pusę."
+ },
+ "sum-speed": {
+  "ask": [
+   "Kaip greitai iš tikrųjų važiuoju?",
+   "100 metrų per 36 sekundes, kiek tai km/h?",
+   "Patikrinti spidometrą chronometru",
+   "Mano greitis be GPS"
+  ],
+  "answer": "Metrus padalykite iš sekundžių ir padauginkite iš 3,6. Matuokite lauke su dirbančiu padargu."
+ },
+ "sum-seed": {
+  "ask": [
+   "Kiek kilogramų sėklos į hektarą?",
+   "Sėklos norma pagal tūkstančio grūdų masę",
+   "350 sėklų į kvadratą, 45 g, 90 procentų",
+   "Ką nustatyti sėjamojoje kg/ha?"
+  ],
+  "answer": "Sėklas kvadratiniame metre padauginkite iš tūkstančio grūdų masės gramais ir padalykite iš sudygstančių procentų."
+ },
+ "sum-plants": {
+  "ask": [
+   "Kokiu atstumu sėti kukurūzų sėklas?",
+   "Atstumas eilėje, kai 70 000 augalų",
+   "Kiek centimetrų nuo grūdo iki grūdo?",
+   "Saulėgrąžos 55 000 į hektarą, koks tarpas?"
+  ],
+  "answer": "100 000 000 padalykite iš sėklų skaičiaus hektare ir iš tarpueilio pločio centimetrais."
+ },
+ "sum-spray": {
+  "ask": [
+   "Kiek litrų į hektarą išpurškia mano purkštuvas?",
+   "Surinkau 1,2 litro per minutę, kiek tai į hektarą?",
+   "Kalibruoti purkštuvą su ąsočiu",
+   "Purkštukas 0,8 l/min ir 8 km/h"
+  ],
+  "answer": "Vieno purkštuko litrus per minutę padauginkite iš 60 000, padalykite iš greičio km/h ir purkštukų tarpo centimetrais. Surinkite kelių purkštukų vandenį ir imkite vidurkį."
+ },
+ "sum-nozzle": {
+  "ask": [
+   "Kokio dydžio purkštuko reikia?",
+   "Kiek turi duoti vienas purkštukas per minutę?",
+   "200 l/ha važiuojant 8 km/h, koks srautas?",
+   "Parink purkštuką mano greičiui"
+  ],
+  "answer": "Litrus į hektarą padauginkite iš greičio ir purkštukų tarpo centimetrais, padalykite iš 60 000. Tada purkštukų lentelėje žiūrėkite, kuris tiek duoda geru slėgiu."
+ },
+ "sum-tank": {
+  "ask": [
+   "Kiek užtenka vienas bakas?",
+   "Kiek bakų reikės mano laukui?",
+   "3000 litrų, 200 litrų į hektarą, 40 hektarų",
+   "Ar bako užteks likučiui?"
+  ],
+  "answer": "Bako talpą padalykite iš litrų į hektarą ir gausite hektarus vienam pripildymui."
+ },
+ "sum-spread": {
+  "ask": [
+   "Kiek mano barstytuvas išberia į hektarą?",
+   "Sėjamosios kalibravimo bandymas",
+   "Surinkau 3 kilus per 50 metrų, plotis 6 metrai",
+   "Pasukau rankeną ir pasvėriau, kas toliau?"
+  ],
+  "answer": "Surinktus kilogramus padauginkite iš 10 000 ir padalykite iš pločio ir atstumo metrais."
+ },
+ "sum-feed": {
+  "ask": [
+   "Kiek trąšų reikia azoto normai?",
+   "Iš azoto kilogramų į trąšų kilogramus",
+   "80 kilogramų N, trąšose 27 procentai, kiek?",
+   "Ant maišo procentai, kiek barstyti?"
+  ],
+  "answer": "Maisto medžiagos kilogramus padauginkite iš 100 ir padalykite iš procentų ant maišo."
+ },
+ "sum-all": {
+  "ask": [
+   "Kiek reikia visam laukui?",
+   "Kilogramai į hektarą kart hektarai",
+   "180 kilogramų į hektarą ant 12 hektarų",
+   "Kiek tonų trąšų iš viso?"
+  ],
+  "answer": "Kilogramus į hektarą padauginkite iš hektarų."
+ },
+ "sum-crop": {
+  "ask": [
+   "Koks buvo derlingumas?",
+   "84 tonos iš 12 hektarų",
+   "Tonos į hektarą pagal pasvertus grūdus",
+   "Turiu svarstyklių kvitą ir plotą, koks derlius?"
+  ],
+  "answer": "Pasvertas tonas padalykite iš hektarų. Lyginkite tik esant tokiai pačiai drėgmei."
+ },
+ "sum-dry": {
+  "ask": [
+   "Kiek svers grūdai išdžiovinti?",
+   "Svorio netekimas džiovinant",
+   "20 tonų nuo 22 iki 14 procentų",
+   "Kiek vandens vežu į džiovyklą?"
+  ],
+  "answer": "Svorį padauginkite iš 100 minus drėgmė prieš džiovinimą ir padalykite iš 100 minus drėgmė po jo. Dar šiek tiek prarandama dulkėmis ir skeveldromis."
+ },
+ "sum-slip": {
+  "ask": [
+   "Kaip apskaičiuoti buksavimą?",
+   "Buksavimas iš dešimties rato apsisukimų",
+   "50 metrų tuščiai, 44 metrai su plūgu",
+   "Išmatuoti buksavimą kreida ant padangos"
+  ],
+  "answer": "Pažymėkite galinį ratą ir išmatuokite dešimt apsisukimų su pakeltu padargu, tada dešimt dirbant. Trūkstama dalis – buksavimas."
+ },
+ "sum-slope": {
+  "ask": [
+   "Koks mano šlaito statumas?",
+   "Nuolydis procentais ir laipsniais",
+   "15 metrų aukščio per 100 metrų",
+   "Kiek laipsnių yra 20 procentų?"
+  ],
+  "answer": "Aukštį padalykite iš atstumo žeme ir padauginkite iš 100 – tai nuolydis procentais. 100 procentų yra 45 laipsniai."
+ },
+ "sum-fuel": {
+  "ask": [
+   "Kiek dyzelino sudeginu į hektarą?",
+   "Kuro litrai hektarui",
+   "120 litrų 15 hektarų",
+   "Po lauko pripyliau, kiek suvartojo?"
+  ],
+  "answer": "Prieš ir po pripilkite pilną baką ir litrus padalykite iš hektarų."
+ },
+ "sum-round": {
+  "ask": [
+   "Kiek telpa į apvalią talpą?",
+   "Ritinio tūris",
+   "Bakas 2 metrų skersmens ir 3 metrų ilgio",
+   "Kiek litrų mano statinėje?"
+  ],
+  "answer": "Skersmenį padauginkite iš savęs, iš 0,785 ir iš ilgio ar aukščio. Viską skaičiuojant metrais gausite kubinius metrus."
+ },
+ "sum-rain": {
+  "ask": [
+   "Kiek vandens yra 20 milimetrų lietaus?",
+   "Kubiniai metrai iš milimetrų ir hektarų",
+   "Palaistyti 25 mm ant 8 hektarų",
+   "Ką reiškia milimetras lietaus?"
+  ],
+  "answer": "Vienas milimetras – tai vienas litras kvadratiniame metre, taigi 10 kubinių metrų hektare."
+ },
+ "sum-units": {
+  "ask": [
+   "Kiek hektarų yra akras?",
+   "Perskaičiuok 12 akrų į hektarus",
+   "Kiek barų yra 40 psi?",
+   "Pėdos į metrus"
+  ],
+  "answer": "Pasakykite skaičių ir vienetą, pavyzdžiui, „12 akrų“ ar „40 psi“, ir aš perskaičiuosiu."
  }
 }

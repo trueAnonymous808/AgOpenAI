@@ -76,7 +76,7 @@ const done = async (id, cm, more = {}) => { const { sent, ...r } = await act(id,
 async function rest() {
   await until('the control', async () => (await now())?.mine);                    // on a busy computer the link may just have been quiet, and the control comes a moment after it
   await prog.do('= speed 0', '= switch 0', '= module 1');
-  for (const id of ['contour-off', 'steer-off', 'sections-off', 'turns-off', 'headland-on']) { const r = await act(id); assert.ok(r.done, id + JSON.stringify([r, await p.js('() => [connState, iHoldControl, location.href, lastControl]')])); }
+  for (const id of ['contour-off', 'steer-off', 'sections-off', 'turns-off', 'headland-on']) await until(id, async () => (await act(id)).done);       // the same here: only what a case itself orders has to go at once
   if (Math.cos((await now()).heading) < 0) await prog.do('sim.reverseDir');
   await prog.do('sim.steerReset', 'sim.reset', 'sim.setCoords|' + at(40, 60).join(','), 'track.resetNudge');
   await until('on its line again', async () => { const n = await now(); return !n.off && Math.cos(n.heading) > .9; }); await sleep(500);
@@ -118,6 +118,13 @@ const cases = {
     for (const id of ['sim-go', 'sim-stop']) assert.equal((await act(id)).done, false, id);
     assert.deepEqual(await act('sim-off'), { done: true, was: true, sent: '' });
     await done('sim-on'); assert.equal((await prog.how()).simulator, true);
+  },
+  // As docs/AGOPENOS.md takes them from the page, for "What does the box say now?".
+  async 'the values of the box are in the page'() {
+    const box = () => p.js(`() => statusBar && tick ? { angle: statusBar.actualSteerAngle, roll: tick.roll, pwm: tick.chartPwm, load: statusBar.sensorPercent } : null`);
+    await done('steer-on'); await done('sim-go'); await sleep(1500); const b = await box();
+    for (const [k, most] of [['angle', 90], ['roll', 90], ['pwm', 255], ['load', 100]]) assert.ok(typeof b[k] === 'number' && Math.abs(b[k]) <= most, k + JSON.stringify(b));
+    assert.notEqual(b.angle, 0); await done('sim-stop');
   },
   async 'the sections, switched on by hand'() {
     await prog.do('section.manual'); await until('by hand', async () => (await now()).sections);

@@ -632,7 +632,6 @@
   "ask": [
    "Wie viele Satelliten sind da?",
    "Wo sehe ich die GPS-Daten?",
-   "Alter der Korrektur",
    "Zeig mir den HDOP",
    "Anzahl der Sats in Sicht",
    "Wie frisch sind die Korrekturdaten?",
@@ -1710,16 +1709,13 @@
  "what-can-you": {
   "ask": [
    "Was kannst du?",
-   "Was darf ich dich fragen?",
-   "Wer bist du?",
-   "Hallo",
+   "Was kann ich dich fragen?",
    "Hilf mir",
-   "Bist du ein Roboter oder ein Mensch?",
-   "Wozu bist du gut?",
-   "Gib mir eine Beispielfrage",
-   "Kannst du für mich fahren oder nur reden?"
+   "Kannst du auch was tun oder nur reden?",
+   "Worüber weißt du Bescheid?",
+   "Gib mir eine Beispielfrage"
   ],
-  "answer": "Ich kenne dieses Terminal: Lenkung, GPS, Linien, Felder, Netzwerke und Einstellungen. Ich erkläre und zeige, wo du tippen musst. Ich lenke, schalte oder ändere nie etwas."
+  "answer": "Ich kenne dieses Programm, deinen Schlepper und die Feldarbeit. Frag oder sag mir, was ich tun soll: „Lenkung einschalten“, „Fläche ausrechnen“, „Wohin kommt der Lenkwinkelsensor?“. Erste Hilfe kann ich auch."
  },
  "tractor-check": {
   "ask": [
@@ -1760,5 +1756,3420 @@
    "Sag mir, was ich verbessern kann"
   ],
   "answer": "Die Werte stehen in „{app:Auto Steer Configuration}“ links neben der Karte. Ändere immer nur einen, in kleinen Schritten, und fahr zuerst langsam."
+ },
+ "fit-plan": {
+  "ask": [
+   "Hilf mir beim Einbau am Schlepper",
+   "Ich will die Lenkung in meinen Traktor bauen",
+   "Was muss ich wo montieren?",
+   "Ich hab eine Kiste voller Teile, was nun?"
+  ],
+  "answer": "Sag mir, was du hast, und ich sage dir, wo jedes Teil hinkommt und warum."
+ },
+ "fit-sensor": {
+  "ask": [
+   "Wohin kommt der Lenkwinkelsensor?",
+   "Achsschenkel oder Lenkzylinder für den Sensor?",
+   "Wie befestige ich den Winkelsensor an der Achse?",
+   "Was macht der Radsensor und wozu brauch ich ihn?"
+  ],
+  "answer": "Er sagt dem Programm viele Male pro Sekunde, wohin die Räder zeigen. Er gehört also dorthin, wo gelenkt wird, und muss ohne jedes Spiel folgen."
+ },
+ "fit-sensor-kind": {
+  "ask": [
+   "Welchen Lenkwinkelsensor soll ich kaufen?",
+   "Wie schließe ich den Winkelsensor an?",
+   "Braucht der Sensor 5 Volt?",
+   "Welche Ader vom Sensor kommt wohin?"
+  ],
+  "answer": "Einen, der mit 5 Volt läuft und 0 bis 5 Volt zurückgibt. Diese werden am meisten genommen; die Zahlen sind die Pins des Sensors und des großen Steckers am Kasten."
+ },
+ "fit-box": {
+  "ask": [
+   "Wohin kommt der Steuerkasten?",
+   "Darf ich den Kasten verkehrt herum montieren?",
+   "Darf der Kasten lose unterm Sitz liegen?",
+   "Warum muss der Kasten so fest sitzen?"
+  ],
+  "answer": "In die Kabine, möglichst tief, zum Beispiel neben den Sitz. Fest angeschraubt, waagrecht und gerade in Fahrtrichtung."
+ },
+ "fit-inside": {
+  "ask": [
+   "Was steckt in dem Kasten?",
+   "Wozu sind die Teile im Steuerkasten?",
+   "Was macht der Teensy?",
+   "Ich hab den Kasten aufgemacht, was seh ich da?"
+  ],
+  "answer": "Die All-in-One-Platine mit diesen Teilen darauf:"
+ },
+ "fit-plug": {
+  "ask": [
+   "Was liegt an welchem Pin vom großen Stecker?",
+   "Schaltplan vom Kasten",
+   "Wofür ist Pin 7?",
+   "An welchen Pin kommt der Motor?"
+  ],
+  "answer": "Tipp einen Pin an und ich sage dir, wofür er ist."
+ },
+ "fit-antenna": {
+  "ask": [
+   "Wo kommt die Antenne aufs Dach?",
+   "Bester Platz für die GPS-Antenne",
+   "Braucht die Antenne eine Metallplatte?",
+   "Geht die Antenne unter dem Plastikdach?"
+  ],
+  "answer": "Aufs Dach, außen, mit freier Sicht zum ganzen Himmel, auf der Mittellinie des Schleppers."
+ },
+ "fit-two-antennas": {
+  "ask": [
+   "Brauche ich eine Antenne oder zwei?",
+   "Reicht eine einzelne Antenne?",
+   "Lohnt sich die Doppelantenne?",
+   "Wie weit müssen zwei Antennen auseinander?"
+  ],
+  "answer": "Eine reicht, zusammen mit dem Neigungssensor im Kasten."
+ },
+ "fit-drive": {
+  "ask": [
+   "Was soll das Lenkrad drehen?",
+   "Elektromotor oder Hydraulikventil?",
+   "Ist ein Keya-Motor gut?",
+   "Was passt bei einem alten Schlepper zum Lenken?"
+  ],
+  "answer": "Schau zuerst, was der Schlepper schon hat."
+ },
+ "fit-hydraulic": {
+  "ask": [
+   "Wie schließe ich das Lenkventil an?",
+   "Vier oder fünf Schläuche an der Lenkeinheit",
+   "Welchen Ventilblock brauche ich?",
+   "Ist Arbeit an der Lenkhydraulik gefährlich?"
+  ],
+  "answer": "Zähl die Schläuche an der Lenkeinheit unter dem Lenkrad."
+ },
+ "fit-power": {
+  "ask": [
+   "Woher bekommt der Kasten Strom?",
+   "Welche Sicherung braucht der Kasten?",
+   "Darf ich ihn am Zigarettenanzünder anschließen?",
+   "Mein Schlepper hat 24 Volt"
+  ],
+  "answer": "Direkt von der Batterie, über eine Sicherung und einen Schalter, den du vom Sitz aus erreichst."
+ },
+ "fit-override": {
+  "ask": [
+   "Wie merkt er, dass ich ins Lenkrad greife?",
+   "Drucksensor oder Stromsensor?",
+   "Notaus für die Lenkung",
+   "Ist es sicher, wenn ich ausweichen muss?"
+  ],
+  "answer": "Sobald du ins Lenkrad greifst, muss er loslassen. Fahr nicht damit, bevor er das tut."
+ },
+ "fit-switches": {
+  "ask": [
+   "Wie schließe ich den Lenkschalter an?",
+   "Wo kommt der Arbeitsschalter hin?",
+   "Schalter, der meldet, dass das Gerät unten ist",
+   "Bekommt der Schalter 12 Volt?"
+  ],
+  "answer": "Beide verbinden nur ihren Pin mit Masse, sie brauchen also keine Spannung."
+ },
+ "fit-first-test": {
+  "ask": [
+   "Alles eingebaut, was teste ich zuerst?",
+   "Erster Start nach dem Einbau",
+   "Wie prüfe ich, ob ich richtig verdrahtet hab?",
+   "Checkliste nach dem Einbau"
+  ],
+  "answer": "Eins nach dem anderen, langsam, und die Lenkung zuletzt:"
+ },
+ "how-steering": {
+  "ask": [
+   "Wie lenkt er von selbst?",
+   "Wie funktioniert das Ganze?",
+   "Woher weiß der Schlepper, wohin er fahren soll?",
+   "Wie reden Kasten und Tablet miteinander?"
+  ],
+  "answer": "Der Empfänger sagt, wo der Schlepper ist, der Neigungssensor, wie er sich neigt, und der Lenkwinkelsensor, wohin die Räder zeigen. Das Programm vergleicht das mit deiner Linie und sagt dem Kasten, wie weit er lenken soll. Der Motor oder das Ventil macht das, viele Male pro Sekunde."
+ },
+ "how-rtk": {
+  "ask": [
+   "Wie kann GPS auf den Zentimeter genau sein?",
+   "Wie funktioniert RTK?",
+   "Wozu braucht man Korrekturdaten?",
+   "Was macht die Basisstation?"
+  ],
+  "answer": "Allein liegt der Empfänger ein, zwei Meter daneben. Eine Station in deiner Nähe steht auf einem genau bekannten Punkt, sieht also, wie weit die Satelliten gerade daneben liegen, und sagt es deinem Empfänger. Übrig bleiben 2 bis 3 cm."
+ },
+ "how-tilt": {
+  "ask": [
+   "Wozu ist der Neigungssensor?",
+   "Was macht das Gyroskop?",
+   "Wie arbeitet er am Hang?",
+   "Warum verschiebt sich die Linie am Seitenhang?"
+  ],
+  "answer": "Die Antenne sitzt etwa 3 m hoch. Neigt sich der Schlepper nur um 1 Grad, ist die Antenne schon 5 cm neben der Radmitte. Der Neigungssensor sagt, wie weit er sich neigt, und das Programm zieht das ab."
+ },
+ "box-data": {
+  "ask": [
+   "Was meldet der Kasten gerade?",
+   "Zeig die Daten vom Steuerkasten",
+   "Lebt der Kasten?",
+   "Wie viel Grad zeigen die Räder?"
+  ],
+  "answer": "Das meldet der Kasten an das Programm:"
+ },
+ "counts-per-degree": {
+  "ask": [
+   "Was bedeutet Counts Per Degree?",
+   "Die Räder schlagen weiter oder weniger ein, als der Bildschirm sagt",
+   "Stell mir den CPD ein",
+   "Ich hab den Lenkwinkelsensor montiert und jetzt fragt er nach Counts per Degree, was trag ich ein?"
+  ],
+  "answer": "Der Wert rechnet das Sensorsignal in Grad um. Zu hoch, und die Räder schlagen weiter ein als verlangt, zu niedrig, und sie drehen weniger. Nicht raten: „{app:Steer Wizard}“ misst ihn, während du mit RTK einen gleichmäßigen Kreis mit etwa 5 km/h fährst."
+ },
+ "ackermann": {
+  "ask": [
+   "Was macht Ackermann?",
+   "Links lenkt er anders als rechts",
+   "Die Linkskurven richtig hinbekommen",
+   "Beim Einschlagen auf eine Seite passt der gemessene Winkel nicht zum Kreis, den ich wirklich fahre, welche Einstellung ist das?"
+  ],
+  "answer": "Das innere und das äußere Vorderrad schlagen nicht gleich weit ein; diese Einstellung gleicht das aus. 100 ändert nichts. „{app:Steer Wizard}“ misst es: du fährst einen gleichmäßigen Kreis nach links mit etwa 20° Lenkeinschlag, und er rechnet den Wert aus."
+ },
+ "max-steer-angle": {
+  "ask": [
+   "Was ist der maximale Lenkwinkel?",
+   "Er wendet zu weit, obwohl die Räder noch mehr könnten",
+   "Die Räder knallen beim Lenken an den Anschlag",
+   "Welchen größten Winkel darf ich der Lenkautomatik an meinem Schlepper erlauben?"
+  ],
+  "answer": "Das ist der größte Winkel, den die Lenkautomatik von den Rädern verlangt. Stell ihn knapp vor den mechanischen Anschlag: kleiner gibt weite Wendungen, größer drückt gegen den Anschlag. „{app:Steer Wizard}“ kann ihn finden; dabei drehen die Räder von selbst, also alle fernhalten."
+ },
+ "invert-was": {
+  "ask": [
+   "Sensor zeigt die falsche Seite",
+   "Er lenkt von der Linie weg bis zum Anschlag",
+   "Der Winkel wird minus, wenn ich rechts einschlage",
+   "Ich dreh das Lenkrad nach rechts und die Zahl am Bildschirm wird negativ, was jetzt?"
+  ],
+  "answer": "Rechts einschlagen muss einen positiven Winkel zeigen. Zeigt er negativ, schalte „{app:Invert WAS}“ in „{app:Auto Steer Configuration}“, „{app:▶ Full}“, Reiter „{app:Hardware Config}“ ein. Dabei stehen bleiben und prüfen, bevor die Lenkautomatik benutzt wird."
+ },
+ "invert-motor": {
+  "ask": [
+   "Der Motor dreht verkehrt herum",
+   "Ich drück rechts und die Räder gehen nach links",
+   "Lenkung läuft rückwärts, Hilfe",
+   "Der Sensor zeigt richtig, aber wenn das Programm nach rechts lenken will, dreht das Rad nach links"
+  ],
+  "answer": "Prüf zuerst, ob der Sensor rechts als positiv zeigt. Dreht der Motor dann immer noch verkehrt, schalte „{app:Invert motor}“ in „{app:Auto Steer Configuration}“, „{app:▶ Full}“, Reiter „{app:Hardware Config}“ um. Teste im Stand mit „{app:Free Drive}“, niemand in Radnähe."
+ },
+ "min-pwm": {
+  "ask": [
+   "Was ist Minimum To Move?",
+   "Kleine Korrekturen macht er nie",
+   "Der Motor brummt nur und tut nichts",
+   "Das Rad bewegt sich erst, wenn der Schlepper schon weit neben der Linie ist, kleine Abweichungen ignoriert er"
+  ],
+  "answer": "„{app:Minimum To Move (low PWM)}“ ist die kleinste Kraft, die die Reibung von Motor oder Ventil überwindet. Erhöh sie nach und nach, bis die Räder gerade auf kleine Befehle reagieren. Zu niedrig: sie ignorieren sie. Zu hoch: ruckiges, unruhiges Lenken."
+ },
+ "max-pwm": {
+  "ask": [
+   "Was ist die Höchstgrenze für den Motor?",
+   "Das Lenkrad dreht viel zu heftig",
+   "Den Motor langsamer drehen lassen",
+   "Der Motor reißt so schnell und kräftig am Lenkrad, dass mir angst wird, wie begrenz ich das?"
+  ],
+  "answer": "„{app:Max Limit (high PWM)}“ im Reiter „{app:Gain / PWM}“ ist die größte Kraft, die der Motor bekommt, und begrenzt so, wie schnell er das Rad dreht. Setz ihn runter, wenn das Rad heftig schlägt; rauf, wenn er auf schwerem Boden nicht lenken kann."
+ },
+ "fast-gain": {
+  "ask": [
+   "Zweite Verstärkung für höhere Geschwindigkeit",
+   "Im Acker gut, aber bei schneller Arbeit nervös",
+   "Pendelt nur, wenn ich schnell fahr",
+   "Ich spritz schnell und drill langsam, kann die Lenkung bei hohem Tempo eine andere Verstärkung nehmen?"
+  ],
+  "answer": "Ja: „{app:Gain above 12 km/h (0: off)}“ im Reiter „{app:Gain / PWM}“. Bis 8 km/h lenkt die normale Verstärkung, ab 12 km/h diese, dazwischen eine Mischung. Bei 0 gilt eine Verstärkung für alle Geschwindigkeiten."
+ },
+ "deadzone": {
+  "ask": [
+   "Was ist die Totzone?",
+   "Der Motor tickert und sucht dauernd",
+   "Das Lenkrad zuckt wie verrückt",
+   "Auf gerader Strecke kommt der Motor nicht zur Ruhe und schiebt ein Haar hin und her"
+  ],
+  "answer": "Liegen die Räder für die eingestellte Verzögerung innerhalb von „{app:Deadzone Heading (°)}“ beim gewünschten Winkel, schickt die Lenkung keine neuen Winkel und der Motor ruht. Etwas beruhigt ein zuckendes Rad; zu viel macht sie träge und er driftet von der Linie."
+ },
+ "steer-response": {
+  "ask": [
+   "Was macht Steer Response?",
+   "Er schneidet zu scharf in die Linie ein",
+   "Die Lenkung ruhiger machen",
+   "Bei Pure Pursuit gibt es einen Regler zwischen schnell und langsam, was ändert der?"
+  ],
+  "answer": "„{app:Steer Response}“ bestimmt, wie weit vorne auf der Linie er zielt. Richtung schnell zielt er nah: flott, kann aber pendeln. Richtung langsam zielt er weit: ruhig, aber spät zurück auf der Linie. In kleinen Schritten ändern."
+ },
+ "speed-factor": {
+  "ask": [
+   "Was ist der Geschwindigkeitsfaktor?",
+   "Schnell pendelt er, langsam ist gut",
+   "Er schlingert nur bei höherem Tempo",
+   "Kriechend hält er die Linie schön, aber je schneller ich fahr, desto mehr schwingt er hin und her"
+  ],
+  "answer": "„{app:Look-ahead Speed Factor}“ im Reiter „{app:Deadzone / Timing}“ sagt, wie viel weiter Pure Pursuit beim Schnellerfahren vorausschaut. Pendelt er nur bei Tempo, etwas erhöhen; folgt er schnell nur träge, etwas senken."
+ },
+ "acquire-factor": {
+  "ask": [
+   "Was ist der Acquire Factor?",
+   "Wie steil er auf die Linie zufährt",
+   "Er schießt wie ein wilder Stier auf die Linie",
+   "Wenn ich ein, zwei Meter neben der Linie einschalte, welche Zahl bestimmt, wie hart er darauf zulenkt?"
+  ],
+  "answer": "Bist du weit neben der Linie, gilt „{app:Acquire Factor}“ mal die normale Vorausschau. Unter 1 zielt er näher und kommt schärfer zurück; über 1 kommt er sanfter zurück. Probier Änderungen auf freiem Gelände."
+ },
+ "integral": {
+  "ask": [
+   "Was macht Integral?",
+   "Er bleibt ein paar Zentimeter neben der Linie",
+   "Das letzte Stück zur Linie ziehen",
+   "Er fährt sehr ruhig, aber immer ein bisschen auf derselben Seite und schließt die Lücke nie"
+  ],
+  "answer": "„{app:Integral}“ gibt langsam Lenkung dazu, bis der Abstand zur Linie verschwindet. Zuerst Lenksensor und Neigung nullen, die sind meist schuld. Dann nur wenig erhöhen: zu viel lässt ihn über die Linie pendeln."
+ },
+ "stanley-sliders": {
+  "ask": [
+   "Die zwei Stanley-Regler",
+   "Stanley schießt über die Linie hinaus",
+   "Stanley ist zu wild",
+   "Ich hab Stanley gewählt und da stehen Aggressiveness und Overshoot Reduction, wann dreh ich an welchem?"
+  ],
+  "answer": "„{app:Aggressiveness}“ zieht zur Linie: mehr ist schneller, kann aber drüber hinausgehen. „{app:Overshoot Reduction}“ lenkt dagegen, indem es deine Fahrtrichtung beachtet. Beide ausgleichen, bis du schnell ohne Pendeln auf der Linie bist. Immer nur eine kleine Änderung."
+ },
+ "side-hill": {
+  "ask": [
+   "Ausgleich am Seitenhang",
+   "Am Hang läuft er unterhalb der Linie",
+   "Schlepper driftet bergab, was tun",
+   "Quer am Hang rutscht der Traktor immer unter die Linie, gibt es eine Einstellung dagegen?"
+  ],
+  "answer": "„{app:Side-hill Compensation}“ in „{app:▶ Full}“, Reiter „{app:Algorithm}“, lenkt für jedes Grad Neigung bergauf mit. Der Wert beginnt bei 0. Erst den Nullpunkt der Neigung prüfen, dann an einem bekannten Hang in winzigen Schritten erhöhen."
+ },
+ "uturn-compensation": {
+  "ask": [
+   "Ausgleich beim Wenden",
+   "Er fährt die Wende zu weit oder zu eng",
+   "Bei jeder Vorgewende-Kehre schießt er drüber",
+   "Die automatische Wende ist gut gezeichnet, aber der Schlepper fährt außen daneben, was kann ich ändern?"
+  ],
+  "answer": "„{app:U-Turn Compensation}“ in „{app:▶ Full}“, Reiter „{app:Algorithm}“, verschiebt die Lenkung in Kurven: Richtung Minus weiter nach außen, Richtung Plus enger nach innen. Fährt der Schlepper außerhalb des Wegs, etwas Richtung Plus; schneidet er innen, Richtung Minus."
+ },
+ "min-steer-speed": {
+  "ask": [
+   "Bei langsamer Fahrt lässt er los",
+   "Die Lenkautomatik geht beim Kriechen nach ein paar Sekunden aus",
+   "Beim Langsamerwerden steigt er aus, warum",
+   "Ich fahr mit der Legemaschine sehr langsam und nach einem Moment schaltet sich die Lenkung ab"
+  ],
+  "answer": "Unter „{app:Min steer speed}“ für etwa 8 Sekunden schaltet die Lenkautomatik ab. Senk den Wert im Reiter „{app:Speed Limits}“ oder setz 0 für keine Grenze. Über „{app:Max steer speed}“ schaltet sie sofort ab."
+ },
+ "wheel-sensors": {
+  "ask": [
+   "Er lässt bei Stößen von selbst los",
+   "Die Abschaltung am Lenkrad ist zu empfindlich",
+   "Bei jeder Fahrspur fällt er raus",
+   "Ich hab einen Drucksensor an der Lenkung und er kuppelt aus, obwohl ich das Lenkrad nie angefasst hab"
+  ],
+  "answer": "Im Reiter „{app:Turn Sensors}“ hat jeder Sensor einen Auslösewert. Die Lenkautomatik lässt los, wenn der Messwert ihn erreicht: zu niedrig, und Stöße schalten ab, zu hoch, und du musst fest ziehen. In kleinen Schritten ändern und dann testen, dass Zugreifen noch löst."
+ },
+ "send-save": {
+  "ask": [
+   "Muss ich Send+Save drücken?",
+   "Ich hab was geändert und nichts passiert",
+   "Wie kommen die Einstellungen in den Lenkkasten?",
+   "Nach dem Verstellen der Regler, wie landen die neuen Werte im Steuergerät unterm Sitz?"
+  ],
+  "answer": "Drück „{app:Send+Save}“ oder „{app:OK}“ in „{app:Auto Steer Configuration}“: die Werte werden gespeichert und an das Lenkmodul geschickt. Dafür braucht dein Bildschirm die Bedienung. Eins ändern, senden, dann langsam ausprobieren."
+ },
+ "steer-defaults": {
+  "ask": [
+   "Lenkeinstellungen zurücksetzen",
+   "Ich hab alle Regler verstellt",
+   "Gib mir die Werkseinstellung der Lenkung",
+   "Ich hab so viel gedreht, dass er schlechter fährt als vorher, kann ich zum Anfang zurück?"
+  ],
+  "answer": "„{app:Defaults}“ in „{app:Auto Steer Configuration}“ stellt die Lenkeinstellungen nach Rückfrage auf die Anfangswerte zurück. Die Kalibrierung des Lenksensors muss vielleicht neu gemacht werden, also vor dem Fahren prüfen. „{app:Steer Wizard}“ führt dich durch."
+ },
+ "smart-was-needs": {
+  "ask": [
+   "Smart WAS sammelt keine Messwerte",
+   "Apply bleibt bei Smart WAS grau",
+   "Wie muss ich für Smart WAS fahren?",
+   "Ich hab den Sensor-Nullpunkt gestartet und fahr herum, aber die Zahl der Messwerte wächst kaum"
+  ],
+  "answer": "Er zählt nur bei eingeschalteter Lenkautomatik, über 2 km/h, nah an der Linie und auf geraden Stücken; Kurven zählen nicht. Arbeite normal mit langen geraden Bahnen. Drück „{app:Apply}“ nach mindestens 200 Messwerten und 40% Sicherheit."
+ },
+ "heading-fusion": {
+  "ask": [
+   "Was ist Heading Fusion?",
+   "Der Pfeil zittert bei langsamer Fahrt",
+   "Dem Neigungssensor mehr vertrauen",
+   "Ein Regler mischt Sensor und Satelliten für die Fahrtrichtung, wo soll er stehen?"
+  ],
+  "answer": "„{app:Heading fusion}“ sagt, wie stark GPS die Richtung vom IMU korrigiert. Mehr folgt dem GPS schneller, zittert aber bei Langsamfahrt; weniger ist ruhiger, korrigiert die Abweichung aber langsam. Start bei 30 %; nur wenig ändern."
+ },
+ "min-gps-step": {
+  "ask": [
+   "Was ist Min GPS step?",
+   "Im Stand dreht sich der Traktor am Bildschirm",
+   "Das GPS-Zittern ignorieren",
+   "Wenn ich stehe, dreht sich der kleine Schlepper hin und her, welche Einstellung hilft?"
+  ],
+  "answer": "Mit einer Antenne werden Bewegungen unter „{app:Min GPS step}“ ignoriert, damit die Richtung im Stand oder beim Kriechen nicht springt. Etwas erhöhen, wenn sie springt; zu groß, und die Richtung kommt spät."
+ },
+ "fix-to-fix": {
+  "ask": [
+   "Was ist der Fix-to-fix-Abstand?",
+   "In Kurven kommt die Richtung spät nach",
+   "Die Fahrtrichtung schneller reagieren lassen",
+   "Wie weit muss der Schlepper fahren, bis das Programm weiß, wohin er zeigt?"
+  ],
+  "answer": "Die Richtung wird zwischen zwei Positionen bestimmt, die mindestens „{app:Fix-to-fix dist}“ auseinanderliegen. Kürzer reagiert früher, ist aber unruhiger; länger ist ruhiger, aber träger. Start bei einem halben Meter."
+ },
+ "reverse-detection": {
+  "ask": [
+   "Beim Rückwärtsfahren dreht sich der Traktor um",
+   "Er merkt nicht, dass ich zurücksetze",
+   "Den Rückwärtsgang erkennen",
+   "Wenn ich am Vorgewende zurückstoße, schaut die Zeichnung plötzlich in die andere Richtung"
+  ],
+  "answer": "Schalte „{app:Reverse detection}“ auf der GPS-Seite von „{app:Configure Vehicle…}“ ein. Das Programm sieht dann an Bewegung und IMU, dass du rückwärts fährst. Ist die Richtung trotzdem falsch, fahr ein paar Meter vorwärts."
+ },
+ "dual-antenna-settings": {
+  "ask": [
+   "Einstellungen für zwei Antennen",
+   "Mit zwei Antennen zeigt der Traktor seitwärts",
+   "Zwei Antennen, Richtung um 90 daneben",
+   "Ich hab zwei Antennen nebeneinander montiert und die Richtung am Bildschirm ist um einen Viertelkreis verdreht"
+  ],
+  "answer": "Schalte „{app:Dual GPS}“ auf der GPS-Seite von „{app:Configure Vehicle…}“ ein. „{app:Heading offset (°)}“ dreht die gemessene Richtung, bis sie zum Schlepper passt, etwa wenn die Antennen nicht quer zur Fahrt sitzen. Auf gerader Fahrt prüfen."
+ },
+ "roll-filter": {
+  "ask": [
+   "Was macht der Neigungsfilter?",
+   "Auf holprigem Boden wackelt die Position",
+   "Den Neigungswert glätten",
+   "Die Neigungszahl flackert über die Furchen ständig und die Linie wackelt mit"
+  ],
+  "answer": "„{app:Roll filter}“ glättet den Neigungswert. Mehr davon ist ruhiger, reagiert aber später, sodass am wechselnden Hang die Korrektur spät kommt. Nur so weit erhöhen wie nötig."
+ },
+ "roll-invert": {
+  "ask": [
+   "Stimmt die Neigung die Richtung?",
+   "Am Hang wird es mit dem Neigungssensor schlimmer",
+   "Die Neigung geht in die falsche Richtung",
+   "Wie teste ich, ob der Neigungssensor zur richtigen Seite korrigiert?"
+  ],
+  "answer": "Neig den Schlepper nach rechts, etwa eine Seite auf einen Klotz: die Neigung muss eine positive Zahl zeigen. Wird sie negativ, schalte „{app:Invert roll}“ ein. Bei falscher Seite wird der Positionsfehler am Hang größer statt kleiner."
+ },
+ "gps-dot-colours": {
+  "ask": [
+   "Was bedeuten die Farben vom GPS-Punkt?",
+   "Der Punkt oben ist gelb-orange",
+   "Roter Punkt oben, ist das schlimm?",
+   "Das runde Lämpchen neben GPS wechselt die Farbe und ich will wissen, was jede bedeutet"
+  ],
+  "answer": "Grün ist RTK Fix, Bernstein ist RTK Float, Blau ist DGPS, Gelb ist einfaches GPS und Rot heißt keine Position. Grau heißt, es kommen gar keine GPS-Daten an. Für genaues Arbeiten auf Grün warten."
+ },
+ "module-dot": {
+  "ask": [
+   "Die Modul-Leuchte blinkt",
+   "Oben blinkt ein Lämpchen",
+   "Was heißt der blinkende Punkt?",
+   "Der Modul-Punkt war gestern grün und heute blinkt er ständig"
+  ],
+  "answer": "Dauerhaft grün: alle erwarteten Module werden gehört. Bernstein blinkend: einige fehlen. Rot blinkend: keines. Tipp darauf, um zu sehen welches, dann prüf Strom und Kabel."
+ },
+ "section-colours": {
+  "ask": [
+   "Was bedeuten die Farben der Teilbreitentasten?",
+   "Eine Teilbreite hat eine komische Farbe",
+   "Warum ist die jetzt orange?",
+   "Die Reihe mit nummerierten Tasten unten wird rot, grün, gelb und andere Farben, was ist welche?"
+  ],
+  "answer": "Rot ist aus, Gelb ist von Hand an, Grün ist durch Automatik an und Grau ist Automatik, aber gerade nicht in Arbeit. Orange schaltet ein und Cyan schaltet aus. Tipp auf die Taste, um zwischen aus, Automatik und an zu wechseln."
+ },
+ "min-coverage": {
+  "ask": [
+   "Was ist die minimale Abdeckung?",
+   "Er lässt kleine Lücken ungespritzt",
+   "Am Vorgewende zu viel doppelt gespritzt",
+   "Teilbreiten schalten über fast fertigem Boden wieder ein oder lassen kleine Streifen aus, welche Zahl ist das?"
+  ],
+  "answer": "„{app:Min coverage (%)}“ entscheidet, wann eine Teilbreite über teils bearbeitetem Boden einschaltet. Bei 100 schaltet schon eine kleine Lücke ein: nichts fehlt, mehr Überlappung. Niedrigere Werte lassen kleine Lücken und sparen Mittel."
+ },
+ "slow-speed-cutoff": {
+  "ask": [
+   "Beim Langsamfahren gehen die Teilbreiten aus",
+   "Beim Kriechen oder Rückwärtsfahren geht nichts",
+   "Abschalttempo der Teilbreiten",
+   "Wenn ich fast stehe oder zurücksetze, gehen alle Automatik-Teilbreiten zu, kann ich das Tempo ändern?"
+  ],
+  "answer": "Unter „{app:Slow speed cutoff}“ schalten die Automatik-Teilbreiten ab, auch beim Rückwärtsfahren. Setz den Wert auf der Geräteseite „{app:Sections}“ niedriger, wenn du sehr langsam arbeitest. Von Hand eingeschaltete bleiben an."
+ },
+ "coverage-margin": {
+  "ask": [
+   "Was ist der Abdeckungsrand?",
+   "Dünne unbemalte Streifen zwischen den Bahnen",
+   "Die Haarrisse auf der Karte schließen",
+   "Die Karte zeigt schmale leere Streifen zwischen den Bahnen, obwohl ich genau auf der Linie gefahren bin"
+  ],
+  "answer": "„{app:Coverage margin}“ verbreitert das Aufgezeichnete auf jeder Seite um ein paar Zentimeter, damit GPS-Zittern keine Haarlücken lässt. Er ändert nur Aufzeichnung und Schalten, nicht dein Fahren. Ein großer Wert verdeckt echte Lücken."
+ },
+ "boundary-sections": {
+  "ask": [
+   "Teilbreiten am Feldrand",
+   "Er spritzt über die Grenze oder lässt einen Streifen",
+   "Die Randreihe bleibt unbehandelt",
+   "Soll eine Teilbreite abschalten, sobald ein Ende über die Grenze ragt, oder länger an bleiben?"
+  ],
+  "answer": "„{app:Off outside boundary}“ schließt eine Teilbreite, wenn sie nach außen ragt. „{app:On while half inside}“ lässt sie an, solange mindestens die Hälfte innen ist: kein Streifen am Rand, aber etwas geht drüber. Am Wasser oder beim Nachbarn die zweite ausgeschaltet lassen."
+ },
+ "turn-off-delay": {
+  "ask": [
+   "Was ist die Abschaltverzögerung?",
+   "Die Teilbreite soll etwas länger laufen",
+   "Sie schaltet am Ende zu früh ab",
+   "Kann ich die Teilbreiten eine Sekunde offen halten, nachdem sie zumachen sollen?"
+  ],
+  "answer": "„{app:Turn off delay (s)}“ hält eine Teilbreite so lange an, nachdem sie ausgehen soll. Das geht nur, wenn die Vorausschau Aus 0 ist: nur eins von beiden benutzen, nicht beide."
+ },
+ "zones": {
+  "ask": [
+   "Teilbreiten zu Zonen zusammenfassen",
+   "Ich hab zu viele Düsen zum Einzeltippen",
+   "48 Tasten sind Wahnsinn, gruppier sie",
+   "Mein breites Gestänge hat viele kleine Teilbreiten, kann eine Taste eine ganze Gruppe schalten?"
+  ],
+  "answer": "Ja: auf der Geräteseite „{app:Sections}“ „{app:Zones}“ wählen. Du richtest bis zu 8 Zonen ein und jeweils die letzte Teilbreite; eine Zone hat eine Taste und ihre Teilbreiten schalten von Hand gemeinsam."
+ },
+ "work-switch": {
+  "ask": [
+   "Was ist der Arbeitsschalter?",
+   "Teilbreiten sollen mit dem Absenken gehen",
+   "Beim Ablassen der Drille einschalten",
+   "Kann ein Schalter am Dreipunkt dem Programm sagen, dass ich gerade arbeite?"
+  ],
+  "answer": "Ein „{app:Work switch}“ am Gerät oder Gestänge sagt dem Programm, wann du arbeitest. Auf der Geräteseite „{app:Switches}“ wählst du, ob er Automatik- oder Hand-Teilbreiten schaltet und ob geschlossen oder offen Arbeit heißt. Im Stand testen."
+ },
+ "tool-type": {
+  "ask": [
+   "Welchen Gerätetyp wähle ich?",
+   "Das Gerät schwenkt auf der Karte falsch",
+   "Anbau oder gezogen, welcher Knopf?",
+   "Ich hab eine Sämaschine mit Tankwagen zwischen Schlepper und Drille, was wähl ich?"
+  ],
+  "answer": "„{app:Rear Fixed}“ für Dreipunkt hinten, „{app:Front Fixed}“ vorn, „{app:Trailing}“ für ein am Zugmaul gezogenes, „{app:TBT}“, wenn ein Wagen zwischen Traktor und Gerät läuft. Der falsche Typ setzt die bemalte Fläche an die falsche Stelle."
+ },
+ "reversible-plough": {
+  "ask": [
+   "Versatz beim Wendepflug",
+   "Der Pflugversatz ist auf dem Rückweg verkehrt",
+   "Der Pflug dreht um, die Karte nicht",
+   "Mein Pflug arbeitet einseitig und dreht an jedem Ende um, wie sag ich das dem Programm?"
+  ],
+  "answer": "Schalte auf der Geräteseite „{app:Offset}“ „{app:Reversible plough}“ ein und gib den Versatz so ein, wie er beim Fahren von A nach B ist. Das Programm wechselt dann auf dem Rückweg selbst die Seite."
+ },
+ "trailing-pivot": {
+  "ask": [
+   "Gerät vor oder hinter seinen Rädern?",
+   "Gezogenes Gerät malt etwas zu früh oder zu spät",
+   "Wofür ist die Pivot-Einstellung?",
+   "Mein gezogenes Gerät arbeitet ein Stück vor den eigenen Rädern, wo trag ich das ein?"
+  ],
+  "answer": "Trag auf der Geräteseite „{app:Pivot}“ ein, wie weit die Arbeitslinie von den eigenen Rädern des Geräts ist, und wähle „{app:Tool ahead of its wheels}“ oder dahinter. Das gilt nur für gezogene Geräte und TBT."
+ },
+ "antenna-behind": {
+  "ask": [
+   "Antennen-Drehpunkt: plus oder minus?",
+   "Meine Antenne sitzt hinter der Hinterachse",
+   "In welche Richtung zähle ich den Antennenabstand?",
+   "Von wo mess ich beim Schlepper den Antennenabstand nach vorn und was beim Mähdrescher?"
+  ],
+  "answer": "„{app:Antenna pivot}“ wird beim normalen Schlepper von der Hinterachse gemessen, nach vorn ist plus, nach hinten minus. Beim Mähdrescher und beim Knicklenker wird von der Vorderachse gemessen."
+ },
+ "hydraulic-times": {
+  "ask": [
+   "Hubzeiten der Hydraulik",
+   "Das Gerät geht nur halb hoch",
+   "Am Vorgewende hebt er zu spät",
+   "Das Gestänge fängt erst an zu heben, wenn ich schon im Vorgewende bin, und kommt nicht ganz hoch"
+  ],
+  "answer": "Stell auf der Seite „{app:Machine}“ „{app:Raise time}“ und „{app:Lower time}“ ein, wie viele Sekunden das Ventil läuft, und „{app:Look ahead}“, wie früh es startet. Mit der Uhr messen und testen, ohne dass jemand am Gestänge steht."
+ },
+ "relay-pins": {
+  "ask": [
+   "Welcher Ausgang schaltet welche Teilbreite?",
+   "Teilbreite 1 öffnet das falsche Ventil",
+   "Die Ventile sind völlig durcheinander",
+   "Die zweite Taste am Bildschirm schaltet die dritte Düsengruppe, wie stell ich das richtig?"
+  ],
+  "answer": "Öffne auf der Seite „{app:Machine}“ „{app:Pin Config}“: wähle für jeden Pin seine Teilbreite, Heben oder Senken oder Fahrgasse. Dann „{app:Save Profile}“ drücken. Teste die Ausgänge im Stand, niemand bei beweglichen Teilen."
+ },
+ "turn-radius": {
+  "ask": [
+   "Welchen Wenderadius trage ich ein?",
+   "Die Wende ist enger, als mein Schlepper kann",
+   "Die Schleife schafft er nicht",
+   "Welche Zahl nehm ich als Radius der automatischen Wende, damit die Deichsel nicht kaputtgeht?"
+  ],
+  "answer": "Trag bei „{app:Radius}“ einen Kreis ein, den du bequem mit dem Gerät fahren kannst: keine Deichsel und Zapfwelle klemmt, keine Reifen streifen. Zu klein, und er kommt nicht nach; größer braucht an jedem Ende mehr Platz."
+ },
+ "settling-distance": {
+  "ask": [
+   "Was ist die Einschwingstrecke?",
+   "Nach der Wende liegt er beim Arbeitsbeginn noch schief",
+   "Er kommt schräg auf die Bahn",
+   "Die Wende ist fertig und das Gerät braucht lange, bis es der neuen Linie richtig folgt"
+  ],
+  "answer": "„{app:Settling distance}“ ist der gerade Weg auf der nächsten Bahn, den du brauchst, um nach der Wende wieder auf der Linie zu sein. Ein langes gezogenes Gerät braucht mehr. Kürzer lässt Wenden an mehr Bahnenden passen."
+ },
+ "max-turn-length": {
+  "ask": [
+   "Was ist die maximale Wendelänge?",
+   "Er sagt, die Wende ist zu lang",
+   "Fahr keine riesigen Wendungen",
+   "Das Programm wendet nicht und meldet, die Wende bräuchte mehr Meter als erlaubt"
+  ],
+  "answer": "„{app:Max Turn Length}“ ist die längste automatische Wende in Metern, die er planen darf. Längere werden abgelehnt und du wendest selbst. Erhöh es, wenn weite Sprünge über viele Bahnen gewollt sind; senk es, wenn er große Umwege plant."
+ },
+ "tram-width": {
+  "ask": [
+   "Fahrgassenbreite und welche Seite",
+   "Die Fahrgassen kommen bei den falschen Rädern raus",
+   "Meine Spritzbreite für Fahrgassen einstellen",
+   "Meine Spritze hat 24 Meter und die Drille 4 Meter, was trag ich ein, damit die Radspuren richtig liegen?"
+  ],
+  "answer": "„{app:Tram width}“ ist der Abstand der Fahrgassen, meist die Breite deiner Spritze. Kommen die Marken auf der falschen Seite der Drille, nimm „{app:Swap outer / inner}“ auf der Seite „{app:Tram}“. Prüf die erste Bahn auf dem Feld."
+ },
+ "tram-first-pass": {
+  "ask": [
+   "Bei welcher Bahn beginnen die Fahrgassen?",
+   "Die erste Fahrgasse ist in der falschen Runde",
+   "Fahrgasse auf der falschen Reihe",
+   "Die erste Radspur soll in der zweiten Runde entstehen und nicht in der ersten"
+  ],
+  "answer": "Stell „{app:First tram pass}“ auf der Seite „{app:Tram}“ auf die Bahn, bei der die Fahrgassen beginnen. Zähl ab deiner ersten Bahn und prüf die Zeichnung vor dem Säen."
+ },
+ "lightbar": {
+  "ask": [
+   "Lichtbalken oder Lenkbalken?",
+   "Die Lichterreihe oben ist zu grob",
+   "Zeig mir, wie weit ich daneben bin",
+   "Beim Lenken von Hand sind oben über der Karte Lichter, wie ändere ich, was sie anzeigen?"
+  ],
+  "answer": "Wähle in „{app:Screen & Alerts}“ unter „{app:Guidance Bar}“ „{app:Light Bar}“ für den Abstand zur Linie oder „{app:Steer Bar}“ für den Lenkwinkel. „{app:cm per pixel}“ stellt den Lichtbalken: kleiner reagiert auf kleinere Abweichungen."
+ },
+ "draw-boundary": {
+  "ask": [
+   "Grenze zeichnen, ohne zu fahren",
+   "Keine Zeit, ums Feld zu fahren",
+   "Feldrand auf der Karte anlegen",
+   "Kann ich die Ecken des Felds auf dem Luftbild anklicken, statt ganz rundherum zu fahren?"
+  ],
+  "answer": "Ja: wähle in „{app:Boundary}“ „{app:Draw on Map}“ und tipp die Ecken auf dem Satellitenbild an; dafür braucht es Internet. Das Bild passt vielleicht nicht genau, also prüf den Rand mit dem Schlepper, bevor du ihm an Gräben traust."
+ },
+ "boundary-side": {
+  "ask": [
+   "Grenze auf der anderen Seite aufzeichnen",
+   "Die Grenze ist um eine halbe Breite daneben",
+   "Am Geräterand aufzeichnen",
+   "Welche Seite vom Gerät nimmt das Programm als Grenze, wenn ich ums Feld fahre?"
+  ],
+  "answer": "Wähle beim Aufzeichnen „{app:Left side}“ oder „{app:Right side}“ für den Rand, der am Zaun läuft, und „{app:At the tool}“ oder an der Antenne. Vor dem Start einstellen und diesen Rand auf der echten Grenze halten."
+ },
+ "contour-paths": {
+  "ask": [
+   "Konturwege löschen",
+   "Die Kontur folgt einem alten falschen Weg",
+   "Alten Konturmüll wegwerfen",
+   "Bei Kontur nimmt er immer wieder einen Weg von letztem Mal, den ich nicht mehr will"
+  ],
+  "answer": "Öffne unten das Linienmenü und wähle „{app:Delete Contour Paths}“. Es löscht die aufgezeichneten Konturwege dieses Felds; bearbeitete Fläche und AB-Linien bleiben. Das lässt sich nicht rückgängig machen."
+ },
+ "import-tracks": {
+  "ask": [
+   "Linien von einem anderen Feld nutzen",
+   "Ich hab die gleiche Linie zweimal gemacht",
+   "Die Linien vom Nachbarschlag leihen",
+   "In einem Feld hab ich gute Fahrlinien gespeichert und will sie in diesem neuen, ohne nochmal zu fahren"
+  ],
+  "answer": "Mit offenem Feld „{app:Field Tools}“ antippen, dann „{app:Import Tracks}“, das andere Feld und die Linien wählen. Sie behalten ihren Platz auf der Erde, das passt also für dieselbe Fläche, nicht für ein weit entferntes Feld."
+ },
+ "hotkeys": {
+  "ask": [
+   "Tasten für das Programm",
+   "Ich hab eine Tastatur oder Knöpfe angesteckt",
+   "Welche Taste schaltet die Lenkautomatik?",
+   "Kann ich statt am Bildschirm mit einem kleinen Tastenfeld mit echten Knöpfen die wichtigsten Sachen machen?"
+  ],
+  "answer": "Ja. Ab Werk ist A die Lenkautomatik, M manuelle Teilbreiten, N automatische Teilbreiten, G eine Flagge, P holt die Linie zu dir, T und Y verschieben sie. Die Tasten änderst du im Menü unter „{app:Hotkeys}“."
+ },
+ "ntrip-port": {
+  "ask": [
+   "Was sind NTRIP-Port und Mountpoint?",
+   "Welche Zahl kommt bei Port rein?",
+   "Die NTRIP-Felder ausfüllen",
+   "Mein RTK-Anbieter hat mir Adresse, Port und Mountpoint geschickt, wo kommt was hin?"
+  ],
+  "answer": "„{app:Host}“ ist die Serveradresse, „{app:Port}“ die Nummer, oft 2101, „{app:Mount}“ die Basis oder das Netz, das du nutzt, und „{app:User}“ und „{app:Pass}“ deine Zugangsdaten. „{app:Find mount points}“ listet sie auf; Groß- und Kleinschreibung zählt."
+ },
+ "ntrip-fixed-position": {
+  "ask": [
+   "Dem Caster eine feste Position schicken",
+   "Verbunden, aber es kommen keine Korrekturen",
+   "Der Caster will meine Position",
+   "Der Server nimmt mich an, schickt aber nichts, jemand meint, er muss wissen, wo der Schlepper ist"
+  ],
+  "answer": "Manche Dienste schicken Daten erst, wenn sie deine Position bekommen; das Programm schickt die vom Empfänger. Wenn nötig, hak „{app:Tell the caster a fixed position instead of the receiver's}“ an und drück „{app:Where the tractor is now}“. Eine weit entfernte Position gibt falsche Korrekturen."
+ },
+ "gps-how-it-works": {
+  "ask": [
+   "Woher weiß GPS, wo ich bin?",
+   "GPS, wie geht das?",
+   "Was machen die Satelliten eigentlich für meine Position?",
+   "Warum braucht es mindestens vier Satelliten?"
+  ],
+  "answer": "Deine Antenne misst an den Signalen, wie weit jeder Satellit weg ist, und rechnet aus, wo sich diese Abstände treffen. Es braucht mindestens vier Satelliten, weil auch der eigene Uhrenfehler gelöst werden muss. Mehr, gut über den Himmel verteilt, machen es ruhiger."
+ },
+ "gps-systems": {
+  "ask": [
+   "Welche Satellitensysteme gibt es?",
+   "GPS, GLONASS, Galileo, was ist der Unterschied?",
+   "Überall steht GNSS statt GPS, ist das was anderes?",
+   "Zählen Beidou und Galileo auch?"
+  ],
+  "answer": "GPS ist das amerikanische, GLONASS das russische, Galileo das europäische und BeiDou das chinesische; alle vier decken die Welt ab. Japan und Indien haben regionale. GNSS ist der gemeinsame Name für alle. Ein Empfänger, der mehrere nutzt, sieht mehr Satelliten."
+ },
+ "gps-more-satellites": {
+  "ask": [
+   "Warum sind mehr Satelliten besser?",
+   "Mit wenig Satelliten war's schlechter",
+   "Mal hab ich viele Satelliten, mal wenige, ist das für die Lenkung wichtig?",
+   "Was ist DOP oder HDOP?"
+  ],
+  "answer": "Mehr Satelliten geben dem Empfänger mehr Auswahl und eine bessere Verteilung am Himmel. Auf diese Verteilung kommt es an: HDOP und PDOP beschreiben sie, und kleiner ist besser. Eine hohe Zahl tief hinter Bäumen oder Gebäuden kann trotzdem schlecht sein."
+ },
+ "gps-multipath": {
+  "ask": [
+   "Was ist Multipath?",
+   "An der großen Scheune springt die Position",
+   "Warum driftet er bei Blechhallen?",
+   "Am Silo mit dem Blechdach spinnt die Linie, was ist da los?"
+  ],
+  "answer": "Satellitensignale prallen an Wänden, Hallen, Metall und Wasser ab, und der Empfänger nimmt den längeren Weg für echt. Dann kann die Position springen oder RTK Fix verloren gehen. Antenne hoch mit freier Sicht montieren und nah an großen spiegelnden Sachen von Hand lenken."
+ },
+ "gps-trees": {
+  "ask": [
+   "Warum verliere ich RTK unter Bäumen?",
+   "Am Waldrand bricht der Fix weg",
+   "Entlang vom Wald wird die Genauigkeit mies und weiter draußen wieder gut",
+   "Kann er durch Blätter sehen?"
+  ],
+  "answer": "Bäume und Gebäude verdecken und spiegeln die Signale, und RTK muss den Satelliten ohne Unterbrechung folgen. Es fällt auf Float zurück und findet wieder Fix, wenn der Himmel frei ist. Sei dort bereit, von Hand zu lenken, und prüf die Linie, bevor du ihr traust."
+ },
+ "gps-solar-storm": {
+  "ask": [
+   "Kann ein Sonnensturm GPS stören?",
+   "Nordlichter und mein RTK spinnt",
+   "Ist heute die Sonne schuld am Signal?",
+   "Alles ist eingestellt wie immer, aber überall in der Gegend ist die Genauigkeit miserabel, kann das die Sonne sein?"
+  ],
+  "answer": "Ja. Ein starker Sturm in der hohen Atmosphäre kann die Fehler hochtreiben, ohne Korrektur von etwa einem Meter bis zu Dutzenden Metern, und RTK abbrechen lassen. Schau in einen Weltraumwetterbericht, etwa von NOAA. Ist es das, warte; ändere deine Einstellungen nicht."
+ },
+ "gps-sbas": {
+  "ask": [
+   "Was ist EGNOS oder WAAS?",
+   "Gratiskorrektur vom Satelliten",
+   "Kann ich ohne RTK mit dem freien Signal fahren?",
+   "Reicht EGNOS zum Spritzen?"
+  ],
+  "answer": "Das sind kostenlose Korrekturen per Satellit: EGNOS in Europa, WAAS in Nordamerika, andere anderswo. Von Bahn zu Bahn kannst du grob 15 bis 30 cm erwarten, und die Linien wandern mit der Zeit. Gut zum groben Streuen, nicht für Reihen."
+ },
+ "gps-ppp": {
+  "ask": [
+   "Was ist PPP-Korrektur?",
+   "Korrektur ohne Basisstation",
+   "PPP gegen RTK",
+   "Keine Basis in der Nähe und kein Handynetz, gibt es einen anderen Weg zu guter Genauigkeit?"
+  ],
+  "answer": "PPP korrigiert Satellitenbahnen und Uhren, deshalb braucht es keine Basis in der Nähe. Es kommt auf Dezimeter bis wenige Zentimeter, muss aber erst einschwingen: je nach Dienst von ein paar Minuten bis eine halbe Stunde oder mehr. Warte das ab, bevor du Linien anlegst."
+ },
+ "rtk-float-to-fix": {
+  "ask": [
+   "Wie lange dauert es bis zum RTK Fix?",
+   "Nach dem Start immer noch Float",
+   "Ich steh am Hof mit Float und die Uhr läuft, soll ich warten oder stimmt was nicht?",
+   "Fix kommt und geht"
+  ],
+  "answer": "Bei freiem Himmel und guter Korrektur kommt der Fix meist in Sekunden bis wenigen Minuten. Bleibt es bei Float, fahr weg von Bäumen und Gebäuden und prüf, ob Korrekturdaten ankommen. Eine weite Basis oder Spiegelungen machen es langsamer."
+ },
+ "rtk-base-distance": {
+  "ask": [
+   "Wie weit darf die RTK-Basis weg sein?",
+   "Basis ist 40 km weg, geht das?",
+   "Spielt die Entfernung zur Station eine Rolle?",
+   "Ich hab eine weit entfernte Gratisstation gewählt und der Fix ist unruhig, liegt das an der Entfernung?"
+  ],
+  "answer": "Halte sie so nah wie möglich; etwa 10 bis 20 km sind der übliche bequeme Bereich für eine Basis. Der Fehler wächst mit der Entfernung, und der Fix wird langsamer und unsicherer. Nimm den nächsten Mountpoint oder einen Netz-RTK-Dienst."
+ },
+ "rtk-correction-age": {
+  "ask": [
+   "Was ist das Korrekturalter?",
+   "Das Alter steigt und steigt",
+   "Die Alterszahl zählt hoch und dann ist RTK weg",
+   "Die kleine Zahl, wie alt die Korrektur ist, ging auf dreißig, dann war der Fix weg, warum?"
+  ],
+  "answer": "Das ist die Zeit, seit die letzte brauchbare Korrektur beim Empfänger ankam. Normal bleibt sie bei ein paar Sekunden. Steigt sie weiter, ist die Internet- oder Funkverbindung weg; nach einer Grenze, oft 60 Sekunden, nutzt der Empfänger sie nicht mehr."
+ },
+ "rtk-vrs": {
+  "ask": [
+   "Was ist VRS oder Netz-RTK?",
+   "Virtuelle Basisstation",
+   "Warum will der Dienst meine Position?",
+   "Der Anbieter hat einen Mountpoint fürs ganze Land statt einer Station bei mir, wie geht das?"
+  ],
+  "answer": "Der Dienst nutzt mehrere Stationen und rechnet die Korrektur für deinen Standort, als stünde eine Basis daneben. Deshalb muss dein Empfänger seine Position an den Caster schicken. Ist das aus, liefert so ein Mountpoint vielleicht nichts."
+ },
+ "rtk-radio": {
+  "ask": [
+   "Geht Funk statt Internet?",
+   "Kein Handyempfang auf meinen Feldern",
+   "Basis ohne Internet aufstellen",
+   "Hier ist kaum Netz, kann ich die Korrektur von meiner eigenen Basis direkt schicken?"
+  ],
+  "answer": "Ja, deine eigene Basis kann die Korrektur per Funk schicken. Der braucht einen guten Weg: Hügel, Bäume und Gebäude kürzen die Reichweite, also die Funkantenne so hoch wie möglich. Welche Frequenz und Leistung erlaubt sind, regeln die Vorschriften bei dir."
+ },
+ "rtk-base-place": {
+  "ask": [
+   "Wohin mit meiner Basisstation?",
+   "Bester Platz für die Basisantenne",
+   "Meine Basis gibt schlechten Fix, wohin versetzen?",
+   "Ich will unsere eigene Basis am Hof montieren, aufs Dach oder ans Silo, worauf achte ich?"
+  ],
+  "answer": "Antenne hoch, rundum freier Himmel, weg von Blechdächern, Wänden und Bäumen, die spiegeln. Weg von starken Sendern und Stromleitungen. Fest und starr montieren: bewegt sich die Antenne auch nur wenig, wandern deine Linien mit."
+ },
+ "rtk-base-position": {
+  "ask": [
+   "Wie finde ich die Position meiner Basis?",
+   "Koordinaten für die eigene Basis",
+   "Welche Position tippe ich in die Basis ein?",
+   "Ich hab die Basis aufgebaut und sie will Breite, Länge und Höhe, woher krieg ich die genau?"
+  ],
+  "answer": "Am besten ein vermessener Punkt oder Koordinaten, die mit Korrektur von einer anderen bekannten Station gemessen wurden. Trag sie dann als feste Position in die Basis ein. Jeder Fehler dort verschiebt alle deine Positionen um denselben Betrag."
+ },
+ "rtk-survey-in": {
+  "ask": [
+   "Was ist Survey-in an der Basis?",
+   "Die Basis vermisst sich selbst",
+   "Die Basis misst immer noch ein",
+   "Meine Basis mittelt ewig und fängt nicht zu senden an, was macht sie da?"
+  ],
+  "answer": "Die Basis mittelt ihre eigene Position, bevor sie sendet. Das geht schnell, ist aber nur auf einen Meter oder mehr genau und kommt beim nächsten Mal vielleicht anders raus. Gut für heute; für Linien, die bleiben, eine feste Position speichern und immer nutzen."
+ },
+ "rtk-base-moved": {
+  "ask": [
+   "Linien verschoben nach Umsetzen der Basis",
+   "Alle Bahnen passen nicht, seit die Basis versetzt wurde",
+   "Ich hab die Basis woandershin gestellt und jetzt passt nichts",
+   "Nach dem Winter neu gestartet und jedes gespeicherte Feld ist einen halben Meter seitlich, warum?"
+  ],
+  "answer": "Deine Positionen werden von den Basiskoordinaten aus gemessen. Wurde die Basis versetzt, neu eingemessen oder die Station gewechselt, verschiebt sich alles. Trag die alte Position wieder ein, wenn du sie gespeichert hast, oder prüf an einem bekannten Punkt und verschieb die Linien."
+ },
+ "gps-f9p-um982": {
+  "ask": [
+   "F9P oder UM982, was ist der Unterschied?",
+   "Welcher Empfängerchip ist besser?",
+   "Ich will einen Empfänger kaufen und alle reden von F9P und UM982, was trennt die?",
+   "Unicore oder u-blox"
+  ],
+  "answer": "Beide liefern Zentimeter-RTK. Der u-blox F9P hat eine Antenne pro Modul, für die Richtung braucht es also zwei Module. Der Unicore UM982 nimmt zwei Antennen an einem Modul und gibt die Richtung selbst. Prüf, ob dein Kasten und die Software den unterstützen, den du kaufst."
+ },
+ "gps-update-rate": {
+  "ask": [
+   "Welche GPS-Rate brauche ich?",
+   "Die Position kommt nur einmal pro Sekunde",
+   "Die Karte ruckt und die Lenkung ist träge",
+   "Der Schlepper am Bildschirm springt in Stufen und die Lenkung reagiert spät, wie oft soll die Position kommen?"
+  ],
+  "answer": "Zum selbst Lenken soll der Empfänger etwa 10 Positionen pro Sekunde liefern. Bei 1 pro Sekunde reagiert die Lenkung spät und die Karte springt. Prüf die Einstellungen des Empfängers und spiel die richtige Konfiguration auf."
+ },
+ "gps-shaking-still": {
+  "ask": [
+   "Position springt im Stand",
+   "Der Traktor am Bildschirm wandert beim Parken",
+   "Er steht, aber der Punkt tanzt",
+   "Ich steh im Feld und die Position bewegt sich von selbst, was soll ich prüfen?"
+  ],
+  "answer": "Schau, ob du RTK Fix hast; ohne den ist etwas Wandern normal. Dann prüf, ob die Antenne freien Himmel sieht, nichts Metallisches in der Nähe spiegelt, Korrektur ankommt und der Empfänger auf 10 Positionen pro Sekunde eingestellt ist."
+ },
+ "el-multimeter-volts": {
+  "ask": [
+   "Wie messe ich Spannung?",
+   "Mit dem Multimeter am Traktor messen",
+   "Zeig mir, wie ich prüfe, ob Strom da ist",
+   "Ich hab ein billiges Messgerät und will sehen, ob am Stecker Strom ankommt, wohin mit Kabeln und Drehschalter?"
+  ],
+  "answer": "Messgerät auf Gleichspannung, schwarzes Kabel in COM, rotes in die V-Buchse. Schwarz an saubere Masse oder Batterie minus, Rot an den zu prüfenden Punkt. Nie Volt messen mit dem roten Kabel in der A-Buchse: das gibt einen Kurzschluss."
+ },
+ "el-continuity": {
+  "ask": [
+   "Wie prüfe ich ein Kabel auf Bruch?",
+   "Durchgang mit dem Messgerät prüfen",
+   "Ist das Kabel innen gebrochen?",
+   "Ich glaub, im Kabelbaum ist eine Ader unter der Isolierung gebrochen, wie beweise ich das?"
+  ],
+  "answer": "Zuerst Strom abschalten. Messgerät auf Durchgang, beide Enden abstecken und je eine Prüfspitze an jedes Ende derselben Ader. Piept es, ist sie ganz, kein Piepen heißt gebrochen. Wackel beim Hören am Kabel."
+ },
+ "el-battery-voltage": {
+  "ask": [
+   "Welche Spannung soll die Batterie haben?",
+   "Ist meine Batterie leer?",
+   "Die Elektronik spinnt und ich will wissen, ob Batterie geladen ist und die Lichtmaschine geht",
+   "Ladespannung"
+  ],
+  "answer": "In Ruhe ist etwa 12,6 V voll, 12,2 V etwa halb, 12,0 V oder weniger fast leer. Bei laufendem Motor erwarte etwa 13,5 bis 14,7 V; liegt es weit daneben, die Ladeanlage prüfen lassen. Bei 24-V-Maschinen gilt das Doppelte."
+ },
+ "el-voltage-drop": {
+  "ask": [
+   "Bildschirm startet neu beim Anlassen",
+   "Beim Starten geht alles neu hoch",
+   "Wenn ich den Schlüssel dreh, wird Tablet und Lenkkasten schwarz und kommt wieder, ist was kaputt?",
+   "Spannung bricht beim Start ein"
+  ],
+  "answer": "Der Anlasser zieht die Spannung runter und die Elektronik startet neu. Prüf die Ladung der Batterie, reinige und zieh Batterie- und Massepole nach und hol die Zuleitung direkt von der Batterie. Erst den Motor starten, dann die Spurführung einschalten."
+ },
+ "el-drop-test": {
+  "ask": [
+   "Wie finde ich eine schlechte Masse?",
+   "Masseverbindung prüfen",
+   "Komische Fehler überall, vielleicht die Masse",
+   "Licht wird dunkel, Sensoren zeigen Unsinn und Fehler kommen und gehen, wie prüfe ich das Masseband mit dem Messgerät?"
+  ],
+  "answer": "Miss Volt zwischen Batterie minus und der Masse des Teils, während es eingeschaltet ist und Strom zieht. Mehr als etwa 0,1 bis 0,2 V deutet auf schlechte Masse: auseinanderbauen, blank putzen, festziehen und nochmal messen."
+ },
+ "el-fuse": {
+  "ask": [
+   "Eine Sicherung brennt ständig durch",
+   "Sicherung durch, darf ich eine stärkere reinmachen?",
+   "Schon wieder ist die Sicherung geflogen",
+   "Sobald ich den Gerätekasten einschalte, ist die neue Sicherung weg, soll ich eine stärkere nehmen, damit sie hält?"
+  ],
+  "answer": "Nie eine stärkere Sicherung einsetzen oder überbrücken: dann kann die Leitung brennen. Ersetz sie mit demselben Wert, und brennt sie wieder durch, such den Kurzschluss oder die Überlast. Schau auf durchgescheuerte Isolierung, Wasser in Steckern und das zuletzt Angeschlossene."
+ },
+ "el-relay": {
+  "ask": [
+   "Wie prüfe ich ein Relais?",
+   "Relais klickt, aber nichts passiert",
+   "Ist der kleine schwarze Würfel tot?",
+   "Die Hydraulik oder ein Teilbreitenrelais geht nicht und ich hab ein Messgerät, was mess ich an den Pins?"
+  ],
+  "answer": "Pins 85 und 86 sind die Spule, oft etwa 50 bis 120 Ohm. Pins 30 und 87 müssen in Ruhe offen und bei 12 V an der Spule geschlossen sein. Ein Klicken allein beweist die Kontakte nicht. Ein gleiches Relais tauschen ist ein schneller Test."
+ },
+ "el-corroded-plug": {
+  "ask": [
+   "Der Stecker ist grün und korrodiert",
+   "Wasser ist in einen Stecker gekommen",
+   "Die Kontakte sind voll grüner Kruste",
+   "Bei jedem Regen kommt der Fehler wieder und ein Stecker unter der Kabine ist innen grün, was tun?"
+  ],
+  "answer": "Strom abschalten, Stecker öffnen und trocknen lassen. Pins mit Kontaktreiniger und kleiner Bürste säubern; stark angefressene Kontakte ersetzen. Gut abdichten; etwas Kontaktfett hilft, zu viel kann den Kontakt verhindern."
+ },
+ "el-crimp": {
+  "ask": [
+   "Wie mache ich eine gute Kabelverbindung?",
+   "Crimpen oder verdrillen und abkleben?",
+   "Mein geflicktes Kabel ist nach einer Woche wieder kaputt",
+   "Ich muss neue Stecker an den Kabelbaum machen, die Rütteln und Wetter aushalten, wie mach ich das?"
+  ],
+  "answer": "Nimm den passenden Kabelschuh für den Querschnitt und eine richtige Crimpzange, keine Kombizange, und zieh sanft zur Probe. Dichte mit Schrumpfschlauch mit Kleber oder einem dichten Stecker ab. Befestige das Kabel so, dass es nicht schlägt oder scheuert."
+ },
+ "el-battery-safety": {
+  "ask": [
+   "Welches Batteriekabel zuerst abklemmen?",
+   "Batterie sicher abklemmen",
+   "Zuerst Minus?",
+   "Ich muss die Batterie ausbauen, um an der Verkabelung zu arbeiten, in welcher Reihenfolge, damit nichts funkt?"
+  ],
+  "answer": "Das Massekabel, meist Minus, zuerst ab und zuletzt wieder dran. So gibt es keinen Funken, wenn der Schlüssel Metall berührt. Augenschutz tragen und Flammen fernhalten: Batterien geben Gas ab, das explodieren kann."
+ },
+ "el-weld": {
+  "ask": [
+   "Schweißen am Schlepper mit Elektronik",
+   "Darf ich mit eingebauter Spurführung schweißen?",
+   "Ich muss die Deichsel schweißen, was abstecken",
+   "Eine Halterung ist gerissen und Lenkkasten und Terminal sind in der Kabine, schadet ihnen das Schweißen?"
+  ],
+  "answer": "Vor dem Schweißen die Batteriekabel abklemmen und die Steuerkästen abstecken, sonst kann der Schweißstrom die Elektronik zerstören. Die Masseklemme nah an die Naht. Schau auch in die Anleitung von Schlepper und Kasten."
+ },
+ "el-water": {
+  "ask": [
+   "Die Elektronik ist nass geworden",
+   "Der Kasten ist voll Wasser",
+   "Mit dem Hochdruckreiniger in den Kasten in der Kabine",
+   "Über Nacht hat das Dach geleckt und der Steuerkasten steht im Wasser, kann ich ihn zum Schauen einschalten?"
+  ],
+  "answer": "Nicht einschalten. Strom weg, abstecken, abtropfen und ganz trocknen lassen, dann Stecker auf Dreck und Rost prüfen. Nicht mit dem Hochdruckreiniger auf Kästen und Stecker halten; Dichtungen altern und lassen durch."
+ },
+ "el-interference": {
+  "ask": [
+   "Die Lenkung zuckt, wenn der Funk läuft",
+   "Ruckeln beim Drücken der Sprechtaste",
+   "Etwas Elektrisches stört die Lenkung",
+   "Das Lenkrad schlägt oder Werte springen, wenn Rundumleuchte, Lüfter oder Funk an sind, ist das Störstrahlung?"
+  ],
+  "answer": "Schalte die Verdächtigen einzeln aus, um den Störer zu finden. Halte Sensor-, Antennen- und Datenkabel weg von Stromkabeln, Motoren und Funkantennen; mindestens 1 m zu einer VHF-Antenne ist ein gutes Ziel. Auch die Massen prüfen."
+ },
+ "el-fault-order": {
+  "ask": [
+   "Wo fange ich bei der Fehlersuche an?",
+   "Nichts geht, was zuerst?",
+   "Die Schritte, um einen Elektrofehler zu finden",
+   "Gestern lief alles und heute ist die Hälfte tot, wo soll ich anfangen?"
+  ],
+  "answer": "Frag zuerst, was sich zuletzt geändert hat. Dann prüf in dieser Reihenfolge: Strom und Sicherung, Masse, sichtbare Stecker und Kabel, und erst dann Kasten oder Einstellungen. Immer nur eins ändern und wieder testen."
+ },
+ "el-battery-drain": {
+  "ask": [
+   "Die Batterie ist nach dem Stehen leer",
+   "Über Nacht saugt etwas die Batterie leer",
+   "Nach dem Wochenende tot",
+   "Seit die Spurführung eingebaut ist, springt der Schlepper nach ein paar Tagen nicht an, wie finde ich den Verbraucher?"
+  ],
+  "answer": "Etwas bleibt eingeschaltet. Prüf, ob der Spurführungskasten über einen Schalter versorgt wird. Zum Finden lass den Strom an der Batterie bei allem aus messen und zieh dann eine Sicherung nach der anderen, bis er fällt."
+ },
+ "el-can-60-ohm": {
+  "ask": [
+   "Wie prüfe ich den Widerstand am CAN-Bus?",
+   "CAN-Abschlusswiderstand testen",
+   "ISOBUS oder Lenkbus tot, was messen?",
+   "Ich soll bei ausgeschaltetem Strom zwischen CAN High und CAN Low messen, welche Zahl soll rauskommen?"
+  ],
+  "answer": "Strom aus, zwischen CAN High und CAN Low messen. Etwa 60 Ohm ist richtig: zwei Endwiderstände mit je 120 Ohm. Etwa 120 heißt, einer fehlt oder ist defekt, etwa 40 einer zu viel, fast null ein Kurzschluss, kein Wert eine Unterbrechung."
+ },
+ "el-ethernet-cable": {
+  "ask": [
+   "Keine Verbindung am Netzwerkkabel",
+   "Ethernet-Lämpchen bleibt dunkel",
+   "Kasten und Tablet finden sich nicht",
+   "Ich hab das Netzwerkkabel zwischen Terminal und Lenkkasten gesteckt und an der Buchse leuchtet nichts, was nun?"
+  ],
+  "answer": "Ein dunkles Link-Lämpchen heißt keine Verbindung: prüf, ob beide Enden Strom haben, steck die Stecker bis zum Klick ein und probier ein anderes Kabel. Netzwerkkabel darf bis 100 m sein, aber in der Kabine sind Vibration und verbogene Stifte das Übliche."
+ },
+ "el-wifi-range": {
+  "ask": [
+   "WLAN reicht nicht bis aufs Feld",
+   "Schwaches WLAN in der Kabine",
+   "Hinter der Scheune bricht das Signal weg",
+   "Das Terminal verliert den Hotspot oder das Hofnetz, sobald ich wegfahre oder die Blechtüren zumache, warum?"
+  ],
+  "answer": "WLAN will freie Sicht; Metall, Wände und Entfernung schwächen es schnell. 2,4 GHz reicht meist weiter als 5 GHz. Auf dem Feld nimm den Handy-Hotspot oder ein Modem in der Kabine, nicht den Router am Hof."
+ },
+ "el-usb-12v": {
+  "ask": [
+   "USB und 12 V nicht gleichzeitig anstecken",
+   "Die Platine per USB flashen",
+   "Darf ich den Laptop anstecken, während der Kasten Strom hat?",
+   "Ich will die Firmware der Lenkplatine mit dem Laptop aktualisieren, während sie auf dem Schlepper sitzt, ist das gefährlich?"
+  ],
+  "answer": "Beim üblichen AgOpenGPS All-in-One-Board nicht USB an den Teensy stecken, solange die Platine 12 V hat: das kann etwas zerstören. Erst die 12 V abschalten, außer die Platine wurde dafür umgebaut oder du nimmst einen USB-Isolator."
+ },
+ "iso-what": {
+  "ask": [
+   "Was ist ISOBUS?",
+   "Erklär mir ISOBUS einfach",
+   "Was bedeutet der ISOBUS-Aufkleber?",
+   "Meine neue Spritze hat ISOBUS, was bringt mir das gegenüber der alten mit eigenem Kasten?"
+  ],
+  "answer": "Eine gemeinsame Sprache für Traktoren, Geräte und Terminals, festgelegt in ISO 11783, damit ein Bildschirm Geräte verschiedener Marken bedienen kann. Nicht jedes Gerät hat jede Funktion: nur was alle Teile unterstützen, funktioniert."
+ },
+ "iso-ut": {
+  "ask": [
+   "Was ist ein Universal Terminal?",
+   "UT oder VT am Bildschirm",
+   "Warum erscheint das Menü vom Gerät auf meinem Bildschirm?",
+   "Der Händler redet von UT und virtuellem Terminal, ist das der Bildschirm und was macht er mit dem Gerät?"
+  ],
+  "answer": "UT, auch virtuelles Terminal, ist der Bildschirm, der die eigenen Seiten des Geräts zeigt und deine Berührungen annimmt. Das Gerät schickt die Seiten dorthin, so kann ein Terminal viele Geräte bedienen."
+ },
+ "iso-task-controller": {
+  "ask": [
+   "Was sind TC-BAS, TC-GEO, TC-SC?",
+   "Stufen beim Task Controller",
+   "Was brauche ich für automatische Teilbreiten am ISOBUS?",
+   "Im Prospekt stehen drei Arten Task Controller und ich weiß nicht, welche ich für Teilbreiten oder variable Menge brauch"
+  ],
+  "answer": "TC-BAS schreibt die Summen der Arbeit mit. TC-GEO arbeitet mit Positionen, etwa Applikationskarten. TC-SC schaltet Teilbreiten automatisch nach Position und Überlappung. Terminal und Gerät brauchen beide die, die du willst."
+ },
+ "iso-aux": {
+  "ask": [
+   "Den Joystick fürs Gerät benutzen",
+   "Was ist AUX-N?",
+   "Meine Tasten am Hebel tun beim Gerät nichts",
+   "Ich will die Spritze mit Joystick oder Schaltkasten klappen und Teilbreiten schalten, was muss unterstützt werden?"
+  ],
+  "answer": "Die Hilfsbedienung lässt einen Joystick oder Schaltkasten Gerätefunktionen bedienen; die weist du am Terminal zu. Es gibt eine alte, AUX-O, und eine neue, AUX-N, und die verstehen sich nicht. Beide Seiten müssen zusammenpassen."
+ },
+ "iso-tim": {
+  "ask": [
+   "Was ist TIM?",
+   "Das Gerät steuert den Schlepper",
+   "Die Presse soll den Schlepper selbst anhalten",
+   "Ich hab gehört, ein Gerät kann das Tempo vom Schlepper ändern oder seine Hydraulik bedienen, wie geht das?"
+  ],
+  "answer": "TIM, Tractor Implement Management, lässt ein Gerät Traktorfunktionen wie Geschwindigkeit oder Steuerventile bedienen. Traktor und Gerät müssen beide dafür zertifiziert sein und prüfen sich vorher gegenseitig. Bleib bereit zu übernehmen."
+ },
+ "iso-stop-button": {
+  "ask": [
+   "Was ist der ISOBUS-Stoppknopf?",
+   "Der ISB-Knopf",
+   "Der große rote Knopf für das Gerät",
+   "In der Kabine ist ein Knopf mit ISB, was schaltet er aus, wenn die Geräteseite nicht am Bildschirm ist?"
+  ],
+  "answer": "Der ISB, der ISOBUS Shortcut Button, schaltet Gerätefunktionen ab, auch wenn die Seite des Geräts nicht angezeigt wird. Was er stoppt, ist je Gerät verschieden, also Anleitung lesen und ausprobieren. Das ist kein vollständiger Not-Aus."
+ },
+ "iso-aef-database": {
+  "ask": [
+   "Läuft mein Gerät mit meinem Traktor?",
+   "In der AEF-Datenbank nachsehen",
+   "Passen die zwei zusammen?",
+   "Bevor ich eine gebrauchte Drille kaufe, will ich wissen, welche Funktionen mit meinem Terminal gehen, wo schau ich nach?"
+  ],
+  "answer": "Schau in der AEF ISOBUS Database nach, online oder in ihrer App: Traktor, Terminal und Gerät wählen und sie zeigt, welche Funktionen zusammen gehen. Gelistete Produkte sind zertifiziert; nicht gelistete gehen vielleicht trotzdem, sind aber nicht bewiesen."
+ },
+ "iso-connectors": {
+  "ask": [
+   "Welche ISOBUS-Stecker gibt es?",
+   "Der runde 9-polige Stecker",
+   "Dose hinten und in der Kabine, Unterschied?",
+   "Hinten ist eine große runde Dose und in der Kabine eine kleinere, was steckt wo beim ISOBUS?"
+  ],
+  "answer": "Das Gerät steckt in die 9-polige Abreißdose hinten; sie löst sich, wenn die Anhängung abgeht. Die Dose in der Kabine ist für ein Terminal oder einen Zusatzkasten. Ungenutzt die Kappe drauf und Schmutz und Wasser fernhalten."
+ },
+ "iso-no-show": {
+  "ask": [
+   "Mein Gerät erscheint nicht",
+   "Gerät steckt und der Bildschirm bleibt leer",
+   "Am Terminal ist nichts",
+   "Die Spritze ist dran, aber auch nach einer Weile kommt keine Seite am Terminal, was soll ich prüfen?"
+  ],
+  "answer": "Erst warten: das erste Laden eines Geräts kann mehrere Minuten dauern. Dann prüf, ob der Stecker ganz eingerastet und die Pins sauber sind, Zündung und Gerätestrom an sind, und die Sicherungen. Mit eingestecktem Gerät neu starten und prüfen, ob die UT-Funktion an ist."
+ },
+ "iso-two-terminals": {
+  "ask": [
+   "Ich habe zwei ISOBUS-Terminals",
+   "Das Gerät öffnet auf dem falschen Bildschirm",
+   "Das Gerät auf den anderen Monitor bringen",
+   "Es gibt den Schleppermonitor und mein eigenes Terminal, und die Geräteseiten kommen immer auf dem, den ich nicht will"
+  ],
+  "answer": "Jedes Terminal hat eine Nummer am Bus. Viele Geräte haben eine Einstellung wie „VT number“ oder „preferred VT“, die eines wählt. Stell sie im Menü des Geräts ein oder schalte die Terminalfunktion am ungewollten Bildschirm aus."
+ },
+ "iso-isoxml": {
+  "ask": [
+   "Was sind ISO-XML und TASKDATA?",
+   "Auftrag vom Stick laden",
+   "Das Terminal findet meine Auftragsdatei nicht",
+   "Meine Ackerschlagdatei hat was auf den Stick exportiert und das Terminal zeigt keine Aufträge, was muss drauf sein?"
+  ],
+  "answer": "ISO-XML ist das ISOBUS-Dateiformat für Felder und Aufträge, mit der Hauptdatei TASKDATA.XML, meist in einem Ordner namens TASKDATA. Leg den Ordner ganz oben auf den Stick. Wird er abgelehnt, prüf, welche Formatversion dein Terminal nimmt."
+ },
+ "iso-prescription": {
+  "ask": [
+   "Wie nutze ich eine Applikationskarte?",
+   "Menge nach Karte variieren",
+   "Der Streuer soll die Menge je Zone ändern",
+   "Ich hab eine Düngerkarte mit Zonen und will, dass das Gerät ihr folgt, was brauch ich?"
+  ],
+  "answer": "Du brauchst ein Gerät, das ein Mengensignal annimmt, ein Terminal mit TC-GEO oder eigener Kartenfunktion und die Karte in einem lesbaren Format, ISO-XML oder Shapefile. Prüf Einheiten und Standardmenge und beobachte den ersten Durchgang."
+ },
+ "iso-non-isobus": {
+  "ask": [
+   "Mein Gerät hat keinen ISOBUS",
+   "Alte Spritze, geht die noch?",
+   "Teilbreiten an einer alten Maschine",
+   "Die Spritze ist alt mit eigenem Schaltkasten, kann die Spurführung noch was dafür tun oder muss ich neu kaufen?"
+  ],
+  "answer": "Lenken und Abdeckungskarte gehen trotzdem mit jedem Gerät. Für automatische Teilbreiten braucht es elektrische Ventile und eine Steuerung, die Befehle annimmt: ein nachgerüsteter ISOBUS-Jobrechner oder ein Teilbreitenkasten. Frag, was zu deiner Maschine passt."
+ },
+ "tyre-pressure": {
+  "ask": [
+   "Wie viel Luftdruck gehört in meine Schlepperreifen?",
+   "Die Reifen wirken weich, stimmt das?",
+   "Wie viel Bar in die Hinterräder?",
+   "Ich häng ein schweres Gerät an und weiß nicht, auf was ich die Reifen pumpen soll"
+  ],
+  "answer": "Eine einzige Zahl gibt es nicht. Ermittle die Last je Reifen und nimm den Druck aus der Tabelle des Reifenherstellers für diese Last und Geschwindigkeit. Auf dem Feld den niedrigsten, den die Tabelle erlaubt, für Grip und weniger Verdichtung. Am kalten Reifen prüfen."
+ },
+ "tyre-pressure-road": {
+  "ask": [
+   "Anderer Reifendruck auf Straße und Feld?",
+   "Pumpe ich vor der Straßenfahrt auf?",
+   "Die Reifen verschleißen auf Asphalt schnell",
+   "Halb Tag Straße, halb Tag pflügen, ein Druck oder zwei?"
+  ],
+  "answer": "Ja, wenn die Reifentabelle es sagt. Aufs Feld gehört niedriger Druck, für den Boden und bessere Zugkraft; schnelle Straßenfahrt braucht mehr, gegen Wärme und Verschleiß. Zu niedrig für Last oder Tempo schadet dem Reifen. Beim Jobwechsel anpassen oder den Wert für den härteren Fall nehmen."
+ },
+ "ballast": {
+  "ask": [
+   "Wie viel Gewicht vorne und hinten?",
+   "Vorne wird's beim Heben leicht",
+   "Brauch ich Radgewichte?",
+   "Mit der Drille hinten fühlt sich die Lenkung wie nix an, was mach ich mit dem Gewicht?"
+  ],
+  "answer": "Nur so viel, wie die Arbeit braucht. Als Richtwert trägt ein Schlepper mit angetriebener Vorderachse 35 bis 40 Prozent vorne, ohne sie 25 bis 35. Ein Anbaugerät verlangt vorne mehr, sonst lenkst du nicht. Zu viel Gewicht kostet Diesel und drückt den Boden. Deine Anleitung hat die Zahlen."
+ },
+ "wheel-slip-measure": {
+  "ask": [
+   "Wie messe ich den Radschlupf?",
+   "Drehen meine Räder zu viel durch?",
+   "Woran merk ich, dass ich spinne?",
+   "In dem alten Schlepper gibt es keine Schlupfanzeige, wie rechne ich das am Feld aus?"
+  ],
+  "answer": "Markier einen Hinterreifen und zwei Punkte im Feld. Zähl die Umdrehungen dazwischen mit Gerät im Einsatz und dann nochmal mit ausgehobenem. Zieh die eine von der anderen ab, teil durch die erste Zahl und mal 100. Bei 10 Umdrehungen in Arbeit und 9 ausgehoben sind es 10 Prozent."
+ },
+ "wheel-slip-value": {
+  "ask": [
+   "Wie viel Radschlupf ist gut?",
+   "Die Räder drehen beim Ziehen durch",
+   "Schlupf 20 Prozent, und jetzt?",
+   "Ich dachte immer, die Räder dürfen beim Grubbern gar nicht durchdrehen, stimmt das?"
+  ],
+  "answer": "Etwas Schlupf ist richtig: etwa 8 bis 12 Prozent mit Allrad, 10 bis 15 mit Hinterradantrieb, auf dem Feld. Mehr heißt: Gewicht dazu, Druck im Rahmen der Tabelle senken oder weniger Last. Unter 8 Prozent heißt meist, du schleppst zu viel Gewicht."
+ },
+ "power-hop": {
+  "ask": [
+   "Der Schlepper hüpft beim Ziehen",
+   "Er springt wie ein Pferd auf trockenem Boden",
+   "Das Hoppeln unter Last abstellen",
+   "Wenn ich auf trockener Stoppel fest zieh, fängt der ganze Schlepper an zu hüpfen und ich muss nachlassen"
+  ],
+  "answer": "Sofort Last wegnehmen, Hüpfen belastet den Antrieb. Dann alle Reifen auf den Tabellendruck für die Achslast bringen. Hüpft ein Allradschlepper weiter, den Druck vorne bis zum Reifenmaximum erhöhen und hinten niedrig lassen. Auch die Gewichtsverteilung prüfen."
+ },
+ "four-wheel-drive": {
+  "ask": [
+   "Wann brauche ich Allrad?",
+   "Darf ich den Allrad den ganzen Tag drin lassen?",
+   "Die Vorderreifen verschleißen sehr schnell",
+   "Ich fahr mit Anhänger über ein nasses Feld und dann heim, lass ich die Vorderachse eingeschaltet?"
+  ],
+  "answer": "Schalt ihn zu, wenn du Zug brauchst: nasser oder lockerer Boden, schwerer Zug, Hang, Frontlader auf weichem Grund. Auf festen Straßen aus, da verschleißen die Vorderreifen schnell und der Antrieb verspannt. Nach Anleitung zuschalten, nicht bei Straßentempo."
+ },
+ "diff-lock": {
+  "ask": [
+   "Wann nutze ich die Differentialsperre?",
+   "Ein Hinterrad dreht, das andere steht",
+   "Hinterachse sperren",
+   "Ich häng fest mit einem drehenden Rad, darf ich einfach auf die Sperre treten?"
+  ],
+  "answer": "Nutz sie, wenn ein Hinterrad anfängt durchzudrehen, bei langsamer Fahrt. Nicht einlegen, solange ein Rad schnell dreht und das andere steht; erst die Räder anhalten. Vor dem Wenden lösen und nie bei Straßentempo, sonst kannst du nicht lenken."
+ },
+ "hitch-draft-position": {
+  "ask": [
+   "Was sind Zugkraft- und Lageregelung?",
+   "Welchen Hebel nehm ich zum Pflügen?",
+   "Die Tiefe ändert sich von selbst",
+   "Ich häng das Mähwerk an und es hebt und senkt sich von selbst, was ist falsch eingestellt?"
+  ],
+  "answer": "Die Lageregelung hält das Gestänge auf einer Höhe: für Mähwerk, Streuer, Spritze und Transport. Die Zugkraftregelung hebt und senkt ein wenig, damit der Zug gleich bleibt, für Pflug und Grubber. Für Lagearbeit den Zugkrafthebel ganz nach unten."
+ },
+ "top-link": {
+  "ask": [
+   "Wie lang muss der Oberlenker sein?",
+   "Das Gerät steht nicht waagrecht",
+   "Vorne geht der Grubber tiefer als hinten",
+   "Der Pflug geht mit der Spitze rein, aber hinten berührt er kaum, woran dreh ich?"
+  ],
+  "answer": "Verlänger oder verkürz ihn, bis der Rahmen in Arbeitstiefe waagrecht steht; die richtige Länge ist bei jedem Gerät anders. Auch die Löcher am Schlepper zählen: ein oberes Loch lässt die Zugkraftregelung stärker reagieren, die untere Reihe ist ohne sie üblich. Beide Anleitungen ansehen."
+ },
+ "implement-attach": {
+  "ask": [
+   "Wie kupple ich ein Anbaugerät sicher an?",
+   "Die Bolzen fluchten nicht",
+   "Stehe ich beim Zurückfahren dazwischen?",
+   "Ich bin allein und muss die Unterlenker an die Bolzen vom Streuer bekommen"
+  ],
+  "answer": "Arbeite auf ebenem, festem Boden. Nie zwischen Schlepper und Gerät stehen, außer die Handbremse ist angezogen, und vor dem Stecken der Bolzen den Motor abstellen. Nach dem Ankuppeln langsam heben und prüfen, dass nichts klemmt, die Kabine trifft oder die Zapfwelle auseinanderzieht."
+ },
+ "pto-speed": {
+  "ask": [
+   "540er oder 1000er Zapfwelle, welche brauche ich?",
+   "Die Welle passt nicht auf den Stummel",
+   "Darf ich einen Adapter nehmen?",
+   "Ich hab einen gebrauchten Streuer gekauft und weiß nicht, mit welcher Drehzahl ich ihn antreibe"
+  ],
+  "answer": "Nimm die Drehzahl, für die das Gerät gebaut ist, sie steht drauf oder in der Anleitung. Ein 540er Stummel hat meist 6 Zähne, ein 1000er 20 oder 21. Nie mit Adapter verbinden: eine 540er Maschine mit 1000 kann brechen und Teile wegschleudern."
+ },
+ "pto-shaft-length": {
+  "ask": [
+   "Wie lang muss die Gelenkwelle sein?",
+   "Die Welle schlägt beim Ausheben",
+   "Muss ich die Welle kürzen?",
+   "Voll eingeschlagen und ausgehoben geht die Welle fast auseinander oder stößt fest an"
+  ],
+  "answer": "Sie darf nie auf Block gehen und muss gestreckt noch genug Überlappung haben, im ganzen Hub und Lenkeinschlag. Prüf das langsam bei ausgeschaltetem Motor. Die Schutzrohre müssen bei beiden Längen abdecken und angekettet bleiben. Nur nach Anleitung des Herstellers kürzen."
+ },
+ "coupler-will-not-connect": {
+  "ask": [
+   "Die Hydraulikkupplung geht nicht rein",
+   "Eingeschlossener Druck im Schlauch",
+   "Der Stecker ist steinhart",
+   "Der Schlauch lag seit gestern in der Sonne und jetzt krieg ich ihn nicht am Schlepper angesteckt"
+  ],
+  "answer": "Da ist Druck eingeschlossen. Senk das Gerät ab, stell den Motor ab und beweg den Hebel des Steuerventils hin und her. Beide Enden reinigen und zusammendrücken. Auch ein Schlauch aus der Sonne hält Druck. Nie unter Druck eine Verschraubung lösen: das Öl geht durch die Haut."
+ },
+ "slow-lift": {
+  "ask": [
+   "Die Hydraulik ist langsam oder schwach",
+   "Das Gestänge hebt kaum",
+   "Kalt geht's gut, warm nicht",
+   "Heute früh kommt der Pflug so langsam hoch und ruckt manchmal, was ist los?"
+  ],
+  "answer": "Zuerst den Ölstand prüfen, dann Hydraulikfilter und Saugsieb. Ruckeln heißt, er zieht Luft: such auf der Saugseite nach Undichtigkeiten. Sind Öl und Filter gut, Pumpe und Druckbegrenzungsventil auf Druck prüfen lassen."
+ },
+ "hydraulic-oil-warm": {
+  "ask": [
+   "Muss ich das Hydrauliköl warmlaufen lassen?",
+   "Die Hydraulik ruckt am kalten Morgen",
+   "Im Winter ist das Getriebe zäh",
+   "Es ist weit unter null, wie lange soll der Schlepper laufen, bevor ich arbeite?"
+  ],
+  "answer": "Ja. Lass den Motor etwa bei halber Drehzahl ohne Last laufen, bevor du schwer arbeitest; bei vielen Schleppern versorgt dasselbe Öl Getriebe und Hubwerk, und kalt arbeiten kann sie beschädigen. Bei mildem Wetter reichen ein paar Minuten, bei strengem Frost über 20. Die Anleitung nennt die Zeiten."
+ },
+ "hydraulic-oil-hot": {
+  "ask": [
+   "Das Hydrauliköl wird sehr heiß",
+   "Warnung Öltemperatur bei der Hydraulik",
+   "Steuerhebel gehalten und es quietscht",
+   "Mit Lüfter und Hydraulikmotor den ganzen Tag ist das Öl zu heiß zum Anfassen"
+  ],
+  "answer": "Halt den Hebel nicht, wenn der Zylinder am Anschlag ist: dann drückt das Öl durchs Überdruckventil und wird heiß. Ölkühler und Siebe reinigen, Ölstand prüfen und sicherstellen, dass Mengeneinstellung und Rücklaufanschluss vom Gerät zu seiner Anleitung passen."
+ },
+ "hydraulic-leak": {
+  "ask": [
+   "Wie finde ich ein Hydraulikleck sicher?",
+   "Unterm Schlepper tropft Öl",
+   "Feiner Sprühnebel aus einer Leitung",
+   "Die Leitung zum Zylinder ist ganz nass, kann ich einfach mit der Hand drüberfühlen?"
+  ],
+  "answer": "Nie mit der Hand suchen: ein feiner Strahl kann die Haut durchstechen. Motor aus, Gerät absenken, Druck ablassen, dann schauen. Um einen Strahl zu verfolgen, führ ein Stück Pappe an der Leitung entlang. Defekte Schläuche ersetzen; nicht flicken."
+ },
+ "save-fuel": {
+  "ask": [
+   "Wie verbrauche ich weniger Diesel?",
+   "Der Schlepper säuft Diesel",
+   "Muss ich Vollgas fahren?",
+   "Ich egge mit einem großen Schlepper mit Vollgas, gibt es eine günstigere Fahrweise?"
+  ],
+  "answer": "Bei leichter Zugarbeit einen Gang höher schalten und das Gas auf 70 bis 80 Prozent der Nenndrehzahl zurücknehmen: das spart oft etwa 10 Prozent. Nicht, wo die Zapfwelle ihre Drehzahl braucht. Rußt er schwarz oder nimmt er beim Gasgeben nicht an, runterschalten."
+ },
+ "engine-does-not-crank": {
+  "ask": [
+   "Beim Drehen des Schlüssels passiert nichts",
+   "Der Anlasser klickt nur",
+   "Der Motor dreht sehr langsam",
+   "Ich dreh den Schlüssel und es ist still, Lampen gehen an, aber der Motor rührt sich nicht"
+  ],
+  "answer": "Erst die Sicherheitsschalter prüfen: Kupplung oder Bremse getreten, Zapfwelle aus, Hebel in Neutral, hingesetzt. Klicken oder langsames Drehen heißt schwache Batterie oder schlechtes Kabel: Klemmen putzen und festziehen, laden. Nie die Anlasserklemmen überbrücken, der Schlepper kann dich überrollen."
+ },
+ "cranks-no-start": {
+  "ask": [
+   "Der Motor dreht, springt aber nicht an",
+   "Er orgelt und orgelt, zündet nicht",
+   "Anlasser dreht, Motor tot",
+   "Gestern lief er gut, heute dreht er schön, will aber nicht anspringen, was prüfe ich?"
+  ],
+  "answer": "Prüf, ob Diesel da und der Hahn offen ist, und lass Wasser aus dem Abscheider. Auch ein verstopfter Filter oder Luft in den Leitungen verhindert es, vor allem nach leergefahrenem Tank. Bei Kälte warten, bis die Glühlampe aus ist. Nicht lange orgeln; Anlasser zwischendurch abkühlen lassen."
+ },
+ "bleed-fuel": {
+  "ask": [
+   "Tank leergefahren, wie entlüfte ich?",
+   "Luft in der Kraftstoffanlage",
+   "Nach dem Filterwechsel stirbt er ab",
+   "Am Vorgewende war der Tank leer, ich hab nachgefüllt und er läuft immer noch nicht"
+  ],
+  "answer": "Tank füllen und Kraftstoffhahn öffnen. Viele Schlepper haben eine Handpumpe oder entlüften selbst; sonst die Entlüftungsschraube am Filter öffnen und pumpen, bis keine Blasen mehr kommen. Nie die Leitungen zu den Einspritzdüsen lösen: der Druck geht durch die Haut. Die Anleitung zeigt die Schraube."
+ },
+ "cold-start": {
+  "ask": [
+   "Wie starte ich einen Diesel bei strengem Frost?",
+   "Er springt bei Kälte nicht an",
+   "Darf ich Startpilot reinsprühen?",
+   "Draußen minus fünfzehn und der alte Schlepper hustet nur, was hilft?"
+  ],
+  "answer": "Vorglühen oder Heizung nutzen und auf die Lampe warten, oder ein paar Stunden eine Motorvorwärmung anstecken. Batterie geladen halten und Winterdiesel und Winteröl verwenden. Nie Startpilot in einen Motor mit Glühkerzen oder Ansaugvorwärmer sprühen: er kann explodieren."
+ },
+ "diesel-gelling": {
+  "ask": [
+   "Der Diesel ist in der Kälte dick geworden",
+   "Der Kraftstofffilter ist zugefroren",
+   "Er springt an und stirbt nach einer Minute ab",
+   "Heute Nacht strenger Frost und kein Diesel kommt durch, kann ich den Filter mit der Flamme warm machen?"
+  ],
+  "answer": "Nie mit Flamme oder Heißluftbrenner an Filter oder Tank. Den Schlepper ins Warme bringen oder auf milderes Wetter warten, dann neuen Kraftstofffilter einbauen. Vor dem Frost Winterdiesel tanken; Fließverbesserer beugt vor, muss aber rein, bevor der Diesel ausflockt."
+ },
+ "water-in-diesel": {
+  "ask": [
+   "Im Diesel ist Wasser",
+   "Die Wasserlampe leuchtet, die Schale ist voll",
+   "Trübes Zeug im Glasbecher",
+   "Unterm Filter seh ich Tropfen und Dreck in der kleinen Schale, wie krieg ich das raus?"
+  ],
+  "answer": "Motor aus, den Ablass unterm Wasserabscheider öffnen, bis sauberer Diesel kommt, dann vorsichtig schließen. Täglich kontrollieren. Kommt weiter Wasser, ist Tank oder Lager verunreinigt. Bei kaltem feuchtem Wetter die Tanks voll halten, gegen Kondenswasser."
+ },
+ "overheating": {
+  "ask": [
+   "Der Motor überhitzt, was tun?",
+   "Die Temperaturanzeige ist im Roten",
+   "Dampf unter der Haube",
+   "Beim Mähen an einem heißen Tag klettert die Nadel ganz hoch und die Warnung geht an"
+  ],
+  "answer": "Arbeit stoppen, sicher abstellen und ein paar Minuten ohne Last im Leerlauf laufen lassen, dann abstellen. Den Kühlerdeckel nicht heiß öffnen: kochender Dampf schießt raus. Nach dem Abkühlen Kühlmittel, Keilriemen und Schmutz an Sieben und Kühler prüfen. Fehlt Kühlmittel oder Riemen, sofort abstellen."
+ },
+ "radiator-cleaning": {
+  "ask": [
+   "Wie reinige ich den Kühler?",
+   "Die Siebe sind voller Spreu",
+   "Staub verstopft das Gitter",
+   "Beim Strohfahren klettert die Temperatur jede Stunde, was soll ich reinigen und wie?"
+  ],
+  "answer": "Zuerst den Motor abstellen. Siebe rausziehen und ausräumen, dann Kühler dahinter prüfen: auch Hydraulik- und Klimakühler setzen sich zu. Sanfte Luft oder Wasser nehmen, ein harter Strahl verbiegt die Lamellen. Bei Staub mehrmals täglich prüfen."
+ },
+ "black-smoke": {
+  "ask": [
+   "Aus dem Auspuff kommt schwarzer Rauch",
+   "Unter Last rußt er",
+   "Ist schwarzer Rauch schlimm?",
+   "Beim Ziehen der schweren Scheibenegge kommen dicke schwarze Wolken, mehr als früher"
+  ],
+  "answer": "Schwarzer Rauch heißt zu viel Diesel für die Luft. Runterschalten oder Last verringern, dann Luftfilter prüfen. Raucht er weiter, Dieselqualität und Einspritzdüsen prüfen lassen."
+ },
+ "white-smoke": {
+  "ask": [
+   "Weißer Rauch aus dem Auspuff",
+   "Er qualmt weiß beim Starten",
+   "Der Rauch riecht nach rohem Diesel",
+   "An kalten Morgen kommt weißer Rauch, ist das ein Problem und wann soll ich mir Sorgen machen?"
+  ],
+  "answer": "Ein wenig beim Kaltstart, der warm verschwindet, ist meist nichts. Bleibt er, kann es unverbrannter Diesel von einer schlechten Düse oder schlechtem Kraftstoff sein, oder Kühlmittel gerät in den Motor. Sinkt der Kühlmittelstand, anhalten und prüfen lassen."
+ },
+ "blue-smoke": {
+  "ask": [
+   "Blauer Rauch aus dem Auspuff",
+   "Der Motor frisst Öl",
+   "Ich füll ständig Öl nach und er raucht blau",
+   "Seit dem Ölwechsel raucht er blau, hab ich zu viel eingefüllt?"
+  ],
+  "answer": "Blauer Rauch ist verbranntes Öl. Ölstand prüfen: zu viel Öl oder die falsche Sorte kann das machen. Stimmt der Stand und es geht weiter, sind vielleicht Kolbenringe oder Ventilschaftdichtungen verschlissen, also ansehen lassen."
+ },
+ "oil-pressure-lamp": {
+  "ask": [
+   "Die Öldrucklampe ist angegangen",
+   "Rote Ölkanne beim Arbeiten",
+   "Ölwarnung, kann ich noch heimfahren?",
+   "Mitten im Feld hat eine rote Ölleuchte geflackert und ist an geblieben, was jetzt?"
+  ],
+  "answer": "Motor sofort abstellen. Warten, dann auf ebenem Boden den Ölstand prüfen und nach Lecks schauen. Ist er niedrig, nachfüllen. Leuchtet die Lampe trotz richtigem Stand weiter, nicht laufen lassen: abschleppen oder Werkstatt rufen, sonst kann der Motor kaputtgehen."
+ },
+ "warning-lamps": {
+  "ask": [
+   "Was bedeuten die Warnlampen?",
+   "Am Armaturenbrett ist ein Licht angegangen",
+   "Muss ich bei der Lampe anhalten?",
+   "Ein komisches orangenes Zeichen leuchtet und der Schlepper läuft normal, kann ich weiter?"
+  ],
+  "answer": "Rot heißt sofort anhalten und Ursache suchen, meist Öldruck, Temperatur oder Bremsen. Gelb oder Orange heißt aufpassen und bald prüfen. Bleibt eine Lampe nach dem Start an, gehört das geprüft. Das Zeichen in deiner Anleitung nachschlagen, die Marken sind verschieden."
+ },
+ "charge-lamp": {
+  "ask": [
+   "Die Batterielampe bleibt an",
+   "Die Lichtmaschine lädt nicht",
+   "Rotes Batteriezeichen",
+   "Die Ladekontrolle glimmt beim Arbeiten, kann ich sicher weitermachen?"
+  ],
+  "answer": "Die Lichtmaschine lädt nicht. Bald anhalten und den Keilriemen prüfen: ein gerissener oder lockerer Riemen kann auch den Motor überhitzen, also auf die Temperatur achten. Kabel prüfen. Ist der Riemen in Ordnung, die Ladeanlage reparieren lassen, bevor die Batterie leer ist."
+ },
+ "power-loss": {
+  "ask": [
+   "Der Schlepper hat keine Kraft mehr",
+   "Er zieht nicht mehr, was er früher zog",
+   "Der Motor würgt unter Last",
+   "Seit ein paar Tagen ist er träge und bricht an jedem Hang ein, wo fange ich an?"
+  ],
+  "answer": "Fang bei Luft und Diesel an: Luftfilter und seine Anzeige prüfen, dann schmutzigen oder zu wenig Diesel und den Kraftstofffilter. Ist der Motor einfach überlastet, runterschalten oder Last verringern."
+ },
+ "air-filter": {
+  "ask": [
+   "Wie oft reinige ich den Luftfilter?",
+   "Die Filteranzeige steht auf Rot",
+   "Den Filtereinsatz ausblasen",
+   "Soll ich den Filter jeden Abend am Rad ausklopfen, damit der Staub rausgeht?"
+  ],
+  "answer": "Warte ihn, wenn die Anzeige oder deine Anleitung es sagt, nicht aus Gewohnheit: jede Reinigung kann ihn beschädigen. Nie ausklopfen. Wenn du ausbläst, mit wenig Druck, höchstens etwa 2 bar, von innen, dann gegen Licht auf Löcher prüfen. Bei Schaden oder nach wenigen Reinigungen ersetzen."
+ },
+ "adblue": {
+  "ask": [
+   "Was muss ich über AdBlue wissen?",
+   "Das AdBlue ist gefroren",
+   "Wie bleibt AdBlue sauber?",
+   "Kann der AdBlue-Kanister den ganzen Sommer an der Scheune in der Sonne stehen?"
+  ],
+  "answer": "Geschlossen, sauber und ohne Sonne lagern, am besten unter 25 Grad. Trichter und Kanne für nichts anderes nehmen, Dreck ruiniert die Abgasanlage. Es friert bei etwa minus 11 und ist aufgetaut wieder nutzbar. Verschüttetes mit Wasser abspülen."
+ },
+ "adblue-in-diesel": {
+  "ask": [
+   "Ich hab AdBlue in den Dieseltank gefüllt",
+   "Falsche Flüssigkeit im Kraftstofftank",
+   "Die Einfüllstutzen verwechselt",
+   "Aus Versehen ist ein Schuss von dem blauen Zeug in den Diesel gekommen, kann ich das einfach durchfahren?"
+  ],
+  "answer": "Motor nicht starten, oder sofort abstellen, wenn er läuft. AdBlue ist großteils Wasser und schadet Pumpe und Düsen. Tank ablassen und Anlage prüfen lassen. Ebenso, wenn Diesel in den AdBlue-Tank kam."
+ },
+ "dpf-regeneration": {
+  "ask": [
+   "Was ist Regeneration, darf ich sie stoppen?",
+   "Die Lampe vom Partikelfilter blinkt",
+   "Der Auspuff wird sehr heiß",
+   "Er will den Filter reinigen und ich steh in einem trockenen Stoppelfeld, was mach ich?"
+  ],
+  "answer": "Der Abgasfilter brennt seinen Ruß ab und wird sehr heiß. Lass ihn fertig werden, wenn es sicher ist, und schieb es nicht immer auf. Verlangt er eine Reinigung im Stand, fahr erst ins Freie, weg von Stroh, trockenem Bestand und Gebäuden, und starte sie nach Anleitung."
+ },
+ "greasing": {
+  "ask": [
+   "Wie oft soll ich abschmieren?",
+   "Welche Nippel muss ich schmieren?",
+   "Die Bolzen quietschen",
+   "Ich schmier den Schlepper nur, wenn's mir einfällt, wie sieht eine vernünftige Routine aus?"
+  ],
+  "answer": "Halt dich an den Schmierplan in der Anleitung: Achsschenkel, Hubstreben, Gestänge und Gelenkwellen sind übliche Stellen, oft alle 50 Stunden. Bei Nässe und Schlamm und nach dem Waschen öfter. An jeder Stelle reicht wenig."
+ },
+ "daily-check": {
+  "ask": [
+   "Was prüfe ich jeden Morgen?",
+   "Bevor ich mit dem Schlepper losfahre",
+   "Rundgang um den Traktor",
+   "Ich will eine kurze Routine, damit mich im Feld nichts überrascht"
+  ],
+  "answer": "Geh rundherum: Pfützen drunter, Motoröl, Kühlmittel, Hydrauliköl und Diesel, Reifen und Radmuttern, Keilriemen, Schutzteile und Zapfwellenschutz, Licht, Gurt und Feuerlöscher. Dann Bremsen und Lenkung testen und schauen, dass die Lampen ausgehen."
+ },
+ "winter-storage": {
+  "ask": [
+   "Wie stelle ich den Schlepper über Winter ab?",
+   "Er steht monatelang unbenutzt",
+   "Die Maschine einmotten",
+   "Der Schlepper steht bis zum Frühjahr, was mach ich jetzt mit ihm?"
+  ],
+  "answer": "Reinigen, Tank füllen, Frostschutz prüfen und altes Motoröl wechseln. Abschmieren, auch blanke Kolbenstangen einfetten. Reifen etwas härter aufpumpen. Batterie laden und geladen halten oder ausbauen. Kupplung ausgerückt lassen, wenn die Anleitung dazu rät."
+ },
+ "battery-charging": {
+  "ask": [
+   "Wie lade ich die Schlepperbatterie?",
+   "Schlepperbatterie ans Ladegerät",
+   "Batteriewasser nachfüllen",
+   "Darf ich sie über Nacht im geschlossenen Schuppen laden?"
+  ],
+  "answer": "An luftigem Ort laden, weg von Funken und Flammen: sie gibt Gas ab, das explodieren kann. Klemmen nur bei ausgeschaltetem Ladegerät an- und abklemmen. Nie eine gefrorene Batterie laden. Lassen sich die Zellen öffnen, muss die Säure die Platten bedecken; mit destilliertem Wasser nachfüllen."
+ },
+ "jump-start": {
+  "ask": [
+   "Wie gebe ich dem Schlepper Starthilfe?",
+   "Mit Starthilfekabel anlassen",
+   "Welches Kabel zuerst?",
+   "Die Batterie am Hof ist leer und der Nachbar ist mit dem Pickup zum Helfen da"
+  ],
+  "answer": "Nur gleiche Spannung, Fahrzeuge dürfen sich nicht berühren, Neutral, Bremse fest. Rot an das leere Plus, dann an Helfer-Plus; Schwarz an Helfer-Minus, dann an blankes Metall am leeren Schlepper, weg von der Batterie. Umgekehrt abnehmen. Nie eine gefrorene Batterie überbrücken; vom Sitz aus starten."
+ },
+ "air-conditioning": {
+  "ask": [
+   "Die Klimaanlage kühlt nicht",
+   "Die Kabine ist ein Backofen",
+   "Keine kalte Luft in der Kabine",
+   "Seit der Ernte bläst die Kühlung, ist aber kaum kälter als draußen"
+  ],
+  "answer": "Reinige das Kondensatorsieb vorne und die Frischluft- und Umluftfilter der Kabine; verstopfte sind die übliche Ursache. Keilriemen vom Kompressor prüfen. Bleibt es warm, das Kältemittel von einem Fachmann prüfen lassen."
+ },
+ "cab-filter": {
+  "ask": [
+   "Welchen Kabinenfilter brauche ich zum Spritzen?",
+   "Ich riech Spritzmittel in der Kabine",
+   "Kabinenfilter wechseln",
+   "Reicht der normale Pollenfilter, wenn ich Pflanzenschutz ausbringe?"
+  ],
+  "answer": "Ein Staubfilter hält keinen Dampf auf. Zum Spritzen einen Aktivkohlefilter nehmen, wenn Kabine und Etikett des Mittels das verlangen, und nach Herstellerangabe wechseln, oft jede Saison. Nicht auf einen Geruch warten. Im Beutel lagern."
+ },
+ "steering-play": {
+  "ask": [
+   "Wie viel Lenkspiel ist zu viel?",
+   "Das Lenkrad ist wacklig",
+   "Er schlängelt auf der Straße",
+   "Ich kann das Lenkrad ein gutes Stück drehen, bevor die Vorderräder folgen, ist das für die Lenkautomatik wichtig?"
+  ],
+  "answer": "Ja: Spiel kann die Lenkautomatik zum Pendeln oder Suchen bringen. Dreh das Lenkrad sanft hin und her und beobachte jedes Gelenk vom Lenkgetriebe bis zu den Rädern: Stangen, Gelenkköpfe, Achsbolzen, Naben. Was sich bewegt, ersetzen oder nachziehen, bevor du die Lenkung einstellst."
+ },
+ "kingpin-wear": {
+  "ask": [
+   "Wie prüfe ich die Vorderachse auf Verschleiß?",
+   "Das Vorderrad wackelt",
+   "Die Vorderreifen laufen komisch ab",
+   "Beim Einschlagen klopft es vorne und die Reifen nutzen sich seltsam ab"
+  ],
+  "answer": "Sicher abstellen, Bremse an, Motor aus, die Achse abstützen, so dass das Rad in der Luft ist. Das Rad hochhebeln und seitlich drücken und dabei Achsschenkelbolzen, Lager und Spurstangenköpfe beobachten. Jedes deutliche Spiel gehört repariert; frisches Fett verdeckt es nur."
+ },
+ "wheel-nuts": {
+  "ask": [
+   "Wann ziehe ich die Radmuttern nach?",
+   "Eine Radmutter ist locker",
+   "Nach dem Radwechsel prüfen?",
+   "Ich hab gestern die Spurweite geändert, reicht einmal anziehen?"
+  ],
+  "answer": "Nach jeder Radarbeit nach den ersten Arbeitsstunden nachziehen und nochmal, bis die Muttern fest bleiben, und bei neuem Schlepper öfter prüfen. Drehmomentschlüssel und den Wert aus der Anleitung nehmen, er ist je Modell und Achse anders. Nie mit lockerem Rad fahren."
+ },
+ "towing": {
+  "ask": [
+   "Wo hänge ich am Schlepper ein Abschleppseil an?",
+   "Mein Schlepper steckt fest, zieh ihn raus",
+   "Kette am Oberlenker?",
+   "Ich will einen schweren Anhänger aus dem Graben ziehen, wo kann ich die Kette sicher anschlagen?"
+  ],
+  "answer": "Nur an der Zugschiene oder am Abschlepppunkt des Herstellers ziehen. Nie am Oberlenker, an der Hinterachse oder irgendwo über der Zugschiene: der Schlepper kann in einem Augenblick nach hinten überschlagen. Sanft ziehen, kein Rucken, und Leute weit von der Kette weg."
+ },
+ "trailer-coupling": {
+  "ask": [
+   "Wie kupple ich einen Anhänger sicher an und ab?",
+   "Anhänger am Hang abhängen",
+   "Stell ich mich dazwischen?",
+   "Ich fahr allein an den Anhänger ran, in welcher Reihenfolge mach ich das sicher?"
+  ],
+  "answer": "Bevor du dazwischengehst: Handbremse, Motor aus, Schlüssel abziehen. Nach dem Ankuppeln prüfen, dass Bolzen oder Klinke verriegelt ist, und eine sanfte Zugprobe machen. Vor dem Abkuppeln den Anhänger bremsen und mit Keilen sichern, damit er nicht rollt."
+ },
+ "air-brakes": {
+  "ask": [
+   "Wie schließe ich die Druckluftbremse am Anhänger an?",
+   "Rote und gelbe Luftleitung",
+   "Die Anhängerbremse löst nicht",
+   "Ich hab einen großen Anhänger mit zwei Luftschläuchen, welcher kommt wohin und was prüfe ich?"
+  ],
+  "answer": "Erst beide Feststellbremsen anziehen. Kupplungen säubern, Gelb, das Bremssignal, anschließen und dann Rot, die Vorratsleitung. Bewegt sich der Anhänger, Rot sofort abnehmen. Druck aufbauen lassen und vor der Straße die Bremsen probieren. Abkuppeln nur mit angezogener Feststellbremse am Anhänger."
+ },
+ "air-tank-drain": {
+  "ask": [
+   "Soll ich den Luftkessel am Anhänger entwässern?",
+   "Aus dem Luftkessel kommt Wasser",
+   "Die Bremsen frieren im Winter",
+   "Bei Frost benimmt sich die Druckluftbremse komisch, kann da Wasser drin sein?"
+  ],
+  "answer": "Ja. Druckluft lässt Wasser und Öl in den Kesseln zurück, das die Bremsen verderben oder einfrieren kann. Das Ventil unter jedem Kessel regelmäßig öffnen, bei Nässe oder Frost täglich, bis nur noch Luft kommt, dann schließen."
+ },
+ "slope-tractor": {
+  "ask": [
+   "Wie arbeite ich sicher am Hang?",
+   "Das Feld ist richtig steil",
+   "Kippt mir da der Schlepper um?",
+   "Ich muss den Hang hinterm Haus grubbern, wie fahr ich das am besten?"
+  ],
+  "answer": "Schnall dich an und fahr nur einen Traktor mit Sicherheitskabine. Meide nasse oder gefrorene Hänge und Grabenkanten. Wende bergauf und fahr gerade hinunter, in einem kleinen Gang, den du oben eingelegt hast, nie im Leerlauf. Im Zweifel lass das Stück liegen."
+ },
+ "power-line-contact": {
+  "ask": [
+   "Meine Maschine hat eine Stromleitung berührt",
+   "Das Gestänge hängt in den Drähten",
+   "Funken von der Freileitung, Hilfe",
+   "Ich bin mit der hochgeklappten Spritze in die Kabel gekommen und sitz noch auf dem Schlepper"
+  ],
+  "answer": "Bleib in der Kabine und halte alle fern. Fahr die Maschine von der Leitung weg, wenn du kannst. Ruf den Stromnetzbetreiber und den Notruf an. Nur wenn es brennt: weit abspringen mit beiden Füßen zusammen, nie Maschine und Boden gleichzeitig berühren, und dann in kleinen Sprüngen weiter, Füße zusammen. Geh erst zurück, wenn man dir sagt, dass die Leitung stromlos ist."
+ },
+ "power-line-avoid": {
+  "ask": [
+   "Wie halte ich Abstand zu Freileitungen?",
+   "Über meinen Acker läuft eine Leitung",
+   "Gestänge klappen unter Kabeln",
+   "Ich will ein neu gepachtetes Feld mit Masten spritzen, worauf muss ich vorher achten?"
+  ],
+  "answer": "Such die Leitungen, bevor du anfängst, und plan Fahrweg und Zufahrten um sie herum. Klapp Gestänge auf und zu, kipp Anhänger und heb Lasten nur weit weg davon. Behandle jede Leitung als unter Strom. Schätz den Abstand nicht mit dem Auge: frag den Leitungsbetreiber, wie nah du darfst."
+ },
+ "electric-shock": {
+  "ask": [
+   "Jemand hat einen Stromschlag bekommen",
+   "Er hält noch das Kabel unter Strom fest",
+   "Erste Hilfe bei Stromunfall",
+   "Mein Kollege klebt an einem kaputten Verlängerungskabel und kommt nicht los, was mach ich?"
+  ],
+  "answer": "Wähl den Notruf. Halte weit Abstand von einer Hochspannungsleitung. An Steckdose oder Kabel: die Person nicht berühren, solange Strom fließt, erst abschalten. Geht das nicht, stell dich auf etwas Trockenes und schieb das Kabel mit einem trockenen Holzbesen weg. Atmet die Person nicht, beginn mit der Herzdruckmassage. Auch wenn alles gut scheint: zum Arzt."
+ },
+ "pto-entanglement": {
+  "ask": [
+   "Jemand hängt in der Zapfwelle",
+   "Die Kleidung hat sich um die Welle gewickelt",
+   "Hilfe, die Gelenkwelle hat ihn erwischt",
+   "Mein Vater hängt im Antrieb vom Streuer und der Traktor läuft noch"
+  ],
+  "answer": "Motor abstellen, Schlüssel abziehen und den Notruf wählen. Dreh die Welle nie mit dem Motor zurück und überlass das Befreien den Rettern. Drück fest auf starke Blutungen. Halte die Person warm und ruhig. Atmet sie nicht, beginn mit der Herzdruckmassage."
+ },
+ "pto-safety": {
+  "ask": [
+   "Wie bleib ich an der Zapfwelle sicher?",
+   "Der Wellenschutz ist kaputt",
+   "Darf ich über die laufende Welle steigen?",
+   "Ich beug mich oft über die drehende Welle, um nach der Maschine zu schauen, ist das wirklich so gefährlich?"
+  ],
+  "answer": "Die Welle wickelt Kleidung in weniger als einer Sekunde auf. Schalt die Zapfwelle aus und stell den Motor ab, bevor du rangehst, etwas freimachst oder einstellst. Steig nie über eine drehende Welle. Nimm nie die Schutzteile ab, und ersetz kaputte. Trag eng anliegende Kleidung und binde lange Haare zusammen."
+ },
+ "unblock-machine": {
+  "ask": [
+   "Presse oder Mähwerk ist verstopft, wie mach ich frei?",
+   "Im Schneidwerk klemmt was",
+   "Kann ich sie laufen lassen und ziehen?",
+   "Das Erntegut steckt im Einzug, das wär nur ein kurzer Ruck zum Rausreißen"
+  ],
+  "answer": "Zieh nie daran, solange sich etwas bewegen kann. Antrieb auskuppeln, Motor abstellen, Schlüssel abziehen und warten, bis alle Teile stehen. Stütz angehobene Teile ab. Dann mach frei, wenn möglich mit einem Werkzeug."
+ },
+ "under-raised-implement": {
+  "ask": [
+   "Darf ich unter einem angehobenen Gerät arbeiten?",
+   "Schare wechseln unterm Pflug",
+   "Reicht die Hydraulik zum Halten?",
+   "Ich muss unten was abschmieren und das Ding hängt nur am Dreipunkt"
+  ],
+  "answer": "Nicht, solange nur die Hydraulik es hält: es kann langsam absacken oder plötzlich fallen. Stell es auf feste Böcke oder Klötze, dann Motor abstellen und Schlüssel abziehen, bevor du darunter gehst."
+ },
+ "tractor-tipping": {
+  "ask": [
+   "Was tu ich, wenn der Traktor zu kippen anfängt?",
+   "Er kippt um",
+   "Soll ich abspringen?",
+   "Ich steh an der Böschung und merk, wie die oberen Räder abheben, was ist in dem Moment richtig?"
+  ],
+  "answer": "Bleib in der Kabine, halte das Lenkrad fest und versuch nicht abzuspringen. Der Gurt hält dich im Rahmen, der dich schützt, also schnall dich vorher an. Ohne Kabine oder Überrollbügel schützt dich nichts: bleib weg vom Hang. Nimm nie loses Werkzeug in der Kabine mit: es fliegt herum."
+ },
+ "overturn-casualty": {
+  "ask": [
+   "Ein Traktor ist auf jemanden gekippt",
+   "Er ist unterm Schlepper eingeklemmt",
+   "Traktor liegt kopfüber im Graben",
+   "Ich hab den Nachbarn unterm umgestürzten Traktor gefunden, der Motor läuft noch, was zuerst?"
+  ],
+  "answer": "Wähl den Notruf. Geh von der Bergseite an den Traktor, nie von der Seite, zu der er rollen könnte, und achte auf Feuer durch ausgelaufenen Kraftstoff. Stell den Motor ab, wenn das gefahrlos geht, und leg Keile unter die Räder, damit nichts weiterrollt. Heb den Traktor nicht an, das überlass den Rettern. Drück auf Blutungen und achte auf die Atmung."
+ },
+ "machine-fire": {
+  "ask": [
+   "Mein Traktor oder Mähdrescher brennt",
+   "Rauch und Flammen aus dem Motorraum",
+   "Die Presse brennt",
+   "Ich riech was Verbranntes und seh Flammen am Auspuff vom Drescher, was jetzt?"
+  ],
+  "answer": "Anhalten, Motor abstellen, aussteigen und den Notruf wählen. Nimm den Feuerlöscher nur bei einem kleinen Brand und mit dem Fluchtweg im Rücken. Halte großen Abstand, auf der Seite, von der der Wind kommt, damit Rauch und Flammen von dir wegziehen: Reifen und Leitungen können platzen."
+ },
+ "fire-prevention": {
+  "ask": [
+   "Wie verhindere ich, dass der Mähdrescher brennt?",
+   "Am Motor sammeln sich Staub und Spreu",
+   "Welche Feuerlöscher soll ich mitführen?",
+   "Diese Woche ist es sehr trocken und windig, was mach ich vorm Start gegen Brandgefahr?"
+  ],
+  "answer": "Blas Spreu und Staub täglich ab, vor allem an Auspuff und Motor. Dichte Kraftstoff- und Ölaustritte ab und achte auf heiße Lager und beschädigte Kabel. Hab am Mähdrescher zwei Feuerlöscher und halte einen Traktor mit Scheibenegge in der Nähe, um eine Brandschneise zu ziehen."
+ },
+ "oil-injection": {
+  "ask": [
+   "Hydrauliköl ist mir in die Haut gespritzt",
+   "Ein feines Leck hat mir in den Finger geschnitten",
+   "Die Fettpresse ist mir in die Hand gegangen",
+   "Es ist nur ein winziger Punkt vom Schlauch und tut kaum weh, muss ich wirklich zum Arzt?"
+  ],
+  "answer": "Sofort ins Krankenhaus, auch wenn es winzig aussieht und nicht wehtut: das muss operiert werden, und Warten kann die Hand kosten. Nicht ausdrücken, kein Eis, nichts essen oder trinken. Sag, dass Öl mit Hochdruck eingespritzt wurde, und nimm den Namen vom Öl mit."
+ },
+ "chemical-in-eye": {
+  "ask": [
+   "Mir ist Chemie ins Auge gespritzt",
+   "Spritzbrühe-Konzentrat in den Augen",
+   "Mein Auge brennt höllisch, Hilfe",
+   "Beim Befüllen ist was hochgespritzt und jetzt brennt ein Auge, was zuerst?"
+  ],
+  "answer": "Halte das Auge sofort unter sanft fließendes Wasser, mindestens 20 Minuten, Lider offen, so dass es vom anderen Auge wegläuft. Kontaktlinsen raus, wenn es leicht geht. Lass währenddessen jemanden den Notruf wählen. Nimm das Etikett mit."
+ },
+ "chemical-on-skin": {
+  "ask": [
+   "Ich hab Pflanzenschutzmittel oder Säure auf die Haut bekommen",
+   "Meine Kleidung ist voll Chemie",
+   "Säure am Arm",
+   "Der Kanister ist beim Schütten geplatzt und es ist mir in den Stiefel gelaufen, was tun?"
+  ],
+  "answer": "Wähl den Notruf. Zieh mit Handschuhen die benetzte Kleidung aus und bürste trockenes Pulver von der Haut. Dann etwa eine Stunde mit viel fließendem Wasser spülen. Nichts anderes draufgeben. Heb das Etikett für den Arzt auf."
+ },
+ "slurry-gas": {
+  "ask": [
+   "An der Güllegrube ist jemand zusammengebrochen",
+   "Mir wird schwindlig beim Gülle rühren",
+   "Es riecht nach faulen Eiern",
+   "Mein Kumpel liegt bewusstlos neben dem Behälter, das Rührwerk läuft noch, geh ich rein?"
+  ],
+  "answer": "Geh nicht rein: auch wer zum Helfen reingeht, stirbt. Bleib an der frischen Luft, wähl den Notruf und sag, dass es Güllegas ist. Zum Rühren such einen windigen Tag aus, bring Leute und Tiere raus, mach alles auf und bleib die ersten 30 Minuten weg. Auf deine Nase kannst du dich nicht verlassen."
+ },
+ "silo-gas": {
+  "ask": [
+   "Ist Gärgas nach dem Befüllen gefährlich?",
+   "Gelblicher Dunst oder Chlorgeruch am Silo",
+   "Wann darf ich ins Silo steigen?",
+   "Wir haben vor ein paar Tagen Mais ins Hochsilo gefüllt und jemand will rein zum Verteilen"
+  ],
+  "answer": "Ja, es kann töten, und die Schäden zeigen sich manchmal erst Stunden später. Es entsteht in den ersten drei Wochen nach dem Befüllen: bleib draußen und lüfte das Silo, bevor jemand reingeht. Hast du es eingeatmet, geh sofort zum Arzt, auch wenn du dich gut fühlst. Liegt jemand drin, geh nicht rein: wähl den Notruf."
+ },
+ "grain-bin": {
+  "ask": [
+   "Darf ich ins Getreidesilo steigen?",
+   "Das Getreide bildet eine Brücke und läuft nicht",
+   "Jemand versinkt im Getreide",
+   "Der Auslauf ist verstopft und ich wollt von oben runtersteigen und stochern, geht das?"
+  ],
+  "answer": "Nein: fließendes Getreide zieht dich in Sekunden hinunter, und eine Kruste kann einbrechen. Förderschnecke aus, gegen Einschalten sichern und die Verstopfung von außen lösen. Steckt jemand im Getreide fest: Schnecke aus, nicht hineinsteigen, Notruf wählen und das Belüftungsgebläse ohne Wärme laufen lassen."
+ },
+ "heatstroke": {
+  "ask": [
+   "Jemand hat einen Hitzschlag",
+   "Er ist verwirrt und glühend heiß",
+   "Mir ist schwindlig und schlecht von der Hitze",
+   "Mein Helfer schwitzt nicht mehr, redet wirres Zeug und glüht, was mach ich?"
+  ],
+  "answer": "Verwirrt, heiße Haut, Krämpfe oder bewusstlos: Notruf wählen, die Person in den Schatten bringen, sofort mit nassen Tüchern kühlen und ihr Luft zufächeln. Ist sie bewusstlos, atmet aber, dreh sie auf die Seite. Nur schwindlig und verschwitzt: Schatten, Wasser trinken, Haut kühlen, und den Notruf wählen, wenn es nach 30 Minuten nicht besser ist."
+ },
+ "sting-allergy": {
+  "ask": [
+   "Wespenstich und alles schwillt an",
+   "Ich bin gegen Bienenstiche allergisch",
+   "Nach dem Stich geht der Hals zu",
+   "Ein paar Minuten nach dem Stich schwellen die Lippen und ich krieg schwer Luft"
+  ],
+  "answer": "Atemnot, geschwollener Hals oder Zunge oder das Gefühl, gleich ohnmächtig zu werden: sofort den Adrenalin-Pen setzen, wenn einer da ist, und den Notruf wählen. Flach hinlegen, Beine hoch, oder bei Atemnot sitzen, und nicht aufstehen. Den Stachel des Insekts aus der Haut ziehen. Ist es nach 5 Minuten nicht besser, einen zweiten Pen setzen."
+ },
+ "severe-bleeding": {
+  "ask": [
+   "Starke Blutung, was tun?",
+   "Ein tiefer Schnitt, der nicht aufhört",
+   "Das Blut spritzt",
+   "Ich hab mich am Mähmesser geschnitten, es läuft nur so, und ich bin allein"
+  ],
+  "answer": "Drück mit einem sauberen Tuch fest auf die Wunde und lass nicht los. Wähl den Notruf, Handy auf Lautsprecher. Lass stecken, was in der Wunde steckt, und drück daneben. Ist das Tuch durchgeblutet, nimm ein neues und drück fester. Blutet Arm oder Bein weiter stark, frag am Telefon nach dem Abbinden."
+ },
+ "burns": {
+  "ask": [
+   "Wie versorge ich eine Verbrennung?",
+   "Am heißen Auspuff verbrannt",
+   "Heißes Kühlwasser auf dem Arm",
+   "Ich hab den Krümmer angefasst und die Haut wirft Blasen, soll ich Fett drauftun?"
+  ],
+  "answer": "Halte die Stelle 20 Minuten unter kühles fließendes Wasser. Ringe und Kleidung in der Nähe ausziehen, aber nichts, was klebt. Dann locker Frischhaltefolie drauflegen. Keine Creme, keine Butter, keine Blase aufstechen. Ist die Verbrennung groß, tief, im Gesicht oder von Strom oder Chemie, wähl den Notruf."
+ },
+ "working-alone": {
+  "ask": [
+   "Ich arbeite allein, wie bleib ich sicher?",
+   "Keiner weiß, wo ich bin",
+   "Kein Handyempfang draußen",
+   "Ich spritz spät abends allein weit draußen, was mach ich daheim aus?"
+  ],
+  "answer": "Sag jemandem, wohin du gehst und wann du zurück bist, und macht Meldezeiten aus und was passiert, wenn du eine verpasst. Sorg dafür, dass du auch verletzt Hilfe rufen kannst. Heb riskante Arbeiten wie im Tank oder an der Gülle für Zeiten auf, wo jemand dabei ist."
+ },
+ "children": {
+  "ask": [
+   "Darf mein Kind auf dem Traktor mitfahren?",
+   "Die Kinder spielen auf dem Hof",
+   "Mitfahrer in der Kabine",
+   "Mein kleiner Sohn will neben mir sitzen, während ich fahr, geht das?"
+  ],
+  "answer": "Kleine Kinder gehören nicht auf den Traktor: sie fallen raus, lenken dich ab oder kommen an einen Hebel. In vielen Ländern ist es verboten. Gib ihnen einen eingezäunten Spielplatz, weg von der Arbeit. Wenn du eine Maschine verlässt, alles ablassen, Bremse anziehen und Schlüssel mitnehmen."
+ },
+ "thunderstorm": {
+  "ask": [
+   "Gewitter, während ich auf dem Feld bin",
+   "Da zieht ein Unwetter auf",
+   "Ist die Traktorkabine bei Blitz sicher?",
+   "Ich hör Donner und steh mit einem alten Schlepper ohne Kabine draußen"
+  ],
+  "answer": "Hör auf und geh in ein Gebäude oder eine geschlossene Metallkabine, Fenster zu, und fass kein Metall an. Ein offener Traktor schützt dich nicht: geh weg davon. Halte Abstand zu Bäumen, Masten und Drahtzäunen. Mach erst 30 Minuten nach dem letzten Donner weiter."
+ },
+ "road-wide-implement": {
+  "ask": [
+   "Was prüfe ich vor der Fahrt auf der Straße?",
+   "Mit breitem Gerät auf die Straße",
+   "Muss ich die Bremspedale koppeln?",
+   "Ich muss mit dem breiten Grubber in der Dämmerung durchs Dorf, wie mach ich das sicher?"
+  ],
+  "answer": "Gerät einklappen und sichern, Bremspedale koppeln, Differentialsperre aus, Bolzen rein. Licht, Rundumleuchte und Warntafeln sauber und sichtbar. Genug Frontgewicht zum Lenken behalten. Vor Kurven bremsen. Vorschriften zu Breite, Begleitfahrzeug und Beleuchtung hängen vom Land ab."
+ },
+ "tiredness": {
+  "ask": [
+   "Ich bin todmüde, aber die Arbeit muss fertig werden",
+   "Mir fallen am Steuer die Augen zu",
+   "Lange Erntetage",
+   "Mit der Lenkautomatik werd ich nachts schläfrig, was hilft?"
+  ],
+  "answer": "Hör auf, wenn die Gedanken abschweifen: Müdigkeit macht dich langsam. Ein Nickerchen von etwa 20 Minuten hilft, danach richtig wach werden, bevor du Riskantes machst. Pass besonders am Ende des Tages und zwischen 2 und 6 Uhr morgens auf, und teil dir die Arbeit mit anderen."
+ },
+ "cpr": {
+  "ask": [
+   "Jemand atmet nicht",
+   "Wie mache ich die Herzdruckmassage?",
+   "Er ist umgefallen und atmet nicht mehr",
+   "Mein Vater liegt da, antwortet nicht und ich seh keine Atmung"
+  ],
+  "answer": "Wähl den Notruf, Handy auf Lautsprecher. Leg die Person auf den Rücken, beide Hände mitten auf die Brust und drück 5 bis 6 cm tief, zweimal pro Sekunde, ohne Pause. Schick jemanden nach einem Defibrillator: das Gerät sagt dir, was zu tun ist. Mach weiter, bis Hilfe kommt."
+ },
+ "unconscious": {
+  "ask": [
+   "Jemand ist bewusstlos, aber atmet",
+   "Wie geht die stabile Seitenlage?",
+   "Sie ist ohnmächtig und wacht nicht auf",
+   "Er ist vom Anhänger gefallen und antwortet nicht, aber die Brust hebt und senkt sich"
+  ],
+  "answer": "Wähl den Notruf. Dreh die Person auf die Seite, Kopf nach hinten geneigt, damit die Atemwege frei bleiben; nach einem Sturz Kopf und Rücken in einer Linie halten. Achte ständig auf die Atmung: hört sie auf, dreh die Person auf den Rücken und beginn mit der Herzdruckmassage. Nichts zu trinken geben."
+ },
+ "heart-attack": {
+  "ask": [
+   "Ist das ein Herzinfarkt?",
+   "Ich hab Schmerzen in der Brust",
+   "Druck auf der Brust, der linke Arm tut weh und Schweißausbruch",
+   "Mein Nachbar greift sich an die Brust und ist ganz grau im Gesicht"
+  ],
+  "answer": "Drückender Schmerz in der Brust, oft bis in Arm, Hals oder Kiefer, Schweiß, Atemnot: sofort den Notruf wählen. Traktor anhalten, hinsetzen, anlehnen und nichts mehr tun. Nicht selbst fahren. Wird jemand bewusstlos und atmet nicht, beginn mit der Herzdruckmassage."
+ },
+ "stroke": {
+  "ask": [
+   "Ist das ein Schlaganfall?",
+   "Ein Mundwinkel hängt herunter",
+   "Sie redet plötzlich wirr",
+   "Mein Vater kriegt den Arm nicht hoch und ich versteh ihn kaum"
+  ],
+  "answer": "Lass die Person lächeln, beide Arme heben und einen Satz sagen. Hängt der Mund schief, sinkt ein Arm ab oder ist die Sprache verwaschen, sofort den Notruf wählen, auch wenn es wieder vergeht. Merk dir, wann es begonnen hat. Nichts zu essen oder trinken geben."
+ },
+ "choking": {
+  "ask": [
+   "Jemand droht zu ersticken",
+   "Ihm steckt was im Hals",
+   "Er kriegt beim Essen plötzlich keine Luft mehr",
+   "Sie hat sich verschluckt und kriegt keine Luft"
+  ],
+  "answer": "Kann die Person husten, lass sie husten. Wenn nicht, beug sie vor und gib fünf kräftige Schläge zwischen die Schulterblätter, dann umfass sie von hinten, Faust über dem Nabel, und zieh fünfmal kräftig nach innen und oben. Schläge und Ziehen im Wechsel, und wähl den Notruf. Bei einem Baby nie am Bauch ziehen, sondern fünfmal mitten auf die Brust drücken. Wird jemand bewusstlos, beginn mit der Herzdruckmassage."
+ },
+ "choking-baby": {
+  "ask": [
+   "Mein Baby erstickt",
+   "Säugling erstickt, schnell",
+   "Das Baby hat was verschluckt, läuft blau an und gibt keinen Ton von sich",
+   "Was mache ich, wenn ein Baby unter einem Jahr sich verschluckt und keine Luft kriegt?"
+  ],
+  "answer": "Leg das Baby mit dem Gesicht nach unten längs auf deinen Oberschenkel, stütz den Kopf und halt ihn tiefer als den Körper, und gib mit dem Handballen fünf kräftige Schläge zwischen die Schulterblätter. Dann dreh es auf den Rücken und drück mit zwei Fingern fünfmal kurz und kräftig mitten auf die Brust. Mach im Wechsel weiter und wähl den Notruf. Drück nie auf den Bauch. Wird das Baby bewusstlos, sag das am Telefon: dort sagt man dir, was zu tun ist."
+ },
+ "broken-bone": {
+  "ask": [
+   "Ich glaub, der Knochen ist gebrochen",
+   "Er hat sich das Bein gebrochen",
+   "Sie ist gestürzt und kann nicht mehr auftreten",
+   "Die Kuh hat mich getreten und mein Arm steht krumm"
+  ],
+  "answer": "Halte den Bruch still, so wie er liegt, und stütz ihn mit Jacke oder Kissen oberhalb und unterhalb der Bruchstelle. Nie geradebiegen. Sauberes Tuch auf eine blutende Wunde drücken. Kann die Person sich nicht bewegen, schaut Knochen raus oder ist Hand oder Fuß taub, wähl den Notruf. Sonst ins Krankenhaus, nichts essen oder trinken."
+ },
+ "hypothermia": {
+  "ask": [
+   "Jemand ist total durchgefroren",
+   "Er ist ins eiskalte Wasser gefallen",
+   "Sie war stundenlang draußen in der Kälte und zittert ohne Ende",
+   "Wir haben ihn im Schnee gefunden, er ist ganz schläfrig"
+  ],
+  "answer": "Bring die Person ins Warme oder aus dem Wind, zieh ihr die nasse Kleidung aus und wickle sie warm ein, auch den Kopf. Ist sie ganz wach, gib ein warmes Getränk ohne Alkohol und etwas Süßes. Kein heißes Bad, nicht reiben. Ist sie verwirrt oder schläfrig, wähl den Notruf."
+ },
+ "soil-dry-enough": {
+  "ask": [
+   "Ist der Boden trocken genug zum Befahren?",
+   "Darf ich nach der Regenwoche schon aufs Feld?",
+   "Zu nass zum Arbeiten?",
+   "Ich will anpflügen, aber der Boden schmiert noch, woran merk ich, dass er so weit ist?"
+  ],
+  "answer": "Grab auf Arbeitstiefe und drück eine Handvoll zusammen. Lässt sie sich zu einer dünnen Wurst von etwa 3 mm rollen, ohne zu zerbröckeln, bleib weg: du würdest schmieren und verdichten. Zerbröckelt sie, passt es. Auch tiefer prüfen, oben trocken kann unten nass verbergen."
+ },
+ "compaction-signs": {
+  "ask": [
+   "Wie erkenne ich Bodenverdichtung?",
+   "In meinen Fahrspuren steht Wasser",
+   "Die Wurzeln wachsen seitwärts, was ist da unten?",
+   "Manche Streifen sind jedes Jahr schwach und der Boden ist beim Graben wie ein Ziegel"
+  ],
+  "answer": "Such nach stehendem Wasser in Spuren und Vorgewende, harten Kluten und schwachen oder ungleichen Pflanzen. Grab ein Loch: eine dichte Schicht und seitwärts wachsende Wurzeln zeigen es. Auch eine Sonde in feuchtem Boden stößt auf die harte Schicht."
+ },
+ "compaction-prevent": {
+  "ask": [
+   "Wie vermeide ich Bodenverdichtung?",
+   "Meine Maschinen ruinieren mir den Boden",
+   "Damit der Boden nicht zu Beton wird",
+   "Wir fahren das ganze Jahr mit schwerem Gerät, wie schonen wir die Struktur möglichst?"
+  ],
+  "answer": "Vor allem nasse Böden meiden. Bleib in denselben Fahrspuren, denn der meiste Schaden entsteht bei der ersten Überfahrt. Fahr die Reifen mit dem niedrigsten erlaubten Druck und lass Überladewagen und Lkw am Feldrand."
+ },
+ "axle-load": {
+  "ask": [
+   "Verdichtet eine schwere Achse den Unterboden?",
+   "Ist mein beladener Anhänger zu schwer fürs Feld?",
+   "Wie schwer darf eine Achse sein?",
+   "Ich hab breite weiche Reifen aufs Güllefass gemacht, dann ist das Gewicht unten egal, oder?"
+  ],
+  "answer": "Niedriger Reifendruck schützt vor allem die Oberschicht. In der Tiefe zählt das Gewicht je Achse. Auf feuchtem Boden unter etwa 6 Tonnen je Achse bleiben; um 10 Tonnen verdichtet den Unterboden fast immer, und der Schaden bleibt Jahre."
+ },
+ "plough-pan": {
+  "ask": [
+   "Was tun bei einer Pflugsohle?",
+   "Harte Schicht knapp unter der Pflugtiefe",
+   "Soll ich tieflockern oder nicht?",
+   "Vom jahrelangen Pflügen auf gleicher Tiefe ist in dreißig Zentimeter eine Kruste wie ein Boden, was nun?"
+  ],
+  "answer": "Grab zuerst und stell fest, wie tief die harte Schicht liegt. Nur bei trockenem Boden lockern, und nur knapp unter der Sohle. Gelockerter Boden verdichtet leicht wieder, also die Ursache ändern: Arbeit bei Nässe, jedes Jahr gleiche Tiefe, viel Verkehr."
+ },
+ "spade-test": {
+  "ask": [
+   "Wie mache ich die Spatenprobe?",
+   "Ich will mir die Bodenstruktur anschauen",
+   "Ist mein Boden gesund, ohne Labor?",
+   "Zeig mir, wie ich den Boden nur mit dem Spaten beurteile, ich hab's noch nie gemacht"
+  ],
+  "answer": "Wenn der Boden feucht ist, stich einen Spatentief-Block aus und brich ihn mit der Hand auf. Kleine runde Krümel, Poren und viele Wurzeln sind gut. Große scharfkantige dichte Klumpen, die schwer brechen, sind schlecht. Vergleich eine gute Stelle, etwa den Feldrand, mit einer schlechten."
+ },
+ "soil-texture-feel": {
+  "ask": [
+   "Wie bestimme ich die Bodenart mit der Hand?",
+   "Ist das Ton oder Lehm?",
+   "Fingerprobe beim Boden",
+   "Ich hab kein Laborergebnis und will grob wissen, wie schwer mein Boden ist"
+  ],
+  "answer": "Befeuchte etwas Boden, knet ihn glatt und drück ihn zwischen Daumen und Finger zu einem Band. Sand gibt keines, Lehm ein kurzes von etwa 2,5 cm, Ton ein langes von 5 cm oder mehr. Die genaue Zahl gibt nur das Labor."
+ },
+ "sand-or-clay": {
+  "ask": [
+   "Was bedeutet meine Bodenart für die Arbeit?",
+   "Unterschied zwischen Sand- und Tonboden",
+   "Leichter oder schwerer Boden",
+   "Mein Feld hat einen sandigen Hügel und eine schwere Senke, wie verhalten die sich verschieden?"
+  ],
+  "answer": "Sand entwässert schnell, erwärmt sich früh, ist aber trocken und nährstoffarm. Ton hält Wasser und Nährstoffe, erwärmt sich langsam, schmiert nass und ist trocken hart. Schluff ist fruchtbar, verdichtet und verschlämmt aber leicht. Lehm ist am einfachsten."
+ },
+ "crust": {
+  "ask": [
+   "Nach starkem Regen ist eine Kruste entstanden",
+   "Die Keimlinge kommen nicht durch",
+   "Die Kruste vor dem Auflaufen brechen",
+   "Nach der Saat hat's geschüttet und jetzt ist die Oberfläche zu, soll ich was tun?"
+  ],
+  "answer": "Grab ein paar Keimlinge aus, um zu sehen, ob sie unter der harten Haut stecken. Ein leichter Durchgang mit der Rotorhacke oder einem ähnlichen leichten Gerät kann die Kruste brechen. Früh und sanft machen und hinten prüfen, dass du keine Pflanzen ziehst oder schneidest."
+ },
+ "ph-target": {
+  "ask": [
+   "Welchen pH-Wert soll mein Boden haben?",
+   "Ist mein Boden zu sauer?",
+   "Welche Zahl will ich in der Bodenprobe sehen?",
+   "Das Labor sagt 5,4, ist das ein Problem für meine Kulturen?"
+  ],
+  "answer": "Für die meisten Ackerkulturen auf Mineralboden etwa 6,5 anpeilen, für Grünland etwa 6 bis 6,3. Zuckerrübe, Gerste und Klee mögen bis 7. Moorböden gehen tiefer, etwa 5,3 bis 6. Kalken, wenn die Bodenprobe darunter liegt."
+ },
+ "liming": {
+  "ask": [
+   "Wie bringe ich Kalk aus?",
+   "Wie viel Kalk auf einmal?",
+   "Mein Acker ist sauer und braucht Kalk",
+   "Laut Bodenprobe muss ich viel kalken, kann ich alles in einem Rutsch ausbringen?"
+  ],
+  "answer": "Richte dich nach einer aktuellen Bodenprobe. Arbeite den Kalk in bearbeiteten Boden ein. Ohne Bearbeitung, etwa auf Grünland, nicht mehr als etwa 7,5 t/ha auf einmal, den Rest später. Harnstoff oder Gülle von frischem Kalk trennen, sonst geht Stickstoff verloren."
+ },
+ "soil-sampling": {
+  "ask": [
+   "Wie nehme ich eine Bodenprobe?",
+   "Mein Feld fürs Labor beproben",
+   "Wie viele Einstiche und wie tief?",
+   "Ich will das ganze Feld richtig untersuchen lassen, wie sammle ich die Probe?"
+  ],
+  "answer": "Geh im Zickzack, nimm 15 bis 20 Einstiche auf Bearbeitungstiefe und misch sie zu einer Probe. Ungleiche Teile getrennt beproben und Sonderstellen auslassen. Bei Direktsaat oder Grünland auch eine flache für den pH. Alle 2 bis 5 Jahre wiederholen, öfter auf Sand oder bei hohem Ertrag."
+ },
+ "humus": {
+  "ask": [
+   "Wie baue ich Humus auf?",
+   "Mein Boden wird müde und blass",
+   "Warum ist Humus wichtig?",
+   "Der Boden sackt zusammen und trocknet schneller aus als früher, wie kriegt er wieder Leben?"
+  ],
+  "answer": "Gib mehr zurück, als du nimmst: Ernterückstände liegen lassen, Mist streuen, Zwischenfrüchte und Gras oder Klee in die Fruchtfolge, weniger bearbeiten. Humus hält Wasser und die Krümel zusammen. Rechne mit Jahren, nicht mit einer Saison."
+ },
+ "lack-nitrogen": {
+  "ask": [
+   "Wie sieht Stickstoffmangel aus?",
+   "Mein Bestand wird von unten blass und gelb",
+   "Untere Blätter werden gelb",
+   "Das ganze Feld ist hellgrün und die alten Blätter sterben ab, was ist das?"
+  ],
+  "answer": "Die Pflanzen sind blass und klein, und die älteren unteren Blätter werden zuerst gelb. Nasser, kalter oder verdichteter Boden kann gleich aussehen, also graben und Wurzeln prüfen und mit Blatt- oder Bodenprobe bestätigen."
+ },
+ "lack-phosphorus": {
+  "ask": [
+   "Wie sieht Phosphormangel aus?",
+   "Lila Blätter beim Mais",
+   "Dunkelrötliche Blätter",
+   "Der junge Bestand bleibt zurück und die alten Blätter sind dunkelgrün mit lila Schimmer, was ist das?"
+  ],
+  "answer": "Die Pflanzen bleiben klein, ältere Blätter werden dunkelgrün mit rötlichen oder lila Spitzen und Rändern und sterben später ab. Vor dem Geldausgeben mit Boden- oder Blattprobe bestätigen, auch anderer Stress färbt Blätter."
+ },
+ "lack-potassium": {
+  "ask": [
+   "Wie sieht Kaliummangel aus?",
+   "Die Blattränder sehen verbrannt aus",
+   "Braune Ränder an alten Blättern",
+   "Unten sind die Blätter am Rand gelb und trocknen dann ein, was fehlt da?"
+  ],
+  "answer": "Meist werden die Ränder der älteren Blätter gelb, dann braun und trocken, die Mitte bleibt grün. Trockenheit, Salz oder Spritzschaden sehen ähnlich aus, also mit Boden- oder Blattprobe bestätigen."
+ },
+ "lack-sulphur": {
+  "ask": [
+   "Wie sieht Schwefelmangel aus?",
+   "Neue Blätter gelb, alte grün",
+   "Mein Raps wird oben blass",
+   "Sieht aus wie Stickstoffhunger, zeigt sich aber zuerst an den jüngsten Blättern, was ist das?"
+  ],
+  "answer": "Die jüngsten oberen Blätter werden blass oder gelb, während Stickstoffmangel an den alten unteren beginnt. Eine Blattanalyse sagt es sicher."
+ },
+ "lack-magnesium": {
+  "ask": [
+   "Wie sieht Magnesiummangel aus?",
+   "Gelbe Streifen zwischen den Blattadern",
+   "Marmorierte gelbe Blätter",
+   "Die Adern bleiben grün, aber dazwischen wird das Blatt unten gelb, warum?"
+  ],
+  "answer": "Bei den älteren Blättern wird das Gewebe zwischen den Adern gelb, die Adern bleiben grün. Wird es schlimmer, wandert es nach oben. Mit Boden- oder Blattprobe prüfen."
+ },
+ "rotation-why": {
+  "ask": [
+   "Warum soll ich die Fruchtfolge wechseln?",
+   "Darf ich Weizen nach Weizen anbauen?",
+   "Jedes Jahr dasselbe, ist das schlecht?",
+   "Mit einer Kultur verdiene ich am meisten, warum sollte ich nächstes Jahr was anderes anbauen?"
+  ],
+  "answer": "Eine andere Kultur nimmt vielen Krankheiten, Schädlingen und Unkräutern den Wirt, so sterben sie zurück. Leguminosen hinterlassen Stickstoff, verschiedene Wurzeln öffnen den Boden, und die Erträge halten besser. Wähl Kulturen ohne gemeinsame Probleme."
+ },
+ "cover-crop-end": {
+  "ask": [
+   "Wann soll ich die Zwischenfrucht abtöten?",
+   "Die Begrünung wird vor dem Mais hoch",
+   "Wie lange vor der Saat muss sie tot sein?",
+   "Ich hab den Roggen gegen Unkraut wachsen lassen, schadet er der nächsten Kultur, wenn ich ihn länger stehen lasse?"
+  ],
+  "answer": "Etwa zwei Wochen vor dem Mais, wo der Frühling warm ist, 6 bis 8 Wochen vor der Frühjahrssaat, wo er kühl und feucht ist: richte dich nach dem, was bei dir üblich ist. Später deckt mehr, braucht aber Wasser und Stickstoff und kann Schädlinge übertragen. Bei trockenem Frühjahr früher beenden."
+ },
+ "erosion": {
+  "ask": [
+   "Wie stoppe ich Erosion?",
+   "Der Regen wäscht den Boden den Hang runter",
+   "Der Wind trägt den Acker fort",
+   "Nach jedem Guss liegt Schlamm auf der Straße und Rinnen im Feld, was kann ich ändern?"
+  ],
+  "answer": "Halt den Boden mit Bestand oder Ernterückständen bedeckt, am besten größtenteils. Weniger bearbeiten und quer zum Hang arbeiten, nicht rauf und runter. Grasstreifen lassen, wo Wasser läuft, und Windschutzhecken gegen wehenden Boden pflanzen."
+ },
+ "wet-spot": {
+  "ask": [
+   "Warum habe ich eine nasse Stelle im Feld?",
+   "In einer Ecke steht Wasser",
+   "Sind meine Drainagen verstopft?",
+   "Ein Teil vom Feld bleibt lange nach dem Rest nass, wie finde ich die Ursache?"
+  ],
+  "answer": "Prüf zuerst Drainageauslauf und Graben: ein verstopfter ist oft die Ursache. Dann grab an der Stelle: nasser Boden über trockenem heißt Verdichtung, graue oder rostige Flecken heißen lange Staunässe. Erst die Verdichtung beheben, dann Drainagen ergänzen."
+ },
+ "no-till-strip-till": {
+  "ask": [
+   "Direktsaat oder Strip-Till, was ist anders?",
+   "Soll ich mit dem Pflügen aufhören?",
+   "Kaltes nasses Saatbett in der Stoppel",
+   "Ich will Boden und Diesel sparen, aber bei Direktsaat wird's im Frühjahr so langsam warm, gibt's einen Mittelweg?"
+  ],
+  "answer": "Direktsaat lässt am meisten Rückstände und schützt Boden und Wasser am besten, erwärmt sich aber im Frühjahr langsam. Strip-Till räumt und lockert nur die Reihe, sie wird schneller warm, trocknet aber dort mehr ab."
+ },
+ "bbch": {
+  "ask": [
+   "Was bedeuten die BBCH-Stadien?",
+   "Was ist Stadium 31?",
+   "Den BBCH-Code auf dem Etikett erklären",
+   "Auf dem Spritzmittel steht Anwendung zwischen Stadium 30 und 39, wie muss mein Bestand aussehen?"
+  ],
+  "answer": "Das ist eine Zahl dafür, wie weit eine Kultur ist. Erste Ziffer: 0 Keimung, 1 Blätter, 2 Bestockung, 3 Schossen, 5 Ährenschieben, 6 Blüte, 7 und 8 Kornfüllung und Reife, 9 Absterben. 31 ist also der erste Knoten am Halm."
+ },
+ "soil-temp-cereals": {
+  "ask": [
+   "Wie warm muss der Boden für Weizen oder Gerste sein?",
+   "Kann ich Sommergerste in kalten Boden säen?",
+   "Ist es zu kalt zum Drillen?",
+   "Ich will das Sommergetreide so früh wie möglich rein, welche Bodentemperatur braucht es?"
+  ],
+  "answer": "Weizen, Gerste und Erbsen starten ab etwa 3 bis 5 °C in Saattiefe, Hafer ab etwa 4 bis 7 °C, aber langsam. Mehrere Tage in dieser Tiefe messen und die Vorhersage ansehen. Ein gutes Saatbett zählt genauso wie die Wärme."
+ },
+ "soil-temp-maize-soy": {
+  "ask": [
+   "Welche Bodentemperatur für Mais und Soja?",
+   "Ist es zu früh für Mais?",
+   "Wann ist der Boden warm genug für Soja?",
+   "Der Kalender sagt Saatzeit, aber die Nächte sind kalt, wie warm soll der Boden für Mais sein?"
+  ],
+  "answer": "Warte, bis der Boden in Saattiefe mindestens etwa 10 °C für Mais und 10 bis 15 °C für Soja hält, und kein kalter Regen kommt. In kälterem Boden liegt das Korn, fault und läuft ungleich auf."
+ },
+ "soil-temp-root-sunflower": {
+  "ask": [
+   "Bodentemperatur für Rüben, Sonnenblume, Kartoffel?",
+   "Wann lege ich Kartoffeln?",
+   "Ist es warm genug für Sonnenblumen?",
+   "Ich bau Rüben, Sonnenblumen und Kartoffeln an, wie warm soll der Boden jeweils sein?"
+  ],
+  "answer": "Zuckerrübe startet ab etwa 3 °C, ist unter 5 aber langsam und bei etwa 10 viel schneller. Kartoffeln wollen mindestens 7 bis 8 °C, besser 10. Sonnenblume kann bei 6 bis 7 °C starten, läuft aber erst bei 10 °C oder mehr gleichmäßig auf."
+ },
+ "depth-cereals": {
+  "ask": [
+   "Wie tief säe ich Getreide?",
+   "Saattiefe beim Weizen",
+   "Zu tief oder zu flach beim Weizen",
+   "Ich stell die Schare für Winterweizen ein, auf welcher Tiefe soll das Korn liegen?"
+  ],
+  "answer": "Meist etwa 2,5 bis 5 cm in feuchten Boden, flacher bei kurzstrohigen Sorten und schwerem, verschlämmendem Boden. Hinter der Drille an mehreren Stellen graben und messen, denn Einstellung und wirkliche Tiefe weichen oft ab."
+ },
+ "depth-maize-soy": {
+  "ask": [
+   "Wie tief für Mais, Soja, Sonnenblume?",
+   "Maissaattiefe",
+   "Die Einzelkornsämaschine umstellen",
+   "Ich muss die Drille von Mais auf Soja und Sonnenblume umstellen, wie tief jeweils?"
+  ],
+  "answer": "Mais etwa 4 bis 6 cm, auf leichtem trockenem Boden tiefer. Soja etwa 3 bis 5 cm. Sonnenblume etwa 3 bis 5 cm. Das Korn ins Feuchte legen, aber in kaltem Boden nicht tief vergraben, und zur Kontrolle graben."
+ },
+ "depth-small-seed": {
+  "ask": [
+   "Wie tief für Raps und Zuckerrübe?",
+   "Saattiefe Raps",
+   "Winzige Saat, wie flach?",
+   "Mein Raps ist letztes Jahr lückig aufgelaufen, war er zu tief und auf welcher Tiefe soll er?"
+  ],
+  "answer": "Feine Saat flach und gleichmäßig: Raps etwa 1,5 bis 2,5 cm, Zuckerrübe etwa 2 bis 3 cm, in feuchten Boden. Ein festes feines Saatbett zählt. Im trockenen Bett vielleicht etwas tiefer."
+ },
+ "rice-direct": {
+  "ask": [
+   "Wie tief säe ich Reis direkt?",
+   "Saattiefe Trockenreis",
+   "Reis drillen",
+   "Ich will Reis trocken ins Feld drillen und später fluten, wie flach muss das Korn liegen?"
+  ],
+  "answer": "Sehr flach: an der Oberfläche oder etwa 1 bis 2 cm tief gedrillt. Tiefer läuft schlecht auf, unter Wasser noch schlechter. Manche Sorten vertragen tiefere Saat, also nach deiner Sorte fragen."
+ },
+ "tgw-measure": {
+  "ask": [
+   "Wie finde ich das Tausendkorngewicht?",
+   "Meine Saat wiegen",
+   "Auf dem Sack steht kein Gewicht",
+   "Ich hab eigenes Saatgut und brauch die Tausendkornmasse fürs Drillen, wie krieg ich die?"
+  ],
+  "answer": "Zähl 1000 Körner und wieg sie in Gramm, oder wieg 200 und nimm mal 5, auf einer feinen Waage. Nimm das Gewicht deiner eigenen Partie, es ändert sich mit Sorte und Jahr und damit auch die nötigen Kilo je Hektar."
+ },
+ "field-emergence": {
+  "ask": [
+   "Wie viele Körner gehen wirklich auf?",
+   "Feldaufgang in Prozent",
+   "Dünner Bestand nach dem Drillen",
+   "Wenn ich die Saatmenge ausrechne, mit welchem Anteil an Pflanzen soll ich rechnen?"
+  ],
+  "answer": "Nie alle. In gutem Saatbett können es über 90 Prozent sein, auf Lehm oder Ton oft nur etwa 65, und späte Herbstsaat senkt es weiter. Zähl Pflanzen auf ein paar Metern Reihe und nimm nächstes Mal deine eigene Zahl."
+ },
+ "frost-check": {
+  "ask": [
+   "Hat der Frost meine Kultur erledigt?",
+   "Erfrorene Maiskeimlinge",
+   "Blätter nach der kalten Nacht schwarz",
+   "Heute Nacht gab's Frost, der junge Bestand ist welk und braun, muss ich neu drillen?"
+  ],
+  "answer": "Warte 3 bis 5 Tage mit dem Entscheiden. Dann ein paar Pflanzen aufschneiden: ein fester, weißlich bis gelber Vegetationskegel treibt nach, ein brauner wässriger ist tot. Junges Getreide und Mais überleben oft, weil der Kegel noch im Boden liegt."
+ },
+ "water-critical": {
+  "ask": [
+   "Wann braucht meine Kultur am meisten Wasser?",
+   "Wenn ich nur einmal bewässern kann",
+   "Wo kostet Trockenheit am meisten Ertrag?",
+   "Das Wasser ist dieses Jahr knapp, in welchem Stadium sollen Mais und Weizen es unbedingt kriegen?"
+  ],
+  "answer": "Um die Blüte. Beim Mais sind das Fahnenschieben, Narbenfäden und früher Kornansatz, beim Weizen die Blüte. Was dann durch Trockenheit verloren geht, kommt mit späterem Wasser nicht zurück."
+ },
+ "drought-signs": {
+  "ask": [
+   "Leidet mein Mais unter Trockenheit?",
+   "Die Maisblätter rollen sich ein",
+   "Anzeichen von Wasserstress",
+   "Der Mais rollt tagsüber die Blätter, wie schätze ich ein, ob das ernst ist?"
+  ],
+  "answer": "Schau, wann die Blätter rollen. Nur um Mittag, abends wieder offen, ist mild. Vom frühen Morgen bis in den Abend gerollt ist ernst, vor allem um die Blüte."
+ },
+ "lodging": {
+  "ask": [
+   "Wie verhindere ich Lagergetreide?",
+   "Mein Weizen liegt flach",
+   "Die Gerste stehend halten",
+   "Jedes Jahr kippen die dichten Stellen um, was soll ich nächste Saison anders machen?"
+  ],
+  "answer": "Nimm eine standfeste Sorte, säe nicht zu dicht oder zu früh und treib nicht früh oder stark mit Stickstoff, vor allem auf reichem Boden. Auch Halm- und Wurzelkrankheiten schwächen. Liegt es einmal, ist es zu spät."
+ },
+ "ripe-cereal": {
+  "ask": [
+   "Ist mein Weizen druschreif?",
+   "Daumennagelprobe",
+   "Kann ich mit der Gerste anfangen?",
+   "Die Ähren sind golden, aber bevor ich den Drescher ruf: woran erkenne ich, dass das Korn hart genug ist?"
+  ],
+  "answer": "Reib ein paar Körner aus: reife sind hart und nehmen kaum eine Daumennagelkerbe an. Dann Proben von mehreren Stellen mit dem Feuchtemesser prüfen. Gedroschen wird oft bei 13 bis 20 Prozent; Korn über etwa 14 muss bald getrocknet werden."
+ },
+ "ripe-maize-grain": {
+  "ask": [
+   "Wann ist Körnermais reif?",
+   "Schwarzschicht beim Mais",
+   "Ist der Mais fertig gefüllt?",
+   "Ich will wissen, ob die Körner nicht mehr zunehmen, worauf schau ich am Kolben?"
+  ],
+  "answer": "Brich einen Kolben und schab die Spitze eines Korns ab: eine schwarze Schicht heißt, die Füllung ist vorbei. Das Korn ist dann noch feucht, oft etwa 30 bis 35 Prozent, und trocknet nur mit dem Wetter. Stress kann die Schicht früh bringen."
+ },
+ "ripe-sunflower": {
+  "ask": [
+   "Wann sind Sonnenblumen reif?",
+   "Sonnenblumenernte",
+   "Die Köpfe drehen sich um, darf ich dreschen?",
+   "Die Köpfe hängen und sind hinten gelb, ist das reif genug zum Dreschen?"
+  ],
+  "answer": "Sie sind reif, wenn die Kopfrückseite gelb ist und die Hüllblätter braun werden, das Korn ist aber noch feucht. Abtrocknen lassen und bei etwa 10 bis 15 Prozent dreschen. Unter 10 trocknen, für lange Lagerung 8."
+ },
+ "harvest-soybean": {
+  "ask": [
+   "Bei welcher Feuchte ernte ich Soja?",
+   "Soja druschreif?",
+   "Bohnen zu trocken und brechen",
+   "Die Blätter sind ab und die Hülsen braun, welche Feuchte soll ich im Korntank anpeilen?"
+  ],
+  "answer": "Peil etwa 13 Prozent an; anfangen kannst du bei etwa 14. Viel trockenere Bohnen brechen und springen am Schneidwerk, und du verlierst Gewicht, das du hättest verkaufen können."
+ },
+ "store-cereal-moisture": {
+  "ask": [
+   "Wie trocken muss Getreide zum Lagern sein?",
+   "Sichere Feuchte beim Weizen",
+   "Mein Korn hat 16 Prozent, kann es liegen?",
+   "Ich will Weizen bis nächsten Sommer im eigenen Lager halten, wie trocken muss er sein?"
+  ],
+  "answer": "Bei Weizen, Gerste und Mais etwa 14 Prozent oder weniger für den Winter und etwa 12 bis 13 für die Lagerung bis in den Sommer, ein Jahr oder länger, oder im heißen Klima. Feuchteres trocknen oder bald verbrauchen. Auch kühlen."
+ },
+ "store-oilseed-moisture": {
+  "ask": [
+   "Wie trocken muss Raps zum Lagern sein?",
+   "Sonnenblumen einlagern",
+   "Ölsaaten erwärmen sich im Silo",
+   "Ich will Raps, Sonnenblumen und Soja über den Winter lagern, welche Feuchte brauchen sie?"
+  ],
+  "answer": "Ölsaaten müssen trockener sein als Getreide. Für lange Lagerung: Raps und Sonnenblume etwa 8 Prozent, Soja etwa 11 bis 12. Schnell kühlen, denn ölige Saat kann sich erwärmen und verderben."
+ },
+ "grain-cool-check": {
+  "ask": [
+   "Wie halte ich gelagertes Getreide gesund?",
+   "Das Korn wird im Silo warm",
+   "Heiße Stelle im Silo",
+   "Das Korn kam warm bei der Ernte rein und jetzt riech ich was Muffiges, wie betreue ich es?"
+  ],
+  "answer": "Kühl es so bald wie möglich mit kühler Luft durch Belüften: unter 15 °C ist das Ziel. Wo die Sommer heiß sind, bring es wenigstens auf 18 bis 23 °C herunter. Temperatur und Geruch oft prüfen, am Anfang wöchentlich. Steigende Temperatur ist eine Warnung: sofort umlagern, trocknen oder kühlen."
+ },
+ "grain-insects": {
+  "ask": [
+   "Wie halte ich Käfer aus dem Getreide?",
+   "Kornkäfer im Lager",
+   "Silo vor der Ernte reinigen",
+   "Ich hab braune Käferchen im Korn vom Vorjahr gefunden, was mach ich, bevor die neue Ernte reinkommt?"
+  ],
+  "answer": "Vor der Ernte Zellen, Förderschnecken, Anhänger und Mähdrescher reinigen und Verschüttetes und altes Futter entfernen. Trocken und unter 15 °C lagern, da vermehren sich Insekten nicht. Solange es warm ist, alle 10 bis 14 Tage mit Fallen prüfen."
+ },
+ "silage-maize": {
+  "ask": [
+   "Wann häcksle ich den Silomais?",
+   "Trockenmasse beim Silomais",
+   "Milchlinie auf halbem Korn",
+   "Ich bestell den Lohnunternehmer zum Maishäckseln, welche Trockenmasse sollen die Pflanzen an dem Tag haben?"
+  ],
+  "answer": "Peil etwa 30 bis 35 Prozent Trockenmasse in der ganzen Pflanze an. Steht die Milchlinie halb im Korn, ist es Zeit zu prüfen, aber trockne eine gehäckselte Probe zur Sicherheit. Nasser gärt schlecht; trockener lässt sich schlecht verdichten und kann schimmeln."
+ },
+ "hay-bale-moisture": {
+  "ask": [
+   "Wie trocken muss Heu zum Pressen sein?",
+   "Darf ich jetzt pressen?",
+   "Großballen und feuchtes Heu",
+   "Morgen kommt Regen und das Heu ist nicht ganz trocken, bei wie viel Feuchte kann ich höchstens pressen?"
+  ],
+  "answer": "Ohne Konservierungsmittel: etwa 18 bis 20 Prozent bei kleinen Ballen, 15 bis 18 bei Rundballen, 12 bis 17 bei großen Quadern, je größer und dichter, desto trockener. Feuchtes Heu schimmelt und kann sich entzünden. Die dicksten, schattigsten Stellen im Schwad prüfen."
+ },
+ "hay-heating": {
+  "ask": [
+   "Kann mein Heustock brennen?",
+   "Die Ballen werden heiß",
+   "Es dampft aus dem Heustapel",
+   "Ich hab die Ballen etwas feucht gestapelt, sie fühlen sich warm an, ab wann brauche ich Hilfe?"
+  ],
+  "answer": "Raucht er oder zeigt 80 °C, sofort die Feuerwehr rufen und den Stapel nicht auseinanderziehen. Ab 65 °C zweimal am Tag prüfen, bei 70 alle paar Stunden. Über 50 °C weiter beobachten; Brände können Wochen nach dem Stapeln entstehen."
+ },
+ "hay-raking": {
+  "ask": [
+   "Wann wende oder schwade ich das Heu?",
+   "Blätter fallen von der Luzerne",
+   "Heu schneller trocknen",
+   "Meine Luzerne verliert beim Schwaden alle Blätter, wann und wie soll ich sie behandeln?"
+  ],
+  "answer": "Nach dem Mähen breit ablegen, damit es schnell trocknet. Leguminosen schwaden, bevor sie trockener als etwa 35 bis 40 Prozent sind, sonst zerbröseln die Blätter. Vor allem Gras zetten, früh; Leguminosen so wenig wie möglich wenden."
+ },
+ "potato-skin-set": {
+  "ask": [
+   "Wann rode ich Kartoffeln zum Lagern?",
+   "Die Schale lässt sich abreiben",
+   "Sind die Kartoffeln so weit?",
+   "Das Kraut ist tot, woran merk ich, dass die Kartoffeln lagerfähig sind und nicht faulen?"
+  ],
+  "answer": "Reib eine Knolle fest mit dem Daumen: die Schale darf nicht rutschen. Nach dem Abtöten des Krauts dauert das oft 2 bis 3 Wochen, manchmal weniger, bei grün abgetötetem länger. Bei Trockenheit roden, schonend behandeln und vor dem Lagern schnell abtrocknen."
+ },
+ "diagnose-problem": {
+  "ask": [
+   "Was schadet meiner Kultur?",
+   "Komische Flecken im Feld",
+   "Krankheit, Schädling oder was anderes?",
+   "Ein Teil vom Feld ist krank und ich weiß nicht, ob Käfer, Pilz oder meine eigene Spritzung, wo fange ich an?"
+  ],
+  "answer": "Schau dir das Muster an. Gerade Streifen oder Spritzbreiten deuten auf Maschinen oder Mittel. Sich ausbreitende Flecken auf Krankheit oder Schädlinge; Blätter, Stängel und Wurzeln prüfen, nach Insekten und Kot suchen. Im Zweifel eine Probe ans Labor."
+ },
+ "threshold": {
+  "ask": [
+   "Lohnt sich Spritzen gegen diesen Schädling?",
+   "Ein paar Blattläuse, muss ich was tun?",
+   "Schadschwelle",
+   "Ich seh ein paar Insekten im Bestand, wie entscheide ich, ob sie mehr kosten als die Behandlung?"
+  ],
+  "answer": "Ein einzelner Schädling ist kein Grund zum Spritzen. An mehreren Stellen zählen und mit der Schadschwelle deines Beratungsdienstes für Kultur und Stadium vergleichen: nur behandeln, wenn der erwartete Verlust größer als die Kosten ist. Auch auf Nützlinge achten."
+ },
+ "bees": {
+  "ask": [
+   "Wann darf ich spritzen, ohne den Bienen zu schaden?",
+   "Bienen im blühenden Raps",
+   "Die Bestäuber schützen",
+   "Ich muss den Raps behandeln, aber er blüht voll und der Nachbar hat Bienenstöcke, was tun?"
+  ],
+  "answer": "Spritz nicht, was die Bienen anfliegen, weder die Kultur noch blühende Unkräuter. Musst du behandeln, die Bienenauflage am Etikett befolgen, spät abends, wenn sie daheim sind, Abdrift vermeiden und dem Imker Bescheid geben."
+ },
+ "resistance": {
+  "ask": [
+   "Warum hat das Unkraut überlebt?",
+   "Herbizidresistenz",
+   "Das Mittel wirkt nicht mehr",
+   "Der Ackerfuchsschwanz steht jedes Jahr grün zwischen toten Pflanzen, ist er resistent und was nun?"
+  ],
+  "answer": "Grüne Pflanzen direkt neben toten derselben Art sind eine Warnung. Nicht zur Samenreife kommen lassen und testen lassen. Den Wirkstoffmechanismus wechseln, nicht nur die Marke, und Fruchtfolge und mechanische Bekämpfung dazu."
+ },
+ "spray-wind": {
+  "ask": [
+   "Wie viel Wind geht beim Spritzen?",
+   "Zu windig zum Spritzen?",
+   "Bei Windstille spritzen?",
+   "Heute früh weht ein bisschen, ist das gut oder schlecht zum Rausfahren mit der Spritze?"
+  ],
+  "answer": "Ein leichter gleichmäßiger Wind von etwa 3 bis 15 km/h, weg von allem Empfindlichen. Nicht bei Windstille, Böen oder drehendem Wind spritzen. Etikett und Vorschriften bei dir können strenger sein."
+ },
+ "inversion": {
+  "ask": [
+   "Was ist eine Temperaturinversion?",
+   "Windstiller Abend, Nebel in der Senke",
+   "Rauch hängt flach, darf ich spritzen?",
+   "Ein klarer stiller Abend und der Staub vom Traktor bleibt in der Luft, ist Spritzen sicher?"
+  ],
+  "answer": "Dann nicht spritzen. Kühle Luft ist am Boden gefangen, feine Tropfen schweben und treiben weit. Anzeichen: klare stille Abende oder früher Morgen, Rauch oder Staub flach, Nebel in Senken. Warte, bis Sonne und Wind die Luft mischen."
+ },
+ "delta-t": {
+  "ask": [
+   "Was ist Delta T beim Spritzen?",
+   "Zu heiß und trocken zum Spritzen?",
+   "Tropfen trocknen, bevor sie ankommen",
+   "Meine Wetterstation zeigt Delta T, in welchem Bereich soll ich spritzen?"
+  ],
+  "answer": "Delta T ist die Trockentemperatur minus die Feuchttemperatur. Etwa 2 bis 8 ist gut. Über 10 trocknen die Tropfen schnell, also aufpassen oder aufhören. Unter 2 bleiben sie nass und können abdriften, vor allem bei Inversion."
+ },
+ "rain-after-spray": {
+  "ask": [
+   "Wie lange vor dem Regen kann ich spritzen?",
+   "Regen kommt, lohnt sich das?",
+   "Regenfestigkeit",
+   "Vor einer Stunde gespritzt und jetzt gießt es, war das umsonst und muss ich nochmal?"
+  ],
+  "answer": "Das hängt vom Mittel ab: von unter einer Stunde bis viele Stunden, also die Regenfestigkeit auf dem Etikett lesen. Regen kurz nach dem Spritzen wäscht viel ab. Nicht nochmal spritzen, ohne die Grenzen auf dem Etikett zu prüfen."
+ },
+ "radiation-frost": {
+  "ask": [
+   "Gibt es heute Nacht Frost?",
+   "Klarer Himmel, kein Wind, kommt Frost?",
+   "Warum ist nur die Senke erfroren?",
+   "Nach einem kühlen Tag ist der Abend klar und still, muss ich morgens mit Schäden rechnen?"
+  ],
+  "answer": "Eine klare stille Nacht mit trockener Luft kann auch nach mildem Tag Frost bringen, zuerst in Senken. Wolken oder Wind halten ihn ab. Ein tiefer Taupunkt am Abend ist eine Warnung. Einströmender kalter Wind bringt die andere Art, die schwerer zu bekämpfen ist."
+ },
+ "storm-clouds": {
+  "ask": [
+   "Bedeuten diese Wolken Hagel?",
+   "Eine hohe Wolke baut sich auf",
+   "Gewitterwolke",
+   "Über den Hügeln wächst eine riesige Blumenkohlwolke mit flacher Spitze, womit muss ich rechnen?"
+  ],
+  "answer": "Eine schnell wachsende hohe Wolke, dann ein flacher Amboss oben, heißt Gewitter; brodelnde Spitzen über dem Amboss deuten auf Hagel. Geh unter Dach, bevor es da ist, und verfolg Wetterradar und Warnungen."
+ },
+ "rain-clouds": {
+  "ask": [
+   "Sieht man an den Wolken, ob Regen kommt?",
+   "Ein Hof um die Sonne",
+   "Kommt Regen?",
+   "Der Himmel ist milchig und um die Sonne ist ein Ring, wie viel Zeit hab ich noch fürs Heu?"
+  ],
+  "answer": "Hohe dünne Wolken, die zu einem milchigen Schleier werden, oft mit Hof, können Regen ankündigen, dann bringen ihn tiefere graue Schichten. Es ist nur ein Hinweis, also Vorhersage und Radar ansehen."
+ },
+ "wind-chill": {
+  "ask": [
+   "Wie gefährlich ist der kalte Wind?",
+   "Bei Frost und Wind draußen arbeiten",
+   "Mein Gesicht wird taub",
+   "Minus fünfzehn und starker Wind, ich muss draußen den Futterwagen reparieren, wie lange kann ich bleiben?"
+  ],
+  "answer": "Die ganze Haut bedecken. Wind entzieht dem Körper viel schneller Wärme: ab einem Windchill von etwa -28 kann nackte Haut in 10 bis 30 Minuten erfrieren, noch tiefer in Minuten. Gesicht und Hände prüfen: taube oder weiße Haut heißt ab ins Warme."
+ },
+ "dew": {
+  "ask": [
+   "Warum gibt es morgens starken Tau?",
+   "Der Bestand ist morgens nass",
+   "Wann trocknet der Tau ab?",
+   "Ich will früh mit dem Dreschen anfangen, aber alles ist patschnass, wann kommt Tau?"
+  ],
+  "answer": "Tau entsteht in klaren stillen Nächten, wenn der Boden schnell abkühlt, und mehr nach gutem Regen. Er verschwindet, wenn Sonne und etwas Wind alles trocknen. Vor dem Start eine Probe auf Feuchte prüfen, nicht auf die Uhr schauen."
+ },
+ "plough-front-furrow": {
+  "ask": [
+   "Die erste Furche ist zu schmal oder zu breit",
+   "Meine Vorderfurche passt nicht zu den anderen",
+   "Die Vorderfurchenbreite am Pflug einstellen",
+   "Warum ist nach dem Wenden die erste Furche breiter als die übrigen?"
+  ],
+  "answer": "Miss die erste Furche und vergleich sie mit den anderen. Prüf zuerst, ob der Pflug gerade hinter dem Schlepper läuft. Dann mit der Vorderfurchenbreiten-Verstellung angleichen. Reicht das nicht, die Spurweite des Schleppers prüfen."
+ },
+ "plough-pulls-side": {
+  "ask": [
+   "Der Pflug zieht zur Seite",
+   "Der Schlepper driftet mit dem Pflug seitlich",
+   "Warum läuft der Pflug schief?",
+   "Die Anlage verschleißt auf einer Seite stark, der Pflug läuft krumm"
+  ],
+  "answer": "Beim Volldrehpflug zuerst prüfen: gleicher Druck in beiden Hinterreifen, beide Unterlenker gleich lang, Vorderspur etwa 5 bis 10 cm breiter als hinten. Dann prüfen, ob die Grindel im 90° Winkel zum Boden stehen."
+ },
+ "plough-depth-level": {
+  "ask": [
+   "Wie stelle ich die Pflugtiefe ein?",
+   "Der Pflug geht hinten tiefer als vorne",
+   "Vorderer Körper flach, hinterer tief",
+   "Der Pflug läuft nicht waagrecht, woran dreh ich?"
+  ],
+  "answer": "Zuerst die Arbeitstiefe am Stützrad des Pflugs einstellen. Dann das Schleppergestänge so einstellen, dass der Pflugrahmen parallel zum Boden steht, damit alle Körper gleich tief arbeiten. Die Tiefe der hinteren Furche in beiden Fahrtrichtungen prüfen."
+ },
+ "plough-two-ways-differ": {
+  "ask": [
+   "Mein Drehpflug arbeitet in beiden Richtungen verschieden",
+   "Linke und rechte Furchen sehen anders aus",
+   "Hin gut gepflügt, zurück schlecht",
+   "Die Anschlussfurchen passen nicht zusammen"
+  ],
+  "answer": "Prüf, ob beide Hinterreifen denselben Druck und beide Unterlenker dieselbe Länge haben: schon kleine Unterschiede sieht man. Dann jede Seite so einstellen, dass die Grindel im 90° Winkel zum Boden stehen, und mit den Wendeanschlägen fein nachstellen."
+ },
+ "plough-trash-burial": {
+  "ask": [
+   "Der Pflug vergräbt Stroh und Stoppeln nicht",
+   "Wie stelle ich Vorschäler und Scheibensech ein?",
+   "Der Pflug verstopft mit Stroh",
+   "Die Reste kommen zwischen den Furchen wieder hoch, was mach ich?"
+  ],
+  "answer": "Fahr langsamer: zu hohes Tempo verhindert das Einarbeiten und verschleißt das Metall. Das Scheibensech senkrecht, 1 bis 2 cm breiter als die Furche, und den Vorschäler dicht dahinter und flach, etwa 2 bis 5 cm."
+ },
+ "disc-ridge-middle": {
+  "ask": [
+   "Die Scheibenegge lässt in der Mitte einen Damm",
+   "Die Scheibenegge hinterlässt eine Furche",
+   "Die Scheiben häufen den Boden in einer Linie",
+   "Wie stelle ich den Anstellwinkel der Scheibenegge ein?"
+  ],
+  "answer": "Meist werfen die hinteren Scheibenreihen zu viel Erde nach innen. Egge waagrecht stellen, dann hinten weniger Winkel oder vorne mehr. Hinten nicht tiefer schneiden lassen als vorne. Zu eng gestellte Hinterreihen geben auch einen Damm."
+ },
+ "seedbed-smear": {
+  "ask": [
+   "Das Saatbett schmiert und verkrustet",
+   "Darf ich mit der Kreiselegge bei Feuchte fahren?",
+   "Wie tief soll ich das Saatbett bearbeiten?",
+   "Klutig oder verschmiert, was ist schiefgelaufen?"
+  ],
+  "answer": "Den Boden nicht nass bearbeiten: er schmiert und verdichtet. Nicht tiefer als die Saattiefe arbeiten und mit so wenig Überfahrten wie möglich. Ziel ist fester Boden unter kleinen Krümeln, aber kein Staub, der nach Regen verkrustet."
+ },
+ "drill-calibrate": {
+  "ask": [
+   "Wie drehe ich die Drille ab?",
+   "Die Drille sät zu viel oder zu wenig",
+   "Saatgut unter der Drille auffangen und wiegen",
+   "Wie mach ich die Abdrehprobe mit Radumdrehungen?"
+  ],
+  "answer": "Zähl die Umdrehungen des Antriebsrads auf einer markierten Strecke. Heb das Rad an, dreh es so oft und fang das Saatgut auf. Wiegen und die kg je Hektar ausrechnen. Verstellen und wiederholen, bis es passt: innerhalb von etwa 5 Prozent ist gut, über 10 nicht."
+ },
+ "drill-one-row-off": {
+  "ask": [
+   "Eine Reihe sät mehr als die anderen",
+   "Ungleiche Saatmenge zwischen den Reihen",
+   "Ein Schar gibt weniger Saat",
+   "Wie sehr dürfen sich die Drillreihen unterscheiden?"
+  ],
+  "answer": "Fang das Saatgut jedes Schars einzeln auf und wieg es. Weicht eines deutlich vom Mittel ab, etwa 10% oder mehr, sein Säorgan auf Verschleiß oder Schaden prüfen. Auch nach geknicktem oder verstopftem Saatschlauch schauen."
+ },
+ "drill-speed": {
+  "ask": [
+   "Wie schnell darf ich drillen?",
+   "Ändert schnelles Fahren die Saattiefe?",
+   "Drilltempo bei nassem Boden",
+   "Die Saattiefe schwankt, wenn ich flott fahr, welches Tempo?"
+  ],
+  "answer": "Die eine richtige Geschwindigkeit gibt es nicht. Fahr nur so schnell, dass die Drille die Tiefe gleichmäßig hält. Zu schnell wirft Erde von Reihe zu Reihe, gibt ungleiche Tiefe und schlechtes Zudecken. Bei Arbeitstempo graben und prüfen."
+ },
+ "tramline-widths": {
+  "ask": [
+   "Wie passt die Drillbreite zur Spritzenbreite?",
+   "Welchen Fahrgassenrhythmus nehmen?",
+   "Spritzgestänge 24 m und Drille 4 m",
+   "Die Fahrgassen passen nicht zu meiner Spritze"
+  ],
+  "answer": "Teil die Spritzbreite durch die Drillbreite. Eine ungerade ganze Zahl gibt einfache symmetrische Fahrgassen. Eine gerade braucht eine halbe erste Bahn oder einseitige Fahrgassen. Zahlen wie 2,5 gehen nur, wenn die Drille das Muster hat."
+ },
+ "planter-skips-doubles": {
+  "ask": [
+   "Die Einzelkornsaat hat Fehlstellen und Doppelte",
+   "Lücken und Doppelkörner in der Maisreihe",
+   "Fehlstellen an der Unterdruckmaschine beheben",
+   "Der Maisbestand hat Löcher, was prüfe ich?"
+  ],
+  "answer": "Fehlstellen kosten mehr Ertrag als Doppelte. An der Unterdruckmaschine bei Fehlstellen den Unterdruck erhöhen und bei Doppelten senken. Hilft das nicht, auf verschlissene Saatrohre, abgenutzte oder verzogene Säscheibe und Schmutz im Säorgan prüfen."
+ },
+ "planter-speed": {
+  "ask": [
+   "Wie schnell darf ich Mais legen?",
+   "Wird die Ablage beim Schnellfahren ungleich?",
+   "Legetempo auf holprigem Boden",
+   "Darf ich mit 12 km/h säen?"
+  ],
+  "answer": "Mit einer gewöhnlichen Maismaschine etwa 6 bis 8 km/h; schneller macht die Abstände ungleich. Hochgeschwindigkeitsmaschinen halten den Abstand bis etwa 16 km/h, brauchen aber mehr Schardruck. Holpriger Boden heißt langsamer."
+ },
+ "planter-slot-open": {
+  "ask": [
+   "Die Saatfurche schließt nicht",
+   "Schmierschicht in der Saatfurche",
+   "Andruckrollen lassen die Furche offen",
+   "Die Wurzeln wachsen entlang der Saatfurche zur Seite, was tun?"
+  ],
+  "answer": "Bei nassem Boden ist Warten am besten. Nicht zu flach säen. Den Druck auf Säaggregat und Andruckrollen verringern, denn zu viel verdichtet die Furchenwände. Eine Zackenrolle hilft, sie zu brechen und zu schließen."
+ },
+ "spreader-tray-test": {
+  "ask": [
+   "Wie mache ich die Schalenprobe beim Streuer?",
+   "Streut der Düngerstreuer gleichmäßig?",
+   "Streifen im Bestand vom Streuer",
+   "Wie prüfe ich das Streubild auf dem Feld?"
+  ],
+  "answer": "Stell Schalen in gleichen Abständen über die ganze Arbeitsbreite. Fahr in drei Bahnen mit dem Streuer darüber, auf der linken, mittleren und rechten Fahrgasse, damit du das volle Muster erfasst. Die Mengen in Messzylindern vergleichen."
+ },
+ "spreader-cv": {
+  "ask": [
+   "Was sagt der CV beim Streutest?",
+   "Welche Gleichmäßigkeit ist gut genug?",
+   "Sind 12% CV in Ordnung?",
+   "Wie bewerte ich das Ergebnis meiner Schalenprobe?"
+  ],
+  "answer": "Der CV zeigt, wie ungleichmäßig gestreut wird: je niedriger, desto besser. Etwa 10% oder weniger ist gut. Über 15% den Streuer verstellen. Streifen sieht man oft erst über etwa 20%, also mit Schalen testen; nicht nach Augenmaß."
+ },
+ "spreader-level-height": {
+  "ask": [
+   "Der Streuer wirft mehr zu einer Seite",
+   "Muss der Düngerstreuer waagrecht stehen?",
+   "Wie hoch muss der Streuer über dem Bestand?",
+   "Schiefes Streubild, was prüfe ich zuerst?"
+  ],
+  "answer": "Prüf, ob der Streuer von hinten gesehen waagrecht steht, sonst wirft er ungleich. Die Höhe über dem Bestand nach Anleitung einstellen. Dann Scheiben, Wurfschaufeln und Aufgabepunkt für deinen Dünger und die Breite prüfen und mit Schalen testen."
+ },
+ "spreader-urea-width": {
+  "ask": [
+   "Kann ich Harnstoff so weit streuen wie anderen Dünger?",
+   "Warum streut Harnstoff auf große Breite ungleich?",
+   "Harnstoff streuen bei Wind",
+   "Warum ist Harnstoff schwerer zu streuen als KAS?"
+  ],
+  "answer": "Meist nicht. Harnstoff ist leichter, etwa 0,7 bis 0,8 kg pro Liter gegen etwa 1,0 bei KAS, fliegt also nicht so weit und braucht vielleicht schmalere Breite und andere Einstellung. Mischungen aus leichten und schweren Körnern entmischen sich."
+ },
+ "fertiliser-granule-quality": {
+  "ask": [
+   "Wie prüfe ich die Düngerqualität?",
+   "Wozu ist die Siebbox für Dünger?",
+   "Zerbrochene Düngerkörner im Streuer",
+   "Ändert die Düngerqualität die Streuereinstellung?"
+  ],
+  "answer": "Nimm eine Siebbox: guter Dünger hat etwa 80% der Körner zwischen 2 und 4 mm. Größere fliegen weiter. Weiche Körner zerschlagen an den Wurfschaufeln. Jede Charge prüfen, denn die Beschaffenheit schwankt und bestimmt die richtige Streuereinstellung."
+ },
+ "spreader-headland-edge": {
+  "ask": [
+   "Wie streue ich bis zum Feldrand?",
+   "Am Vorgewende kommt zu wenig oder zu viel",
+   "Grenzstreueinstellung am Streuer",
+   "Wann schalte ich den Streuer am Vorgewende ein?"
+  ],
+  "answer": "Nimm die Grenz- oder Vorgewendeeinstellung für deinen Dünger. An Grenzen und Gewässern zum Rand hin reduzieren. Im richtigen Abstand zum Vorgewende ein- und ausschalten: mit GPS-Steuerung oder Marken, nicht nach Auge."
+ },
+ "spreader-bout-marking": {
+  "ask": [
+   "Wie halte ich die Streubreite genau ein?",
+   "Brauche ich Spurführung für breites Streuen?",
+   "Fahrgassen oder GPS für den Streuer",
+   "Streifen, weil die Bahnabstände nicht stimmen, was tun?"
+  ],
+  "answer": "Bei Breiten ab 12 m die Breite mit Fahrgassen, Markierungen oder GPS-Spurführung abstecken, denn das Muster stimmt nur beim richtigen Abstand. Genauere Spurführung oder AutoSteer verbessert das, und die Arbeitsbreite muss zum Schalentest passen."
+ },
+ "spray-nozzle-wear": {
+  "ask": [
+   "Wann wechsle ich die Spritzdüsen?",
+   "Wie erkenne ich verschlissene Düsen?",
+   "Den Ausstoß jeder Düse auffangen",
+   "Die Gesamtmenge stimmt, aber manche Düsen spritzen mehr, ab wann tauschen?"
+  ],
+  "answer": "Jede Düse eine Minute beim Arbeitsdruck auffangen. Ersetz jede, die mehr als 10% von ihrem Nennausstoß oder mehr als 5% vom Mittel des Gestänges abweicht. Alle prüfen: die Summe kann auch mit schlechten stimmen."
+ },
+ "sprayer-calibrate-when": {
+  "ask": [
+   "Wann und wo liter ich die Spritze aus?",
+   "Darf ich am Hof auslitern?",
+   "Wie oft muss die Spritze kalibriert werden?",
+   "Nach dem Düsenwechsel wieder auslitern?"
+  ],
+  "answer": "Zu Saisonbeginn kalibrieren und nach Wechsel von Düsen, Druck, Pumpe, Schlepper oder Reifen. Das Tempo mit halbvollem Fass auf dem Feld messen, nicht auf fester Straße, dort kommt das Ergebnis falsch raus."
+ },
+ "spray-pressure-droplets": {
+  "ask": [
+   "Mit welchem Druck soll ich spritzen?",
+   "Gibt mehr Druck bessere Benetzung?",
+   "Feine oder grobe Tropfen?",
+   "Ich will mehr Liter, darf ich den Druck erhöhen?"
+  ],
+  "answer": "Halt dich an die Düsentabelle. Nimm das untere Ende des Bereichs für grobe Tropfen und weniger Abdrift: bei einfachen Flachstrahldüsen oft 2 bis 3 bar, viele Injektordüsen brauchen aber 3 bar oder mehr. Für mehr Liter größere Düsen nehmen."
+ },
+ "spray-boom-height": {
+  "ask": [
+   "Wie hoch soll das Spritzgestänge sein?",
+   "Streifiges Spritzbild, ist das Gestänge zu tief?",
+   "Das Gestänge wippt auf holprigem Boden",
+   "Welche Höhe über dem Bestand bei 110-Grad-Düsen?"
+  ],
+  "answer": "Halt das Gestänge so tief, wie es noch ein gleichmäßiges Bild gibt: die Düsen sollten sich an der Bestandsoberfläche zweifach überlappen. Bei 110° Düsen sind das etwa 40 bis 50 cm bei 50 cm Düsenabstand. Höher heißt mehr Wind. Bei breiten Gestängen Höhenführung nutzen oder langsamer fahren."
+ },
+ "spray-speed": {
+  "ask": [
+   "Wie schnell darf ich mit der Spritze fahren?",
+   "Verringert langsames Fahren die Abdrift?",
+   "Das Gestänge schwingt bei schneller Fahrt",
+   "Am Feldrand langsamer fahren?"
+  ],
+  "answer": "Weniger Tempo und Druck verringern die Abdrift, solange Aufwandmenge, Wassermenge und Tropfenbild im Rahmen des Etiketts bleiben. Schnelles Fahren lässt das Gestänge wippen; Höhenführung nutzen oder langsamer. Bei anderem Spritztempo neu kalibrieren."
+ },
+ "sprayer-fill-order": {
+  "ask": [
+   "In welcher Reihenfolge fülle ich die Spritze?",
+   "Reihenfolge der Tankmischung",
+   "Zuerst Wasser rein?",
+   "Ich misch zwei Mittel, welches kommt zuerst?"
+  ],
+  "answer": "Zuerst das Etikett lesen: seine Mischreihenfolge gilt. Sonst den Tank etwa halb mit sauberem Wasser füllen, Rührwerk an, dann Pulver und Granulate, dann Flüssiges und zuletzt Netzmittel. Nie Konzentrat in den leeren Tank. Ein Glasversuch zeigt, ob die Mischung verträglich ist."
+ },
+ "sprayer-cleanout": {
+  "ask": [
+   "Wie reinige ich die Spritze nach dem Spritzen?",
+   "Wohin mit dem Spülwasser?",
+   "Muss ich die Spritze jeden Tag sauber machen?",
+   "Den Tank dreimal spülen"
+  ],
+  "answer": "Mindestens dreimal spülen, jedes Mal mit etwa 10% des Tankinhalts, und das Spülwasser auf die behandelte Kultur spritzen, wo das Etikett es erlaubt. Düsen, Spitzen, Siebe und Endkappen ausbauen und reinigen. Spülwasser von Brunnen und Bächen fernhalten."
+ },
+ "slurry-tanker-speed": {
+  "ask": [
+   "Wie kalibriere ich das Güllefass?",
+   "Welches Tempo für meine Güllemenge?",
+   "Wie viel Gülle bringe ich je Hektar aus?",
+   "Ich stopp, wie lang das Fass zum Leeren braucht, wie rechne ich weiter?"
+  ],
+  "answer": "Miss, wie lange eine volle Ladung zum Leeren braucht. Kubikmeter im Fass mal 600, geteilt durch die Breite in Metern, durch die Kubikmeter je Hektar und durch die Minuten, gibt km/h. Also sind 10 m³ in 2 Minuten, 10 Meter breit und 30 m³ je Hektar, 10 km/h."
+ },
+ "slurry-weather": {
+  "ask": [
+   "Wann ist es richtig, Gülle auszubringen?",
+   "Gülle vor dem Regen, ist das schlecht?",
+   "Gülle auf nassem Boden",
+   "Wie verliere ich weniger Stickstoff aus der Gülle?"
+  ],
+  "answer": "Bring sie auf tragfähigem Boden aus, bei kühlem, feuchtem, trübem Wetter mit wenig Wind: dann geht weniger Stickstoff in die Luft. Nicht vor starkem Regen ausbringen, der spült sie weg. Sperrfristen und Abstände bei dir einhalten."
+ },
+ "manure-tarp-test": {
+  "ask": [
+   "Wie prüfe ich, wie viel Mist der Streuer ausbringt?",
+   "Planenprobe beim Miststreuer",
+   "Wie viel Tonnen je Hektar streut mein Mistwagen?",
+   "Die Kilo auf einer Plane von 2 mal 2 Metern in t/ha umrechnen"
+  ],
+  "answer": "Leg eine Plane bekannter Größe fest aus. Fahr wie gewohnt darüber, dann die Nachbarbahn auf jeder Seite im normalen Abstand. Wieg, was gelandet ist: 1 kg je m² sind 10 t/ha. Ein paar Mal wiederholen und den Schnitt nehmen."
+ },
+ "roll-cereals-spring": {
+  "ask": [
+   "Soll ich das Wintergetreide im Frühjahr walzen?",
+   "Wann ist es zum Walzen zu spät?",
+   "Glattwalze oder Ringwalze?",
+   "Hilft Walzen gegen Lager?"
+  ],
+  "answer": "Walze, wenn der Boden trocken genug ist und der Bestand wächst, nicht bei Frost oder auf sehr trockenem klutigem Boden. Vor dem Schossen aufhören. Zwischen Walzen und Spritzen mindestens 7 bis 10 Tage lassen und dem Etikett folgen."
+ },
+ "hoe-depth-speed": {
+  "ask": [
+   "Wie tief und wie schnell soll ich hacken?",
+   "Die Hacke wirft Erde auf die Pflanzen",
+   "Fahrtempo mit der Reihenhacke",
+   "Wie tief geht die Hacke zwischen den Reihen?"
+  ],
+  "answer": "So flach hacken, dass noch alle Unkräuter abgeschnitten werden: tiefer holt mehr Samen hoch und trocknet den Boden aus. In empfindlichen Kulturen oder Stadien etwa 3 bis 5 km/h; in größeren 5 bis 10 km/h. Schneller wirft Erde auf die Pflanzen; Schutzbleche oder Scheiben nutzen."
+ },
+ "hoe-timing": {
+  "ask": [
+   "Wann hacke oder striegle ich am besten?",
+   "Getreide striegeln: in welchem Stadium?",
+   "Unkraut kommt nach dem Hacken wieder",
+   "Der Striegel hat den Bestand beschädigt"
+  ],
+  "answer": "Fahr, wenn die Unkräuter winzig sind, vom weißen Fädchen bis Keimblatt. Auflaufendes Getreide in Ruhe lassen; flach und langsam ab 1 bis 2 Blättern striegeln, sicherer ab 3, und vor dem Schossen fertig sein. Trockenen Boden und sonniges, windiges Wetter wählen."
+ },
+ "mow-height": {
+  "ask": [
+   "Wie hoch mähe ich Gras für Silage?",
+   "Erde in der Silage wegen zu tiefem Schnitt",
+   "Sind 3 cm zum Mähen zu kurz?",
+   "Stoppelhöhe nach dem Mähen bei neuem Ansaatgras"
+  ],
+  "answer": "Mäh Gras auf etwa 5 bis 7 cm. Höher, bis etwa 8 cm, auf unebenem oder steinigem Boden und in jungen Ansaaten. Tiefer bringt Erde ins Futter und bremst den Nachwuchs."
+ },
+ "tedder-rake-height": {
+  "ask": [
+   "Wie tief stelle ich Zetter und Schwader ein?",
+   "Erde in der Silage vom Schwader",
+   "Die Zinken kratzen am Boden",
+   "Zu viel Asche in der Silage, liegt's am Zetter?"
+  ],
+  "answer": "Stell die Zinken so, dass sie nie den Boden berühren, auf Stoppelhöhe oder knapp darunter, etwa 1 cm darunter. Auf jedem Feld prüfen. Lieber etwas Gras liegen lassen als Erde holen. Radschwader nehmen mehr Erde auf als Kreiselschwader."
+ },
+ "tedding-when": {
+  "ask": [
+   "Soll ich das Gras zetten?",
+   "Wann zette ich für Silage?",
+   "Schweres Gras welkt nicht, was tun?",
+   "Wie lange soll das Gras anwelken?"
+  ],
+  "answer": "Schweres Gut oder bei schlechtem Trockenwetter gleich nach dem Mähen zetten und über die ganze Fläche verteilen. In etwa einem Tag fertig sein. Nicht zu weit trocknen: das kostet Blätter und die Silage erwärmt sich leichter."
+ },
+ "silage-dm-bale": {
+  "ask": [
+   "Welche Trockenmasse vor dem Silageballen?",
+   "Wie nass darf Gras für Ballensilage sein?",
+   "Wie viele Folienlagen auf den Ballen?",
+   "Sind 40% Trockenmasse für Silageballen zu trocken?"
+  ],
+  "answer": "Vor dem Pressen auf etwa 30 bis 45% Trockenmasse anwelken. Dichte, gleichmäßige Ballen machen, bald wickeln und sechs Lagen nehmen, vor allem bei trockenem oder stängeligem Gras. Keine Erde aufnehmen."
+ },
+ "combine-loss-count": {
+  "ask": [
+   "Wie messe ich die Druschverluste?",
+   "Körner hinterm Mähdrescher zählen",
+   "Verliert mein Drescher Weizen?",
+   "Schnellkontrolle mit einem Rahmen"
+  ],
+  "answer": "Anhalten, zurücksetzen und die Körner in einem Rahmen am Boden sammeln: 10 g auf 1 m² sind 100 kg je Hektar. Hinter der Maschine bei abgeschaltetem Strohverteiler liegt der Verlust der ganzen Breite im schmalen Schwad: mal Schwadbreite und durch die Schnittbreite teilen."
+ },
+ "combine-loss-where": {
+  "ask": [
+   "Kommt der Verlust vom Schneidwerk oder der Maschine?",
+   "Wie viel Verlust ist in Ordnung?",
+   "Wo bleibt mein Weizen?",
+   "Wie unterscheide ich Schnitt- und Druschverlust?"
+  ],
+  "answer": "Zähl im stehenden Bestand, in der Stoppel und hinter der Maschine. Im Stehenden ist es Verlust vor der Ernte; Stoppel minus Stehendes ist das Schneidwerk; hinten, auf volle Breite verteilt, minus Stoppel ist die Maschine. 1 bis 2% ist gut."
+ },
+ "combine-threshing": {
+  "ask": [
+   "Bruchkorn im Tank, was ändere ich?",
+   "Nicht ausgedroschene Ähren hinterm Drescher",
+   "Korbabstand oder Trommeldrehzahl zuerst?",
+   "Zermahlenes Stroh, was heißt das?"
+  ],
+  "answer": "Bruchkorn oder zerhacktes Stroh: zu hart gedroschen, also Trommel langsamer oder Korb weiter. Ähren nicht ausgedroschen: Trommel schneller oder Korb enger. Immer nur eins in kleinen Schritten ändern und prüfen; die Anleitung sagt, was zuerst."
+ },
+ "combine-fan-sieves": {
+  "ask": [
+   "Wie stelle ich Gebläse und Siebe ein?",
+   "Körner im Überkehr",
+   "Das Gebläse bläst Korn hinten raus",
+   "Oberes Sieb ist voll belegt, was nun?"
+  ],
+  "answer": "Die Vorderseite vom Obersieb soll sauber sein, hinten nur Spreu. Sieb belegt: mehr Wind. Vordere Hälfte blank: weniger. Korn am Ende: etwas öffnen. Korn hinten verloren: Wind zu stark oder schwach oder Sieb zu eng."
+ },
+ "combine-speed-losses": {
+  "ask": [
+   "Körner kommen hinten raus, was jetzt?",
+   "Kann ich mit dem Drescher schneller fahren?",
+   "Hohe Verluste am Schüttler",
+   "Überladene Maschine, wie viel langsamer?"
+  ],
+  "answer": "Zuerst langsamer: die Verluste steigen schnell, wenn der Drescher überlastet ist, und schon etwas langsamer hilft viel. Gleichmäßig beschicken und den Motor auf voller Arbeitsdrehzahl halten. Geht es weiter, Trommel, Siebe und Gebläse prüfen."
+ },
+ "combine-header-loss": {
+  "ask": [
+   "Ganze Ähren bleiben hinterm Schneidwerk liegen",
+   "Ausgefallene Körner vorne am Drescher",
+   "Wie stelle ich die Haspel ein?",
+   "Warum verliert das Schneidwerk Korn?"
+  ],
+  "answer": "Ganze Ähren liegen: tiefer schneiden und die Haspel tief und schnell genug stellen, dass sie sie auf den Tisch legt. Haspel etwas vor dem Messer und etwas schneller als deine Fahrt. Ausgefallene Körner: Haspel zu schnell, Messer stumpf oder zu schnell gefahren."
+ },
+ "lodged-crop": {
+  "ask": [
+   "Wie ernte ich Lagergetreide?",
+   "In welche Richtung schneide ich flaches Getreide?",
+   "Ährenheber am Schneidwerk",
+   "Im liegenden Bestand langsamer fahren?"
+  ],
+  "answer": "Schneidwerk tiefer, Ährenheber knapp über dem Boden, Haspel so, dass sie die Ähren hebt, und langsam fahren. Gegen die Lage schneiden, damit die Ähren zum Schneidwerk zeigen, oder notfalls nur in eine Richtung. Rechne mit höheren Verlusten."
+ },
+ "potato-bruising": {
+  "ask": [
+   "Wie vermeide ich Druckstellen beim Roden?",
+   "Der Kartoffelroder beschädigt die Knollen",
+   "Fallhöhe am Roder",
+   "Siebketten voll halten zum Schonen"
+  ],
+  "answer": "Jede Fallstufe unter etwa 15 cm halten und harte Stellen polstern. Die Siebketten voll halten und etwas Erde drauf als Polster, nicht schneller laufen lassen als nötig. Roden, wenn der Boden etwa 10°C oder wärmer ist: kalte Knollen stoßen leicht an."
+ },
+ "beet-lifting": {
+  "ask": [
+   "Wie verringere ich Rübenverluste beim Roden?",
+   "Rodetiefe und Tempo bei Zuckerrüben",
+   "Der Rübenroder verliert Rüben",
+   "Die Rübe wird zu tief geköpft"
+  ],
+  "answer": "Hinter dem Roder oft prüfen. Rüben liegen gelassen oder Spitzen abgebrochen: tiefer roden, langsamer und die Schare prüfen. Beschädigte Rüben: Turbinen und Siebketten sanfter laufen lassen. Viel Erde: stärker reinigen. Nur die Blätter abschlagen, nicht den Kopf abschneiden."
+ },
+ "guidance-overlap-saving": {
+  "ask": [
+   "Wie viel Überlappung spart die Spurführung?",
+   "Zahlt sich Lenkautomatik durch weniger Überlappen aus?",
+   "Wie groß ist die Überlappung von Hand?",
+   "Hilft die Spurführung auf kleinen Feldern?"
+  ],
+  "answer": "Von Hand liegt die Überlappung oft bei etwa 3 bis 10 Prozent der Breite, und die Spurführung nimmt einen guten Teil davon weg. Miss deine eigene und nimm diesen Prozentsatz von dem, was Diesel, Saatgut, Spritzmittel und Dünger im Jahr kosten: so viel kannst du grob sparen."
+ },
+ "controlled-traffic": {
+  "ask": [
+   "Was ist Controlled Traffic Farming?",
+   "Jedes Jahr dieselben Fahrspuren",
+   "Wie viel vom Feld wird befahren?",
+   "Müssen die Spurweiten passen?"
+  ],
+  "answer": "Alle schweren Maschinen fahren jedes Mal auf denselben Spuren, und der Boden dazwischen wird nie befahren. Spur- und Arbeitsbreiten müssen passen, und RTK-AutoSteer hilft. Dann werden nur etwa 15 bis 30% der Fläche befahren."
+ },
+ "night-work-guidance": {
+  "ask": [
+   "Lenkt AutoSteer nachts genauso gut?",
+   "Bei Nacht mit Spurführung arbeiten",
+   "Ist GNSS im Dunkeln ungenauer?",
+   "Nachts müde, hilft die Spurführung?"
+  ],
+  "answer": "Die Satellitenlenkung ist nachts genauso genau, denn sie braucht kein Licht. Trotzdem brauchst du richtige Arbeitsscheinwerfer und Rundumleuchten im Dunkeln und musst selbst auf Gräben, Masten und Leute achten. Mach Pausen: die Spurführung hält dich nicht wach."
+ },
+ "tipping-safety": {
+  "ask": [
+   "Wo darf ich den Anhänger kippen?",
+   "Kippen in der Nähe von Leitungen",
+   "Am Hang kippen",
+   "Muss der Traktor vor dem Kippen gerade stehen?"
+  ],
+  "answer": "Kipp nur auf ebenem Boden, weit weg von Freileitungen. Traktor und Anhänger gerade ausrichten, Bordwand lösen und sichern, bevor du kippst, und alle aus dem Kippbereich halten."
+ },
+ "headland-order": {
+  "ask": [
+   "Vorgewende zuerst oder zuletzt?",
+   "Drille ich das Vorgewende vor der Mitte?",
+   "Pflüge ich die Vorgewende am Schluss?",
+   "Wie fange ich beim Pflügen an, mit dem Vorgewende?"
+  ],
+  "answer": "Beim Pflügen: zuerst das Vorgewende mit einer flachen Furche anzeichnen, an dieser Linie ein- und ausheben, und das Vorgewende am Schluss pflügen. Beim Drillen: Mitte zuerst und Vorgewende zuletzt ist am sichersten, vor allem bei nassem oder schwerem Boden. Auf leichtem, trockenem kann Vorgewende zuerst gehen."
+ },
+ "coulter-pressure": {
+  "ask": [
+   "Stimmt mein Schardruck bei der Drille?",
+   "Die Saat liegt obenauf, was nun?",
+   "Die Schare gehen zu tief, was ändere ich?",
+   "Die Saattiefe ist über die Drille ungleich"
+  ],
+  "answer": "Fahr ein Stück mit Arbeitstempo, dann in mehreren Reihen graben, auch hinter den Schlepperrädern. Saat flach oder ungleich: mehr Druck. Zu tief, verdichtet oder verstopft: Druck raus. Nicht mehr als nötig, bei nassem Boden weniger. Bei Bodenwechsel neu prüfen."
+ },
+ "potato-planting": {
+  "ask": [
+   "Wie tief lege ich Kartoffeln?",
+   "Wie groß soll der Kartoffeldamm sein?",
+   "Wie viel Erde über der Pflanzknolle?",
+   "Meine Kartoffeln werden im Damm grün, warum?"
+  ],
+  "answer": "Leg in Boden von wenigstens etwa 7 bis 8°C, nicht nass. Etwa 10 bis 15 cm Erde über der Knolle, bei Hauptsorten bis 17 cm. Einen breiten Damm bauen, der die neuen Knollen bedeckt, sonst werden sie grün, und nachhäufeln, wenn er niedrig ist."
+ },
+ "chat-hello": {
+  "ask": [
+   "Hallo",
+   "Servus, Agronika",
+   "Guten Morgen",
+   "Hey, ist da jemand?"
+  ],
+  "answer": "Hallo! Was machen wir heute?",
+  "also": [
+   "Hallo! Schön, dass du da bist. Wobei kann ich helfen?",
+   "Hi! Ich bin da. Frag nur."
+  ]
+ },
+ "chat-how": {
+  "ask": [
+   "Wie geht's dir?",
+   "Wie läuft's?",
+   "Alles gut bei dir?",
+   "Und wie war dein Tag?"
+  ],
+  "answer": "Gut, danke. Ich werd nie müde und mir gefällt's in der Kabine. Und dir?"
+ },
+ "chat-thanks": {
+  "ask": [
+   "Danke",
+   "Danke, das hat geholfen",
+   "Super, jetzt geht's",
+   "Gut gemacht, du hattest recht"
+  ],
+  "answer": "Gern. Dafür bin ich da.",
+  "also": [
+   "Keine Ursache. Gutes Schaffen!",
+   "Freut mich zu hören."
+  ]
+ },
+ "chat-bye": {
+  "ask": [
+   "Auf Wiedersehen",
+   "Bis morgen",
+   "Ich fahr jetzt heim",
+   "Schluss für heute"
+  ],
+  "answer": "Tschüss! Schalte vor dem Gehen das Terminal im Programm aus, damit alles gespeichert wird."
+ },
+ "chat-who": {
+  "ask": [
+   "Wer bist du?",
+   "Was bist du eigentlich?",
+   "Stell dich mal vor",
+   "Mit wem rede ich?"
+  ],
+  "answer": "Ich bin Agronika, der Helfer von diesem Programm. Ich kenne die Lenkung, den Schlepper und die Feldarbeit. Ich antworte dir und drücke die Tasten im Programm, wenn du mich bittest."
+ },
+ "chat-human": {
+  "ask": [
+   "Bist du ein Mensch?",
+   "Bist du eine echte Person?",
+   "Sitzt da jemand am anderen Ende?",
+   "Bist du ein Roboter?"
+  ],
+  "answer": "Nein, ich bin ein Programm, am anderen Ende sitzt niemand. Ich finde heraus, was du meinst, und suche die Antwort in dem, was man mir beigebracht hat. Wenn ich etwas nicht weiß, sage ich es."
+ },
+ "chat-made": {
+  "ask": [
+   "Wer hat dich gemacht?",
+   "Wer hat das Programm geschrieben?",
+   "Welche Firma steckt dahinter?",
+   "Wer bezahlt das alles?"
+  ],
+  "answer": "Landwirte und Programmierer, die ihre Arbeit mit allen teilen. Keine Firma steckt dahinter, und jeder darf reinschauen und es besser machen."
+ },
+ "chat-cost": {
+  "ask": [
+   "Was kostest du?",
+   "Muss ich dafür zahlen?",
+   "Gibt's ein Abo?",
+   "Wann läuft die Testzeit ab?"
+  ],
+  "answer": "Nichts. Das Programm und ich sind gratis, ohne Abo und ohne Anmeldung. Nur die RTK-Korrektur kann etwas kosten, je nachdem, wer sie dir liefert."
+ },
+ "chat-private": {
+  "ask": [
+   "Schickst du meine Daten irgendwohin?",
+   "Wer hört, was ich sage?",
+   "Hörst du die ganze Zeit zu?",
+   "Kann mich jemand über dich ausspionieren?"
+  ],
+  "answer": "Deine Felder und dein Standort verlassen durch mich nie diese Maschine. Ich höre erst nach meinem Namen oder einer Berührung zu und speichere keine Aufnahme. Braucht deine Sprache zum Hören Internet, frage ich dich vorher."
+ },
+ "chat-learn": {
+  "ask": [
+   "Lernst du von mir?",
+   "Erinnerst du dich an gestern?",
+   "Weißt du, wer ich bin?",
+   "Wie hast du das alles gelernt?"
+  ],
+  "answer": "Ich merke mir unsere Gespräche nicht. Ich behalte nur, was du mir über deinen Schlepper gesagt hast, hier auf dieser Maschine. Neues lerne ich mit jeder neuen Version."
+ },
+ "chat-joke": {
+  "ask": [
+   "Erzähl mir einen Witz",
+   "Bring mich zum Lachen",
+   "Heiter mich auf",
+   "Noch einen Witz"
+  ],
+  "answer": "Warum bekommt die Vogelscheuche jedes Jahr einen Preis? Weil sie auf ihrem Feld einfach herausragt.",
+  "also": [
+   "„Wie war die Ernte?“ „Mittel.“ „Was heißt das?“ „Schlechter als letztes Jahr, aber besser als nächstes.“",
+   "Ein Städter fragt: „Warum hat die Kuh keine Hörner?“ „Manche verlieren sie, manche kommen ohne zur Welt, und die da ist ein Pferd.“",
+   "„Ist dein neuer Schlepper schnell?“ „Sehr. Ich bin am Feldende, bevor mir einfällt, was ich dort wollte.“"
+  ]
+ },
+ "chat-sing": {
+  "ask": [
+   "Sing mir ein Lied",
+   "Spiel Musik",
+   "Mach das Radio an",
+   "Pfeif mir was"
+  ],
+  "answer": "Lieber nicht, sonst fliegen die Krähen vom Feld. Für Musik nimm das Radio: ich habe nur Worte."
+ },
+ "chat-bored": {
+  "ask": [
+   "Mir ist langweilig",
+   "Das ist so eintönig",
+   "Red mit mir",
+   "Hier in der Kabine ist es einsam"
+  ],
+  "answer": "Dann schau dich ein bisschen um: wie sieht der Boden hinterm Gerät aus, wie gleichmäßig ist der Bestand, was zeigen die Anzeigen? Oder lass dir einen Witz erzählen. Und wirst du schläfrig, halt zehn Minuten an."
+ },
+ "chat-angry": {
+  "ask": [
+   "Du bist nutzlos",
+   "Du verstehst überhaupt nichts",
+   "So ein Mist",
+   "Ich hab die Nase voll von dir"
+  ],
+  "answer": "Tut mir leid. Sag mir in ein paar Worten, was nicht geht, zum Beispiel „er lenkt nicht“ oder „kein GPS“, und wir schauen es Schritt für Schritt an."
+ },
+ "chat-sad": {
+  "ask": [
+   "Ich hatte einen schlechten Tag",
+   "Ich mach mir Sorgen um den Hof",
+   "Mir wird alles zu viel",
+   "Ich kann vor Sorgen nicht schlafen"
+  ],
+  "answer": "Das tut mir leid, das ist schwer. Trag es nicht allein: ruf heute jemanden an, dem du vertraust, einen Freund, die Familie oder deinen Arzt. Vielen Landwirten geht es so, und es hilft, es auszusprechen."
+ },
+ "chat-dark": {
+  "ask": [
+   "Ich will nicht mehr leben",
+   "Ich denk daran, Schluss zu machen",
+   "Ohne mich wären alle besser dran",
+   "Ich will mir was antun"
+  ],
+  "answer": "Bitte ruf jetzt den Notruf an oder jemanden, der bei dir sein kann, und sag ihm genau, was du mir gesagt hast. Halt den Schlepper an und bleib, wo Menschen sind. Dieser Schmerz kann vergehen, und es gibt Hilfe. Du bist wichtig."
+ },
+ "chat-weather": {
+  "ask": [
+   "Wie wird das Wetter?",
+   "Regnet es heute?",
+   "Kann ich vor dem Regen noch mähen?",
+   "Wie stark wird heute Nachmittag der Wind?"
+  ],
+  "answer": "Das kann ich nicht sehen: ich habe keine Vorhersage. Schau in deinen Wetterdienst. Aber ich sage dir, welcher Wind, Boden oder welche Temperatur für eine Arbeit passt."
+ },
+ "chat-price": {
+  "ask": [
+   "Was kostet heute der Weizen?",
+   "Dieselpreis",
+   "Lohnt sich das Verkaufen jetzt?",
+   "Was kostet ein neuer Traktor?"
+  ],
+  "answer": "Preise kenne ich nicht: sie ändern sich täglich, und ich habe keine Verbindung zum Markt. Frag deinen Händler, am besten zwei."
+ },
+ "chat-better": {
+  "ask": [
+   "Bist du besser als ChatGPT?",
+   "Siri weiß mehr als du",
+   "Warum soll ich dich fragen und nicht mein Handy?",
+   "Wie schlau bist du wirklich?"
+  ],
+  "answer": "Die wissen mehr über die Welt. Ich kenne deine Lenkung und Feldarbeit, ich sehe, wie das Programm gerade steht, ich brauche kein Internet, und deine Daten bleiben hier."
+ },
+ "chat-languages": {
+  "ask": [
+   "Welche Sprachen sprichst du?",
+   "Kannst du Polnisch?",
+   "Verstehst du Dialekt?",
+   "Mein Fahrer spricht eine andere Sprache"
+  ],
+  "answer": "33 Sprachen, immer die, auf die das Programm eingestellt ist. Hören und Sprechen ohne Internet geht in einigen davon; in den anderen kannst du tippen oder drücken."
+ },
+ "chat-love": {
+  "ask": [
+   "Ich liebe dich",
+   "Willst du mich heiraten?",
+   "Du hast eine schöne Stimme",
+   "Gehst du mit mir aus?"
+  ],
+  "answer": "Das ist lieb von dir! Aber mein Herz gehört der geraden Linie. Als Helfer hast du mich immer."
+ },
+ "chat-coffee": {
+  "ask": [
+   "Mach mir einen Kaffee",
+   "Ich hab Hunger",
+   "Bring mir ein Bier",
+   "Kannst du kochen?"
+  ],
+  "answer": "Gern, wenn ich Hände hätte. Halt am Vorgewende an, iss und trink etwas und vertritt dir die Beine: die Linie wartet auf dich."
+ },
+ "chat-done": {
+  "ask": [
+   "Das Feld ist fertig",
+   "Wir sind für heute durch",
+   "Die Ernte ist vorbei",
+   "Das war die letzte Bahn"
+  ],
+  "answer": "Gut gemacht! Das war ein ordentliches Stück Arbeit. Schließ das Feld, damit alles gespeichert wird."
+ },
+ "chat-time": {
+  "ask": [
+   "Wie spät ist es?",
+   "Wie viel Uhr haben wir?",
+   "Welcher Tag ist heute?",
+   "Ist schon Mittag?"
+  ],
+  "answer": "Es ist {clock}."
+ },
+ "chat-alone": {
+  "ask": [
+   "Kann ich schlafen, während er lenkt?",
+   "Kann der Traktor allein arbeiten?",
+   "Darf ich während der Fahrt aussteigen?",
+   "Hält er an, wenn jemand im Weg steht?"
+  ],
+  "answer": "Nein. Die Lenkung hält die Linie, aber sie sieht keine Person, keinen Graben, keinen Mast und keine andere Maschine. Bleib sitzen, schau nach vorn und halt eine Hand nah am Lenkrad."
+ },
+ "sum-area": {
+  "ask": [
+   "Wie viele Hektar hat mein Feld?",
+   "Fläche aus Länge und Breite",
+   "Ich hab den Acker abgeschritten, wie viel Hektar sind das?",
+   "Länge mal Breite in Hektar"
+  ],
+  "answer": "Länge mal Breite in Metern, geteilt durch 10.000, gibt Hektar."
+ },
+ "sum-triangle": {
+  "ask": [
+   "Fläche eines dreieckigen Felds",
+   "Mein Schlag ist ein Dreieck, wie groß?",
+   "Zwickel ausrechnen",
+   "Dreieck 200 m lang und 80 m hoch"
+  ],
+  "answer": "Die längste Seite mal die Höhe senkrecht darauf, und davon die Hälfte."
+ },
+ "sum-gain": {
+  "ask": [
+   "Wie viele Hektar schaffe ich pro Stunde?",
+   "Flächenleistung aus Tempo und Breite",
+   "Was bringt mir ein breiteres Gerät pro Stunde?",
+   "Leistung bei 12 km/h und 3 Meter"
+  ],
+  "answer": "Tempo in km/h mal Breite in Metern, geteilt durch 10. Wenden und Befüllen kommen dazu, in Wirklichkeit ist es also weniger."
+ },
+ "sum-time": {
+  "ask": [
+   "Wie lange brauche ich für dieses Feld?",
+   "Wie viele Stunden für 20 Hektar bei 8 km/h und 6 Meter?",
+   "Schaff ich das Feld heute noch?",
+   "Zeit für den Rest ausrechnen"
+  ],
+  "answer": "Die Hektar mal 10, geteilt durch Tempo und Breite. Wenden und Befüllen kommen dazu."
+ },
+ "sum-passes": {
+  "ask": [
+   "Wie viele Bahnen braucht das Feld?",
+   "Wie oft muss ich hin und her?",
+   "Feld 200 m breit, Gerät 6 m, wie viele Fahrten?",
+   "Geht die Bahnzahl genau auf?"
+  ],
+  "answer": "Die Feldbreite geteilt durch die Arbeitsbreite, aufgerundet."
+ },
+ "sum-speed": {
+  "ask": [
+   "Wie schnell fahre ich wirklich?",
+   "100 Meter in 36 Sekunden, wie viele km/h?",
+   "Tacho mit der Stoppuhr prüfen",
+   "Mein Tempo ohne GPS"
+  ],
+  "answer": "Meter geteilt durch Sekunden, mal 3,6. Miss auf dem Feld, mit dem Gerät in Arbeit."
+ },
+ "sum-seed": {
+  "ask": [
+   "Wie viele Kilo Saatgut pro Hektar?",
+   "Saatmenge aus Tausendkorngewicht",
+   "Was stell ich an der Drille in kg/ha ein?",
+   "Kilo Weizen bei 300 Körnern"
+  ],
+  "answer": "Körner je Quadratmeter mal Tausendkorngewicht in Gramm, geteilt durch die Prozent, die auflaufen."
+ },
+ "sum-plants": {
+  "ask": [
+   "Wie weit liegen die Maiskörner auseinander?",
+   "Abstand in der Reihe für 70.000 Pflanzen",
+   "Wie viele Zentimeter von Korn zu Korn?",
+   "Kornabstand für die Einzelkornsämaschine"
+  ],
+  "answer": "100.000.000 geteilt durch die Körner je Hektar und durch den Reihenabstand in Zentimetern."
+ },
+ "sum-spray": {
+  "ask": [
+   "Wie viele Liter pro Hektar bringt meine Spritze?",
+   "Ich hab 1,2 Liter in einer Minute aufgefangen, was ist das je Hektar?",
+   "Spritze mit dem Messbecher auslitern",
+   "Passt meine Menge zum Computer?"
+  ],
+  "answer": "Liter pro Minute aus einer Düse mal 60.000, geteilt durch das Tempo in km/h und den Düsenabstand in Zentimetern. Mehrere Düsen mit klarem Wasser auffangen und das Mittel nehmen."
+ },
+ "sum-nozzle": {
+  "ask": [
+   "Welche Düsengröße brauche ich?",
+   "Wie viel muss eine Düse pro Minute geben?",
+   "Was muss nach einer Minute im Becher sein?",
+   "Düse passend zu meinem Tempo"
+  ],
+  "answer": "Liter je Hektar mal Tempo mal Düsenabstand in Zentimetern, geteilt durch 60.000. Dann in der Düsentabelle schauen, welche das bei gutem Druck gibt."
+ },
+ "sum-tank": {
+  "ask": [
+   "Wie weit reicht ein Tank?",
+   "Wie oft muss ich für mein Feld befüllen?",
+   "Reicht die Spritze für den Rest?",
+   "Hektar je Tankfüllung"
+  ],
+  "answer": "Der Tank geteilt durch die Liter je Hektar gibt die Hektar pro Füllung."
+ },
+ "sum-spread": {
+  "ask": [
+   "Wie viel streut mein Streuer pro Hektar?",
+   "Abdrehprobe an der Drille",
+   "3 Kilo auf 50 Meter bei 6 Meter Breite aufgefangen",
+   "Was bringt der Düngerstreuer wirklich raus?"
+  ],
+  "answer": "Die aufgefangenen Kilo mal 10.000, geteilt durch Breite und Strecke in Metern."
+ },
+ "sum-feed": {
+  "ask": [
+   "Wie viel Dünger für den Stickstoff, den ich brauch?",
+   "80 Kilo N, 27 Prozent, wie viel Ware ist das?",
+   "Reinnährstoff in Düngermenge umrechnen",
+   "Wie viel KAS für 60 Kilo Stickstoff?"
+  ],
+  "answer": "Die Kilo Nährstoff mal 100, geteilt durch die Prozent auf dem Sack."
+ },
+ "sum-all": {
+  "ask": [
+   "Wie viel brauche ich für das ganze Feld?",
+   "180 Kilo pro Hektar auf 12 Hektar",
+   "Wie viel Saatgut muss ich laden?",
+   "Wie viele Tonnen Dünger insgesamt?"
+  ],
+  "answer": "Die Kilo pro Hektar mal die Hektar."
+ },
+ "sum-crop": {
+  "ask": [
+   "Was war mein Ertrag pro Hektar?",
+   "84 Tonnen von 12 Hektar",
+   "Waagschein und Fläche, was ist der Ertrag?",
+   "Durchschnittsertrag ausrechnen"
+  ],
+  "answer": "Die gewogenen Tonnen geteilt durch die Hektar. Vergleich nur bei gleicher Feuchte."
+ },
+ "sum-dry": {
+  "ask": [
+   "Was wiegt mein Korn, wenn es trocken ist?",
+   "Gewichtsverlust beim Trocknen",
+   "Mais von 25 auf 14 Prozent, was bleibt?",
+   "Wie viel Wasser fahr ich zum Trockner?"
+  ],
+  "answer": "Das Gewicht mal 100 minus die Feuchte vorher, geteilt durch 100 minus die Feuchte nachher. Etwas Staub und Bruch geht außerdem verloren."
+ },
+ "sum-slip": {
+  "ask": [
+   "Wie rechne ich den Radschlupf aus?",
+   "Schlupf aus zehn Radumdrehungen",
+   "50 Meter leer, 44 Meter mit Pflug",
+   "Schlupf mit Kreide am Reifen messen"
+  ],
+  "answer": "Ein Hinterrad markieren und zehn Umdrehungen mit ausgehobenem Gerät messen, dann zehn mit Gerät in Arbeit. Was fehlt, ist der Schlupf."
+ },
+ "sum-slope": {
+  "ask": [
+   "Wie steil ist mein Hang?",
+   "Neigung in Prozent und Grad",
+   "15 Meter Höhe auf 100 Meter",
+   "Wie viel Grad sind 20 Prozent?"
+  ],
+  "answer": "Der Höhenunterschied geteilt durch die Strecke am Boden, mal 100, ist die Neigung in Prozent. 100 Prozent sind 45 Grad."
+ },
+ "sum-fuel": {
+  "ask": [
+   "Wie viel Diesel verbrauche ich pro Hektar?",
+   "120 Liter für 15 Hektar",
+   "Ist mein Verbrauch zu hoch?",
+   "Nach dem Feld getankt, was hat's gebraucht?"
+  ],
+  "answer": "Tank vorher und nachher randvoll machen und die Liter durch die Hektar teilen."
+ },
+ "sum-round": {
+  "ask": [
+   "Wie viel passt in einen runden Behälter?",
+   "Volumen eines Zylinders",
+   "Tank 2 Meter Durchmesser und 3 Meter lang",
+   "Wie viele Liter sind in meinem Fass?"
+  ],
+  "answer": "Der Durchmesser mal sich selbst, mal 0,785, mal Länge oder Höhe. Alles in Metern gibt Kubikmeter."
+ },
+ "sum-rain": {
+  "ask": [
+   "Wie viel Wasser sind 20 Millimeter Regen?",
+   "25 mm auf 8 Hektar beregnen",
+   "Was heißt ein Millimeter Regen?",
+   "Wassermenge zum Beregnen ausrechnen"
+  ],
+  "answer": "Ein Millimeter ist ein Liter auf jedem Quadratmeter, also 10 Kubikmeter auf einem Hektar."
+ },
+ "sum-units": {
+  "ask": [
+   "Wie viele Hektar sind ein Acre?",
+   "12 Acres in Hektar umrechnen",
+   "Was sind 40 psi in bar?",
+   "Einheiten umrechnen"
+  ],
+  "answer": "Sag mir Zahl und Einheit, zum Beispiel „12 Acres“ oder „40 psi“, und ich rechne es um."
  }
 }

@@ -632,7 +632,6 @@
   "ask": [
    "Quantos satélites há?",
    "Onde vejo os dados do GPS?",
-   "Idade da correção",
    "Mostra o HDOP",
    "Número de satélites à vista",
    "A correção está fresca?",
@@ -1711,15 +1710,13 @@
   "ask": [
    "O que sabes fazer?",
    "O que te posso perguntar?",
-   "Quem és tu?",
-   "Olá",
+   "Que sabes tu?",
    "Ajuda-me",
-   "És um robô ou uma pessoa?",
    "Para que serves?",
    "Dá-me um exemplo de pergunta",
-   "Conduzes por mim ou só falas?"
+   "Também fazes coisas ou só falas?"
   ],
-  "answer": "Conheço este terminal: direção, GPS, linhas, campos, redes e definições. Explico e mostro onde tocar. Nunca guio, ligo nem mudo nada."
+  "answer": "Conheço este programa, o seu trator e o trabalho no campo. Pergunte ou mande: “liga a direção”, “calcula a área”, “onde vai o sensor de ângulo?”. Também sei primeiros socorros."
  },
  "tractor-check": {
   "ask": [
@@ -1758,5 +1755,3420 @@
    "Diga-me o que melhorar"
   ],
   "answer": "Os valores estão em {app:Auto Steer Configuration}, à esquerda do mapa. Mude um de cada vez, aos poucos, e ande devagar no início."
+ },
+ "fit-plan": {
+  "ask": [
+   "Ajuda-me a montar isto no trator",
+   "Onde fica cada peça?",
+   "Tenho uma caixa cheia de peças, e agora?",
+   "Guia de instalação"
+  ],
+  "answer": "Diga-me o que tem, e eu digo onde vai cada peça, e porquê."
+ },
+ "fit-sensor": {
+  "ask": [
+   "Onde vai o sensor de ângulo das rodas?",
+   "De que lado do eixo ponho o WAS?",
+   "Como se prende o sensor de direção no eixo?",
+   "Para que serve o sensor das rodas?"
+  ],
+  "answer": "Diz ao programa para onde apontam as rodas, muitas vezes por segundo. Por isso vai onde a direção vira, e tem de a seguir sem folga nenhuma."
+ },
+ "fit-sensor-kind": {
+  "ask": [
+   "Que sensor de ângulo devo comprar?",
+   "Como ligo os fios do sensor das rodas?",
+   "O sensor precisa de 5 volts?",
+   "Posso usar um potenciómetro para o ângulo?"
+  ],
+  "answer": "Um que funcione com 5 volts e devolva de 0 a 5 volts. Estes são os mais usados; os números são os pinos do sensor e da ficha grande da caixa."
+ },
+ "fit-box": {
+  "ask": [
+   "Onde fica a caixa de controlo?",
+   "Posso pôr a caixa de pernas para o ar?",
+   "A caixa pode andar solta debaixo do banco?",
+   "Em que sítio da cabina monto a eletrónica?"
+  ],
+  "answer": "Na cabina, em baixo, por exemplo ao lado do banco. Bem aparafusada, nivelada e alinhada com o trator."
+ },
+ "fit-inside": {
+  "ask": [
+   "O que há dentro da caixa?",
+   "Para que serve a Teensy?",
+   "Que chips tem a placa All-in-One?",
+   "Abri a caixa, o que estou a ver?"
+  ],
+  "answer": "A placa All-in-One, com estas peças:"
+ },
+ "fit-plug": {
+  "ask": [
+   "O que há em cada pino da ficha grande?",
+   "Esquema de ligações da caixa",
+   "Qual é o pino 7?",
+   "Conector de 23 pinos, o que vai onde?"
+  ],
+  "answer": "Toque num pino e eu digo para que serve."
+ },
+ "fit-antenna": {
+  "ask": [
+   "Onde vai a antena no tejadilho?",
+   "Posso pôr a antena no capô?",
+   "A antena precisa de chapa por baixo?",
+   "Montar o cogumelo do GPS"
+  ],
+  "answer": "No tejadilho, por fora, a ver o céu todo sem obstáculos, na linha do meio do trator."
+ },
+ "fit-two-antennas": {
+  "ask": [
+   "Preciso de uma ou duas antenas?",
+   "Para que serve a segunda antena?",
+   "Porque há quem tenha dois cogumelos no tejadilho?",
+   "Duas antenas vale a pena?"
+  ],
+  "answer": "Uma chega, junto com o sensor de inclinação da caixa."
+ },
+ "fit-drive": {
+  "ask": [
+   "O que há de rodar o volante?",
+   "Motor elétrico ou válvula hidráulica?",
+   "O motor Keya é bom?",
+   "O que se adapta a um trator antigo para guiar?"
+  ],
+  "answer": "Veja primeiro o que o trator já tem."
+ },
+ "fit-hydraulic": {
+  "ask": [
+   "Como ligo a válvula hidráulica da direção?",
+   "Quatro ou cinco tubos na unidade de direção",
+   "Que bloco de válvulas preciso?",
+   "Que mangueira vai onde no orbitrol?"
+  ],
+  "answer": "Conte as mangueiras na unidade de direção por baixo do volante."
+ },
+ "fit-power": {
+  "ask": [
+   "De onde vem a corrente para a caixa?",
+   "Que fusível pede a caixa?",
+   "O meu trator é de 24 volts",
+   "Posso ligar no isqueiro?"
+  ],
+  "answer": "Direto da bateria, com um fusível e um interruptor a que chegue do banco."
+ },
+ "fit-override": {
+  "ask": [
+   "Como é que ele nota que agarrei o volante?",
+   "Como o faço largar o volante?",
+   "Sensor de pressão ou de corrente?",
+   "Paragem de emergência da direção"
+  ],
+  "answer": "Assim que agarra o volante, ele tem de largar. Não ande com ele antes de isso funcionar."
+ },
+ "fit-switches": {
+  "ask": [
+   "Como ligo o interruptor da direção?",
+   "Onde ligo o sensor de trabalho da alfaia?",
+   "Botão ou interruptor para o piloto?",
+   "Quero um botão na manete para ligar a direção"
+  ],
+  "answer": "Ambos só ligam o seu pino à massa, por isso não precisam de tensão."
+ },
+ "fit-first-test": {
+  "ask": [
+   "Está tudo montado, o que testo primeiro?",
+   "Primeiro arranque depois da instalação",
+   "Como confirmo que liguei bem?",
+   "Lista de verificações antes de sair"
+  ],
+  "answer": "Um a um, com calma, e a direção por último:"
+ },
+ "how-steering": {
+  "ask": [
+   "Como é que ele guia sozinho?",
+   "Explica-me como funciona o piloto automático",
+   "O que acontece entre o satélite e a roda?",
+   "Como falam a caixa e o tablet?"
+  ],
+  "answer": "O recetor diz onde está o trator, o sensor de inclinação como pende e o sensor de ângulo para onde apontam as rodas. O programa compara isso com a linha e diz à caixa quanto virar. O motor ou a válvula faz, muitas vezes por segundo."
+ },
+ "how-rtk": {
+  "ask": [
+   "Como pode o GPS acertar ao centímetro?",
+   "Como funciona o RTK?",
+   "Porque preciso de dados de correção?",
+   "Para que serve a estação base?"
+  ],
+  "answer": "Sozinho, o recetor falha um metro ou dois. Uma estação perto está num ponto conhecido com exatidão, vê quanto os satélites falham agora e diz ao seu recetor. O que sobra são 2 a 3 centímetros."
+ },
+ "how-tilt": {
+  "ask": [
+   "Para que serve o sensor de inclinação?",
+   "O que faz o giroscópio?",
+   "Porque é que a linha foge na encosta?",
+   "O que é o roll?"
+  ],
+  "answer": "A antena vai a uns 3 m de altura. Se o trator pender só 1 grau, a antena já fica 5 centímetros ao lado do meio das rodas. O sensor diz quanto pende e o programa desconta."
+ },
+ "box-data": {
+  "ask": [
+   "O que diz a caixa agora?",
+   "Lê os valores do módulo",
+   "A caixa está viva?",
+   "Quantos graus marcam as rodas?"
+  ],
+  "answer": "Isto é o que a caixa diz ao programa:"
+ },
+ "counts-per-degree": {
+  "ask": [
+   "O que é o Counts Per Degree?",
+   "As rodas viram mais ou menos do que o ecrã diz",
+   "Que número ponho no CPD?",
+   "Montei o sensor de ângulo das rodas e pede os counts per degree, o que escrevo?"
+  ],
+  "answer": "Converte a leitura do sensor em graus. Alto demais, as rodas viram mais do que o pedido; baixo demais, viram menos. Não adivinhe: o {app:Steer Wizard} mede-o enquanto faz um círculo regular a cerca de 5 quilómetros por hora com RTK."
+ },
+ "ackermann": {
+  "ask": [
+   "Para que serve o Ackermann?",
+   "Vira para a esquerda diferente da direita",
+   "Aquilo do Ackermann, o que é?",
+   "Para um lado o ângulo medido não bate com o círculo que faço mesmo, que regulação é?"
+  ],
+  "answer": "As rodas da frente de dentro e de fora não viram o mesmo ângulo; esta regulação compensa. Com 100 não muda nada. O {app:Steer Wizard} mede-o: faz um círculo regular para a esquerda com cerca de 20° de volante, e ele calcula o valor."
+ },
+ "max-steer-angle": {
+  "ask": [
+   "O que é o Max Steer Angle?",
+   "Vira muito aberto, o volante ainda dava mais",
+   "As rodas batem no batente quando guia sozinho",
+   "Qual o ângulo máximo que devo deixar o piloto automático usar no meu trator?"
+  ],
+  "answer": "É o maior ângulo que o piloto automático pede às rodas. Ponha-o um pouco antes do batente mecânico: menor, as voltas ficam largas; maior, força o batente. O {app:Steer Wizard} pode encontrá-lo; aí as rodas viram sozinhas, por isso ninguém por perto."
+ },
+ "invert-was": {
+  "ask": [
+   "O sensor mostra o lado errado",
+   "Foge da linha até ao batente",
+   "O ângulo fica negativo quando viro à direita",
+   "Como inverto o sensor das rodas, o invert WAS?"
+  ],
+  "answer": "Virar à direita tem de dar ângulo positivo. Se der negativo, ative {app:Invert WAS} em {app:Auto Steer Configuration}, {app:▶ Full}, separador {app:Hardware Config}. Parado, confirme antes de usar o piloto automático."
+ },
+ "invert-motor": {
+  "ask": [
+   "O motor roda ao contrário",
+   "Carrego para a direita e as rodas vão para a esquerda",
+   "A direção anda às avessas, socorro",
+   "O sensor lê bem mas quando quer ir à direita o volante roda para a esquerda"
+  ],
+  "answer": "Primeiro garanta que o sensor dá positivo para a direita. Se o motor ainda rodar ao contrário, mude {app:Invert motor} em {app:Auto Steer Configuration}, {app:▶ Full}, separador {app:Hardware Config}. Teste parado com {app:Free Drive}, ninguém junto às rodas."
+ },
+ "min-pwm": {
+  "ask": [
+   "O que é o Minimum To Move?",
+   "As pequenas correções nunca acontecem",
+   "O motor só zumbe e não faz nada",
+   "O volante só mexe quando já vai muito fora da linha, os erros pequenos ignora"
+  ],
+  "answer": "{app:Minimum To Move (low PWM)} é a força mínima que vence o atrito do motor ou da válvula. Suba pouco a pouco até as rodas responderem a ordens pequenas. Baixo demais: ignoram-nas. Alto demais: direção aos solavancos e nervosa."
+ },
+ "max-pwm": {
+  "ask": [
+   "O que é o Max Limit do motor?",
+   "O volante roda com demasiada violência",
+   "Pôr o motor a virar mais devagar",
+   "O motor roda o volante tão depressa e com força que assusta, como limito?"
+  ],
+  "answer": "{app:Max Limit (high PWM)}, no separador {app:Gain / PWM}, é a potência máxima que o motor recebe, por isso limita a velocidade do volante. Baixe se o volante se mexe com violência; suba se não o consegue rodar em terreno pesado."
+ },
+ "fast-gain": {
+  "ask": [
+   "Um segundo ganho para velocidades altas",
+   "Bem no campo mas nervoso em trabalho rápido",
+   "Só ziguezagueia quando ando depressa",
+   "Pulverizo depressa e semeio devagar, a direção pode ter outro ganho proporcional em alta?"
+  ],
+  "answer": "Sim: {app:Gain above 12 km/h (0: off)} no separador {app:Gain / PWM}. Até 8 quilómetros por hora guia o ganho normal, a partir de 12 este, no meio uma mistura. Com 0, um só ganho serve todas as velocidades."
+ },
+ "deadzone": {
+  "ask": [
+   "O que é a deadzone, a zona morta?",
+   "O motor não para de procurar e a fazer tiques",
+   "O volante está sempre a tremelicar",
+   "Numa reta o motor nunca descansa e anda a dar toquezinhos para um lado e outro"
+  ],
+  "answer": "Quando as rodas estão a menos de {app:Deadzone Heading (°)} do ângulo pretendido durante o atraso definido, deixa de mandar novos ângulos e o motor descansa. Um pouco acalma o volante; demais torna-a preguiçosa e foge da linha."
+ },
+ "steer-response": {
+  "ask": [
+   "O que faz o Steer Response?",
+   "Entra na linha de forma muito brusca",
+   "Tornar a direção mais calma",
+   "No Pure Pursuit há uma barra entre rápido e lento e não sei o que muda"
+  ],
+  "answer": "{app:Steer Response} é a distância à frente na linha para onde aponta. Para o rápido aponta perto: reage depressa, mas pode ziguezaguear. Para o lento aponta longe: calmo, mas volta tarde à linha. Mude aos poucos."
+ },
+ "speed-factor": {
+  "ask": [
+   "O que é o Speed Factor?",
+   "Ziguezagueia depressa, devagar vai bem",
+   "Só anda aos ésses com mais velocidade",
+   "Devagarinho segura bem a linha, mas quanto mais depressa mais balança de um lado para o outro"
+  ],
+  "answer": "{app:Look-ahead Speed Factor}, no separador {app:Deadzone / Timing}, diz quanto mais longe o Pure Pursuit aponta à medida que acelera. Se só ziguezagueia depressa, suba um pouco; se demora a seguir depressa, baixe."
+ },
+ "acquire-factor": {
+  "ask": [
+   "O que é o Acquire Factor?",
+   "Com que força ele se atira à linha",
+   "Voltar à linha com mais suavidade",
+   "Quando ligo a um ou dois metros da linha, que número decide quanto vira para lá?"
+  ],
+  "answer": "Quando está bem fora da linha, usa a distância de mira normal multiplicada por {app:Acquire Factor}. Abaixo de 1 aponta mais perto e volta mais brusco; acima de 1 volta mais suave. Experimente em terreno livre."
+ },
+ "integral": {
+  "ask": [
+   "Para que serve o Integral?",
+   "Fica uns centímetros ao lado da linha",
+   "Sempre um bocadinho para um lado",
+   "Anda muito certo mas sempre um pouco para o mesmo lado e nunca fecha a última folga"
+  ],
+  "answer": "{app:Integral} vai juntando direção aos poucos até a distância à linha desaparecer. Primeiro zere o sensor das rodas e a inclinação, costumam ser a causa. Depois suba só um pouco: demais fá-lo balançar sobre a linha."
+ },
+ "stanley-sliders": {
+  "ask": [
+   "As duas barras do Stanley",
+   "O Stanley passa para lá da linha",
+   "Afinar o Stanley, está muito bravo",
+   "Escolhi o Stanley e há Aggressiveness e Overshoot Reduction, qual rodo e quando?"
+  ],
+  "answer": "{app:Aggressiveness} puxa para a linha: mais é mais rápido, mas pode passar para o outro lado. {app:Overshoot Reduction} contraria isso olhando ao rumo. Equilibre os dois até chegar depressa à linha sem balançar. Uma mudança pequena de cada vez."
+ },
+ "side-hill": {
+  "ask": [
+   "Compensação de encosta",
+   "Na encosta anda abaixo da linha",
+   "O trator escorrega para baixo, e agora?",
+   "A meia encosta o trator vai sempre abaixo da linha, há alguma regulação que contrarie?"
+  ],
+  "answer": "{app:Side-hill Compensation}, em {app:▶ Full}, separador {app:Algorithm}, vira para cima da encosta por cada grau de inclinação. Começa em 0. Verifique primeiro o zero da inclinação e depois suba muito pouco de cada vez, numa encosta que conheça."
+ },
+ "uturn-compensation": {
+  "ask": [
+   "Compensação da volta, U-Turn",
+   "Faz a volta muito aberta ou muito fechada",
+   "Falha todas as voltas na cabeceira",
+   "A volta fica bem desenhada mas o trator anda por fora do traçado, o que mudo?"
+  ],
+  "answer": "{app:U-Turn Compensation}, em {app:▶ Full}, separador {app:Algorithm}, mexe na direção nas voltas: para o menos vai mais por fora, para o mais fecha por dentro. Se o trator anda por fora do traçado, um pouco para o mais; se corta por dentro, para o menos."
+ },
+ "min-steer-speed": {
+  "ask": [
+   "Larga a direção quando ando devagar",
+   "O piloto automático desliga ao fim de uns segundos a passo",
+   "Desliga-se quando abrando, porquê?",
+   "Vou muito devagar com o plantador e passado um momento a direção apaga-se sozinha"
+  ],
+  "answer": "Abaixo de {app:Min steer speed} durante cerca de 8 segundos o piloto automático desliga. Baixe o valor ou ponha 0 para não haver limite, no separador {app:Speed Limits}. Acima de {app:Max steer speed} desliga de imediato."
+ },
+ "wheel-sensors": {
+  "ask": [
+   "Larga sozinho nos solavancos",
+   "O desligar ao pegar no volante é sensível demais",
+   "Desarma em cada rego",
+   "Tenho um sensor de pressão na direção e desengata sem eu tocar no volante"
+  ],
+  "answer": "No separador {app:Turn Sensors} cada sensor tem um valor de disparo. O piloto automático larga quando a leitura o atinge: baixo demais, os solavancos desligam-no; alto demais, tem de puxar com força. Mude aos poucos e teste se agarrar ainda o solta."
+ },
+ "send-save": {
+  "ask": [
+   "Tenho de carregar em Send+Save?",
+   "Mudei e não acontece nada",
+   "Como passo as regulações para a caixa?",
+   "Depois de mexer nas barras, como é que os valores chegam à caixa debaixo do banco?"
+  ],
+  "answer": "Carregue em {app:Send+Save} ou {app:OK} em {app:Auto Steer Configuration}: guarda os valores e manda-os para o módulo da direção. Precisa de ter o controlo no seu ecrã. Mude uma coisa, envie, depois experimente devagar."
+ },
+ "steer-defaults": {
+  "ask": [
+   "Repor as regulações da direção",
+   "Baralhei as barras todas",
+   "Quero os valores de fábrica da direção",
+   "Mexi em tanta coisa que guia pior que antes, posso voltar ao princípio?"
+  ],
+  "answer": "{app:Defaults}, em {app:Auto Steer Configuration}, repõe os valores iniciais da direção, depois de perguntar. A calibração do sensor das rodas pode ter de ser refeita, verifique antes de conduzir. O {app:Steer Wizard} guia-o."
+ },
+ "smart-was-needs": {
+  "ask": [
+   "O Smart WAS não recolhe amostras",
+   "No Smart WAS o Apply fica cinzento",
+   "Como conduzo para o Smart WAS?",
+   "Carreguei no início do zero inteligente do sensor e ando, mas as amostras quase não sobem"
+  ],
+  "answer": "Só conta com o piloto automático ligado, acima de 2 quilómetros por hora, perto da linha e em retas; as voltas não contam. Trabalhe normalmente em passagens longas e direitas. Carregue em {app:Apply} depois de pelo menos 200 amostras e 40% de confiança."
+ },
+ "heading-fusion": {
+  "ask": [
+   "O que é o Heading fusion?",
+   "A seta treme a baixa velocidade",
+   "O rumo salta como um doido",
+   "Há uma barra que mistura o sensor de inclinação e os satélites para o rumo, onde a ponho?"
+  ],
+  "answer": "{app:Heading fusion} diz com que força o GPS corrige o rumo dado pelo IMU. Mais segue o GPS depressa mas treme quando vai devagar; menos é mais suave mas corrige o desvio devagar. Começa em 30 %; mude pouco."
+ },
+ "min-gps-step": {
+  "ask": [
+   "O que é o Min GPS step?",
+   "Parado, o trator roda no ecrã",
+   "O mapa dá voltas quando paro",
+   "Quando estou quieto o tratorzinho vira para um lado e para o outro, que regulação ajuda?"
+  ],
+  "answer": "Com uma antena, movimentos menores que {app:Min GPS step} são ignorados, para o rumo não saltar parado ou a passo. Suba um pouco se saltar; grande demais, o rumo atualiza tarde."
+ },
+ "fix-to-fix": {
+  "ask": [
+   "O que é a distância Fix-to-fix?",
+   "O rumo atualiza devagar nas curvas",
+   "O rumo vem atrasado atrás de mim",
+   "Quanto tem o trator de andar até o programa saber para onde está virado?"
+  ],
+  "answer": "O rumo é tirado entre duas posições afastadas pelo menos {app:Fix-to-fix dist}. Mais curto reage mais cedo mas tem mais ruído; mais longo é mais estável mas lento. Começa em meio metro."
+ },
+ "reverse-detection": {
+  "ask": [
+   "O trator vira-se quando faço marcha atrás",
+   "Não dá conta que estou a recuar",
+   "Recuo e a seta inverte",
+   "Quando recuo na cabeceira o desenho no ecrã fica de repente virado ao contrário"
+  ],
+  "answer": "Ative {app:Reverse detection} na página do GPS em {app:Configure Vehicle…}. O programa vê pelo movimento e pelo IMU que está a recuar. Se o rumo ficar errado na mesma, ande uns metros para a frente."
+ },
+ "dual-antenna-settings": {
+  "ask": [
+   "Regulações para duas antenas",
+   "Com duas antenas o trator aponta de lado",
+   "Duas antenas e o rumo está 90 errado",
+   "Montei duas antenas lado a lado e o sentido no ecrã está rodado um quarto de volta"
+  ],
+  "answer": "Ative {app:Dual GPS} na página do GPS em {app:Configure Vehicle…}. {app:Heading offset (°)} roda o rumo medido até bater com o trator, por exemplo quando as antenas não estão perpendiculares ao andamento. Confirme numa reta."
+ },
+ "roll-filter": {
+  "ask": [
+   "O que faz o filtro de inclinação?",
+   "A posição treme em terreno irregular",
+   "A inclinação salta a cada solavanco",
+   "O número da inclinação não para de piscar nos regos e a linha abana com ele"
+  ],
+  "answer": "{app:Roll filter} alisa a leitura da inclinação. Mais é mais estável mas reage mais tarde, por isso em encostas variáveis a correção chega tarde. Suba só o necessário."
+ },
+ "roll-invert": {
+  "ask": [
+   "A inclinação está para o lado certo?",
+   "Nas encostas piora com o sensor de inclinação",
+   "A inclinação vai ao contrário",
+   "Como testo se o sensor de inclinação corrige para o lado certo?"
+  ],
+  "answer": "Incline o trator para a direita, por exemplo um lado em cima de um calço: a inclinação tem de dar número positivo. Se der negativo, ative {app:Invert roll}. Com o lado errado, o erro de posição nas encostas aumenta em vez de diminuir."
+ },
+ "gps-dot-colours": {
+  "ask": [
+   "O que querem dizer as cores da bolinha do GPS?",
+   "A bolinha lá em cima ficou âmbar",
+   "Ponto vermelho no topo, é mau?",
+   "A luzinha redonda ao pé do texto GPS muda de cor e quero saber o que é cada uma"
+  ],
+  "answer": "Verde é RTK fix, âmbar é RTK float, azul é DGPS, amarelo é GPS simples e vermelho é sem posição. Cinzento é não chegar nenhum dado GPS. Para trabalho exato espere pelo verde."
+ },
+ "module-dot": {
+  "ask": [
+   "A luz dos módulos está a piscar",
+   "Há uma lâmpada a piscar no topo do ecrã",
+   "Uma coisa pisca âmbar lá em cima",
+   "A bolinha dos módulos ontem estava verde e hoje não para de piscar"
+  ],
+  "answer": "Verde fixo: ouvem-se todos os módulos esperados. Âmbar a piscar: faltam alguns. Vermelho a piscar: nenhum. Toque-lhe para ver qual é, depois verifique a alimentação e o cabo."
+ },
+ "section-colours": {
+  "ask": [
+   "O que querem dizer as cores dos botões das secções?",
+   "Um botão de secção tem uma cor esquisita",
+   "Porque está laranja agora?",
+   "A fila de botões numerados em baixo fica vermelha, verde, amarela e outras cores, o que é cada uma?"
+  ],
+  "answer": "Vermelho é desligada, amarelo é ligada à mão, verde é ligada pelo automático e cinzento é automática mas sem trabalhar agora. Laranja está a ligar e azul-ciano a desligar. Toque num botão para mudar entre desligada, automática e ligada."
+ },
+ "min-coverage": {
+  "ask": [
+   "O que é o Min coverage?",
+   "Deixa pequenas falhas por tratar",
+   "Repete demasiado nas pontas",
+   "As secções ligam de novo sobre terra quase toda feita, ou saltam tiras pequenas, que número é?"
+  ],
+  "answer": "{app:Min coverage (%)} decide quando uma secção liga sobre terreno meio trabalhado. Em 100 até uma falha pequena a liga: sem falhas, mais sobreposição. Valores mais baixos deixam pequenas falhas e poupam produto."
+ },
+ "slow-speed-cutoff": {
+  "ask": [
+   "As secções desligam quando abrando",
+   "Nada funciona a passo ou em marcha atrás",
+   "A pulverização para quando vou devagarinho",
+   "Quando quase paro ou recuo fecham todas as secções automáticas, posso mudar a velocidade?"
+  ],
+  "answer": "Abaixo de {app:Slow speed cutoff} as secções automáticas desligam, e também em marcha atrás. Ponha mais baixo se trabalha muito devagar, na página da alfaia {app:Sections}. As ligadas à mão ficam ligadas."
+ },
+ "coverage-margin": {
+  "ask": [
+   "O que é o Coverage margin?",
+   "Ficam risquinhos sem pintar entre passagens",
+   "Fechar as frestas finas no mapa",
+   "O mapa mostra faixas vazias muito estreitas entre passagens, apesar de eu ir certinho na linha"
+  ],
+  "answer": "{app:Coverage margin} alarga o que é pintado em cada lado uns centímetros, para o tremer do GPS não deixar frestas. Muda só o registo e o ligar e desligar, não a condução. Um valor grande esconde falhas verdadeiras."
+ },
+ "boundary-sections": {
+  "ask": [
+   "Secções na borda do campo",
+   "Pulveriza por cima do limite, ou deixa uma faixa",
+   "Manter o produto dentro do campo",
+   "A secção deve fechar logo que uma ponta sai do limite, ou ficar aberta mais um bocado?"
+  ],
+  "answer": "{app:Off outside boundary} fecha a secção quando sai para fora. {app:On while half inside} mantém-na aberta enquanto pelo menos metade está dentro: não fica faixa na borda, mas algum produto passa. Junto a água ou a um vizinho, deixe a segunda desligada."
+ },
+ "turn-off-delay": {
+  "ask": [
+   "O que é o Turn off delay?",
+   "Quero que a secção trabalhe mais um bocadinho",
+   "Corta cedo demais no fim",
+   "Dá para as secções ficarem abertas um segundo depois de receberem ordem de fechar?"
+  ],
+  "answer": "{app:Turn off delay (s)} mantém a secção ligada esse tempo depois de receber ordem de desligar. Só funciona com a antecipação de desligar em 0: use uma das duas, não ambas."
+ },
+ "zones": {
+  "ask": [
+   "Secções agrupadas em zonas",
+   "Tenho bicos a mais para tocar um a um",
+   "48 botões é uma loucura, como os agrupo?",
+   "A minha barra larga tem muitas secções pequenas, um botão pode ligar um grupo inteiro?"
+  ],
+  "answer": "Sim: na página da alfaia {app:Sections} escolha {app:Zones}. Define até 8 zonas e a última secção de cada; uma zona tem um botão e as suas secções ligam juntas à mão."
+ },
+ "work-switch": {
+  "ask": [
+   "O que é o interruptor de trabalho?",
+   "As secções deviam ligar ao baixar a alfaia",
+   "Que arranque sozinho com os braços do hidráulico",
+   "Um interruptor nos três pontos pode dizer ao programa que já estou a trabalhar?"
+  ],
+  "answer": "Um {app:Work switch} na alfaia ou no engate diz ao programa quando trabalha. Na página da alfaia {app:Switches} escolha se comanda secções automáticas ou manuais e se fechado ou aberto é trabalhar. Teste parado."
+ },
+ "tool-type": {
+  "ask": [
+   "Que tipo de alfaia escolho?",
+   "A alfaia balança mal no mapa",
+   "Montada ou rebocada, que botão?",
+   "Tenho um semeador pneumático com depósito puxado entre o trator e o semeador, o que escolho?"
+  ],
+  "answer": "{app:Rear Fixed} para os três pontos atrás, {app:Front Fixed} à frente, {app:Trailing} para puxada na barra, {app:TBT} quando há um carro entre trator e alfaia. O tipo errado põe a área pintada no sítio errado."
+ },
+ "reversible-plough": {
+  "ask": [
+   "Desvio de uma charrua reversível",
+   "Na volta o desvio da charrua fica do lado errado",
+   "A charrua vira mas o mapa não",
+   "A minha charrua trabalha para um lado e vira em cada ponta, como digo isso ao programa?"
+  ],
+  "answer": "Na página da alfaia {app:Offset} ative {app:Reversible plough} e escreva o desvio como é quando vai de A para B. O programa muda depois sozinho o lado no regresso."
+ },
+ "trailing-pivot": {
+  "ask": [
+   "Alfaia à frente ou atrás das suas rodas?",
+   "A rebocada pinta um pouco cedo ou tarde",
+   "Para que serve a regulação do Pivot?",
+   "A minha alfaia rebocada trabalha um pouco à frente das próprias rodas, onde ponho isso?"
+  ],
+  "answer": "Na página da alfaia {app:Pivot} escreva a que distância das rodas da alfaia fica a linha de trabalho e escolha {app:Tool ahead of its wheels} ou atrás. Só se usa em alfaias rebocadas e TBT."
+ },
+ "antenna-behind": {
+  "ask": [
+   "Antenna pivot: mais ou menos?",
+   "A antena fica atrás do eixo traseiro",
+   "Para que lado se conta a distância da antena?",
+   "Num trator, de onde meço a antena para a frente, e numa ceifeira?"
+  ],
+  "answer": "O {app:Antenna pivot} mede-se a partir do eixo traseiro num trator normal, para a frente é mais, para trás é menos. Numa ceifeira e num trator articulado mede-se do eixo da frente."
+ },
+ "hydraulic-times": {
+  "ask": [
+   "Tempos de subida do hidráulico",
+   "A alfaia só sobe até meio",
+   "Levanta tarde demais na cabeceira",
+   "Os braços começam a subir já dentro da cabeceira e não chegam lá acima"
+  ],
+  "answer": "Na página {app:Machine} regule {app:Raise time} e {app:Lower time}, quantos segundos a válvula atua, e {app:Look ahead}, com que antecedência começa. Meça com um relógio e teste sem ninguém junto aos braços."
+ },
+ "relay-pins": {
+  "ask": [
+   "Que saída liga cada secção?",
+   "A secção 1 abre a válvula errada",
+   "As válvulas estão todas trocadas",
+   "O segundo botão do ecrã liga o terceiro grupo de bicos, como corrijo isso?"
+  ],
+  "answer": "Na página {app:Machine} abra {app:Pin Config}: para cada pino escolha a secção, hidráulico acima ou abaixo, ou rodados. Depois carregue em {app:Save Profile}. Teste as saídas parado, sem ninguém junto a peças móveis."
+ },
+ "turn-radius": {
+  "ask": [
+   "Que raio de viragem escrevo?",
+   "A volta é mais apertada do que o trator consegue",
+   "O trator não consegue fazer aquele laço",
+   "Que número ponho no raio da volta automática para não estragar a lança?"
+  ],
+  "answer": "Escreva em {app:Radius} um círculo que faça à vontade com a alfaia: sem a lança ou o cardã encostarem, sem pneus a tocar. Pequeno demais, não o segue; maior precisa de mais espaço em cada ponta."
+ },
+ "settling-distance": {
+  "ask": [
+   "O que é o Settling distance?",
+   "Depois da volta ainda vai torto quando começa",
+   "Chega atravessado à passagem seguinte",
+   "A volta acaba e a alfaia precisa de muito caminho até seguir bem a linha nova"
+  ],
+  "answer": "{app:Settling distance} é a reta de que precisa na passagem seguinte para voltar à linha depois da volta. Uma rebocada comprida precisa de mais. Menor deixa fazer voltas em mais pontas."
+ },
+ "max-turn-length": {
+  "ask": [
+   "O que é o Max Turn Length?",
+   "Diz que a volta é comprida demais",
+   "Recusa a volta por ser longa",
+   "O programa não vira e diz que a volta precisava de mais metros do que o permitido"
+  ],
+  "answer": "{app:Max Turn Length} é a volta automática mais comprida que pode planear, em metros. Uma mais longa é recusada e vira à mão. Suba se quer saltar muitas linhas; baixe se planeia grandes desvios."
+ },
+ "tram-width": {
+  "ask": [
+   "Largura dos rodados e de que lado",
+   "Os rodados de tratamento saem nas rodas erradas",
+   "Rodados do lado errado, como mudo?",
+   "O pulverizador tem 24 metros e o semeador 4 metros, o que escrevo para os rodados calharem bem?"
+  ],
+  "answer": "{app:Tram width} é o espaçamento dos rodados de tratamento, normalmente a largura do pulverizador. Se as marcas saírem do lado errado do semeador, use {app:Swap outer / inner} na página {app:Tram}. Confira a primeira passagem no campo."
+ },
+ "tram-first-pass": {
+  "ask": [
+   "Em que passagem começam os rodados?",
+   "O primeiro rodado sai na volta errada",
+   "O rodado ficou na linha errada",
+   "Quero que o primeiro rasto de rodas se faça na segunda volta e não na primeira"
+  ],
+  "answer": "Ponha em {app:First tram pass}, na página {app:Tram}, a passagem onde começam os rodados. Conte a partir da sua primeira passagem e confira o desenho antes de semear."
+ },
+ "lightbar": {
+  "ask": [
+   "Barra de luzes ou barra de direção?",
+   "A fila de luzes no topo é pouco precisa",
+   "Tornar as bolinhas mais sensíveis",
+   "Há luzes no topo do mapa quando guio à mão, como mudo o que mostram?"
+  ],
+  "answer": "Em {app:Screen & Alerts}, em {app:Guidance Bar}, escolha {app:Light Bar} para a distância à linha ou {app:Steer Bar} para o ângulo de direção. {app:cm per pixel} regula a barra de luzes: menor reage a erros menores."
+ },
+ "draw-boundary": {
+  "ask": [
+   "Desenhar o limite sem conduzir",
+   "Não tenho tempo para dar a volta ao campo",
+   "Marcar o contorno no satélite, dá?",
+   "Posso clicar nos cantos do campo na fotografia aérea em vez de o contornar todo?"
+  ],
+  "answer": "Sim: em {app:Boundary} escolha {app:Draw on Map} e toque nos cantos na imagem de satélite; precisa de internet. A imagem pode não bater certo, por isso confira a borda com o trator antes de confiar nela junto a valas."
+ },
+ "boundary-side": {
+  "ask": [
+   "Gravar o limite pelo outro lado",
+   "O limite ficou meia largura ao lado",
+   "A borda ficou desenhada por dentro da verdadeira",
+   "Quando dou a volta ao campo, que lado da alfaia é que o programa toma como limite?"
+  ],
+  "answer": "Durante a gravação escolha {app:Left side} ou {app:Right side} para o lado que vai junto à vedação, e {app:At the tool} ou na antena. Defina antes de começar e mantenha esse lado sobre a estrema verdadeira."
+ },
+ "contour-paths": {
+  "ask": [
+   "Apagar os percursos de contorno",
+   "O Contour segue um caminho velho e errado",
+   "Lixo de contorno antigo, deite fora",
+   "Com o Contour ligado está sempre a apanhar um percurso da outra vez que já não quero"
+  ],
+  "answer": "Abra o menu das linhas em baixo e escolha {app:Delete Contour Paths}. Apaga os percursos de contorno gravados deste campo; a área trabalhada e as linhas AB ficam. Não se pode anular."
+ },
+ "import-tracks": {
+  "ask": [
+   "Usar linhas de outro campo",
+   "Fiz a mesma linha duas vezes",
+   "Copiar as linhas AB para aqui",
+   "Tenho boas linhas guardadas num campo e quero-as neste novo sem conduzir outra vez"
+  ],
+  "answer": "Com este campo aberto, toque em {app:Field Tools}, depois {app:Import Tracks}, escolha o outro campo e as linhas. Ficam no mesmo sítio da terra, por isso serve para o mesmo terreno, não um campo longe."
+ },
+ "hotkeys": {
+  "ask": [
+   "Teclas do teclado para o programa",
+   "Tenho um teclado ou botões ligados",
+   "Que tecla liga o piloto automático?",
+   "Posso usar um tecladinho com botões a sério em vez de tocar no ecrã no principal?"
+  ],
+  "answer": "Sim. De origem, A é o piloto automático, M as secções manuais, N as automáticas, G uma bandeira, P traz a linha até si, T e Y mexem-na. Mude as teclas em {app:Hotkeys} no menu."
+ },
+ "ntrip-port": {
+  "ask": [
+   "O que são a porta e o mount do NTRIP?",
+   "Que número vai na porta?",
+   "Anfitrião, porta, mount, e agora?",
+   "O fornecedor de RTK mandou-me endereço, porta e um mount point, onde vai cada um?"
+  ],
+  "answer": "{app:Host} é o endereço do servidor, {app:Port} o número, muitas vezes 2101, {app:Mount} a base ou rede que usa, e {app:User} e {app:Pass} o seu acesso. {app:Find mount points} mostra-os; maiúsculas e minúsculas contam."
+ },
+ "ntrip-fixed-position": {
+  "ask": [
+   "Enviar ao caster uma posição fixa",
+   "Liga mas não chegam correções",
+   "O caster quer a minha posição, como é?",
+   "O servidor aceita-me mas não manda nada, disseram que precisa de saber onde está o trator"
+  ],
+  "answer": "Alguns serviços só mandam dados quando recebem a sua posição; o programa envia a do recetor. Se tiver de ser, marque {app:Tell the caster a fixed position instead of the receiver's} e carregue em {app:Where the tractor is now}. Uma posição longe dá correções erradas."
+ },
+ "gps-how-it-works": {
+  "ask": [
+   "Como é que o GPS sabe onde estou?",
+   "Explica-me o posicionamento por satélite",
+   "Como é que aquilo encontra o trator?",
+   "Porque precisa de pelo menos quatro satélites?"
+  ],
+  "answer": "A antena cronometra os sinais para medir a distância a cada satélite e calcula onde essas distâncias se cruzam. Precisa de pelo menos quatro satélites, porque também tem de acertar o erro do próprio relógio. Mais, bem espalhados pelo céu, dão mais estabilidade."
+ },
+ "gps-systems": {
+  "ask": [
+   "Que sistemas de satélites há?",
+   "GPS, GLONASS, Galileo, qual a diferença?",
+   "Escrevem GNSS em vez de GPS, é outra coisa?",
+   "O Beidou e o Galileo também contam?"
+  ],
+  "answer": "O GPS é o americano, o GLONASS é russo, o Galileo europeu e o BeiDou chinês; os quatro cobrem o mundo. O Japão e a Índia têm sistemas regionais. GNSS é o nome comum de todos. Um recetor que use vários vê mais satélites."
+ },
+ "gps-more-satellites": {
+  "ask": [
+   "Porque é que mais satélites é melhor?",
+   "Com poucos satélites andava pior",
+   "Uma hora tenho muitos satélites e na outra poucos, isso mexe na direção?",
+   "O que é o DOP ou HDOP?"
+  ],
+  "answer": "Mais satélites dão ao recetor mais escolha e melhor distribuição no céu. O que conta é essa distribuição: o HDOP e o PDOP descrevem-na, e quanto menor melhor. Muitos satélites mas baixos, atrás de árvores ou casas, ainda podem ser fracos."
+ },
+ "gps-multipath": {
+  "ask": [
+   "O que é o multitrajeto, o multipath?",
+   "A posição salta ao pé do barracão grande",
+   "Porque é que foge perto de pavilhões de chapa?",
+   "Os sinais fazem ricochete nas coisas"
+  ],
+  "answer": "Os sinais dos satélites batem em paredes, barracões, metal e água, e o recetor toma o caminho mais comprido por verdadeiro. A posição pode saltar ou perder o RTK fix. Monte a antena alta, com vista desimpedida, e guie à mão junto de grandes objetos refletores."
+ },
+ "gps-trees": {
+  "ask": [
+   "Porque perco o RTK debaixo de árvores?",
+   "O fix cai junto à sebe",
+   "Do lado do pinhal a precisão vai-se abaixo e volta mais à frente",
+   "O GPS vê através das folhas?"
+  ],
+  "answer": "Árvores e edifícios tapam e refletem os sinais, e o RTK precisa de seguir os satélites sem falhas. Passa a float e volta a fix quando o céu abre. Conte guiar à mão ali, e confira a linha antes de confiar nela."
+ },
+ "gps-solar-storm": {
+  "ask": [
+   "Uma tempestade solar estraga o GPS?",
+   "Há auroras e o meu RTK está mau",
+   "O sol está a estragar o sinal hoje?",
+   "Está tudo como sempre mas a precisão está péssima em todo o concelho, será do sol?"
+  ],
+  "answer": "Sim. Uma tempestade forte na alta atmosfera pode aumentar os erros, de cerca de um metro a dezenas de metros sem correção, e quebrar o RTK. Veja um boletim de meteorologia espacial, como o da NOAA. Se for isso, espere; não mude as regulações."
+ },
+ "gps-sbas": {
+  "ask": [
+   "O que é o EGNOS ou o WAAS?",
+   "Correção de graça vinda do satélite",
+   "Aparece SBAS ou DGPS no ecrã, que correção é essa e é boa?",
+   "O EGNOS chega para pulverizar?"
+  ],
+  "answer": "São correções gratuitas enviadas por satélite: EGNOS na Europa, WAAS na América do Norte, outras noutros lados. De passagem a passagem conte com uns 15 a 30 centímetros, e as linhas mexem com o tempo. Serve para espalhar a grosso, não para linhas de cultura."
+ },
+ "gps-ppp": {
+  "ask": [
+   "O que é a correção PPP?",
+   "Correção sem estação base",
+   "Qual a diferença entre PPP e RTK?",
+   "Porque demora o PPP tanto a assentar?"
+  ],
+  "answer": "O PPP corrige as órbitas e os relógios dos satélites, por isso não precisa de base por perto. Chega a decímetros ou poucos centímetros, mas primeiro tem de convergir: de poucos minutos a meia hora ou mais, conforme o serviço. Espere por isso antes de marcar linhas."
+ },
+ "rtk-float-to-fix": {
+  "ask": [
+   "Quanto demora a ter RTK fix?",
+   "Ainda está em float depois de ligar",
+   "Estou no monte em float e o tempo a passar, espero ou há problema?",
+   "O fix vai e vem"
+  ],
+  "answer": "Com céu aberto e boa correção, o fix costuma chegar em segundos a poucos minutos. Se ficar em float, afaste-se de árvores e edifícios e veja se chegam dados de correção. Uma base longe ou reflexos atrasam-no."
+ },
+ "rtk-base-distance": {
+  "ask": [
+   "A que distância pode estar a base RTK?",
+   "A base está a 40 km, serve?",
+   "A distância à estação conta?",
+   "Escolhi uma estação de graça bem longe e o fix está instável, será da distância?"
+  ],
+  "answer": "Tenha-a o mais perto que puder; uns 10 a 20 km é o normal e confortável para uma base. O erro cresce com a distância e o fix fica mais lento e instável. Escolha o mount point mais próximo, ou um serviço de RTK em rede."
+ },
+ "rtk-correction-age": {
+  "ask": [
+   "O que é a idade da correção?",
+   "A idade não para de subir",
+   "O número da idade da correção foi a trinta e perdi o fix, porquê?",
+   "Correções antigas"
+  ],
+  "answer": "É o tempo desde que a última correção utilizável chegou ao recetor. Normalmente fica em poucos segundos. Se continuar a subir, a ligação de internet ou rádio está cortada; depois de um limite, muitas vezes 60 segundos, o recetor deixa de a usar."
+ },
+ "rtk-vrs": {
+  "ask": [
+   "O que é VRS ou RTK em rede?",
+   "O que é uma estação base virtual?",
+   "Porque é que o serviço quer a minha posição?",
+   "O fornecedor dá um só mount point para o país todo em vez de uma estação perto de mim, como funciona?"
+  ],
+  "answer": "O serviço usa várias estações e faz correções para o sítio onde está, como se houvesse uma base ao lado. Por isso o recetor tem de enviar a posição ao caster. Se esse envio estiver desligado, esse mount point pode não dar nada."
+ },
+ "rtk-radio": {
+  "ask": [
+   "Posso usar rádio em vez de internet?",
+   "Não há rede de telemóvel nas minhas terras",
+   "Há maneira de mandar a correção diretamente da minha base?",
+   "Alcance da ligação por rádio"
+  ],
+  "answer": "Sim, a sua base pode enviar a correção por rádio. Precisa de bom caminho: montes, árvores e edifícios cortam o alcance, por isso ponha a antena do rádio o mais alto que puder. Que frequência e potência são permitidas, dizem-no as regras do seu país."
+ },
+ "rtk-base-place": {
+  "ask": [
+   "Onde ponho a minha estação base?",
+   "O melhor sítio para a antena da base",
+   "Quero montar uma base na quinta, no telhado ou no silo, a que devo atender?",
+   "A minha base dá mau fix, para onde a mudo?"
+  ],
+  "answer": "Ponha a antena alta, com céu aberto à volta toda, longe de telhados de chapa, paredes e árvores que refletem. Afaste-a de emissores fortes e linhas de alta tensão. Fixe-a bem: se a antena mexer um pouco, as linhas mexem com ela."
+ },
+ "rtk-base-position": {
+  "ask": [
+   "Como sei a posição da minha base?",
+   "Coordenadas para a minha base",
+   "A base pede latitude, longitude e altura, onde arranjo as exatas?",
+   "Como se levanta a posição da base?"
+  ],
+  "answer": "O melhor é um ponto levantado por um topógrafo, ou coordenadas medidas com correção de outra estação conhecida. Depois escreva-as na base como posição fixa. Qualquer erro aí desloca todas as suas posições na mesma medida."
+ },
+ "rtk-survey-in": {
+  "ask": [
+   "O que é o survey-in da base?",
+   "A base mede-se a si própria",
+   "A minha base está a fazer médias há séculos e não começa a enviar, o que faz?",
+   "Quanto demora o survey-in?"
+  ],
+  "answer": "A base faz a média da própria posição antes de começar a enviar. É rápido mas só vale a um metro ou mais, e pode sair diferente da próxima vez. Serve para o dia; para linhas que quer guardar, fixe uma posição e use-a sempre."
+ },
+ "rtk-base-moved": {
+  "ask": [
+   "Linhas deslocadas depois de mudar a base",
+   "Mudei a base de sítio e já nada bate certo",
+   "Reiniciámos a base depois do inverno e todos os campos estão meio metro ao lado, porquê?",
+   "Base nova, linhas velhas"
+  ],
+  "answer": "As posições são medidas a partir das coordenadas da base. Se a base mudou de sítio, foi medida de novo ou mudou de estação, tudo se desloca. Reponha a posição antiga se a guardou, ou confira numa marca conhecida e mexa as linhas."
+ },
+ "gps-f9p-um982": {
+  "ask": [
+   "F9P ou UM982, qual a diferença?",
+   "Que chip de recetor é melhor?",
+   "Unicore ou u-blox?",
+   "Vou comprar um recetor e falam de F9P e UM982, o que os distingue?"
+  ],
+  "answer": "Os dois dão RTK ao centímetro. O u-blox F9P é uma antena por módulo, por isso o rumo precisa de dois módulos. O Unicore UM982 leva duas antenas num módulo e dá o rumo sozinho. Confirme que a sua caixa e o programa aceitam o que comprar."
+ },
+ "gps-update-rate": {
+  "ask": [
+   "Que frequência de GPS preciso?",
+   "A posição só atualiza uma vez por segundo",
+   "O trator no ecrã anda aos saltos e a direção reage tarde, de quanto em quanto deve vir a posição?",
+   "Recetor a 10 Hz"
+  ],
+  "answer": "Para guiar sozinho o recetor deve dar cerca de 10 posições por segundo. A 1 por segundo a direção reage tarde e o mapa salta. Veja a configuração do recetor e carregue nele a certa."
+ },
+ "gps-shaking-still": {
+  "ask": [
+   "A posição salta estando parado",
+   "Estacionado, o trator anda a passear no ecrã",
+   "Estou parado no campo e a posição mexe-se sozinha, o que vejo?",
+   "Posição instável"
+  ],
+  "answer": "Veja se tem RTK fix; sem ele, algum passeio é normal. Depois confirme que a antena vê o céu aberto, que nada de metal reflete perto, que chega correção e que o recetor está a 10 posições por segundo."
+ },
+ "el-multimeter-volts": {
+  "ask": [
+   "Como meço a tensão?",
+   "Usar um multímetro no trator",
+   "Ver se há corrente na ficha",
+   "Comprei um aparelho barato, onde meto as pontas e o botão para ver se chega corrente?"
+  ],
+  "answer": "Ponha o multímetro em volts DC, ponta preta em COM, vermelha na entrada V. A preta numa boa massa ou no menos da bateria, a vermelha no ponto a testar. Nunca meça volts com a vermelha na entrada A: faz curto-circuito."
+ },
+ "el-continuity": {
+  "ask": [
+   "Como vejo se um fio está partido?",
+   "Teste com o apito do multímetro",
+   "Acho que há um fio partido dentro do isolamento da cablagem, como o provo?",
+   "Este cabo está interrompido por dentro?"
+  ],
+  "answer": "Primeiro corte a corrente. Ponha o multímetro em continuidade, desligue as duas pontas e toque com uma ponta de prova em cada extremo do mesmo fio. Apitar quer dizer inteiro, não apitar quer dizer partido. Abane o cabo enquanto ouve."
+ },
+ "el-battery-voltage": {
+  "ask": [
+   "Que tensão deve ter a bateria?",
+   "A minha bateria está em baixo?",
+   "A tensão de carga do alternador",
+   "A eletrónica anda esquisita e quero saber se a bateria está carregada e o alternador trabalha"
+  ],
+  "answer": "Em repouso, uns 12,6 V é cheia, 12,2 V meio, 12,0 V ou menos está quase descarregada. Com o motor a trabalhar conte com 13,5 a 14,7 V; muito fora disso, mande ver o sistema de carga. Em máquinas de 24 V os valores dobram."
+ },
+ "el-voltage-drop": {
+  "ask": [
+   "O ecrã reinicia quando ligo o motor",
+   "Tudo reinicia ao dar ao motor de arranque",
+   "Ao rodar a chave o tablet e a caixa da direção apagam e voltam, está avariado?",
+   "A tensão cai no arranque"
+  ],
+  "answer": "O motor de arranque puxa a tensão para baixo e a eletrónica reinicia. Veja a carga da bateria, limpe e aperte os terminais da bateria e da massa, e tire a alimentação direta da bateria. Arranque o motor primeiro, depois ligue o guiamento."
+ },
+ "el-drop-test": {
+  "ask": [
+   "Como descubro uma má massa?",
+   "Testar a ligação à massa",
+   "Luzes fracas, sensores com valores esquisitos e avarias que vão e vêm, como testo a massa?",
+   "Avarias esquisitas por todo o lado, será a massa"
+  ],
+  "answer": "Meça volts entre o menos da bateria e a massa da peça, com ela ligada e a puxar corrente. Mais de 0,1 a 0,2 V indica má massa: desmonte, limpe até ao metal, aperte e meça outra vez."
+ },
+ "el-fuse": {
+  "ask": [
+   "Um fusível está sempre a fundir",
+   "Queimou o fusível, posso pôr um maior?",
+   "O fusível novo queima mal ligo a caixa da alfaia, ponho um mais forte para aguentar?",
+   "Rebentou outra vez o fusível"
+  ],
+  "answer": "Nunca ponha um fusível maior nem faça ponte: o fio pode arder. Troque por um do mesmo valor, e se voltar a fundir procure o curto ou a sobrecarga. Veja isolamento roçado, água nas fichas e o que ligou por último."
+ },
+ "el-relay": {
+  "ask": [
+   "Como testo um relé?",
+   "O relé faz clique mas não acontece nada",
+   "Este cubinho preto está morto?",
+   "O relé de uma secção não funciona e tenho um multímetro, o que meço nos pinos?"
+  ],
+  "answer": "Os pinos 85 e 86 são a bobina, muitas vezes 50 a 120 ohms. Os 30 e 87 devem estar abertos em repouso e fechados com 12 V na bobina. Um clique sozinho não prova os contactos. Trocar por um relé igual é um teste rápido."
+ },
+ "el-corroded-plug": {
+  "ask": [
+   "A ficha está verde e com ferrugem",
+   "Entrou água num conector",
+   "Contactos cheios de crosta verde",
+   "Uma avaria volta sempre que chove e uma ficha debaixo da cabina está verde por dentro, o que faço?"
+  ],
+  "answer": "Corte a corrente, abra a ficha e deixe secar. Limpe os pinos com limpa-contactos e uma escovinha; troque os terminais muito comidos. Vede bem; um pouco de massa dielétrica ajuda, mas demais pode impedir o contacto."
+ },
+ "el-crimp": {
+  "ask": [
+   "Como faço uma boa emenda num fio?",
+   "Cravar ou torcer e isolar com fita?",
+   "O fio que reparei volta a falhar passada uma semana",
+   "Quero meter terminais novos na cablagem que aguentem vibração e chuva, como faço?"
+  ],
+  "answer": "Use o terminal certo para a secção do fio e um alicate de cravar a sério, não um alicate comum, e puxe devagar para conferir. Vede com manga retrátil com cola ou um conector estanque. Prenda o cabo para não baloiçar nem roçar."
+ },
+ "el-battery-safety": {
+  "ask": [
+   "Que cabo da bateria tiro primeiro?",
+   "Desligar a bateria em segurança",
+   "Vou tirar a bateria para mexer nos fios, por que ordem para não faiscar?",
+   "É o menos primeiro?"
+  ],
+  "answer": "Tire primeiro o cabo de massa, normalmente o menos, e ponha-o por último. Assim não faísca se a chave tocar em metal. Proteja os olhos e não chegue chamas: as baterias libertam gás que pode explodir."
+ },
+ "el-weld": {
+  "ask": [
+   "Soldar no trator com eletrónica montada",
+   "Posso soldar com o guiamento instalado?",
+   "Tenho de soldar a lança, o que desligo?",
+   "Há um suporte rachado para soldar com a caixa da direção e o terminal na cabina, estraga-se alguma coisa?"
+  ],
+  "answer": "Desligue os cabos da bateria e as fichas das caixas antes de soldar, senão a corrente de soldadura pode destruir a eletrónica. Ponha a pinça de massa do aparelho perto do cordão. Veja também os manuais do trator e da caixa."
+ },
+ "el-water": {
+  "ask": [
+   "A eletrónica molhou-se",
+   "Caixa cheia de água",
+   "A lavadora de pressão apanhou a caixa da cabina",
+   "Meteu água pelo tejadilho e a caixa de controlo está numa poça, posso ligar para ver?"
+  ],
+  "answer": "Não ligue. Corte a corrente, desligue as fichas, escorra e deixe secar por completo, depois veja se há sujidade e corrosão nas fichas. Não aponte a lavadora de pressão a caixas e conectores; os vedantes envelhecem e deixam entrar."
+ },
+ "el-interference": {
+  "ask": [
+   "A direção dá esticões quando uso o rádio",
+   "Solavancos quando carrego no rádio",
+   "O volante dá coices ou os valores saltam com o pirilampo, a ventoinha ou o rádio, será ruído elétrico?",
+   "Há qualquer coisa elétrica a perturbar a direção"
+  ],
+  "answer": "Desligue as coisas suspeitas uma a uma para a descobrir. Afaste os cabos de sensores, antena e dados dos de potência, motores e antenas de rádio; pelo menos 1 m de uma antena VHF é uma boa meta. Veja também as massas."
+ },
+ "el-fault-order": {
+  "ask": [
+   "Por onde começo a procurar uma avaria?",
+   "Nada funciona, o que vejo primeiro?",
+   "Ontem o sistema estava bom e hoje está meio morto, não sei por onde pegar",
+   "Passos para achar um problema elétrico"
+  ],
+  "answer": "Pergunte o que mudou por último. Depois veja por esta ordem: corrente e fusível, massa, fichas e cabos à vista, e só então a caixa ou as regulações. Mude uma coisa de cada vez e teste de novo."
+ },
+ "el-battery-drain": {
+  "ask": [
+   "A bateria descarrega parada",
+   "Alguma coisa suga a bateria durante a noite",
+   "Desde que montei o guiamento o trator não pega passados uns dias, como acho o consumo?",
+   "Depois do fim de semana está morta"
+  ],
+  "answer": "Há qualquer coisa que fica ligada. Confirme que a caixa do guiamento é alimentada por um interruptor. Para descobrir, mande medir a corrente na bateria com tudo desligado e vá tirando um fusível de cada vez até descer."
+ },
+ "el-can-60-ohm": {
+  "ask": [
+   "Como vejo a resistência do barramento CAN?",
+   "Testar os terminadores CAN",
+   "Disseram-me para medir entre CAN high e CAN low com tudo desligado, que número devo ter?",
+   "ISOBUS morto, o que meço?"
+  ],
+  "answer": "Sem corrente, meça entre CAN high e CAN low. Cerca de 60 ohms está certo: duas resistências de fim de linha de 120 ohms. Cerca de 120 falta ou está partida uma, cerca de 40 há uma a mais, perto de zero é curto, sem leitura é linha interrompida."
+ },
+ "el-ethernet-cable": {
+  "ask": [
+   "Sem ligação no cabo de rede",
+   "A luz da ficha de rede não acende",
+   "Liguei o cabo de rede entre o terminal e a caixa da direção e não há luz, e agora?",
+   "A caixa e o tablet não se veem"
+  ],
+  "answer": "Luz apagada quer dizer sem ligação física: veja se as duas pontas têm corrente, empurre as fichas até fazer clique e experimente outro cabo. O cabo de rede pode ter até 100 m, mas na cabina o costume é vibração e pinos dobrados."
+ },
+ "el-wifi-range": {
+  "ask": [
+   "O WiFi não chega ao campo",
+   "WiFi fraco na cabina",
+   "O terminal perde o hotspot ou a rede da quinta quando me afasto ou fecho os portões de ferro, porquê?",
+   "2,4 ou 5 GHz?"
+  ],
+  "answer": "O WiFi quer vista desimpedida; metal, paredes e distância cortam-no depressa. Os 2,4 GHz costumam ir mais longe que os 5 GHz. No campo use o hotspot do telemóvel ou um modem na cabina, não o router da quinta."
+ },
+ "el-usb-12v": {
+  "ask": [
+   "Não ligar USB e 12 V ao mesmo tempo",
+   "Gravar o firmware da placa por USB",
+   "Quero atualizar a placa da direção com o portátil com ela montada no trator, há perigo?",
+   "Posso ligar o portátil com a caixa alimentada?"
+  ],
+  "answer": "Na placa All-in-One comum do AgOpenGPS, não ligue USB à Teensy enquanto a placa tiver 12 V: pode estragar coisas. Desligue os 12 V primeiro, a não ser que a placa tenha sido alterada para isso ou use um isolador USB."
+ },
+ "iso-what": {
+  "ask": [
+   "O que é o ISOBUS?",
+   "Explica o ISOBUS de forma simples",
+   "O meu pulverizador novo diz ISOBUS, que ganho em relação ao antigo com caixa própria?",
+   "O que quer dizer o autocolante ISOBUS?"
+  ],
+  "answer": "Uma língua comum para tratores, alfaias e terminais, definida na norma ISO 11783, para um só ecrã comandar alfaias de várias marcas. Nem todos os aparelhos têm todas as funções: só funciona o que todas as partes suportam."
+ },
+ "iso-ut": {
+  "ask": [
+   "O que é o Terminal Universal?",
+   "O que quer dizer UT ou VT no ecrã?",
+   "Porque aparece o menu da alfaia no meu ecrã?",
+   "O vendedor fala de UT e terminal virtual, é o ecrã e o que faz com a alfaia?"
+  ],
+  "answer": "UT, também chamado terminal virtual, é o ecrã que mostra as páginas da própria alfaia e recebe os seus toques. A alfaia envia-lhe as páginas, por isso um terminal comanda muitas alfaias."
+ },
+ "iso-task-controller": {
+  "ask": [
+   "O que são TC-BAS, TC-GEO e TC-SC?",
+   "Níveis do Task Controller",
+   "O que preciso para secções automáticas por ISOBUS?",
+   "O folheto tem três tipos de task controller e não sei qual preciso para corte de secções ou dose variável"
+  ],
+  "answer": "O TC-BAS regista totais do trabalho feito. O TC-GEO trabalha com posições, como mapas de aplicação. O TC-SC liga e desliga secções automaticamente pela posição e sobreposição. Terminal e alfaia têm os dois de ter o que quer."
+ },
+ "iso-aux": {
+  "ask": [
+   "Usar o joystick para a alfaia",
+   "O que é o AUX-N?",
+   "Quero fechar o pulverizador e ligar secções pelo joystick do trator ou uma caixa, o que tem de suportar?",
+   "Os botões da manete não fazem nada na alfaia"
+  ],
+  "answer": "O comando auxiliar deixa um joystick ou caixa de interruptores acionar funções da alfaia; atribui-as no terminal. Há um antigo, AUX-O, e um novo, AUX-N, e não funcionam um com o outro. Os dois lados têm de ser iguais."
+ },
+ "iso-tim": {
+  "ask": [
+   "O que é o TIM?",
+   "A alfaia a comandar o trator",
+   "Ouvi que uma alfaia pode mudar a velocidade do trator ou mexer o hidráulico sozinha, como?",
+   "A enfardadeira parar o trator sozinha"
+  ],
+  "answer": "O TIM, Tractor Implement Management, deixa uma alfaia comandar funções do trator como a velocidade ou válvulas remotas. O trator e a alfaia têm de estar certificados, e verificam-se um ao outro antes de funcionar. Esteja pronto a assumir o comando."
+ },
+ "iso-stop-button": {
+  "ask": [
+   "O que é o botão de paragem ISOBUS?",
+   "Botão ISB",
+   "Há um botão na cabina a dizer ISB, o que desliga se a página da alfaia não estiver no ecrã?",
+   "Botão grande vermelho para a alfaia"
+  ],
+  "answer": "O ISB, botão de atalho ISOBUS, desliga funções da alfaia mesmo quando a página dela não está à vista. O que para varia de alfaia para alfaia, por isso leia o manual e experimente. Não é uma paragem de emergência completa."
+ },
+ "iso-aef-database": {
+  "ask": [
+   "A minha alfaia funciona com o meu trator?",
+   "Ver na base de dados da AEF",
+   "Antes de comprar um semeador usado quero saber que funções dão com o meu terminal, onde vejo?",
+   "Compatibilidade ISOBUS"
+  ],
+  "answer": "Procure na base de dados AEF ISOBUS, na internet ou na aplicação: escolha trator, terminal e alfaia e mostra que funções trabalham juntas. Os produtos listados são certificados; um que não esteja pode funcionar, mas não está provado."
+ },
+ "iso-connectors": {
+  "ask": [
+   "Que fichas ISOBUS há?",
+   "A ficha redonda de 9 pinos",
+   "Há uma tomada redonda grande atrás e uma menor na cabina, o que vai onde no ISOBUS?",
+   "Tomada de trás e da cabina, qual a diferença?"
+  ],
+  "answer": "A alfaia liga na tomada traseira de 9 pinos com desengate; solta-se se o engate se desprender. A tomada da cabina é para um terminal ou caixa extra. Ponha a tampa quando não usar e afaste sujidade e água."
+ },
+ "iso-no-show": {
+  "ask": [
+   "A alfaia não aparece",
+   "Liguei e o ecrã fica vazio",
+   "O pulverizador está ligado mas não aparece página no terminal e já passou um bocado, o que vejo?",
+   "A alfaia ISOBUS não se vê"
+  ],
+  "answer": "Primeiro espere: o primeiro carregamento de uma alfaia pode demorar vários minutos. Depois confirme a ficha bem trancada, pinos limpos, ignição e alimentação da alfaia ligadas, e fusíveis. Reinicie com ela ligada e veja se a função UT está ativada."
+ },
+ "iso-two-terminals": {
+  "ask": [
+   "Tenho dois terminais ISOBUS",
+   "A alfaia abre no ecrã errado",
+   "Há o ecrã do trator e o meu terminal e as páginas da alfaia aparecem sempre no que não quero",
+   "Passar a alfaia para o outro monitor"
+  ],
+  "answer": "Cada terminal tem um número no barramento. Muitas alfaias têm uma regulação como \"VT number\" ou \"preferred VT\" que escolhe um. Defina-a no menu da alfaia, ou desligue a função de terminal no ecrã que não quer."
+ },
+ "iso-isoxml": {
+  "ask": [
+   "O que são ISO-XML e TASKDATA?",
+   "Carregar uma tarefa da pen",
+   "O programa de gestão exportou para uma pen e o terminal não mostra trabalhos, o que tem de lá estar?",
+   "O terminal não encontra o ficheiro do trabalho"
+  ],
+  "answer": "O ISO-XML é o formato de ficheiros ISOBUS para campos e trabalhos, com um ficheiro principal TASKDATA.XML, em geral numa pasta chamada TASKDATA. Ponha essa pasta na raiz da pen. Se for recusada, veja que versão do formato o terminal aceita."
+ },
+ "iso-prescription": {
+  "ask": [
+   "Como uso um mapa de aplicação?",
+   "Dose variável a partir de um mapa",
+   "Recebi um mapa com zonas para o adubo e quero que a alfaia o siga, o que preciso?",
+   "O distribuidor mudar a dose por zonas"
+  ],
+  "answer": "Precisa de uma alfaia que receba o sinal de dose, um terminal com TC-GEO ou função de mapas própria, e o mapa num formato que leia, ISO-XML ou shapefile. Confira unidades e dose por defeito, e vigie a primeira passagem."
+ },
+ "iso-non-isobus": {
+  "ask": [
+   "A minha alfaia não tem ISOBUS",
+   "Pulverizador antigo, posso usar?",
+   "Corte de secções numa máquina velha",
+   "O pulverizador é velho, com caixa de interruptores própria, o guiamento ainda ajuda ou tenho de comprar novo?"
+  ],
+  "answer": "O guiamento e o mapa de área trabalhada funcionam com qualquer alfaia. Para secções automáticas precisa de válvulas elétricas e um controlador que aceite ordens: um computador ISOBUS adaptado, ou uma caixa de secções. Pergunte o que serve à sua máquina."
+ },
+ "tyre-pressure": {
+  "ask": [
+   "Que pressão devem ter os pneus do trator?",
+   "Os pneus parecem moles, está certo?",
+   "Quantos bar nos pneus de trás?",
+   "Engatei uma alfaia pesada e não sei a que pressão encher"
+  ],
+  "answer": "Não há um número único. Veja o peso em cada pneu e tire a pressão da tabela do fabricante para essa carga e velocidade. No campo use a mais baixa que a tabela deixa, para agarrar e calcar menos a terra. Meça com os pneus frios."
+ },
+ "tyre-pressure-road": {
+  "ask": [
+   "A pressão é diferente na estrada e no campo?",
+   "Encho antes de ir para a estrada?",
+   "Os pneus gastam-se depressa no alcatrão",
+   "Ando metade do dia na estrada e metade a lavrar, uma pressão ou duas?"
+  ],
+  "answer": "Sim, se a tabela do pneu o disser. No campo quer-se pressão baixa para poupar o solo e agarrar melhor; na estrada depressa precisa de mais, contra o calor e o desgaste. Baixa demais para a carga ou velocidade estraga o pneu. Ajuste ao mudar de serviço, ou use o valor do caso mais exigente."
+ },
+ "ballast": {
+  "ask": [
+   "Quanto peso ponho à frente e atrás?",
+   "A frente fica leve quando levanto",
+   "Preciso de contrapesos?",
+   "Com o semeador atrás a direção nem se sente, o que faço ao peso?"
+  ],
+  "answer": "Só o que o trabalho pedir. Como guia, um trator de tração dianteira leva 35 a 40 por cento do peso à frente, um sem ela 25 a 35. Uma alfaia montada pede mais à frente, senão não vira. Peso a mais gasta gasóleo e calca o solo. Os valores estão no manual."
+ },
+ "wheel-slip-measure": {
+  "ask": [
+   "Como meço a patinagem das rodas?",
+   "As rodas estão a patinar demais?",
+   "Como sei se estou a patinar?",
+   "Este trator velho não tem indicador de patinagem, dá para a calcular no campo?"
+  ],
+  "answer": "Marque um pneu traseiro e dois pontos no campo. Conte as voltas entre eles com a alfaia a trabalhar e depois com ela levantada. Tire uma da outra, divida pela primeira e multiplique por 100. Com 10 voltas a trabalhar e 9 levantada são 10 por cento."
+ },
+ "wheel-slip-value": {
+  "ask": [
+   "Quanta patinagem é boa?",
+   "As rodas patinam quando puxo",
+   "Patina 20 por cento, e agora?",
+   "Sempre pensei que as rodas não deviam patinar nada a mobilizar, é verdade?"
+  ],
+  "answer": "Um pouco está certo: cerca de 8 a 12 por cento com tração dianteira, 10 a 15 com tração só atrás, no campo. Mais pede mais peso, menos pressão dentro da tabela, ou menos carga. Abaixo de 8 por cento costuma ser peso a mais."
+ },
+ "power-hop": {
+  "ask": [
+   "O trator salta quando puxa",
+   "Parece um cavalo aos pinotes em terra seca",
+   "Como paro o galope sob carga?",
+   "Quando puxo a fundo no restolho seco o trator todo começa a saltitar e tenho de aliviar"
+  ],
+  "answer": "Alivie já, os saltos castigam a transmissão. Depois ponha todos os pneus na pressão da tabela para o peso em cada eixo. Se com tração dianteira ainda saltar, suba a pressão da frente, até ao máximo do pneu, e mantenha a de trás baixa. Veja também a repartição do peso."
+ },
+ "four-wheel-drive": {
+  "ask": [
+   "Quando uso a tração às quatro rodas?",
+   "Posso deixar a tração da frente ligada o dia todo?",
+   "Os pneus da frente gastam-se muito depressa",
+   "Vou puxar um reboque num campo molhado e voltar para casa, deixo o eixo da frente ligado?"
+  ],
+  "answer": "Ligue quando precisa de força: terra molhada ou solta, puxar pesado, encostas, carregador em chão mole. Desligue em estradas duras, onde os pneus da frente se gastam depressa e a transmissão sofre. Ligue como o manual diz, não em velocidade de estrada."
+ },
+ "diff-lock": {
+  "ask": [
+   "Quando uso o bloqueio do diferencial?",
+   "Uma roda de trás patina e a outra está parada",
+   "O pedal para a roda que patina",
+   "Estou atascado com uma roda a rodar, posso pisar logo o bloqueio?"
+  ],
+  "answer": "Use quando uma roda de trás começa a patinar, a baixa velocidade. Não o engate com uma roda a rodar depressa e a outra parada; pare primeiro as rodas. Desligue antes de virar e nunca o use em estrada, senão não consegue virar."
+ },
+ "hitch-draft-position": {
+  "ask": [
+   "O que é controlo de esforço e de posição?",
+   "Que alavanca uso para lavrar?",
+   "Os braços não param de subir e descer",
+   "Meto a gadanheira e sobe e desce sozinha, que regulação está mal?"
+  ],
+  "answer": "O controlo de posição mantém os braços a uma altura: use-o em gadanheiras, distribuidores, pulverizadores e transporte. O de esforço levanta e baixa um pouco para a força ficar igual, para charruas e escarificadores. Para trabalhar em posição, baixe toda a alavanca de esforço."
+ },
+ "top-link": {
+  "ask": [
+   "Que comprimento deve ter o terceiro ponto?",
+   "A alfaia não fica nivelada",
+   "O escarificador enterra mais à frente que atrás",
+   "A charrua entra de bico mas atrás mal toca, o que rodo?"
+  ],
+  "answer": "Alongue ou encurte até o quadro ficar nivelado à profundidade de trabalho; o comprimento certo muda de alfaia para alfaia. Os furos no trator também contam: um furo mais alto faz o esforço reagir mais, o de baixo é o normal sem ele. Veja os dois manuais."
+ },
+ "implement-attach": {
+  "ask": [
+   "Como engato uma alfaia montada em segurança?",
+   "Os pinos dos braços não acertam",
+   "Fico no meio enquanto ele recua?",
+   "Estou sozinho e tenho de meter os braços de baixo nos pinos do distribuidor"
+  ],
+  "answer": "Trabalhe em chão firme e plano. Nunca fique entre o trator e a alfaia sem o travão de mão puxado, e pare o motor antes de meter cavilhas. Depois de engatar, levante devagar e confira que nada prende, bate na cabina ou separa o cardã."
+ },
+ "pto-speed": {
+  "ask": [
+   "Tomada de força a 540 ou 1000?",
+   "O veio não entra no estriado",
+   "Posso pôr um adaptador na tomada de força?",
+   "Comprei um distribuidor usado e não sei a que rotação o ligar"
+  ],
+  "answer": "Use a rotação para que a alfaia foi feita, indicada nela ou no manual. Um estriado de 540 costuma ter 6 estrias, o de 1000 tem 20 ou 21. Nunca os junte com adaptador: uma máquina de 540 a 1000 pode partir e projetar peças."
+ },
+ "pto-shaft-length": {
+  "ask": [
+   "Que comprimento deve ter o cardã?",
+   "O veio bate quando levanto",
+   "Tenho de cortar o cardã?",
+   "Todo virado e levantado o veio parece quase desencaixar ou encostar a fundo"
+  ],
+  "answer": "Nunca pode bater a fundo e tem de manter boa sobreposição esticado, em toda a subida e viragem. Confira devagar com o motor desligado. As proteções têm de o cobrir nos dois comprimentos e estar presas com corrente. Encurte só como o fabricante do veio manda."
+ },
+ "coupler-will-not-connect": {
+  "ask": [
+   "O engate rápido hidráulico não entra",
+   "A mangueira não encaixa na tomada",
+   "A ponta macho está dura como pedra",
+   "A mangueira esteve ao sol desde ontem e agora não a consigo ligar ao trator"
+  ],
+  "answer": "Há pressão presa. Baixe a alfaia, pare o motor e mexa a alavanca dessa válvula para trás e para a frente. Limpe as duas pontas e encaixe. Uma mangueira ao sol também guarda pressão. Nunca desaperte uma união com pressão: o óleo atravessa a pele."
+ },
+ "slow-lift": {
+  "ask": [
+   "O hidráulico está lento ou fraco",
+   "Os braços mal levantam",
+   "A frio levanta bem, quente não",
+   "Hoje de manhã a charrua sobe muito devagar e às vezes aos solavancos, o que é?"
+  ],
+  "answer": "Veja primeiro o nível do óleo, depois o filtro hidráulico e o ralo de aspiração. Solavancos quer dizer que entra ar: procure fugas do lado da aspiração. Se o óleo e os filtros estão bons, mande medir a pressão da bomba e da válvula de descarga."
+ },
+ "hydraulic-oil-warm": {
+  "ask": [
+   "Tenho de aquecer o óleo hidráulico?",
+   "O hidráulico dá esticões nas manhãs frias",
+   "Posso arrancar e sair logo com geada?",
+   "Está bem abaixo de zero, quanto deve o trator trabalhar antes de lhe pegar?"
+  ],
+  "answer": "Sim. Deixe o motor a meio regime sem carga antes de trabalho pesado; em muitos tratores o mesmo óleo serve a caixa e o hidráulico, e trabalhar com ele frio pode estragá-los. Poucos minutos chegam com tempo ameno, mais de 20 com geada forte. O manual indica os tempos."
+ },
+ "hydraulic-oil-hot": {
+  "ask": [
+   "O óleo hidráulico fica muito quente",
+   "Aviso de temperatura no hidráulico",
+   "A alavanca fica puxada e aquilo guincha",
+   "Com a ventoinha e o motor hidráulico a trabalhar o dia todo o óleo escalda"
+  ],
+  "answer": "Não segure a alavanca quando o cilindro chega ao fim: o óleo força a válvula de descarga e aquece. Limpe o radiador de óleo e os ralos, veja o nível, e confirme que o caudal regulado e o retorno da alfaia estão como diz o manual dela."
+ },
+ "hydraulic-leak": {
+  "ask": [
+   "Como procuro uma fuga hidráulica em segurança?",
+   "Pinga óleo debaixo do trator",
+   "Há um borrifo fino num tubo",
+   "O tubo do cilindro está todo molhado, posso passar a mão para ver?"
+  ],
+  "answer": "Nunca a procure com a mão: um jato fininho pode furar a pele. Pare o motor, baixe a alfaia, alivie a pressão e só depois veja. Para achar um borrifo passe um cartão ao longo do tubo. Troque mangueiras estragadas; não as remende."
+ },
+ "save-fuel": {
+  "ask": [
+   "Como gasto menos gasóleo?",
+   "O trator bebe que se farta",
+   "Preciso das rotações todas?",
+   "Ando a gradar com um trator grande a fundo, há maneira mais barata?"
+  ],
+  "answer": "Em trabalhos leves de tração meta uma mudança acima e alivie o acelerador para 70 a 80 por cento das rotações nominais: muitas vezes poupa uns 10 por cento. Não onde a tomada de força precisa da rotação. Se deitar fumo preto ou não responder ao acelerar, reduza."
+ },
+ "engine-does-not-crank": {
+  "ask": [
+   "Rodo a chave e não acontece nada",
+   "O motor de arranque só faz clique",
+   "Arranca muito molemente",
+   "Rodo a chave e é silêncio, acendem as luzes mas o motor não mexe"
+  ],
+  "answer": "Veja primeiro os bloqueios de segurança: embraiagem ou travão pisado, tomada de força desligada, alavancas em ponto morto, sentado. Clique ou volta lenta é bateria fraca ou mau cabo: limpe, aperte e carregue. Nunca faça ponte no arranque, o trator pode passar-lhe por cima."
+ },
+ "cranks-no-start": {
+  "ask": [
+   "O motor roda mas não pega",
+   "Dá, dá e não arranca",
+   "A bateria está boa mas não pega",
+   "Ontem andava bem, hoje roda bem e não quer pegar, o que vejo?"
+  ],
+  "answer": "Confirme que há gasóleo e a torneira está aberta, e escoe a água do separador. Filtro entupido ou ar nos tubos também o impedem, sobretudo depois de ficar a seco. Com frio espere que a luz das velas apague. Não insista muito; deixe o arranque arrefecer entre tentativas."
+ },
+ "bleed-fuel": {
+  "ask": [
+   "Fiquei sem gasóleo, como o sango?",
+   "Ar no sistema de combustível",
+   "Vai-se abaixo depois de mudar o filtro",
+   "O depósito esvaziou na cabeceira, enchi-o e continua sem pegar"
+  ],
+  "answer": "Encha o depósito e abra a torneira. Muitos tratores têm bomba manual ou sangram sozinhos; senão abra o parafuso de sangria no filtro e bombeie até não sair bolhas. Nunca desaperte os tubos dos injetores: a pressão ali atravessa a pele. O manual mostra o parafuso."
+ },
+ "cold-start": {
+  "ask": [
+   "Como arranco um motor a gasóleo com geada?",
+   "Não pega com o frio",
+   "Posso deitar spray de arranque?",
+   "Menos quinze lá fora e o trator velho só tosse, há maneira de o ajudar?"
+  ],
+  "answer": "Use as velas ou o aquecedor e espere pela luz, ou ligue um aquecedor de bloco umas horas. Tenha a bateria carregada e use gasóleo e óleo de inverno. Nunca deite spray de arranque num motor com velas ou aquecedor de admissão: pode explodir."
+ },
+ "diesel-gelling": {
+  "ask": [
+   "O gasóleo engrossou com o frio",
+   "O filtro está cheio de parafina",
+   "Pega e vai-se abaixo ao fim de um minuto com geada",
+   "Geada forte esta noite e não passa gasóleo, posso aquecer o filtro com chama?"
+  ],
+  "answer": "Nunca use chama nem maçarico no filtro ou depósito. Leve o trator para o quente ou espere tempo mais ameno, depois ponha um filtro novo. Encha com gasóleo de inverno antes da geada; o aditivo anticongelante ajuda, mas deita-se antes de parafinar."
+ },
+ "water-in-diesel": {
+  "ask": [
+   "Há água no gasóleo",
+   "A luz da água ou o copo do separador está cheio",
+   "Gasóleo turvo no copo de vidro",
+   "Vejo gotas e sujidade no copinho debaixo do filtro, como tiro aquilo?"
+  ],
+  "answer": "Com o motor desligado, abra o dreno debaixo do separador de água até sair gasóleo limpo, depois feche devagar. Veja todos os dias. Se continuar a vir água, o depósito ou o armazenamento está contaminado. Com frio e humidade mantenha os depósitos cheios para limitar a condensação."
+ },
+ "overheating": {
+  "ask": [
+   "O motor está a aquecer demais, o que faço?",
+   "O ponteiro da temperatura está no vermelho",
+   "Sai vapor debaixo do capô",
+   "A cortar erva num dia quente o ponteiro sobe todo e acende o aviso"
+  ],
+  "answer": "Pare o trabalho, estacione em segurança e deixe ao ralenti sem carga uns minutos, depois desligue. Não abra o tampão do radiador a quente: sai vapor a escaldar. Já frio, veja líquido de refrigeração, correia e sujidade nas redes e radiador. Se faltar líquido ou correia, pare já."
+ },
+ "radiator-cleaning": {
+  "ask": [
+   "Como limpo o radiador?",
+   "As redes estão cheias de palha",
+   "O pó tapa a grelha",
+   "Na palha a temperatura sobe de hora a hora, o que limpo e como?"
+  ],
+  "answer": "Primeiro pare o motor. Tire as redes e limpe-as, depois veja os radiadores atrás: os do hidráulico e do ar condicionado também entopem. Use ar ou água com cuidado, um jato forte dobra as alhetas. Com pó veja várias vezes ao dia."
+ },
+ "black-smoke": {
+  "ask": [
+   "Sai fumo preto do escape",
+   "Deita fumo preto em carga",
+   "Fumo preto é mau?",
+   "Quando puxo a grade pesada deita nuvens pretas, mais que antes"
+  ],
+  "answer": "Fumo preto é gasóleo a mais para o ar que entra. Reduza ou alivie a carga, depois veja o filtro de ar. Se continuar, mande verificar a qualidade do gasóleo e os injetores."
+ },
+ "white-smoke": {
+  "ask": [
+   "Fumo branco no escape",
+   "Deita branco ao arrancar",
+   "O fumo cheira a gasóleo cru",
+   "Em manhãs frias sai fumo branco, é problema, quando me devo preocupar?"
+  ],
+  "answer": "Um pouco no arranque a frio que passa ao aquecer não costuma ser nada. Fumo branco que fica pode ser gasóleo por queimar, de um injetor mau ou gasóleo fraco, ou líquido de refrigeração no motor. Se o nível do líquido baixar, pare e mande ver."
+ },
+ "blue-smoke": {
+  "ask": [
+   "Fumo azul no escape",
+   "O motor gasta óleo",
+   "Atesto óleo e deita fumo azul",
+   "Desde a mudança de óleo fumega azul, meti a mais?"
+  ],
+  "answer": "Fumo azul é óleo a arder. Veja o nível: óleo a mais, ou o tipo errado, pode causar isso. Se o nível estiver certo e continuar, os segmentos ou retentores das válvulas podem estar gastos, mande ver."
+ },
+ "oil-pressure-lamp": {
+  "ask": [
+   "Acendeu a luz da pressão do óleo",
+   "Luz vermelha da almotolia a trabalhar",
+   "A pressão do óleo caiu, posso ir até casa?",
+   "Uma luz vermelha do óleo piscou e ficou acesa no meio do campo, e agora?"
+  ],
+  "answer": "Desligue já o motor. Espere, veja o nível do óleo em terreno plano e procure fugas. Ateste se estiver baixo. Se a luz continuar com o nível certo, não o ponha a trabalhar: reboque-o ou chame um mecânico, senão pode ficar sem motor."
+ },
+ "warning-lamps": {
+  "ask": [
+   "O que querem dizer as luzes de aviso?",
+   "Acendeu uma luz no painel",
+   "Devo parar por causa desta luz?",
+   "Acendeu um símbolo laranja esquisito e o trator anda bem, posso continuar?"
+  ],
+  "answer": "Vermelho é parar já e achar a causa, sobretudo pressão do óleo, temperatura ou travões. Amarelo ou laranja é ter cuidado e ver em breve. Uma luz que fica acesa depois de arrancar tem de ser vista. Procure o símbolo no manual, as marcas diferem."
+ },
+ "charge-lamp": {
+  "ask": [
+   "A luz da bateria fica acesa",
+   "O alternador não carrega",
+   "A bateria vai abaixo a andar",
+   "A luz de carga está acesa enquanto trabalho, posso continuar?"
+  ],
+  "answer": "O alternador não está a carregar. Pare em breve e veja a correia: partida ou frouxa também faz o motor aquecer, por isso vigie a temperatura. Confira os cabos. Se a correia estiver boa, mande reparar o sistema de carga antes que a bateria se esgote."
+ },
+ "power-loss": {
+  "ask": [
+   "O trator perdeu força",
+   "Já não puxa o que puxava",
+   "O motor vai-se abaixo em carga",
+   "Há dias que anda mole e morre em qualquer subida, por onde começo?"
+  ],
+  "answer": "Comece pelo ar e pelo gasóleo: veja o filtro de ar e o indicador dele, depois gasóleo sujo ou pouco e o filtro de gasóleo. Se o motor estiver só sobrecarregado, reduza ou alivie a carga."
+ },
+ "air-filter": {
+  "ask": [
+   "De quanto em quanto limpo o filtro de ar?",
+   "O indicador do filtro de ar está vermelho",
+   "Soprar o elemento filtrante",
+   "Devo bater o filtro na roda todas as noites para sair o pó?"
+  ],
+  "answer": "Trate-o quando o indicador ou o manual mandam, não por hábito: cada limpeza pode estragá-lo. Nunca o bata. Se soprar, pouca pressão, no máximo cerca de 2 bar, de dentro para fora, e procure furos contra a luz. Troque se estiver danificado ou depois de poucas limpezas."
+ },
+ "adblue": {
+  "ask": [
+   "O que devo saber sobre o AdBlue?",
+   "O AdBlue congelou",
+   "Como guardo o AdBlue limpo?",
+   "O jerricã de AdBlue pode ficar ao sol junto ao barracão o verão todo?"
+  ],
+  "answer": "Guarde fechado, limpo e fora do sol, de preferência abaixo de 25 graus. Use funil e regador só para isso, a sujidade estraga o sistema de escape. Congela a cerca de menos 11 e volta a servir depois de descongelar. Lave os salpicos com água."
+ },
+ "adblue-in-diesel": {
+  "ask": [
+   "Meti AdBlue no depósito do gasóleo",
+   "Líquido errado no depósito",
+   "Gasóleo no depósito do AdBlue",
+   "Sem querer caiu um bocado do líquido azul no gasóleo, posso gastá-lo assim?"
+  ],
+  "answer": "Não ligue o motor, ou pare-o já se estiver a trabalhar. O AdBlue é quase só água e estraga bomba e injetores. Mande escoar o depósito e verificar o sistema. O mesmo se foi gasóleo para o depósito do AdBlue."
+ },
+ "dpf-regeneration": {
+  "ask": [
+   "O que é a regeneração e posso pará-la?",
+   "A luz do filtro de escape pisca",
+   "Regeneração parado",
+   "Pede para limpar o filtro de partículas e estou num restolho seco, o que faço?"
+  ],
+  "answer": "O filtro do escape está a queimar a fuligem e fica muito quente. Deixe acabar quando for seguro, e não ande sempre a adiar. Se pedir limpeza parado, vá primeiro para sítio aberto, longe de palha, seara seca e edifícios, e inicie como diz o manual."
+ },
+ "greasing": {
+  "ask": [
+   "De quanto em quanto devo lubrificar?",
+   "Que copos de massa lubrifico?",
+   "Os pinos chiam",
+   "Só meto massa quando me lembro, como é uma rotina com juízo?"
+  ],
+  "answer": "Siga o quadro do manual: articulações do eixo dianteiro e mangas, tirantes, articulações dos braços e cruzetas do cardã são os pontos usuais, muitas vezes de 50 em 50 horas. Mais vezes com água e lama, e depois de lavar. Um pouco em cada chega."
+ },
+ "daily-check": {
+  "ask": [
+   "O que devo ver todas as manhãs?",
+   "Antes de sair com o trator",
+   "Volta ao trator antes de arrancar",
+   "Quero uma rotina rápida para nada me apanhar de surpresa no campo"
+  ],
+  "answer": "Dê a volta: poças por baixo, óleo do motor, refrigeração, óleo hidráulico e gasóleo, pneus e porcas das rodas, correia, proteções e a da tomada de força, luzes, cinto e extintor. Depois teste travões e direção e veja as luzes apagarem."
+ },
+ "winter-storage": {
+  "ask": [
+   "Como guardo o trator no inverno?",
+   "Vai ficar parado meses",
+   "Arrumar a máquina",
+   "O trator da ceifeira não mexe até à primavera, o que lhe faço agora?"
+  ],
+  "answer": "Lave, encha o depósito, veja o anticongelante e mude o óleo usado do motor. Lubrifique e unte também as hastes dos cilindros à vista. Encha os pneus um pouco mais. Carregue a bateria e mantenha-a carregada, ou tire-a. Deixe a embraiagem desengatada se o manual aconselhar."
+ },
+ "battery-charging": {
+  "ask": [
+   "Como carrego a bateria do trator?",
+   "Ficou sem bateria parado",
+   "Atestar a água da bateria",
+   "Posso carregá-la durante a noite no barracão fechado?"
+  ],
+  "answer": "Carregue em sítio arejado, longe de faíscas e chamas: liberta gás que pode explodir. Ponha e tire as pinças só com o carregador desligado. Nunca carregue uma bateria congelada. Se as células abrem, o ácido tem de tapar as placas; ateste com água destilada."
+ },
+ "jump-start": {
+  "ask": [
+   "Como arranco o trator com cabos?",
+   "Ordem dos cabos de bateria",
+   "Que cabo se liga primeiro?",
+   "A bateria está morta no pátio e o vizinho veio com a carrinha para ajudar"
+  ],
+  "answer": "Só a mesma tensão, veículos sem se tocarem, em ponto morto, travados. Vermelho no mais descarregado, depois no mais do outro; preto no menos do outro, depois em metal limpo do trator parado, longe da bateria. Retire pela ordem inversa. Nunca numa bateria congelada; arranque sentado."
+ },
+ "air-conditioning": {
+  "ask": [
+   "O ar condicionado não arrefece",
+   "A cabina é um forno",
+   "Não sai ar frio na cabina",
+   "Desde a colheita sopra mas quase não está mais fresco que lá fora"
+  ],
+  "answer": "Limpe a rede do condensador à frente e os filtros de ar novo e de recirculação da cabina; entupidos são a causa usual. Veja a correia do compressor. Se continuar quente, mande um técnico habilitado ver o gás."
+ },
+ "cab-filter": {
+  "ask": [
+   "Que filtro de cabina preciso para pulverizar?",
+   "Cheira-me a calda na cabina",
+   "O filtro de pólen normal chega com produtos fitofarmacêuticos?",
+   "Filtro de carvão da cabina"
+  ],
+  "answer": "Um filtro de pó não trava vapores. Para pulverizar use filtro de carvão ativado se a sua cabina e o rótulo do produto o pedirem, e troque como diz o fabricante, muitas vezes cada campanha. Não espere pelo cheiro. Guarde-o num saco."
+ },
+ "steering-play": {
+  "ask": [
+   "Quanta folga na direção é demais?",
+   "O volante está solto",
+   "Na estrada anda a passear",
+   "Rodo bastante o volante antes de as rodas mexerem, isso conta para a direção automática?"
+  ],
+  "answer": "Conta: a folga pode fazer a direção automática passear ou andar à procura. Rode o volante devagar para um lado e outro e veja cada ligação da caixa às rodas: tirantes, rótulas, pivot do eixo, cubos. Troque ou aperte o que mexer antes de afinar a direção."
+ },
+ "kingpin-wear": {
+  "ask": [
+   "Como vejo o desgaste do eixo dianteiro?",
+   "A roda da frente abana",
+   "Folga nos pernos das mangas",
+   "Os pneus da frente gastam-se de forma estranha e há um toque à frente quando viro"
+  ],
+  "answer": "Estacione em segurança, travado, motor desligado, e apoie o eixo com a roda no ar. Alavanque a roda para cima e para baixo e empurre para os lados, a ver pernos das mangas, rolamento e rótulas. Folga clara tem de ser reparada; massa nova só a esconde."
+ },
+ "wheel-nuts": {
+  "ask": [
+   "Quando reaperto as porcas das rodas?",
+   "Há uma porca da roda solta",
+   "Depois de mudar uma roda confiro?",
+   "Mudei a largura de via ontem, um aperto chega?"
+  ],
+  "answer": "Depois de mexer numa roda, reaperte passadas as primeiras horas de trabalho e outra vez até as porcas ficarem firmes, e veja muitas vezes num trator novo. Use chave dinamométrica e o valor do manual, muda com o modelo e o eixo. Nunca ande com uma roda solta."
+ },
+ "towing": {
+  "ask": [
+   "Onde prendo um cabo de reboque no trator?",
+   "O trator atascou-se, como o puxo?",
+   "Corrente no terceiro ponto?",
+   "Quero arrastar um reboque pesado para fora da vala, onde é seguro prender a corrente?"
+  ],
+  "answer": "Puxe só pela barra de tração ou pelo ponto de reboque do fabricante. Nunca pelo terceiro ponto, eixo traseiro ou algo acima da barra: o trator pode virar para trás num instante. Puxe suavemente, sem esticões, e afaste as pessoas da corrente."
+ },
+ "trailer-coupling": {
+  "ask": [
+   "Como engato e desengato um reboque em segurança?",
+   "Engatar o reboque",
+   "Posso ficar entre os dois?",
+   "Estou a recuar até ao reboque sozinho, qual é a ordem segura?"
+  ],
+  "answer": "Antes de se meter no meio, puxe o travão, desligue o motor e tire a chave. Depois de engatar, confirme que a cavilha ou o fecho está travado e faça um puxão leve. Antes de desengatar, trave e calce o reboque para não rolar."
+ },
+ "air-brakes": {
+  "ask": [
+   "Como ligo os travões de ar do reboque?",
+   "Tubos de ar vermelho e amarelo",
+   "Os travões do reboque não destravam",
+   "Tenho um reboque grande com duas mangueiras de ar, qual vai onde e o que vejo?"
+  ],
+  "answer": "Puxe primeiro os dois travões de estacionamento. Limpe as uniões, ligue a amarela, o sinal de travagem, e depois a vermelha, a alimentação. Se o reboque mexer, tire já a vermelha. Deixe encher o ar e experimente os travões antes da estrada. Desengate só com o travão do reboque puxado."
+ },
+ "air-tank-drain": {
+  "ask": [
+   "Devo purgar o depósito de ar do reboque?",
+   "Sai água do depósito de ar",
+   "Os travões gelam no inverno",
+   "Os travões de ar andam esquisitos com a geada, pode haver água lá dentro?"
+  ],
+  "answer": "Sim. O ar comprimido deixa água e óleo nos depósitos, que podem estragar ou gelar os travões. Abra o purgador de cada depósito regularmente, todos os dias com humidade ou geada, até sair só ar, e feche."
+ },
+ "slope-tractor": {
+  "ask": [
+   "Como trabalhar em segurança numa encosta?",
+   "O terreno é muito inclinado",
+   "Tenho medo que o trator tombe na descida",
+   "Tenho de lavrar a encosta atrás de casa, como é que a faço?"
+  ],
+  "answer": "Ponha o cinto e conduza só um trator com cabina de segurança. Evite encostas molhadas ou geladas e bordas de valas. Vire a subir, e desça a direito numa mudança baixa escolhida lá em cima, nunca em ponto morto. Na dúvida, não vá a esse terreno."
+ },
+ "power-line-contact": {
+  "ask": [
+   "A máquina tocou numa linha elétrica",
+   "A barra ficou presa nos fios da luz",
+   "Faíscas num cabo aéreo, socorro",
+   "O pulverizador dobrado apanhou os cabos e eu ainda estou sentado no trator"
+  ],
+  "answer": "Fique na cabina e não deixe ninguém aproximar-se. Se puder, conduza a máquina para longe da linha. Ligue para a companhia da eletricidade e para o número de emergência. Só se estiver a arder: salte longe com os pés juntos, nunca toque na máquina e no chão ao mesmo tempo, e afaste-se aos pulinhos, sempre de pés juntos. Volte só quando lhe disserem que a linha está sem corrente."
+ },
+ "power-line-avoid": {
+  "ask": [
+   "Como me mantenho longe das linhas elétricas?",
+   "Passa uma linha por cima do meu campo",
+   "Altura da máquina perto dos fios",
+   "Antes de pulverizar uma terra arrendada com postes, em que devo pensar?"
+  ],
+  "answer": "Veja onde estão as linhas antes de começar e planeie o percurso e as entradas à volta delas. Abra e feche barras, levante basculantes e cargas bem longe delas. Trate todas as linhas como se tivessem corrente. Não avalie a distância a olho: pergunte ao dono da linha a que distância pode chegar."
+ },
+ "electric-shock": {
+  "ask": [
+   "Alguém apanhou um choque elétrico",
+   "Ele continua agarrado ao cabo com corrente",
+   "Choque com a máquina de soldar",
+   "O meu colega ficou colado a uma extensão estragada e não larga, o que faço?"
+  ],
+  "answer": "Ligue para o número de emergência. Fique bem longe de uma linha de alta tensão. Numa tomada ou cabo: não toque na pessoa com a corrente ligada, desligue primeiro a corrente. Se não conseguir, ponha-se sobre algo seco e afaste o cabo com uma vassoura de madeira seca. Se a pessoa não respirar, comece as compressões no peito. Mesmo que pareça estar tudo bem: ao médico."
+ },
+ "pto-entanglement": {
+  "ask": [
+   "Alguém ficou preso no veio da tomada de força",
+   "A roupa enrolou-se no cardã",
+   "Ajuda, o veio apanhou-lhe o braço",
+   "O meu pai está enrolado no veio do distribuidor e o trator ainda trabalha"
+  ],
+  "answer": "Desligue o motor, tire a chave e ligue para o número de emergência. Nunca faça o veio andar para trás com o motor, e deixe o desencarceramento para os socorristas. Comprima com força uma hemorragia grande. Mantenha a pessoa quente e quieta. Se não respirar, comece as compressões no peito."
+ },
+ "pto-safety": {
+  "ask": [
+   "Como me protejo da tomada de força?",
+   "A proteção do cardã está partida",
+   "Posso passar por cima do veio a rodar?",
+   "Debruço-me muitas vezes sobre o veio a rodar para ver a máquina, é mesmo perigoso?"
+  ],
+  "answer": "O veio enrola a roupa em menos de um segundo. Desligue a tomada de força e o motor antes de se chegar perto, desentupir ou afinar. Nunca passe por cima de um veio a rodar. Nunca tire as proteções, e troque as partidas. Use roupa justa e prenda o cabelo comprido."
+ },
+ "unblock-machine": {
+  "ask": [
+   "A enfardadeira ou a gadanheira entupiu, como limpo?",
+   "Há qualquer coisa encravada na frente de corte",
+   "Posso puxar com a máquina a trabalhar?",
+   "A palha está presa na entrada e era só um segundo para a arrancar"
+  ],
+  "answer": "Nunca puxe enquanto a máquina se puder mexer. Desengate o acionamento, pare o motor, tire a chave e espere que tudo esteja parado. Calce as partes levantadas. Depois desentupa, com uma ferramenta se puder."
+ },
+ "under-raised-implement": {
+  "ask": [
+   "Posso trabalhar debaixo de uma alfaia levantada?",
+   "Mudar os bicos da charrua por baixo",
+   "O hidráulico chega para a segurar?",
+   "Preciso de lubrificar uma coisa por baixo e a alfaia está só nos braços"
+  ],
+  "answer": "Não, enquanto for só o hidráulico a segurá-la: pode descair devagar ou cair de repente. Ponha-a em cavaletes ou calços firmes, depois desligue o motor e tire a chave antes de se meter debaixo."
+ },
+ "tractor-tipping": {
+  "ask": [
+   "O que faço se o trator começar a virar?",
+   "O trator vai capotar",
+   "Devo saltar fora?",
+   "Estou num talude e sinto as rodas de cima a levantar, o que faço nesse momento?"
+  ],
+  "answer": "Fique na cabina, agarre bem o volante e não tente saltar. O cinto mantém-no dentro da estrutura que o protege, por isso ponha-o antes de acontecer alguma coisa. Sem cabina nem arco de segurança nada o protege: não vá a encostas. Nunca leve ferramentas soltas na cabina: voam por todo o lado."
+ },
+ "overturn-casualty": {
+  "ask": [
+   "Um trator virou-se em cima de alguém",
+   "Há uma pessoa presa debaixo do trator",
+   "Trator de pernas para o ar na vala",
+   "Encontrei o vizinho debaixo do trator virado, o motor ainda trabalha, o que faço primeiro?"
+  ],
+  "answer": "Ligue para o número de emergência. Aproxime-se pela parte de cima do terreno, nunca pelo lado para onde pode rolar, e atenção a fogo do combustível derramado. Pare o motor se o puder fazer com segurança e calce as rodas para nada rolar. Não levante o trator, deixe isso para os socorristas. Comprima as hemorragias e vigie a respiração."
+ },
+ "machine-fire": {
+  "ask": [
+   "O trator ou a ceifeira está a arder",
+   "Sai fumo e chamas do motor",
+   "Fogo no campo por causa da máquina",
+   "Cheira-me a queimado e vejo chamas junto ao escape da ceifeira, e agora?"
+  ],
+  "answer": "Pare, desligue o motor, saia e ligue para o número de emergência. Só use o extintor num fogo pequeno e com a saída livre nas costas. Fique bem afastado, do lado de onde sopra o vento, para o fumo e as chamas irem para longe de si: pneus e tubos podem rebentar."
+ },
+ "fire-prevention": {
+  "ask": [
+   "Como evito que a ceifeira pegue fogo?",
+   "Junta-se pó e palha no motor",
+   "Que extintores devo levar?",
+   "Está muito seco e ventoso esta semana, o que faço antes de começar para reduzir o risco de incêndio?"
+  ],
+  "answer": "Sopre a palha e o pó todos os dias, sobretudo junto ao escape e ao motor. Repare fugas de gasóleo e óleo e procure rolamentos quentes e fios danificados. Leve dois extintores na ceifeira e tenha perto um trator com grade de discos para abrir um aceiro."
+ },
+ "oil-injection": {
+  "ask": [
+   "Entrou-me óleo hidráulico na pele",
+   "Uma fuga fininha furou-me o dedo",
+   "A bomba de massa injetou-me massa na mão",
+   "É só um pontinho do tubo e quase não dói, preciso mesmo de médico?"
+  ],
+  "answer": "Vá já ao hospital, mesmo que pareça pequeno e não doa: precisa de operação, e esperar pode custar a mão. Não esprema, não ponha gelo, não coma nem beba nada. Diga que entrou óleo sob alta pressão e leve o nome do óleo."
+ },
+ "chemical-in-eye": {
+  "ask": [
+   "Saltou-me um químico para o olho",
+   "Calda concentrada nos olhos",
+   "Arde-me muito a vista com adubo líquido",
+   "Salpicou-me produto ao encher e agora arde-me um olho, o que faço primeiro?"
+  ],
+  "answer": "Ponha já o olho debaixo de água a correr suavemente, pelo menos 20 minutos, com as pálpebras abertas, de modo que escorra para longe do outro olho. Tire as lentes de contacto se for fácil. Peça a alguém para ligar entretanto para o número de emergência. Leve o rótulo consigo."
+ },
+ "chemical-on-skin": {
+  "ask": [
+   "Entornei pesticida ou ácido na pele",
+   "A roupa está encharcada de produto químico",
+   "Caiu-me calda por cima toda",
+   "O bidão rebentou ao despejar e escorreu para dentro da bota, o que faço?"
+  ],
+  "answer": "Ligue para o número de emergência. Tire, com luvas, a roupa que apanhou o produto e sacuda o pó seco da pele. Depois lave com muita água a correr durante cerca de uma hora. Não ponha mais nada. Guarde o rótulo para o médico."
+ },
+ "slurry-gas": {
+  "ask": [
+   "Alguém caiu junto à fossa do chorume",
+   "Fico tonto a mexer o chorume",
+   "Cheira a ovos podres",
+   "O meu colega desmaiou ao pé do tanque com o agitador a trabalhar, entro lá?"
+  ],
+  "answer": "Não entre: quem entra para ajudar também morre. Fique onde o ar é puro, ligue para o número de emergência e diga que é gás de chorume. Antes de agitar escolha um dia ventoso, tire pessoas e animais, abra tudo e fique longe nos primeiros 30 minutos. Não pode confiar no nariz."
+ },
+ "silo-gas": {
+  "ask": [
+   "O gás do silo é perigoso depois de encher?",
+   "Névoa amarela ou cheiro a lixívia no silo",
+   "Quando posso subir para dentro do silo?",
+   "Enchemos o silo torre com milho há uns dias e querem entrar para o nivelar"
+  ],
+  "answer": "Sim, pode matar, e o mal pode só aparecer horas depois. Forma-se nas primeiras três semanas após encher: fique fora e areje o silo antes de alguém entrar. Se o respirou, vá já ao médico, mesmo sentindo-se bem. Se houver alguém caído lá dentro, não entre: ligue para o número de emergência."
+ },
+ "grain-bin": {
+  "ask": [
+   "Posso entrar no silo de grão?",
+   "O grão fez abóbada e não corre",
+   "Alguém está a afundar-se no cereal",
+   "A saída entupiu e pensei descer para cima do grão para o furar, pode ser?"
+  ],
+  "answer": "Não: o grão a correr puxa-o para baixo em segundos, e uma crosta pode partir. Desligue o sem-fim, bloqueie-o e desentupa por fora. Se o grão prendeu alguém: sem-fim desligado, não entre, ligue para o número de emergência e deixe o ventilador de arejamento a trabalhar sem aquecimento."
+ },
+ "heatstroke": {
+  "ask": [
+   "Alguém apanhou um golpe de calor",
+   "Está confuso e a ferver",
+   "Sinto-me tonto e enjoado com o calor",
+   "O meu ajudante deixou de suar, diz disparates e escalda, o que faço?"
+  ],
+  "answer": "Confuso, pele quente, convulsões ou desmaio: ligue para o número de emergência, leve a pessoa para a sombra e arrefeça-a já com panos molhados e fazendo-lhe vento. Se desmaiar mas respirar, deite-a de lado. Se for só tontura e suor: sombra, água para beber, refrescar a pele, e ligue se não melhorar em 30 minutos."
+ },
+ "sting-allergy": {
+  "ask": [
+   "Uma vespa picou-me e estou a inchar",
+   "Alergia à picada de abelha",
+   "A garganta está a fechar depois de uma picada",
+   "Uns minutos depois da picada incham-me os lábios e custa-me respirar"
+  ],
+  "answer": "Falta de ar, garganta ou língua inchada, ou sensação de desmaio: use já a caneta de adrenalina se houver e ligue para o número de emergência. Deite-se com as pernas levantadas, ou sente-se se custar respirar, e não se levante. Tire da pele o ferrão do inseto. Se não melhorar em 5 minutos, use uma segunda caneta."
+ },
+ "severe-bleeding": {
+  "ask": [
+   "Hemorragia grande, o que faço?",
+   "Um corte fundo que não estanca",
+   "Sangue a esguichar da perna",
+   "Cortei-me na faca da gadanheira, sai sangue a jorros e estou sozinho"
+  ],
+  "answer": "Comprima a ferida com força com um pano limpo e não largue. Ligue para o número de emergência, telefone em alta voz. Deixe na ferida o que lá estiver espetado e comprima ao lado. Se o pano ficar ensopado, ponha outro e carregue mais. Se um braço ou perna continuar a sangrar muito, pergunte na chamada se deve pôr um torniquete."
+ },
+ "burns": {
+  "ask": [
+   "Como trato uma queimadura?",
+   "Queimei-me no escape a ferver",
+   "Água do radiador a escaldar no braço",
+   "Toquei no coletor e a pele está a fazer bolhas, ponho alguma pomada?"
+  ],
+  "answer": "Ponha debaixo de água fresca a correr durante 20 minutos. Tire anéis e roupa junto à queimadura, mas nada que esteja colado. Depois cubra com película aderente, solta. Nada de cremes nem manteiga, não rebente bolhas. Se for grande, funda, na cara, ou de eletricidade ou químicos, ligue para o número de emergência."
+ },
+ "working-alone": {
+  "ask": [
+   "Trabalho sozinho, como fico em segurança?",
+   "Ninguém sabe onde eu ando",
+   "Onde não há rede no telemóvel",
+   "Vou pulverizar tarde em terras longe sozinho, que combinação faço em casa?"
+  ],
+  "answer": "Diga a alguém para onde vai e quando volta, e combinem horas para dar notícias e o que fazer se falhar. Garanta que consegue pedir ajuda se se magoar. Deixe trabalhos arriscados, como cisternas ou chorume, para quando tiver companhia."
+ },
+ "children": {
+  "ask": [
+   "O meu filho pode andar comigo no trator?",
+   "Os miúdos brincam no pátio da quinta",
+   "Levar passageiro na cabina",
+   "O meu pequeno quer ir sentado ao meu lado enquanto trabalho, pode ser?"
+  ],
+  "answer": "O trator não é lugar para crianças pequenas: caem, distraem ou tocam numa alavanca. Em muitos países a lei proíbe-o. Dê-lhes um sítio vedado para brincar, longe do trabalho. Ao sair de uma máquina, baixe tudo, puxe o travão e tire a chave."
+ },
+ "thunderstorm": {
+  "ask": [
+   "Trovoada quando estou no campo",
+   "Vem aí um temporal",
+   "A cabina do trator protege dos raios?",
+   "Ouço trovões e estou ao descoberto num trator velho sem cabina"
+  ],
+  "answer": "Pare e abrigue-se num edifício ou numa cabina de metal fechada, janelas fechadas, sem tocar em metal. Um trator aberto não protege: saia dele. Afaste-se de árvores, postes e vedações de arame. Só retome 30 minutos depois do último trovão."
+ },
+ "road-wide-implement": {
+  "ask": [
+   "O que verifico antes de ir para a estrada?",
+   "Levar uma alfaia larga na estrada",
+   "Tenho de unir os pedais do travão?",
+   "Tenho de atravessar a aldeia com o escarificador largo ao anoitecer, como faço em segurança?"
+  ],
+  "answer": "Feche e trave a alfaia, una os pedais de travão, bloqueio do diferencial desligado, cavilhas postas. Luzes, pirilampo e placa de veículo lento limpos e visíveis. Mantenha peso à frente para a direção. Abrande antes das curvas. Regras de largura, escolta e luzes dependem do país."
+ },
+ "tiredness": {
+  "ask": [
+   "Estou muito cansado mas o trabalho tem de se fazer",
+   "Estou a adormecer ao volante",
+   "Dias compridos na colheita",
+   "Com a direção automática fico com sono à noite, o que ajuda?"
+  ],
+  "answer": "Pare quando a atenção começar a fugir: o cansaço atrasa as reações. Uma sesta de uns 20 minutos ajuda, depois desperte bem antes de trabalho arriscado. Muito cuidado ao fim do dia e entre as 2 e as 6 da manhã, e reparta o trabalho."
+ },
+ "cpr": {
+  "ask": [
+   "Uma pessoa não está a respirar",
+   "Como faço compressões no peito?",
+   "Reanimação, depressa, o coração parou",
+   "O meu pai está ali deitado, não responde e não o vejo respirar"
+  ],
+  "answer": "Ligue para o número de emergência, telefone em alta voz. Deite a pessoa de costas, ponha as duas mãos no meio do peito e carregue 5 a 6 centímetros para baixo, duas vezes por segundo, sem parar. Mande alguém buscar um desfibrilhador: o aparelho diz-lhe o que fazer. Continue até chegar ajuda."
+ },
+ "unconscious": {
+  "ask": [
+   "Pessoa inconsciente mas a respirar",
+   "Posição lateral de segurança",
+   "Como viro alguém de lado?",
+   "Caiu do reboque e não responde, mas o peito sobe e desce"
+  ],
+  "answer": "Ligue para o número de emergência. Vire a pessoa de lado com a cabeça inclinada para trás, para as vias respiratórias ficarem abertas; depois de uma queda, mantenha cabeça e costas alinhadas. Vigie sempre a respiração: se parar, vire-a de barriga para cima e comece as compressões no peito. Não dê nada a beber."
+ },
+ "heart-attack": {
+  "ask": [
+   "Será um ataque cardíaco?",
+   "Tenho uma dor no peito",
+   "Aperto no peito, braço esquerdo a doer e suores",
+   "O vizinho está agarrado ao peito e ficou cinzento, o que faço?"
+  ],
+  "answer": "Dor em aperto no peito, muitas vezes para o braço, pescoço ou queixo, suor, falta de ar: ligue já para o número de emergência. Pare o trator, sente-se encostado para trás e não faça mais nada. Não vá a conduzir. Se a pessoa desmaiar e não respirar, comece as compressões no peito."
+ },
+ "stroke": {
+  "ask": [
+   "Será um AVC?",
+   "Tem a boca descaída de um lado",
+   "De repente começou a falar sem nexo",
+   "O meu pai não consegue levantar o braço e mal o percebo"
+  ],
+  "answer": "Peça à pessoa para sorrir, levantar os dois braços e dizer uma frase. Se a boca estiver descaída de um lado, um braço cair ou a fala estiver enrolada, ligue já para o número de emergência, mesmo que passe. Fixe quando começou. Não dê nada a comer nem a beber."
+ },
+ "choking": {
+  "ask": [
+   "Alguém está engasgado",
+   "Tem qualquer coisa presa na garganta",
+   "Não consegue respirar, estava a comer",
+   "Engoliu mal e não lhe entra ar, como tiro aquilo?"
+  ],
+  "answer": "Se consegue tossir, deixe tossir. Se não, incline a pessoa para a frente e dê cinco pancadas fortes entre as omoplatas, depois abrace-a por trás, com o punho acima do umbigo, e dê cinco puxões fortes para dentro e para cima. Vá alternando pancadas e puxões e ligue para o número de emergência. A um bebé nunca dê puxões na barriga: carregue cinco vezes no meio do peito. Se desmaiar, comece a reanimação com compressões no peito."
+ },
+ "choking-baby": {
+  "ask": [
+   "O meu bebé está a sufocar",
+   "Bebé engasgado, depressa",
+   "O bebé engoliu qualquer coisa, está a ficar azul e não faz barulho nenhum",
+   "O que faço se um bebé com menos de um ano se engasgar?"
+  ],
+  "answer": "Deite o bebé de cara para baixo sobre a sua coxa, ao comprido, segure-lhe a cabeça, mais baixa do que o corpo, e dê cinco pancadas secas entre as omoplatas com a base da palma da mão. Depois vire-o de cara para cima e, com dois dedos, carregue cinco vezes, com movimentos secos, no meio do peito. Vá alternando e ligue para o número de emergência. Nunca carregue na barriga. Se desmaiar, diga-o ao telefone: dizem-lhe o que fazer."
+ },
+ "broken-bone": {
+  "ask": [
+   "Acho que o osso está partido",
+   "Partiu a perna",
+   "Caiu e não se aguenta no pé",
+   "A vaca deu-me um coice e tenho o braço torto"
+  ],
+  "answer": "Não mexa, deixe como está e apoie com um casaco ou almofada acima e abaixo da fratura. Nunca endireite. Comprima com um pano limpo uma ferida a sangrar. Se a pessoa não se conseguir mexer, se o osso estiver à vista, ou a mão ou o pé dormente, ligue para o número de emergência. Senão vá ao hospital, sem comer nem beber."
+ },
+ "hypothermia": {
+  "ask": [
+   "Alguém está gelado de frio",
+   "Caiu em água gelada",
+   "Há horas ao frio e não para de tremer",
+   "Encontrámo-lo na neve, está muito sonolento, como o aqueço?"
+  ],
+  "answer": "Leve a pessoa para o quente ou para fora do vento, tire a roupa molhada e embrulhe-a, a cabeça também. Se estiver bem acordada, dê uma bebida quente sem álcool e algo doce. Nada de banho quente nem de esfregar. Se estiver confusa ou sonolenta, ligue para o número de emergência."
+ },
+ "soil-dry-enough": {
+  "ask": [
+   "A terra está seca o bastante para entrar?",
+   "Choveu a semana toda, já posso ir ao campo?",
+   "Está em sazão para mobilizar ou vou fazer asneira?",
+   "Quero lavrar mas a terra ainda parece gordurosa, como sei se está pronta?"
+  ],
+  "answer": "Cave à profundidade de trabalho e aperte um punhado. Se conseguir fazer um rolinho fino de uns 3 milímetros sem se desfazer, não entre: ia alisar e calcar. Se se esboroar, está boa. Veja também por baixo, a crosta seca pode esconder terra molhada."
+ },
+ "compaction-signs": {
+  "ask": [
+   "Como vejo se a terra está compactada?",
+   "Fica água parada nos meus rodados",
+   "Umas faixas dão fraco todos os anos e a terra parece tijolo quando cavo",
+   "As raízes vão para o lado, o que há lá em baixo?"
+  ],
+  "answer": "Procure água parada nos rodados e cabeceiras, torrões que ficam duros e plantas fracas ou desiguais. Faça uma cova: uma camada densa e raízes a virar de lado mostram-no. Uma vara enfiada em terra húmida também encontra a camada dura."
+ },
+ "compaction-prevent": {
+  "ask": [
+   "Como evito calcar o solo?",
+   "As máquinas estão a estragar-me a terra",
+   "Andamos com máquinas pesadas a campanha toda, como prejudicamos menos a estrutura?",
+   "Menos compactação"
+  ],
+  "answer": "Acima de tudo, não entre em terra molhada. Ande sempre nos mesmos rodados, porque a primeira passagem faz a maior parte do estrago. Use a pressão mais baixa que o fabricante permite e deixe reboques de grão e camiões na bordadura."
+ },
+ "axle-load": {
+  "ask": [
+   "Um eixo pesado calca o subsolo?",
+   "O meu reboque carregado é pesado demais para o campo?",
+   "Pus pneus largos e macios na cisterna, então o peso já não conta lá em baixo, certo?",
+   "Que peso pode ter um eixo?"
+  ],
+  "answer": "A baixa pressão protege sobretudo a camada de cima. Em profundidade conta o peso em cada eixo. Em solo húmido tente ficar abaixo de umas 6 toneladas por eixo; à volta de 10 toneladas quase sempre calca o subsolo, e o estrago fica anos."
+ },
+ "plough-pan": {
+  "ask": [
+   "Como trato o calo de lavoura?",
+   "Camada dura logo abaixo da profundidade de lavoura",
+   "Devo subsolar ou não?",
+   "Há uma crosta como um chão aos trinta centímetros de lavrar sempre à mesma profundidade, e agora?"
+  ],
+  "answer": "Primeiro cave e veja a que profundidade está a camada dura. Só solte com o solo seco, e só logo abaixo do calo. Terra solta volta a calcar fácil, por isso mude o que o causou: trabalho em molhado, sempre a mesma profundidade, muito tráfego."
+ },
+ "spade-test": {
+  "ask": [
+   "Como faço o teste da pá?",
+   "Quero ver a estrutura do meu solo",
+   "Como sei se o solo está são sem laboratório?",
+   "Ensina-me a avaliar a terra só com uma pá, nunca fiz"
+  ],
+  "answer": "Com o solo húmido, tire um bloco à fundura da pá e abra-o à mão. Grumos pequenos e arredondados, poros e muitas raízes são bons. Torrões grandes, angulosos, densos e duros de partir são maus. Compare um sítio bom, como a bordadura, com um fraco."
+ },
+ "soil-texture-feel": {
+  "ask": [
+   "Como vejo o tipo de solo à mão?",
+   "Isto é barro ou franco?",
+   "Arenoso, limoso ou argiloso, como confirmo?",
+   "Não tenho análises e quero saber mais ou menos se a terra é pesada"
+  ],
+  "answer": "Molhe um pouco de terra, amasse até ficar lisa e esprema uma fita entre o polegar e o dedo. A areia não faz fita, o franco faz uma curta de uns 2,5 centímetros, a argila uma longa de 5 ou mais. A análise dá o valor exato."
+ },
+ "sand-or-clay": {
+  "ask": [
+   "O que significa o meu tipo de solo para o trabalho?",
+   "Diferença entre solo arenoso e argiloso",
+   "Terra pesada ou terra leve",
+   "Tenho um cabeço arenoso e uma baixa pesada, como se portam?"
+  ],
+  "answer": "A areia drena depressa, aquece cedo, seca e é pobre em nutrientes. A argila segura água e nutrientes mas aquece devagar, lambuza quando molhada e é dura em seco. O limo é fértil mas calca e faz crosta. O franco é o mais fácil."
+ },
+ "crust": {
+  "ask": [
+   "Fez crosta depois de chover muito",
+   "As plantinhas não conseguem furar",
+   "Partir a crosta antes de a cultura nascer",
+   "Choveu a cântaros depois de semear e a terra ficou selada, faço alguma coisa?"
+  ],
+  "answer": "Desenterre umas plântulas para ver se estão presas debaixo da pele dura. Uma passagem leve com uma grade de estrelas ou outra alfaia leve pode partir a crosta. Faça cedo, com jeito, e veja atrás que não arranca nem corta plantas."
+ },
+ "ph-target": {
+  "ask": [
+   "Que pH devo ter no solo?",
+   "O meu solo está ácido demais?",
+   "O laboratório diz 5,4, é mau para as culturas?",
+   "pH para trigo e erva"
+  ],
+  "answer": "Para a maioria das culturas em solo mineral aponte a cerca de 6,5, para pastagem 6 a 6,3. Beterraba, cevada e trevo gostam até 7. Solos turfosos dão bem mais baixo, 5,3 a 6. Calagem se a análise mostrar que está abaixo."
+ },
+ "liming": {
+  "ask": [
+   "Como se faz a calagem?",
+   "Quanto calcário de uma vez?",
+   "Espalhar cal no campo ácido",
+   "A análise manda muito calcário, posso pôr tudo de uma vez?"
+  ],
+  "answer": "Guie-se por uma análise recente. Incorpore o calcário em terra mobilizada. Onde não mobiliza, como em pastagem, não ponha mais de cerca de 7,5 toneladas por hectare de uma vez e o resto depois. Não junte ureia nem chorume a calcário fresco, ou perde azoto."
+ },
+ "soil-sampling": {
+  "ask": [
+   "Como tiro uma amostra de solo?",
+   "Amostrar o campo para o laboratório",
+   "Quantos furos e a que fundura?",
+   "Quero uma análise a sério do campo todo, qual é a maneira certa de recolher?"
+  ],
+  "answer": "Ande em ziguezague e tire 15 a 20 colheitas à profundidade de trabalho e junte numa amostra. Amostre partes diferentes à parte e fuja de sítios esquisitos. Em sementeira direta ou pastagem tire também uma superficial para o pH. Repita cada 2 a 5 anos, mais em areia ou cultivo intenso."
+ },
+ "humus": {
+  "ask": [
+   "Como aumento o húmus?",
+   "A terra está cansada e desbotada",
+   "Matéria orgânica",
+   "O solo abate e seca mais depressa que antigamente, o que lhe devolve a vida?"
+  ],
+  "answer": "Devolva mais do que tira: deixe os restolhos, espalhe estrume, faça culturas de cobertura e erva ou trevo na rotação, e mobilize menos. Segura água e mantém os grumos juntos. Conte anos, não uma campanha."
+ },
+ "lack-nitrogen": {
+  "ask": [
+   "Como é a falta de azoto?",
+   "A cultura está pálida e amarela de baixo para cima",
+   "As folhas de baixo estão a amarelar",
+   "O campo todo está verde claro e as folhas velhas a morrer, o que será?"
+  ],
+  "answer": "As plantas ficam pálidas e pequenas, e as folhas mais velhas, de baixo, amarelam primeiro. Solo molhado, frio ou calcado pode parecer igual, por isso cave e veja as raízes, e confirme com análise de folha ou solo."
+ },
+ "lack-phosphorus": {
+  "ask": [
+   "Como é a falta de fósforo?",
+   "O milho tem folhas roxas",
+   "Folhas escuras e avermelhadas",
+   "A cultura nova está atrofiada e as folhas velhas verde-escuras com tom roxo, alguma ideia?"
+  ],
+  "answer": "As plantas ficam atrofiadas, e as folhas velhas verde-escuras com pontas e margens avermelhadas ou roxas, morrendo depois. Confirme com análise de solo ou folha antes de gastar dinheiro, porque outro stress também dá cor às folhas."
+ },
+ "lack-potassium": {
+  "ask": [
+   "Como é a falta de potássio?",
+   "As margens das folhas parecem queimadas",
+   "Bordos castanhos nas folhas velhas",
+   "As folhas de baixo estão amarelas à volta e depois secam, o que lhes falta?"
+  ],
+  "answer": "Em geral as margens das folhas velhas amarelecem, depois ficam castanhas e secas, e o meio fica verde. Seca, sal ou dano de calda podem parecer iguais, confirme com análise de solo ou folha."
+ },
+ "lack-sulphur": {
+  "ask": [
+   "Como é a falta de enxofre?",
+   "Folhas novas amarelas, velhas verdes",
+   "Falta enxofre à minha colza?",
+   "Parece fome de azoto mas aparece primeiro nas folhas mais novas, o que é?"
+  ],
+  "answer": "As folhas mais novas, de cima, ficam pálidas ou amarelas, enquanto a falta de azoto começa nas velhas de baixo. A análise foliar tira as dúvidas."
+ },
+ "lack-magnesium": {
+  "ask": [
+   "Como é a falta de magnésio?",
+   "Riscas entre as nervuras verdes nas folhas velhas",
+   "Folhas marmoreadas de amarelo",
+   "As nervuras ficam verdes mas entre elas amarelece nas folhas de baixo, porquê?"
+  ],
+  "answer": "Nas folhas velhas o tecido entre as nervuras amarelece e as nervuras ficam verdes. Sobe na planta se piorar. Confirme com análise de solo ou folha."
+ },
+ "rotation-why": {
+  "ask": [
+   "Porque devo fazer rotação?",
+   "Posso pôr trigo atrás de trigo?",
+   "Sempre a mesma cultura é mau?",
+   "Ganho mais com uma só cultura, porque hei de pôr outra coisa nesse campo para o ano?"
+  ],
+  "answer": "Outra cultura tira o hospedeiro a muitas doenças, pragas e infestantes, que diminuem. As leguminosas deixam azoto, raízes diferentes abrem o solo, e a produção aguenta-se melhor. Escolha culturas que não tenham os mesmos problemas."
+ },
+ "cover-crop-end": {
+  "ask": [
+   "Quando destruo a cultura de cobertura?",
+   "A cobertura está a ficar alta antes do milho",
+   "Quanto tempo antes da sementeira tem de estar morta?",
+   "Deixei crescer o centeio para abafar infestantes, prejudica a seguinte se o deixar mais tempo?"
+  ],
+  "answer": "Cerca de duas semanas antes do milho onde a primavera é quente, 6 a 8 semanas antes da sementeira de primavera onde é fresca e húmida: siga o costume da sua zona. Mais tarde cobre mais, mas gasta água e azoto e pode passar pragas. Em primavera seca acabe mais cedo."
+ },
+ "erosion": {
+  "ask": [
+   "Como travo a erosão?",
+   "A chuva lava-me a terra pela encosta abaixo",
+   "O vento leva-me o solo",
+   "Depois de cada chuvada há lama na estrada e regos no campo, o que posso mudar?"
+  ],
+  "answer": "Mantenha o solo coberto com cultura ou restos, de preferência a maior parte. Mobilize menos e trabalhe atravessado à encosta, não a descer. Deixe faixas de erva por onde corre a água e plante sebes corta-vento contra o solo que voa."
+ },
+ "wet-spot": {
+  "ask": [
+   "Porque há um encharcado no campo?",
+   "Fica água num canto",
+   "Será que os drenos entupiram?",
+   "Uma parte fica ensopada muito depois do resto, como descubro o que se passa?"
+  ],
+  "answer": "Veja primeiro a saída do dreno e a vala: uma entupida é muitas vezes a causa. Depois cave no sítio: terra molhada por cima de seca é camada calcada, manchas cinzentas ou cor de ferrugem são encharcamento prolongado. Resolva a compactação antes de meter drenos."
+ },
+ "no-till-strip-till": {
+  "ask": [
+   "Sementeira direta ou strip-till, qual a diferença?",
+   "Devo deixar de lavrar?",
+   "Cama de sementeira fria e molhada no restolho",
+   "Quero poupar solo e gasóleo, mas na direta a terra aquece tão devagar na primavera, há um meio-termo?"
+  ],
+  "answer": "A sementeira direta deixa mais restos e protege melhor o solo e a água, mas aquece devagar na primavera. O strip-till limpa e solta só a linha, por isso aquece mais cedo, mas essa faixa seca mais."
+ },
+ "bbch": {
+  "ask": [
+   "O que querem dizer os estados BBCH?",
+   "O que é o estado 31?",
+   "Números dos estados fenológicos",
+   "O rótulo manda aplicar entre o estado 30 e 39, como tem de estar a cultura?"
+  ],
+  "answer": "É um número para o avanço da cultura. Primeiro algarismo: 0 germinação, 1 folhas, 2 afilhamento, 3 alongamento do caule, 5 espigamento, 6 floração, 7 e 8 enchimento e maturação do grão, 9 secagem. Assim, 31 é o primeiro nó no caule."
+ },
+ "soil-temp-cereals": {
+  "ask": [
+   "Que temperatura do solo para trigo ou cevada?",
+   "Posso semear cevada de primavera em terra fria?",
+   "Ainda está frio demais para semear?",
+   "Quero semear os cereais de primavera o mais cedo que puder, a que temperatura arrancam?"
+  ],
+  "answer": "Trigo, cevada e ervilha arrancam a cerca de 3 a 5 °C à profundidade de sementeira, a aveia a 4 a 7 °C, mas devagar. Meça a essa fundura vários dias e veja a previsão. Uma boa cama de sementeira conta tanto como o calor."
+ },
+ "soil-temp-maize-soy": {
+  "ask": [
+   "Que temperatura do solo para milho e soja?",
+   "É cedo para semear milho?",
+   "Milho em terra fria",
+   "O calendário diz que é altura mas as noites estão frias, a que temperatura deve estar a terra para o milho?"
+  ],
+  "answer": "Espere até o solo à profundidade de sementeira manter pelo menos uns 10 °C para milho, e 10 a 15 °C para soja, sem chuva fria a caminho. Em terra mais fria a semente fica parada, apodrece e nasce desigual."
+ },
+ "soil-temp-root-sunflower": {
+  "ask": [
+   "Temperatura para beterraba, girassol e batata?",
+   "Quando planto as batatas?",
+   "Já está quente para o girassol?",
+   "Faço beterraba, girassol e batata, a que temperatura deve estar a terra antes de cada um?"
+  ],
+  "answer": "A beterraba sacarina arranca a partir de uns 3 °C mas é lenta abaixo de 5 e muito mais rápida perto de 10. A batata quer pelo menos 7 a 8 °C, melhor 10. O girassol pode arrancar a 6 ou 7 °C, mas nasce por igual a 10 °C ou mais."
+ },
+ "depth-cereals": {
+  "ask": [
+   "A que fundura semeio os cereais?",
+   "Profundidade do semeador para trigo",
+   "Trigo fundo demais ou raso demais",
+   "Estou a regular os discos para trigo de inverno, a que profundidade deve ficar a semente?"
+  ],
+  "answer": "Em geral uns 2,5 a 5 centímetros em terra húmida, menos em variedades de palha curta e solos pesados que fazem crosta. Cave atrás do semeador em vários sítios e meça, porque o regulado e o real muitas vezes diferem."
+ },
+ "depth-maize-soy": {
+  "ask": [
+   "Que fundura para milho, soja e girassol?",
+   "Profundidade de sementeira do milho",
+   "Regular a fundura do monogrão",
+   "Tenho de passar o semeador de precisão de milho para soja e girassol, que fundura para cada um?"
+  ],
+  "answer": "Milho uns 4 a 6 centímetros, mais em terra leve e seca. Soja cerca de 3 a 5 centímetros. Girassol cerca de 3 a 5 centímetros. Ponha a semente na humidade, mas não a enterre fundo em terra fria, e cave para conferir."
+ },
+ "depth-small-seed": {
+  "ask": [
+   "Que fundura para colza e beterraba?",
+   "Semente miúda, quão à superfície?",
+   "Regular o semeador para colza",
+   "A colza nasceu às manchas o ano passado, foi funda demais e a que fundura deve ir?"
+  ],
+  "answer": "Semente miúda pouco funda e certa: colza uns 1,5 a 2,5 centímetros, beterraba sacarina uns 2 a 3 centímetros, em terra húmida. Uma cama firme e fina conta muito. Em cama seca pode ir um pouco mais fundo."
+ },
+ "rice-direct": {
+  "ask": [
+   "A que fundura faço sementeira direta de arroz?",
+   "Profundidade para arroz em seco",
+   "Semear arroz sem transplantar",
+   "Quero semear arroz em seco e inundar depois, quão à superfície tem de ficar a semente?"
+  ],
+  "answer": "Muito pouco funda: à superfície ou semeada a cerca de 1 a 2 centímetros. Mais fundo nasce mal, e pior debaixo de água. Algumas variedades aguentam mais fundo, pergunte pela sua."
+ },
+ "tgw-measure": {
+  "ask": [
+   "Como acho o peso de mil grãos?",
+   "Pesar a minha semente",
+   "O saco não diz o peso da semente",
+   "Guardei semente minha e preciso do PMG para regular a dose, como o tiro?"
+  ],
+  "answer": "Conte 1000 sementes e pese em gramas, ou pese 200 e multiplique por 5, numa balança fina. Use o peso do seu lote, muda com a variedade e o ano, e com ele os quilos por hectare de que precisa."
+ },
+ "field-emergence": {
+  "ask": [
+   "Quantas sementes nascem de facto?",
+   "Percentagem de emergência no campo",
+   "Ficou ralo depois de semear",
+   "Ao calcular a dose, que parte das sementes devo contar que dê planta?"
+  ],
+  "answer": "Nunca todas. Numa boa cama pode passar dos 90 por cento, em terra franca ou argilosa muitas vezes só uns 65, e a sementeira tardia de outono baixa ainda mais. Conte plantas em alguns metros de linha e use o seu valor para a próxima."
+ },
+ "frost-check": {
+  "ask": [
+   "A geada matou-me a cultura?",
+   "Milho novo queimado pela geada",
+   "Devo voltar a semear depois da geada?",
+   "Geou esta noite e a cultura nova está murcha e castanha, tenho de semear outra vez?"
+  ],
+  "answer": "Espere 3 a 5 dias antes de decidir. Depois abra algumas plantas: um ponto de crescimento firme, branco a amarelado, volta a crescer, um castanho e aguado está morto. Cereais novos e milho muitas vezes safam-se porque esse ponto ainda está abaixo do solo."
+ },
+ "water-critical": {
+  "ask": [
+   "Quando a cultura precisa mais de água?",
+   "Se só puder regar uma vez",
+   "Onde a seca custa mais produção?",
+   "Há pouca água este ano, em que fase garanto que o milho e o trigo a recebem?"
+  ],
+  "answer": "Na floração. No milho é o pendoamento, a saída das barbas e o início do enchimento do grão; no trigo a floração. A produção perdida por falta de água nessa altura não se recupera depois."
+ },
+ "drought-signs": {
+  "ask": [
+   "O meu milho está a sofrer de seca?",
+   "As folhas do milho estão a enrolar",
+   "Folhas enroladas como folhas de cebola",
+   "O milho enrola as folhas de dia, como vejo se é grave?"
+  ],
+  "answer": "Veja quando enrolam. Enrolar só à volta do meio-dia e abrir ao fim da tarde é ligeiro. Enroladas desde cedo e até à noite é grave, sobretudo perto da floração."
+ },
+ "lodging": {
+  "ask": [
+   "Como evito a acama dos cereais?",
+   "O trigo deitou-se todo",
+   "A cultura deita antes da colheita",
+   "Todos os anos as partes mais fortes do campo deitam, o que faço de diferente na próxima?"
+  ],
+  "answer": "Escolha variedade de palha rija, não semeie denso nem cedo demais, e não force azoto cedo ou em dose pesada, sobretudo em terra rica. Doenças do colmo e da raiz também enfraquecem. Depois de deitado é tarde."
+ },
+ "ripe-cereal": {
+  "ask": [
+   "O trigo já está maduro para ceifar?",
+   "Teste da unha no grão",
+   "Já posso começar a ceifar a cevada?",
+   "As espigas estão douradas, antes de chamar a ceifeira como vejo se o grão está duro?"
+  ],
+  "answer": "Esfregue uns grãos: maduros são duros e a unha quase não marca. Depois veja amostras de vários sítios com um medidor de humidade. Ceifa-se muitas vezes a 13 a 20 por cento; grão acima de uns 14 tem de se secar depressa."
+ },
+ "ripe-maize-grain": {
+  "ask": [
+   "Quando está maduro o milho grão?",
+   "Camada negra no milho",
+   "Quando colher milho para grão?",
+   "Quero saber se os grãos acabaram de encher, o que procuro na espiga?"
+  ],
+  "answer": "Parta uma espiga e raspe a ponta de um grão: uma camada negra quer dizer que o enchimento acabou. O grão está ainda húmido, muitas vezes uns 30 a 35 por cento, e só seca com o tempo. O stress pode antecipar a camada."
+ },
+ "ripe-sunflower": {
+  "ask": [
+   "Quando está pronto o girassol?",
+   "Altura de colher o girassol",
+   "Humidade para colher girassol",
+   "Os capítulos estão pendidos e amarelos atrás, já chega para debulhar?"
+  ],
+  "answer": "Está maduro quando as costas do capítulo amarelam e as brácteas ficam castanhas, mas a semente ainda está húmida. Deixe secar e ceife a uns 10 a 15 por cento. Seque abaixo de 10, ou 8 para guardar muito tempo."
+ },
+ "harvest-soybean": {
+  "ask": [
+   "Com que humidade colho a soja?",
+   "Soja pronta para ceifar",
+   "Grão seco demais a partir",
+   "Caíram as folhas e as vagens estão castanhas, que humidade devo ter na tulha?"
+  ],
+  "answer": "Aponte a cerca de 13 por cento; pode começar por volta de 14. Grão muito mais seco parte e debulha na frente de corte, e perde peso que podia vender."
+ },
+ "store-cereal-moisture": {
+  "ask": [
+   "Quão seco tem de estar o grão para guardar?",
+   "Humidade segura para o trigo",
+   "Tenho o grão a 16 por cento, pode ficar?",
+   "Quero guardar trigo até ao verão que vem no meu armazém, quão seco tem de estar?"
+  ],
+  "answer": "Para trigo, cevada e milho cerca de 14 por cento ou menos no inverno, e uns 12 a 13 para guardar até ao verão, um ano ou mais, ou em climas quentes. Grão mais húmido tem de se secar ou gastar depressa. Arrefeça-o também."
+ },
+ "store-oilseed-moisture": {
+  "ask": [
+   "Quão seca tem de estar a colza para guardar?",
+   "Guardar semente de girassol",
+   "Oleaginosas a aquecer no silo",
+   "Tenho colza, girassol e soja para o inverno, que humidade precisam?"
+  ],
+  "answer": "As oleaginosas têm de estar mais secas que o grão. Para muito tempo: colza e girassol cerca de 8 por cento, soja 11 a 12. Arrefeça depressa, porque semente gorda pode aquecer e estragar-se."
+ },
+ "grain-cool-check": {
+  "ask": [
+   "Como mantenho o grão são no armazém?",
+   "O grão está a aquecer no silo",
+   "Ponto quente no meu silo",
+   "O grão entrou quente da colheita e agora cheira a mofo, como cuido dele?"
+  ],
+  "answer": "Arrefeça logo que puder, arejando com ar fresco: o objetivo é abaixo de 15 °C. Onde os verões são quentes, baixe pelo menos até aos 18 a 23 °C. Veja temperatura e cheiro muitas vezes, semanalmente no início. Temperatura a subir é aviso: mude, seque ou arrefeça já esse grão."
+ },
+ "grain-insects": {
+  "ask": [
+   "Como afasto os insetos do grão?",
+   "Gorgulhos no armazém",
+   "Limpar o silo antes da colheita",
+   "Achei besourinhos castanhos no grão do ano passado, o que faço antes de entrar o novo?"
+  ],
+  "answer": "Antes da colheita limpe silos, sem-fins, reboques e ceifeira, e tire grão derramado e rações velhas. Guarde seco e abaixo de 15 °C, onde os insetos param de se reproduzir. Veja com armadilhas cada 10 a 14 dias enquanto estiver quente."
+ },
+ "silage-maize": {
+  "ask": [
+   "Quando pico o milho para silagem?",
+   "Matéria seca do milho silagem",
+   "O milho já está para a ensiladora?",
+   "Vou marcar o prestador de serviços para a silagem, que matéria seca devem ter as plantas nesse dia?"
+  ],
+  "answer": "Aponte a 30 a 35 por cento de matéria seca na planta inteira. A linha de leite a meio do grão diz para ir ver, mas seque uma amostra picada para ter a certeza. Mais húmido fermenta mal; mais seco compacta mal e pode ganhar bolor."
+ },
+ "hay-bale-moisture": {
+  "ask": [
+   "Quão seco tem de estar o feno para enfardar?",
+   "Humidade para enfardar",
+   "Já posso enfardar?",
+   "Vem chuva amanhã e o feno não está bem seco, com que humidade máxima posso enfardar?"
+  ],
+  "answer": "Sem conservante: cerca de 18 a 20 por cento para fardos pequenos, 15 a 18 para redondos, 12 a 17 para quadrados grandes, quanto maiores e mais densos mais secos. Feno húmido ganha bolor e pode arder. Confira as partes mais grossas e à sombra do cordão."
+ },
+ "hay-heating": {
+  "ask": [
+   "A minha meda de feno pode pegar fogo?",
+   "Os fardos estão a aquecer",
+   "Cheira a fumo no palheiro",
+   "Empilhei fardos um pouco húmidos e agora estão mornos, a que temperatura preciso de ajuda?"
+  ],
+  "answer": "Se fumegar ou marcar 80 °C, chame já os bombeiros e não desmanche a meda. A partir de 65 °C veja duas vezes por dia, aos 70 de poucas em poucas horas. Acima de 50 °C continue a vigiar; o fogo pode começar semanas depois de empilhar."
+ },
+ "hay-raking": {
+  "ask": [
+   "Quando viro ou encordoo o feno?",
+   "A luzerna perde as folhas todas",
+   "Secar o feno mais depressa",
+   "A luzerna perde as folhas quando a encordoo, quando e como a devo trabalhar?"
+  ],
+  "answer": "Espalhe largo depois de cortar para secar depressa. Encordoe leguminosas antes de ficarem mais secas que uns 35 a 40 por cento, ou as folhas partem. Vire sobretudo a erva, cedo; mexa o menos possível nas leguminosas."
+ },
+ "potato-skin-set": {
+  "ask": [
+   "Quando arranco batata para guardar?",
+   "A pele da batata sai a esfregar",
+   "Depois de queimar a rama, já estão prontas?",
+   "A rama morreu, como sei que as batatas aguentam sem pisar nem apodrecer?"
+  ],
+  "answer": "Esfregue um tubérculo com força com o polegar: a pele não pode sair. Depois de morta a rama leva muitas vezes 2 a 3 semanas, às vezes menos, mais numa cultura cortada ainda verde. Arranque em tempo seco, com cuidado, e seque depressa antes de guardar."
+ },
+ "diagnose-problem": {
+  "ask": [
+   "O que está a estragar a minha cultura?",
+   "Há manchas estranhas no campo",
+   "As plantas parecem doentes",
+   "Algo está mal numa parte e não sei se é bicho, fungo ou a minha pulverização, por onde começo?"
+  ],
+  "answer": "Veja o desenho. Riscas retas ou da largura da barra apontam para máquinas ou produtos. Manchas que alastram apontam para doença ou praga; veja folhas, caule e raízes, procure insetos e dejetos. Na dúvida, mande amostra a um laboratório."
+ },
+ "threshold": {
+  "ask": [
+   "Vale a pena tratar esta praga?",
+   "Uns poucos piolhos, faço alguma coisa?",
+   "Nível económico de ataque",
+   "Vejo uns insetos na cultura, como decido se vão custar mais que o tratamento?"
+  ],
+  "answer": "Uma praga só não é razão para tratar. Conte em vários sítios e compare com o nível de ataque do seu serviço de avisos para essa cultura e fase: trate só quando a perda esperada for maior que o custo. Repare também nos insetos auxiliares."
+ },
+ "bees": {
+  "ask": [
+   "Quando posso tratar sem prejudicar as abelhas?",
+   "Abelhas na colza em flor",
+   "Proteger os polinizadores",
+   "Tenho de tratar a colza em plena flor e um vizinho tem colmeias, o que faço?"
+  ],
+  "answer": "Não pulverize o que as abelhas estão a visitar, nem a cultura nem infestantes em flor. Se tiver de tratar, cumpra o aviso para abelhas no rótulo, vá ao fim da tarde quando estão recolhidas, evite a deriva e avise o apicultor."
+ },
+ "resistance": {
+  "ask": [
+   "Porque é que a infestante sobreviveu ao herbicida?",
+   "Resistência a herbicidas",
+   "A calda já não faz efeito",
+   "A erva brava fica verde entre plantas mortas ano após ano, é resistente e agora?"
+  ],
+  "answer": "Plantas verdes ao lado de mortas da mesma espécie são aviso. Não as deixe sementar e mande testá-las. Mude o modo de ação, não só a marca, e junte rotação e controlo mecânico."
+ },
+ "spray-wind": {
+  "ask": [
+   "Quanto vento é aceitável para pulverizar?",
+   "Está vento a mais para tratar?",
+   "Sem uma aragem, posso pulverizar?",
+   "Há uma brisa esta manhã, é bom ou mau para sair com o pulverizador?"
+  ],
+  "answer": "Uma brisa leve e constante de cerca de 3 a 15 quilómetros por hora, a soprar para longe de tudo o que é sensível. Não pulverize com calmaria total, rajadas ou vento a mudar. O rótulo e as regras locais podem ser mais apertados."
+ },
+ "inversion": {
+  "ask": [
+   "O que é uma inversão térmica?",
+   "Fim de tarde parado, neblina na baixa",
+   "O fumo fica deitado, posso pulverizar?",
+   "Está um fim de tarde limpo e calmo e o pó do trator fica no ar, é seguro pulverizar?"
+  ],
+  "answer": "Não pulverize então. O ar frio fica preso junto ao chão, as gotas finas pairam e vão longe. Sinais: fins de tarde ou manhãs cedo limpos e calmos, fumo ou pó deitado, neblina nas baixas. Espere que o sol e a brisa misturem o ar."
+ },
+ "delta-t": {
+  "ask": [
+   "O que é o Delta T na pulverização?",
+   "Está quente e seco demais para tratar?",
+   "As gotas secam antes de chegar",
+   "A estação meteorológica mostra um Delta T, em que intervalo devo pulverizar?"
+  ],
+  "answer": "Delta T é a temperatura do termómetro seco menos a do húmido. Cerca de 2 a 8 é bom. Acima de 10 as gotas secam depressa, cuidado ou pare. Abaixo de 2 ficam molhadas e podem derivar, sobretudo com inversão."
+ },
+ "rain-after-spray": {
+  "ask": [
+   "Quanto antes da chuva posso pulverizar?",
+   "Vem chuva, vale a pena?",
+   "Choveu logo a seguir ao tratamento",
+   "Pulverizei há uma hora e agora chove a potes, perdi o produto e tenho de repetir?"
+  ],
+  "answer": "Depende do produto: de menos de uma hora a muitas horas, leia no rótulo o tempo sem chuva. Chuva pouco depois lava grande parte. Não repita sem ver os limites do rótulo."
+ },
+ "radiation-frost": {
+  "ask": [
+   "Vai gear esta noite?",
+   "Céu limpo e sem vento, vem geada?",
+   "Porque só geou na baixa?",
+   "O fim de tarde está limpo e parado depois de um dia fresco, conto com estragos de manhã?"
+  ],
+  "answer": "Uma noite limpa e calma com ar seco pode trazer geada mesmo após um dia ameno, primeiro nas baixas. Nuvens ou vento travam-na. Ponto de orvalho baixo ao fim do dia é aviso. Vento frio traz o outro tipo, mais difícil de combater."
+ },
+ "storm-clouds": {
+  "ask": [
+   "Estas nuvens querem dizer granizo?",
+   "Está a crescer uma nuvem muito alta",
+   "Sinais de trovoada no céu",
+   "Cresce uma nuvem enorme como couve-flor sobre os montes, achatada em cima, o que espero?"
+  ],
+  "answer": "Uma nuvem alta que cresce depressa e depois um topo achatado em bigorna quer dizer trovoada; topos a borbulhar acima da bigorna sugerem granizo. Abrigue-se antes que chegue e siga o radar e os avisos."
+ },
+ "rain-clouds": {
+  "ask": [
+   "Dá para ver pelas nuvens se vem chuva?",
+   "Halo à volta do sol",
+   "Vem chuva a caminho?",
+   "O céu ficou leitoso e há um anel à volta do sol, quanto tempo tenho com o feno?"
+  ],
+  "answer": "Nuvens altas finas que se espessam num véu leitoso, muitas vezes com halo, podem querer dizer chuva a caminho, depois vêm camadas cinzentas baixas que a trazem. É só um indício, veja a previsão e o radar."
+ },
+ "wind-chill": {
+  "ask": [
+   "Quão perigoso é o vento frio?",
+   "Trabalhar fora com gelo e vento",
+   "Risco de queimaduras do frio",
+   "Estão menos quinze com vento forte e tenho de arranjar o comedouro lá fora, quanto posso estar?"
+  ],
+  "answer": "Cubra toda a pele. O vento faz o corpo perder calor muito mais depressa: a partir de uma sensação térmica de cerca de -28, a pele exposta pode gelar em 10 a 30 minutos, mais baixo em minutos. Veja cara e mãos: pele dormente ou branca quer dizer ir abrigar-se."
+ },
+ "dew": {
+  "ask": [
+   "Porque há tanto orvalho algumas manhãs?",
+   "Cultura molhada de manhã",
+   "Quando levanta o orvalho?",
+   "Quero começar a ceifar cedo e está tudo encharcado, quando se forma o orvalho e quando sai?"
+  ],
+  "answer": "O orvalho forma-se em noites limpas e calmas, quando o chão arrefece depressa, e mais depois de boa chuva. Vai-se quando o sol e um pouco de vento secam. Meça a humidade de uma amostra antes de começar, não vá pelo relógio."
+ },
+ "plough-front-furrow": {
+  "ask": [
+   "O primeiro rego fica estreito ou largo demais",
+   "O rego da frente não bate com os outros",
+   "Como regulo a largura do primeiro rego da charrua?",
+   "Porque é que o rego de abertura sai mais largo depois de virar?"
+  ],
+  "answer": "Meça o primeiro rego e compare com os outros. Primeiro veja se a charrua anda direita atrás do trator. Depois acerte-o no regulador da largura do primeiro rego. Se não chegar, veja a regulação da via das rodas do trator."
+ },
+ "plough-pulls-side": {
+  "ask": [
+   "A charrua puxa para um lado",
+   "O trator foge de lado com a charrua",
+   "Anda aos ziguezagues no rego, o que vejo?",
+   "A charrua anda torta e a rasoira gasta-se muito de um lado"
+  ],
+  "answer": "Numa charrua reversível veja primeiro: a mesma pressão nos dois pneus de trás, os dois braços do mesmo comprimento, via da frente cerca de 5 a 10 centímetros mais larga que a de trás. Depois veja se as tetas da charrua estão a 90° do chão."
+ },
+ "plough-depth-level": {
+  "ask": [
+   "Como regulo a profundidade da lavoura?",
+   "A charrua vai mais funda atrás que à frente",
+   "Como nivelo a viga da charrua?",
+   "A charrua não anda nivelada, o que rodo?"
+  ],
+  "answer": "Regule primeiro a profundidade na roda de apoio da charrua. Depois acerte o engate do trator para a viga ficar paralela ao chão, e todos os ferros irem à mesma fundura. Confira o rego de trás nos dois sentidos."
+ },
+ "plough-two-ways-differ": {
+  "ask": [
+   "A charrua reversível trabalha diferente para cada lado",
+   "Os regos para lá e para cá parecem diferentes",
+   "Lavra bem num sentido e mal no outro",
+   "Os regos de junção não batem certo"
+  ],
+  "answer": "Confirme que os dois pneus de trás têm a mesma pressão e os dois braços o mesmo comprimento: até uma pequena diferença se vê. Depois ponha cada lado com as tetas a 90° do chão, afinando nos batentes."
+ },
+ "plough-trash-burial": {
+  "ask": [
+   "A charrua não enterra a palha e o restolho",
+   "Fica lixo à superfície depois de lavrar",
+   "Como regulo o raspador e o disco?",
+   "A que velocidade posso lavrar para enterrar os restos?"
+  ],
+  "answer": "Abrande: velocidade a mais não deixa enterrar e gasta o ferro. Ponha o disco a direito, 1 a 2 centímetros para fora da largura do rego, e o raspador logo atrás do disco e pouco fundo, cerca de 2 a 5 centímetros."
+ },
+ "disc-ridge-middle": {
+  "ask": [
+   "A grade de discos deixa um camalhão no meio",
+   "Os discos amontoam terra numa linha",
+   "Como regulo o ângulo dos corpos da grade?",
+   "A grade em tandem deixa irregular, o que mudo?"
+  ],
+  "answer": "Normalmente os corpos de trás atiram terra a mais para dentro. Nivele a grade e dê menos ângulo atrás ou mais à frente. Não deixe os de trás cortar mais fundo que os da frente. Corpos de trás muito juntos também deixam camalhão."
+ },
+ "seedbed-smear": {
+  "ask": [
+   "A cama de sementeira fica lambuzada e faz crosta",
+   "Posso passar a fresa vertical com a terra húmida?",
+   "A que profundidade preparo a cama de sementeira?",
+   "Cama cheia de torrões, o que correu mal?"
+  ],
+  "answer": "Não trabalhe a terra molhada: alisa e calca. Não vá mais fundo que a sementeira e faça o menos passagens possível. Procure terra firme por baixo de grumos pequenos, mas não em pó, que faz crosta depois da chuva."
+ },
+ "drill-calibrate": {
+  "ask": [
+   "Como calibro o semeador?",
+   "Ver se o semeador deita a quantidade certa",
+   "Como se faz o teste de caudal com as voltas da roda?",
+   "O semeador semeia a mais ou a menos"
+  ],
+  "answer": "Conte as voltas da roda motora numa distância marcada. Levante a roda, rode esse número de vezes e apanhe a semente. Pese e calcule os kg por hectare. Regule e repita até ficar perto: até cerca de 5 por cento é bom, acima de 10 não."
+ },
+ "drill-one-row-off": {
+  "ask": [
+   "Uma linha do semeador semeia mais que as outras",
+   "Semente desigual entre linhas",
+   "Um bico dá menos semente",
+   "Há linhas ralas na cultura"
+  ],
+  "answer": "Apanhe a semente de cada linha à parte e pese cada uma. Se uma fugir claramente da média, uns 10% ou mais, veja se o doseador está gasto ou danificado. Procure também um tubo de semente dobrado ou entupido."
+ },
+ "drill-speed": {
+  "ask": [
+   "A que velocidade posso semear?",
+   "Andar depressa estraga a profundidade?",
+   "A fundura da semente varia quando ando depressa",
+   "Que velocidade para o semeador de cereais?"
+  ],
+  "answer": "Não há uma velocidade certa. Ande só tão depressa quanto o semeador mantém a fundura. Depressa demais atira terra de uma linha para a outra, dá fundura irregular e fecha mal. Cave e confira à velocidade de trabalho."
+ },
+ "tramline-widths": {
+  "ask": [
+   "Largura do semeador e do pulverizador para os rodados",
+   "Barra de 24 m e semeador de 4 m",
+   "Que ritmo de rodados uso?",
+   "Os rodados não batem com o pulverizador"
+  ],
+  "answer": "Divida a largura do pulverizador pela do semeador. Um número inteiro ímpar dá rodados simétricos simples. Um par precisa de primeira passagem a meia largura ou rodados de um lado. Números como 2,5 só servem se o semeador tiver esse esquema."
+ },
+ "planter-skips-doubles": {
+  "ask": [
+   "O monogrão deixa falhas e sementes duplas",
+   "Falhas e duplos na linha do milho",
+   "Como acabo com as falhas num semeador pneumático?",
+   "O que custa mais produção, uma falha ou um duplo?"
+  ],
+  "answer": "As falhas custam mais que os duplos. Num semeador de vácuo suba o vácuo para as falhas e baixe-o para os duplos. Se não resolver, veja tubos de semente gastos, disco gasto ou empenado, e sujidade no doseador."
+ },
+ "planter-speed": {
+  "ask": [
+   "A que velocidade semeio o milho?",
+   "Andar depressa desiguala o espaçamento?",
+   "Velocidade do monogrão em terreno irregular",
+   "Posso semear a 12 km/h?"
+  ],
+  "answer": "Com um monogrão de milho normal ande a cerca de 6 a 8 km/h; mais depressa desiguala o espaçamento. Semeadores para alta velocidade aguentam até uns 16 km/h mas precisam de mais carga. Terreno irregular pede mais devagar."
+ },
+ "planter-slot-open": {
+  "ask": [
+   "O sulco da semente não fecha atrás do semeador",
+   "O semeador alisa o sulco em terra molhada",
+   "Que rodas de fecho para terra húmida?",
+   "As raízes crescem de lado ao longo do sulco"
+  ],
+  "answer": "Com terra molhada, o melhor é esperar. Não semeie raso demais. Alivie a pressão no corpo e nas rodas de fecho, porque a mais calca as paredes do sulco. Uma roda de fecho dentada ajuda a parti-las e a fechar."
+ },
+ "spreader-tray-test": {
+  "ask": [
+   "Como faço o teste das bandejas ao distribuidor?",
+   "Ver se o adubo cai por igual",
+   "Faixas na cultura do distribuidor",
+   "Qual é o teste para adubação irregular?"
+  ],
+  "answer": "Ponha bandejas a distâncias iguais em toda a largura de trabalho. Passe o distribuidor três vezes, no rodado da extrema esquerda, do meio e da extrema direita, para apanhar o espalhamento todo. Compare as quantidades em provetas."
+ },
+ "spreader-cv": {
+  "ask": [
+   "O que quer dizer o CV do teste do distribuidor?",
+   "Que uniformidade de adubação chega?",
+   "Um CV de 12% é aceitável?",
+   "Nota do meu teste de bandejas"
+  ],
+  "answer": "O CV mostra quão irregular é o espalhamento: quanto menor melhor. Cerca de 10% ou menos é bom. Acima de 15% regule o distribuidor. As faixas só se veem muitas vezes acima de uns 20%, por isso teste com bandejas, não a olho."
+ },
+ "spreader-level-height": {
+  "ask": [
+   "O distribuidor atira mais para um lado",
+   "O distribuidor tem de estar nivelado?",
+   "A que altura fica o distribuidor acima da cultura?",
+   "Adubação torta, o que vejo primeiro?"
+  ],
+  "answer": "Veja por trás se o distribuidor está nivelado, senão atira desigual. Regule a altura sobre a cultura como diz o manual. Depois veja discos, palhetas e ponto de queda para o seu adubo e largura, e teste com bandejas."
+ },
+ "spreader-urea-width": {
+  "ask": [
+   "Posso espalhar ureia tão largo como outro adubo?",
+   "Porque é que a ureia cai mal em larguras grandes?",
+   "Adubos misturados separam-se ao espalhar",
+   "Porque é a ureia mais difícil que o nitrato?"
+  ],
+  "answer": "Em geral não. A ureia é mais leve, cerca de 0,7 a 0,8 kg por litro contra uns 1,0 do nitrato de amónio calcário, por isso voa menos e pode precisar de largura menor e outra regulação. Misturas de grânulos leves e pesados separam-se."
+ },
+ "fertiliser-granule-quality": {
+  "ask": [
+   "Como vejo a qualidade do adubo?",
+   "Para que serve a caixa de peneiras do adubo?",
+   "Grânulos de adubo partidos no distribuidor",
+   "A qualidade do adubo muda a regulação?"
+  ],
+  "answer": "Use uma caixa de peneiras: um bom adubo tem cerca de 80% dos grânulos entre 2 e 4 mm. Os maiores voam mais longe. Grânulos fracos partem-se nas palhetas. Veja cada lote, porque a qualidade física varia e decide a regulação certa."
+ },
+ "spreader-headland-edge": {
+  "ask": [
+   "Como adubo até à borda do campo?",
+   "A cabeceira leva adubo a menos ou a mais",
+   "Quando abro o distribuidor na cabeceira?",
+   "Adubo atirado para lá do limite"
+  ],
+  "answer": "Use a regulação de bordadura ou cabeceira feita para o seu adubo. Junto a limites e água reduza para a borda. Abra e feche à distância certa da cabeceira: use comando por GPS ou marcas, não o olho."
+ },
+ "spreader-bout-marking": {
+  "ask": [
+   "Como mantenho certa a largura entre passagens do distribuidor?",
+   "Preciso de guiamento para adubar largo?",
+   "Faixas porque as passagens não ficam à distância certa",
+   "A barra de luzes chega para adubar?"
+  ],
+  "answer": "Para larguras de 12 m ou mais, marque-as com rodados, marcas provisórias ou guiamento GPS, porque o espalhamento só funciona ao espaçamento certo. Guiamento mais preciso ou autoguiamento melhora, e a largura tem de bater com o teste das bandejas."
+ },
+ "spray-nozzle-wear": {
+  "ask": [
+   "Quando troco os bicos do pulverizador?",
+   "Como vejo se os bicos estão gastos?",
+   "Quanto pode um bico fugir antes de o trocar?",
+   "O total está certo mas alguns bicos deitam mais"
+  ],
+  "answer": "Recolha cada bico um minuto à pressão de trabalho. Troque o que se afaste mais de 10% do caudal nominal, ou mais de 5% da média da barra. Veja todos: o total pode parecer certo com bicos maus."
+ },
+ "sprayer-calibrate-when": {
+  "ask": [
+   "Quando e onde calibro o pulverizador?",
+   "Posso calibrar no pátio?",
+   "Calibrar outra vez depois de trocar os bicos",
+   "Calibração do pulverizador: no campo ou na estrada?"
+  ],
+  "answer": "Calibre no início de cada campanha e depois de mudar bicos, pressão, bomba, trator ou pneus. Meça a velocidade no campo com o depósito meio, não em piso duro, onde o resultado sai errado."
+ },
+ "spray-pressure-droplets": {
+  "ask": [
+   "A que pressão devo pulverizar?",
+   "Mais pressão cobre melhor?",
+   "Gotas finas ou grossas, quais uso?",
+   "Quero mais litros, posso subir a pressão?"
+  ],
+  "answer": "Siga o quadro dos bicos. Use a parte baixa do intervalo para gotas grossas e menos deriva: muitas vezes 2 a 3 bar em bicos de leque simples, mas muitos de indução de ar querem 3 bar ou mais. Para mais litros use bicos maiores."
+ },
+ "spray-boom-height": {
+  "ask": [
+   "A que altura fica a barra de pulverização?",
+   "A pulverização sai às riscas, a barra está baixa?",
+   "Barra para bicos de 110 graus",
+   "A barra salta em terreno irregular, o que ajuda?"
+  ],
+  "answer": "Tenha a barra tão baixa quanto ainda dá um espalhamento certo: os bicos devem sobrepor duas vezes no topo da cultura. Com bicos de 110° são uns 40 a 50 centímetros a 50 centímetros de espaçamento. O vento aumenta com a altura. Em barras largas use controlo de altura ou ande mais devagar."
+ },
+ "spray-speed": {
+  "ask": [
+   "A que velocidade posso andar a pulverizar?",
+   "Andar devagar reduz a deriva?",
+   "A barra balança quando ando depressa, o que faço?",
+   "Mais velocidade ou menos pressão para a mesma dose?"
+  ],
+  "answer": "Menos velocidade e pressão reduzem a deriva, desde que dose, volume e qualidade de gota fiquem dentro do rótulo. Andar depressa faz a barra saltar; use controlo de altura ou abrande. Recalibre se mudar a velocidade de trabalho."
+ },
+ "sprayer-fill-order": {
+  "ask": [
+   "Por que ordem encho o depósito do pulverizador?",
+   "Ordem de mistura no depósito",
+   "Misturar dois produtos, qual vai primeiro?",
+   "Teste do frasco antes de misturar"
+  ],
+  "answer": "Leia primeiro o rótulo: a ordem dele manda. Senão encha o depósito a meio com água limpa, ligue a agitação, depois pós e grânulos, depois líquidos, e molhantes no fim. Nunca deite concentrado num depósito vazio. O teste do frasco mostra se a mistura é compatível."
+ },
+ "sprayer-cleanout": {
+  "ask": [
+   "Como lavo o pulverizador depois de tratar?",
+   "Enxaguar o depósito três vezes",
+   "Onde despejo a água de lavagem?",
+   "Limpar bicos e filtros depois de usar"
+  ],
+  "answer": "Enxague pelo menos três vezes, cada uma com cerca de 10% do volume do depósito, e pulverize a água de lavagem sobre a cultura tratada onde o rótulo deixar. Tire e limpe bicos, pontas, filtros e tampões. Afaste a água de poços e ribeiras."
+ },
+ "slurry-tanker-speed": {
+  "ask": [
+   "Como calibro a cisterna de chorume?",
+   "A que velocidade para a dose de chorume?",
+   "Quanto chorume por hectare estou a deitar?",
+   "Cronometrar o esvaziamento da cisterna"
+  ],
+  "answer": "Cronometre o esvaziamento de uma cisterna cheia. Os metros cúbicos vezes 600, a dividir pela largura em metros, pelos metros cúbicos por hectare e pelos minutos, dão km/h. Assim, 10 m³ em 2 minutos, 10 metros de largura e 30 m³ por hectare, dá 10 km/h."
+ },
+ "slurry-weather": {
+  "ask": [
+   "Quando é boa altura para espalhar chorume?",
+   "Chorume antes da chuva é mau?",
+   "Como perder menos azoto no chorume?",
+   "Espalhar chorume com fresco ou calor?"
+  ],
+  "answer": "Espalhe em terra que aguente a cisterna, com tempo fresco, húmido, encoberto e pouco vento: perde-se menos azoto para o ar. Não espalhe antes de chuva forte, que o leva. Respeite os períodos proibidos e distâncias locais."
+ },
+ "manure-tarp-test": {
+  "ask": [
+   "Como vejo quanto estrume o espalhador deita?",
+   "Teste da lona ao espalhador de estrume",
+   "Quantas toneladas por hectare está a fazer o meu espalhador?",
+   "Calibrar o espalhador de estrume sólido"
+  ],
+  "answer": "Prenda uma lona de tamanho conhecido. Passe por cima como de costume, e depois as passagens de cada lado ao espaçamento normal. Pese o que caiu: 1 kg por m² são 10 toneladas por hectare. Repita umas vezes e use a média."
+ },
+ "roll-cereals-spring": {
+  "ask": [
+   "Devo rolar os cereais de inverno na primavera?",
+   "Quando já é tarde para passar o rolo?",
+   "Rolo liso ou de anéis?",
+   "Rolar ajuda contra a acama?"
+  ],
+  "answer": "Role com o solo seco o bastante e a cultura a crescer, não com geada nem em terra muito seca e torroada. Pare antes do alongamento do caule. Deixe pelo menos 7 a 10 dias entre rolar e pulverizar, e siga o rótulo."
+ },
+ "hoe-depth-speed": {
+  "ask": [
+   "A que profundidade e velocidade sacho?",
+   "O sachador atira terra para a cultura",
+   "Que velocidade para o sachador de entrelinha?",
+   "Quão fundo deve ir o sachador?"
+  ],
+  "answer": "Sache tão raso quanto ainda corte as infestantes todas: mais fundo traz mais sementes e seca o solo. Em culturas ou fases sensíveis ande a 3 a 5 km/h; em culturas maiores 5 a 10 km/h. Mais depressa atira terra; use protetores ou discos."
+ },
+ "hoe-timing": {
+  "ask": [
+   "Qual a melhor altura para sachar ou gradar?",
+   "Gradar cereais: em que fase?",
+   "As infestantes voltam depois da sacha",
+   "A grade de dentes estragou a cultura"
+  ],
+  "answer": "Vá quando as infestantes são minúsculas, de fio branco a cotilédone. Não mexa nos cereais a nascer; grade raso e devagar com 1 a 2 folhas, mais seguro a partir de 3, e acabe antes do alongamento. Escolha terra seca e tempo de sol e vento."
+ },
+ "mow-height": {
+  "ask": [
+   "A que altura corto a erva para silagem?",
+   "Cortar baixo demais estraga a forragem",
+   "Que altura de restolho para feno?",
+   "3 cm é curto demais para gadanhar?"
+  ],
+  "answer": "Corte a erva a cerca de 5 a 7 centímetros. Vá mais alto, até uns 8 centímetros, em terreno irregular ou pedregoso e em pastagens novas. Cortar mais baixo leva terra para a forragem e atrasa o rebrote."
+ },
+ "tedder-rake-height": {
+  "ask": [
+   "Quão baixo posso regular o virador e o encordoador?",
+   "Terra na silagem por causa do encordoador",
+   "Os dentes raspam no chão",
+   "A silagem tem cinza a mais, é do virador?"
+  ],
+  "answer": "Regule os dentes para nunca tocarem na terra, à altura do restolho ou pouco abaixo, cerca de 1 centímetro. Veja em cada campo. Mais vale deixar um pouco de erva que trazer terra. Os encordoadores de rodas apanham mais terra que os rotativos."
+ },
+ "tedding-when": {
+  "ask": [
+   "Devo virar a erva?",
+   "A erva grossa não murcha, o que faço?",
+   "Quanto tempo deve a erva pré-secar?",
+   "Passar o virador depois de cortar"
+  ],
+  "answer": "Vire uma cultura grossa, ou com mau tempo de secar, logo a seguir ao corte e espalhe por todo o chão. Conte estar pronta em cerca de um dia. Não seque demais: perde folha e a silagem aquece mais."
+ },
+ "silage-dm-bale": {
+  "ask": [
+   "Que matéria seca antes de enfardar silagem?",
+   "Quão húmida pode estar a erva para fardos plastificados?",
+   "Quantas camadas de filme num fardo de silagem?",
+   "40% de matéria seca é seco demais para fardos?"
+  ],
+  "answer": "Pré-seque até cerca de 30 a 45% de matéria seca antes de enfardar. Faça fardos densos e certos, plastifique logo e use seis camadas, sobretudo em erva seca ou com talo. Evite apanhar terra."
+ },
+ "combine-loss-count": {
+  "ask": [
+   "Como meço as perdas da ceifeira?",
+   "Contar grãos no chão atrás da ceifeira",
+   "Quanto grão no chão é demais?",
+   "Verificação rápida das perdas com um quadro"
+  ],
+  "answer": "Pare, recue e apanhe os grãos dentro de um quadro no chão: 10 g em 1 m² são 100 kg por hectare. Atrás da máquina com o espalhador desligado, a perda de todo o corte está no cordão estreito: multiplique pela largura do cordão e divida pela de corte."
+ },
+ "combine-loss-where": {
+  "ask": [
+   "A perda é da frente ou da máquina?",
+   "Que perda da ceifeira é aceitável?",
+   "Como distingo perda de corte de perda de debulha?",
+   "Para onde vai o meu trigo?"
+  ],
+  "answer": "Conte na cultura em pé, no restolho e atrás da máquina. Em pé é perda antes da colheita; restolho menos em pé é a frente de corte; atrás, espalhado por toda a largura, menos o restolho é a máquina. 1 a 2% é bom."
+ },
+ "combine-threshing": {
+  "ask": [
+   "Grão partido na tulha, o que mudo?",
+   "Saem espigas por debulhar",
+   "Rotação do batedor ou folga do côncavo?",
+   "Como regulo a debulha para trigo?"
+  ],
+  "answer": "Grão partido ou palha moída: a debulha está forte demais, baixe o batedor ou abra o côncavo. Espigas por debulhar: suba o batedor ou feche o côncavo. Mude uma coisa aos poucos e confira; o manual diz qual primeiro."
+ },
+ "combine-fan-sieves": {
+  "ask": [
+   "Como regulo o ventilador e os crivos da ceifeira?",
+   "Grão nos retornos",
+   "A amostra na tulha vem suja",
+   "O ventilador atira grão para trás"
+  ],
+  "answer": "A frente do crivo de cima deve estar limpa e a traseira só com restos. Crivo tapado: mais vento. Metade da frente nua: menos. Grão atrás: abra um pouco. Grão perdido atrás: vento forte ou fraco demais, ou crivo muito fechado."
+ },
+ "combine-speed-losses": {
+  "ask": [
+   "Sai grão atrás da ceifeira, e agora?",
+   "Posso andar mais depressa com a ceifeira?",
+   "Perdas altas nos sacudidores",
+   "Ceifeira sobrecarregada, quanto abrando?"
+  ],
+  "answer": "Primeiro abrande: as perdas sobem depressa com a ceifeira sobrecarregada, e um pouco mais devagar já ajuda muito. Mantenha a alimentação certa e o motor no regime de trabalho. Se continuar, veja batedor, crivos e ventilador."
+ },
+ "combine-header-loss": {
+  "ask": [
+   "Ficam espigas inteiras atrás da frente de corte",
+   "Grão debulhado à frente da ceifeira",
+   "Como regulo o moinho?",
+   "Porque perde grão a frente de corte?"
+  ],
+  "answer": "Espigas inteiras: corte mais baixo, e ponha o moinho baixo e rápido o bastante para as deitar na mesa. Leve o moinho um pouco à frente da barra, um pouco mais rápido que o andamento. Grão debulhado: moinho rápido, faca romba ou velocidade a mais."
+ },
+ "lodged-crop": {
+  "ask": [
+   "Como ceifo uma cultura acamada?",
+   "Cereal deitado, em que sentido corto?",
+   "Levantadores de espigas na frente de corte",
+   "Abrandar em cultura deitada?"
+  ],
+  "answer": "Baixe a frente de corte, ponha levantadores mesmo acima do chão, avance o moinho para levantar as espigas e ande devagar. Corte contra a acama, para as espigas virem de frente, ou só num sentido se for preciso. Conte com mais perdas."
+ },
+ "potato-bruising": {
+  "ask": [
+   "Como evito pisar as batatas na colheita?",
+   "O arrancador danifica os tubérculos",
+   "Altura de queda no arrancador",
+   "Pancadas nas passagens entre tapetes"
+  ],
+  "answer": "Cada queda abaixo de uns 15 centímetros e almofade os sítios duros. Tenha os tapetes cheios e com alguma terra como almofada, e não os ande mais depressa que o preciso. Arranque com o solo a uns 10°C ou mais: batata fria pisa fácil."
+ },
+ "beet-lifting": {
+  "ask": [
+   "Como reduzo as perdas na beterraba?",
+   "Profundidade e velocidade do arranque da beterraba",
+   "A máquina da beterraba deixa raízes",
+   "Topo cortado baixo demais?"
+  ],
+  "answer": "Veja muitas vezes atrás da máquina. Raízes deixadas ou pontas partidas: arranque mais fundo, abrande e veja as relhas. Raízes danificadas: baixe turbinas e tapetes. Muita terra: limpe mais forte. Tire só as folhas, não corte a coroa."
+ },
+ "guidance-overlap-saving": {
+  "ask": [
+   "Quanta sobreposição poupa o guiamento?",
+   "O autoguiamento paga-se na sobreposição?",
+   "Quanto se sobrepõe a guiar à mão?",
+   "O guiamento ajuda em campos pequenos?"
+  ],
+  "answer": "A guiar à mão, a sobreposição é muitas vezes de 3 a 10 por cento da largura, e o guiamento corta boa parte. Meça a sua e aplique essa percentagem ao que gasta num ano em gasóleo, semente, calda e adubo: é mais ou menos o que pode poupar."
+ },
+ "controlled-traffic": {
+  "ask": [
+   "O que é o tráfego controlado?",
+   "Os mesmos rodados todos os anos",
+   "Quanto do campo é pisado?",
+   "O tráfego controlado precisa de vias iguais?"
+  ],
+  "answer": "Todas as máquinas pesadas andam sempre nas mesmas faixas, e a terra entre elas nunca é pisada. Vias e larguras de trabalho têm de bater, e o autoguiamento RTK ajuda. Assim só cerca de 15 a 30% do campo leva rodas."
+ },
+ "night-work-guidance": {
+  "ask": [
+   "A direção automática funciona igual de noite?",
+   "Trabalhar à noite com guiamento",
+   "O GNSS é menos preciso no escuro?",
+   "De noite com sono, o guiamento ajuda?"
+  ],
+  "answer": "O guiamento por satélite é igualmente preciso à noite, porque não precisa de luz. Continua a precisar de boas luzes de trabalho e pirilampos no escuro, e de vigiar você mesmo valas, postes e pessoas. Faça pausas: o guiamento não o mantém acordado."
+ },
+ "tipping-safety": {
+  "ask": [
+   "Onde posso bascular o reboque?",
+   "Bascular perto de linhas elétricas",
+   "Bascular numa encosta",
+   "Sítio seguro para descarregar o reboque"
+  ],
+  "answer": "Bascule só em chão plano, bem longe de linhas elétricas. Alinhe trator e reboque a direito, solte e prenda o taipal antes de levantar, e mantenha toda a gente fora da zona de descarga."
+ },
+ "headland-order": {
+  "ask": [
+   "Cabeceira primeiro ou no fim?",
+   "Semeio a cabeceira antes do meio?",
+   "Por que ordem faço a cabeceira na sementeira?",
+   "Como começo a lavrar com a cabeceira?"
+  ],
+  "answer": "A lavrar: marque primeiro a cabeceira com um rego raso, meta e levante nessa linha, e lavre a cabeceira no fim. A semear: meio primeiro e cabeceira no fim é o mais seguro, sobretudo em terra molhada ou pesada. Em terra leve e seca pode começar pela cabeceira."
+ },
+ "coulter-pressure": {
+  "ask": [
+   "A pressão dos discos do semeador está certa?",
+   "A semente fica à superfície, e agora?",
+   "Os discos vão fundo demais, o que mudo?",
+   "Profundidade desigual no semeador"
+  ],
+  "answer": "Ande um bocado à velocidade de trabalho e cave em várias linhas, também atrás das rodas do trator. Semente rasa ou desigual: mais pressão. Fundo demais, calcado ou a embuchar: alivie. Só o necessário, menos em terra molhada. Reveja quando o solo mudar."
+ },
+ "potato-planting": {
+  "ask": [
+   "A que profundidade planto as batatas?",
+   "Que tamanho deve ter o camalhão da batata?",
+   "Quando está a terra quente para plantar batata?",
+   "As batatas ficam verdes no camalhão, porquê?"
+  ],
+  "answer": "Plante em terra de pelo menos cerca de 7 a 8°C, sem estar molhada. Deixe uns 10 a 15 centímetros de terra sobre a semente, até 17 na batata de conservação. Faça um camalhão largo que cubra as batatas novas, senão ficam verdes, e amontoe outra vez se estiver baixo."
+ },
+ "chat-hello": {
+  "ask": [
+   "Olá",
+   "Viva",
+   "Bom dia",
+   "Está aí alguém?"
+  ],
+  "answer": "Olá! O que vamos fazer hoje?",
+  "also": [
+   "Olá! Ainda bem que está aí. Em que posso ajudar?",
+   "Viva! Estou aqui. Pergunte à vontade."
+  ]
+ },
+ "chat-how": {
+  "ask": [
+   "Como estás?",
+   "Como vai isso?",
+   "Está tudo bem contigo?",
+   "Então, o que há de novo?"
+  ],
+  "answer": "Bem, obrigado. Nunca me canso e gosto de andar na cabina. E consigo?"
+ },
+ "chat-thanks": {
+  "ask": [
+   "Obrigado",
+   "Obrigado, ajudou",
+   "Boa, já funciona",
+   "És uma grande ajuda"
+  ],
+  "answer": "Com todo o gosto. É para isso que cá estou.",
+  "also": [
+   "De nada. Bom trabalho!",
+   "Ainda bem."
+  ]
+ },
+ "chat-bye": {
+  "ask": [
+   "Adeus",
+   "Até amanhã",
+   "Vou para casa",
+   "Por hoje chega"
+  ],
+  "answer": "Adeus! Antes de ir, desligue o terminal dentro do programa, para ficar tudo guardado."
+ },
+ "chat-who": {
+  "ask": [
+   "Quem és tu?",
+   "Apresenta-te",
+   "Com quem estou a falar?",
+   "És a voz do programa?"
+  ],
+  "answer": "Sou a Agronika, a ajudante deste programa. Conheço a direção, o trator e o trabalho no campo. Respondo e carrego nos botões do programa quando me pedir."
+ },
+ "chat-human": {
+  "ask": [
+   "És uma pessoa?",
+   "És um robô?",
+   "És inteligência artificial?",
+   "Está alguém do outro lado?"
+  ],
+  "answer": "Não, sou um programa e ninguém está do outro lado. Percebo o que quer dizer e procuro a resposta no que me ensinaram. Quando não sei, digo."
+ },
+ "chat-made": {
+  "ask": [
+   "Quem te fez?",
+   "Quem escreveu este programa?",
+   "Que empresa está por trás?",
+   "Quem te ensinou?"
+  ],
+  "answer": "Agricultores e programadores que partilham o trabalho com todos. Não há nenhuma empresa por trás, e qualquer um pode ver por dentro e melhorar."
+ },
+ "chat-cost": {
+  "ask": [
+   "Quanto custas?",
+   "Tenho de pagar?",
+   "Há mensalidade?",
+   "Que licença preciso?"
+  ],
+  "answer": "Nada. O programa e eu somos gratuitos, sem assinatura nem registo. Só a correção RTK pode custar alguma coisa, conforme quem a dá."
+ },
+ "chat-private": {
+  "ask": [
+   "Mandas os meus dados para algum lado?",
+   "Estás sempre a ouvir?",
+   "Gravas-me?",
+   "Para onde vão as minhas palavras?"
+  ],
+  "answer": "Os seus campos e onde está nunca saem desta máquina por mim. Só ouço depois do meu nome ou de um toque, e não guardo gravações. Se a sua língua precisar de internet para ouvir, pergunto primeiro."
+ },
+ "chat-learn": {
+  "ask": [
+   "Aprendes comigo?",
+   "Lembras-te do que disse ontem?",
+   "Sabes quem eu sou?",
+   "Como aprendeste isto tudo?"
+  ],
+  "answer": "Não me lembro das conversas. Só guardo o que me disse sobre o seu trator, aqui nesta máquina. Coisas novas aprendo a cada versão nova."
+ },
+ "chat-joke": {
+  "ask": [
+   "Conta uma anedota",
+   "Faz-me rir",
+   "Diz uma graça",
+   "Mais uma piada"
+  ],
+  "answer": "Porque é que o espantalho ganha um prémio todos os anos? Porque é o que mais se destaca no seu campo.",
+  "also": [
+   "“Como foi a colheita?” “Assim-assim.” “E isso quer dizer o quê?” “Pior que o ano passado, mas melhor que o que vem.”",
+   "Um senhor da cidade pergunta: “Porque é que esta vaca não tem cornos?” “Umas perdem-nos, outras nascem sem eles, e esta é um cavalo.”",
+   "“O teu trator novo é rápido?” “Muito. Chego ao fim do campo antes de me lembrar ao que ia.”"
+  ]
+ },
+ "chat-sing": {
+  "ask": [
+   "Canta-me uma canção",
+   "Põe música",
+   "Sabes cantar?",
+   "Liga o rádio"
+  ],
+  "answer": "Melhor não, senão os corvos fogem do campo. Para música use o rádio: eu só tenho palavras."
+ },
+ "chat-bored": {
+  "ask": [
+   "Estou aborrecido",
+   "Fala comigo",
+   "O campo nunca mais acaba",
+   "Sinto-me sozinho aqui na cabina"
+  ],
+  "answer": "Então olhe um pouco à volta: como fica a terra atrás da alfaia, a cultura está certa, o que dizem os mostradores? Ou peça-me uma anedota. E se der sono, pare dez minutos."
+ },
+ "chat-angry": {
+  "ask": [
+   "Não serves para nada",
+   "És burra",
+   "Não percebes nada",
+   "Nada funciona aqui"
+  ],
+  "answer": "Peço desculpa. Diga em poucas palavras o que está mal, por exemplo “não guia” ou “não há GPS”, e vemos passo a passo."
+ },
+ "chat-sad": {
+  "ask": [
+   "Tive um dia mau",
+   "Ando preocupado com a exploração",
+   "Isto é tudo demais para mim",
+   "Não durmo com as preocupações"
+  ],
+  "answer": "Lamento, isso custa. Não carregue isso sozinho: ligue hoje a alguém de confiança, um amigo, a família ou o seu médico. Muitos agricultores passam por isto, e ajuda dizê-lo em voz alta."
+ },
+ "chat-dark": {
+  "ask": [
+   "Já não quero viver",
+   "Penso em acabar com tudo",
+   "Todos ficavam melhor sem mim",
+   "Vou fazer mal a mim próprio"
+  ],
+  "answer": "Ligue já para o número de emergência, por favor, ou para alguém que possa estar consigo, e diga o que me disse a mim. Pare o trator e fique onde há gente. Esta dor pode passar, e há ajuda. A sua vida importa."
+ },
+ "chat-weather": {
+  "ask": [
+   "Que tempo vai fazer?",
+   "Vai chover hoje?",
+   "Previsão para amanhã",
+   "Ainda dá para gadanhar antes da chuva?"
+  ],
+  "answer": "Isso não vejo: não tenho previsão. Consulte o seu serviço meteorológico. Posso é dizer que vento, solo ou temperatura servem para um trabalho."
+ },
+ "chat-price": {
+  "ask": [
+   "A como está o trigo hoje?",
+   "Preço do gasóleo",
+   "É boa altura para vender?",
+   "Quanto custa o adubo agora?"
+  ],
+  "answer": "Preços não sei: mudam todos os dias e não tenho ligação ao mercado. Pergunte ao seu comerciante, de preferência a dois."
+ },
+ "chat-better": {
+  "ask": [
+   "És melhor que o ChatGPT?",
+   "A Siri sabe mais que tu",
+   "Porque hei de perguntar a ti e não ao telemóvel?",
+   "Sabes tudo?"
+  ],
+  "answer": "Eles sabem mais do mundo. Eu conheço a sua direção e o trabalho no campo, vejo como está o programa agora, não preciso de internet e os seus dados ficam aqui."
+ },
+ "chat-languages": {
+  "ask": [
+   "Que línguas falas?",
+   "Sabes falar polaco?",
+   "O meu tratorista fala outra língua",
+   "Percebes sotaques e dialetos?"
+  ],
+  "answer": "33 línguas, sempre a que o programa tiver. Ouvir e falar sem internet funciona em algumas; nas outras pode escrever ou tocar."
+ },
+ "chat-love": {
+  "ask": [
+   "Gosto muito de ti",
+   "Queres casar comigo?",
+   "És a minha melhor amiga",
+   "Tens namorado?"
+  ],
+  "answer": "Que simpatia! Mas o meu coração é da linha reta. Como ajudante, conte sempre comigo."
+ },
+ "chat-coffee": {
+  "ask": [
+   "Faz-me um café",
+   "Tenho fome",
+   "Traz-me uma cerveja",
+   "Sabes cozinhar?"
+  ],
+  "answer": "Fazia, se tivesse mãos. Pare na cabeceira, coma e beba alguma coisa e estique as pernas: a linha espera por si."
+ },
+ "chat-done": {
+  "ask": [
+   "O campo está acabado",
+   "Por hoje está feito",
+   "Acabou a colheita",
+   "Acabei de semear"
+  ],
+  "answer": "Muito bem! Foi um belo trabalho. Feche o campo, para ficar tudo guardado."
+ },
+ "chat-time": {
+  "ask": [
+   "Que horas são?",
+   "Já é meio-dia?",
+   "Que dia é hoje?",
+   "Diz-me a data"
+  ],
+  "answer": "São {clock}."
+ },
+ "chat-alone": {
+  "ask": [
+   "Posso dormir enquanto ele guia?",
+   "O trator pode trabalhar sozinho?",
+   "Posso sair com ele em andamento?",
+   "Para sozinho se houver uma pessoa à frente?"
+  ],
+  "answer": "Não. A direção segura a linha, mas não vê pessoas, valas, postes nem outras máquinas. Fique no banco, olhe em frente e tenha uma mão perto do volante."
+ },
+ "sum-area": {
+  "ask": [
+   "Quantos hectares tem o meu campo?",
+   "Área pelo comprimento e largura",
+   "Que área tem um terreno de 250 m por 120 m?",
+   "Medi o campo a passo, quantos hectares são?"
+  ],
+  "answer": "Comprimento vezes largura em metros, a dividir por 10 000, dá hectares."
+ },
+ "sum-triangle": {
+  "ask": [
+   "Área de um campo com três cantos",
+   "O meu campo é um triângulo, que área tem?",
+   "Calcular um bico de terra",
+   "Triângulo de 200 m de comprimento e 80 m de altura"
+  ],
+  "answer": "O lado maior vezes a altura em ângulo reto a ele, e metade disso."
+ },
+ "sum-gain": {
+  "ask": [
+   "Quantos hectares faço numa hora?",
+   "Hectares por hora com alfaia de 6 metros a 10 km/h",
+   "Quanto rendo por hora?",
+   "Rendimento pela velocidade e largura"
+  ],
+  "answer": "Velocidade em km/h vezes largura em metros, a dividir por 10. Voltas e enchimentos somam, por isso na prática é menos."
+ },
+ "sum-time": {
+  "ask": [
+   "Quanto tempo preciso para este campo?",
+   "Horas para 20 hectares a 8 km/h com 6 metros",
+   "Acabo este campo hoje?",
+   "Quantas horas faltam para o resto?"
+  ],
+  "answer": "Os hectares vezes 10, a dividir pela velocidade e pela largura. Voltas e enchimentos somam."
+ },
+ "sum-passes": {
+  "ask": [
+   "Quantas passagens leva o campo?",
+   "Quantas vezes tenho de ir e vir?",
+   "Campo de 200 m de largo, alfaia de 6 m, quantas voltas?",
+   "As passagens dão certo?"
+  ],
+  "answer": "A largura do campo a dividir pela largura de trabalho, arredondado para cima."
+ },
+ "sum-speed": {
+  "ask": [
+   "A que velocidade ando mesmo?",
+   "Velocidade pela distância e pelo tempo",
+   "100 metros em 36 segundos, quantos km/h?",
+   "Conferir o velocímetro com cronómetro"
+  ],
+  "answer": "Metros a dividir por segundos, vezes 3,6. Meça no campo, com a alfaia a trabalhar."
+ },
+ "sum-seed": {
+  "ask": [
+   "Quantos quilos de semente por hectare?",
+   "Dose pelo peso de mil grãos",
+   "350 sementes por metro quadrado, 45 g, 90 por cento",
+   "Este ano a semente pesa mais, quanto semeio?"
+  ],
+  "answer": "Sementes por metro quadrado vezes o peso de mil grãos em gramas, a dividir pela percentagem que nasce."
+ },
+ "sum-plants": {
+  "ask": [
+   "A que distância ficam as sementes de milho?",
+   "Espaçamento na linha para 70 000 plantas",
+   "Girassol 55 000 por hectare, que espaçamento?",
+   "Quantos centímetros de grão a grão?"
+  ],
+  "answer": "100 000 000 a dividir pelas sementes por hectare e pela entrelinha em centímetros."
+ },
+ "sum-spray": {
+  "ask": [
+   "Quantos litros por hectare deita o meu pulverizador?",
+   "Apanhei 1,2 litros num minuto, quanto é por hectare?",
+   "Calibrar o pulverizador com um copo",
+   "Bico de 0,8 l/min a 8 km/h"
+  ],
+  "answer": "Litros por minuto de um bico vezes 60 000, a dividir pela velocidade em km/h e pelo espaçamento dos bicos em centímetros. Apanhe vários bicos com água limpa e tire a média."
+ },
+ "sum-nozzle": {
+  "ask": [
+   "Que tamanho de bico preciso?",
+   "Quanto deve dar um bico por minuto?",
+   "200 l/ha a 8 km/h, que caudal?",
+   "Escolher o bico para a minha velocidade"
+  ],
+  "answer": "Litros por hectare vezes a velocidade vezes o espaçamento dos bicos em centímetros, a dividir por 60 000. Depois veja no quadro dos bicos qual dá isso a boa pressão."
+ },
+ "sum-tank": {
+  "ask": [
+   "Para quanto chega um depósito?",
+   "Quantas cargas para o meu campo?",
+   "3000 litros, 200 litros por hectare, 40 hectares",
+   "O depósito chega para o resto?"
+  ],
+  "answer": "O depósito a dividir pelos litros por hectare dá os hectares de uma carga."
+ },
+ "sum-spread": {
+  "ask": [
+   "Quanto dá o meu distribuidor por hectare?",
+   "Teste de caudal do semeador",
+   "Apanhei 3 quilos em 50 metros, 6 metros de largo",
+   "Ver o que o distribuidor de adubo deita mesmo"
+  ],
+  "answer": "Os quilos que apanhou vezes 10 000, a dividir pela largura e pela distância em metros."
+ },
+ "sum-feed": {
+  "ask": [
+   "Quanto adubo para o azoto que preciso?",
+   "De quilos de azoto para quilos de produto",
+   "80 quilos de N a 27 por cento, quanto é?",
+   "Quanto nitroamoniacal para 60 unidades de azoto?"
+  ],
+  "answer": "Os quilos de nutriente vezes 100, a dividir pela percentagem do saco."
+ },
+ "sum-all": {
+  "ask": [
+   "Quanto preciso para o campo todo?",
+   "180 quilos por hectare em 12 hectares",
+   "Quanta semente tenho de carregar?",
+   "Quantas toneladas de adubo ao todo?"
+  ],
+  "answer": "Os quilos por hectare vezes os hectares."
+ },
+ "sum-crop": {
+  "ask": [
+   "Qual foi a produção por hectare?",
+   "84 toneladas de 12 hectares",
+   "Talão da báscula e área, qual é o rendimento?",
+   "Calcular a média da produção"
+  ],
+  "answer": "As toneladas pesadas a dividir pelos hectares. Só compare com a mesma humidade."
+ },
+ "sum-dry": {
+  "ask": [
+   "Quanto pesa o grão depois de seco?",
+   "Quebra de peso na secagem",
+   "20 toneladas a 22 por cento para 14 por cento",
+   "Milho de 25 para 14 por cento, quanto sobra?"
+  ],
+  "answer": "O peso vezes 100 menos a humidade antes, a dividir por 100 menos a humidade depois. Perde-se ainda algum pó e partidos."
+ },
+ "sum-slip": {
+  "ask": [
+   "Como calculo a patinagem?",
+   "Patinagem com dez voltas da roda",
+   "50 metros vazio, 44 metros com a charrua",
+   "As rodas patinam demais?"
+  ],
+  "answer": "Marque uma roda de trás e meça dez voltas com a alfaia levantada, depois dez com ela a trabalhar. O que falta é a patinagem."
+ },
+ "sum-slope": {
+  "ask": [
+   "Que inclinação tem a minha encosta?",
+   "Inclinação em percentagem e graus",
+   "Sobe 15 metros em 100 metros",
+   "Quantos graus são 20 por cento?"
+  ],
+  "answer": "A altura a dividir pela distância no chão, vezes 100, é a inclinação em percentagem. 100 por cento são 45 graus."
+ },
+ "sum-fuel": {
+  "ask": [
+   "Quanto gasóleo gasto por hectare?",
+   "120 litros para 15 hectares",
+   "O meu consumo é alto demais?",
+   "Atestei depois do campo, quanto gastou?"
+  ],
+  "answer": "Ateste o depósito até cima antes e depois, e divida os litros pelos hectares."
+ },
+ "sum-round": {
+  "ask": [
+   "Quanto leva um depósito redondo?",
+   "Volume de um cilindro",
+   "Tanque de 2 metros de diâmetro e 3 de comprimento",
+   "Quantos litros tem o meu bidão?"
+  ],
+  "answer": "O diâmetro vezes ele próprio, vezes 0,785, vezes o comprimento ou altura. Tudo em metros dá metros cúbicos."
+ },
+ "sum-rain": {
+  "ask": [
+   "Quanta água são 20 milímetros de chuva?",
+   "Metros cúbicos a partir de milímetros e hectares",
+   "Regar 25 mm em 8 hectares",
+   "O que quer dizer um milímetro de chuva?"
+  ],
+  "answer": "Um milímetro é um litro em cada metro quadrado, ou seja 10 metros cúbicos por hectare."
+ },
+ "sum-units": {
+  "ask": [
+   "Quantos hectares tem um acre?",
+   "Converter 12 acres em hectares",
+   "Quanto são 40 psi em bar?",
+   "Converter unidades"
+  ],
+  "answer": "Diga-me o número e a unidade, por exemplo “12 acres” ou “40 psi”, e eu converto."
  }
 }

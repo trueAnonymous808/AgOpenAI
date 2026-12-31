@@ -8,6 +8,7 @@ state (what is not known is left out, or None):
   fix       4 is RTK                               had_rtk   there was an RTK fix since the start
   sim       the simulator drives                   simSpeed  how fast its tractor goes, km/h (the panel adds it from what its tiles know)
   modules   {"steer": heard, "machine": ..., "imu": ...}
+  box       what the modules say now: {"angle": of the wheels, - to the left, "roll": the same, "pwm": 0 to 255, "load": the sensor that feels the driver's hand, 0 to 100}
   said      the program's last message about AutoSteer going off, in English as the program has it; none once it is on again
   ago       seconds since then
   ntrip     the correction is switched on          data      it arrives
@@ -15,7 +16,7 @@ and what the program found out about the tractor: findings.py.
 """
 from . import findings, joints, steer
 
-KINDS = {"said": str, "ago": (int, float), "simSpeed": (int, float), "fix": int, "modules": dict} | findings.KINDS        # the others are true or false
+KINDS = {"said": str, "ago": (int, float), "simSpeed": (int, float), "fix": int, "modules": dict, "box": dict} | findings.KINDS        # the others are true or false
 
 
 def clean(state):
@@ -28,13 +29,13 @@ def clean(state):
 SAID = (
     ("wheels", ("steering runaway", "the wheels do not follow", "wheel angle sensor says")),
     ("line-end", ("past end of curve", "end of the recorded path")),
-    ("no-line", ("no active track", "no line to follow", "contour off", "track changed")),
+    ("no-line", ("no active track", "no line to follow", "contour off", "track changed", "is hidden", "was deleted", "another line was chosen")),
     ("no-strip", ("no contour strip",)),
     ("wizard", ("steer wizard",)),
     ("settings", ("overlap must be less", "min steer speed must")),
     ("antennas", ("dual antenna", "dual heading")),
     ("rtk-lost", ("rtk fix lost", "no rtk fix")),
-    ("gps-lost", ("no gps/guidance update",)),
+    ("gps-lost", ("no gps/guidance update", "sees no satellites")),
     ("too-fast", ("above maximum steering speed", "faster than 15 km/h")),
     ("too-slow", ("below minimum steering speed",)),
     ("sim-switched", ("simulator turned",)),
@@ -49,6 +50,12 @@ def code_of(said):
     """The reason in a message, "unknown" for one that is not in the list, None for no such message."""
     said = (said or "").casefold()
     return next((code for code, parts in SAID if any(p in said for p in parts)), "unknown") if said.startswith(OFF) else None
+
+
+def told(state):
+    """The program's own message when its reason is none of these: then its own words say the most."""
+    ago = state.get("ago")
+    return state["said"] if ago is not None and 0 <= ago <= RECENT and code_of(state.get("said")) == "unknown" else None
 
 
 def steering(state):

@@ -632,7 +632,6 @@
   "ask": [
    "Hoeveel satellieten zijn er?",
    "Waar zie ik de GPS-gegevens?",
-   "Leeftijd van de correctie",
    "Toon me de HDOP",
    "Aantal sats in zicht",
    "Hoe vers zijn de correctiegegevens?",
@@ -1711,15 +1710,13 @@
   "ask": [
    "Wat kun je?",
    "Wat mag ik je vragen?",
-   "Wie ben je?",
-   "Hallo",
+   "Waar weet je van?",
    "Help me",
-   "Ben je een robot of een mens?",
    "Waar ben je goed voor?",
    "Geef een voorbeeldvraag",
-   "Kun je voor me rijden of alleen praten?"
+   "Kun je ook iets doen, of alleen praten?"
   ],
-  "answer": "Ik ken deze terminal: sturen, GPS, lijnen, velden, netwerken en instellingen. Ik leg uit en wijs waar je moet tikken. Ik stuur, schakel of verander nooit iets."
+  "answer": "Ik ken dit programma, je trekker en het werk op het land. Vraag maar, of zeg wat ik moet doen: „zet de besturing aan”, „reken de oppervlakte uit”, „waar komt de wielhoeksensor?”. Ook EHBO ken ik."
  },
  "tractor-check": {
   "ask": [
@@ -1758,5 +1755,3420 @@
    "Zeg wat ik kan verbeteren"
   ],
   "answer": "De waarden staan in „{app:Auto Steer Configuration}” links van de kaart. Verander er één tegelijk, in kleine stappen, en rij eerst rustig."
+ },
+ "fit-plan": {
+  "ask": [
+   "Help me het op de trekker te bouwen",
+   "Waar komt alles?",
+   "Ik heb een doos vol onderdelen, wat nu?",
+   "Welke onderdelen heb ik nodig voor mijn oude trekker?"
+  ],
+  "answer": "Zeg wat je hebt, en ik zeg waar elk onderdeel komt, en waarom."
+ },
+ "fit-sensor": {
+  "ask": [
+   "Waar komt de wielhoeksensor?",
+   "Aan welke kant van de as zet ik de hoeksensor?",
+   "Stuurpen of stuurcilinder voor de sensor?",
+   "Wat doet de wielhoeksensor en waarom heb ik hem nodig?"
+  ],
+  "answer": "Hij vertelt het programma waar de wielen heen wijzen, vele keren per seconde. Dus komt hij waar het sturen draait, en moet zonder speling meegaan."
+ },
+ "fit-sensor-kind": {
+  "ask": [
+   "Welke wielhoeksensor moet ik kopen?",
+   "Hoe sluit ik de draden van de wielhoeksensor aan?",
+   "Hoogtesensor van een Land Rover als stuursensor",
+   "Heeft de sensor 5 volt nodig?"
+  ],
+  "answer": "Een die op 5 volt werkt en 0 tot 5 volt teruggeeft. Deze worden het meest gebruikt; de getallen zijn de pinnen van de sensor en van de grote stekker op het kastje."
+ },
+ "fit-box": {
+  "ask": [
+   "Waar komt het stuurkastje?",
+   "Waar in de cabine zet ik het kastje?",
+   "Mag het kastje los onder de stoel liggen?",
+   "Maakt het uit hoe de elektronica gemonteerd is?"
+  ],
+  "answer": "In de cabine, laag, bijvoorbeeld naast de stoel. Stevig vastgeschroefd, waterpas en recht in de lengterichting van de trekker."
+ },
+ "fit-inside": {
+  "ask": [
+   "Wat zit er in het kastje?",
+   "Wat doet de Teensy?",
+   "Waar is de Cytron voor?",
+   "Ik heb het kastje open, waar kijk ik naar?"
+  ],
+  "answer": "De All-in-One print, met deze onderdelen erop:"
+ },
+ "fit-plug": {
+  "ask": [
+   "Wat zit er op welke pin van de grote stekker?",
+   "Aansluitschema van het kastje",
+   "Waar dient pin 7 voor?",
+   "Welke pennen zijn massa?"
+  ],
+  "answer": "Tik op een pin, dan zeg ik waarvoor hij is."
+ },
+ "fit-antenna": {
+  "ask": [
+   "Waar op het dak komt de antenne?",
+   "Mag de antenne op de motorkap?",
+   "Heeft de antenne een metalen plaat nodig?",
+   "Voor of achter op het dak monteren?"
+  ],
+  "answer": "Op het dak, buiten, met vrij zicht op de hele lucht, op de middellijn van de trekker."
+ },
+ "fit-two-antennas": {
+  "ask": [
+   "Heb ik één antenne of twee nodig?",
+   "Waar is een tweede antenne goed voor?",
+   "Hoe ver moeten twee antennes uit elkaar?",
+   "Waarom hebben anderen twee paddenstoelen op het dak?"
+  ],
+  "answer": "Eén is genoeg, samen met de hellingsensor in het kastje."
+ },
+ "fit-drive": {
+  "ask": [
+   "Wat moet het stuur draaien?",
+   "Elektromotor of hydrauliekventiel?",
+   "Welke stuurmotor kies ik?",
+   "Kan ik een ruitenwissermotor gebruiken om te sturen?"
+  ],
+  "answer": "Kijk eerst wat de trekker al heeft."
+ },
+ "fit-hydraulic": {
+  "ask": [
+   "Hoe sluit ik het hydraulische stuurventiel aan?",
+   "Vier of vijf slangen bij de stuurunit",
+   "Open centrum of load sensing?",
+   "Welke slang gaat waar op de orbitrol?"
+  ],
+  "answer": "Tel de slangen bij de stuurunit onder het stuur."
+ },
+ "fit-power": {
+  "ask": [
+   "Waar haalt het kastje zijn stroom?",
+   "Welke zekering heeft het kastje nodig?",
+   "Mijn trekker heeft 24 volt",
+   "Hoe dik moeten de draden zijn?"
+  ],
+  "answer": "Rechtstreeks van de accu, via een zekering en een schakelaar die je vanaf de stoel kunt bereiken."
+ },
+ "fit-override": {
+  "ask": [
+   "Hoe merkt hij dat ik het stuur vastpak?",
+   "Wat als ik zelf stuur terwijl hij stuurt?",
+   "Druksensor of stroomsensor?",
+   "Is het veilig als ik moet uitwijken?"
+  ],
+  "answer": "Zodra je het stuur pakt, moet hij loslaten. Rij er niet mee voor hij dat doet."
+ },
+ "fit-switches": {
+  "ask": [
+   "Hoe sluit ik de stuurschakelaar aan?",
+   "Waar komt de werkschakelaar?",
+   "Krijgt de schakelaar 12 volt?",
+   "Ik wil een knop op de hendel om het sturen te starten"
+  ],
+  "answer": "Beide verbinden alleen hun pin met massa, dus ze hebben geen spanning nodig."
+ },
+ "fit-first-test": {
+  "ask": [
+   "Alles is ingebouwd, wat test ik eerst?",
+   "Eerste start na het inbouwen",
+   "In welke volgorde probeer ik alles?",
+   "Alles is aangesloten, mag ik het nu aanzetten?"
+  ],
+  "answer": "Een voor een, rustig, en het sturen als laatste:"
+ },
+ "how-steering": {
+  "ask": [
+   "Hoe stuurt hij vanzelf?",
+   "Hoe werkt het hele systeem?",
+   "Wat doet het programma met al die sensoren?",
+   "Hoe praten het kastje en de tablet met elkaar?"
+  ],
+  "answer": "De ontvanger zegt waar de trekker is, de hellingsensor hoe hij helt, en de wielhoeksensor waar de wielen heen wijzen. Het programma vergelijkt dat met je lijn en zegt het kastje hoe ver te sturen. De motor of het ventiel doet het, vele keren per seconde."
+ },
+ "how-rtk": {
+  "ask": [
+   "Hoe kan GPS op een centimeter nauwkeurig zijn?",
+   "Hoe werkt RTK?",
+   "Waarom heb ik correctiegegevens nodig?",
+   "Waarom is de GPS van mijn telefoon veel slechter?"
+  ],
+  "answer": "Alleen is de ontvanger er een meter of twee naast. Een station bij jou staat op een plek die precies bekend is, dus ziet hoe ver de satellieten er nu naast zitten, en zegt dat aan je ontvanger. Wat overblijft is 2 tot 3 cm."
+ },
+ "how-tilt": {
+  "ask": [
+   "Waar is de hellingsensor voor?",
+   "Wat doet de gyroscoop?",
+   "Waarom verschuift de lijn op een helling?",
+   "Is de BNO-sensor nodig?"
+  ],
+  "answer": "De antenne zit zo'n 3 m hoog. Helt de trekker maar 1 graad, dan zit de antenne al 5 cm naast het midden van de wielen. De hellingsensor zegt hoeveel hij helt, en het programma haalt dat eraf."
+ },
+ "box-data": {
+  "ask": [
+   "Wat zegt het kastje nu?",
+   "Lees de gegevens van het kastje",
+   "Leeft het kastje nog?",
+   "Hoeveel graden tonen de wielen?"
+  ],
+  "answer": "Dit zegt het kastje tegen het programma:"
+ },
+ "counts-per-degree": {
+  "ask": [
+   "Wat is Counts Per Degree?",
+   "De wielen draaien meer of minder dan het scherm zegt",
+   "Welk getal moet er bij de CPD?",
+   "Ik heb de wielhoeksensor gemonteerd, wat vul ik in bij counts per degree?"
+  ],
+  "answer": "Het rekent de sensorwaarde om in graden. Te hoog en de wielen draaien verder dan gevraagd, te laag en ze draaien minder. Niet gokken: „{app:Steer Wizard}” meet het terwijl je een vaste cirkel rijdt met ongeveer 5 km/u met RTK."
+ },
+ "ackermann": {
+  "ask": [
+   "Wat doet Ackermann?",
+   "Links sturen gaat anders dan rechts",
+   "Hoe los ik de linkse bochten op?",
+   "Als ik één kant op stuur klopt de gemeten hoek niet met de cirkel, welke instelling is dat?"
+  ],
+  "answer": "Het binnenste en buitenste voorwiel draaien niet met dezelfde hoek; deze instelling vangt dat op. 100 verandert niets. „{app:Steer Wizard}” meet het: je rijdt een vaste cirkel naar links met ongeveer 20° stuuruitslag, en hij berekent de waarde."
+ },
+ "max-steer-angle": {
+  "ask": [
+   "Wat is de maximale stuurhoek?",
+   "Hij draait te wijd terwijl het wiel verder kan",
+   "Laat hem scherper draaien",
+   "De wielen knallen tegen de aanslag als hij stuurt, wat moet ik invullen?"
+  ],
+  "answer": "Het is de grootste hoek die AutoSteer van de wielen vraagt. Zet hem net voor de mechanische aanslag: kleiner geeft wijde bochten, groter duwt tegen de aanslag. „{app:Steer Wizard}” kan hem vinden; de wielen draaien dan vanzelf, dus iedereen op afstand."
+ },
+ "invert-was": {
+  "ask": [
+   "De sensor toont de verkeerde kant",
+   "Hij stuurt van de lijn weg tot vol uitslag",
+   "Richting van de wielsensor omdraaien",
+   "Ik draai rechtsom en het getal wordt negatief, wat nu?"
+  ],
+  "answer": "Rechtsom moet een positieve hoek geven. Is het negatief, zet dan „{app:Invert WAS}” aan in „{app:Auto Steer Configuration}”, „{app:▶ Full}”, tabblad „{app:Hardware Config}”. Sta stil en controleer het voor AutoSteer gebruikt wordt."
+ },
+ "invert-motor": {
+  "ask": [
+   "De motor draait de verkeerde kant op",
+   "Ik druk rechts en de wielen gaan links",
+   "Het sturen gaat achterstevoren, help",
+   "De sensor klopt, maar als het programma rechts wil draait het stuur links"
+  ],
+  "answer": "Zorg eerst dat de sensor rechts als positief toont. Draait de motor dan nog verkeerd, zet „{app:Invert motor}” om in „{app:Auto Steer Configuration}”, „{app:▶ Full}”, tabblad „{app:Hardware Config}”. Test stilstaand met „{app:Free Drive}”, niemand bij de wielen."
+ },
+ "min-pwm": {
+  "ask": [
+   "Wat is het minimum om te bewegen?",
+   "Kleine correcties gebeuren nooit",
+   "De motor bromt alleen maar",
+   "Het stuur beweegt pas als de trekker al ver van de lijn is, kleine fouten negeert hij"
+  ],
+  "answer": "„{app:Minimum To Move (low PWM)}” is het kleinste vermogen dat de wrijving van motor of ventiel overwint. Verhoog het stapje voor stapje tot de wielen net op kleine commando's reageren. Te laag: ze negeren ze. Te hoog: schokkerig, onrustig sturen."
+ },
+ "max-pwm": {
+  "ask": [
+   "Wat is de maximale limiet van de motor?",
+   "Het stuur draait veel te wild",
+   "Motor trager laten draaien",
+   "De motor draait zo snel en hard aan het stuur dat ik ervan schrik, hoe begrens ik dat?"
+  ],
+  "answer": "„{app:Max Limit (high PWM)}” op het tabblad „{app:Gain / PWM}” is het meeste vermogen dat de motor krijgt, dus het begrenst hoe snel hij aan het stuur draait. Verlaag het als het stuur heftig beweegt; verhoog het als hij op zware grond niet kan draaien."
+ },
+ "fast-gain": {
+  "ask": [
+   "Tweede versterking voor hogere snelheid",
+   "Op het veld goed, maar zenuwachtig bij snel werk",
+   "Zachter sturen als ik hard rij",
+   "Ik spuit snel en zaai langzaam, kan hij bij hoge snelheid een andere proportionele versterking gebruiken?"
+  ],
+  "answer": "Ja: „{app:Gain above 12 km/h (0: off)}” op het tabblad „{app:Gain / PWM}”. Tot 8 km/u stuurt de normale versterking, vanaf 12 km/u deze, ertussen een mix. Met 0 geldt één versterking voor elke snelheid."
+ },
+ "deadzone": {
+  "ask": [
+   "Wat is de dode zone?",
+   "De motor zoekt en tikt de hele tijd",
+   "Het constante friemelen van het stuur stoppen",
+   "Op een rechte lijn rust de motor nooit en blijft een haartje heen en weer duwen"
+  ],
+  "answer": "Als de wielen binnen „{app:Deadzone Heading (°)}” van de gewenste hoek zijn gedurende de ingestelde vertraging, stuurt hij geen nieuwe hoeken meer en de motor rust. Een beetje kalmeert een trillend stuur; te veel maakt hem lui en hij drijft van de lijn."
+ },
+ "steer-response": {
+  "ask": [
+   "Wat doet Steer Response?",
+   "Hij snijdt te scherp op de lijn",
+   "Het sturen rustiger maken",
+   "Bij Pure Pursuit zit er een schuif tussen snel en langzaam en ik weet niet wat die doet"
+  ],
+  "answer": "„{app:Steer Response}” is hoe ver vooruit op de lijn hij mikt. Richting snel mikt hij dichtbij: vlug, maar hij kan slingeren. Richting langzaam mikt hij ver: rustig, maar laat terug op de lijn. Verander in kleine stappen."
+ },
+ "speed-factor": {
+  "ask": [
+   "Wat is de snelheidsfactor?",
+   "Slingert bij snel rijden, goed bij langzaam",
+   "Verder vooruit kijken bij snelheid",
+   "Kruipend houdt hij de lijn netjes, maar hoe sneller ik rij hoe meer hij heen en weer zwaait"
+  ],
+  "answer": "„{app:Look-ahead Speed Factor}” op het tabblad „{app:Deadzone / Timing}” zegt hoeveel verder vooruit Pure Pursuit mikt als je sneller rijdt. Slingert hij alleen bij snelheid, verhoog het wat; volgt hij traag bij snel rijden, verlaag het."
+ },
+ "acquire-factor": {
+  "ask": [
+   "Wat is de Acquire Factor?",
+   "Hoe steil hij de lijn op rijdt",
+   "Zachter terug naar de lijn",
+   "Als ik inschakel op een meter of twee van de lijn, welk getal bepaalt hoe hard hij ernaartoe draait?"
+  ],
+  "answer": "Ben je ver van de lijn, dan geldt „{app:Acquire Factor}” maal de normale vooruitkijkafstand. Onder 1 mikt hij dichterbij en komt scherper terug; boven 1 komt hij zachter terug. Probeer wijzigingen op open terrein."
+ },
+ "integral": {
+  "ask": [
+   "Wat doet de Integral?",
+   "Hij blijft een paar centimeter naast de lijn",
+   "Het laatste stukje naar de lijn trekken",
+   "Hij rijdt heel stabiel maar altijd een beetje aan dezelfde kant en sluit het gat nooit"
+  ],
+  "answer": "„{app:Integral}” voegt langzaam sturing toe tot de afstand tot de lijn verdwijnt. Zet eerst de wielsensor en de roll op nul, die zijn meestal de oorzaak. Verhoog hem dan maar een beetje: te veel laat hem over de lijn zwaaien."
+ },
+ "stanley-sliders": {
+  "ask": [
+   "De twee schuiven van Stanley",
+   "Stanley schiet over de lijn",
+   "Stanley is te wild",
+   "Ik koos Stanley en er zijn Aggressiveness en Overshoot Reduction, welke draai ik wanneer?"
+  ],
+  "answer": "„{app:Aggressiveness}” trekt naar de lijn: meer is sneller, maar hij kan eroverheen gaan. „{app:Overshoot Reduction}” stuurt daartegen door op je richting te letten. Stem ze af tot je snel zonder slingeren op de lijn komt. Eén kleine wijziging per keer."
+ },
+ "side-hill": {
+  "ask": [
+   "Compensatie op hellingen",
+   "Op een helling loopt hij onder de lijn",
+   "Op hellingen omhoog sturen",
+   "Dwars op de helling glijdt de trekker steeds onder de lijn, is er een instelling die ertegen stuurt?"
+  ],
+  "answer": "„{app:Side-hill Compensation}” in „{app:▶ Full}”, tabblad „{app:Algorithm}”, stuurt bergop bij voor elke graad helling. Het begint op 0. Controleer eerst de nulstand van de roll, verhoog dan in heel kleine stapjes op een helling die je kent."
+ },
+ "uturn-compensation": {
+  "ask": [
+   "Compensatie in de bocht",
+   "Hij rijdt de draai te wijd of te krap",
+   "Elke kopakkerdraai schiet hij door",
+   "De automatische draai staat goed getekend maar de trekker rijdt buiten het pad, wat kan ik veranderen?"
+  ],
+  "answer": "„{app:U-Turn Compensation}” in „{app:▶ Full}”, tabblad „{app:Algorithm}”, verschuift de sturing in bochten: richting min is wijder, richting plus krapper. Rijdt de trekker buiten het pad, ga een beetje naar plus; snijdt hij naar binnen, naar min."
+ },
+ "min-steer-speed": {
+  "ask": [
+   "Hij laat los als ik langzaam rij",
+   "AutoSteer valt uit na een paar seconden kruipen",
+   "Blijven sturen in kruipsnelheid",
+   "Ik rij heel langzaam met de pootmachine en na even schakelt de besturing zichzelf uit"
+  ],
+  "answer": "Onder „{app:Min steer speed}” gedurende ongeveer 8 seconden schakelt AutoSteer uit. Verlaag die waarde of zet 0 voor geen grens, op het tabblad „{app:Speed Limits}”. Boven „{app:Max steer speed}” schakelt hij meteen uit."
+ },
+ "wheel-sensors": {
+  "ask": [
+   "Hij laat vanzelf los op hobbels",
+   "De uitschakeling bij de hand aan het stuur is te gevoelig",
+   "Valt bij elke greppel uit",
+   "Ik heb een druksensor in de besturing en hij schakelt uit terwijl ik het stuur niet aanraakte"
+  ],
+  "answer": "Op het tabblad „{app:Turn Sensors}” heeft elke sensor een uitschakelwaarde. AutoSteer laat los als de meting die haalt: te laag en hobbels schakelen uit, te hoog en je moet hard trekken. Verhoog of verlaag in kleine stappen, test dan of vastpakken hem nog loslaat."
+ },
+ "send-save": {
+  "ask": [
+   "Moet ik op Send+Save drukken?",
+   "Ik heb iets veranderd en er gebeurt niks",
+   "Mijn instellingen in het kastje krijgen",
+   "Hoe komen de nieuwe waarden na het verschuiven bij het kastje onder de stoel?"
+  ],
+  "answer": "Druk op „{app:Send+Save}” of „{app:OK}” in „{app:Auto Steer Configuration}”: dat slaat de waarden op en stuurt ze naar de stuurmodule. Daarvoor moet de bediening op jouw scherm staan. Verander één ding, stuur het en probeer het rustig."
+ },
+ "steer-defaults": {
+  "ask": [
+   "Stuurinstellingen terugzetten",
+   "Ik heb alle schuiven verknoeid",
+   "Fabriekswaarden voor de besturing",
+   "Ik heb zoveel gedraaid dat het slechter rijdt dan eerst, kan ik terug naar het begin?"
+  ],
+  "answer": "„{app:Defaults}” in „{app:Auto Steer Configuration}” zet de stuurinstellingen na een vraag terug op de beginwaarden. Misschien moet de wielsensor opnieuw geijkt worden, dus controleer dat voor je rijdt. „{app:Steer Wizard}” leidt je erdoorheen."
+ },
+ "smart-was-needs": {
+  "ask": [
+   "Smart WAS verzamelt geen metingen",
+   "Apply blijft grijs bij Smart WAS",
+   "Hoe moet ik rijden voor de Smart WAS?",
+   "Ik druk op start bij de slimme nulstand en rij rond maar het aantal metingen groeit amper"
+  ],
+  "answer": "Hij telt alleen met AutoSteer aan, boven 2 km/u, dicht bij de lijn en op rechte stukken; bochten tellen niet. Werk gewoon met lange rechte banen. Druk op „{app:Apply}” na minstens 200 metingen en 40% betrouwbaarheid."
+ },
+ "heading-fusion": {
+  "ask": [
+   "Wat is Heading fusion?",
+   "De pijl trilt bij lage snelheid",
+   "De IMU meer vertrouwen",
+   "Er is een schuif die kantelsensor en satellieten mengt voor de richting, waar moet die staan?"
+  ],
+  "answer": "„{app:Heading fusion}” zegt hoe sterk GPS de richting van de IMU corrigeert. Meer volgt GPS sneller maar is onrustiger bij langzaam rijden; minder is rustiger maar corrigeert drift traag. Het begint op 30 %; verander weinig."
+ },
+ "min-gps-step": {
+  "ask": [
+   "Wat is Min GPS step?",
+   "De trekker draait op het scherm als ik stilsta",
+   "Het GPS-geschommel negeren",
+   "Als ik stilsta draait het trekkertje steeds heen en weer, welke instelling helpt?"
+  ],
+  "answer": "Met één antenne worden verplaatsingen kleiner dan „{app:Min GPS step}” genegeerd, zodat de richting niet verspringt als je stilstaat of kruipt. Verhoog het wat als hij springt; te groot en de richting komt laat."
+ },
+ "fix-to-fix": {
+  "ask": [
+   "Wat is de Fix-to-fix afstand?",
+   "De richting loopt achter in bochten",
+   "Richting sneller laten reageren",
+   "Hoe ver moet de trekker rijden voor het programma weet welke kant hij op wijst?"
+  ],
+  "answer": "De richting wordt bepaald uit twee posities die minstens „{app:Fix-to-fix dist}” uit elkaar liggen. Korter reageert eerder maar is onrustiger; langer is stabieler maar trager. Het begint op een halve meter."
+ },
+ "reverse-detection": {
+  "ask": [
+   "De trekker draait om als ik achteruit rij",
+   "Hij merkt niet dat ik achteruit ga",
+   "Achteruitversnelling herkennen",
+   "Als ik achteruit naar de kopakker rij kijkt de tekening ineens de andere kant op"
+  ],
+  "answer": "Zet „{app:Reverse detection}” aan op de GPS-pagina van „{app:Configure Vehicle…}”. Het programma ziet dan aan de beweging en de IMU dat je achteruit rijdt. Klopt de richting toch niet, rij dan een paar meter vooruit."
+ },
+ "dual-antenna-settings": {
+  "ask": [
+   "Instellingen voor twee antennes",
+   "Met twee antennes wijst de trekker dwars",
+   "Dubbele antenne instellen",
+   "Ik heb twee antennes naast elkaar en de richting op het scherm staat een kwartslag gedraaid"
+  ],
+  "answer": "Zet „{app:Dual GPS}” aan op de GPS-pagina van „{app:Configure Vehicle…}”. „{app:Heading offset (°)}” draait de gemeten richting tot die met de trekker klopt, bijvoorbeeld als de antennes niet haaks op de rijrichting staan. Controleer het rechtuit."
+ },
+ "roll-filter": {
+  "ask": [
+   "Wat doet het rollfilter?",
+   "De positie trilt op ruw terrein",
+   "De hellingmeting gladstrijken",
+   "Het kantelgetal flikkert steeds over de voren en de lijn wiebelt mee"
+  ],
+  "answer": "„{app:Roll filter}” strijkt de hellingmeting glad. Meer is stabieler maar reageert later, dus op wisselende hellingen komt de correctie laat. Verhoog het niet meer dan nodig."
+ },
+ "roll-invert": {
+  "ask": [
+   "Staat de roll de goede kant op?",
+   "Met de kantelsensor wordt het op hellingen erger",
+   "De kantelrichting omdraaien",
+   "Hoe test ik of de kantelsensor naar de juiste kant corrigeert?"
+  ],
+  "answer": "Zet de trekker schuin naar rechts, bijvoorbeeld één kant op een blok: de roll moet een positief getal tonen. Wordt het negatief, zet „{app:Invert roll}” aan. Met de verkeerde kant wordt de fout op hellingen groter in plaats van kleiner."
+ },
+ "gps-dot-colours": {
+  "ask": [
+   "Wat betekenen de kleuren van de GPS-stip?",
+   "De stip bovenin is oranje geworden",
+   "Rode stip boven, is dat erg?",
+   "Het rondje naast de GPS-tekst verandert van kleur, waar staat elke kleur voor?"
+  ],
+  "answer": "Groen is RTK fix, oranje is RTK float, blauw is DGPS, geel is gewone GPS en rood is geen positie. Grijs betekent dat er helemaal geen GPS-gegevens binnenkomen. Wacht voor nauwkeurig werk op groen."
+ },
+ "module-dot": {
+  "ask": [
+   "Het modulelampje knippert",
+   "Er knippert een lampje bovenin het scherm",
+   "Wat betekent de knipperende stip?",
+   "De stip van de modules was gisteren groen en vandaag knippert hij steeds"
+  ],
+  "answer": "Constant groen: elke verwachte module wordt gehoord. Knipperend oranje: er ontbreken er. Knipperend rood: geen enkele. Tik erop om te zien welke, en kijk dan naar stroom en kabel."
+ },
+ "section-colours": {
+  "ask": [
+   "Wat betekenen de kleuren van de sectieknoppen?",
+   "Eén sectieknop heeft een rare kleur",
+   "Waarom is hij nu oranje?",
+   "De rij knoppen onderaan wordt rood, groen, geel en andere kleuren, wat is wat?"
+  ],
+  "answer": "Rood is uit, geel is met de hand aan, groen is automatisch aan en grijs is automatisch maar werkt nu niet. Oranje is inschakelen en cyaan uitschakelen. Tik op een knop om te wisselen tussen uit, automatisch en aan."
+ },
+ "min-coverage": {
+  "ask": [
+   "Wat is Min coverage?",
+   "Hij laat kleine gaten ongespoten",
+   "Te veel dubbel spuiten aan de einden",
+   "Secties gaan weer aan op grond die bijna klaar is, of ze slaan smalle strookjes over, welk getal is dat?"
+  ],
+  "answer": "„{app:Min coverage (%)}” bepaalt wanneer een sectie aangaat boven deels bewerkte grond. Op 100 zet zelfs een klein gat hem aan: niets gemist, meer overlap. Lagere waarden laten kleine gaten en sparen middel."
+ },
+ "slow-speed-cutoff": {
+  "ask": [
+   "De secties gaan uit als ik langzaam rij",
+   "Niets werkt bij kruipen of achteruit",
+   "Spuiten stopt bij kruipsnelheid, waarom?",
+   "Als ik bijna stilsta gaan alle automatische secties dicht, kan ik die snelheid aanpassen?"
+  ],
+  "answer": "Onder „{app:Slow speed cutoff}” gaan automatische secties uit, en ook tijdens achteruitrijden. Zet hem lager als je heel langzaam werkt, op de werktuigpagina „{app:Sections}”. Met de hand aangezette secties blijven aan."
+ },
+ "coverage-margin": {
+  "ask": [
+   "Wat is de dekkingsmarge?",
+   "Dunne ongekleurde reepjes tussen de banen",
+   "Haarfijne kieren op de kaart dichten",
+   "Op de kaart zie ik heel smalle lege stroken tussen de banen, al reed ik precies op de lijn"
+  ],
+  "answer": "„{app:Coverage margin}” maakt het gekleurde vlak aan elke kant een paar centimeter breder, zodat GPS-geschommel geen kiertjes laat. Het verandert alleen de registratie en het schakelen, niet je rijden. Een grote waarde verbergt echte missers."
+ },
+ "boundary-sections": {
+  "ask": [
+   "Secties aan de veldrand",
+   "Hij spuit over de grens of laat een strook",
+   "Het middel binnen het veld houden",
+   "Moet een sectie uit zodra één eind over de grens steekt, of langer aanblijven?"
+  ],
+  "answer": "„{app:Off outside boundary}” sluit een sectie als hij erbuiten komt. „{app:On while half inside}” houdt hem aan zolang minstens de helft binnen is: geen strook langs de rand, maar er gaat wat overheen. Bij water of een buurman de tweede uit laten."
+ },
+ "turn-off-delay": {
+  "ask": [
+   "Wat is de uitschakelvertraging?",
+   "De sectie moet iets langer doorgaan",
+   "Te vroeg dicht aan het einde",
+   "Kan ik de secties een seconde open laten nadat ze dicht moesten?"
+  ],
+  "answer": "„{app:Turn off delay (s)}” houdt een sectie zo lang aan nadat hij uit moest. Het werkt alleen als het vooruitkijken bij uitschakelen 0 is: gebruik één van de twee, niet beide."
+ },
+ "zones": {
+  "ask": [
+   "Secties groeperen in zones",
+   "Te veel doppen om één voor één te tikken",
+   "Meerdere secties op één knop",
+   "Mijn brede spuitboom heeft veel kleine secties, kan één knop een hele groep schakelen?"
+  ],
+  "answer": "Ja: kies op de werktuigpagina „{app:Sections}” voor „{app:Zones}”. Je stelt tot 8 zones in en van elk de laatste sectie; een zone heeft één knop en haar secties schakelen samen met de hand."
+ },
+ "work-switch": {
+  "ask": [
+   "Wat is de werkschakelaar?",
+   "Secties moeten het zakken van het werktuig volgen",
+   "Vanzelf starten met de hef",
+   "Kan een schakelaar op de driepuntshef het programma melden dat ik nu werk?"
+  ],
+  "answer": "Een „{app:Work switch}” op werktuig of hef meldt het programma wanneer je werkt. Kies op de werktuigpagina „{app:Switches}” of hij de automatische of handmatige secties bedient en of dicht of open werken betekent. Test het stilstaand."
+ },
+ "tool-type": {
+  "ask": [
+   "Welk werktuigtype kies ik?",
+   "Het werktuig zwaait verkeerd op de kaart",
+   "Gedragen of getrokken, welke knop?",
+   "Ik heb een pneumatische zaaimachine met een tank tussen trekker en zaaimachine, wat kies ik?"
+  ],
+  "answer": "„{app:Rear Fixed}” voor driepunt achter, „{app:Front Fixed}” voor, „{app:Trailing}” voor getrokken aan de trekhaak, „{app:TBT}” als er een wagen tussen trekker en werktuig rijdt. Het verkeerde type zet het bewerkte vlak op de verkeerde plek."
+ },
+ "reversible-plough": {
+  "ask": [
+   "Offset voor een wentelploeg",
+   "De ploegoffset staat bij de terugweg aan de verkeerde kant",
+   "De ploeg draait om, de kaart niet",
+   "Mijn ploeg werkt naar één kant en draait aan elk eind om, hoe vertel ik dat het programma?"
+  ],
+  "answer": "Zet op de werktuigpagina „{app:Offset}” „{app:Reversible plough}” aan en vul de offset in zoals bij het rijden van A naar B. Het programma wisselt de kant dan zelf op de terugweg."
+ },
+ "trailing-pivot": {
+  "ask": [
+   "Werktuig voor of achter zijn wielen?",
+   "Het getrokken werktuig kleurt iets te vroeg of laat",
+   "Waar dient de pivot-instelling voor?",
+   "Mijn getrokken werktuig werkt een stuk vóór zijn eigen wielen, waar vul ik dat in?"
+  ],
+  "answer": "Vul op de werktuigpagina „{app:Pivot}” in hoe ver de werklijn van de eigen wielen van het werktuig ligt en kies „{app:Tool ahead of its wheels}” of erachter. Het wordt alleen gebruikt bij getrokken en TBT-werktuigen."
+ },
+ "antenna-behind": {
+  "ask": [
+   "Antenne pivot: plus of min?",
+   "Mijn antenne zit achter de achteras",
+   "Antenne achter de as, wat dan?",
+   "Vanaf waar meet ik bij een trekker de antenne naar voren, en bij een combine?"
+  ],
+  "answer": "„{app:Antenna pivot}” wordt op een gewone trekker vanaf de achteras gemeten, naar voren is plus, naar achter is min. Op een combine en op een knikgestuurde trekker wordt vanaf de vooras gemeten."
+ },
+ "hydraulic-times": {
+  "ask": [
+   "Hefttijden van de hydrauliek",
+   "Het werktuig komt maar half omhoog",
+   "Hij heft te laat op de kopakker",
+   "De hef begint pas als ik al op de kopakker ben en komt niet helemaal omhoog"
+  ],
+  "answer": "Stel op de pagina „{app:Machine}” „{app:Raise time}” en „{app:Lower time}” in, hoeveel seconden het ventiel loopt, en „{app:Look ahead}”, hoe vroeg hij begint. Meet met een horloge en test met niemand bij de hef."
+ },
+ "relay-pins": {
+  "ask": [
+   "Welke uitgang schakelt welke sectie?",
+   "Sectie 1 opent het verkeerde ventiel",
+   "De ventielen zitten door elkaar",
+   "De tweede knop op het scherm schakelt de derde doppengroep, hoe zet ik dat recht?"
+  ],
+  "answer": "Open op de pagina „{app:Machine}” „{app:Pin Config}”: kies per pin zijn sectie, hef omhoog of omlaag, of spuitspoor. Druk dan op „{app:Save Profile}”. Test de uitgangen stilstaand, niemand bij bewegende delen."
+ },
+ "turn-radius": {
+  "ask": [
+   "Welke draaistraal moet ik invullen?",
+   "De draai is krapper dan mijn trekker kan",
+   "De trekker haalt die lus niet",
+   "Welk getal vul ik als straal van de automatische draai in, zodat de trekhaak niet beschadigt?"
+  ],
+  "answer": "Vul bij „{app:Radius}” een cirkel in die je met het werktuig makkelijk rijdt: geen klemmen van trekhaak of aftakas, geen banden die raken. Te klein en hij kan niet volgen; groter vraagt meer ruimte aan elk eind."
+ },
+ "settling-distance": {
+  "ask": [
+   "Wat is de Settling distance?",
+   "Na de draai staat hij nog scheef als het werk begint",
+   "Meer rechtuit na de draai",
+   "De draai stopt en het werktuig heeft een heel eind nodig voor het de nieuwe lijn goed volgt"
+  ],
+  "answer": "„{app:Settling distance}” is het rechte stuk dat je op de volgende baan nodig hebt om na een draai weer op de lijn te zijn. Een lang getrokken werktuig heeft meer nodig. Korter laat draaien bij meer baaneinden passen."
+ },
+ "max-turn-length": {
+  "ask": [
+   "Wat is Max Turn Length?",
+   "Hij zegt dat de draai te lang is",
+   "Geen enorme draaien rijden",
+   "Het programma wil niet draaien en zegt dat de draai meer meters vraagt dan mag"
+  ],
+  "answer": "„{app:Max Turn Length}” is de langste automatische draai die hij mag plannen, in meters. Een langere wordt geweigerd en je draait met de hand. Verhoog het als brede sprongen over veel rijen bedoeld zijn; verlaag het bij grote omwegen."
+ },
+ "tram-width": {
+  "ask": [
+   "Breedte van de spuitsporen en welke kant",
+   "De spuitsporen komen bij de verkeerde wielen",
+   "Sporen aan de verkeerde kant",
+   "Mijn spuit is 24 meter en de zaaimachine 4 meter, wat vul ik in zodat de rijsporen goed vallen?"
+  ],
+  "answer": "„{app:Tram width}” is de afstand tussen de spuitsporen, meestal de breedte van je spuit. Komen de markeringen aan de verkeerde kant van de zaaimachine, gebruik „{app:Swap outer / inner}” op de pagina „{app:Tram}”. Controleer de eerste werkgang in het veld."
+ },
+ "tram-first-pass": {
+  "ask": [
+   "Op welke werkgang beginnen de spuitsporen?",
+   "Het eerste spuitspoor ligt in de verkeerde ronde",
+   "Het begin van de spuitsporen verschuiven",
+   "Ik wil het eerste rijspoor in de tweede ronde, niet in de eerste"
+  ],
+  "answer": "Zet „{app:First tram pass}” op de pagina „{app:Tram}” op de werkgang waar de spuitsporen beginnen. Tel vanaf je eerste werkgang en controleer de tekening voor je zaait."
+ },
+ "lightbar": {
+  "ask": [
+   "Lichtbalk of stuurbalk?",
+   "De lampjes bovenin zijn te grof",
+   "De stippen gevoeliger maken",
+   "Er staan lampjes bovenaan de kaart als ik zelf stuur, hoe verander ik wat ze tonen?"
+  ],
+  "answer": "Kies in „{app:Screen & Alerts}” onder „{app:Guidance Bar}” „{app:Light Bar}” voor je afstand tot de lijn of „{app:Steer Bar}” voor de stuurhoek. „{app:cm per pixel}” stelt de lichtbalk in: kleiner reageert op kleinere fouten."
+ },
+ "draw-boundary": {
+  "ask": [
+   "Veldgrens tekenen zonder te rijden",
+   "Geen tijd om rond het veld te rijden",
+   "De grens op de satellietfoto maken",
+   "Kan ik de hoeken van het perceel op de luchtfoto aanklikken in plaats van eromheen te rijden?"
+  ],
+  "answer": "Ja: kies in „{app:Boundary}” „{app:Draw on Map}” en tik de hoeken aan op de satellietfoto; daarvoor is internet nodig. De foto klopt misschien niet precies, controleer de rand met de trekker voor je erop vertrouwt bij sloten."
+ },
+ "boundary-side": {
+  "ask": [
+   "De grens aan de andere kant opnemen",
+   "De grens ligt een halve werkbreedte verkeerd",
+   "Opnemen aan de rand van het werktuig",
+   "Als ik om het veld rij, welke kant van het werktuig neemt het programma als grens?"
+  ],
+  "answer": "Kies bij het opnemen „{app:Left side}” of „{app:Right side}” voor de rand die langs het hek loopt, en „{app:At the tool}” of bij de antenne. Stel dat in voor je begint en houd die rand op de echte grens."
+ },
+ "contour-paths": {
+  "ask": [
+   "De contourpaden wissen",
+   "Contour volgt een oud verkeerd pad",
+   "Die oude contourrommel weggooien",
+   "Met contour aan pakt hij steeds een pad van de vorige keer dat ik niet meer wil"
+  ],
+  "answer": "Open onderaan het lijnmenu en kies „{app:Delete Contour Paths}”. Dat verwijdert de opgenomen contourpaden van dit veld; bewerkt oppervlak en AB-lijnen blijven. Het kan niet ongedaan worden gemaakt."
+ },
+ "import-tracks": {
+  "ask": [
+   "Lijnen van een ander veld gebruiken",
+   "Ik heb dezelfde lijn twee keer gemaakt",
+   "AB-lijnen overnemen",
+   "Ik heb goede rijlijnen in een ander veld en wil ze in dit nieuwe zonder opnieuw te rijden"
+  ],
+  "answer": "Tik met dit veld open op „{app:Field Tools}”, dan op „{app:Import Tracks}”, kies het andere veld en de lijnen. Ze houden hun plaats op aarde, dus dit past bij dezelfde grond, niet bij een veld ver weg."
+ },
+ "hotkeys": {
+  "ask": [
+   "Toetsen van het toetsenbord voor het programma",
+   "Ik heb een toetsenbord of knoppen aangesloten",
+   "Welke toets zet AutoSteer aan?",
+   "Kan ik een klein toetsenbordje met echte knoppen gebruiken in plaats van het scherm aan te tikken?"
+  ],
+  "answer": "Ja. Standaard is A AutoSteer, M handmatige secties, N automatische secties, G een vlag, P zet de lijn bij jou, T en Y verschuiven hem. Verander toetsen onder „{app:Hotkeys}” in het menu."
+ },
+ "ntrip-port": {
+  "ask": [
+   "Wat zijn de NTRIP-poort en het mountpoint?",
+   "Welk nummer moet bij poort?",
+   "De NTRIP-velden invullen",
+   "Mijn RTK-leverancier stuurde adres, poort en mountpoint, waar komt wat?"
+  ],
+  "answer": "„{app:Host}” is het serveradres, „{app:Port}” het nummer, vaak 2101, „{app:Mount}” het basisstation of netwerk dat je gebruikt, en „{app:User}” en „{app:Pass}” je inlog. „{app:Find mount points}” geeft een lijst; hoofdletters en kleine letters tellen."
+ },
+ "ntrip-fixed-position": {
+  "ask": [
+   "De caster een vaste positie sturen",
+   "Verbonden maar er komen geen correcties",
+   "De caster wil mijn positie, hè?",
+   "De server accepteert me maar stuurt niets, iemand zei dat hij moet weten waar de trekker staat"
+  ],
+  "answer": "Sommige diensten sturen pas gegevens als ze je positie krijgen; het programma stuurt die van de ontvanger. Moet het, vink „{app:Tell the caster a fixed position instead of the receiver's}” aan en druk op „{app:Where the tractor is now}”. Een verre positie geeft verkeerde correcties."
+ },
+ "gps-how-it-works": {
+  "ask": [
+   "Hoe weet GPS waar ik ben?",
+   "Uitleg over plaatsbepaling met satellieten",
+   "Wat doen die satellieten eigenlijk voor mijn positie?",
+   "Waarom zijn er minstens vier satellieten nodig?"
+  ],
+  "answer": "Je antenne klokt de signalen om te meten hoe ver elke satelliet is, en rekent uit waar die afstanden samenkomen. Er zijn minstens vier satellieten nodig, omdat ook de fout van de eigen klok moet worden opgelost. Meer, mooi verspreid aan de hemel, maken het stabieler."
+ },
+ "gps-systems": {
+  "ask": [
+   "Welke satellietsystemen zijn er?",
+   "GPS, GLONASS, Galileo, wat is het verschil?",
+   "Ik lees overal GNSS in plaats van GPS, is dat iets anders?",
+   "Tellen Beidou en Galileo mee?"
+  ],
+  "answer": "GPS is het Amerikaanse, GLONASS is Russisch, Galileo Europees en BeiDou Chinees; alle vier dekken de wereld. Japan en India hebben regionale. GNSS is de verzamelnaam voor allemaal. Een ontvanger die er meerdere gebruikt, ziet meer satellieten."
+ },
+ "gps-more-satellites": {
+  "ask": [
+   "Waarom zijn meer satellieten beter?",
+   "Met weinig satellieten ging het slechter",
+   "Het ene uur veel satellieten, het volgende weinig, maakt dat uit voor het sturen?",
+   "Wat is DOP of HDOP?"
+  ],
+  "answer": "Meer satellieten geven de ontvanger meer keus en een betere spreiding aan de hemel. Die spreiding telt: HDOP en PDOP beschrijven haar, en kleiner is beter. Een hoog aantal laag achter bomen of gebouwen kan toch slecht zijn."
+ },
+ "gps-multipath": {
+  "ask": [
+   "Wat is multipath?",
+   "De positie verspringt bij de grote schuur",
+   "Waarom drijft hij bij metalen loodsen?",
+   "De lijn doet gek als ik vlak langs de silo en het stalen dak werk, wat gebeurt er?"
+  ],
+  "answer": "Satellietsignalen kaatsen tegen muren, schuren, metaal en water, en de ontvanger ziet de langere weg als echt. De positie kan dan verspringen of RTK fix verliezen. Zet de antenne hoog met vrij zicht, en stuur met de hand vlak bij grote weerkaatsende dingen."
+ },
+ "gps-trees": {
+  "ask": [
+   "Waarom verlies ik RTK onder bomen?",
+   "De fix valt weg bij de houtwal",
+   "Langs de bosrand valt de nauwkeurigheid weg en komt verderop terug",
+   "Kan hij door bladeren kijken?"
+  ],
+  "answer": "Bomen en gebouwen blokkeren en weerkaatsen de signalen, en RTK moet de satellieten zonder onderbreking volgen. Hij zakt naar float en krijgt weer fix als de lucht open is. Wees klaar om daar zelf te sturen, en controleer de lijn voor je erop vertrouwt."
+ },
+ "gps-solar-storm": {
+  "ask": [
+   "Kan een zonnestorm GPS storen?",
+   "Noorderlicht en mijn RTK is slecht",
+   "Zit de zon vandaag aan het signaal?",
+   "Alles staat als altijd maar in de hele streek is de nauwkeurigheid belabberd, kan dat de zon zijn?"
+  ],
+  "answer": "Ja. Een sterke storm in de hoge dampkring kan de fout zonder correctie opdrijven van ongeveer een meter tot tientallen meters, en RTK breken. Kijk naar een bericht over ruimteweer, bijvoorbeeld van NOAA. Is dat het, wacht dan; verander niets aan je instellingen."
+ },
+ "gps-sbas": {
+  "ask": [
+   "Wat is EGNOS of WAAS?",
+   "Gratis correctie van een satelliet",
+   "Ik zie SBAS of DGPS op het scherm, wat voor correctie is dat en hoe goed?",
+   "Is EGNOS genoeg om te spuiten?"
+  ],
+  "answer": "Dat zijn gratis correcties via satelliet: EGNOS in Europa, WAAS in Noord-Amerika, andere elders. Van baan tot baan kun je ongeveer 15 tot 30 cm verwachten, en de lijnen schuiven met de tijd. Goed voor grof strooien, niet voor rijen."
+ },
+ "gps-ppp": {
+  "ask": [
+   "Wat is PPP-correctie?",
+   "Correctie zonder basisstation",
+   "Geen basis in de buurt en geen mobiel bereik, kan ik toch nauwkeurig werken?",
+   "Waarom duurt het zo lang voor PPP goed staat?"
+  ],
+  "answer": "PPP corrigeert de banen en klokken van de satellieten, dus er is geen basisstation in de buurt nodig. Het haalt decimeters tot enkele centimeters, maar moet eerst inlopen: van een paar minuten tot een half uur of meer, afhankelijk van de dienst. Wacht daarop voor je lijnen zet."
+ },
+ "rtk-float-to-fix": {
+  "ask": [
+   "Hoe lang duurt het tot RTK fix?",
+   "Na het opstarten nog steeds float",
+   "Het duurt vanmorgen eeuwen tot hij fix heeft",
+   "Ik sta op het erf op float en de tijd loopt, moet ik wachten of klopt er iets niet?"
+  ],
+  "answer": "Met open lucht en goede correctie komt de fix meestal binnen seconden tot een paar minuten. Blijft hij float, ga weg van bomen en gebouwen en kijk of er correctiegegevens binnenkomen. Een verre basis of weerkaatsingen maken het trager."
+ },
+ "rtk-base-distance": {
+  "ask": [
+   "Hoe ver mag het RTK-basisstation zijn?",
+   "De basis staat 40 km weg, kan dat?",
+   "Maakt de afstand tot het station uit?",
+   "Ik koos een gratis station ver weg en de fix is onrustig, komt dat door de afstand?"
+  ],
+  "answer": "Houd het zo dichtbij als kan; ongeveer 10 tot 20 km is de gewone, prettige afstand voor één basis. De fout groeit met de afstand, en de fix komt trager en is onrustiger. Kies het dichtstbijzijnde mountpoint, of een netwerk-RTK-dienst."
+ },
+ "rtk-correction-age": {
+  "ask": [
+   "Wat is de leeftijd van de correctie?",
+   "De leeftijd blijft oplopen",
+   "Het getal telt op en dan is RTK weg",
+   "Het getalletje voor hoe oud de correctie is ging naar dertig, toen was ik de fix kwijt, waarom?"
+  ],
+  "answer": "Het is de tijd sinds de laatste bruikbare correctie bij de ontvanger kwam. Normaal blijft het op een paar seconden. Loopt het steeds op, dan is de internet- of radioverbinding weg; na een grens, vaak 60 seconden, gebruikt de ontvanger de correctie niet meer."
+ },
+ "rtk-vrs": {
+  "ask": [
+   "Wat is VRS of netwerk-RTK?",
+   "Virtueel basisstation",
+   "Waarom wil de dienst mijn positie?",
+   "De aanbieder heeft één mountpoint voor het hele land in plaats van een station bij mij, hoe werkt dat?"
+  ],
+  "answer": "De dienst gebruikt meerdere stations en maakt correcties voor waar jij bent, alsof er een basis vlakbij staat. Daarom moet je ontvanger zijn positie naar de caster sturen. Staat dat uit, dan geeft zo'n mountpoint misschien niets."
+ },
+ "rtk-radio": {
+  "ask": [
+   "Kan ik radio gebruiken in plaats van internet?",
+   "Geen mobiel bereik op mijn percelen",
+   "RTK via de radio",
+   "Er is hier amper telefoondekking, kan ik de correctie van mijn eigen basis rechtstreeks sturen?"
+  ],
+  "answer": "Ja, je eigen basis kan de correctie via radio sturen. Er is een goed pad nodig: heuvels, bomen en gebouwen verkorten het bereik, dus zet de radioantenne zo hoog als je kan. Welke frequentie en welk vermogen mogen, bepalen de regels bij jou."
+ },
+ "rtk-base-place": {
+  "ask": [
+   "Waar zet ik mijn basisstation?",
+   "Beste plek voor de basisantenne",
+   "Mijn basis geeft een slechte fix, waar zet ik hem neer?",
+   "Ik wil een eigen basis op het erf, op het dak of de silo, waar let ik op?"
+  ],
+  "answer": "Zet de antenne hoog, met rondom vrije lucht, weg van metalen daken, muren en bomen die weerkaatsen. Houd hem weg van sterke zenders en hoogspanningsleidingen. Zet hem muurvast: beweegt de antenne een beetje, dan schuiven je lijnen mee."
+ },
+ "rtk-base-position": {
+  "ask": [
+   "Hoe vind ik de positie van mijn basis?",
+   "Coördinaten voor mijn eigen basisstation",
+   "Welke positie typ ik in de basis?",
+   "De basis staat en wil breedte, lengte en hoogte, waar haal ik die exact?"
+  ],
+  "answer": "Het beste is een ingemeten punt, of coördinaten die met correctie van een ander bekend station zijn gemeten. Typ ze dan in de basis als vaste positie. Een fout daar schuift al je posities evenveel op."
+ },
+ "rtk-survey-in": {
+  "ask": [
+   "Wat is survey-in op het basisstation?",
+   "De basis meet zichzelf in",
+   "De basis is nog steeds aan het inmeten",
+   "Mijn basis middelt al eeuwen en begint niet met zenden, wat doet hij?"
+  ],
+  "answer": "De basis middelt zijn eigen positie voor hij gaat zenden. Het is snel maar maar tot een meter of meer nauwkeurig, en kan de volgende keer anders uitkomen. Goed voor vandaag; voor lijnen die je bewaart, sla één vaste positie op en gebruik die altijd."
+ },
+ "rtk-base-moved": {
+  "ask": [
+   "Lijnen verschoven na verplaatsen basis",
+   "Sinds de basis is verzet liggen alle banen ernaast",
+   "Ik zette de basis ergens anders en nu past niets meer",
+   "Na de winter hebben we de basis herstart en elk veld staat een halve meter opzij, waarom?"
+  ],
+  "answer": "Je posities worden gemeten vanaf de coördinaten van de basis. Is de basis verplaatst, opnieuw ingemeten of wisselde je van station, dan schuift alles. Zet de oude positie terug als je die bewaard hebt, of controleer op een bekend punt en verschuif de lijnen."
+ },
+ "gps-f9p-um982": {
+  "ask": [
+   "F9P of UM982, wat is het verschil?",
+   "Welke ontvangerchip is beter?",
+   "Ik ga een ontvanger kopen en mensen praten over F9P en UM982, wat is het onderscheid?",
+   "Unicore of u-blox?"
+  ],
+  "answer": "Beide geven RTK op de centimeter. De u-blox F9P heeft één antenne per module, dus voor richting zijn twee modules nodig. De Unicore UM982 neemt twee antennes op één module en geeft zelf richting. Kijk of je kastje en software die je koopt ondersteunen."
+ },
+ "gps-update-rate": {
+  "ask": [
+   "Hoeveel GPS-posities per seconde heb ik nodig?",
+   "De positie komt maar eens per seconde",
+   "De kaart schokt en het sturen is sloom",
+   "De trekker op het scherm gaat in stapjes en de autosteer reageert laat, hoe vaak moet de positie komen?"
+  ],
+  "answer": "Voor zelf sturen hoort de ontvanger ongeveer 10 posities per seconde te geven. Bij 1 per seconde reageert het sturen laat en springt de kaart. Controleer de instellingen van de ontvanger en laad de juiste configuratie erin."
+ },
+ "gps-shaking-still": {
+  "ask": [
+   "De positie verspringt terwijl ik stilsta",
+   "De trekker op het scherm dwaalt als hij geparkeerd staat",
+   "Staat stil maar de stip danst",
+   "Ik sta stil op het veld en de positie beweegt vanzelf, wat moet ik nakijken?"
+  ],
+  "answer": "Kijk of je RTK fix hebt; zonder is wat dwalen normaal. Controleer dan of de antenne vrij zicht op de lucht heeft, er geen metaal dichtbij weerkaatst, de correctie binnenkomt en de ontvanger op 10 posities per seconde staat."
+ },
+ "el-multimeter-volts": {
+  "ask": [
+   "Hoe meet ik spanning?",
+   "Multimeter gebruiken op de trekker",
+   "Ik kocht een goedkope meter en wil zien of er stroom bij de stekker komt, waar gaan de draden en de knop?",
+   "Gelijkspanning meten"
+  ],
+  "answer": "Zet de meter op volt gelijkspanning, zwarte draad in COM, rode in de V-aansluiting. Zwart op een schone massa of de min van de accu, rood op het te meten punt. Meet nooit volt met de rode draad in de A-aansluiting: dat geeft kortsluiting."
+ },
+ "el-continuity": {
+  "ask": [
+   "Hoe test ik een draad op breuk?",
+   "Pieptest met de meter",
+   "Is deze kabel vanbinnen kapot?",
+   "Ik denk dat er ergens onder de isolatie een draad in de kabelboom gebroken is, hoe toon ik dat aan?"
+  ],
+  "answer": "Zet eerst de stroom uit. Zet de meter op doorgang, maak beide einden los en zet een meetpen op elk eind van dezelfde draad. Een piep betekent heel, geen piep gebroken. Beweeg de kabel terwijl je luistert."
+ },
+ "el-battery-voltage": {
+  "ask": [
+   "Welke spanning hoort de accu te hebben?",
+   "Is mijn accu leeg?",
+   "De accu geeft weinig, wat nu?",
+   "De elektronica doet raar en ik wil weten of de accu vol is en de dynamo laadt"
+  ],
+  "answer": "In rust is ongeveer 12,6 V vol, 12,2 V ongeveer half, 12,0 V of minder bijna leeg. Bij draaiende motor verwacht je ongeveer 13,5 tot 14,7 V; zit het daar ver buiten, laat het laadsysteem nakijken. Bij machines op 24 V zijn de cijfers dubbel."
+ },
+ "el-voltage-drop": {
+  "ask": [
+   "Het scherm herstart als ik de motor start",
+   "Alles start opnieuw op bij het starten",
+   "Het kastje reset telkens als de startmotor draait",
+   "Als ik de sleutel omdraai gaan tablet en stuurkastje zwart en komen terug, is er iets kapot?"
+  ],
+  "answer": "De startmotor trekt de spanning omlaag en de elektronica herstart. Controleer de lading van de accu, maak de accu- en massaklemmen schoon en vast, en haal de voeding rechtstreeks van de accu. Start eerst de motor, zet dan de besturing aan."
+ },
+ "el-drop-test": {
+  "ask": [
+   "Hoe vind ik een slechte massa?",
+   "Massaverbinding testen",
+   "Rare storingen overal, misschien de massa",
+   "Lampen zwak, sensoren geven vreemde waarden en storingen komen en gaan, hoe test ik de massakabel met de meter?"
+  ],
+  "answer": "Meet volt tussen de min van de accu en de massa van het onderdeel terwijl het aan staat en stroom trekt. Meer dan ongeveer 0,1 tot 0,2 V wijst op een slechte massa: maak los, schoon tot op het blanke metaal, draai vast en meet opnieuw."
+ },
+ "el-fuse": {
+  "ask": [
+   "Een zekering brandt steeds door",
+   "Zekering kapot, mag er een zwaardere in?",
+   "Hij heeft de zekering er weer uit geknald",
+   "De nieuwe zekering gaat meteen als ik het werktuigkastje aanzet, zet ik er een sterkere in?"
+  ],
+  "answer": "Zet nooit een zwaardere zekering of een overbrugging in: dan kan de draad branden. Vervang hem door dezelfde waarde, en brandt hij weer door, zoek de kortsluiting of overbelasting. Kijk naar doorgeschaafde isolatie, water in stekkers en wat je het laatst aansloot."
+ },
+ "el-relay": {
+  "ask": [
+   "Hoe test ik een relais?",
+   "Het relais klikt maar er gebeurt niets",
+   "Is dat zwarte blokje kapot?",
+   "Het hydraulisch slot of een sectierelais doet het niet en ik heb een meter, wat meet ik op de pennen?"
+  ],
+  "answer": "Pen 85 en 86 zijn de spoel, vaak ongeveer 50 tot 120 ohm. Pen 30 en 87 moeten in rust open zijn en dicht als je 12 V op de spoel zet. Een klik alleen bewijst de contacten niet. Even een zelfde relais erin zetten is een snelle test."
+ },
+ "el-corroded-plug": {
+  "ask": [
+   "De stekker is groen en gecorrodeerd",
+   "Er is water in een stekker gekomen",
+   "De contacten zitten vol groene aanslag",
+   "Een storing komt elke keer bij regen terug en een stekker onder de cabine is vanbinnen groen, wat nu?"
+  ],
+  "answer": "Zet de stroom uit, maak de stekker open en laat drogen. Maak de pennen schoon met contactreiniger en een borsteltje; vervang zwaar aangevreten klemmen. Dicht goed af; wat diëlektrisch vet helpt, maar te veel kan het contact blokkeren."
+ },
+ "el-crimp": {
+  "ask": [
+   "Hoe maak ik een goede draadverbinding?",
+   "Krimpen of draaien en tape?",
+   "Mijn gerepareerde draad gaat na een week weer stuk",
+   "Ik moet nieuwe klemmen aan de kabelboom zetten die tegen trillen en weer kunnen, hoe doe ik dat?"
+  ],
+  "answer": "Gebruik de juiste klem voor de draaddikte en een echte krimptang, geen combinatietang, en trek er dan zachtjes aan om te controleren. Dicht af met krimpkous met lijm of een waterdichte stekker. Zet de kabel vast zodat hij niet zwaait of schuurt."
+ },
+ "el-battery-safety": {
+  "ask": [
+   "Welke accukabel gaat er eerst af?",
+   "De accu veilig loskoppelen",
+   "Accu los, eerst de min?",
+   "Ik moet de accu eruit halen om aan de bedrading te werken, in welke volgorde zodat er niets vonkt?"
+  ],
+  "answer": "Haal de massakabel, meestal de min, als eerste los en zet hem als laatste terug. Zo vonkt het niet als je sleutel metaal raakt. Draag oogbescherming en houd vlammen weg: accu's geven gas af dat kan ontploffen."
+ },
+ "el-weld": {
+  "ask": [
+   "Lassen aan de trekker met elektronica",
+   "Kan ik lassen met de besturing erop?",
+   "Ik moet de trekhaak lassen, wat haal ik los?",
+   "Er moet een gescheurde steun gelast en stuurkastje en terminal zitten in de cabine, kan dat ze schaden?"
+  ],
+  "answer": "Maak de accukabels los en trek de stekkers van de regelkastjes eruit voor je last, anders kan de lasstroom de elektronica vernielen. Zet de massaklem van het lasapparaat dicht bij de las. Kijk ook in de handleiding van trekker en kastjes."
+ },
+ "el-water": {
+  "ask": [
+   "De elektronica is nat geworden",
+   "Het kastje staat vol water",
+   "De hogedrukspuit kwam in het kastje in de cabine",
+   "Het dak lekte vannacht en het regelkastje staat in het water, mag ik het aanzetten om te kijken?"
+  ],
+  "answer": "Zet het niet aan. Haal de stroom eraf, trek de stekkers los, laat leeglopen en helemaal drogen, en controleer dan de stekkers op vuil en corrosie. Richt geen hogedrukspuit op kastjes en stekkers; afdichtingen verouderen en lekken."
+ },
+ "el-interference": {
+  "ask": [
+   "De besturing trilt als de radio aan staat",
+   "Schokken als ik de portofoon indruk",
+   "Iets elektrisch stoort het sturen",
+   "Het stuur schopt of waarden springen als zwaailamp, ventilator of radio aan staan, kan het elektrische ruis zijn?"
+  ],
+  "answer": "Zet de verdachte dingen één voor één uit om de oorzaak te vinden. Houd sensor-, antenne- en datakabels weg van stroomkabels, motoren en radioantennes; minstens 1 m van een VHF-radioantenne is een goed streven. Controleer ook de massa's."
+ },
+ "el-fault-order": {
+  "ask": [
+   "Waar begin ik met een storing zoeken?",
+   "Niets werkt, wat eerst?",
+   "Stappen om een elektrisch probleem te vinden",
+   "Gisteren was alles goed en vandaag half dood, ik weet niet waar ik moet beginnen"
+  ],
+  "answer": "Vraag wat er het laatst veranderd is. Kijk dan in deze volgorde: voeding en zekering, massa, stekkers en kabels die je kunt zien, en pas dan het kastje of de instellingen. Verander één ding tegelijk en test opnieuw."
+ },
+ "el-battery-drain": {
+  "ask": [
+   "De accu loopt leeg bij stilstand",
+   "Iets zuigt 's nachts de accu leeg",
+   "Na het weekend doet hij niks meer",
+   "Sinds de besturing erin zit start de trekker na een paar dagen niet, hoe vind ik wat stroom trekt?"
+  ],
+  "answer": "Er blijft iets aan. Kijk of het stuurkastje via een schakelaar gevoed wordt. Om het te vinden, laat de stroom bij de accu meten met alles uit, en trek dan één zekering tegelijk tot die zakt."
+ },
+ "el-can-60-ohm": {
+  "ask": [
+   "Hoe meet ik de weerstand van de CAN-bus?",
+   "CAN-afsluitweerstand testen",
+   "ISOBUS of stuurbus dood, wat meet ik?",
+   "Ik moest meten tussen CAN high en CAN low met alles uit, welk getal hoort eruit te komen?"
+  ],
+  "answer": "Stroom uit, meet tussen CAN high en CAN low. Ongeveer 60 ohm is goed: twee eindweerstanden van 120 ohm. Ongeveer 120 betekent dat er één ontbreekt of kapot is, ongeveer 40 één te veel, bijna nul een kortsluiting, geen meting een onderbroken lijn."
+ },
+ "el-ethernet-cable": {
+  "ask": [
+   "Geen verbinding op de netwerkkabel",
+   "Het ethernetlampje blijft donker",
+   "Kastje en tablet zien elkaar niet",
+   "Ik stak de netwerkkabel tussen terminal en stuurkastje en bij de aansluiting brandt niets, wat nu?"
+  ],
+  "answer": "Een donker lampje betekent geen fysieke verbinding: kijk of beide kanten stroom hebben, duw de stekkers tot ze klikken en probeer een andere kabel. Netwerkkabel mag tot 100 m lang zijn, maar in een cabine zijn trillingen en verbogen pennen de gewone oorzaak."
+ },
+ "el-wifi-range": {
+  "ask": [
+   "Wifi komt niet tot op het veld",
+   "Zwakke wifi in de cabine",
+   "Signaal valt weg achter de schuur",
+   "De terminal verliest de hotspot of het erfnetwerk zodra ik wegrij of de metalen deuren dichtdoe, waarom?"
+  ],
+  "answer": "Wifi wil vrij zicht; metaal, muren en afstand snijden het snel af. 2,4 GHz komt meestal verder dan 5 GHz. Gebruik op het veld de hotspot van een telefoon of een modem in de cabine, niet de router van de boerderij."
+ },
+ "el-usb-12v": {
+  "ask": [
+   "USB en 12 V niet tegelijk aansluiten",
+   "De print via USB flashen",
+   "Mag ik de laptop aansluiten terwijl het kastje stroom heeft?",
+   "Ik wil de firmware van de stuurprint met mijn laptop vernieuwen terwijl hij op de trekker zit, is dat gevaarlijk?"
+  ],
+  "answer": "Op de gewone AgOpenGPS All-in-One print mag je geen USB op de Teensy aansluiten terwijl de print 12 V heeft: dat kan iets beschadigen. Zet eerst de 12 V uit, tenzij de print daarvoor is aangepast of je een USB-isolator gebruikt."
+ },
+ "iso-what": {
+  "ask": [
+   "Wat is ISOBUS?",
+   "Leg ISOBUS eens simpel uit",
+   "Mijn nieuwe spuit is ISOBUS, wat heb ik daaraan tegenover de oude met een eigen kastje?",
+   "Wat betekent die ISOBUS-sticker?"
+  ],
+  "answer": "Een gemeenschappelijke taal voor trekkers, werktuigen en terminals, vastgelegd in ISO 11783, zodat één scherm werktuigen van verschillende merken kan bedienen. Niet elk apparaat heeft elke functie: alleen wat alle onderdelen ondersteunen werkt."
+ },
+ "iso-ut": {
+  "ask": [
+   "Wat is een Universal Terminal?",
+   "UT of VT op het scherm",
+   "Waarom verschijnt het menu van het werktuig op mijn scherm?",
+   "De dealer heeft het over UT en virtuele terminal, is dat het scherm en wat doet het met het werktuig?"
+  ],
+  "answer": "UT, ook virtuele terminal genoemd, is het scherm dat de eigen pagina's van het werktuig toont en je aanrakingen aanneemt. Het werktuig stuurt de pagina's ernaartoe, dus één terminal kan veel werktuigen bedienen."
+ },
+ "iso-task-controller": {
+  "ask": [
+   "Wat zijn TC-BAS, TC-GEO, TC-SC?",
+   "Niveaus van de Task Controller",
+   "Wat heb ik nodig voor automatische secties via ISOBUS?",
+   "In de folder staan drie soorten task controller en ik weet niet welke ik nodig heb voor secties of variabel doseren"
+  ],
+  "answer": "TC-BAS legt de totalen van het gedane werk vast. TC-GEO werkt met posities, zoals taakkaarten. TC-SC schakelt secties automatisch op positie en overlap. Terminal en werktuig moeten allebei degene hebben die je wilt."
+ },
+ "iso-aux": {
+  "ask": [
+   "De joystick gebruiken voor het werktuig",
+   "AUX-N, wat is dat?",
+   "Mijn knoppen op de hendel doen niets op het werktuig",
+   "Ik wil de spuit inklappen en secties schakelen met de joystick of schakelkast, wat moet die kunnen?"
+  ],
+  "answer": "Met hulpbediening kan een joystick of schakelkast functies van het werktuig bedienen; je wijst ze toe op de terminal. Er is een oude, AUX-O, en een nieuwe, AUX-N, en die werken niet samen. Beide kanten moeten passen."
+ },
+ "iso-tim": {
+  "ask": [
+   "Wat is TIM?",
+   "Het werktuig stuurt de trekker",
+   "De pers moet de trekker zelf laten stoppen",
+   "Ik hoorde dat een werktuig zelf de snelheid van de trekker kan veranderen of de hydrauliek bedienen, hoe gaat dat?"
+  ],
+  "answer": "Met TIM, Tractor Implement Management, kan een werktuig trekkerfuncties bedienen zoals snelheid of stuurventielen. Trekker en werktuig moeten er beide voor gecertificeerd zijn, en ze controleren elkaar voor het draait. Wees klaar om over te nemen."
+ },
+ "iso-stop-button": {
+  "ask": [
+   "Wat is de ISOBUS-stopknop?",
+   "De ISB-knop",
+   "Grote rode knop voor het werktuig",
+   "Er zit een knop ISB in de cabine, wat schakelt die uit als de werktuigpagina niet op het scherm staat?"
+  ],
+  "answer": "De ISB, ISOBUS shortcut button, schakelt functies van het werktuig uit ook als de pagina van dat werktuig niet getoond wordt. Wat hij stopt verschilt per werktuig, dus lees de handleiding en probeer het. Het is geen volledige noodstop."
+ },
+ "iso-aef-database": {
+  "ask": [
+   "Werkt mijn werktuig met mijn trekker?",
+   "In de AEF-database nakijken",
+   "Voor ik een tweedehands zaaimachine koop wil ik weten welke functies met mijn terminal werken, waar kijk ik?",
+   "Zijn deze twee compatibel?"
+  ],
+  "answer": "Zoek het op in de AEF ISOBUS Database, online of in de app: kies trekker, terminal en werktuig en hij toont welke functies samen werken. Vermelde producten zijn gecertificeerd; een niet vermeld kan toch werken maar is niet bewezen."
+ },
+ "iso-connectors": {
+  "ask": [
+   "Welke ISOBUS-stekkers zijn er?",
+   "De ronde stekker met 9 pennen",
+   "Contactdoos achter en in de cabine, wat is het verschil?",
+   "Er zit een grote ronde doos achterop en een kleinere in de cabine, wat gaat waarheen bij ISOBUS?"
+  ],
+  "answer": "Het werktuig gaat in de 9-polige losbreekcontactdoos achterop; die laat los als de koppeling eraf gaat. De contactdoos in de cabine is voor een terminal of extra kastje. Doe de dop erop als je hem niet gebruikt en houd vuil en water buiten."
+ },
+ "iso-no-show": {
+  "ask": [
+   "Mijn werktuig verschijnt niet",
+   "ISOBUS-werktuig wordt niet getoond",
+   "Ik heb ingeplugd en het scherm blijft leeg",
+   "De spuit zit aangesloten maar er komt al een tijd geen pagina op de terminal, wat controleer ik?"
+  ],
+  "answer": "Wacht eerst: de eerste keer laden van een werktuig kan enkele minuten duren. Kijk dan of de stekker vergrendeld is, de pennen schoon zijn, contact en werktuigvoeding aan staan, en naar de zekeringen. Herstart met de stekker erin, en controleer of de UT-functie aan staat."
+ },
+ "iso-two-terminals": {
+  "ask": [
+   "Ik heb twee ISOBUS-terminals",
+   "Het werktuig opent op het verkeerde scherm",
+   "Het werktuig naar de andere monitor verplaatsen",
+   "Er is het scherm van de trekker en mijn eigen terminal en de werktuigpagina's komen steeds op de verkeerde"
+  ],
+  "answer": "Elke terminal heeft een nummer op de bus. Veel werktuigen hebben een instelling als \"VT number\" of \"preferred VT\" die er een kiest. Stel dat in het menu van het werktuig in, of zet de terminalfunctie uit op het scherm dat je niet wilt."
+ },
+ "iso-isoxml": {
+  "ask": [
+   "Wat zijn ISO-XML en TASKDATA?",
+   "Een taak van de stick laden",
+   "De terminal vindt mijn takenbestand niet",
+   "Mijn bedrijfssoftware zette iets op een stick en de terminal toont geen taken, wat moet er op de stick?"
+  ],
+  "answer": "ISO-XML is het ISOBUS-bestandsformaat voor velden en taken, met een hoofdbestand TASKDATA.XML, meestal in een map TASKDATA. Zet die map bovenaan op de stick. Wordt hij geweigerd, kijk welke formaatversie je terminal aanneemt."
+ },
+ "iso-prescription": {
+  "ask": [
+   "Hoe gebruik ik een taakkaart?",
+   "Variabel doseren vanaf een kaart",
+   "De strooier moet per zone de gift veranderen",
+   "Ik kreeg een kaart met zones voor kunstmest en wil dat het werktuig die volgt, wat heb ik nodig?"
+  ],
+  "answer": "Je hebt een werktuig nodig dat een doseersignaal aanneemt, een terminal met TC-GEO of een eigen kaartfunctie, en de kaart in een formaat dat hij leest, ISO-XML of shapefile. Controleer eenheden en standaardgift, en houd de eerste keer goed in de gaten."
+ },
+ "iso-non-isobus": {
+  "ask": [
+   "Mijn werktuig heeft geen ISOBUS",
+   "Oude spuit, kan ik die gebruiken?",
+   "Sectiecontrole krijgen op een oude machine",
+   "De spuit is oud met een eigen schakelkast, kan de besturing er nog iets voor doen of moet ik nieuw kopen?"
+  ],
+  "answer": "Geleiding en de bewerkte-oppervlaktekaart werken met elk werktuig. Voor automatische secties zijn elektrische kleppen en een regelaar nodig die opdrachten aanneemt: een ISOBUS-jobcomputer om in te bouwen, of een sectiekast. Vraag wat bij je machine past."
+ },
+ "tyre-pressure": {
+  "ask": [
+   "Welke bandenspanning moet mijn trekker hebben?",
+   "Mijn banden lijken zacht, klopt dat?",
+   "Hoeveel bar in de achterbanden?",
+   "Ik hang er een zwaar werktuig aan en weet niet hoe hard ik moet oppompen"
+  ],
+  "answer": "Er is niet één getal. Bepaal het gewicht op elke band en haal de spanning uit de tabel van de bandenfabrikant voor die last en snelheid. Op het land de laagste die de tabel toelaat, voor grip en minder verdichting. Meet met koude banden."
+ },
+ "tyre-pressure-road": {
+  "ask": [
+   "Andere bandenspanning op de weg dan op het land?",
+   "Moet ik oppompen voor ik de weg op ga?",
+   "Mijn banden slijten hard op asfalt",
+   "Ik rij de halve dag op de weg en de halve dag ploegen, één spanning of twee?"
+  ],
+  "answer": "Ja, als de bandentabel dat zegt. Op het land wil je lage spanning om de bodem te sparen en beter te grijpen; hard rijden op de weg vraagt meer, tegen warmte en slijtage. Te laag voor last of snelheid beschadigt de band. Pas aan bij wisselen van klus, of neem het getal van de maker voor het zwaarste geval."
+ },
+ "ballast": {
+  "ask": [
+   "Hoeveel gewicht zet ik voor en achter?",
+   "De voorkant wordt licht als ik hef",
+   "Heb ik wielgewichten nodig?",
+   "Met de zaaimachine achterop voelt het sturen als niks, wat moet ik met gewicht?"
+  ],
+  "answer": "Niet meer dan de klus vraagt. Als richtlijn draagt een trekker met voorwielaandrijving 35 tot 40 procent van zijn gewicht voor, zonder 25 tot 35. Een gedragen werktuig vraagt meer voorop, anders kun je niet sturen. Te veel gewicht kost diesel en verdicht de grond. De cijfers staan in je handleiding."
+ },
+ "wheel-slip-measure": {
+  "ask": [
+   "Hoe meet ik de wielslip?",
+   "Slippen mijn wielen te veel?",
+   "Hoe weet ik of ik doordraai?",
+   "In deze oude trekker zit geen slipmeter, kan ik het op het land uitrekenen?"
+  ],
+  "answer": "Zet een streep op een achterband en twee punten in het veld. Tel de omwentelingen ertussen met het werktuig in de grond, en nog eens met het geheven. Trek de ene van de andere af, deel door de eerste telling en doe maal 100. Met 10 omwentelingen in werking en 9 geheven is het 10 procent."
+ },
+ "wheel-slip-value": {
+  "ask": [
+   "Hoeveel wielslip is goed?",
+   "Mijn wielen draaien door als ik trek",
+   "20 procent slip, wat nu?",
+   "Ik dacht altijd dat de wielen bij grondbewerking helemaal niet mogen slippen, klopt dat?"
+  ],
+  "answer": "Wat slip hoort erbij: op het land ongeveer 8 tot 12 procent met voorwielaandrijving, 10 tot 15 met alleen achterwielaandrijving. Meer betekent gewicht erbij, spanning verlagen binnen de tabel, of minder last. Onder 8 procent heb je meestal te veel gewicht mee."
+ },
+ "power-hop": {
+  "ask": [
+   "De trekker stuitert en hupt bij het trekken",
+   "Hij springt als een paard in droge grond",
+   "Stop het stuiteren onder last",
+   "Als ik hard trek op droge stoppel gaat de hele trekker stuiteren en moet ik gas terugnemen"
+  ],
+  "answer": "Neem meteen last weg, stuiteren belast de aandrijflijn. Zet dan alle banden op de tabelspanning voor het gewicht op elke as. Stuitert een trekker met voorwielaandrijving nog, verhoog de voorbandenspanning, tot het maximum van de band, en houd achter laag. Controleer ook de gewichtsverdeling."
+ },
+ "four-wheel-drive": {
+  "ask": [
+   "Wanneer gebruik ik vierwielaandrijving?",
+   "Mag de voorwielaandrijving de hele dag aan staan?",
+   "Voorbanden slijten heel snel",
+   "Ik ga met een kar over een nat veld en dan naar huis, laat ik de vooras ingeschakeld?"
+  ],
+  "answer": "Zet hem aan als je trekkracht nodig hebt: natte of losse grond, zwaar trekwerk, hellingen, voorlader op zachte grond. Uit op de harde weg, daar slijten de voorbanden snel en staat de aandrijflijn onder spanning. Inschakelen zoals de handleiding zegt, niet op wegsnelheid."
+ },
+ "diff-lock": {
+  "ask": [
+   "Wanneer gebruik ik het differentieelslot?",
+   "Eén achterwiel draait en het andere staat stil",
+   "De achteras vergrendelen",
+   "Ik zit vast met één draaiend wiel, mag ik het slot gewoon intrappen?"
+  ],
+  "answer": "Gebruik het als een achterwiel begint te slippen, bij lage snelheid. Niet inschakelen terwijl één wiel snel draait en het andere stilstaat; eerst de wielen stoppen. Los het voor het draaien en gebruik het nooit op wegsnelheid, anders kun je niet sturen."
+ },
+ "hitch-draft-position": {
+  "ask": [
+   "Wat is trekkrachtregeling en positieregeling?",
+   "Welke hendel gebruik ik bij het ploegen?",
+   "De hefinrichting gaat steeds op en neer",
+   "Ik hang de maaier eraan en hij gaat vanzelf omhoog en omlaag, welke stand is verkeerd?"
+  ],
+  "answer": "Positieregeling houdt de hef op één hoogte: voor maaiers, strooiers, spuiten en transport. Trekkrachtregeling heft en zakt een beetje om de trekkracht gelijk te houden, voor ploegen en cultivators. Voor positiewerk de trekkrachthendel helemaal omlaag."
+ },
+ "top-link": {
+  "ask": [
+   "Hoe lang moet de topstang zijn?",
+   "Mijn werktuig hangt niet vlak",
+   "De voorkant van de cultivator graaft dieper dan de achterkant",
+   "De ploeg gaat met de punt erin maar achter raakt amper, waar draai ik aan?"
+  ],
+  "answer": "Verleng of verkort hem tot het frame op werkdiepte vlak hangt; de juiste lengte verschilt per werktuig. Ook de gaten aan de trekker tellen: een hoger gat laat de trekkrachtregeling sterker reageren, het onderste is gewoon zonder. Kijk in beide handleidingen."
+ },
+ "implement-attach": {
+  "ask": [
+   "Hoe koppel ik een gedragen werktuig veilig aan?",
+   "De pennen willen niet passen",
+   "Mag ik ertussen staan bij het achteruit rijden?",
+   "Ik ben alleen en moet de onderste armen op de pennen van de strooier krijgen"
+  ],
+  "answer": "Werk op vlakke, stevige grond. Sta nooit tussen trekker en werktuig tenzij de handrem erop staat, en zet de motor uit voor je pennen monteert. Hef het na het koppelen langzaam en kijk of niets klemt, de cabine raakt of de aftakas uit elkaar trekt."
+ },
+ "pto-speed": {
+  "ask": [
+   "Aftakas 540 of 1000, welke heb ik nodig?",
+   "De as past niet op de stomp",
+   "Hoeveel spiebanen heeft 540?",
+   "Een tweedehands strooier gekocht, met welk toerental moet ik hem aandrijven?"
+  ],
+  "answer": "Gebruik het toerental waarvoor het werktuig gebouwd is, het staat erop of in de handleiding. Een 540-stomp heeft meestal 6 spiebanen, een 1000-stomp 20 of 21. Koppel ze nooit met een verloopstuk: een machine voor 540 op 1000 kan stuk gaan en onderdelen wegslingeren."
+ },
+ "pto-shaft-length": {
+  "ask": [
+   "Hoe lang moet de aftakas zijn?",
+   "De aftakas slaat als ik hef",
+   "Moet ik de as inkorten?",
+   "Bij vol insturen en geheven lijkt de aandrijfas bijna los te komen of vast te lopen"
+  ],
+  "answer": "Hij mag nooit doorstuiten en moet uitgetrokken ruim overlappen, over de hele hef- en draaislag. Controleer dat langzaam met de motor uit. De beschermkappen moeten hem op beide lengtes bedekken en met ketting vast zitten. Kort alleen in volgens de aanwijzingen van de asfabrikant."
+ },
+ "coupler-will-not-connect": {
+  "ask": [
+   "De hydrauliekkoppeling wil er niet in",
+   "De slang gaat niet in de aansluiting",
+   "Er staat druk op de slang",
+   "De slang lag sinds gisteren in de zon en nu krijg ik hem niet op de trekker"
+  ],
+  "answer": "Er zit druk opgesloten. Laat het werktuig zakken, zet de motor uit en beweeg de hendel van dat ventiel heen en weer. Maak beide kanten schoon en duw ze samen. Een slang die in de zon lag houdt ook druk. Draai nooit een koppeling onder druk los: de olie gaat door de huid."
+ },
+ "slow-lift": {
+  "ask": [
+   "De hydrauliek is traag of zwak",
+   "De hef komt amper omhoog",
+   "Koud heft hij goed, warm niet",
+   "Vanmorgen komt de ploeg heel langzaam en soms schokkerig omhoog, wat is er mis?"
+  ],
+  "answer": "Controleer eerst het oliepeil, dan het hydrauliekfilter en de zuigzeef. Schokken betekent dat er lucht in komt: zoek lekken aan de zuigkant. Zijn olie en filters goed, laat de druk van pomp en overdrukventiel meten."
+ },
+ "hydraulic-oil-warm": {
+  "ask": [
+   "Moet ik de hydrauliekolie opwarmen?",
+   "De hydrauliek schokt op een koude ochtend",
+   "Bij vorst starten en meteen wegrijden?",
+   "Het vriest flink, hoe lang moet de trekker lopen voor ik ermee werk?"
+  ],
+  "answer": "Ja. Laat de motor op ongeveer half toerental zonder last draaien voor zwaar werk; bij veel trekkers voedt dezelfde olie bak en hef, en koud werken kan ze beschadigen. Bij zacht weer volstaan een paar minuten, bij strenge vorst meer dan 20. De tijden staan in de handleiding."
+ },
+ "hydraulic-oil-hot": {
+  "ask": [
+   "De hydrauliekolie wordt heel heet",
+   "Waarschuwing olietemperatuur hydrauliek",
+   "Waarom kookt de olie bij de voorlader?",
+   "Met ventilator en hydromotor de hele dag is de olie te heet om aan te raken"
+  ],
+  "answer": "Houd geen hendel vast als de cilinder aan het eind is: dan perst de olie door het overdrukventiel en wordt heet. Maak de oliekoeler en zeven schoon, controleer het oliepeil en kijk of de olie-instelling en retouraansluiting van het werktuig kloppen met de handleiding."
+ },
+ "hydraulic-leak": {
+  "ask": [
+   "Hoe zoek ik veilig een hydrauliek-lek?",
+   "Er druppelt olie onder de trekker",
+   "Een fijne straal uit een leiding",
+   "De leiding naar de cilinder is helemaal nat, mag ik er met mijn hand langs voelen?"
+  ],
+  "answer": "Voel nooit met je hand: een straaltje door een gaatje kan de huid doorboren. Zet de motor uit, laat het werktuig zakken, haal de druk eraf en kijk dan. Om een straal te vinden beweeg je een stuk karton langs de leiding. Vervang beschadigde slangen; niet plakken."
+ },
+ "save-fuel": {
+  "ask": [
+   "Hoe verbruik ik minder diesel?",
+   "De trekker zuipt brandstof",
+   "Zuinig rijden bij licht werk",
+   "Ik eg met een grote trekker op vol gas, kan het goedkoper?"
+  ],
+  "answer": "Bij licht trekwerk een versnelling hoger en het gas terug tot 70 tot 80 procent van het nominale toerental: dat scheelt vaak ongeveer 10 procent. Niet als de aftakas zijn toerental nodig heeft. Rookt hij zwart of pakt hij niet op als je gas geeft, schakel terug."
+ },
+ "engine-does-not-crank": {
+  "ask": [
+   "Er gebeurt niets als ik de sleutel omdraai",
+   "De startmotor klikt alleen",
+   "Hij draait heel langzaam rond",
+   "Ik draai de sleutel, lampjes aan maar de motor beweegt helemaal niet"
+  ],
+  "answer": "Controleer eerst de startbeveiligingen: koppeling of rem in, aftakas uit, hendels neutraal, op de stoel. Klikken of langzaam draaien betekent een zwakke accu of slechte kabel: maak de klemmen schoon en vast en laad hem. Overbrug nooit de startmotoraansluitingen, de trekker kan over je heen rijden."
+ },
+ "cranks-no-start": {
+  "ask": [
+   "De motor draait maar slaat niet aan",
+   "Hij start en start maar komt niet",
+   "Accu goed maar hij start niet",
+   "Gisteren liep hij prima, vandaag draait hij goed rond en wil niet aanslaan, wat kijk ik na?"
+  ],
+  "answer": "Kijk of er brandstof is en de kraan openstaat, en tap water uit de waterafscheider. Een verstopt filter of lucht in de leidingen stopt hem ook, vooral na leegrijden. Wacht bij kou tot het gloeilampje uit is. Niet lang starten; laat de startmotor tussen pogingen afkoelen."
+ },
+ "bleed-fuel": {
+  "ask": [
+   "Ik reed de tank leeg, hoe ontlucht ik?",
+   "Lucht in het brandstofsysteem",
+   "Hij slaat af na het wisselen van het brandstoffilter",
+   "De tank liep leeg op de kopakker, ik heb gevuld en hij loopt nog steeds niet"
+  ],
+  "answer": "Vul de tank en draai de kraan open. Veel trekkers hebben een handpompje of ontluchten zelf; anders de ontluchtingsschroef bij het filter openen en pompen tot er geen belletjes meer komen. Draai nooit de leidingen naar de verstuivers los: de druk daar gaat door de huid. De handleiding toont de schroef."
+ },
+ "cold-start": {
+  "ask": [
+   "Hoe start ik een diesel bij strenge vorst?",
+   "Hij start niet in de kou",
+   "Mag ik startspray erin spuiten?",
+   "Buiten min vijftien en de oude trekker kucht alleen, hoe help ik hem?"
+  ],
+  "answer": "Gebruik de gloeibougies of verwarming en wacht op het lampje, of steek een blokverwarming een paar uur in. Houd de accu geladen en gebruik winterdiesel en winterolie. Spuit nooit startspray in een motor met gloeibougies of inlaatverwarming: die kan ontploffen."
+ },
+ "diesel-gelling": {
+  "ask": [
+   "De diesel is dik geworden van de kou",
+   "Het brandstoffilter zit vol paraffine",
+   "Start en slaat na een minuut af bij vorst",
+   "Vannacht strenge vorst en er komt geen brandstof door, mag ik het filter met een vlam verwarmen?"
+  ],
+  "answer": "Gebruik nooit een vlam of brander op filter of tank. Zet de trekker in de warmte of wacht op zachter weer, en zet er een nieuw brandstoffilter op. Tank winterdiesel voor de vorst; een antivlokmiddel helpt, maar moet erbij voor de diesel uitvlokt."
+ },
+ "water-in-diesel": {
+  "ask": [
+   "Er zit water in de diesel",
+   "Het waterlampje brandt of het glazen potje is vol",
+   "Troebele brandstof in het glas",
+   "Ik zie druppels en vuil in het potje onder het filter, hoe krijg ik dat eruit?"
+  ],
+  "answer": "Motor uit, open de aftap onder de waterafscheider tot er schone brandstof loopt en sluit voorzichtig. Kijk elke dag. Blijft er water komen, dan is de tank of je opslag vervuild. Houd tanks vol bij koud vochtig weer tegen condens."
+ },
+ "overheating": {
+  "ask": [
+   "De motor wordt te heet, wat doe ik?",
+   "De temperatuurmeter staat in het rood",
+   "Stoom onder de motorkap",
+   "Maaien op een hete dag, de naald gaat helemaal omhoog en er komt een waarschuwing"
+  ],
+  "answer": "Stop met werken, zet veilig stil en laat hem een paar minuten onbelast stationair draaien, zet dan uit. Open de radiateurdop niet als hij heet is: hete stoom spuit eruit. Is hij koud, controleer koelvloeistof, ventilatorriem en vuil op zeven en radiateur. Is de koelvloeistof of riem weg, meteen stoppen."
+ },
+ "radiator-cleaning": {
+  "ask": [
+   "Hoe maak ik de radiateur schoon?",
+   "De zeven zitten vol kaf",
+   "Stof verstopt het rooster",
+   "Bij werk in stro loopt de temperatuur elk uur op, wat moet ik schoonmaken en hoe?"
+  ],
+  "answer": "Zet eerst de motor uit. Haal de zeven eruit en maak ze vrij, kijk dan naar de koelers en radiateur erachter: ook hydrauliek- en aircokoelers verstoppen. Gebruik zachte lucht of water, een harde straal buigt de lamellen. Bij stof meerdere keren per dag kijken."
+ },
+ "black-smoke": {
+  "ask": [
+   "Zwarte rook uit de uitlaat",
+   "Hij rookt zwart onder last",
+   "Is zwarte rook erg?",
+   "Als ik de zware schijveneg trek komen er zwarte wolken uit, meer dan eerder"
+  ],
+  "answer": "Zwarte rook betekent te veel brandstof voor de lucht. Schakel terug of neem last weg, en controleer dan het luchtfilter. Rookt hij nog, laat de brandstofkwaliteit en verstuivers nakijken."
+ },
+ "white-smoke": {
+  "ask": [
+   "Witte rook uit de uitlaat",
+   "Hij blaast wit bij het starten",
+   "Rook ruikt naar rauwe diesel",
+   "Op koude ochtenden komt er witte rook, is dat erg en wanneer moet ik me zorgen maken?"
+  ],
+  "answer": "Een beetje bij koude start dat warm verdwijnt is meestal niets. Witte rook die blijft kan onverbrande brandstof zijn door een slechte verstuiver of brandstof, of koelvloeistof die in de motor komt. Zakt het koelpeil, stop en laat het nakijken."
+ },
+ "blue-smoke": {
+  "ask": [
+   "Blauwe rook uit de uitlaat",
+   "De motor verbruikt olie",
+   "Ik moet steeds bijvullen en hij rookt blauw",
+   "Sinds de olieverversing rookt hij blauw, heb ik er te veel in gedaan?"
+  ],
+  "answer": "Blauwe rook is verbrande olie. Controleer het peil: te veel olie of de verkeerde soort kan het veroorzaken. Is het peil goed en blijft het, dan zijn misschien zuigerveren of klepseals versleten, laat het nakijken."
+ },
+ "oil-pressure-lamp": {
+  "ask": [
+   "Het oliedruklampje brandt",
+   "Rood oliekannetje tijdens het werk",
+   "Mag ik nog naar huis rijden met de oliewaarschuwing?",
+   "Midden op het land flikkerde het rode olielampje en bleef aan, wat nu?"
+  ],
+  "answer": "Zet de motor meteen uit. Wacht, controleer dan op vlakke grond het oliepeil en zoek lekken. Vul bij als het laag is. Blijft het lampje aan terwijl het peil goed is, laat hem niet lopen: sleep hem of bel een monteur, anders kan de motor kapot."
+ },
+ "warning-lamps": {
+  "ask": [
+   "Wat betekenen de waarschuwingslampjes?",
+   "Er brandt een lampje op het dashboard",
+   "Moet ik stoppen voor dit lampje?",
+   "Er ging een raar oranje symbool branden en de trekker loopt gewoon, mag ik door?"
+  ],
+  "answer": "Rood betekent nu stoppen en de oorzaak zoeken, meestal oliedruk, temperatuur of remmen. Geel of oranje betekent opletten en gauw nakijken. Een lampje dat na het starten blijft branden moet gecontroleerd. Zoek het symbool in de handleiding, merken verschillen."
+ },
+ "charge-lamp": {
+  "ask": [
+   "Het acculampje blijft branden",
+   "De dynamo laadt niet",
+   "De accu loopt leeg onder het rijden",
+   "Het laadlampje gloeit tijdens het werk, mag ik doorgaan?"
+  ],
+  "answer": "De dynamo laadt niet. Stop gauw en controleer de ventilatorriem: een gebroken of slappe riem kan ook de motor oververhitten, dus let op de temperatuur. Controleer de kabels. Is de riem goed, laat het laadsysteem repareren voor de accu leeg is."
+ },
+ "power-loss": {
+  "ask": [
+   "De trekker heeft zijn kracht verloren",
+   "Hij trekt niet meer wat hij deed",
+   "Geen vermogen meer",
+   "Sinds een paar dagen is hij sloom en zakt op elke helling in, waar begin ik?"
+  ],
+  "answer": "Begin met lucht en brandstof: controleer het luchtfilter en de indicator, dan vuile of weinig brandstof en het brandstoffilter. Is de motor gewoon overbelast, schakel terug of neem last weg."
+ },
+ "air-filter": {
+  "ask": [
+   "Hoe vaak maak ik het luchtfilter schoon?",
+   "De luchtfilterindicator staat rood",
+   "Het filterelement uitblazen",
+   "Moet ik het filter elke avond op het wiel kloppen om het stof eruit te krijgen?"
+  ],
+  "answer": "Onderhoud het als de indicator of de handleiding het zegt, niet uit gewoonte: elke schoonmaakbeurt kan het beschadigen. Nooit kloppen. Blaas je het, gebruik lage druk, hooguit ongeveer 2 bar, van binnenuit, en kijk tegen het licht op gaatjes. Vervang bij schade of na een paar schoonmaakbeurten."
+ },
+ "adblue": {
+  "ask": [
+   "Wat moet ik weten over AdBlue?",
+   "De AdBlue is bevroren",
+   "Hoe houd ik AdBlue schoon?",
+   "Mag de jerrycan AdBlue de hele zomer in de zon bij de schuur staan?"
+  ],
+  "answer": "Houd het dicht, schoon en uit de zon, liefst onder 25 graden. Gebruik een trechter en kan alleen hiervoor, vuil bederft het uitlaatsysteem. Het bevriest bij ongeveer min 11 en is na ontdooien weer bruikbaar. Spoel morsen met water weg."
+ },
+ "adblue-in-diesel": {
+  "ask": [
+   "Ik heb AdBlue in de dieseltank gedaan",
+   "Verkeerde vloeistof in de brandstoftank",
+   "Diesel in de AdBlue-tank",
+   "Per ongeluk kwam er een scheut van het blauwe spul bij de brandstof, kan ik het gewoon opstoken?"
+  ],
+  "answer": "Start de motor niet, of zet hem meteen uit als hij loopt. AdBlue is vooral water en beschadigt pomp en verstuivers. Laat de tank aftappen en het systeem controleren. Hetzelfde als diesel in de AdBlue-tank kwam."
+ },
+ "dpf-regeneration": {
+  "ask": [
+   "Wat is regeneratie en mag ik die stoppen?",
+   "Het lampje van het roetfilter knippert",
+   "De uitlaat wordt heel heet",
+   "Hij vraagt om het roetfilter te reinigen en ik sta in droge stoppel, wat doe ik?"
+  ],
+  "answer": "Het uitlaatfilter brandt zijn roet weg en wordt heel heet. Laat het afmaken als het veilig is, en stel het niet steeds uit. Vraagt hij om reiniging bij stilstand, rij eerst naar het open, weg van stro, droog gewas en gebouwen, en start volgens de handleiding."
+ },
+ "greasing": {
+  "ask": [
+   "Hoe vaak moet ik smeren?",
+   "Welke smeernippels moet ik doen?",
+   "De pennen piepen",
+   "Ik smeer de trekker alleen als ik eraan denk, wat is een verstandige routine?"
+  ],
+  "answer": "Volg het smeerschema in de handleiding: vooraslagers en fusees, hefstangen, hefinrichting en kruiskoppelingen zijn gewone punten, vaak elke 50 uur. Smeer vaker bij nat en modder en na het wassen. Een beetje per punt is genoeg."
+ },
+ "daily-check": {
+  "ask": [
+   "Wat controleer ik elke ochtend?",
+   "Voor ik met de trekker wegga",
+   "Een rondje om de trekker",
+   "Ik wil een snelle routine zodat niets me op het land verrast"
+  ],
+  "answer": "Loop eromheen: plassen eronder, motorolie, koelvloeistof, hydrauliekolie en brandstof, banden en wielmoeren, ventilatorriem, kappen en aftakasbescherming, lampen, gordel en blusser. Test dan remmen en stuur en kijk of de lampjes uitgaan."
+ },
+ "winter-storage": {
+  "ask": [
+   "Hoe zet ik de trekker voor de winter weg?",
+   "Hij staat maanden ongebruikt",
+   "De machine opbergen",
+   "De combinetrekker komt niet in beweging tot het voorjaar, wat moet ik nu doen?"
+  ],
+  "answer": "Maak hem schoon, vul de brandstoftank, controleer de sterkte van de antivries en ververs oude motorolie. Smeer en vet ook blanke zuigerstangen in. Pomp de banden iets harder op. Laad de accu en houd hem geladen, of haal hem eruit. Zet de koppeling uit als de handleiding dat aanraadt."
+ },
+ "battery-charging": {
+  "ask": [
+   "Hoe laad ik de accu van de trekker?",
+   "De accu is leeg na het stilstaan",
+   "Mag ik hem 's nachts in de dichte schuur laden?",
+   "Accuwater bijvullen"
+  ],
+  "answer": "Laad in een luchtige ruimte, weg van vonken en vlammen: er komt gas vrij dat kan ontploffen. Zet de klemmen erop en neem ze eraf alleen met de lader uit. Laad nooit een bevroren accu. Gaan de cellen open, dan moet het zuur de platen bedekken; vul bij met gedestilleerd water."
+ },
+ "jump-start": {
+  "ask": [
+   "Hoe start ik een trekker met startkabels?",
+   "Volgorde van de startkabels",
+   "Welke kabel gaat eerst?",
+   "De accu op het erf is leeg en mijn buurman is met een pick-up komen helpen"
+  ],
+  "answer": "Alleen gelijke spanning, voertuigen raken elkaar niet, in neutraal, remmen erop. Rood op de lege plus, dan op de plus van de helper; zwart op de min van de helper, dan op blank metaal van de dode trekker weg van zijn accu. Los in omgekeerde volgorde. Nooit een bevroren accu starten; start vanaf de stoel."
+ },
+ "air-conditioning": {
+  "ask": [
+   "De airco koelt niet",
+   "De cabine is een oven",
+   "Geen koude lucht in de cabine",
+   "Sinds de oogst blaast de koeling maar is amper kouder dan buiten"
+  ],
+  "answer": "Maak de condensorzeef voorop en de filters voor buitenlucht en recirculatie in de cabine schoon; verstopte zijn de gewone oorzaak. Controleer de compressorriem. Is het nog warm, laat een vakman het koelmiddel controleren."
+ },
+ "cab-filter": {
+  "ask": [
+   "Welk cabinefilter heb ik nodig voor spuiten?",
+   "Ik ruik spuitmiddel in de cabine",
+   "Koolfilter voor de cabine",
+   "Is het gewone pollenfilter genoeg als ik gewasbeschermingsmiddelen spuit?"
+  ],
+  "answer": "Een stoffilter houdt geen damp tegen. Gebruik voor spuiten een actief koolfilter als je cabine en het etiket dat vragen, en vervang het zoals de maker zegt, vaak elk seizoen. Wacht niet tot je iets ruikt. Bewaar het in een zak."
+ },
+ "steering-play": {
+  "ask": [
+   "Hoeveel stuurspeling is te veel?",
+   "Het stuur is los",
+   "Hij zwalkt op de weg",
+   "Ik kan het stuur een heel eind draaien voor de voorwielen bewegen, maakt dat uit voor de autosteer?"
+  ],
+  "answer": "Het maakt uit: speling kan de automatische besturing laten zwalken of zoeken. Draai het stuur zachtjes heen en weer en kijk elk scharnier van stuurhuis tot wielen na: stangen, kogelgewrichten, asscharnier, naven. Vervang of zet vast wat beweegt voor je de besturing afstelt."
+ },
+ "kingpin-wear": {
+  "ask": [
+   "Hoe controleer ik de vooras op slijtage?",
+   "Het voorwiel wiebelt",
+   "Speling op de fusee",
+   "De voorbanden slijten raar en bij het sturen tikt er iets voorin"
+  ],
+  "answer": "Zet veilig stil, handrem erop, motor uit, en krik de as op zodat het wiel los is. Wrik het wiel op en neer en duw het opzij terwijl je kijkt naar fusee, lager en spoorstangkogels. Duidelijke speling moet gerepareerd; smeren verbergt het alleen."
+ },
+ "wheel-nuts": {
+  "ask": [
+   "Wanneer moet ik de wielmoeren natrekken?",
+   "Een wielmoer zit los",
+   "Aanhaalmoment van de wielmoeren",
+   "Ik heb gisteren de spoorbreedte veranderd, is één keer vastdraaien genoeg?"
+  ],
+  "answer": "Na elk werk aan de wielen natrekken na de eerste uren werk en daarna opnieuw tot de moeren vast blijven, en kijk vaak bij een nieuwe trekker. Gebruik een momentsleutel en het getal uit de handleiding, het verschilt per model en as. Rij nooit met een los wiel."
+ },
+ "towing": {
+  "ask": [
+   "Waar maak ik een sleepkabel vast aan de trekker?",
+   "Mijn trekker zit vast, trek hem eruit",
+   "Ketting aan de topstang?",
+   "Ik wil een zware kar uit de sloot slepen, waar zet ik de ketting veilig vast?"
+  ],
+  "answer": "Trek alleen aan de trekhaak of het sleeppunt van de fabrikant. Nooit aan de topstang, achteras of iets boven de trekhaak: de trekker kan in een ogenblik achterover slaan. Trek rustig aan, niet rukken, en houd mensen ver van de ketting."
+ },
+ "trailer-coupling": {
+  "ask": [
+   "Hoe koppel ik een aanhanger veilig aan en af?",
+   "De wagen aanhaken",
+   "De aanhanger op een helling afkoppelen",
+   "Ik rij in mijn eentje achteruit naar de kar, wat is de veilige volgorde?"
+  ],
+  "answer": "Voor je ertussen gaat: handrem erop, motor uit, sleutel mee. Controleer na het koppelen of pen of klink geborgd is en trek zachtjes als proef. Voor het afkoppelen de aanhanger remmen en met blokken vastzetten zodat hij niet rolt."
+ },
+ "air-brakes": {
+  "ask": [
+   "Hoe sluit ik de luchtremmen van de aanhanger aan?",
+   "Rode en gele luchtslang",
+   "De remmen van de aanhanger gaan niet los",
+   "Ik heb een grote wagen met twee luchtslangen, welke gaat waar en wat controleer ik?"
+  ],
+  "answer": "Zet eerst beide handremmen erop. Maak de koppelingen schoon, sluit geel aan, het remsignaal, en dan rood, de voeding. Beweegt de aanhanger, haal rood meteen los. Laat de druk opbouwen en test de remmen voor de weg. Koppel alleen af met de handrem van de aanhanger erop."
+ },
+ "air-tank-drain": {
+  "ask": [
+   "Moet ik de luchtketel van de aanhanger aftappen?",
+   "Er komt water uit de luchtketel",
+   "De remmen vriezen 's winters vast",
+   "Mijn luchtremmen doen raar bij vorst, kan er water in zitten?"
+  ],
+  "answer": "Ja. Perslucht laat water en olie in de ketels achter, die de remmen kunnen bederven of bevriezen. Open de aftap onder elke ketel regelmatig, bij vocht of vorst dagelijks, tot er alleen lucht komt, en sluit hem dan."
+ },
+ "slope-tractor": {
+  "ask": [
+   "Hoe werk ik veilig op een helling?",
+   "Het perceel is heel steil",
+   "Kan de trekker hier kantelen?",
+   "Ik moet de helling achter het huis bewerken, hoe rij ik dat?"
+  ],
+  "answer": "Doe de gordel om en rij alleen in een trekker met veiligheidscabine. Blijf weg van natte of bevroren hellingen en slootkanten. Keer bergopwaarts, en rij recht naar beneden in een lage versnelling die je bovenaan kiest, nooit in zijn vrij. Twijfel je, blijf dan van dat stuk af."
+ },
+ "power-line-contact": {
+  "ask": [
+   "Mijn machine raakt een stroomkabel",
+   "De spuitboom hangt in de draden",
+   "Vonken uit een bovenleiding, help",
+   "De opgeklapte spuit zit in de kabels en ik zit nog op de trekker"
+  ],
+  "answer": "Blijf in de cabine en houd iedereen op afstand. Rij de machine van de leiding weg als het kan. Bel het stroombedrijf en het alarmnummer. Alleen als er brand is: spring ver weg met beide voeten tegelijk, raak nooit machine en grond tegelijk aan, en ga weg met kleine sprongetjes, voeten bij elkaar. Ga pas terug als je te horen krijgt dat de leiding spanningsloos is."
+ },
+ "power-line-avoid": {
+  "ask": [
+   "Hoe blijf ik uit de buurt van stroomleidingen?",
+   "Er loopt een kabel over mijn land",
+   "Spuitbomen uitklappen onder hoogspanning",
+   "Voor ik ga spuiten op een nieuw gehuurd perceel met palen, waar moet ik op letten?"
+  ],
+  "answer": "Kijk waar de stroomleidingen lopen voor je begint en plan je route en inritten eromheen. Klap spuitbomen in of uit, kip bakken en til lasten ver ervandaan. Ga ervan uit dat elke draad onder spanning staat. Schat de vrije hoogte niet op het oog: vraag de netbeheerder hoe dichtbij je mag komen."
+ },
+ "electric-shock": {
+  "ask": [
+   "Iemand heeft een stroomschok gehad",
+   "Hij houdt de stroomdraad nog vast",
+   "Onder stroom door het lasapparaat",
+   "Mijn collega zit vast aan een kapot verlengsnoer en kan niet loslaten, wat doe ik?"
+  ],
+  "answer": "Bel het alarmnummer. Blijf ver uit de buurt van een hoogspanningsleiding. Bij stopcontact of kabel: raak de persoon niet aan zolang er stroom op staat, zet eerst de stroom uit. Lukt dat niet, ga op iets droogs staan en duw de kabel weg met een droge houten bezem. Ademt de persoon niet, begin met borstcompressies. Ook als alles goed lijkt: naar de dokter."
+ },
+ "pto-entanglement": {
+  "ask": [
+   "Iemand zit vast in de aftakas",
+   "Kleding om de as gewikkeld",
+   "Arm in de cardanas",
+   "Mijn vader zit verstrikt in de aandrijving van de strooier en de trekker loopt nog"
+  ],
+  "answer": "Zet de motor uit, trek de sleutel eruit en bel het alarmnummer. Draai de as nooit terug met de motor en laat het bevrijden over aan de hulpverleners. Druk hard op een zware bloeding. Houd de persoon warm en stil. Ademt hij niet, begin met borstcompressies."
+ },
+ "pto-safety": {
+  "ask": [
+   "Hoe werk ik veilig met de aftakas?",
+   "De beschermkap van de as is kapot",
+   "Mag ik over een draaiende as stappen?",
+   "Ik hang vaak over de draaiende as om de machine te controleren, is dat echt gevaarlijk?"
+  ],
+  "answer": "De as windt kleding in minder dan een seconde om zich heen. Zet de aftakas uit en de motor af voor je erbij gaat, iets vrijmaakt of afstelt. Stap nooit over een draaiende as. Haal de beschermkappen er nooit af en vervang kapotte. Draag nauwsluitende kleding en bind lang haar vast."
+ },
+ "unblock-machine": {
+  "ask": [
+   "Pers of maaier verstopt, hoe los ik dat op?",
+   "Er zit iets klem in het voorzetstuk",
+   "Kan ik hem aan laten en eraan trekken?",
+   "Het gewas zit in de invoer en het kost maar een seconde om het eruit te rukken"
+  ],
+  "answer": "Trek er nooit aan zolang het kan bewegen. Schakel de aandrijving uit, zet de motor af, neem de sleutel mee en wacht tot alles stilstaat. Ondersteun opgeheven delen. Maak het dan vrij, liefst met gereedschap."
+ },
+ "under-raised-implement": {
+  "ask": [
+   "Mag ik onder een geheven werktuig werken?",
+   "Ploegpunten wisselen onder de ploeg",
+   "Houdt de hefinrichting dat wel?",
+   "Ik moet eronder iets smeren en het hangt alleen in de hef"
+  ],
+  "answer": "Niet als alleen de hydrauliek het houdt: het kan langzaam zakken of ineens vallen. Zet het op stevige steunen of blokken, zet dan de motor uit en neem de sleutel mee voor je eronder gaat."
+ },
+ "tractor-tipping": {
+  "ask": [
+   "Wat doe ik als de trekker gaat kantelen?",
+   "Hij gaat om",
+   "Moet ik eruit springen?",
+   "Ik sta op een talud en voel de bovenste wielen loskomen, wat moet ik dan?"
+  ],
+  "answer": "Blijf in de cabine, houd het stuur stevig vast en probeer niet te springen. De gordel houdt je binnen het frame dat je beschermt, dus draag hem voor er iets gebeurt. Zonder cabine of rolbeugel beschermt niets je: blijf van hellingen af. Neem nooit los gereedschap mee in de cabine: dat vliegt rond."
+ },
+ "overturn-casualty": {
+  "ask": [
+   "Er is een trekker op iemand gekanteld",
+   "Hij ligt klem onder de trekker",
+   "Trekker ondersteboven in de sloot",
+   "Mijn buurman ligt onder zijn omgeslagen trekker, de motor loopt nog, wat eerst?"
+  ],
+  "answer": "Bel het alarmnummer. Ga vanaf de hoge kant naar de trekker, nooit van de kant waarheen hij kan rollen, en let op brand door gemorste brandstof. Zet de motor uit als dat veilig kan, en zet de wielen vast zodat niets verder rolt. Til de trekker niet op, laat dat aan de hulpverleners. Druk op bloedingen en let op de ademhaling."
+ },
+ "machine-fire": {
+  "ask": [
+   "Mijn trekker of combine staat in brand",
+   "Rook en vlammen uit de motorruimte",
+   "Brandende pers",
+   "Ik ruik brand en zie vlammen bij de uitlaat van de hakselaar, wat nu?"
+  ],
+  "answer": "Stop, zet de motor uit, stap uit en bel het alarmnummer. Blus alleen een kleine brand, met de vluchtweg achter je. Blijf ruim op afstand, aan de kant waar de wind vandaan komt, zodat rook en vlammen van je weg gaan: banden en leidingen kunnen barsten."
+ },
+ "fire-prevention": {
+  "ask": [
+   "Hoe voorkom ik brand in mijn combine?",
+   "Stof en kaf op de motor",
+   "Welke blussers moet ik meenemen?",
+   "Het is deze week droog en winderig, wat kan ik doen om brandgevaar te verkleinen?"
+  ],
+  "answer": "Blaas dagelijks kaf en stof weg, vooral bij uitlaat en motor. Herstel lekken van brandstof en olie en controleer op warme lagers en beschadigde kabels. Neem op een combine twee blussers mee, en zorg dat er een trekker met schijveneg klaarstaat om een brandgang te trekken."
+ },
+ "oil-injection": {
+  "ask": [
+   "Hydrauliekolie in mijn huid gespoten",
+   "Een straaltje uit de slang sneed in mijn vinger",
+   "De vetspuit spoot vet in mijn hand",
+   "Het is maar een klein puntje van de slang en doet amper pijn, moet ik echt naar de dokter?"
+  ],
+  "answer": "Ga meteen naar het ziekenhuis, ook al lijkt het klein en doet het geen pijn: het moet geopereerd worden, en wachten kan je de hand kosten. Knijp er niet in, geen ijs, eet en drink niets. Zeg dat er olie onder hoge druk in is gespoten, en neem de naam van de olie mee."
+ },
+ "chemical-in-eye": {
+  "ask": [
+   "Chemisch middel in mijn oog gespat",
+   "Spuitconcentraat in mijn ogen",
+   "Mijn oog prikt vreselijk, help",
+   "Bij het vullen spatte er wat omhoog en nu brandt één oog, wat eerst?"
+  ],
+  "answer": "Houd het oog meteen onder zacht stromend water, minstens 20 minuten, met de oogleden open, zodat het van het andere oog wegloopt. Haal lenzen eruit als dat makkelijk gaat. Laat intussen iemand het alarmnummer bellen. Neem het etiket mee."
+ },
+ "chemical-on-skin": {
+  "ask": [
+   "Gewasbeschermingsmiddel of zuur op mijn huid",
+   "Mijn kleren zijn doorweekt met spuitmiddel",
+   "Chemische brandwond",
+   "De kan barstte bij het gieten en het liep in mijn laars, wat doe ik?"
+  ],
+  "answer": "Bel het alarmnummer. Trek besmette kleding uit, met handschoenen aan, en borstel droog poeder van de huid. Spoel daarna ongeveer een uur met veel stromend water. Doe er niets anders op. Bewaar het etiket voor de dokter."
+ },
+ "slurry-gas": {
+  "ask": [
+   "Iemand is in elkaar gezakt bij de mestput",
+   "Ik word duizelig bij het mixen van mest",
+   "Rotte eierenlucht",
+   "Mijn maat viel flauw naast de silo terwijl de mixer draaide, ga ik erin?"
+  ],
+  "answer": "Ga er niet in: wie erin gaat om te helpen, sterft ook. Blijf in de frisse lucht, bel het alarmnummer en zeg dat het om mestgas gaat. Kies voor het mixen een winderige dag, haal mensen en dieren weg, zet alles open en blijf de eerste 30 minuten weg. Op je neus kun je niet vertrouwen."
+ },
+ "silo-gas": {
+  "ask": [
+   "Is silogas gevaarlijk na het vullen?",
+   "Gele nevel of chloorlucht bij de silo",
+   "Wanneer mag ik de silo in?",
+   "We hebben een paar dagen geleden mais in de torensilo gedaan en iemand wil erin om het vlak te maken"
+  ],
+  "answer": "Ja, het kan dodelijk zijn, en de schade blijkt soms pas uren later. Het ontstaat in de eerste drie weken na het vullen: blijf eruit en lucht de silo voor iemand erin gaat. Heb je het ingeademd, ga meteen naar de dokter, ook als je je goed voelt. Ligt er iemand in, ga er niet in: bel het alarmnummer."
+ },
+ "grain-bin": {
+  "ask": [
+   "Mag ik in de graansilo?",
+   "Het graan zit vast en stroomt niet",
+   "Iemand zakt weg in het graan",
+   "De uitloop zit verstopt en ik wil van bovenaf porren, kan dat?"
+  ],
+  "answer": "Nee: stromend graan trekt je binnen seconden naar beneden, en een korst kan breken. Zet de vijzel uit, vergrendel hem en maak een verstopping van buitenaf los. Zit iemand vast in het graan: vijzel uit, klim er niet in, bel het alarmnummer en laat de beluchtingsventilator draaien zonder warmte."
+ },
+ "heatstroke": {
+  "ask": [
+   "Iemand heeft een hitteberoerte",
+   "Hij is verward en gloeiend heet",
+   "Ik voel me duizelig en misselijk van de hitte",
+   "Mijn helper zweet niet meer, praat wartaal en voelt kokend heet, wat doe ik?"
+  ],
+  "answer": "Verward, hete huid, stuipen of flauwgevallen: bel het alarmnummer, breng de persoon naar de schaduw, koel hem meteen met natte doeken en wapper hem lucht toe. Raakt hij bewusteloos maar ademt hij wel, leg hem op zijn zij. Alleen duizelig en zweten: schaduw, water drinken, huid koelen, en bel als het na 30 minuten niet beter is."
+ },
+ "sting-allergy": {
+  "ask": [
+   "Door een wesp gestoken en het zwelt op",
+   "Allergisch voor bijensteken",
+   "Zijn keel gaat dicht na een steek",
+   "Een paar minuten na de steek zwellen mijn lippen en krijg ik moeilijk lucht"
+  ],
+  "answer": "Moeilijk ademen, gezwollen keel of tong, of het gevoel flauw te vallen: gebruik meteen de adrenalinepen als die er is, en bel het alarmnummer. Ga liggen met de benen omhoog, of ga zitten als ademen moeilijk gaat, en sta niet op. Haal de angel van het insect uit de huid. Is het na 5 minuten niet beter, gebruik een tweede pen."
+ },
+ "severe-bleeding": {
+  "ask": [
+   "Zware bloeding, wat doe ik?",
+   "Een diepe snee die niet stopt",
+   "Bloed spuit eruit",
+   "Ik heb me gesneden aan het maaimes en het gutst eruit, ik ben alleen"
+  ],
+  "answer": "Druk hard op de wond met een schone doek en laat niet los. Bel het alarmnummer, telefoon op de luidspreker. Laat alles wat in de wond steekt zitten en druk ernaast. Is de doek doorweekt, pak een nieuwe en druk harder. Blijft een arm of been hevig bloeden, vraag aan de telefoon naar een tourniquet."
+ },
+ "burns": {
+  "ask": [
+   "Hoe behandel ik een brandwond?",
+   "Verbrand aan de hete uitlaat",
+   "Hete koelvloeistof over mijn arm",
+   "Ik raakte het spruitstuk aan en er komen blaren, moet ik er zalf op doen?"
+  ],
+  "answer": "Houd het 20 minuten onder koel stromend water. Haal ringen en kleding eromheen weg, maar niets dat vastzit. Leg er dan losjes huishoudfolie op. Geen zalf, geen boter, prik geen blaar door. Is het groot, diep, in het gezicht of door stroom of chemicaliën, bel het alarmnummer."
+ },
+ "working-alone": {
+  "ask": [
+   "Ik werk alleen, hoe blijf ik veilig?",
+   "Niemand weet waar ik ben",
+   "Geen bereik met de telefoon",
+   "Ik spuit laat op verre percelen in mijn eentje, wat spreek ik thuis af?"
+  ],
+  "answer": "Vertel iemand waar je heen gaat en wanneer je terug bent, spreek tijden af om je te melden en wat er gebeurt als je dat mist. Zorg dat je om hulp kunt bellen als je gewond bent. Doe gevaarlijke klussen zoals in tanks of bij mest alleen als er iemand bij is."
+ },
+ "children": {
+  "ask": [
+   "Mag mijn kind mee op de trekker?",
+   "De kinderen spelen op het erf",
+   "Meerijden in de cabine",
+   "Mijn zoontje wil naast me zitten als ik rij, kan dat?"
+  ],
+  "answer": "Kleine kinderen horen niet op een trekker: ze vallen eruit, leiden je af of raken een hendel. In veel landen is het verboden. Geef ze een afgezette plek om te spelen, weg van het werk. Verlaat je een machine, laat alles zakken, zet de handrem aan en neem de sleutel mee."
+ },
+ "thunderstorm": {
+  "ask": [
+   "Onweer terwijl ik op het land ben",
+   "Er komt een onweersbui aan",
+   "Is de cabine veilig bij bliksem?",
+   "Ik hoor donder en sta in het open veld met een oude trekker zonder cabine"
+  ],
+  "answer": "Stop en ga naar een gebouw of een gesloten metalen cabine, ramen dicht, en raak geen metaal aan. Een open trekker beschermt je niet: ga eraf. Blijf weg van bomen, palen en draadafrasteringen. Ga pas 30 minuten na de laatste donderslag weer aan het werk."
+ },
+ "road-wide-implement": {
+  "ask": [
+   "Wat controleer ik voor ik de weg op ga?",
+   "Breed werktuig op de openbare weg",
+   "Moet ik de rempedalen koppelen?",
+   "Ik moet in de schemering met de brede cultivator door het dorp, hoe doe ik dat veilig?"
+  ],
+  "answer": "Klap het werktuig in en vergrendel het, koppel de rempedalen, differentieelslot uit, borgpennen erin. Verlichting, zwaailamp en bord voor langzaam verkeer schoon en zichtbaar. Houd genoeg gewicht voorop om te sturen. Rem af voor bochten. Regels voor breedte, begeleiding en verlichting verschillen per land."
+ },
+ "tiredness": {
+  "ask": [
+   "Ik ben doodmoe maar het werk moet af",
+   "Ik val in slaap achter het stuur",
+   "Lange oogstdagen",
+   "Met de stuurautomaat word ik 's nachts slaperig, wat helpt?"
+  ],
+  "answer": "Stop als je aandacht wegzakt: moeheid vertraagt je reacties. Een dutje van ongeveer 20 minuten helpt, word daarna goed wakker voor gevaarlijk werk. Let extra op aan het eind van de dag en tussen 2 en 6 uur 's nachts, en verdeel het werk."
+ },
+ "cpr": {
+  "ask": [
+   "Iemand ademt niet",
+   "Hoe doe ik borstcompressies?",
+   "Reanimeren, snel",
+   "Mijn vader ligt daar, hij reageert niet en ik zie geen ademhaling"
+  ],
+  "answer": "Bel het alarmnummer, telefoon op de luidspreker. Leg de persoon op de rug, zet beide handen midden op de borst en druk 5 tot 6 centimeter diep, twee keer per seconde, zonder pauze. Stuur iemand om een AED: het apparaat zegt wat je moet doen. Ga door tot er hulp is."
+ },
+ "unconscious": {
+  "ask": [
+   "Iemand is bewusteloos maar ademt",
+   "Hoe leg ik iemand in de stabiele zijligging?",
+   "Ze is flauwgevallen en wordt niet wakker",
+   "Hij viel van de wagen en geeft geen antwoord, maar zijn borst gaat op en neer"
+  ],
+  "answer": "Bel het alarmnummer. Draai de persoon op de zij met het hoofd achterover, zodat de luchtweg open blijft; houd na een val hoofd en rug in één lijn. Let steeds op de ademhaling: stopt die, draai hem op de rug en begin met borstcompressies. Geef niets te drinken."
+ },
+ "heart-attack": {
+  "ask": [
+   "Is dit een hartaanval?",
+   "Ik heb pijn op de borst",
+   "Druk op de borst en mijn arm doet zeer",
+   "Mijn buurman grijpt naar zijn borst en is helemaal grauw"
+  ],
+  "answer": "Drukkende pijn op de borst, vaak uitstralend naar arm, nek of kaak, zweten, moeilijk ademen: bel nu het alarmnummer. Zet de trekker stil, ga zitten en leun achterover, en doe verder niets. Rij niet zelf. Raakt iemand bewusteloos en ademt niet, begin met borstcompressies."
+ },
+ "stroke": {
+  "ask": [
+   "Is dit een beroerte?",
+   "Zijn mond hangt aan één kant scheef",
+   "Ze praat ineens wartaal",
+   "Mijn vader kan zijn arm niet optillen en ik versta hem nauwelijks"
+  ],
+  "answer": "Laat de persoon lachen, beide armen optillen en een zin zeggen. Hangt de mond scheef, zakt een arm of zijn de woorden verward, bel meteen het alarmnummer, ook als het weer overgaat. Onthoud wanneer het begon. Geef niets te eten of drinken."
+ },
+ "choking": {
+  "ask": [
+   "Iemand verslikt zich en stikt",
+   "Er zit iets vast in zijn keel",
+   "Hij kan niet ademen, hij zat net te eten",
+   "Ze heeft zich verslikt en krijgt geen lucht"
+  ],
+  "answer": "Kan de persoon hoesten, laat hem hoesten. Zo niet, buig hem voorover en geef vijf harde klappen tussen de schouderbladen, daarna van achteren, armen om hem heen, vijf buikstoten: vuist boven de navel, hard naar binnen en omhoog trekken. Wissel klappen en buikstoten af en bel het alarmnummer. Geef een baby nooit buikstoten, maar druk vijf keer midden op de borst. Raakt iemand bewusteloos, begin met borstcompressies."
+ },
+ "choking-baby": {
+  "ask": [
+   "Mijn baby stikt",
+   "Baby verslikt zich",
+   "De baby heeft iets ingeslikt, loopt blauw aan en maakt geen geluid",
+   "Wat moet ik doen als een baby onder één jaar zich verslikt?"
+  ],
+  "answer": "Leg de baby met het gezicht omlaag in de lengte op je dijbeen, houd het hoofdje vast en laag, en geef met de hiel van je hand vijf stevige klappen tussen de schouderbladen. Draai de baby dan op de rug en druk met twee vingers vijf keer kort en krachtig midden op de borst. Ga om en om door en bel het alarmnummer. Druk nooit op de buik. Raakt de baby bewusteloos, zeg dat aan de telefoon: ze vertellen je wat je moet doen."
+ },
+ "broken-bone": {
+  "ask": [
+   "Ik denk dat het bot gebroken is",
+   "Hij heeft zijn been gebroken",
+   "Gebroken arm, wat doe ik?",
+   "De koe trapte me en mijn arm staat krom"
+  ],
+  "answer": "Houd het stil zoals het ligt, en steun het boven en onder de breuk met een jas of kussen. Zet het nooit recht. Druk een schone doek op een bloedende wond. Kan iemand niet bewegen, steekt er bot uit of is hand of voet gevoelloos, bel het alarmnummer. Anders naar het ziekenhuis, en niets eten of drinken."
+ },
+ "hypothermia": {
+  "ask": [
+   "Iemand is ijskoud",
+   "Hij is in ijskoud water gevallen",
+   "Hoe warm ik iemand op?",
+   "We vonden hem in de sneeuw, hij is heel suf"
+  ],
+  "answer": "Breng de persoon naar binnen of uit de wind, trek natte kleren uit en wikkel hem in, ook het hoofd. Is hij goed wakker, geef een warme drank zonder alcohol en iets zoets. Geen heet bad, niet wrijven. Is hij verward of suf, bel het alarmnummer."
+ },
+ "soil-dry-enough": {
+  "ask": [
+   "Is de grond droog genoeg om op te rijden?",
+   "Kan ik het land al op, het regende de hele week",
+   "Te nat om te werken?",
+   "Ik wil gaan ploegen maar de grond ziet nog vettig, hoe weet ik of het kan?"
+  ],
+  "answer": "Graaf tot werkdiepte en knijp een handvol samen. Kun je er een dun worstje van ongeveer 3 mm van rollen zonder dat het kruimelt, blijf eraf: je zou het versmeren en verdichten. Kruimelt het, dan is het goed. Kijk ook onder het oppervlak, een droge bovenlaag kan natte grond verbergen."
+ },
+ "compaction-signs": {
+  "ask": [
+   "Hoe zie ik bodemverdichting?",
+   "Water blijft in mijn wielsporen staan",
+   "Wortels groeien opzij, wat is er mis daaronder",
+   "Sommige stroken zijn elk jaar zwak en de grond voelt als een baksteen als ik graaf"
+  ],
+  "answer": "Let op water in sporen en op de kopakker, harde kluiten en zwakke of ongelijke planten. Graaf een kuil: een dichte laag en wortels die opzij buigen tonen het. Een prikstok in vochtige grond voelt de harde laag ook."
+ },
+ "compaction-prevent": {
+  "ask": [
+   "Hoe voorkom ik dat ik de grond verdicht?",
+   "Mijn machines maken mijn land kapot",
+   "Wat kan ik doen zodat de grond geen beton wordt",
+   "We rijden het hele seizoen met zwaar spul, hoe sparen we de structuur zo veel mogelijk?"
+  ],
+  "answer": "Blijf vooral van natte grond af. Rij steeds in dezelfde sporen, want de eerste keer doet de meeste schade. Rij met de laagste bandenspanning die de maker toelaat, en houd graankarren en vrachtwagens op de perceelsrand."
+ },
+ "axle-load": {
+  "ask": [
+   "Verdicht een zware as de ondergrond?",
+   "Is mijn geladen wagen te zwaar voor het land",
+   "Hoe zwaar mag één as zijn",
+   "Ik zet brede zachte banden op de tank, dan maakt het gewicht onderin niet meer uit, toch?"
+  ],
+  "answer": "Lage bandenspanning beschermt vooral de bovenlaag. Diep in de grond telt het gewicht op elke as. Probeer op vochtige grond onder ongeveer 6 ton per as te blijven; rond 10 ton verdicht bijna altijd de ondergrond, en die schade blijft jaren."
+ },
+ "plough-pan": {
+  "ask": [
+   "Hoe pak ik een ploegzool aan?",
+   "Harde laag net onder ploegdiepte",
+   "Woelen of niet",
+   "Door elk jaar op dezelfde diepte te ploegen zit er een korst als een vloer op dertig centimeter, wat nu?"
+  ],
+  "answer": "Graaf eerst en zoek hoe diep de harde laag zit. Maak alleen los als de grond droog is, en maar net onder de zool. Losse grond verdicht snel weer, dus verander de oorzaak: werken op natte grond, elk jaar dezelfde diepte, zwaar verkeer."
+ },
+ "spade-test": {
+  "ask": [
+   "Hoe doe ik een spadeproef?",
+   "Ik wil mijn bodemstructuur bekijken",
+   "Hoe zie ik zonder lab of mijn grond gezond is",
+   "Laat zien hoe je grond beoordeelt met alleen een schop, ik deed het nooit eerder"
+  ],
+  "answer": "Steek bij vochtige grond een spadediepe kluit uit en breek hem met de hand open. Kleine ronde kruimels, poriën en veel wortels zijn goed. Grote scherpe dichte brokken die hard breken zijn slecht. Vergelijk een goede plek, zoals een perceelsrand, met een slechte."
+ },
+ "soil-texture-feel": {
+  "ask": [
+   "Hoe bepaal ik met de hand mijn grondsoort?",
+   "Is dit klei of leem",
+   "Vingerproef voor de grond",
+   "Ik heb geen labuitslag en wil ruwweg weten hoe zwaar mijn grond is"
+  ],
+  "answer": "Maak wat grond nat, kneed het glad en druk een lintje uit tussen duim en vinger. Zand geeft niets, leem een kort van ongeveer 2,5 cm, klei een lang van 5 cm of meer. Een labtest geeft het exacte cijfer."
+ },
+ "sand-or-clay": {
+  "ask": [
+   "Wat betekent mijn grondsoort voor het werk?",
+   "Verschil tussen zand- en kleigrond",
+   "Waarom zaait mijn buurman eerder dan ik",
+   "Mijn perceel heeft een lichte zandkop en een zware laagte, hoe gedragen die zich anders?"
+  ],
+  "answer": "Zand draineert snel, warmt vroeg op en raakt droog en arm aan voedingsstoffen. Klei houdt water en voeding vast maar warmt traag, versmeert nat en is hard als het droog is. Silt is vruchtbaar maar verdicht en verslempt makkelijk. Leem is het makkelijkst."
+ },
+ "crust": {
+  "ask": [
+   "Na zware regen is er een korst gekomen",
+   "De kiemplantjes komen er niet door",
+   "De korst breken voor het gewas opkomt",
+   "Na het zaaien goot het en nu is de bovenkant dichtgeslagen, moet ik iets doen?"
+  ],
+  "answer": "Graaf een paar kiemen op om te zien of ze onder het harde vel vastzitten. Een lichte bewerking met een rotorschoffel of iets lichts kan de korst breken. Doe het vroeg en voorzichtig, en kijk achter je dat je geen planten trekt of snijdt."
+ },
+ "ph-target": {
+  "ask": [
+   "Welke pH moet ik nastreven?",
+   "Is mijn grond te zuur",
+   "pH voor tarwe en gras",
+   "Het lab zegt 5,4, is dat een probleem voor mijn gewassen?"
+  ],
+  "answer": "Voor de meeste akkerbouwgewassen op minerale grond mik je op ongeveer 6,5, voor gras ongeveer 6 tot 6,3. Suikerbieten, gerst en klaver houden van tot 7. Veengrond doet het lager goed, ongeveer 5,3 tot 6. Bekalk als een bodemonderzoek zegt dat je eronder zit."
+ },
+ "liming": {
+  "ask": [
+   "Hoe moet ik bekalken?",
+   "Hoeveel kalk in één keer",
+   "Kalk strooien op mijn zure perceel",
+   "Mijn bodemuitslag vraagt veel kalk, mag het allemaal in één keer?"
+  ],
+  "answer": "Ga uit van een recent bodemonderzoek. Werk de kalk in bewerkte grond in. Waar je niet bewerkt, zoals gras, niet meer dan ongeveer 7,5 ton per hectare tegelijk en de rest later. Houd ureum of drijfmest uit de buurt van verse kalk, anders verlies je stikstof."
+ },
+ "soil-sampling": {
+  "ask": [
+   "Hoe neem ik een grondmonster?",
+   "Mijn perceel bemonsteren voor het lab",
+   "Hoeveel prikken en hoe diep",
+   "Ik wil een goede analyse van het hele perceel, hoe verzamel ik dat juist?"
+  ],
+  "answer": "Loop zigzag en neem 15 tot 20 steken tot werkdiepte en meng ze tot één monster. Bemonster afwijkende delen apart en sla rare plekjes over. Bij niet-kerende grondbewerking of gras ook een ondiep monster voor de pH. Herhaal elke 2 tot 5 jaar, vaker op zand of intensieve teelt."
+ },
+ "humus": {
+  "ask": [
+   "Hoe bouw ik humus op?",
+   "Mijn grond wordt moe en bleek",
+   "Organische stof",
+   "De grond zakt in en droogt sneller uit dan vroeger, wat brengt er weer leven in?"
+  ],
+  "answer": "Geef meer terug dan je haalt: laat resten achter, rij mest uit, teel groenbemesters en neem gras of klaver op in de vruchtwisseling, en bewerk minder. Het houdt water vast en kruimels bij elkaar. Reken op jaren, niet één seizoen."
+ },
+ "lack-nitrogen": {
+  "ask": [
+   "Hoe ziet stikstofgebrek eruit?",
+   "Mijn gewas is bleek en geel van onderaf",
+   "Onderste bladeren worden geel",
+   "Het hele perceel ziet lichtgroen en de oude bladeren sterven af, wat kan dat zijn?"
+  ],
+  "answer": "De planten zijn bleek en klein, en de oudere, onderste bladeren worden het eerst geel. Natte, koude of verdichte grond kan er net zo uitzien, dus graaf en kijk naar de wortels, en bevestig met een blad- of grondonderzoek."
+ },
+ "lack-phosphorus": {
+  "ask": [
+   "Hoe ziet fosfaatgebrek eruit?",
+   "Paarse bladeren op mijn mais",
+   "Donkere roodachtige bladeren",
+   "Het jonge gewas blijft achter en de oude bladeren zijn donkergroen met een paarse gloed, enig idee?"
+  ],
+  "answer": "Planten blijven klein en de oudere bladeren worden donkergroen met rossige of paarse punten en randen, later sterven ze af. Bevestig met een grond- of bladonderzoek voor je geld uitgeeft, want ook andere stress kan bladeren kleuren."
+ },
+ "lack-potassium": {
+  "ask": [
+   "Hoe ziet kaliumgebrek eruit?",
+   "De bladranden zien verbrand",
+   "Bruine randen aan de oude bladeren",
+   "De onderste bladeren zijn rondom geel en drogen dan in, waar ontbreekt het aan?"
+  ],
+  "answer": "Meestal worden de randen van de oudere bladeren geel, dan bruin en droog, terwijl het midden groen blijft. Droogte, zout of spuitschade kan er net zo uitzien, dus bevestig met grond- of bladonderzoek."
+ },
+ "lack-sulphur": {
+  "ask": [
+   "Hoe ziet zwavelgebrek eruit?",
+   "Nieuwe bladeren zijn geel, oude groen",
+   "Is mijn koolzaad zwavel tekort",
+   "Het lijkt op stikstofgebrek maar het begint op de jongste bladeren, wat is dat?"
+  ],
+  "answer": "De jongste, bovenste bladeren worden bleek of geel, terwijl stikstofgebrek bij de oude onderaan begint. Een bladanalyse geeft zekerheid."
+ },
+ "lack-magnesium": {
+  "ask": [
+   "Hoe ziet magnesiumgebrek eruit?",
+   "Strepen tussen groene nerven op oude bladeren",
+   "Gemarmerde gele bladeren",
+   "De nerven blijven groen maar het blad ertussen wordt geel bij de onderste, waarom?"
+  ],
+  "answer": "Op de oudere bladeren wordt het weefsel tussen de nerven geel terwijl de nerven groen blijven. Het trekt omhoog als het erger wordt. Controleer met grond- of bladonderzoek."
+ },
+ "rotation-why": {
+  "ask": [
+   "Waarom zou ik gewassen afwisselen?",
+   "Mag ik tarwe na tarwe telen",
+   "Elk jaar hetzelfde gewas, is dat slecht",
+   "Ik verdien het meest aan één gewas, waarom zou ik er volgend jaar iets anders zetten?"
+  ],
+  "answer": "Een ander gewas haalt de waardplant van veel ziekten, plagen en onkruiden weg, dus die sterven af. Vlinderbloemigen laten stikstof achter, andere wortels openen de grond, en de opbrengst blijft beter. Kies gewassen die niet dezelfde kwalen delen."
+ },
+ "cover-crop-end": {
+  "ask": [
+   "Wanneer moet ik de groenbemester doodmaken?",
+   "De groenbemester wordt hoog voor de mais",
+   "Hoe lang voor het zaaien moet hij dood zijn",
+   "Ik liet de rogge groeien tegen onkruid, schaadt het de volgende teelt als ik langer wacht?"
+  ],
+  "answer": "Ongeveer twee weken voor de mais waar het voorjaar warm is, 6 tot 8 weken voor het voorjaarszaaien waar het koel en vochtig is: kijk wat gewoon is bij jou. Later geeft meer bedekking, maar verbruikt water en stikstof en kan plagen overdragen. In een droog voorjaar eerder stoppen."
+ },
+ "erosion": {
+  "ask": [
+   "Hoe stop ik erosie?",
+   "De regen spoelt mijn grond de helling af",
+   "Verstuivende grond",
+   "Na elke plensbui ligt er modder op de weg en zijn er geultjes in het veld, wat kan ik veranderen?"
+  ],
+  "answer": "Houd de grond bedekt met gewas of resten, liefst grotendeels. Bewerk minder en werk dwars op de helling, niet op en neer. Laat grasstroken waar water loopt, en zet windsingels tegen verstuiving."
+ },
+ "wet-spot": {
+  "ask": [
+   "Waarom is er een natte plek in mijn veld?",
+   "In een hoek blijft water staan",
+   "Zijn mijn drains verstopt",
+   "Een deel van het perceel blijft veel langer nat dan de rest, hoe vind ik de oorzaak?"
+  ],
+  "answer": "Controleer eerst de drainuitloop en de sloot: een verstopte is vaak de oorzaak. Graaf dan op de plek: natte grond boven droge betekent een verdichte laag, grijze of roestige vlekken betekenen lang wateroverlast. Los verdichting op voor je drains bijlegt."
+ },
+ "no-till-strip-till": {
+  "ask": [
+   "Niet-ploegen of strokenteelt, wat is het verschil?",
+   "Moet ik stoppen met ploegen",
+   "Direct zaaien",
+   "Ik wil grond en diesel sparen maar mijn niet-geploegde perceel warmt zo traag op, is er een tussenweg?"
+  ],
+  "answer": "Niet-kerend zonder bewerken houdt de meeste resten en beschermt grond en water het best, maar warmt in het voorjaar traag op. Strokenteelt maakt alleen de rij schoon en los, dus die warmt eerder op, al droogt die strook meer uit."
+ },
+ "bbch": {
+  "ask": [
+   "Wat betekenen de BBCH-groeistadia?",
+   "Wat is stadium 31",
+   "De BBCH-code op het etiket uitleggen",
+   "Het etiket zegt spuiten tussen stadium 30 en 39, hoe moet mijn gewas er dan uitzien?"
+  ],
+  "answer": "Het is een getal voor hoe ver een gewas is. Eerste cijfer: 0 kieming, 1 bladeren, 2 uitstoelen, 3 strekking, 5 aar verschijnen, 6 bloei, 7 en 8 korrelvulling en rijping, 9 afsterven. Dus 31 is de eerste knoop op de stengel."
+ },
+ "soil-temp-cereals": {
+  "ask": [
+   "Hoe warm moet de grond zijn voor tarwe of gerst?",
+   "Kan ik zomergerst in koude grond zaaien",
+   "Is het te koud om te zaaien",
+   "Ik wil het zomergraan zo vroeg mogelijk zaaien, welke bodemtemperatuur heeft het nodig?"
+  ],
+  "answer": "Tarwe, gerst en erwten beginnen bij ongeveer 3 tot 5 °C op zaaidiepte, haver bij ongeveer 4 tot 7 °C, maar traag. Meet op die diepte een paar dagen en kijk naar de weersverwachting. Een goed zaaibed telt evenveel als warmte."
+ },
+ "soil-temp-maize-soy": {
+  "ask": [
+   "Welke bodemtemperatuur voor mais en soja?",
+   "Te vroeg om mais te zaaien?",
+   "Mais in koude grond",
+   "De kalender zegt zaaitijd maar de nachten zijn koud, hoe warm moet de grond zijn voor mais?"
+  ],
+  "answer": "Wacht tot de grond op zaaidiepte minstens ongeveer 10 °C blijft voor mais, en 10 tot 15 °C voor soja, zonder koude regen op komst. In koudere grond blijft het zaad liggen, rot en komt ongelijk op."
+ },
+ "soil-temp-root-sunflower": {
+  "ask": [
+   "Bodemtemperatuur voor bieten, zonnebloem, aardappel?",
+   "Wanneer aardappels poten",
+   "Is het warm genoeg voor zonnebloemen",
+   "Ik teel bieten, zonnebloem en aardappelen, hoe warm moet de grond zijn voor elk?"
+  ],
+  "answer": "Suikerbiet begint vanaf ongeveer 3 °C maar is traag onder 5 en veel sneller rond 10. Aardappelen willen minstens 7 tot 8 °C, beter 10. Zonnebloem kan starten bij 6 tot 7 °C, maar komt gelijk op bij 10 °C of warmer."
+ },
+ "depth-cereals": {
+  "ask": [
+   "Hoe diep zaai ik granen?",
+   "Zaaidiepte voor tarwe",
+   "Te diep of te ondiep met tarwe",
+   "Ik stel de kouters af voor wintertarwe, op welke diepte moet het zaad komen?"
+  ],
+  "answer": "Meestal ongeveer 2,5 tot 5 cm in vochtige grond, ondieper bij kortstro rassen en sterk verslempende grond. Graaf achter de zaaimachine op meerdere plekken en meet, want instelling en werkelijke diepte verschillen vaak."
+ },
+ "depth-maize-soy": {
+  "ask": [
+   "Hoe diep voor mais, soja, zonnebloem?",
+   "Plantdiepte mais",
+   "Sojabonen zaaidiepte",
+   "Ik moet de precisiezaaimachine van mais naar soja en zonnebloem zetten, hoe diep elk?"
+  ],
+  "answer": "Mais ongeveer 4 tot 6 cm, dieper op lichte droge grond. Soja ongeveer 3 tot 5 cm. Zonnebloem ongeveer 3 tot 5 cm. Zet het zaad in vocht, maar niet diep in koude grond, en graaf om te controleren."
+ },
+ "depth-small-seed": {
+  "ask": [
+   "Hoe diep voor koolzaad en suikerbiet?",
+   "Zaaidiepte bieten",
+   "Fijn zaad, hoe ondiep",
+   "Mijn koolzaad kwam vorig jaar pleksgewijs op, lag het te diep en wat moet de diepte zijn?"
+  ],
+  "answer": "Houd fijn zaad ondiep en gelijk: koolzaad ongeveer 1,5 tot 2,5 cm, suikerbiet ongeveer 2 tot 3 cm, in vochtige grond. Een vast fijn zaaibed telt. In droog bed misschien iets dieper."
+ },
+ "rice-direct": {
+  "ask": [
+   "Hoe diep zaai ik rijst direct?",
+   "Zaaidiepte droog gezaaide rijst",
+   "Rijst zaaien zonder overplanten",
+   "Ik wil rijst droog in het veld zaaien en later onder water zetten, hoe ondiep moet het zaad?"
+  ],
+  "answer": "Heel ondiep: bovenop of ongeveer 1 tot 2 cm gezaaid. Dieper zaad komt slecht op, zeker onder water. Sommige rassen kunnen dieper zaaien aan, vraag dat van jouw ras."
+ },
+ "tgw-measure": {
+  "ask": [
+   "Hoe bepaal ik het duizendkorrelgewicht?",
+   "Mijn zaad wegen",
+   "Het gewicht van het zaad staat niet op de zak",
+   "Ik heb eigen zaad bewaard en moet het duizendkorrelgewicht weten om de zaaimachine in te stellen, hoe kom ik eraan?"
+  ],
+  "answer": "Tel 1000 zaden en weeg ze in gram, of weeg er 200 en doe maal 5, op een fijne weegschaal. Gebruik het gewicht van jouw partij, het verschilt per ras en jaar, en daarmee de kilo's per hectare die je nodig hebt."
+ },
+ "field-emergence": {
+  "ask": [
+   "Hoeveel zaden komen er echt op?",
+   "Veldopkomst in procenten",
+   "Dunne stand na het zaaien",
+   "Als ik de zaaihoeveelheid bereken, welk deel mag ik verwachten dat plant wordt?"
+  ],
+  "answer": "Nooit alle. In een goed zaaibed kan het boven 90 procent zijn, op leem of klei vaak maar ongeveer 65, en laat herfstzaaien verlaagt het nog. Tel planten langs een paar meter rij en gebruik de volgende keer je eigen cijfer."
+ },
+ "frost-check": {
+  "ask": [
+   "Heeft de vorst mijn gewas gedood?",
+   "Bevroren maiskiemen",
+   "Bladeren zwart na een koude nacht",
+   "Vannacht heeft het gevroren en het jonge gewas hangt slap en bruin, moet ik opnieuw zaaien?"
+  ],
+  "answer": "Wacht 3 tot 5 dagen voor je beslist. Splijt dan een paar planten: een stevig, wit tot geelachtig groeipunt groeit weer, een bruin waterig is dood. Jong graan en mais overleven vaak omdat dat punt nog onder de grond zit."
+ },
+ "water-critical": {
+  "ask": [
+   "Wanneer heeft mijn gewas het meeste water nodig?",
+   "Als ik maar één keer kan beregenen",
+   "Gevoeligste periode voor droogte",
+   "Water is schaars dit jaar, in welk stadium moeten mais en tarwe het zeker krijgen?"
+  ],
+  "answer": "Rond de bloei. Voor mais is dat pluimvorming, zijdeverschijning en vroege korrelvulling; voor tarwe de bloei. Opbrengst die dan door droogte verloren gaat, komt later met water niet terug."
+ },
+ "drought-signs": {
+  "ask": [
+   "Heeft mijn mais last van droogte?",
+   "De maisbladeren rollen op",
+   "Tekenen van watertekort",
+   "De mais rolt overdag zijn bladeren, hoe beoordeel ik of dat ernstig is?"
+  ],
+  "answer": "Let op wanneer de bladeren rollen. Alleen rond de middag rollen en 's avonds weer open is mild. Al vroeg in de ochtend gerold en tot de avond is ernstig, vooral rond de bloei."
+ },
+ "lodging": {
+  "ask": [
+   "Hoe voorkom ik legering van graan?",
+   "Mijn tarwe is platgegaan",
+   "De gerst rechtop houden",
+   "Elk jaar gaan de dikke stukken van het veld om, wat moet ik volgend seizoen anders doen?"
+  ],
+  "answer": "Kies een stevig ras, zaai niet te dik of te vroeg, en geef niet vroeg of veel stikstof, vooral niet op rijke grond. Ook halm- en wortelziekten verzwakken de planten. Eenmaal plat is het te laat."
+ },
+ "ripe-cereal": {
+  "ask": [
+   "Is mijn tarwe rijp om te dorsen?",
+   "De duimnagelproef",
+   "Kan ik de gerst al oogsten",
+   "De aren zijn goudgeel, maar hoe weet ik voor ik de combine bel dat de korrel hard genoeg is?"
+  ],
+  "answer": "Wrijf wat korrels uit: rijpe zijn hard en nemen amper een nagelafdruk aan. Controleer dan monsters van meerdere plekken met een vochtmeter. Dorsen gebeurt vaak bij 13 tot 20 procent; graan boven ongeveer 14 moet gauw gedroogd."
+ },
+ "ripe-maize-grain": {
+  "ask": [
+   "Wanneer is korrelmais rijp?",
+   "De zwarte laag bij mais",
+   "Is mijn korrelmais klaar met vullen",
+   "Ik wil weten of de korrels niet meer vullen, waar kijk ik op de kolf naar?"
+  ],
+  "answer": "Breek een kolf en krab de punt van een korrel: een zwarte laag betekent dat het vullen klaar is. De korrel is dan nog nat, vaak ongeveer 30 tot 35 procent, en droogt alleen met het weer. Stress kan de laag vroeg brengen."
+ },
+ "ripe-sunflower": {
+  "ask": [
+   "Wanneer zijn zonnebloemen rijp?",
+   "Oogsttijd van zonnebloemen",
+   "De koppen draaien, kan ik dorsen",
+   "De koppen hangen en zijn achter geel, is dat rijp genoeg om te dorsen?"
+  ],
+  "answer": "Ze zijn rijp als de achterkant van de kop geel is en de schutbladen bruin worden, maar het zaad is nog nat. Laat drogen en dors bij ongeveer 10 tot 15 procent. Droog tot onder 10, of 8 voor lange opslag."
+ },
+ "harvest-soybean": {
+  "ask": [
+   "Bij welk vochtgehalte oogst ik soja?",
+   "Soja klaar om te dorsen",
+   "Bonen te droog en splijten",
+   "De bladeren zijn gevallen en de peulen bruin, welk vocht moet ik in de tank nastreven?"
+  ],
+  "answer": "Mik op ongeveer 13 procent; je kunt rond 14 beginnen. Veel drogere bonen splijten en springen bij het maaibord, en je verliest gewicht dat je had kunnen verkopen."
+ },
+ "store-cereal-moisture": {
+  "ask": [
+   "Hoe droog moet graan zijn om te bewaren?",
+   "Veilig vochtgehalte voor tarwe",
+   "Mijn graan is 16 procent, kan het blijven liggen",
+   "Ik wil tarwe tot volgende zomer in eigen opslag houden, hoe droog moet het zijn?"
+  ],
+  "answer": "Voor tarwe, gerst en mais ongeveer 14 procent of minder voor de winter, en ongeveer 12 tot 13 voor bewaren tot in de zomer, een jaar of meer, of in warme klimaten. Natter graan moet gedroogd of snel gebruikt. Koel het ook."
+ },
+ "store-oilseed-moisture": {
+  "ask": [
+   "Hoe droog moet koolzaad zijn om te bewaren?",
+   "Bewaarvocht zonnebloemzaad",
+   "Oliezaad dat warm wordt in de silo",
+   "Ik heb koolzaad, zonnebloem en soja voor de winter, welk vocht is nodig?"
+  ],
+  "answer": "Oliezaad moet droger zijn dan graan. Voor lange opslag: koolzaad en zonnebloem ongeveer 8 procent, soja ongeveer 11 tot 12. Koel ze snel, want olierijk zaad kan opwarmen en bederven."
+ },
+ "grain-cool-check": {
+  "ask": [
+   "Hoe houd ik opgeslagen graan goed?",
+   "Het graan warmt op in de silo",
+   "Warme plek in mijn silo",
+   "Het graan ging warm in bij de oogst en nu ruik ik iets muf, hoe moet ik ervoor zorgen?"
+  ],
+  "answer": "Koel het zo gauw mogelijk door te beluchten met koele lucht: onder 15 °C is het doel. Waar de zomers heet zijn, breng het in elk geval omlaag naar 18 tot 23 °C. Controleer vaak temperatuur en geur, eerst wekelijks. Een stijgende temperatuur is een waarschuwing: verplaats, droog of koel dat graan meteen."
+ },
+ "grain-insects": {
+  "ask": [
+   "Hoe houd ik insecten uit mijn graan?",
+   "Kalander in de opslag",
+   "De silo schoonmaken voor de oogst",
+   "Ik vond bruine kevertjes in het graan van vorig jaar, wat doe ik voor de nieuwe oogst erin gaat?"
+  ],
+  "answer": "Maak voor de oogst silo's, vijzels, wagens en combine schoon en haal gemorst graan en oud voer weg. Bewaar droog en onder 15 °C, waar insecten niet meer voortplanten. Controleer met vallen elke 10 tot 14 dagen zolang het warm is."
+ },
+ "silage-maize": {
+  "ask": [
+   "Wanneer hakselen we snijmais?",
+   "Droge stof van snijmais",
+   "Is de mais klaar voor de hakselaar",
+   "Ik bestel de loonwerker voor de mais, welke droge stof moeten de planten die dag hebben?"
+  ],
+  "answer": "Mik op ongeveer 30 tot 35 procent droge stof in de hele plant. Een melklijn halverwege de korrel zegt dat je moet kijken, maar droog een gehakseld monster voor zekerheid. Natter kuilt slecht; droger verdicht slecht en kan schimmelen."
+ },
+ "hay-bale-moisture": {
+  "ask": [
+   "Hoe droog moet hooi zijn om te persen?",
+   "Kan ik het nu persen",
+   "Vochtgrens voor hooi",
+   "Morgen komt er regen en het hooi is niet helemaal droog, bij hoeveel vocht kan ik maximaal persen?"
+  ],
+  "answer": "Zonder conserveermiddel: ongeveer 18 tot 20 procent voor kleine pakjes, 15 tot 18 voor ronde, 12 tot 17 voor grote vierkante, hoe groter en vaster hoe droger. Vochtiger hooi schimmelt en kan vlam vatten. Kijk in de dikste, meest beschaduwde delen van het zwad."
+ },
+ "hay-heating": {
+  "ask": [
+   "Kan mijn hooistapel vlam vatten?",
+   "De balen worden warm",
+   "Rooklucht in de hooischuur",
+   "Ik stapelde balen een beetje vochtig en nu voelen ze warm, bij welke temperatuur heb ik hulp nodig?"
+  ],
+  "answer": "Als het rookt of 80 °C aangeeft, bel nu de brandweer en trek de stapel niet uit elkaar. Vanaf 65 °C twee keer per dag meten, bij 70 om de paar uur. Boven 50 °C blijf opletten; brand kan weken na het stapelen beginnen."
+ },
+ "hay-raking": {
+  "ask": [
+   "Wanneer moet ik het hooi schudden of wiersen?",
+   "De blaadjes vallen van mijn luzerne",
+   "Hooi sneller laten drogen",
+   "Mijn luzernehooi verliest al zijn blad als ik hark, wanneer en hoe pak ik het aan?"
+  ],
+  "answer": "Spreid het breed uit na het maaien zodat het snel droogt. Hark vlinderbloemigen voor ze droger zijn dan ongeveer 35 tot 40 procent, anders brokkelt het blad af. Schud vooral gras, vroeg; keer vlinderbloemigen zo min mogelijk."
+ },
+ "potato-skin-set": {
+  "ask": [
+   "Wanneer rooi ik aardappelen voor de opslag?",
+   "De schil wrijft eraf",
+   "Zijn de piepers klaar",
+   "Het loof is dood, hoe weet ik dat de aardappels houdbaar zijn en niet kneuzen en rotten?"
+  ],
+  "answer": "Wrijf hard met je duim over een knol: de schil mag niet schuiven. Na het doodmaken van het loof duurt dat vaak 2 tot 3 weken, soms minder, langer bij een gewas dat groen gedood werd. Rooi droog, behandel zachtjes en droog ze snel voor opslag."
+ },
+ "diagnose-problem": {
+  "ask": [
+   "Wat beschadigt mijn gewas?",
+   "Rare plekken in het veld",
+   "Mijn planten zien er ziek uit",
+   "Er is iets mis in een deel van het veld en ik weet niet of het insect, schimmel of mijn eigen spuiten is, waar begin ik?"
+  ],
+  "answer": "Kijk naar het patroon. Rechte strepen of spuitbreedtes wijzen op machines of middelen. Uitbreidende plekken wijzen op ziekte of plaag; kijk naar blad, stengel en wortels, zoek insecten en uitwerpselen. Twijfel je, stuur een monster naar een lab."
+ },
+ "threshold": {
+  "ask": [
+   "Loont het om tegen deze plaag te spuiten?",
+   "Een paar bladluizen, moet ik wat doen",
+   "Schadedrempel",
+   "Ik zie insecten op mijn gewas, hoe beslis ik of ze meer kosten dan de behandeling?"
+  ],
+  "answer": "Eén plaagdier is geen reden om te spuiten. Tel op meerdere plekken en vergelijk met de drempel van je adviesdienst voor dat gewas en stadium: behandel alleen als het verwachte verlies groter is dan de kosten. Let ook op nuttige insecten."
+ },
+ "bees": {
+  "ask": [
+   "Wanneer kan ik spuiten zonder bijen te schaden?",
+   "Bijen in mijn bloeiend koolzaad",
+   "Bestuivers beschermen",
+   "Ik moet het koolzaad behandelen maar het bloeit vol en de buurman heeft kasten, wat doe ik?"
+  ],
+  "answer": "Spuit niet op wat bijen bezoeken, niet het gewas en niet bloeiend onkruid. Moet het toch, volg de bijenwaarschuwing op het etiket, spuit laat in de avond als ze thuis zijn, voorkom drift en zeg het tegen de imker."
+ },
+ "resistance": {
+  "ask": [
+   "Waarom overleefde het onkruid mijn bespuiting?",
+   "Herbicideresistentie",
+   "Het middel werkt niet meer",
+   "De duist staat jaar na jaar groen tussen dode planten, is hij resistent en wat nu?"
+  ],
+  "answer": "Groene planten vlak naast dode van dezelfde soort zijn een waarschuwing. Laat ze niet in zaad komen en laat ze testen. Wissel van werkingsmechanisme, niet alleen van merk, en voeg vruchtwisseling en mechanische bestrijding toe."
+ },
+ "spray-wind": {
+  "ask": [
+   "Hoeveel wind mag er bij het spuiten?",
+   "Te winderig om te spuiten?",
+   "Windstil, mag ik spuiten",
+   "Er staat vanmorgen een briesje, is dat goed of slecht om met de spuit op pad te gaan?"
+  ],
+  "answer": "Een licht, gelijkmatig briesje van ongeveer 3 tot 15 km/u, dat van gevoelige dingen af waait. Niet spuiten bij windstilte, vlagen of draaiende wind. Etiket en lokale regels kunnen strenger zijn."
+ },
+ "inversion": {
+  "ask": [
+   "Wat is een temperatuurinversie?",
+   "Stille avond, mist in de laagte",
+   "Rook blijft vlak hangen, mag ik spuiten",
+   "Het is een heldere windstille avond en het stof blijft in de lucht hangen, is spuiten veilig?"
+  ],
+  "answer": "Spuit dan niet. Koele lucht zit vast bij de grond, dus fijne druppels blijven hangen en drijven ver weg. Signalen: heldere rustige avonden of vroege ochtenden, rook of stof dat plat blijft hangen, mist in lage plekken. Wacht tot zon en wind de lucht mengen."
+ },
+ "delta-t": {
+  "ask": [
+   "Wat is Delta T bij het spuiten?",
+   "Te heet en droog om te spuiten?",
+   "Druppels die opdrogen voor ze landen",
+   "Mijn weerstation toont een Delta T, in welk bereik moet ik spuiten?"
+  ],
+  "answer": "Delta T is de droge min de natte boltemperatuur. Ongeveer 2 tot 8 is goed. Boven 10 drogen druppels snel op, dus pas op of stop. Onder 2 blijven ze nat en kunnen wegdrijven, vooral bij inversie."
+ },
+ "rain-after-spray": {
+  "ask": [
+   "Hoe lang voor regen kan ik spuiten?",
+   "Er komt regen, is het de moeite",
+   "Vlak na het spuiten regende het",
+   "Ik spoot een uur geleden en nu giet het, was het voor niks en moet ik opnieuw?"
+  ],
+  "answer": "Dat hangt van het middel af: van minder dan een uur tot vele uren, dus lees de regenvastheid op het etiket. Regen vlak na het spuiten spoelt veel eraf. Spuit niet opnieuw zonder de grenzen op het etiket te controleren."
+ },
+ "radiation-frost": {
+  "ask": [
+   "Komt er vannacht vorst?",
+   "Heldere hemel en geen wind, komt er vorst",
+   "Waarom vroor alleen de laagte",
+   "De avond is helder en stil na een koele dag, moet ik schade verwachten in de ochtend?"
+  ],
+  "answer": "Een heldere, stille nacht met droge lucht kan vorst brengen, ook na een zachte dag, eerst in laagtes. Bewolking of wind houdt het tegen. Een laag dauwpunt in de avond is een waarschuwing. Aanwaaiende koude wind geeft de andere soort, moeilijker te bestrijden."
+ },
+ "storm-clouds": {
+  "ask": [
+   "Betekenen deze wolken hagel?",
+   "Er bouwt zich een hoge wolk op",
+   "De lucht lezen voor een bui",
+   "Boven de heuvels groeit een enorme bloemkoolwolk met een platte top, wat moet ik verwachten?"
+  ],
+  "answer": "Een snel groeiende hoge wolk, dan een platte aambeeldtop, betekent onweer; kolkende toppen boven het aambeeld wijzen op hagel. Zoek dekking voor hij er is en volg de buienradar en waarschuwingen."
+ },
+ "rain-clouds": {
+  "ask": [
+   "Kan ik aan de wolken zien of er regen komt?",
+   "Een kring om de zon",
+   "Een dunne sluier over de lucht",
+   "De lucht werd melkwit en er staat een ring om de zon, hoeveel tijd heb ik voor mijn hooi?"
+  ],
+  "answer": "Hoge dunne wolken die verdikken tot een melkachtige sluier, vaak met een kring, kunnen betekenen dat regen onderweg is, daarna lagere grijze lagen die hem brengen. Het is maar een aanwijzing, kijk naar verwachting en radar."
+ },
+ "wind-chill": {
+  "ask": [
+   "Hoe gevaarlijk is de koude wind?",
+   "Buiten werken in vorst en wind",
+   "Kans op bevriezing",
+   "Het is min vijftien met harde wind en ik moet buiten de voerinstallatie repareren, hoe lang kan ik buiten blijven?"
+  ],
+  "answer": "Bedek alle huid. Door wind verliest het lichaam veel sneller warmte: vanaf een gevoelstemperatuur van ongeveer -28 kan blote huid in 10 tot 30 minuten bevriezen, nog lager in minuten. Controleer gezicht en handen: gevoelloze of witte huid betekent naar binnen."
+ },
+ "dew": {
+  "ask": [
+   "Waarom is er sommige ochtenden veel dauw?",
+   "Nat gewas in de ochtend",
+   "Graan te vochtig om vroeg te beginnen",
+   "Ik wil vroeg gaan dorsen maar alles is doorweekt, wanneer ontstaat dauw en wanneer kan ik die verwachten?"
+  ],
+  "answer": "Dauw ontstaat in heldere, stille nachten, als de grond snel afkoelt, en meer na een flinke regen. Hij trekt weg als zon en wat wind alles drogen. Test een monster op vocht voor je begint, niet de klok."
+ },
+ "plough-front-furrow": {
+  "ask": [
+   "De eerste voor is te smal of te breed",
+   "Mijn voorvoor past niet bij de andere",
+   "Waarom is de openingsvoor na het keren breder?",
+   "Hoe krijg ik de eerste voor even breed als de rest?"
+  ],
+  "answer": "Meet de eerste voor en vergelijk met de andere. Zorg eerst dat de ploeg recht achter de trekker loopt. Pas dan de breedte aan met de voorvoorverstelling. Komt die niet ver genoeg, controleer de spoorbreedte van de trekker."
+ },
+ "plough-pulls-side": {
+  "ask": [
+   "De ploeg trekt naar één kant",
+   "De trekker drijft opzij met de ploeg",
+   "Hij zwalkt in de voor, wat kijk ik na?",
+   "De slijtage aan de landzijde is aan één kant erg, de ploeg loopt scheef"
+  ],
+  "answer": "Bij een wentelploeg eerst: beide achterbanden even hard, beide hefarmen even lang, voorspoor ongeveer 5 tot 10 cm breder dan achter. Kijk dan of de ploegbenen op 90° met de grond staan."
+ },
+ "plough-depth-level": {
+  "ask": [
+   "Hoe stel ik de ploegdiepte in?",
+   "De ploeg gaat achter dieper dan voor",
+   "Hoe zet ik de ploegboom waterpas?",
+   "De ploeg loopt niet vlak, waar draai ik aan?"
+  ],
+  "answer": "Stel eerst de werkdiepte in met het steunwiel van de ploeg. Zet dan de hefinrichting zo dat de ploegboom evenwijdig aan de grond hangt, zodat alle scharen even diep werken. Controleer de achtervoor in beide rijrichtingen."
+ },
+ "plough-two-ways-differ": {
+  "ask": [
+   "Mijn wentelploeg werkt heen anders dan terug",
+   "Links en rechts zien de voren anders uit",
+   "De ene kant goed en de andere slecht",
+   "Waarom is het werk niet hetzelfde bij beide standen van de ploeg?"
+  ],
+  "answer": "Controleer of beide achterbanden even hard zijn en beide hefarmen even lang: een klein verschil zie je al. Stel dan elke kant zo dat de ploegbenen op 90° met de grond staan, bijstellen met de aanslagen van het draaiwerk."
+ },
+ "plough-trash-burial": {
+  "ask": [
+   "Stro en stoppel worden niet ondergeploegd",
+   "De ploeg laat rommel bovenop liggen",
+   "Hoe stel ik voorschaar en schijfkouter in?",
+   "Hoe hard mag ik ploegen om resten onder te werken?"
+  ],
+  "answer": "Rij langzamer: te hard werkt de resten niet onder en slijt het ijzer. Zet het schijfkouter recht, 1 tot 2 cm breder dan de voor, en de voorschaar vlak achter de schijf en ondiep, ongeveer 2 tot 5 cm."
+ },
+ "disc-ridge-middle": {
+  "ask": [
+   "De schijveneg laat een rug in het midden",
+   "De schijven laten een geul achter",
+   "Hoe stel ik de schijfhoek in bij een schijveneg?",
+   "De tandemschijveneg werkt ongelijk, wat verander ik?"
+  ],
+  "answer": "Meestal gooien de achterste rijen te veel grond naar binnen. Zet de eg waterpas, geef dan achter minder hoek of voor meer. Laat achter niet dieper snijden dan voor. Achterste rijen te dicht bij elkaar geven ook een rug."
+ },
+ "seedbed-smear": {
+  "ask": [
+   "Het zaaibed smeert en krijgt een korst",
+   "Kan ik rotoreggen als het vochtig is?",
+   "Hoe ziet een goed zaaibed eruit?",
+   "Zaaibed vol kluiten of versmeerd, wat ging er mis?"
+  ],
+  "answer": "Bewerk de grond niet zolang hij nat is: hij smeert en verdicht. Niet dieper werken dan zaaidiepte en zo weinig mogelijk overgangen. Mik op vaste grond onder kleine kruimels, maar geen stof, dat slempt dicht na regen."
+ },
+ "drill-calibrate": {
+  "ask": [
+   "Hoe draai ik de zaaimachine af?",
+   "Controleren of de zaaimachine de juiste hoeveelheid geeft",
+   "Het zaad onder de machine opvangen en wegen",
+   "De zaaimachine zaait te veel of te weinig"
+  ],
+  "answer": "Tel de omwentelingen van het aandrijfwiel over een gemeten afstand. Krik het wiel op, draai het zo vaak en vang het zaad op. Weeg het en reken de kg per hectare uit. Stel bij en herhaal tot het dichtbij is: binnen ongeveer 5 procent is goed, boven 10 niet."
+ },
+ "drill-one-row-off": {
+  "ask": [
+   "Eén rij van de zaaimachine zaait meer dan de rest",
+   "Ongelijk zaad tussen de zaairijen",
+   "Sommige rijen staan dun in het gewas",
+   "Hoeveel mogen de zaairijen van elkaar verschillen?"
+  ],
+  "answer": "Vang het zaad van elke kouter apart op en weeg ze. Wijkt er een duidelijk af van het gemiddelde, ongeveer 10% of meer, kijk dan of zijn doseerunit versleten of kapot is. Zoek ook een geknikte of verstopte zaadslang."
+ },
+ "drill-speed": {
+  "ask": [
+   "Hoe hard mag ik zaaien?",
+   "Gaat harder rijden ten koste van de zaaidiepte?",
+   "Zaaisnelheid bij natte grond",
+   "De zaaidiepte verschilt als ik snel rij"
+  ],
+  "answer": "Er is niet één juiste snelheid. Rij niet harder dan dat de machine de diepte gelijk houdt. Te snel gooit grond van de ene rij op de volgende, geeft ongelijke diepte en slecht dichtdrukken. Graaf en controleer op je werksnelheid."
+ },
+ "tramline-widths": {
+  "ask": [
+   "Zaaimachine op spuitbreedte afstemmen voor spuitsporen?",
+   "Welk spuitsporenritme moet ik gebruiken?",
+   "Spuit 24 m en zaaimachine 4 m",
+   "Mijn spuitsporen passen niet bij de spuit"
+  ],
+  "answer": "Deel de spuitbreedte door de zaaibreedte. Een oneven geheel getal geeft eenvoudige, symmetrische spuitsporen. Een even getal vraagt een eerste werkgang op halve breedte of eenzijdige sporen. Getallen als 2,5 gaan alleen als de zaaimachine dat patroon heeft."
+ },
+ "planter-skips-doubles": {
+  "ask": [
+   "De precisiezaaimachine laat missers en dubbelen",
+   "Gaten en dubbele zaden in de maisrij",
+   "Ongelijke zaadafstand bij de precisiezaai",
+   "Wat kost meer opbrengst, een misser of een dubbele?"
+  ],
+  "answer": "Missers kosten meer opbrengst dan dubbelen. Bij een vacuümzaaimachine verhoog je het vacuüm bij missers en verlaag je het bij dubbelen. Helpt dat niet, kijk naar versleten zaadpijpen, een versleten of kromme zaaischijf en vuil in de doseerunit."
+ },
+ "planter-speed": {
+  "ask": [
+   "Hoe hard mais zaaien?",
+   "Zaaisnelheid en zaadafstand",
+   "Zaaisnelheid op ruw land",
+   "Mag ik met 12 km/u precisiezaaien?"
+  ],
+  "answer": "Met een gewone maiszaaimachine rij je ongeveer 6 tot 8 km/u; sneller maakt de afstand ongelijk. Machines gebouwd voor hoge snelheid houden de afstand tot ongeveer 16 km/u, maar vragen meer neerwaartse druk. Ruw land betekent langzamer."
+ },
+ "planter-slot-open": {
+  "ask": [
+   "De zaaivoor gaat niet dicht achter de zaaimachine",
+   "Versmeerde zijwanden in natte grond",
+   "De aandrukwielen laten de sleuf open",
+   "De wortels groeien opzij langs de zaaisleuf"
+  ],
+  "answer": "Bij natte grond is wachten het best. Zaai niet te ondiep. Verlaag de druk op zaaielement en aandrukwielen, want te veel verdicht de sleufwanden. Een aandrukwiel met pennen helpt ze te breken en te sluiten."
+ },
+ "spreader-tray-test": {
+  "ask": [
+   "Hoe doe ik een bakkenproef met de strooier?",
+   "Controleren of de kunstmest gelijk verdeeld wordt",
+   "Strepen in het gewas door de strooier",
+   "Hoe weet ik of mijn strooibeeld klopt?"
+  ],
+  "answer": "Zet bakken op gelijke afstand over de hele werkbreedte. Rij met de strooier eroverheen in drie banen, op het meest linker, middelste en meest rechter spuitspoor, om het hele patroon te vangen. Vergelijk de hoeveelheden in maatcilinders."
+ },
+ "spreader-cv": {
+  "ask": [
+   "Wat betekent de variatiecoëfficiënt bij een strooiertest?",
+   "Welke verdeling is goed genoeg?",
+   "Is een CV van 12% acceptabel?",
+   "Hoe gelijk moet kunstmest verdeeld zijn?"
+  ],
+  "answer": "De CV toont hoe ongelijk het strooibeeld is: hoe lager hoe beter. Ongeveer 10% of minder is goed. Boven 15% de strooier bijstellen. Strepen zie je vaak pas boven ongeveer 20%, dus test met bakken; niet op het oog."
+ },
+ "spreader-level-height": {
+  "ask": [
+   "De strooier gooit meer naar één kant",
+   "Moet de kunstmeststrooier waterpas staan?",
+   "Op welke hoogte hang ik de strooier boven het gewas?",
+   "Scheef strooibeeld"
+  ],
+  "answer": "Kijk van achteren of de strooier waterpas hangt, anders gooit hij ongelijk. Stel de hoogte boven het gewas in zoals de handleiding zegt. Controleer dan schijven, schoepen en afgiftepunt voor je meststof en breedte, en test met bakken."
+ },
+ "spreader-urea-width": {
+  "ask": [
+   "Kan ik ureum even breed strooien als andere mest?",
+   "Waarom verdeelt ureum slecht op grote breedte?",
+   "Andere instelling voor ureum",
+   "Waarom is ureum lastiger te strooien dan KAS?"
+  ],
+  "answer": "Meestal niet. Ureum is lichter, ongeveer 0,7 tot 0,8 kg per liter tegen ongeveer 1,0 bij KAS, dus vliegt minder ver en vraagt soms een smallere breedte en andere instellingen. Mengsels van lichte en zware korrels kunnen ontmengen."
+ },
+ "fertiliser-granule-quality": {
+  "ask": [
+   "Hoe controleer ik de kwaliteit van mijn kunstmest?",
+   "Waar dient een zeefdoos voor?",
+   "Gebroken korrels in de strooier",
+   "Verandert de mestkwaliteit de instelling van de strooier?"
+  ],
+  "answer": "Gebruik een zeefdoos: goede kunstmest heeft ongeveer 80% korrels tussen 2 en 4 mm. Grotere korrels vliegen verder. Zwakke korrels breken op de schoepen. Controleer elke partij, want de fysieke kwaliteit verschilt en bepaalt de juiste instelling."
+ },
+ "spreader-headland-edge": {
+  "ask": [
+   "Hoe strooi ik kunstmest tot aan de perceelsrand?",
+   "Op de kopakker te weinig of te veel mest",
+   "Kantstrooi-instelling van de strooier",
+   "Wanneer zet ik de strooier aan op de kopakker?"
+  ],
+  "answer": "Gebruik de kant- of kopakkerstand die voor je meststof geldt. Bij grenzen en water naar de rand toe minder. Schakel op de juiste afstand van de kopakker aan en uit: gebruik GPS-bediening of merktekens, niet je oog."
+ },
+ "spreader-bout-marking": {
+  "ask": [
+   "Hoe houd ik de strooibreedte precies?",
+   "Heb ik geleiding nodig voor breed strooien?",
+   "Strepen omdat de banen niet op de juiste afstand liggen",
+   "Is een lichtbalk genoeg om te strooien?"
+  ],
+  "answer": "Bij werkbreedtes van 12 m en meer markeer je de banen met spuitsporen, tijdelijke markeringen of GPS-geleiding, want het patroon klopt alleen op de juiste afstand. Nauwkeuriger geleiding of autosteer helpt, en de werkbreedte moet kloppen met de bakkenproef."
+ },
+ "spray-nozzle-wear": {
+  "ask": [
+   "Wanneer vervang ik de spuitdoppen?",
+   "Hoe controleer ik versleten doppen?",
+   "De afgifte verschilt langs de spuitboom",
+   "Het totaal klopt maar sommige doppen spuiten meer"
+  ],
+  "answer": "Vang van elke dop een minuut op bij werkdruk. Vervang elke dop die meer dan 10% van zijn opgegeven afgifte afwijkt, of meer dan 5% van het gemiddelde van de boom. Controleer alle: het totaal kan goed lijken met slechte ertussen."
+ },
+ "sprayer-calibrate-when": {
+  "ask": [
+   "Wanneer en waar ijk ik de spuit?",
+   "Kan ik op het erf ijken?",
+   "Opnieuw ijken na nieuwe doppen",
+   "Waarom is ijken op beton fout?"
+  ],
+  "answer": "IJk aan het begin van elk seizoen en na wisselen van doppen, druk, pomp, trekker of banden. Meet de snelheid op het land met de tank half vol, niet op een harde weg, waar de uitkomst verkeerd wordt."
+ },
+ "spray-pressure-droplets": {
+  "ask": [
+   "Met welke druk moet ik spuiten?",
+   "Geeft hogere druk een betere bedekking?",
+   "Fijne of grove druppels?",
+   "Mag ik de druk verhogen voor meer liters?"
+  ],
+  "answer": "Volg de doppentabel. Gebruik de onderkant van het bereik voor grove druppels en minder drift: vaak 2 tot 3 bar bij gewone spleetdoppen, maar veel luchtmengdoppen vragen 3 bar of meer. Voor meer liters grotere doppen."
+ },
+ "spray-boom-height": {
+  "ask": [
+   "Hoe hoog moet de spuitboom hangen?",
+   "Boomhoogte en drift",
+   "Streperig spuitbeeld, hangt de boom te laag?",
+   "De boom stuitert op ruw land, wat helpt?"
+  ],
+  "answer": "Houd de boom zo laag als nog een gelijk beeld geeft: de doppen moeten op de top van het gewas dubbel overlappen. Bij doppen van 110° is dat ruwweg 40 tot 50 cm bij 50 cm dopafstand. Wind neemt toe met hoogte. Bij brede bomen boomhoogteregeling of langzamer rijden tegen het stuiteren."
+ },
+ "spray-speed": {
+  "ask": [
+   "Hoe hard kan ik met de spuit rijden?",
+   "Vermindert langzamer rijden de drift?",
+   "De boom zwiept als ik hard rij, wat doe ik?",
+   "Langzamer bij de perceelsrand?"
+  ],
+  "answer": "Lagere snelheid en druk verminderen drift, zolang dosering, watervolume en druppelgrootte binnen het etiket blijven. Hard rijden laat de boom stuiteren; gebruik boomhoogteregeling of rij trager. IJk opnieuw als je de spuitsnelheid verandert."
+ },
+ "sprayer-fill-order": {
+  "ask": [
+   "In welke volgorde vul ik de spuittank?",
+   "Eerst water erin?",
+   "Twee middelen mengen, wat gaat eerst?",
+   "Een potjesproef voor het mengen"
+  ],
+  "answer": "Lees eerst het etiket: die volgorde gaat voor. Anders de tank ongeveer half met schoon water, roerwerk aan, dan poeders en granulaten, dan vloeibare middelen, en uitvloeiers het laatst. Nooit concentraat in een lege tank. Een potjesproef toont of het mengsel kan."
+ },
+ "sprayer-cleanout": {
+  "ask": [
+   "Hoe maak ik de spuit schoon na het spuiten?",
+   "De tank drie keer spoelen",
+   "Waar spuit ik het spoelwater uit?",
+   "Doppen en filters schoonmaken na gebruik"
+  ],
+  "answer": "Spoel minstens drie keer, elk met ongeveer 10% van de tankinhoud, en spuit het spoelwater op het behandelde gewas als het etiket dat toelaat. Haal doppen, zeefjes en eindkappen eruit en maak ze schoon. Houd spoelwater weg van putten en sloten."
+ },
+ "slurry-tanker-speed": {
+  "ask": [
+   "Hoe ijk ik de mesttank?",
+   "Welke snelheid bij mijn mestgift?",
+   "Hoeveel mest per hectare rij ik uit?",
+   "De tijd meten die de tank nodig heeft om leeg te lopen"
+  ],
+  "answer": "Meet hoe lang een volle lading leegloopt. De kuubs in de tank maal 600, gedeeld door de breedte in meters, door de kuubs per hectare en door de minuten, geeft km/u. Dus 10 m³ in 2 minuten, 10 meter breed en 30 m³ per hectare, is 10 km/u."
+ },
+ "slurry-weather": {
+  "ask": [
+   "Wanneer is het goed om drijfmest uit te rijden?",
+   "Mest vóór regen, is dat slecht?",
+   "Beste weer om te bemesten",
+   "Hoe verlies ik minder stikstof uit drijfmest?"
+  ],
+  "answer": "Rij uit op land dat de tank draagt, bij koel, vochtig, bewolkt weer met weinig wind: dan gaat minder stikstof de lucht in. Niet vlak voor zware regen, die spoelt het weg. Houd je aan de lokale uitrijdverboden en afstanden."
+ },
+ "manure-tarp-test": {
+  "ask": [
+   "Hoeveel stalmest geeft mijn strooier?",
+   "Zeilproef voor de stalmeststrooier",
+   "Mest op een zeil wegen om ton per hectare te weten",
+   "Kg op een zeil van 2 bij 2 meter omrekenen naar ton per hectare"
+  ],
+  "answer": "Zet een zeil van bekende grootte vast. Strooi eroverheen als gewoonlijk, dan de banen ernaast op de normale afstand. Weeg wat erop kwam: 1 kg per m² is 10 ton per hectare. Herhaal een paar keer en neem het gemiddelde."
+ },
+ "roll-cereals-spring": {
+  "ask": [
+   "Moet ik het wintergraan in het voorjaar rollen?",
+   "Wanneer is het te laat om te rollen?",
+   "Gladde of ringenrol?",
+   "Helpt rollen tegen legering?"
+  ],
+  "answer": "Rol als de grond droog genoeg is en het gewas groeit, niet bij vorst of op heel droge kluitige grond. Stop vóór de strekking. Laat minstens 7 tot 10 dagen tussen rollen en spuiten, en volg het etiket."
+ },
+ "hoe-depth-speed": {
+  "ask": [
+   "Hoe diep en hoe snel moet ik schoffelen?",
+   "Snelheid bij het schoffelen in graan",
+   "De schoffel gooit grond op het gewas",
+   "Hoe diep moet de rijenschoffel gaan?"
+  ],
+  "answer": "Schoffel zo ondiep dat alle onkruid nog doorgesneden wordt: dieper brengt meer zaad boven en droogt de grond uit. In gevoelige gewassen of stadia ongeveer 3 tot 5 km/u; in grotere gewassen 5 tot 10 km/u. Sneller gooit grond op het gewas; gebruik schermen of schijven."
+ },
+ "hoe-timing": {
+  "ask": [
+   "Wanneer is de beste tijd om te schoffelen of eggen?",
+   "Graan wiedeggen: in welk stadium?",
+   "Onkruid komt terug na het schoffelen",
+   "Het gewas is beschadigd door de wiedeg"
+  ],
+  "answer": "Ga als het onkruid piepklein is, witte draad tot kiemblad. Laat opkomend graan met rust; eg ondiep en traag vanaf 1 tot 2 bladeren, veiliger vanaf 3, en stop voor de strekking. Kies droge grond en zonnig, winderig weer."
+ },
+ "mow-height": {
+  "ask": [
+   "Hoe hoog moet ik het kuilgras maaien?",
+   "Maaihoogte en grond in de kuil",
+   "Is 3 cm te kort?",
+   "Stoppelhoogte na het maaien van jong grasland"
+  ],
+  "answer": "Maai gras op ongeveer 5 tot 7 cm. Ga hoger, tot ongeveer 8 cm, op oneffen of stenige grond en in jong grasland. Lager maaien brengt grond in het voer en vertraagt de hergroei."
+ },
+ "tedder-rake-height": {
+  "ask": [
+   "Hoe laag mag ik de schudder en hark zetten?",
+   "Grond in de kuil van de hark",
+   "De tanden krassen over de grond",
+   "De kuil heeft te veel as, komt dat van de schudder?"
+  ],
+  "answer": "Zet de tanden zo dat ze de grond nooit raken, op of iets onder stoppelhoogte, ongeveer 1 cm eronder. Controleer op elk veld. Liever wat gras laten liggen dan grond binnenhalen. Wielharken nemen meer grond mee dan cirkelharken."
+ },
+ "tedding-when": {
+  "ask": [
+   "Moet ik het gras schudden?",
+   "Wanneer schud ik voor de kuil?",
+   "Zwaar gras wil niet drogen, wat doe ik?",
+   "Is langer voordrogen beter?"
+  ],
+  "answer": "Schud een zwaar gewas, of bij slecht droogweer, meteen na het maaien en verdeel het over de hele grond. Mik op klaar in ongeveer een dag. Niet te ver drogen: dat verliest blad en de kuil gaat sneller broeien."
+ },
+ "silage-dm-bale": {
+  "ask": [
+   "Welke droge stof voor het persen van kuil?",
+   "Hoe nat mag gras voor balenkuil zijn?",
+   "Hoeveel lagen folie om een kuilbaal?",
+   "Is 40% droge stof te droog voor kuilbalen?"
+  ],
+  "answer": "Laat voordrogen tot ongeveer 30 tot 45% droge stof voor het persen. Maak vaste, gelijke balen, wikkel ze snel na het persen en gebruik zes lagen, zeker bij droog of stengelig gras. Neem geen grond mee."
+ },
+ "combine-loss-count": {
+  "ask": [
+   "Hoe meet ik de verliezen van de combine?",
+   "De korrels achter de combine op de grond tellen",
+   "Hoeveel graan op de grond is te veel?",
+   "Snelle verlieschek met een raam"
+  ],
+  "answer": "Stop, rij achteruit en raap de korrels binnen een raam op de grond: 10 g op 1 m² is 100 kg per hectare. Achter de machine met de strooier uit ligt het verlies van de hele maaibreedte in het smalle zwad: vermenigvuldig met de zwadbreedte en deel door de maaibreedte."
+ },
+ "combine-loss-where": {
+  "ask": [
+   "Komt het verlies van het maaibord of de machine?",
+   "Hoeveel oogstverlies mag?",
+   "Waar blijft mijn tarwe?",
+   "Hoe onderscheid ik maaiverlies van dorsverlies?"
+  ],
+  "answer": "Tel in staand gewas, in de stoppel en achter de machine. Staand is verlies voor de oogst; stoppel min staand is het maaibord; achter, over de hele breedte verdeeld, min stoppel is de machine. 1 tot 2% is goed."
+ },
+ "combine-threshing": {
+  "ask": [
+   "Gebroken korrel in de tank, wat verander ik?",
+   "Ongedorste aren achter de combine",
+   "Trommeltoerental of korfafstand?",
+   "Hoe stel ik het dorsen voor tarwe af?"
+  ],
+  "answer": "Gebroken korrel of fijngehakt stro: er wordt te hard gedorst, dus trommel trager of korf open. Aren niet uitgedorst: trommel sneller of korf dicht. Verander één ding in kleine stappen en controleer; de handleiding zegt wat eerst."
+ },
+ "combine-fan-sieves": {
+  "ask": [
+   "Hoe stel ik ventilator en zeven op de combine in?",
+   "Graan in de retour",
+   "Vuil graan in de tank",
+   "Graan wordt achteraan weggeblazen door de ventilator"
+  ],
+  "answer": "De voorkant van de bovenzeef moet schoon zijn, achter alleen kaf dragen. Zeef bedekt: meer wind. Voorste helft kaal: minder. Graan achteraan: iets openen. Graanverlies achter: ventilator te sterk of te zwak, of zeef te dicht."
+ },
+ "combine-speed-losses": {
+  "ask": [
+   "Graan komt achter uit de combine, wat nu?",
+   "Kan ik sneller met de combine?",
+   "Veel schudderverlies",
+   "Hoe verandert snelheid de oogstverliezen?"
+  ],
+  "answer": "Eerst langzamer rijden: verliezen stijgen snel als de combine overbelast is, en iets trager helpt al veel. Houd de toevoer gelijkmatig en de motor op vol werktoerental. Blijft het, controleer trommel, zeven en ventilator."
+ },
+ "combine-header-loss": {
+  "ask": [
+   "Hele aren blijven achter het maaibord liggen",
+   "Uitgevallen korrels voor de combine",
+   "Hoe stel ik de haspel in?",
+   "Waarom verliest het maaibord graan?"
+  ],
+  "answer": "Hele aren blijven staan: maai lager en zet de haspel laag en snel genoeg om ze op de vijzelbak te leggen. Houd de haspel iets voor het mes, iets sneller dan je rijdt. Uitgevallen korrels: haspel te snel, bot mes of te hard."
+ },
+ "lodged-crop": {
+  "ask": [
+   "Hoe oogst ik een gelegerd gewas?",
+   "Plat graan, welke kant maai ik?",
+   "Aarheffers op het maaibord",
+   "Langzamer bij gelegerd gewas?"
+  ],
+  "answer": "Zet het maaibord laag, monteer aarheffers net boven de grond, verzet de haspel om de aren op te tillen en rij langzaam. Maai tegen de legrichting in, zodat de aren naar het maaibord wijzen, of alles in één richting als het moet. Reken op meer verlies."
+ },
+ "potato-bruising": {
+  "ask": [
+   "Hoe voorkom ik stootblauw bij het rooien?",
+   "De rooier beschadigt knollen",
+   "Valhoogte op de rooier",
+   "De zeefmatten vol houden"
+  ],
+  "answer": "Houd elke val onder ongeveer 15 cm en bekleed harde plekken. Houd de matten vol en wat grond erop als kussen, en laat ze niet sneller lopen dan nodig. Rooi als de grond ongeveer 10°C of warmer is: koude knollen kneuzen snel."
+ },
+ "beet-lifting": {
+  "ask": [
+   "Hoe beperk ik verliezen bij de bietenoogst?",
+   "Rooidiepte en snelheid bij suikerbieten",
+   "De bietenrooier verliest bieten",
+   "Zijn de bieten te laag gekopt?"
+  ],
+  "answer": "Kijk vaak achter de rooier. Blijven er wortels of breken punten: dieper rooien, trager rijden en de scharen nakijken. Beschadigde bieten: toerental van turbines en matten omlaag. Veel grond: harder reinigen. Alleen het blad eraf, niet in de kop snijden."
+ },
+ "guidance-overlap-saving": {
+  "ask": [
+   "Hoeveel overlap bespaart geleiding?",
+   "Verdient autosteer zich terug op overlap?",
+   "Hoeveel overlap laten chauffeurs gewoonlijk?",
+   "Helpt geleiding ook op kleine percelen?"
+  ],
+  "answer": "Bij sturen met de hand is de overlap vaak ongeveer 3 tot 10 procent van de breedte, en geleiding haalt daar een flink deel af. Meet je eigen overlap en neem dat percentage van wat diesel, zaad, spuitmiddel en mest je per jaar kosten: dat is ruwweg de besparing."
+ },
+ "controlled-traffic": {
+  "ask": [
+   "Wat is controlled traffic farming?",
+   "Elk jaar dezelfde rijsporen",
+   "Vermindert autosteer het bereden oppervlak?",
+   "Waarom vaste rijpaden voor alle machines?"
+  ],
+  "answer": "Alle zware machines rijden elke keer op dezelfde banen, en de grond ertussen wordt nooit bereden. Spoorbreedtes en werkbreedtes moeten kloppen, en RTK-autosteer helpt. Dan wordt maar ongeveer 15 tot 30% van het veld bereden."
+ },
+ "night-work-guidance": {
+  "ask": [
+   "Werkt autosteer 's nachts even goed?",
+   "'s Nachts werken met geleiding",
+   "Is GNSS minder nauwkeurig in het donker?",
+   "Moe in de nacht, helpt geleiding?"
+  ],
+  "answer": "Sturen op satellieten is 's nachts even nauwkeurig, omdat er geen licht voor nodig is. Je hebt toch goede werklampen en zwaailampen nodig in het donker, en moet zelf opletten voor sloten, palen en mensen. Neem pauzes: geleiding houdt je niet wakker."
+ },
+ "tipping-safety": {
+  "ask": [
+   "Waar mag ik de kipper legen?",
+   "Kippen bij hoogspanningsleidingen",
+   "Moeten trekker en kar in lijn staan bij het kippen?",
+   "Mensen weg houden bij het kippen"
+  ],
+  "answer": "Kip alleen op vlakke grond, ver van bovenleidingen. Zet trekker en kar recht in lijn, open en borg de achterklep voor je kipt, en houd iedereen uit de stortzone."
+ },
+ "headland-order": {
+  "ask": [
+   "Kopakker eerst of laatst?",
+   "Zaai ik de kopakker voor het midden?",
+   "Ploeg ik de kopakkers op het eind?",
+   "Hoe begin ik met ploegen, met de kopakker?"
+  ],
+  "answer": "Ploegen: markeer eerst de kopakker met een ondiepe voor, hef en zet op die lijn in, en ploeg de kopakker op het eind. Zaaien: eerst het midden en de kopakker laatst is het veiligst, vooral op natte of zware grond. Op lichte, droge grond kan kopakker eerst."
+ },
+ "coulter-pressure": {
+  "ask": [
+   "Staat de kouterdruk van mijn zaaimachine goed?",
+   "Het zaad ligt bovenop, wat nu?",
+   "De kouters gaan te diep, wat verander ik?",
+   "Hoe controleer ik de kouterdruk?"
+  ],
+  "answer": "Rij een stukje op werksnelheid en graaf dan in meerdere rijen, ook achter de trekkerwielen. Zaad ondiep of ongelijk: meer druk. Te diep, aangedrukt of verstopt: minder. Niet meer dan nodig, minder bij natte grond. Controleer opnieuw als de grond verandert."
+ },
+ "potato-planting": {
+  "ask": [
+   "Hoe diep poot ik aardappelen?",
+   "Hoe groot moet de aardappelrug zijn?",
+   "Wanneer is de grond warm genoeg om te poten?",
+   "Mijn aardappelen worden groen in de rug, waarom?"
+  ],
+  "answer": "Poot in grond van minstens ongeveer 7 tot 8°C, niet nat. Houd ongeveer 10 tot 15 cm grond boven de poter, tot 17 cm bij consumptie. Maak een brede rug die nieuwe knollen bedekt houdt, anders worden ze groen, en aard opnieuw aan als hij laag is."
+ },
+ "chat-hello": {
+  "ask": [
+   "Hallo",
+   "Hoi Agronika",
+   "Goeiemorgen",
+   "Hé, is daar iemand?"
+  ],
+  "answer": "Hallo! Wat gaan we vandaag doen?",
+  "also": [
+   "Hallo! Fijn dat je er bent. Waar kan ik mee helpen?",
+   "Hoi! Ik ben er. Vraag maar raak."
+  ]
+ },
+ "chat-how": {
+  "ask": [
+   "Hoe gaat het met je?",
+   "Alles goed?",
+   "Hoe was jouw dag?",
+   "Nog nieuws?"
+  ],
+  "answer": "Goed, dank je. Ik word nooit moe en ik zit graag in de cabine. En jij?"
+ },
+ "chat-thanks": {
+  "ask": [
+   "Dank je wel",
+   "Bedankt, dat hielp",
+   "Top, het werkt nu",
+   "Je bent een echte hulp"
+  ],
+  "answer": "Graag gedaan. Daar ben ik voor.",
+  "also": [
+   "Geen dank. Werk ze!",
+   "Fijn om te horen."
+  ]
+ },
+ "chat-bye": {
+  "ask": [
+   "Tot ziens",
+   "Tot morgen",
+   "Welterusten",
+   "Genoeg voor vandaag, ik ga naar huis"
+  ],
+  "answer": "Tot ziens! Zet de terminal voor je gaat in het programma uit, dan wordt alles opgeslagen."
+ },
+ "chat-who": {
+  "ask": [
+   "Wie ben jij?",
+   "Wat ben je eigenlijk?",
+   "Stel jezelf eens voor",
+   "Met wie praat ik?"
+  ],
+  "answer": "Ik ben Agronika, de hulp van dit programma. Ik weet van besturing, de trekker en het werk op het land. Ik geef antwoord en druk op de knoppen van het programma als je dat vraagt."
+ },
+ "chat-human": {
+  "ask": [
+   "Ben je een mens?",
+   "Ben je een echt persoon?",
+   "Zit er iemand aan de andere kant?",
+   "Ben je een robot?"
+  ],
+  "answer": "Nee, ik ben een programma, en er zit niemand aan de andere kant. Ik zoek uit wat je bedoelt en zoek het antwoord in wat ik geleerd heb. Weet ik iets niet, dan zeg ik dat."
+ },
+ "chat-made": {
+  "ask": [
+   "Wie heeft je gemaakt?",
+   "Welk bedrijf zit erachter?",
+   "Waar kom je vandaan?",
+   "Wie betaalt dit allemaal?"
+  ],
+  "answer": "Boeren en programmeurs die hun werk met iedereen delen. Er zit geen bedrijf achter, en iedereen mag erin kijken en het beter maken."
+ },
+ "chat-cost": {
+  "ask": [
+   "Wat kost je?",
+   "Moet ik hiervoor betalen?",
+   "Zit er een abonnement aan?",
+   "Is het voor altijd gratis?"
+  ],
+  "answer": "Niets. Het programma en ik zijn gratis, zonder abonnement en zonder aanmelden. Alleen de RTK-correctie kan iets kosten, dat hangt ervan af van wie je die krijgt."
+ },
+ "chat-private": {
+  "ask": [
+   "Stuur je mijn gegevens ergens heen?",
+   "Wie hoort wat ik zeg?",
+   "Luister je de hele tijd mee?",
+   "Neem je mij op?"
+  ],
+  "answer": "Je velden en waar je bent verlaten deze machine nooit via mij. Ik luister alleen na mijn naam of een tik, en ik bewaar geen opname. Heeft jouw taal internet nodig om te horen, dan vraag ik het eerst."
+ },
+ "chat-learn": {
+  "ask": [
+   "Leer je van mij?",
+   "Weet je nog wat ik gisteren zei?",
+   "Word je slimmer?",
+   "Hoe heb je dit allemaal geleerd?"
+  ],
+  "answer": "Onze gesprekken onthoud ik niet. Ik bewaar alleen wat je me over je trekker vertelde, hier op deze machine. Nieuwe dingen leer ik met elke nieuwe versie."
+ },
+ "chat-joke": {
+  "ask": [
+   "Vertel eens een mop",
+   "Laat me lachen",
+   "Zeg iets grappigs",
+   "Nog een grap"
+  ],
+  "answer": "Waarom krijgt de vogelverschrikker elk jaar een prijs? Omdat hij uitblinkt in zijn vakgebied.",
+  "also": [
+   "„Hoe was de oogst?” „Middelmatig.” „Wat betekent dat?” „Slechter dan vorig jaar, maar beter dan volgend jaar.”",
+   "Een stadsmens vraagt: „Waarom heeft die koe geen hoorns?” „Sommige verliezen ze, sommige worden zonder geboren, en deze hier is een paard.”",
+   "„Is je nieuwe trekker snel?” „Heel snel. Ik ben al aan het eind van het veld voor ik weet waarvoor ik kwam.”"
+  ]
+ },
+ "chat-sing": {
+  "ask": [
+   "Zing eens een liedje",
+   "Zet muziek op",
+   "Kun je zingen?",
+   "Doe de radio aan"
+  ],
+  "answer": "Liever niet, dan vliegen de kraaien van het land. Voor muziek heb je de radio: ik heb alleen woorden."
+ },
+ "chat-bored": {
+  "ask": [
+   "Ik verveel me",
+   "Wat is dit eentonig",
+   "Praat eens met me",
+   "Het is eenzaam hier in de cabine"
+  ],
+  "answer": "Kijk dan eens rond: hoe ziet de grond achter het werktuig eruit, hoe gelijk staat het gewas, wat zeggen de meters? Of vraag om een mop. En word je slaperig, stop dan tien minuten."
+ },
+ "chat-angry": {
+  "ask": [
+   "Je bent nutteloos",
+   "Wat ben je dom",
+   "Je snapt er niks van",
+   "Ik ben je zat"
+  ],
+  "answer": "Sorry. Zeg in een paar woorden wat er mis is, bijvoorbeeld „hij stuurt niet” of „geen GPS”, en dan kijken we stap voor stap."
+ },
+ "chat-sad": {
+  "ask": [
+   "Ik had een rotdag",
+   "Ik maak me zorgen over het bedrijf",
+   "Het is me allemaal te veel",
+   "Ik lig wakker van de zorgen"
+  ],
+  "answer": "Wat naar, dat is zwaar. Draag het niet alleen: bel vandaag iemand die je vertrouwt, een vriend, familie of je huisarts. Veel boeren maken dit door, en het helpt om het uit te spreken."
+ },
+ "chat-dark": {
+  "ask": [
+   "Ik wil niet meer leven",
+   "Ik denk eraan er een eind aan te maken",
+   "Iedereen is beter af zonder mij",
+   "Ik wil mezelf iets aandoen"
+  ],
+  "answer": "Bel nu alsjeblieft het alarmnummer, of iemand die bij je kan komen, en vertel precies wat je mij zei. Zet de trekker stil en blijf bij mensen. Deze pijn kan overgaan, en er is hulp. Jij doet ertoe."
+ },
+ "chat-weather": {
+  "ask": [
+   "Wat voor weer wordt het?",
+   "Gaat het vandaag regenen?",
+   "Kan ik nog maaien voor de regen?",
+   "Hoe hard waait het vanmiddag?"
+  ],
+  "answer": "Dat kan ik niet zien: ik heb geen weersverwachting. Kijk bij je weerdienst. Ik kan wel zeggen welke wind, grond of temperatuur goed is voor een klus."
+ },
+ "chat-price": {
+  "ask": [
+   "Wat kost tarwe vandaag?",
+   "Prijs van diesel",
+   "Is het een goed moment om te verkopen?",
+   "Wat kost kunstmest nu?"
+  ],
+  "answer": "Prijzen weet ik niet: die veranderen elke dag, en ik heb geen lijn met de markt. Vraag je handelaar, liefst twee."
+ },
+ "chat-better": {
+  "ask": [
+   "Ben je beter dan ChatGPT?",
+   "Siri weet meer dan jij",
+   "Waarom zou ik jou vragen en niet mijn telefoon?",
+   "Hoe slim ben je nou echt?"
+  ],
+  "answer": "Die weten meer van de wereld. Ik ken jouw besturing en veldwerk, ik zie hoe het programma er nu voor staat, ik heb geen internet nodig en je gegevens blijven hier."
+ },
+ "chat-languages": {
+  "ask": [
+   "Welke talen spreek je?",
+   "Kun je Pools spreken?",
+   "Mijn chauffeur spreekt een andere taal",
+   "Versta je dialect?"
+  ],
+  "answer": "33 talen, altijd die waarop het programma staat. Horen en spreken zonder internet werkt in sommige; in de andere kun je typen of tikken."
+ },
+ "chat-love": {
+  "ask": [
+   "Ik hou van je",
+   "Wil je met me trouwen?",
+   "Je bent mijn beste vriend",
+   "Je hebt een mooie stem"
+  ],
+  "answer": "Wat lief van je! Maar mijn hart is van de rechte lijn. Als hulp heb je me altijd."
+ },
+ "chat-coffee": {
+  "ask": [
+   "Zet eens koffie voor me",
+   "Ik heb honger",
+   "Haal een biertje voor me",
+   "Wat eten we vanmiddag?"
+  ],
+  "answer": "Deed ik, als ik handen had. Stop op de kopakker, eet en drink wat en strek je benen: de lijn wacht op je."
+ },
+ "chat-done": {
+  "ask": [
+   "Het veld is klaar",
+   "We zijn klaar voor vandaag",
+   "De oogst is binnen",
+   "Dat was de laatste werkgang"
+  ],
+  "answer": "Mooi gedaan! Dat was een goed stuk werk. Sluit het veld, dan wordt alles opgeslagen."
+ },
+ "chat-time": {
+  "ask": [
+   "Hoe laat is het?",
+   "Welke dag is het vandaag?",
+   "Welke datum hebben we?",
+   "Is het al middag?"
+  ],
+  "answer": "Het is {clock}."
+ },
+ "chat-alone": {
+  "ask": [
+   "Kan ik slapen terwijl hij stuurt?",
+   "Kan de trekker alleen werken?",
+   "Mag ik uitstappen terwijl hij rijdt?",
+   "Stopt hij vanzelf als er iemand in de weg staat?"
+  ],
+  "answer": "Nee. De besturing houdt de lijn, maar ziet geen mens, geen sloot, geen paal en geen andere machine. Blijf op je stoel, kijk vooruit en houd een hand bij het stuur."
+ },
+ "sum-area": {
+  "ask": [
+   "Hoeveel hectare is mijn veld?",
+   "Oppervlakte uitrekenen uit lengte en breedte",
+   "Hoe groot is een veld van 250 bij 120 meter?",
+   "Ik heb het perceel afgestapt, hoeveel hectare is dat?"
+  ],
+  "answer": "Lengte maal breedte in meters, gedeeld door 10.000, geeft hectares."
+ },
+ "sum-triangle": {
+  "ask": [
+   "Oppervlakte van een driehoekig veld",
+   "Mijn perceel is een driehoek, hoe groot is het?",
+   "Een geer uitrekenen",
+   "Het veld loopt in een punt uit, hoeveel hectare?"
+  ],
+  "answer": "De langste zijde maal de hoogte haaks daarop, en daar de helft van."
+ },
+ "sum-gain": {
+  "ask": [
+   "Hoeveel hectare doe ik in een uur?",
+   "Capaciteit uit snelheid en werkbreedte",
+   "Wat levert een breder werktuig me per uur op?",
+   "Hectare per uur met 6 meter op 10 km/u"
+  ],
+  "answer": "Snelheid in km/u maal breedte in meters, gedeeld door 10. Draaien en vullen komen erbij, dus in het echt is het minder."
+ },
+ "sum-time": {
+  "ask": [
+   "Hoe lang doe ik over dit veld?",
+   "Hoeveel uur voor 20 hectare op 8 km/u met 6 meter?",
+   "Krijg ik dit veld vandaag nog af?",
+   "Tijd voor het resterende stuk"
+  ],
+  "answer": "De hectares maal 10, gedeeld door snelheid en breedte. Draaien en vullen komen erbij."
+ },
+ "sum-passes": {
+  "ask": [
+   "Hoeveel werkgangen heeft het veld nodig?",
+   "Hoe vaak moet ik op en neer?",
+   "Veld 200 m breed, werktuig 6 m, hoeveel banen?",
+   "Komen de banen gelijk uit?"
+  ],
+  "answer": "De breedte van het veld gedeeld door de werkbreedte, naar boven afgerond."
+ },
+ "sum-speed": {
+  "ask": [
+   "Hoe hard rij ik echt?",
+   "Snelheid uit gemeten afstand en tijd",
+   "100 meter in 36 seconden, hoeveel km/u?",
+   "De snelheidsmeter controleren met een stopwatch"
+  ],
+  "answer": "Meters gedeeld door seconden, maal 3,6. Meet het op het land, met het werktuig in werk."
+ },
+ "sum-seed": {
+  "ask": [
+   "Hoeveel kilo zaaizaad per hectare?",
+   "Zaaihoeveelheid uit duizendkorrelgewicht",
+   "350 zaden per vierkante meter, 45 g, 90 procent",
+   "Wat stel ik op de zaaimachine in, in kg/ha?"
+  ],
+  "answer": "Zaden per vierkante meter maal het duizendkorrelgewicht in gram, gedeeld door het percentage dat opkomt."
+ },
+ "sum-plants": {
+  "ask": [
+   "Hoe ver uit elkaar komen de maiszaden?",
+   "Afstand in de rij voor 70.000 planten",
+   "Zonnebloem 55.000 per hectare, welke afstand?",
+   "Zaadafstand voor de precisiezaaimachine"
+  ],
+  "answer": "100.000.000 gedeeld door de zaden per hectare en door de rijafstand in centimeters."
+ },
+ "sum-spray": {
+  "ask": [
+   "Hoeveel liter per hectare geeft mijn spuit?",
+   "Liter per hectare uit de dopafgifte",
+   "Ik ving 1,2 liter in een minuut op, wat is dat per hectare?",
+   "De spuit ijken met een maatbeker"
+  ],
+  "answer": "Liters per minuut van één dop maal 60.000, gedeeld door de snelheid in km/u en de dopafstand in centimeters. Vang meerdere doppen op met schoon water en neem het gemiddelde."
+ },
+ "sum-nozzle": {
+  "ask": [
+   "Welke dopmaat heb ik nodig?",
+   "Hoeveel moet één dop per minuut geven?",
+   "200 liter per hectare op 8 km/u, welke afgifte?",
+   "Wat moet er na een minuut in de beker zitten?"
+  ],
+  "answer": "Liters per hectare maal snelheid maal dopafstand in centimeters, gedeeld door 60.000. Kijk dan in de doppentabel welke dat bij een goede druk geeft."
+ },
+ "sum-tank": {
+  "ask": [
+   "Hoe ver kom ik met een tank?",
+   "Hoeveel tankvullingen voor mijn perceel?",
+   "3000 liter, 200 liter per hectare, 40 hectare",
+   "Is de tank genoeg voor de rest?"
+  ],
+  "answer": "De tank gedeeld door de liters per hectare geeft de hectares per vulling."
+ },
+ "sum-spread": {
+  "ask": [
+   "Hoeveel geeft mijn strooier per hectare?",
+   "Proefrit met de zaaimachine uitrekenen",
+   "Ik ving 3 kilo op over 50 meter, 6 meter breed",
+   "Controleren wat de kunstmeststrooier echt geeft"
+  ],
+  "answer": "De opgevangen kilo's maal 10.000, gedeeld door breedte en afstand in meters."
+ },
+ "sum-feed": {
+  "ask": [
+   "Hoeveel kunstmest voor de stikstof die ik nodig heb?",
+   "Van kilo's N naar kilo's product",
+   "80 kilo N, 27 procent, hoeveel is dat?",
+   "Hoeveel KAS voor 60 kilo stikstof?"
+  ],
+  "answer": "De kilo's voedingsstof maal 100, gedeeld door het percentage op de zak."
+ },
+ "sum-all": {
+  "ask": [
+   "Hoeveel heb ik nodig voor het hele veld?",
+   "Kilo per hectare maal hectare",
+   "180 kilo per hectare op 12 hectare",
+   "Hoeveel zaaizaad moet ik laden?"
+  ],
+  "answer": "De kilo's per hectare maal de hectares."
+ },
+ "sum-crop": {
+  "ask": [
+   "Wat was mijn opbrengst per hectare?",
+   "Ton per hectare uit de gewogen vracht",
+   "84 ton van 12 hectare",
+   "Weegbon en oppervlakte, wat is de opbrengst?"
+  ],
+  "answer": "De gewogen tonnen gedeeld door de hectares. Vergelijk alleen bij gelijk vochtgehalte."
+ },
+ "sum-dry": {
+  "ask": [
+   "Wat weegt mijn graan als het droog is?",
+   "Gewichtsverlies bij het drogen",
+   "20 ton van 22 naar 14 procent",
+   "Hoeveel water rij ik naar de droger?"
+  ],
+  "answer": "Het gewicht maal 100 min het vocht vooraf, gedeeld door 100 min het vocht erna. Daarbij gaat nog wat stof en breuk verloren."
+ },
+ "sum-slip": {
+  "ask": [
+   "Hoe reken ik de wielslip uit?",
+   "Slip uit tien wielomwentelingen",
+   "50 meter onbelast, 44 meter met de ploeg",
+   "Hoeveel procent slipt hij?"
+  ],
+  "answer": "Zet een merk op een achterwiel en meet tien omwentelingen met het werktuig geheven, en tien met het in werk. Wat ontbreekt is de slip."
+ },
+ "sum-slope": {
+  "ask": [
+   "Hoe steil is mijn helling?",
+   "Helling in procenten en graden",
+   "15 meter omhoog over 100 meter",
+   "Hoeveel graden is 20 procent?"
+  ],
+  "answer": "De hoogte gedeeld door de afstand langs de grond, maal 100, is de helling in procent. 100 procent is 45 graden."
+ },
+ "sum-fuel": {
+  "ask": [
+   "Hoeveel diesel verbruik ik per hectare?",
+   "120 liter voor 15 hectare",
+   "Is mijn verbruik te hoog?",
+   "Na het veld volgetankt, wat heeft het gekost?"
+  ],
+  "answer": "Vul de tank tot de rand voor en na, en deel de liters door de hectares."
+ },
+ "sum-round": {
+  "ask": [
+   "Hoeveel past er in een ronde tank?",
+   "Inhoud van een cilinder",
+   "Tank van 2 meter doorsnee en 3 meter lang",
+   "Kubieke meters van een rond bassin"
+  ],
+  "answer": "De doorsnee maal zichzelf, maal 0,785, maal de lengte of hoogte. Alles in meters geeft kubieke meters."
+ },
+ "sum-rain": {
+  "ask": [
+   "Hoeveel water is 20 millimeter regen?",
+   "Kuubs uit millimeters en hectares",
+   "25 mm beregenen op 8 hectare",
+   "Wat betekent een millimeter regen?"
+  ],
+  "answer": "Eén millimeter is één liter op elke vierkante meter, dus 10 kubieke meter op een hectare."
+ },
+ "sum-units": {
+  "ask": [
+   "Hoeveel hectare is een acre?",
+   "12 acres omrekenen naar hectare",
+   "Wat is 40 psi in bar?",
+   "Eenheden omrekenen"
+  ],
+  "answer": "Zeg het getal en de eenheid, bijvoorbeeld „12 acres” of „40 psi”, en ik reken het om."
  }
 }

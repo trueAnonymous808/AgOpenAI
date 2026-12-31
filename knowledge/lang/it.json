@@ -632,7 +632,6 @@
   "ask": [
    "Quanti satelliti ci sono?",
    "Dove vedo i dati del GPS?",
-   "Età della correzione",
    "Fammi vedere l'HDOP",
    "Numero di satelliti in vista",
    "Sono freschi i dati di correzione?",
@@ -1711,15 +1710,13 @@
   "ask": [
    "Cosa sai fare?",
    "Cosa posso chiederti?",
-   "Chi sei?",
-   "Ciao",
+   "Di cosa te ne intendi?",
    "Aiutami",
-   "Sei un robot o una persona?",
    "A cosa servi?",
    "Fammi un esempio di domanda",
-   "Puoi guidare tu o parli e basta?"
+   "Sai anche fare qualcosa o solo parlare?"
   ],
-  "answer": "Conosco questo terminale: sterzo, GPS, linee, campi, reti e impostazioni. Spiego e mostro dove toccare. Non sterzo, non accendo e non cambio mai niente."
+  "answer": "Conosco questo programma, il tuo trattore e il lavoro in campo. Chiedi, o dimmi cosa fare: “inserisci la guida”, “calcola la superficie”, “dove va il sensore dell'angolo ruote?”. So anche il primo soccorso."
  },
  "tractor-check": {
   "ask": [
@@ -1759,5 +1756,3420 @@
    "Ci sono suggerimenti che mi aspettano?"
   ],
   "answer": "I valori sono in {app:Auto Steer Configuration} a sinistra della mappa. Cambiane uno alla volta, a piccoli passi, e all'inizio vai piano."
+ },
+ "fit-plan": {
+  "ask": [
+   "Aiutami a montarlo sul trattore",
+   "Voglio mettere la guida sul mio trattore",
+   "Ho una scatola piena di pezzi, e adesso?",
+   "Ti dico cos'ha il trattore e tu mi dici dove vanno i pezzi"
+  ],
+  "answer": "Dimmi cos'hai, e ti dico dove va ogni pezzo, e perché."
+ },
+ "fit-sensor": {
+  "ask": [
+   "Dove va il sensore dell'angolo ruote?",
+   "Dove monto il WAS?",
+   "Sensore sul fuso o sul cilindro dello sterzo?",
+   "Come fisso il sensore di sterzata all'assale?"
+  ],
+  "answer": "Dice al programma dove puntano le ruote, molte volte al secondo. Quindi va dove gira lo sterzo, e deve seguirlo senza nessun gioco."
+ },
+ "fit-sensor-kind": {
+  "ask": [
+   "Che sensore di angolo ruote compro?",
+   "Come collego i fili del sensore ruote?",
+   "Al sensore servono 5 volt?",
+   "Posso usare un potenziometro per l'angolo ruote?"
+  ],
+  "answer": "Uno che va a 5 volt e restituisce da 0 a 5 volt. Questi sono i più usati; i numeri sono i pin del sensore e della presa grande sulla scatola."
+ },
+ "fit-box": {
+  "ask": [
+   "Dove metto la scatola di comando?",
+   "Posso montare la centralina capovolta?",
+   "Da che parte deve guardare la scatola?",
+   "La centralina può stare sciolta sotto il sedile?"
+  ],
+  "answer": "In cabina, in basso, per esempio di fianco al sedile. Avvitata ben salda, in piano e dritta lungo il trattore."
+ },
+ "fit-inside": {
+  "ask": [
+   "Cosa c'è dentro la scatola?",
+   "A cosa serve il Teensy?",
+   "Ho aperto la centralina, cosa sto guardando?",
+   "Che chip ci sono sulla scheda All-in-One?"
+  ],
+  "answer": "La scheda All-in-One, con sopra questi pezzi:"
+ },
+ "fit-plug": {
+  "ask": [
+   "Cosa c'è su ogni pin della presa grande?",
+   "Schema elettrico della centralina",
+   "A cosa serve il pin 7?",
+   "Connettore a 23 poli, cosa va dove?"
+  ],
+  "answer": "Tocca un pin, e ti dico a cosa serve."
+ },
+ "fit-antenna": {
+  "ask": [
+   "Dove va l'antenna sul tetto?",
+   "Il posto migliore per l'antenna GPS",
+   "Posso mettere l'antenna sul cofano?",
+   "Sotto l'antenna serve una piastra di metallo?"
+  ],
+  "answer": "Sul tetto, all'esterno, con vista libera su tutto il cielo, sulla linea di mezzo del trattore."
+ },
+ "fit-two-antennas": {
+  "ask": [
+   "Servono una o due antenne?",
+   "A cosa serve la seconda antenna?",
+   "Ne ho una sola, è un problema?",
+   "Quanto distanti devono stare due antenne?"
+  ],
+  "answer": "Una basta, insieme al sensore di inclinazione nella scatola."
+ },
+ "fit-drive": {
+  "ask": [
+   "Cosa deve girare il volante?",
+   "Motore elettrico o valvola idraulica?",
+   "Che motore per lo sterzo scelgo?",
+   "Il mio trattore è già predisposto, e adesso?"
+  ],
+  "answer": "Prima guarda cosa ha già il trattore."
+ },
+ "fit-hydraulic": {
+  "ask": [
+   "Come collego la valvola idraulica dello sterzo?",
+   "Quattro o cinque tubi all'idroguida",
+   "Centro aperto o load sensing?",
+   "Che blocco valvole mi serve?"
+  ],
+  "answer": "Conta i tubi all'idroguida sotto il volante."
+ },
+ "fit-power": {
+  "ask": [
+   "Da dove prende corrente la centralina?",
+   "Che fusibile ci vuole per la scatola?",
+   "Il mio trattore è a 24 volt",
+   "Che sezione di filo devo usare?"
+  ],
+  "answer": "Direttamente dalla batteria, con un fusibile e un interruttore che raggiungi dal sedile."
+ },
+ "fit-override": {
+  "ask": [
+   "Come si accorge che prendo il volante?",
+   "Se giro il volante mentre sterza, che succede?",
+   "Sensore di pressione o di corrente?",
+   "A cosa serve il disco dentato sul piantone?"
+  ],
+  "answer": "Appena prendi il volante, deve mollare. Non lavorarci finché non lo fa."
+ },
+ "fit-switches": {
+  "ask": [
+   "Come collego l'interruttore di guida?",
+   "Dove attacco l'interruttore di lavoro?",
+   "Pulsante o interruttore per lo sterzo?",
+   "Voglio un pulsante sulla leva per inserire la guida"
+  ],
+  "answer": "Tutti e due collegano solo il loro pin a massa, quindi non vogliono tensione."
+ },
+ "fit-first-test": {
+  "ask": [
+   "Ho montato tutto, cosa provo per primo?",
+   "Prima accensione dopo il montaggio",
+   "Come controllo di aver collegato bene?",
+   "Come so che è sicuro lasciarlo sterzare?"
+  ],
+  "answer": "Una cosa dopo l'altra, con calma, e lo sterzo per ultimo:"
+ },
+ "how-steering": {
+  "ask": [
+   "Come fa a sterzare da solo?",
+   "Spiegami come funziona la guida automatica",
+   "Come fa il trattore a sapere dove andare?",
+   "Come si parlano centralina e tablet?"
+  ],
+  "answer": "Il ricevitore dice dov'è il trattore, il sensore di inclinazione quanto pende, e il sensore ruote dove puntano. Il programma confronta con la tua linea e dice alla scatola quanto sterzare. Lo fa il motore o la valvola, molte volte al secondo."
+ },
+ "how-rtk": {
+  "ask": [
+   "Come fa il GPS a essere preciso al centimetro?",
+   "Come funziona l'RTK?",
+   "Perché mi servono i dati di correzione?",
+   "A cosa serve l'NTRIP?"
+  ],
+  "answer": "Da solo il ricevitore sbaglia di un metro o due. Una stazione vicina sta in un punto noto con esattezza, quindi vede quanto sbagliano i satelliti in quel momento e lo dice al tuo ricevitore. Restano 2 o 3 cm."
+ },
+ "how-tilt": {
+  "ask": [
+   "A cosa serve il sensore di inclinazione?",
+   "Cosa fa il giroscopio?",
+   "Perché in collina la linea si sposta?",
+   "A che serve l'IMU nella scatola?"
+  ],
+  "answer": "L'antenna sta a circa 3 m di altezza. Se il trattore pende di 1 solo grado, l'antenna è già 5 cm a lato del centro delle ruote. Il sensore dice quanto pende, e il programma lo toglie."
+ },
+ "box-data": {
+  "ask": [
+   "Cosa dice adesso la centralina?",
+   "Leggi i dati della scatola",
+   "Cosa segna ora il sensore ruote?",
+   "La centralina è viva?"
+  ],
+  "answer": "Questo è quello che la scatola dice al programma:"
+ },
+ "counts-per-degree": {
+  "ask": [
+   "Che cos'è il Counts Per Degree?",
+   "Le ruote girano più o meno di quello che dice lo schermo",
+   "Che numero metto nel CPD?",
+   "Ho montato il sensore dell'angolo ruote e adesso mi chiede i counts per degree"
+  ],
+  "answer": "Trasforma la lettura del sensore in gradi. Se è troppo alto le ruote girano più del richiesto, se è troppo basso girano meno. Non tirare a indovinare: {app:Steer Wizard} lo misura mentre fai un cerchio regolare a circa 5 km/h con RTK."
+ },
+ "ackermann": {
+  "ask": [
+   "A cosa serve l'Ackermann?",
+   "A sinistra gira diverso che a destra",
+   "Quella roba dell'Ackermann, cos'è?",
+   "Girando da un lato l'angolo misurato non corrisponde al cerchio che faccio, che regolazione è?"
+  ],
+  "answer": "La ruota anteriore interna e quella esterna non sterzano dello stesso angolo; questa regolazione lo compensa. 100 non cambia niente. {app:Steer Wizard} lo misura: fai un cerchio regolare a sinistra con circa 20° di sterzo, e calcola il valore."
+ },
+ "max-steer-angle": {
+  "ask": [
+   "Che cos'è il Max Steer Angle?",
+   "Fa la svolta larga anche se le ruote potrebbero girare di più",
+   "Le ruote sbattono a fine corsa quando sterza",
+   "Quanto metto come angolo massimo che la guida automatica può usare sul mio trattore?"
+  ],
+  "answer": "È l'angolo massimo che la guida automatica chiede alle ruote. Mettilo appena prima del fermo meccanico: più piccolo allarga le curve, più grande spinge contro il fermo. {app:Steer Wizard} può trovarlo; allora le ruote girano da sole, quindi tieni lontani tutti."
+ },
+ "invert-was": {
+  "ask": [
+   "Il sensore segna il lato sbagliato",
+   "Scappa via dalla linea tutto sterzato",
+   "L'angolo va in meno quando giro a destra",
+   "Giro il volante a destra e il numero sullo schermo diventa negativo, e adesso?"
+  ],
+  "answer": "Girando a destra l'angolo deve essere positivo. Se è negativo, attiva {app:Invert WAS} in {app:Auto Steer Configuration}, {app:▶ Full}, scheda {app:Hardware Config}. Da fermo controllalo prima di usare la guida automatica."
+ },
+ "invert-motor": {
+  "ask": [
+   "Il motore gira al contrario",
+   "Premo destra e le ruote vanno a sinistra",
+   "Invertire il senso del motore",
+   "Il sensore legge bene ma quando il programma vuole andare a destra il volante gira a sinistra"
+  ],
+  "answer": "Prima controlla che il sensore dia destra come positivo. Poi, se il motore gira ancora al contrario, cambia {app:Invert motor} in {app:Auto Steer Configuration}, {app:▶ Full}, scheda {app:Hardware Config}. Prova da fermo con {app:Free Drive}, nessuno vicino alle ruote."
+ },
+ "min-pwm": {
+  "ask": [
+   "Che cos'è il Minimum To Move?",
+   "Le piccole correzioni non le fa",
+   "Il motore ronza e non fa niente",
+   "Il volante si muove solo quando il trattore è già lontano dalla linea, gli errori piccoli li ignora"
+  ],
+  "answer": "{app:Minimum To Move (low PWM)} è la potenza minima che vince l'attrito di motore o valvola. Alzalo poco alla volta finché le ruote rispondono appena ai piccoli comandi. Troppo basso: li ignorano. Troppo alto: sterzo a scatti e nervoso."
+ },
+ "max-pwm": {
+  "ask": [
+   "A cosa serve il Max Limit del motore?",
+   "Il volante gira con troppa violenza",
+   "Far girare il motore più piano",
+   "Il motore gira il volante così veloce e forte che mi fa paura, come lo limito?"
+  ],
+  "answer": "{app:Max Limit (high PWM)} nella scheda {app:Gain / PWM} è la potenza massima al motore, quindi limita la velocità con cui gira il volante. Abbassalo se il volante si muove con violenza; alzalo se non riesce a girarlo sul terreno pesante."
+ },
+ "fast-gain": {
+  "ask": [
+   "Un secondo guadagno per la velocità alta",
+   "Va bene in campo ma nervoso nei lavori veloci",
+   "Sbanda solo quando vado forte",
+   "Irroro veloce e semino piano, lo sterzo può usare un altro guadagno proporzionale ad alta velocità?"
+  ],
+  "answer": "Sì: {app:Gain above 12 km/h (0: off)} nella scheda {app:Gain / PWM}. Fino a 8 km/h sterza il guadagno normale, da 12 km/h questo, in mezzo un misto. Con 0 un solo guadagno vale per tutte le velocità."
+ },
+ "deadzone": {
+  "ask": [
+   "Che cos'è la deadzone?",
+   "Il motore continua a cercare e ticchetta",
+   "Il volante trema come un matto",
+   "In rettilineo il motore non sta mai fermo e dà colpetti avanti e indietro di un pelo"
+  ],
+  "answer": "Quando le ruote sono entro {app:Deadzone Heading (°)} dall'angolo voluto per il ritardo impostato, lo sterzo non manda nuovi angoli e il motore riposa. Un po' calma un volante che trema; troppo lo rende pigro e va fuori linea."
+ },
+ "steer-response": {
+  "ask": [
+   "A cosa serve lo Steer Response?",
+   "Si butta sulla linea troppo di colpo",
+   "Rendere lo sterzo più calmo",
+   "In Pure Pursuit c'è un cursore tra veloce e lento e non so cosa cambia"
+  ],
+  "answer": "{app:Steer Response} è quanto avanti sulla linea punta. Verso veloce punta vicino: pronto, ma può sbandare. Verso lento punta lontano: tranquillo, ma torna tardi in linea. Cambia a piccoli passi."
+ },
+ "speed-factor": {
+  "ask": [
+   "Che cos'è lo Speed Factor?",
+   "Sbanda quando va veloce, piano va bene",
+   "Fa l'ubriaco solo a velocità alta",
+   "Tiene bene la linea andando adagio ma più vado forte più oscilla di qua e di là"
+  ],
+  "answer": "{app:Look-ahead Speed Factor} nella scheda {app:Deadzone / Timing} dice quanto più avanti punta Pure Pursuit quando vai più forte. Se sbanda solo in velocità, alzalo un po'; se è lento a seguire andando forte, abbassalo."
+ },
+ "acquire-factor": {
+  "ask": [
+   "Che cos'è l'Acquire Factor?",
+   "Quanto deciso va a prendere la linea",
+   "Arriva sulla linea come un toro",
+   "Se lo inserisco a un metro o due dalla linea, quale numero decide quanto sterza per raggiungerla?"
+  ],
+  "answer": "Quando sei ben lontano dalla linea, si usa {app:Acquire Factor} volte la distanza di mira normale. Sotto 1 punta più vicino e rientra più deciso; sopra 1 rientra più dolce. Prova le modifiche in campo libero."
+ },
+ "integral": {
+  "ask": [
+   "A cosa serve l'Integral?",
+   "Resta qualche centimetro di fianco alla linea",
+   "Sempre un filo da una parte",
+   "Va molto regolare ma sempre un po' dallo stesso lato e non chiude mai l'ultimo pezzetto"
+  ],
+  "answer": "{app:Integral} aggiunge piano piano sterzo finché la distanza dalla linea sparisce. Prima azzera sensore ruote e rollio, sono la causa solita. Poi alzalo poco: troppo lo fa oscillare attraverso la linea."
+ },
+ "stanley-sliders": {
+  "ask": [
+   "I due cursori di Stanley",
+   "Stanley supera la linea",
+   "Stanley è troppo selvaggio",
+   "Ho scelto Stanley e ci sono Aggressiveness e Overshoot Reduction, quale giro e quando?"
+  ],
+  "answer": "{app:Aggressiveness} tira verso la linea: di più è più veloce, ma può scavalcarla. {app:Overshoot Reduction} contrasta guardando la direzione. Bilanciali finché raggiungi la linea presto senza oscillare. Una piccola modifica per volta."
+ },
+ "side-hill": {
+  "ask": [
+   "Compensazione per la pendenza laterale",
+   "In collina lavora basso sotto la linea",
+   "Il trattore scivola di traverso a valle",
+   "Di traverso sul fianco della collina il trattore scende sotto la linea, c'è una regolazione che sterza contro?"
+  ],
+  "answer": "{app:Side-hill Compensation} in {app:▶ Full}, scheda {app:Algorithm}, aggiunge sterzo a monte per ogni grado di inclinazione. Parte da 0. Prima controlla lo zero del rollio, poi alzalo a passettini su un pendio che conosci."
+ },
+ "uturn-compensation": {
+  "ask": [
+   "Compensazione della svolta",
+   "Fa la svolta troppo larga o troppo stretta",
+   "Sbaglia ogni inversione in capezzagna",
+   "La svolta automatica è disegnata bene ma il trattore va fuori dal percorso, cosa cambio?"
+  ],
+  "answer": "{app:U-Turn Compensation} in {app:▶ Full}, scheda {app:Algorithm}, sposta lo sterzo in svolta: verso il meno è più largo, verso il più è più stretto. Se il trattore va fuori dal percorso, vai un po' sul più; se taglia dentro, sul meno."
+ },
+ "min-steer-speed": {
+  "ask": [
+   "Molla quando vado piano",
+   "La guida automatica si stacca dopo pochi secondi a passo d'uomo",
+   "Perché si disinserisce quando rallento?",
+   "Con la seminatrice vado pianissimo e dopo un attimo lo sterzo si spegne da solo"
+  ],
+  "answer": "Sotto {app:Min steer speed} per circa 8 secondi la guida automatica si spegne. Abbassa quel valore o metti 0 per nessun limite, nella scheda {app:Speed Limits}. Sopra {app:Max steer speed} si spegne subito."
+ },
+ "wheel-sensors": {
+  "ask": [
+   "Molla da solo sulle buche",
+   "Lo stacco con la mano sul volante è troppo sensibile",
+   "Regolare quanto forte devo prendere il volante",
+   "Ho il sensore di pressione sullo sterzo e si disinserisce anche se non ho toccato il volante"
+  ],
+  "answer": "Nella scheda {app:Turn Sensors} ogni sensore ha un valore di intervento. La guida automatica molla quando la lettura lo raggiunge: troppo basso e le buche la spengono, troppo alto e devi tirare forte. Cambia a piccoli passi, poi prova che prendendo il volante molli ancora."
+ },
+ "send-save": {
+  "ask": [
+   "Devo premere Send+Save?",
+   "Ho cambiato e non succede niente",
+   "Mandare le regolazioni alla centralina",
+   "Dopo aver mosso i cursori dello sterzo, come arrivano i valori nuovi alla scatola sotto il sedile?"
+  ],
+  "answer": "Premi {app:Send+Save} o {app:OK} in {app:Auto Steer Configuration}: salva i valori e li manda al modulo di sterzo. Serve il comando sul tuo schermo. Cambia una cosa, manda, poi prova piano."
+ },
+ "steer-defaults": {
+  "ask": [
+   "Ripristinare le regolazioni dello sterzo",
+   "Ho incasinato tutti i cursori",
+   "Rimettere i valori di fabbrica dello sterzo",
+   "Ho girato talmente tante cose che va peggio di prima, posso tornare com'era all'inizio?"
+  ],
+  "answer": "{app:Defaults} in {app:Auto Steer Configuration} riporta le regolazioni dello sterzo ai valori iniziali, dopo aver chiesto. La taratura del sensore ruote può essere da rifare, quindi controllala prima di guidare. {app:Steer Wizard} ti accompagna."
+ },
+ "smart-was-needs": {
+  "ask": [
+   "Lo Smart WAS non raccoglie campioni",
+   "Apply resta grigio nello Smart WAS",
+   "Come devo guidare per lo Smart WAS?",
+   "Ho avviato lo zero intelligente del sensore e giro ma il numero di campioni quasi non cresce"
+  ],
+  "answer": "Conta solo con la guida automatica inserita, sopra i 2 km/h, vicino alla linea e nei tratti diritti; le svolte non contano. Lavora normalmente con passate lunghe e dritte. Premi {app:Apply} dopo almeno 200 campioni e 40% di affidabilità."
+ },
+ "heading-fusion": {
+  "ask": [
+   "Che cos'è l'Heading fusion?",
+   "La freccia tremola a bassa velocità",
+   "La direzione salta come impazzita",
+   "C'è un cursore che mescola il sensore di inclinazione e i satelliti per la direzione, dove lo metto?"
+  ],
+  "answer": "{app:Heading fusion} dice quanto il GPS corregge la direzione dell'IMU. Di più segue il GPS più in fretta ma trema andando piano; di meno è più liscio ma corregge lentamente la deriva. Parte da 30 %; cambia poco."
+ },
+ "min-gps-step": {
+  "ask": [
+   "Che cos'è il Min GPS step?",
+   "Il trattore gira sullo schermo da fermo",
+   "La mappa si rigira quando mi fermo",
+   "Quando sto fermo il trattorino continua a voltarsi di qua e di là, quale regolazione serve?"
+  ],
+  "answer": "Con una sola antenna, gli spostamenti più piccoli di {app:Min GPS step} vengono ignorati, così la direzione non salta quando sei fermo o vai adagio. Alzalo un po' se salta; troppo grande e la direzione si aggiorna tardi."
+ },
+ "fix-to-fix": {
+  "ask": [
+   "Che cos'è la distanza Fix-to-fix?",
+   "La direzione si aggiorna lenta in curva",
+   "La direzione mi resta indietro",
+   "Quanto deve muoversi il trattore prima che il programma capisca da che parte è girato?"
+  ],
+  "answer": "La direzione si calcola tra due posizioni distanti almeno {app:Fix-to-fix dist}. Più corta reagisce prima ma è più disturbata; più lunga è più stabile ma lenta. Parte da mezzo metro."
+ },
+ "reverse-detection": {
+  "ask": [
+   "Il trattore si gira quando faccio retromarcia",
+   "Non si accorge che vado indietro",
+   "Riconoscere la retromarcia",
+   "Quando arretro verso la capezzagna il disegno sullo schermo di colpo guarda dall'altra parte"
+  ],
+  "answer": "Attiva {app:Reverse detection} nella pagina GPS di {app:Configure Vehicle…}. Allora il programma capisce dal movimento e dall'IMU che stai arretrando. Se la direzione è comunque sbagliata, vai avanti qualche metro."
+ },
+ "dual-antenna-settings": {
+  "ask": [
+   "Regolazioni per due antenne",
+   "Con due antenne il trattore punta di traverso",
+   "Impostare la doppia antenna",
+   "Ho montato due antenne affiancate e la direzione sullo schermo è girata di un quarto di giro"
+  ],
+  "answer": "Attiva {app:Dual GPS} nella pagina GPS di {app:Configure Vehicle…}. {app:Heading offset (°)} ruota la direzione misurata finché coincide col trattore, per esempio quando le antenne non sono ad angolo retto con la marcia. Controlla su un tratto dritto."
+ },
+ "roll-filter": {
+  "ask": [
+   "A cosa serve il filtro del rollio?",
+   "La posizione balla sul terreno sconnesso",
+   "Lisciare la lettura dell'inclinazione",
+   "Il numero dell'inclinazione sfarfalla sempre sui solchi e la linea ondeggia con lui"
+  ],
+  "answer": "{app:Roll filter} smorza la lettura dell'inclinazione. Di più è più stabile ma reagisce dopo, così sui pendii che cambiano la correzione arriva tardi. Alzalo solo quanto serve."
+ },
+ "roll-invert": {
+  "ask": [
+   "Il rollio è dal verso giusto?",
+   "In pendenza va peggio col sensore di inclinazione",
+   "Il rollio va al contrario",
+   "Come provo se il sensore di inclinazione corregge dalla parte giusta?"
+  ],
+  "answer": "Inclina il trattore a destra, per esempio alzando un lato su un blocco: il rollio deve dare un numero positivo. Se va in negativo, attiva {app:Invert roll}. Col verso sbagliato l'errore di posizione in pendenza aumenta invece di calare."
+ },
+ "gps-dot-colours": {
+  "ask": [
+   "Cosa vogliono dire i colori del pallino GPS?",
+   "Il pallino in alto è diventato ambra",
+   "Pallino rosso lassù, è grave?",
+   "La lucina tonda vicino alla scritta GPS cambia colore e voglio sapere cosa vuol dire ogni colore"
+  ],
+  "answer": "Verde è fix RTK, ambra è float RTK, blu è DGPS, giallo è GPS semplice e rosso è nessuna posizione. Grigio vuol dire che non arrivano dati GPS. Per lavori precisi aspetta il verde."
+ },
+ "module-dot": {
+  "ask": [
+   "La spia dei moduli lampeggia",
+   "Una lucina che lampeggia in cima allo schermo",
+   "Lassù lampeggia qualcosa di ambra",
+   "Il pallino dei moduli ieri era verde e oggi continua a lampeggiare"
+  ],
+  "answer": "Verde fisso: si sentono tutti i moduli attesi. Ambra lampeggiante: ne manca qualcuno. Rosso lampeggiante: nessuno. Toccalo per vedere quale, poi controlla alimentazione e cavo."
+ },
+ "section-colours": {
+  "ask": [
+   "Cosa vogliono dire i colori delle sezioni?",
+   "Un tasto sezione ha un colore strano",
+   "Perché adesso è arancione?",
+   "La fila di tasti numerati in basso diventa rossa, verde, gialla e altri colori, cos'è ognuno?"
+  ],
+  "answer": "Rosso è spento, giallo è acceso a mano, verde è acceso in automatico e grigio è automatico ma ora non lavora. Arancione sta accendendo e azzurro sta spegnendo. Tocca un tasto per passare tra spento, automatico e acceso."
+ },
+ "min-coverage": {
+  "ask": [
+   "Che cos'è il Min coverage?",
+   "Lascia piccoli buchi senza trattamento",
+   "Troppo doppio passaggio alle testate",
+   "Le sezioni si riaccendono su terreno quasi tutto fatto, oppure saltano strisce piccole, che numero è?"
+  ],
+  "answer": "{app:Min coverage (%)} decide quando una sezione si accende su terreno in parte lavorato. A 100 basta un piccolo buco: niente saltato, più sovrapposizione. Valori più bassi lasciano piccoli buchi e risparmiano prodotto."
+ },
+ "slow-speed-cutoff": {
+  "ask": [
+   "Le sezioni si spengono quando rallento",
+   "A passo d'uomo o in retro non lavora niente",
+   "A che velocità si staccano le sezioni?",
+   "Quando quasi mi fermo o arretro si chiudono tutte le sezioni automatiche, posso cambiare la velocità?"
+  ],
+  "answer": "Sotto {app:Slow speed cutoff} le sezioni automatiche si spengono, e anche in retromarcia. Mettilo più basso se lavori molto piano, nella pagina attrezzo {app:Sections}. Le sezioni accese a mano restano accese."
+ },
+ "coverage-margin": {
+  "ask": [
+   "Che cos'è il Coverage margin?",
+   "Fessure sottili non colorate tra le passate",
+   "Restano righine bianche sulla mappa",
+   "La mappa mostra strisce vuote strettissime tra le passate anche se ho seguito bene la linea"
+  ],
+  "answer": "{app:Coverage margin} allarga di pochi centimetri per lato ciò che viene colorato, così l'oscillazione del GPS non lascia fessure. Cambia solo la registrazione e le sezioni, non la tua guida. Un valore grande nasconde i veri saltati."
+ },
+ "boundary-sections": {
+  "ask": [
+   "Sezioni al bordo del campo",
+   "Spruzza oltre il confine o lascia una striscia",
+   "Tenere il prodotto dentro il campo",
+   "Una sezione deve spegnersi appena un'estremità esce dal confine, o restare accesa di più?"
+  ],
+  "answer": "{app:Off outside boundary} chiude una sezione quando arriva fuori. {app:On while half inside} la tiene accesa finché almeno metà è dentro: non resta striscia al bordo, ma un po' va fuori. Vicino all'acqua o al vicino tieni la seconda spenta."
+ },
+ "turn-off-delay": {
+  "ask": [
+   "Che cos'è il Turn off delay?",
+   "Voglio che la sezione lavori un po' di più",
+   "Si chiude troppo presto in fondo",
+   "Si può far restare aperte le sezioni un secondo dopo che hanno l'ordine di chiudere?"
+  ],
+  "answer": "{app:Turn off delay (s)} tiene accesa una sezione per quel tempo dopo l'ordine di spegnersi. Funziona solo se l'anticipo di spegnimento è 0: usa uno dei due, non entrambi."
+ },
+ "zones": {
+  "ask": [
+   "Sezioni raggruppate in zone",
+   "Ho troppi ugelli da toccare uno per uno",
+   "48 tasti sono una follia, raggruppali",
+   "La mia barra larga ha tante sezioncine, un tasto può comandarne un gruppo intero?"
+  ],
+  "answer": "Sì: nella pagina attrezzo {app:Sections} scegli {app:Zones}. Puoi fare fino a 8 zone e indicare l'ultima sezione di ognuna; una zona ha un tasto e le sue sezioni si comandano insieme a mano."
+ },
+ "work-switch": {
+  "ask": [
+   "Che cos'è l'interruttore di lavoro?",
+   "Le sezioni devono seguire l'attrezzo quando scende",
+   "Voglio che parta da solo col sollevatore",
+   "Un interruttore sull'attacco a tre punti può dire al programma che sto lavorando?"
+  ],
+  "answer": "Un {app:Work switch} sull'attrezzo o sul sollevatore dice al programma quando lavori. Nella pagina attrezzo {app:Switches} scegli se comanda le sezioni automatiche o manuali e se lavoro è contatto chiuso o aperto. Prova da fermo."
+ },
+ "tool-type": {
+  "ask": [
+   "Che tipo di attrezzo scelgo?",
+   "Sulla mappa l'attrezzo sbandiera nel modo sbagliato",
+   "Portato o trainato, che tasto?",
+   "Ho una seminatrice pneumatica col carrello tirato tra il trattore e la barra, cosa seleziono?"
+  ],
+  "answer": "{app:Rear Fixed} per tre punti dietro, {app:Front Fixed} davanti, {app:Trailing} per un trainato al gancio, {app:TBT} quando c'è un carrello tra trattore e attrezzo. Il tipo sbagliato mette l'area colorata nel posto sbagliato."
+ },
+ "reversible-plough": {
+  "ask": [
+   "Scostamento per l'aratro reversibile",
+   "Al ritorno lo scostamento dell'aratro è dal lato sbagliato",
+   "L'aratro si volta, la mappa no",
+   "Il mio aratro lavora da un lato e si ribalta a ogni testata, come lo dico al programma?"
+  ],
+  "answer": "Nella pagina attrezzo {app:Offset} attiva {app:Reversible plough} e metti lo scostamento com'è andando da A verso B. Poi il programma cambia lato da solo al ritorno."
+ },
+ "trailing-pivot": {
+  "ask": [
+   "Attrezzo avanti o dietro alle sue ruote?",
+   "Il trainato colora un po' presto o tardi",
+   "A cosa serve la regolazione del pivot?",
+   "Il mio trainato lavora un tratto davanti alle sue ruote, dove lo inserisco?"
+  ],
+  "answer": "Nella pagina attrezzo {app:Pivot} metti quanto dista la linea di lavoro dalle ruote dell'attrezzo e scegli {app:Tool ahead of its wheels} o dietro. Serve solo per attrezzi trainati e TBT."
+ },
+ "antenna-behind": {
+  "ask": [
+   "Pivot antenna: più o meno?",
+   "La mia antenna è dietro l'assale posteriore",
+   "Antenna dietro l'assale, e allora?",
+   "Su un trattore da dove misuro la distanza avanti dell'antenna, e su una mietitrebbia?"
+  ],
+  "answer": "{app:Antenna pivot} si misura dall'assale posteriore su un trattore normale, in avanti è più, indietro è meno. Su una mietitrebbia e su un trattore snodato si misura dall'assale anteriore."
+ },
+ "hydraulic-times": {
+  "ask": [
+   "Tempi del sollevatore idraulico",
+   "L'attrezzo sale solo a metà",
+   "Si alza troppo tardi in capezzagna",
+   "Il sollevatore comincia a salire quando sono già in capezzagna e non arriva su del tutto"
+  ],
+  "answer": "Nella pagina {app:Machine} regola {app:Raise time} e {app:Lower time}, quanti secondi lavora la valvola, e {app:Look ahead}, quanto prima parte. Misura con l'orologio e prova senza nessuno vicino al sollevatore."
+ },
+ "relay-pins": {
+  "ask": [
+   "Quale uscita comanda quale sezione?",
+   "La sezione 1 apre la valvola sbagliata",
+   "Le valvole sono tutte mescolate",
+   "Il secondo tasto sullo schermo comanda il terzo gruppo di ugelli, come lo sistemo?"
+  ],
+  "answer": "Nella pagina {app:Machine} apri {app:Pin Config}: per ogni pin scegli sezione, sollevatore su o giù, o tramline. Poi premi {app:Save Profile}. Prova le uscite da fermo, con nessuno vicino a parti in movimento."
+ },
+ "turn-radius": {
+  "ask": [
+   "Che raggio di svolta metto?",
+   "La svolta è più stretta di quanto fa il trattore",
+   "Quel giro il trattore non ce la fa",
+   "Che numero metto come raggio della svolta automatica per non rovinare il timone?"
+  ],
+  "answer": "Metti in {app:Radius} un cerchio che guidi comodamente con l'attrezzo: timone o cardano che non forzano, gomme che non toccano. Troppo piccolo e non riesce a seguirlo; più grande vuole più spazio a ogni testata."
+ },
+ "settling-distance": {
+  "ask": [
+   "Che cos'è la Settling distance?",
+   "Dopo la svolta è ancora storto quando inizia il lavoro",
+   "Arriva sulla fila di traverso",
+   "Finita la svolta l'attrezzo ci mette tanto a seguire bene la nuova linea"
+  ],
+  "answer": "{app:Settling distance} è il tratto dritto che ti serve nella passata dopo per tornare in linea. Un trainato lungo ne vuole di più. Più corto permette le svolte a più testate."
+ },
+ "max-turn-length": {
+  "ask": [
+   "Che cos'è il Max Turn Length?",
+   "Dice che la svolta è troppo lunga",
+   "Non voglio giri enormi",
+   "Il programma non gira e mi dice che la svolta vorrebbe più metri di quelli permessi"
+  ],
+  "answer": "{app:Max Turn Length} è la svolta automatica più lunga che può progettare, in metri. Una più lunga viene rifiutata e giri a mano. Alzalo se vuoi salti larghi di tante file; abbassalo se fa lunghe deviazioni."
+ },
+ "tram-width": {
+  "ask": [
+   "Larghezza tramline e da che lato",
+   "Le tramline escono sulle ruote sbagliate",
+   "Impostare la larghezza della botte per le tramline",
+   "La botte è di 24 metri e la seminatrice di 4 metri, cosa metto perché le carreggiate vengano giuste?"
+  ],
+  "answer": "{app:Tram width} è la distanza tra le tramline, di solito la larghezza della barra da diserbo. Se i segni escono dal lato sbagliato della seminatrice, usa {app:Swap outer / inner} nella pagina {app:Tram}. Controlla la prima passata in campo."
+ },
+ "tram-first-pass": {
+  "ask": [
+   "Da quale passata partono le tramline?",
+   "La prima tramline è al giro sbagliato",
+   "Tramline sulla fila sbagliata",
+   "Voglio che la prima carreggiata si faccia al secondo giro e non al primo"
+  ],
+  "answer": "Metti {app:First tram pass} nella pagina {app:Tram} sulla passata dove cominciano le tramline. Conta dalla tua prima passata e controlla il disegno prima di seminare."
+ },
+ "lightbar": {
+  "ask": [
+   "Barra luminosa o barra di sterzo?",
+   "La fila di luci in alto è troppo grossolana",
+   "Far vedere quanto sono fuori",
+   "Guidando a mano ci sono delle luci in cima alla mappa, come cambio cosa mostrano?"
+  ],
+  "answer": "In {app:Screen & Alerts} sotto {app:Guidance Bar} scegli {app:Light Bar} per la distanza dalla linea o {app:Steer Bar} per l'angolo di sterzo. {app:cm per pixel} regola la barra luminosa: più piccolo reagisce a errori più piccoli."
+ },
+ "draw-boundary": {
+  "ask": [
+   "Disegnare il confine senza guidare",
+   "Non ho tempo di fare il giro del campo",
+   "Posso fare il confine dal divano?",
+   "Posso cliccare gli angoli del campo sulla foto aerea invece di girarci tutto intorno?"
+  ],
+  "answer": "Sì: in {app:Boundary} scegli {app:Draw on Map} e tocca gli angoli sulla foto satellitare; serve internet. La foto può non combaciare del tutto, quindi controlla il bordo col trattore prima di fidarti vicino ai fossi."
+ },
+ "boundary-side": {
+  "ask": [
+   "Registrare il confine sull'altro lato",
+   "Il confine è venuto spostato di mezza larghezza",
+   "Il bordo è disegnato dentro quello vero",
+   "Girando attorno al campo, quale lato dell'attrezzo prende il programma come confine?"
+  ],
+  "answer": "Durante la registrazione scegli {app:Left side} o {app:Right side} per il lato che corre lungo la recinzione, e {app:At the tool} o all'antenna. Impostalo prima di partire, e tieni quel lato sul confine vero."
+ },
+ "contour-paths": {
+  "ask": [
+   "Cancellare i percorsi a contorno",
+   "Il contorno segue un vecchio percorso sbagliato",
+   "Butta via le vecchie linee di contorno",
+   "Con il contorno acceso continua a riprendere un percorso dell'altra volta che non voglio più"
+  ],
+  "answer": "Apri il menu linee in basso e scegli {app:Delete Contour Paths}. Toglie i percorsi a contorno registrati di questo campo; il lavorato e le linee AB restano. Non si può annullare."
+ },
+ "import-tracks": {
+  "ask": [
+   "Usare le linee di un altro campo",
+   "Copiare le linee AB qui",
+   "Prendere in prestito le linee del campo vicino",
+   "Ho buone linee di guida salvate in un campo e le voglio in questo nuovo senza rifarle"
+  ],
+  "answer": "Con questo campo aperto tocca {app:Field Tools}, poi {app:Import Tracks}, scegli l'altro campo e le linee. Restano nello stesso punto sulla terra, quindi va bene per lo stesso terreno, non per un campo lontano."
+ },
+ "hotkeys": {
+  "ask": [
+   "Tasti di tastiera per il programma",
+   "Ho attaccato una tastiera o dei pulsanti",
+   "C'è qualche scorciatoia?",
+   "Posso usare un tastierino con tasti veri invece di toccare lo schermo per le cose principali?"
+  ],
+  "answer": "Sì. Di serie A è la guida automatica, M sezioni manuali, N sezioni automatiche, G una bandierina, P porta la linea su di te, T e Y la spostano. Cambi i tasti in {app:Hotkeys} nel menu."
+ },
+ "ntrip-port": {
+  "ask": [
+   "Cosa sono porta e mount dell'NTRIP?",
+   "Che numero va nella porta?",
+   "Compilare i campi NTRIP",
+   "Il fornitore RTK mi ha mandato indirizzo, porta e mount point, dove va ognuno?"
+  ],
+  "answer": "{app:Host} è l'indirizzo del server, {app:Port} il suo numero, spesso 2101, {app:Mount} la base o rete che usi, {app:User} e {app:Pass} le tue credenziali. {app:Find mount points} li elenca; maiuscole e minuscole contano."
+ },
+ "ntrip-fixed-position": {
+  "ask": [
+   "Mandare al caster una posizione fissa",
+   "Collegato ma non arrivano correzioni",
+   "Il caster vuole la mia posizione",
+   "Il server mi accetta ma non manda nulla, dicono che deve sapere dov'è il trattore"
+  ],
+  "answer": "Alcuni servizi mandano dati solo quando ricevono la tua posizione; il programma manda quella del ricevitore. Se proprio devi, spunta {app:Tell the caster a fixed position instead of the receiver's} e premi {app:Where the tractor is now}. Una posizione lontana dà correzioni sbagliate."
+ },
+ "gps-how-it-works": {
+  "ask": [
+   "Come fa il GPS a sapere dove sono?",
+   "Spiegami il posizionamento satellitare",
+   "Cosa fanno i satelliti per la mia posizione?",
+   "Perché servono almeno quattro satelliti?"
+  ],
+  "answer": "L'antenna misura il tempo dei segnali per sapere quanto è lontano ogni satellite, e calcola dove quelle distanze si incontrano. Servono almeno quattro satelliti, perché va risolto anche l'errore del suo orologio. Di più, ben sparsi nel cielo, rendono tutto più stabile."
+ },
+ "gps-systems": {
+  "ask": [
+   "Che sistemi satellitari ci sono?",
+   "GPS, GLONASS, Galileo, che differenza c'è?",
+   "Vedo scritto GNSS invece di GPS, è un'altra cosa?",
+   "Beidou e Galileo contano?"
+  ],
+  "answer": "GPS è quello americano, GLONASS è russo, Galileo europeo e BeiDou cinese; tutti e quattro coprono il mondo. Giappone e India ne hanno di regionali. GNSS è il nome comune per tutti. Un ricevitore che ne usa più di uno vede più satelliti."
+ },
+ "gps-more-satellites": {
+  "ask": [
+   "Perché più satelliti è meglio?",
+   "Con pochi satelliti andava peggio",
+   "Un'ora ne ho tanti e un'altra pochi, conta per lo sterzo?",
+   "Che cos'è il DOP o HDOP?"
+  ],
+  "answer": "Più satelliti danno al ricevitore più scelta e una migliore distribuzione nel cielo. Conta la distribuzione: HDOP e PDOP la descrivono, e più piccolo è meglio. Tanti satelliti bassi dietro alberi o edifici possono dare comunque un segnale scarso."
+ },
+ "gps-multipath": {
+  "ask": [
+   "Che cos'è il multipath?",
+   "La posizione salta vicino al capannone",
+   "Perché va fuori vicino alle tettoie di lamiera?",
+   "La linea impazzisce quando lavoro accanto al silo e al tetto di ferro, che succede?"
+  ],
+  "answer": "I segnali dei satelliti rimbalzano su muri, capannoni, metallo e acqua, e il ricevitore prende per buona la strada più lunga. La posizione può saltare o perdere il fix RTK. Monta l'antenna alta e libera, e sterza a mano vicino a grandi oggetti che riflettono."
+ },
+ "gps-trees": {
+  "ask": [
+   "Perché perdo l'RTK sotto gli alberi?",
+   "Il fix cade lungo la siepe",
+   "Lungo il lato del bosco la precisione crolla e torna più in là",
+   "Il GPS vede attraverso le foglie?"
+  ],
+  "answer": "Alberi ed edifici bloccano e riflettono i segnali, e l'RTK deve seguire i satelliti senza interruzioni. Passa in float e rifà il fix quando il cielo si apre. Lì tieniti pronto a sterzare a mano, e controlla la linea prima di fidarti."
+ },
+ "gps-solar-storm": {
+  "ask": [
+   "Una tempesta solare disturba il GPS?",
+   "Aurora boreale e l'RTK va male",
+   "Il sole sta disturbando il segnale oggi?",
+   "È tutto regolato come sempre ma la precisione è pessima in tutta la zona, può essere il sole?"
+  ],
+  "answer": "Sì. Una forte tempesta nell'alta atmosfera può aumentare gli errori, da circa un metro a decine di metri senza correzione, e può rompere l'RTK. Guarda un bollettino di meteo spaziale, per esempio della NOAA. Se è quello, aspetta; non cambiare le regolazioni."
+ },
+ "gps-sbas": {
+  "ask": [
+   "Che cos'è EGNOS o WAAS?",
+   "Correzione gratis dal satellite",
+   "Posso guidare senza RTK col segnale gratuito?",
+   "EGNOS basta per i trattamenti?"
+  ],
+  "answer": "Sono correzioni gratuite mandate via satellite: EGNOS in Europa, WAAS in Nord America, altre altrove. Tra una passata e l'altra aspettati circa 15 o 30 cm, e le linee si spostano col tempo. Va bene per spargere alla buona, non per le file."
+ },
+ "gps-ppp": {
+  "ask": [
+   "Che cos'è la correzione PPP?",
+   "Correzione senza stazione base",
+   "Niente base vicina e niente segnale del telefono, c'è un altro modo per essere precisi?",
+   "Perché il PPP ci mette tanto a stabilizzarsi?"
+  ],
+  "answer": "Il PPP corregge orbite e orologi dei satelliti, quindi non serve una base vicina. Arriva da decimetri a pochi centimetri, ma prima deve convergere: da pochi minuti a mezz'ora o più, secondo il servizio. Aspetta questo prima di fissare le linee."
+ },
+ "rtk-float-to-fix": {
+  "ask": [
+   "Quanto ci vuole per il fix RTK?",
+   "Ancora float dopo l'accensione",
+   "Stamattina ci mette un'eternità a fare fix",
+   "Sono in cortile col float e il tempo passa, aspetto o c'è qualcosa che non va?"
+  ],
+  "answer": "Con cielo aperto e buona correzione, il fix di solito arriva in pochi secondi o minuti. Se resta float, allontanati da alberi ed edifici e controlla che arrivi la correzione. Una base lontana o i riflessi lo rallentano."
+ },
+ "rtk-base-distance": {
+  "ask": [
+   "Quanto lontana può essere la base RTK?",
+   "La base è a 40 km, va bene?",
+   "La distanza dalla stazione conta?",
+   "Ho preso un caster gratis molto lontano e il fix è instabile, è per la distanza?"
+  ],
+  "answer": "Tienila più vicina che puoi; circa 10 o 20 km è la distanza comoda per una base. L'errore cresce con la distanza, e il fix diventa più lento e instabile. Scegli il mountpoint più vicino, o un servizio RTK di rete."
+ },
+ "rtk-correction-age": {
+  "ask": [
+   "Cos'è l'età della correzione?",
+   "L'età continua a salire",
+   "Il numerino della correzione è andato a trenta e poi ho perso il fix, perché?",
+   "Correzioni vecchie"
+  ],
+  "answer": "È il tempo passato dall'ultima correzione utile arrivata al ricevitore. Di norma resta a pochi secondi. Se continua a salire, il collegamento internet o radio è rotto; oltre un limite, spesso 60 secondi, il ricevitore smette di usarla."
+ },
+ "rtk-vrs": {
+  "ask": [
+   "Che cos'è il VRS o RTK di rete?",
+   "Stazione base virtuale",
+   "Perché il servizio vuole la mia posizione?",
+   "Il fornitore dà un solo mountpoint per tutto il paese invece di una stazione vicina, come funziona?"
+  ],
+  "answer": "Il servizio usa diverse stazioni e prepara correzioni per dove sei, come se ci fosse una base lì vicino. Quindi il ricevitore deve mandare la sua posizione al caster. Se l'invio è spento, quel mountpoint può non dare niente."
+ },
+ "rtk-radio": {
+  "ask": [
+   "Posso usare la radio invece di internet?",
+   "Niente segnale del telefono nei miei campi",
+   "RTK via radio dalla mia base",
+   "Qui non c'è quasi copertura, si può mandare la correzione direttamente dalla mia base?"
+  ],
+  "answer": "Sì, la tua base può mandare la correzione via radio. Serve un buon percorso: colline, alberi ed edifici riducono la portata, quindi metti l'antenna radio più alta che puoi. Frequenza e potenza ammesse le decidono le norme locali."
+ },
+ "rtk-base-place": {
+  "ask": [
+   "Dove metto la stazione base?",
+   "Il posto migliore per l'antenna della base",
+   "La base dà un fix scarso, dove la sposto?",
+   "Voglio montare la nostra base in azienda, sul tetto o sul silo, a cosa devo badare?"
+  ],
+  "answer": "Metti l'antenna alta, con cielo aperto tutto intorno, lontana da tetti di metallo, muri e alberi che riflettono. Tienila lontana da forti trasmettitori e linee elettriche. Fissala rigida: se l'antenna si muove anche poco, le tue linee si spostano con lei."
+ },
+ "rtk-base-position": {
+  "ask": [
+   "Come trovo la posizione della base?",
+   "Coordinate per la mia base",
+   "Ho montato la base e vuole latitudine, longitudine e altezza, dove le prendo esatte?",
+   "Rilevare il punto della base"
+  ],
+  "answer": "Il meglio è un punto rilevato, o coordinate misurate con la correzione di un'altra stazione nota. Poi scrivile nella base come posizione fissa. Ogni errore lì sposta tutte le tue posizioni della stessa quantità."
+ },
+ "rtk-survey-in": {
+  "ask": [
+   "Cos'è il survey-in della base?",
+   "La base si misura da sola",
+   "La base sta ancora facendo il survey",
+   "La mia base fa la media da un'eternità e non comincia a trasmettere, cosa fa?"
+  ],
+  "answer": "La base fa la media della propria posizione prima di trasmettere. È rapido ma preciso solo a un metro o più, e la volta dopo può venire diverso. Va bene per oggi; per le linee che conservi, salva una posizione fissa e usa sempre quella."
+ },
+ "rtk-base-moved": {
+  "ask": [
+   "Linee spostate dopo aver mosso la base",
+   "Ho messo la base altrove e non torna più niente",
+   "Abbiamo riavviato la base dopo l'inverno e ogni campo è spostato di mezzo metro, perché?",
+   "Base nuova, linee vecchie"
+  ],
+  "answer": "Le tue posizioni si misurano dalle coordinate della base. Se la base è stata spostata, ha rifatto il survey o hai cambiato stazione, si sposta tutto. Rimetti la vecchia posizione se l'hai salvata, oppure controlla su un punto noto e sposta le linee."
+ },
+ "gps-f9p-um982": {
+  "ask": [
+   "F9P o UM982, che differenza c'è?",
+   "Quale chip ricevitore è migliore?",
+   "Sto per comprare un ricevitore e tutti parlano di F9P e UM982, in cosa sono diversi?",
+   "Unicore o u-blox?"
+  ],
+  "answer": "Entrambi danno RTK al centimetro. L'u-blox F9P ha un'antenna per modulo, quindi per la direzione servono due moduli. L'Unicore UM982 prende due antenne su un modulo e dà lui la direzione. Controlla che centralina e software reggano quello che compri."
+ },
+ "gps-update-rate": {
+  "ask": [
+   "Quanti hertz deve dare il GPS?",
+   "La posizione si aggiorna solo una volta al secondo",
+   "La mappa va a scatti e lo sterzo è pigro",
+   "Il trattore sullo schermo si muove a gradini e lo sterzo reagisce tardi, ogni quanto deve arrivare la posizione?"
+  ],
+  "answer": "Per sterzare da solo il ricevitore dovrebbe dare circa 10 posizioni al secondo. A 1 al secondo lo sterzo reagisce tardi e la mappa salta. Controlla le impostazioni del ricevitore e caricaci la configurazione giusta."
+ },
+ "gps-shaking-still": {
+  "ask": [
+   "La posizione salta da fermo",
+   "Il trattore sullo schermo gira da solo parcheggiato",
+   "Sono fermo ma il punto balla",
+   "Sono fermo in campo e la posizione si muove da sola, cosa controllo?"
+  ],
+  "answer": "Guarda se hai il fix RTK; senza, un po' di vagare è normale. Poi controlla che l'antenna veda cielo aperto, che non ci sia metallo che riflette vicino, che arrivi la correzione e che il ricevitore dia 10 posizioni al secondo."
+ },
+ "el-multimeter-volts": {
+  "ask": [
+   "Come misuro la tensione?",
+   "Usare il tester sul trattore",
+   "Come controllo se arriva corrente?",
+   "Ho comprato un tester economico e voglio vedere se la presa ha corrente, dove vanno puntali e manopola?"
+  ],
+  "answer": "Metti il tester su volt in continua, puntale nero in COM, rosso nella boccola V. Nero su una massa pulita o sul meno della batteria, rosso sul punto da provare. Mai misurare volt col rosso nella boccola A: fa corto."
+ },
+ "el-continuity": {
+  "ask": [
+   "Come trovo un filo interrotto?",
+   "Prova del beep col tester",
+   "Questo cavo è rotto dentro?",
+   "Sospetto che un filo del cablaggio sia rotto sotto la guaina, come lo dimostro?"
+  ],
+  "answer": "Prima togli corrente. Metti il tester su continuità, stacca tutti e due i capi e tocca con un puntale ciascun capo dello stesso filo. Se suona è intero, se non suona è rotto. Muovi il cavo mentre ascolti."
+ },
+ "el-battery-voltage": {
+  "ask": [
+   "Quanti volt deve avere la batteria?",
+   "La batteria è scarica?",
+   "L'elettronica fa strano, voglio sapere se la batteria è carica e l'alternatore funziona",
+   "Tensione di ricarica"
+  ],
+  "answer": "A riposo circa 12,6 V è carica, 12,2 V circa a metà, 12,0 V o meno è quasi scarica. Col motore acceso aspettati circa 13,5 o 14,7 V; se è molto fuori, fai controllare la ricarica. Sulle macchine a 24 V i valori raddoppiano."
+ },
+ "el-voltage-drop": {
+  "ask": [
+   "Lo schermo si riavvia quando accendo il motore",
+   "Tutto si riavvia in avviamento",
+   "Quando giro la chiave tablet e centralina sterzo diventano neri e tornano, c'è qualcosa di rotto?",
+   "Cala la corrente alla messa in moto"
+  ],
+  "answer": "Il motorino abbassa la tensione e l'elettronica si riavvia. Controlla la carica, pulisci e stringi i morsetti di batteria e massa, e prendi l'alimentazione direttamente dalla batteria. Prima avvia il motore, poi accendi la guida."
+ },
+ "el-drop-test": {
+  "ask": [
+   "Come trovo una massa difettosa?",
+   "Provare il collegamento di massa",
+   "Guasti strani dappertutto, sarà la massa?",
+   "Luci deboli, sensori con valori strani e guasti che vanno e vengono, come provo la treccia di massa col tester?"
+  ],
+  "answer": "Misura i volt tra il meno della batteria e la massa del pezzo mentre è acceso e assorbe corrente. Più di circa 0,1 o 0,2 V indica massa cattiva: smonta, pulisci fino al metallo, stringi e rimisura."
+ },
+ "el-fuse": {
+  "ask": [
+   "Un fusibile continua a saltare",
+   "È saltato il fusibile, ne metto uno più grosso?",
+   "Appena accendo la scatola dell'attrezzo il fusibile nuovo salta, ne metto uno più forte così tiene?",
+   "Fusibile bruciato"
+  ],
+  "answer": "Mai mettere un fusibile più grosso o fare un ponte: il filo può bruciare. Sostituiscilo con uno uguale, e se salta ancora cerca il corto o il sovraccarico. Guarda guaine spellate, acqua nelle spine e l'ultima cosa collegata."
+ },
+ "el-relay": {
+  "ask": [
+   "Come si prova un relè?",
+   "Il relè scatta ma non succede niente",
+   "Questo cubetto nero è morto?",
+   "Il blocco idraulico o un relè sezione non va e ho il tester, cosa misuro sui piedini?"
+  ],
+  "answer": "I piedini 85 e 86 sono la bobina, spesso circa 50 o 120 ohm. 30 e 87 devono essere aperti a riposo e chiusi quando dai 12 V alla bobina. Il solo scatto non prova i contatti. Scambiare con un relè uguale è una prova rapida."
+ },
+ "el-corroded-plug": {
+  "ask": [
+   "La spina è verde e ossidata",
+   "È entrata acqua in un connettore",
+   "Contatti pieni di crosta verde",
+   "Un guasto torna a ogni pioggia e una spina sotto la cabina dentro è diventata verde, che faccio?"
+  ],
+  "answer": "Togli corrente, apri la spina e lasciala asciugare. Pulisci i contatti con spray per contatti e uno spazzolino; cambia i terminali molto mangiati. Richiudi bene sigillato; un po' di grasso dielettrico aiuta, ma troppo può isolare il contatto."
+ },
+ "el-crimp": {
+  "ask": [
+   "Come faccio una buona giunta?",
+   "Capocorda pinzato o attorcigliato e nastro?",
+   "Il filo riparato si guasta di nuovo dopo una settimana",
+   "Devo mettere terminali nuovi al cablaggio e che reggano vibrazioni e tempo, come faccio?"
+  ],
+  "answer": "Usa il terminale giusto per la sezione del filo e una pinza crimpatrice vera, non le pinze normali, poi tira piano per controllare. Sigilla con guaina termorestringente con colla o un connettore stagno. Fissa il cavo perché non dondoli né sfreghi."
+ },
+ "el-battery-safety": {
+  "ask": [
+   "Quale cavo della batteria stacco per primo?",
+   "Scollegare la batteria in sicurezza",
+   "Batteria, prima il meno?",
+   "Devo togliere la batteria per lavorare sui fili, in che ordine per non fare scintille?"
+  ],
+  "answer": "Stacca per primo il cavo di massa, di solito il meno, e rimettilo per ultimo. Così non fai scintilla se la chiave tocca il metallo. Porta protezione per gli occhi e tieni lontane le fiamme: le batterie sviluppano gas che può esplodere."
+ },
+ "el-weld": {
+  "ask": [
+   "Saldare sul trattore con l'elettronica",
+   "Posso saldare con la guida montata?",
+   "Devo saldare il timone, cosa stacco?",
+   "C'è una staffa crepata da saldare e centralina sterzo e terminale sono in cabina, li rovino?"
+  ],
+  "answer": "Stacca i cavi della batteria e scollega le centraline prima di saldare, altrimenti la corrente di saldatura può distruggere l'elettronica. Metti il morsetto di massa della saldatrice vicino al punto. Guarda anche i manuali di trattore e centraline."
+ },
+ "el-water": {
+  "ask": [
+   "L'elettronica si è bagnata",
+   "Scatola piena d'acqua",
+   "L'idropulitrice è entrata nella centralina",
+   "Il tetto ha perso di notte e la centralina è nell'acqua, posso accenderla per vedere?"
+  ],
+  "answer": "Non accenderla. Togli corrente, stacca, scola e lascia asciugare del tutto, poi controlla sporco e ossido nelle spine. Non puntare l'idropulitrice su scatole e connettori; le guarnizioni invecchiano e perdono."
+ },
+ "el-interference": {
+  "ask": [
+   "Lo sterzo scatta quando uso la radio",
+   "Dà colpi quando parlo al baracchino",
+   "Qualcosa di elettrico disturba lo sterzo",
+   "Il volante scalcia o i valori saltano con lampeggiante, ventola o radio accesi, può essere rumore elettrico?"
+  ],
+  "answer": "Spegni una alla volta le cose sospette per trovarla. Tieni cavi di sensori, antenna e dati lontani da cavi di potenza, motori e antenne radio; almeno 1 m da un'antenna VHF è una buona regola. Controlla anche le masse."
+ },
+ "el-fault-order": {
+  "ask": [
+   "Da dove comincio a cercare un guasto?",
+   "Non va niente, cosa guardo prima?",
+   "Ieri andava e oggi è mezzo morto, non so da dove partire",
+   "Ricerca guasti elettrici"
+  ],
+  "answer": "Chiediti cosa è cambiato per ultimo. Poi controlla in quest'ordine: alimentazione e fusibile, massa, spine e cavi che vedi, e solo dopo centralina o impostazioni. Cambia una cosa alla volta e riprova."
+ },
+ "el-battery-drain": {
+  "ask": [
+   "La batteria si scarica stando ferma",
+   "Qualcosa la prosciuga di notte",
+   "Morta dopo il fine settimana",
+   "Da quando ho montato la guida il trattore dopo qualche giorno non parte, come trovo cosa consuma?"
+  ],
+  "answer": "Qualcosa resta acceso. Controlla che la centralina di guida sia alimentata tramite un interruttore. Per trovarlo, fai misurare la corrente alla batteria con tutto spento, poi togli un fusibile alla volta finché cala."
+ },
+ "el-can-60-ohm": {
+  "ask": [
+   "Come controllo la resistenza del CAN bus?",
+   "Prova dei terminatori CAN",
+   "Bus ISOBUS o sterzo morto, cosa misuro?",
+   "Mi hanno detto di misurare tra CAN high e CAN low a tutto spento, che numero devo avere?"
+  ],
+  "answer": "A corrente tolta, misura tra CAN high e CAN low. Va bene circa 60 ohm: due resistenze finali da 120 ohm. Circa 120 vuol dire che una manca o è rotta, circa 40 una di troppo, quasi zero un corto, nessuna lettura linea interrotta."
+ },
+ "el-ethernet-cable": {
+  "ask": [
+   "Il cavo di rete non dà collegamento",
+   "La lucina Ethernet resta spenta",
+   "Centralina e tablet non si vedono",
+   "Ho collegato il cavo di rete tra terminale e centralina sterzo e sulla presa non si accende niente, e adesso?"
+  ],
+  "answer": "Spia spenta vuol dire nessun collegamento fisico: controlla che i due capi siano alimentati, spingi le spine finché scattano e prova un altro cavo. Il cavo di rete può arrivare a 100 m, ma in cabina i guai sono di solito vibrazioni e pin piegati."
+ },
+ "el-wifi-range": {
+  "ask": [
+   "Il WiFi non arriva in campo",
+   "WiFi debole in cabina",
+   "Il terminale perde l'hotspot o la rete di casa appena parto o chiudo il portone di ferro, perché?",
+   "Meglio 2,4 o 5 GHz?"
+  ],
+  "answer": "Il WiFi vuole vista libera; metallo, muri e distanza lo tagliano in fretta. I 2,4 GHz di solito arrivano più lontano dei 5 GHz. In campo usa l'hotspot del telefono o un modem in cabina, non il router della cascina."
+ },
+ "el-usb-12v": {
+  "ask": [
+   "Non collegare insieme USB e 12 V",
+   "Aggiornare la scheda via USB",
+   "Posso attaccare il portatile con la centralina alimentata?",
+   "Voglio aggiornare il firmware della scheda sterzo col portatile mentre è sul trattore, c'è pericolo?"
+  ],
+  "answer": "Sulla comune scheda AgOpenGPS All-in-One, non collegare l'USB al Teensy mentre la scheda ha i 12 V: può fare danni. Stacca prima i 12 V, a meno che la scheda non sia stata modificata per questo o usi un isolatore USB."
+ },
+ "iso-what": {
+  "ask": [
+   "Che cos'è l'ISOBUS?",
+   "Spiegami l'ISOBUS in parole semplici",
+   "La mia botte nuova dice ISOBUS, cosa mi dà in più rispetto a quella vecchia con la sua scatola?",
+   "Una presa per tutto"
+  ],
+  "answer": "Una lingua comune per trattori, attrezzi e terminali, stabilita dalla ISO 11783, così un solo schermo può comandare attrezzi di marche diverse. Non tutti gli apparecchi hanno tutte le funzioni: va solo ciò che tutte le parti supportano."
+ },
+ "iso-ut": {
+  "ask": [
+   "Che cos'è il terminale universale?",
+   "UT o VT sullo schermo",
+   "Perché mi compare il menu dell'attrezzo?",
+   "Il concessionario parla di UT e terminale virtuale, è lo schermo e cosa fa con l'attrezzo?"
+  ],
+  "answer": "L'UT, detto anche terminale virtuale, è lo schermo che mostra le pagine dell'attrezzo e riceve i tuoi tocchi. L'attrezzo gli manda le pagine, così un solo terminale può comandare molti attrezzi."
+ },
+ "iso-task-controller": {
+  "ask": [
+   "Cosa sono TC-BAS, TC-GEO, TC-SC?",
+   "Livelli del Task Controller",
+   "Cosa serve per le sezioni automatiche su ISOBUS?",
+   "Il dépliant elenca tre tipi di task controller e non so quale mi serve per il controllo sezioni o il rateo variabile"
+  ],
+  "answer": "TC-BAS registra i totali del lavoro fatto. TC-GEO lavora con le posizioni, come le mappe di prescrizione. TC-SC apre e chiude le sezioni da solo in base a posizione e sovrapposizione. Terminale e attrezzo devono avere entrambi quello che vuoi."
+ },
+ "iso-aux": {
+  "ask": [
+   "Usare il joystick per l'attrezzo",
+   "Che cos'è AUX-N?",
+   "I tasti della leva non fanno niente sull'attrezzo",
+   "Voglio chiudere la botte e comandare le sezioni dal joystick o da una pulsantiera, cosa deve supportare?"
+  ],
+  "answer": "Il comando ausiliario permette a un joystick o a una pulsantiera di comandare funzioni dell'attrezzo; le assegni sul terminale. C'è il vecchio, AUX-O, e il nuovo, AUX-N, e tra loro non funzionano. Le due parti devono combaciare."
+ },
+ "iso-tim": {
+  "ask": [
+   "Che cos'è il TIM?",
+   "L'attrezzo comanda il trattore",
+   "La pressa dovrebbe fermare il trattore da sola",
+   "Ho sentito che un attrezzo può cambiare la velocità del trattore o usare l'idraulica da solo, come si fa?"
+  ],
+  "answer": "TIM, Tractor Implement Management, permette all'attrezzo di comandare funzioni del trattore come velocità o distributori. Trattore e attrezzo devono essere certificati, e si controllano a vicenda prima di partire. Resta pronto a intervenire."
+ },
+ "iso-stop-button": {
+  "ask": [
+   "Che cos'è il tasto di arresto ISOBUS?",
+   "Tasto ISB",
+   "Il pulsantone rosso per l'attrezzo",
+   "In cabina c'è un tasto con scritto ISB, cosa spegne se la pagina dell'attrezzo non è sullo schermo?"
+  ],
+  "answer": "L'ISB, il tasto rapido ISOBUS, spegne funzioni dell'attrezzo anche quando la sua pagina non è sullo schermo. Cosa ferma cambia da attrezzo ad attrezzo, quindi leggi il suo manuale e provalo. Non è un arresto d'emergenza completo."
+ },
+ "iso-aef-database": {
+  "ask": [
+   "Il mio attrezzo andrà col mio trattore?",
+   "Banca dati AEF",
+   "Voglio vedere se questi due vanno d'accordo",
+   "Prima di comprare una seminatrice usata voglio sapere quali funzioni vanno col mio terminale, dove controllo?"
+  ],
+  "answer": "Cercalo nella banca dati AEF ISOBUS, in rete o con la sua app: scegli trattore, terminale e attrezzo e mostra quali funzioni vanno insieme. I prodotti elencati sono certificati; uno non elencato può andare lo stesso, ma non è provato."
+ },
+ "iso-connectors": {
+  "ask": [
+   "Che prese ISOBUS esistono?",
+   "La spina rotonda a 9 poli",
+   "Presa dietro e presa in cabina, che differenza c'è?",
+   "C'è una presa grossa tonda dietro e una più piccola in cabina, cosa va dove sull'ISOBUS?"
+  ],
+  "answer": "L'attrezzo si attacca alla presa a 9 poli a sgancio dietro; si stacca se l'attrezzo si sgancia. La presa in cabina serve per un terminale o una scatola in più. Metti il tappo quando non la usi e tieni fuori sporco e acqua."
+ },
+ "iso-no-show": {
+  "ask": [
+   "Il mio attrezzo non compare",
+   "Attrezzo ISOBUS non visibile",
+   "Ho attaccato la spina e lo schermo resta vuoto",
+   "La botte è collegata ma sul terminale non compare nessuna pagina e ormai è un po', cosa controllo?"
+  ],
+  "answer": "Prima aspetta: il primo caricamento di un attrezzo può durare diversi minuti. Poi controlla spina ben agganciata, contatti puliti, quadro e alimentazione attrezzo accesi, e i fusibili. Riavvia a spina collegata e controlla che la funzione UT sia attiva."
+ },
+ "iso-two-terminals": {
+  "ask": [
+   "Ho due terminali ISOBUS",
+   "L'attrezzo si apre sullo schermo sbagliato",
+   "Spostare l'attrezzo sull'altro monitor",
+   "C'è lo schermo del trattore e il mio, e le pagine dell'attrezzo escono sempre su quello che non voglio"
+  ],
+  "answer": "Ogni terminale ha un numero sul bus. Molti attrezzi hanno un'impostazione tipo \"numero VT\" o \"VT preferito\" che ne sceglie uno. Regolala nel menu dell'attrezzo, o spegni la funzione terminale sullo schermo che non vuoi."
+ },
+ "iso-isoxml": {
+  "ask": [
+   "Cosa sono ISO-XML e TASKDATA?",
+   "Caricare un lavoro dalla chiavetta",
+   "Il terminale non trova il mio file dei lavori",
+   "Il gestionale ha esportato su chiavetta e il terminale non mostra lavori, cosa ci deve essere sopra?"
+  ],
+  "answer": "ISO-XML è il formato di file ISOBUS per campi e lavori, con un file principale TASKDATA.XML, di solito in una cartella chiamata TASKDATA. Metti la cartella in cima alla chiavetta. Se la rifiuta, controlla la versione del formato accettata dal terminale."
+ },
+ "iso-prescription": {
+  "ask": [
+   "Come uso una mappa di prescrizione?",
+   "Rateo variabile dalla mappa",
+   "Lo spandiconcime deve cambiare dose a zone",
+   "Ho una mappa a zone per il concime e voglio che l'attrezzo la segua, cosa serve?"
+  ],
+  "answer": "Ti serve un attrezzo che accetta un segnale di dose, un terminale con TC-GEO o con una sua funzione mappa, e la mappa in un formato che legge, ISO-XML o shapefile. Controlla unità e dose di base, e tieni d'occhio la prima uscita."
+ },
+ "iso-non-isobus": {
+  "ask": [
+   "Il mio attrezzo non ha l'ISOBUS",
+   "Botte vecchia, la posso usare?",
+   "Avere le sezioni automatiche su una macchina vecchia",
+   "La botte è vecchia con la sua scatola, la guida può fare qualcosa o devo comprarla nuova?"
+  ],
+  "answer": "Guida e mappa del lavorato funzionano con qualsiasi attrezzo. Per le sezioni automatiche servono valvole elettriche e una centralina che riceva comandi: un computer ISOBUS aggiunto, o una scatola sezioni. Chiedi cosa va bene per la tua macchina."
+ },
+ "tyre-pressure": {
+  "ask": [
+   "Che pressione devono avere le gomme del trattore?",
+   "Le gomme sembrano sgonfie, è giusto?",
+   "Quanti bar nelle posteriori?",
+   "Attacco un attrezzo pesante e non so a quanto gonfiare"
+  ],
+  "answer": "Non c'è un numero unico. Trova il peso su ogni gomma e prendi la pressione dalla tabella del costruttore per quel carico e quella velocità. In campo usa la più bassa che la tabella permette, per la presa e per compattare meno. Controlla a gomme fredde."
+ },
+ "tyre-pressure-road": {
+  "ask": [
+   "La pressione deve essere diversa su strada e in campo?",
+   "Gonfio prima di andare su strada?",
+   "Le gomme si consumano in fretta sull'asfalto",
+   "Mezza giornata su strada e mezza ad arare, una pressione o due?"
+  ],
+  "answer": "Sì, se la tabella lo dice. In campo serve pressione bassa per risparmiare il terreno e aderire meglio; la strada veloce ne vuole di più, contro calore e usura. Troppo bassa per carico o velocità rovina la gomma. Regola quando cambi lavoro, o usa il valore del costruttore per il caso più duro."
+ },
+ "ballast": {
+  "ask": [
+   "Quanto peso metto davanti e dietro?",
+   "Il muso si alleggerisce quando sollevo",
+   "Servono le zavorre alle ruote?",
+   "Con la seminatrice dietro lo sterzo non si sente più, cosa faccio col peso?"
+  ],
+  "answer": "Solo quanto serve per il lavoro. Come regola un trattore a doppia trazione porta il 35 o 40 per cento del peso davanti, uno senza il 25 o 35. Un attrezzo portato ne chiede di più davanti, o non sterzi. Troppa zavorra brucia gasolio e compatta. Il libretto ha i valori."
+ },
+ "wheel-slip-measure": {
+  "ask": [
+   "Come misuro lo slittamento delle ruote?",
+   "Le ruote slittano troppo?",
+   "Come faccio a sapere se pattino?",
+   "Questo trattore vecchio non ha il misuratore di slittamento, si può calcolare in campo?"
+  ],
+  "answer": "Segna una gomma posteriore e due punti in campo. Conta i giri tra i due punti con l'attrezzo al lavoro, poi di nuovo con l'attrezzo alzato. Sottrai, dividi per il primo conteggio e moltiplica per 100. Con 10 giri al lavoro e 9 alzato è 10 per cento."
+ },
+ "wheel-slip-value": {
+  "ask": [
+   "Quanto slittamento va bene?",
+   "Le ruote pattinano quando tiro",
+   "Lo slittamento è al 20 per cento, e adesso?",
+   "Ho sempre pensato che lavorando il terreno le ruote non debbano slittare per niente, è vero?"
+  ],
+  "answer": "Un po' di slittamento è giusto: circa 8 o 12 per cento con la doppia trazione, 10 o 15 con due ruote motrici, in campo. Di più vuol dire aggiungere peso, abbassare la pressione entro la tabella, o alleggerire il carico. Sotto 8 per cento di solito porti troppo peso."
+ },
+ "power-hop": {
+  "ask": [
+   "Il trattore saltella quando tira",
+   "Salta come un cavallo sul secco",
+   "Trattore che galoppa",
+   "Quando tiro forte sulle stoppie secche tutto il trattore comincia a rimbalzare e devo mollare"
+  ],
+  "answer": "Molla subito, il saltellamento sforza la trasmissione. Poi metti tutte le gomme alla pressione di tabella per il peso su ogni assale. Se un trattore a doppia trazione saltella ancora, alza la pressione davanti, fino al massimo della gomma, e tieni basse le dietro. Controlla anche il peso tra gli assi."
+ },
+ "four-wheel-drive": {
+  "ask": [
+   "Quando uso la doppia trazione?",
+   "Posso lasciare la trazione anteriore tutto il giorno?",
+   "La doppia fa male su strada?",
+   "Trasporto un rimorchio su un campo bagnato e poi torno a casa, la lascio inserita?"
+  ],
+  "answer": "Inseriscila quando serve tiro: terreno bagnato o molle, sforzo forte, pendenze, caricatore sul molle. Toglila sulle strade dure, dove le gomme davanti si consumano presto e la trasmissione soffre. Inseriscila come dice il libretto, non a velocità di strada."
+ },
+ "diff-lock": {
+  "ask": [
+   "Quando uso il bloccaggio del differenziale?",
+   "Una ruota dietro gira e l'altra sta ferma",
+   "Il pedale per la ruota che slitta",
+   "Sono impantanato con una ruota che gira, posso pestare sul bloccaggio?"
+  ],
+  "answer": "Usalo quando una ruota posteriore comincia a slittare, a bassa velocità. Non inserirlo mentre una ruota gira veloce e l'altra è ferma; prima ferma le ruote. Toglilo prima di girare e mai a velocità di strada, o non sterzi."
+ },
+ "hitch-draft-position": {
+  "ask": [
+   "Cos'è il controllo di sforzo e di posizione?",
+   "Che leva uso per arare?",
+   "Il sollevatore continua a fare su e giù",
+   "Attacco la falciatrice e si alza e abbassa da sola, quale regolazione è sbagliata?"
+  ],
+  "answer": "Il controllo di posizione tiene il sollevatore a un'altezza: usalo per falciatrici, spandiconcime, botti e trasporto. Il controllo di sforzo alza e abbassa un po' per tenere il tiro costante, per aratri e coltivatori. Per la posizione metti la leva dello sforzo tutta in basso."
+ },
+ "top-link": {
+  "ask": [
+   "Quanto lungo deve essere il terzo punto?",
+   "L'attrezzo non sta in piano",
+   "In che foro metto il terzo punto?",
+   "L'aratro entra di punta ma dietro tocca appena, cosa giro?"
+  ],
+  "answer": "Allungalo o accorcialo finché il telaio è in piano alla profondità di lavoro; la lunghezza giusta cambia per ogni attrezzo. Contano anche i fori sul trattore: un foro alto fa reagire di più il controllo di sforzo, quelli bassi si usano senza. Guarda i due libretti."
+ },
+ "implement-attach": {
+  "ask": [
+   "Come attacco un attrezzo portato in sicurezza?",
+   "I perni dei bracci non si allineano",
+   "Devo stare in mezzo mentre arretro?",
+   "Sono solo e devo infilare i bracci sui perni dello spandiconcime"
+  ],
+  "answer": "Lavora su terreno piano e sodo. Non stare mai tra trattore e attrezzo se il freno a mano non è tirato, e spegni il motore prima di mettere i perni. Dopo, alzalo piano e controlla che nulla forzi, tocchi la cabina o sfili il cardano."
+ },
+ "pto-speed": {
+  "ask": [
+   "Presa di forza 540 o 1000, quale serve?",
+   "Il cardano non entra nel codolo",
+   "Posso usare un adattatore sulla presa di forza?",
+   "Ho comprato uno spandiletame usato e non so a che velocità farlo girare"
+  ],
+  "answer": "Usa la velocità per cui è fatto l'attrezzo, scritta sopra o nel libretto. Un codolo da 540 di solito ha 6 scanalature, uno da 1000 ne ha 20 o 21. Mai usare un adattatore per unirli: far girare a 1000 una macchina da 540 può romperla e lanciare pezzi."
+ },
+ "pto-shaft-length": {
+  "ask": [
+   "Quanto deve essere lungo il cardano?",
+   "Il cardano sbatte quando sollevo",
+   "Devo tagliare il cardano?",
+   "A tutto sterzo e alzato l'albero sembra quasi sfilarsi oppure andare a fondo"
+  ],
+  "answer": "Non deve mai andare a fondo e deve restare ben sovrapposto quando è allungato, in tutta la corsa di sollevamento e di sterzata. Controllalo piano a motore spento. Le protezioni lo devono coprire in entrambe le lunghezze e restare incatenate. Accorcialo solo come dice il costruttore."
+ },
+ "coupler-will-not-connect": {
+  "ask": [
+   "L'attacco idraulico non entra",
+   "Il tubo non va dentro la presa",
+   "Il maschio è duro come un sasso",
+   "Il tubo è stato al sole da ieri e adesso non riesco ad attaccarlo al trattore"
+  ],
+  "answer": "C'è pressione intrappolata. Abbassa l'attrezzo, spegni il motore e muovi avanti e indietro la leva di quel distributore. Pulisci i due capi e spingili insieme. Anche un tubo stato al sole tiene pressione. Mai allentare un raccordo in pressione: l'olio entra nella pelle."
+ },
+ "slow-lift": {
+  "ask": [
+   "L'idraulica è lenta o debole",
+   "Il sollevatore non ce la fa ad alzare",
+   "A freddo alza bene, a caldo no",
+   "Stamattina l'aratro sale lentissimo e a scatti, cos'ha?"
+  ],
+  "answer": "Prima controlla il livello dell'olio, poi il filtro idraulico e la retina in aspirazione. Se va a scatti entra aria: cerca perdite sul lato aspirazione. Se olio e filtri sono a posto, fai provare la pressione di pompa e valvola di massima."
+ },
+ "hydraulic-oil-warm": {
+  "ask": [
+   "Devo scaldare l'olio idraulico?",
+   "L'idraulica va a scatti la mattina fredda",
+   "Con la brina si parte subito?",
+   "Siamo parecchio sotto zero, quanto lascio andare il trattore prima di lavorare?"
+  ],
+  "answer": "Sì. Tieni il motore a circa metà giri senza carico prima dei lavori pesanti; in molti trattori lo stesso olio serve cambio e sollevatore, e usarlo freddo li può rovinare. Col mite bastano pochi minuti, con gelo forte oltre 20. Il libretto dà i tempi."
+ },
+ "hydraulic-oil-hot": {
+  "ask": [
+   "L'olio idraulico si scalda molto",
+   "Spia della temperatura olio idraulico",
+   "Tengo la leva e fischia",
+   "Con ventola e motore idraulico che girano tutto il giorno l'olio scotta"
+  ],
+  "answer": "Non tenere la leva quando il cilindro è a fine corsa: l'olio passa a forza dalla valvola di massima e si scalda. Pulisci radiatore dell'olio e retine, controlla il livello, e vedi che portata e ritorno dell'attrezzo siano come da suo libretto."
+ },
+ "hydraulic-leak": {
+  "ask": [
+   "Come trovo una perdita idraulica in sicurezza?",
+   "Gocciola olio sotto il trattore",
+   "Uno spruzzo fine da un tubo",
+   "Il tubo del pistone è tutto bagnato, posso passarci la mano?"
+  ],
+  "answer": "Mai cercarla con la mano: un getto a spillo può bucare la pelle. Spegni il motore, abbassa l'attrezzo, togli pressione, poi guarda. Per trovare lo spruzzo passa un cartone lungo il tubo. Cambia i tubi rovinati, non rattopparli."
+ },
+ "save-fuel": {
+  "ask": [
+   "Come consumo meno gasolio?",
+   "Il trattore beve",
+   "Marcia più alta e meno gas",
+   "Erpico con un trattore grosso a tutto gas, si può andare spendendo meno?"
+  ],
+  "answer": "Nei lavori di tiro leggero passa a una marcia più alta e riduci il gas al 70 o 80 per cento dei giri nominali: spesso risparmi circa 10 per cento. Non dove la presa di forza vuole i suoi giri. Se fa fumo nero o non riprende dando gas, scala."
+ },
+ "engine-does-not-crank": {
+  "ask": [
+   "Giro la chiave e non succede niente",
+   "Il motorino fa solo clic",
+   "Gira lentissimo",
+   "Giro la chiave e c'è silenzio, si accendono le spie ma il motore non si muove"
+  ],
+  "answer": "Prima controlla le sicurezze: frizione o freno premuti, presa di forza staccata, leve in folle, seduto al posto. Clic o giri lenti vuol dire batteria scarica o cavo cattivo: pulisci e stringi i morsetti e caricala. Mai fare ponte sul motorino, il trattore può investirti."
+ },
+ "cranks-no-start": {
+  "ask": [
+   "Il motore gira ma non parte",
+   "Il motorino gira e il motore niente",
+   "Non parte anche se la batteria è buona",
+   "Ieri andava bene, oggi gira svelto ma non prende, cosa controllo?"
+  ],
+  "answer": "Controlla che ci sia gasolio e il rubinetto aperto, e scarica l'acqua dal separatore. Anche filtro intasato o aria nei tubi lo fermano, soprattutto dopo essere rimasto a secco. Col freddo aspetta che si spenga la spia candelette. Non insistere a lungo; lascia raffreddare il motorino tra i tentativi."
+ },
+ "bleed-fuel": {
+  "ask": [
+   "Sono rimasto senza gasolio, come spurgo?",
+   "C'è aria nell'impianto del gasolio",
+   "Si spegne dopo il cambio del filtro",
+   "Il serbatoio si è svuotato in capezzagna, l'ho riempito e ancora non parte"
+  ],
+  "answer": "Riempi il serbatoio e apri il rubinetto. Molti trattori hanno la pompetta a mano o si spurgano da soli; se no apri la vite di spurgo sul filtro e pompa finché non escono più bolle. Mai allentare i tubi degli iniettori: la pressione lì entra nella pelle. Il libretto mostra la vite."
+ },
+ "cold-start": {
+  "ask": [
+   "Come metto in moto il diesel col gelo?",
+   "Col freddo non parte",
+   "Posso spruzzare l'avviamento rapido?",
+   "Meno quindici fuori e il vecchio trattore tossisce soltanto, si può aiutarlo?"
+  ],
+  "answer": "Usa candelette o preriscaldo e aspetta la spia, o attacca uno scaldamotore per qualche ora. Tieni la batteria carica e usa gasolio e olio invernali. Mai spruzzare avviamento rapido in un motore con candelette o preriscaldo in aspirazione: può esplodere."
+ },
+ "diesel-gelling": {
+  "ask": [
+   "Il gasolio si è addensato col freddo",
+   "Il filtro è pieno di paraffina",
+   "Col gelo parte e dopo un minuto si spegne",
+   "Stanotte gran gelata e non passa gasolio, posso scaldare il filtro con la fiamma?"
+  ],
+  "answer": "Mai fiamma o cannello su filtro o serbatoio. Porta il trattore al caldo o aspetta che si addolcisca, poi metti un filtro nuovo. Fai il pieno di gasolio invernale prima del gelo; l'additivo antigelo aiuta a prevenire ma va messo prima che il gasolio si paraffini."
+ },
+ "water-in-diesel": {
+  "ask": [
+   "C'è acqua nel gasolio",
+   "La spia o il bicchierino del separatore è pieno",
+   "Gasolio torbido nel vetrino",
+   "Vedo gocce e sporco nella vaschetta sotto il filtro, come la svuoto?"
+  ],
+  "answer": "A motore spento apri lo scarico sotto il separatore finché esce gasolio pulito, poi chiudi con delicatezza. Controlla ogni giorno. Se l'acqua continua a venire, è sporco il serbatoio o la tua cisterna. Col freddo umido tieni pieni i serbatoi per limitare la condensa."
+ },
+ "overheating": {
+  "ask": [
+   "Il motore si surriscalda, che faccio?",
+   "La temperatura è in rosso",
+   "Esce vapore da sotto il cofano",
+   "Falciando col caldo la lancetta sale in cima e si accende la spia"
+  ],
+  "answer": "Smetti di lavorare, parcheggia in sicurezza e lascialo al minimo senza carico qualche minuto, poi spegni. Non aprire il tappo del radiatore a caldo: esce vapore bollente. A freddo controlla liquido, cinghia e sporco su griglie e radiatore. Se manca liquido o cinghia, fermati subito."
+ },
+ "radiator-cleaning": {
+  "ask": [
+   "Come pulisco il radiatore?",
+   "Le griglie sono piene di pula",
+   "La polvere tappa la mascherina",
+   "Lavorando sulla paglia la temperatura sale ora dopo ora, cosa pulisco e come?"
+  ],
+  "answer": "Prima spegni il motore. Sfila le griglie e puliscile, poi guarda i radiatori dietro: si intasano anche quelli di idraulica e aria condizionata. Usa aria o acqua delicate, il getto forte piega le alette. Con la polvere controlla più volte al giorno."
+ },
+ "black-smoke": {
+  "ask": [
+   "Esce fumo nero dallo scarico",
+   "Fuma nero sotto sforzo",
+   "Il fumo nero è grave?",
+   "Quando tiro l'erpice a dischi pesante escono nuvole nere, più di prima"
+  ],
+  "answer": "Fumo nero vuol dire troppo gasolio per l'aria. Scala o alleggerisci il carico, poi controlla il filtro dell'aria. Se fuma ancora, fai controllare la qualità del gasolio e gli iniettori."
+ },
+ "white-smoke": {
+  "ask": [
+   "Fumo bianco dallo scarico",
+   "All'avviamento sbuffa bianco",
+   "Il fumo sa di gasolio crudo",
+   "La mattina fredda c'è fumo bianco, è un problema, e quando mi devo preoccupare?"
+  ],
+  "answer": "Un po' all'avviamento a freddo, che sparisce a caldo, di solito non è niente. Il fumo bianco che resta può essere gasolio incombusto per un iniettore guasto o gasolio scadente, o liquido che entra nel motore. Se cala il liquido di raffreddamento, fermati e fai controllare."
+ },
+ "blue-smoke": {
+  "ask": [
+   "Fumo blu dallo scarico",
+   "Il motore brucia olio",
+   "Il fumo blu è serio?",
+   "Dopo il cambio olio fuma blu, ne ho messo troppo?"
+  ],
+  "answer": "Il fumo blu è olio che brucia. Controlla il livello: troppo olio, o il tipo sbagliato, può causarlo. Se il livello è giusto e continua, fasce o gommini valvole possono essere usurati, quindi fallo guardare."
+ },
+ "oil-pressure-lamp": {
+  "ask": [
+   "Si è accesa la spia pressione olio",
+   "L'oliera rossa accesa mentre lavoro",
+   "Spia olio, posso tornare a casa?",
+   "In mezzo al campo la spia rossa dell'olio ha tremolato ed è rimasta accesa, e adesso?"
+  ],
+  "answer": "Spegni subito il motore. Aspetta, poi controlla il livello dell'olio in piano e cerca perdite. Rabbocca se è basso. Se la spia resta accesa col livello giusto, non farlo girare: trainalo o chiama il meccanico, o rovini il motore."
+ },
+ "warning-lamps": {
+  "ask": [
+   "Cosa vogliono dire le spie?",
+   "Si è accesa una luce sul cruscotto",
+   "Per questa spia mi devo fermare?",
+   "Si è acceso uno strano simbolo arancione e il trattore va ancora bene, posso continuare?"
+  ],
+  "answer": "Rosso vuol dire fermarsi subito e trovare la causa, di solito pressione olio, temperatura o freni. Giallo o ambra vuol dire attenzione e controllare presto. Una spia che resta accesa dopo l'avvio va verificata. Cerca il simbolo sul libretto, le marche sono diverse."
+ },
+ "charge-lamp": {
+  "ask": [
+   "La spia della batteria resta accesa",
+   "L'alternatore non carica",
+   "Simbolo rosso della batteria",
+   "La spia di ricarica è accesa mentre lavoro, posso andare avanti?"
+  ],
+  "answer": "L'alternatore non carica. Fermati presto e controlla la cinghia: una cinghia rotta o lenta può anche far scaldare il motore, quindi guarda la temperatura. Controlla i cavi. Se la cinghia va bene, fai riparare la ricarica prima che la batteria si scarichi."
+ },
+ "power-loss": {
+  "ask": [
+   "Il trattore ha perso potenza",
+   "Non tira più come prima",
+   "Il motore si ingolfa sotto carico",
+   "Da qualche giorno è fiacco e muore su ogni salita, da dove comincio?"
+  ],
+  "answer": "Comincia da aria e gasolio: controlla filtro dell'aria e indicatore, poi gasolio sporco o scarso e filtro del gasolio. Se il motore è solo sovraccarico, scala o alleggerisci."
+ },
+ "air-filter": {
+  "ask": [
+   "Ogni quanto pulisco il filtro dell'aria?",
+   "L'indicatore del filtro aria è rosso",
+   "Soffiare la cartuccia",
+   "Devo battere il filtro sulla ruota ogni sera per togliere la polvere?"
+  ],
+  "answer": "Fai manutenzione quando lo dice l'indicatore o il libretto, non per abitudine: ogni pulizia può rovinarlo. Non batterlo mai. Se soffi, poca pressione, al massimo circa 2 bar, dall'interno, poi cerca buchi controluce. Cambialo se rovinato o dopo poche pulizie."
+ },
+ "adblue": {
+  "ask": [
+   "Cosa devo sapere sull'AdBlue?",
+   "L'AdBlue si è gelato",
+   "Come tengo pulito l'AdBlue?",
+   "La tanica di AdBlue può stare al sole vicino al capannone tutta l'estate?"
+  ],
+  "answer": "Tienilo chiuso, pulito e al riparo dal sole, meglio sotto 25 gradi. Usa imbuto e tanica solo per quello, lo sporco rovina l'impianto di scarico. Gela a circa meno 11 e dopo scongelato si usa di nuovo. Sciacqua con acqua le gocce versate."
+ },
+ "adblue-in-diesel": {
+  "ask": [
+   "Ho messo AdBlue nel gasolio",
+   "Liquido sbagliato nel serbatoio",
+   "Gasolio nel serbatoio dell'AdBlue",
+   "Per sbaglio un po' del liquido blu è finito nel gasolio, posso consumarlo e basta?"
+  ],
+  "answer": "Non avviare il motore, o spegnilo subito se gira. L'AdBlue è quasi tutta acqua e rovina pompa e iniettori. Fai svuotare il serbatoio e controllare l'impianto. Lo stesso se è finito gasolio nel serbatoio dell'AdBlue."
+ },
+ "dpf-regeneration": {
+  "ask": [
+   "Cos'è la rigenerazione e posso fermarla?",
+   "Lampeggia la spia del filtro antiparticolato",
+   "Lo scarico diventa caldissimo",
+   "Mi chiede di pulire il filtro antiparticolato e sono su stoppie secche, che faccio?"
+  ],
+  "answer": "Il filtro dello scarico sta bruciando la fuliggine e diventa caldissimo. Lascialo finire quando è sicuro, e non rimandare sempre. Se chiede la pulizia da fermo, prima vai all'aperto, lontano da paglia, colture secche e fabbricati, e avviala come dice il libretto."
+ },
+ "greasing": {
+  "ask": [
+   "Ogni quanto ingrasso?",
+   "Quali ingrassatori devo fare?",
+   "I perni cigolano",
+   "Ingrasso il trattore solo quando mi ricordo, com'è una routine sensata?"
+  ],
+  "answer": "Segui lo schema del libretto: perni e fusi dell'assale anteriore, tiranti, sollevatore e crociere del cardano sono i punti soliti, spesso ogni 50 ore. Ingrassa di più col bagnato e nel fango, e dopo il lavaggio. Poco a ogni punto basta."
+ },
+ "daily-check": {
+  "ask": [
+   "Cosa controllo ogni mattina?",
+   "Prima di partire col trattore",
+   "Giro attorno al trattore",
+   "Voglio un controllo veloce per non avere sorprese in campo"
+  ],
+  "answer": "Fai il giro: pozze sotto, olio motore, liquido di raffreddamento, olio idraulico e gasolio, gomme e dadi ruota, cinghia, protezioni e riparo presa di forza, luci, cintura ed estintore. Poi prova freni e sterzo e guarda spegnersi le spie."
+ },
+ "winter-storage": {
+  "ask": [
+   "Come rimesso il trattore per l'inverno?",
+   "Starà fermo per mesi",
+   "Mettere via la macchina",
+   "Il trattore della mietitura non si muove fino a primavera, cosa gli faccio ora?"
+  ],
+  "answer": "Puliscilo, fai il pieno, controlla l'antigelo e cambia l'olio motore vecchio. Ingrassa, proteggi anche gli steli dei pistoni scoperti. Gonfia un po' di più le gomme. Carica la batteria e tienila carica, o toglila. Lascia la frizione staccata se il libretto lo consiglia."
+ },
+ "battery-charging": {
+  "ask": [
+   "Come carico la batteria del trattore?",
+   "La batteria è scarica dopo il fermo",
+   "Aggiungere acqua alla batteria",
+   "Posso caricarla nel capannone chiuso tutta la notte?"
+  ],
+  "answer": "Carica in un posto arieggiato, lontano da scintille e fiamme: sviluppa gas che può esplodere. Metti e togli i morsetti solo a caricabatterie spento. Mai caricare una batteria gelata. Se ha i tappi, l'acido deve coprire le piastre; rabbocca con acqua distillata."
+ },
+ "jump-start": {
+  "ask": [
+   "Come avvio il trattore con i cavi?",
+   "In che ordine vanno i cavi?",
+   "Quale cavo metto per primo?",
+   "La batteria è morta in cortile e il vicino è venuto col pick-up ad aiutare"
+  ],
+  "answer": "Solo stessa tensione, veicoli che non si toccano, in folle, freni tirati. Rosso al più scarico, poi al più di chi aiuta; nero al meno di chi aiuta, poi al metallo nudo del trattore fermo lontano dalla sua batteria. Togli al contrario. Mai avviare una batteria gelata; avvia dal sedile."
+ },
+ "air-conditioning": {
+  "ask": [
+   "L'aria condizionata non raffredda",
+   "La cabina è un forno",
+   "Il condensatore è intasato",
+   "Dalla mietitura soffia ma l'aria è poco più fresca di fuori"
+  ],
+  "answer": "Pulisci la griglia del condensatore davanti e i filtri aria esterna e ricircolo della cabina; di solito la causa è lì. Controlla la cinghia del compressore. Se è ancora caldo, fai controllare il gas da uno abilitato."
+ },
+ "cab-filter": {
+  "ask": [
+   "Che filtro cabina serve per i trattamenti?",
+   "Sento odore di prodotto in cabina",
+   "Cambiare il filtro abitacolo",
+   "Il normale filtro antipolline basta quando do i fitofarmaci?"
+  ],
+  "answer": "Il filtro antipolvere non ferma i vapori. Per i trattamenti usa un filtro a carboni attivi se la cabina e l'etichetta del prodotto lo chiedono, e cambialo come dice il costruttore, spesso ogni stagione. Non aspettare di sentire odore. Conservalo in un sacchetto."
+ },
+ "steering-play": {
+  "ask": [
+   "Quanto gioco allo sterzo è troppo?",
+   "Il volante è lasco",
+   "Su strada va a spasso",
+   "Giro il volante un bel po' prima che le ruote si muovano, conta per la guida automatica?"
+  ],
+  "answer": "Conta: il gioco può far vagare o cercare la guida automatica. Gira piano il volante avanti e indietro e guarda ogni snodo dalla scatola guida alle ruote: tiranti, testine, perno assale, mozzi. Cambia o stringi ciò che si muove prima di regolare lo sterzo."
+ },
+ "kingpin-wear": {
+  "ask": [
+   "Come controllo l'usura dell'assale anteriore?",
+   "La ruota davanti balla",
+   "Controllare le testine dello sterzo",
+   "Le gomme davanti si consumano strano e sento un colpo davanti quando giro"
+  ],
+  "answer": "Parcheggia in sicurezza, freno tirato, motore spento, e sostieni l'assale con la ruota sollevata. Fai leva sulla ruota su e giù e spingi di lato guardando fusi, cuscinetti e testine. Ogni gioco evidente va riparato; ingrassare di nuovo lo nasconde soltanto."
+ },
+ "wheel-nuts": {
+  "ask": [
+   "Quando ristringo i dadi delle ruote?",
+   "Un dado della ruota è lento",
+   "Coppia di serraggio delle ruote",
+   "Ieri ho cambiato la carreggiata, basta stringere una volta?"
+  ],
+  "answer": "Dopo ogni lavoro alle ruote, ristringi dopo le prime ore di lavoro e ancora finché i dadi restano stretti, e controlla spesso su un trattore nuovo. Usa la chiave dinamometrica e il valore del libretto, cambia per modello e assale. Mai guidare con una ruota lenta."
+ },
+ "towing": {
+  "ask": [
+   "Dove attacco la fune di traino sul trattore?",
+   "Il trattore è impantanato, tiralo fuori",
+   "Catena al terzo punto?",
+   "Voglio tirare fuori dal fosso un rimorchio pesante, dove fisso la catena in sicurezza?"
+  ],
+  "answer": "Tira solo dal gancio di traino o dal punto di traino del costruttore. Mai dal terzo punto, dall'assale posteriore o da sopra il gancio: il trattore può ribaltarsi all'indietro in un attimo. Tira piano, senza strappi, e tieni tutti lontani dalla catena."
+ },
+ "trailer-coupling": {
+  "ask": [
+   "Come aggancio e sgancio il rimorchio in sicurezza?",
+   "Attaccare il rimorchio",
+   "Devo stare in mezzo?",
+   "Sto arretrando da solo verso il rimorchio, qual è l'ordine sicuro?"
+  ],
+  "answer": "Prima di andare in mezzo, tira il freno a mano, spegni il motore e togli la chiave. Dopo l'aggancio controlla che perno o fermo sia chiuso e dai un piccolo strappo di prova. Prima di sganciare, frena e metti i cunei al rimorchio perché non si muova."
+ },
+ "air-brakes": {
+  "ask": [
+   "Come collego i freni ad aria del rimorchio?",
+   "Tubi dell'aria rosso e giallo",
+   "I freni del rimorchio non si sbloccano",
+   "Ho un rimorchio grosso con due tubi dell'aria, quale va dove e cosa controllo?"
+  ],
+  "answer": "Prima tira entrambi i freni di stazionamento. Pulisci gli innesti, collega il giallo, il segnale del freno, e poi il rosso, l'alimentazione. Se il rimorchio si muove, stacca subito il rosso. Lascia caricare l'aria e prova i freni prima della strada. Sgancia solo col freno di stazionamento del rimorchio tirato."
+ },
+ "air-tank-drain": {
+  "ask": [
+   "Devo scaricare il serbatoio dell'aria del rimorchio?",
+   "Esce acqua dal serbatoio dell'aria",
+   "I freni gelano d'inverno",
+   "I freni ad aria fanno strano col gelo, può esserci acqua dentro?"
+  ],
+  "answer": "Sì. L'aria compressa lascia acqua e olio nei serbatoi, che possono rovinare o gelare i freni. Apri lo scarico sotto ogni serbatoio regolarmente, ogni giorno col tempo umido o gelato, finché esce solo aria, poi chiudi."
+ },
+ "slope-tractor": {
+  "ask": [
+   "Come lavoro in sicurezza in pendenza?",
+   "Il campo è molto ripido",
+   "Ho paura di ribaltarmi",
+   "Devo lavorare la riva dietro casa, da che parte la prendo?"
+  ],
+  "answer": "Allaccia la cintura e guida solo un trattore con cabina di sicurezza. Evita pendii bagnati o gelati e i bordi dei fossi. Gira verso monte e scendi dritto con una marcia bassa scelta in cima, mai in folle. Se hai dubbi, lascia stare quel terreno."
+ },
+ "power-line-contact": {
+  "ask": [
+   "La macchina ha toccato la linea elettrica",
+   "La barra è impigliata nei fili",
+   "Scintille dal cavo in alto, aiuto",
+   "L'irroratrice chiusa è finita nei cavi e sono ancora seduto sul trattore"
+  ],
+  "answer": "Resta in cabina e tieni lontani tutti. Se riesci, allontana la macchina dalla linea guidando. Chiama la società elettrica e il numero di emergenza. Solo se brucia: salta lontano a piedi uniti, mai toccare insieme macchina e terra, e vai via a saltelli, sempre a piedi uniti. Torna solo quando ti dicono che la linea è senza corrente."
+ },
+ "power-line-avoid": {
+  "ask": [
+   "Come sto lontano dalle linee aeree?",
+   "Ho una linea elettrica che attraversa il campo",
+   "Fili della luce sopra la testa",
+   "Prima di irrorare un campo nuovo in affitto con i pali, a cosa devo pensare?"
+  ],
+  "answer": "Individua le linee prima di cominciare e studia percorso e accessi per starne alla larga. Apri o chiudi le barre, alza i ribaltabili e solleva i carichi ben lontano. Considera ogni linea sotto tensione. Non giudicare la distanza a occhio: chiedi al gestore della linea quanto puoi avvicinarti."
+ },
+ "electric-shock": {
+  "ask": [
+   "Qualcuno ha preso la scossa",
+   "Ha ancora in mano il cavo sotto tensione",
+   "Folgorato con la saldatrice",
+   "Il mio collega è attaccato a una prolunga rovinata e non riesce a mollare, che faccio?"
+  ],
+  "answer": "Chiama il numero di emergenza. Stai molto lontano da una linea ad alta tensione. Con presa o cavo: non toccare la persona finché c'è corrente, prima stacca la corrente. Se non puoi, mettiti su qualcosa di asciutto e sposta il cavo con una scopa di legno asciutta. Se non respira, comincia il massaggio cardiaco. Anche se sembra tutto a posto: dal medico."
+ },
+ "pto-entanglement": {
+  "ask": [
+   "Uno è rimasto preso nel cardano",
+   "I vestiti si sono arrotolati sull'albero",
+   "Aiuto, il cardano l'ha agganciato",
+   "Mio padre è impigliato nella trasmissione dello spandiletame e il trattore è ancora acceso"
+  ],
+  "answer": "Spegni il motore, togli la chiave e chiama il numero di emergenza. Mai far girare all'indietro l'albero col motore, e lascia che a liberarlo siano i soccorritori. Premi forte sulla ferita se sanguina molto. Tieni la persona al caldo e ferma. Se non respira, comincia il massaggio cardiaco."
+ },
+ "pto-safety": {
+  "ask": [
+   "Come sto sicuro vicino alla presa di forza?",
+   "La protezione del cardano è rotta",
+   "Posso scavalcare l'albero che gira?",
+   "Mi capita di sporgermi sopra il cardano in moto per controllare, è davvero pericoloso?"
+  ],
+  "answer": "L'albero si avvolge i vestiti attorno in meno di un secondo. Stacca la presa di forza e spegni il motore prima di avvicinarti, pulire o regolare. Mai scavalcare un albero che gira. Non togliere mai le protezioni, e cambia quelle rotte. Porta abiti aderenti e lega i capelli lunghi."
+ },
+ "unblock-machine": {
+  "ask": [
+   "Pressa o falciatrice intasata, come la libero?",
+   "C'è qualcosa incastrato nella testata",
+   "Posso tirare con la macchina accesa?",
+   "Il prodotto è fermo nell'imboccatura e basterebbe un secondo per strapparlo via"
+  ],
+  "answer": "Non tirare mai finché può muoversi. Stacca la trasmissione, spegni il motore, togli la chiave e aspetta che tutto sia fermo. Puntella le parti alzate. Poi libera, con un attrezzo dove puoi."
+ },
+ "under-raised-implement": {
+  "ask": [
+   "Posso lavorare sotto un attrezzo alzato?",
+   "Cambiare i vomeri sotto l'aratro",
+   "Basta il sollevatore idraulico a tenerlo?",
+   "Devo ingrassare sotto e l'attrezzo è solo appeso al sollevatore"
+  ],
+  "answer": "No, se lo tiene solo l'idraulica: può scendere piano o cadere di colpo. Appoggialo su cavalletti o blocchi solidi, poi spegni il motore e togli la chiave prima di andare sotto."
+ },
+ "tractor-tipping": {
+  "ask": [
+   "Che faccio se il trattore si ribalta?",
+   "Sta andando giù di lato",
+   "Devo saltare fuori?",
+   "Sono su una riva e sento le ruote a monte che si alzano, cosa faccio in quel momento?"
+  ],
+  "answer": "Resta in cabina, stringi forte il volante e non provare a saltare. La cintura ti tiene dentro il telaio che ti protegge, quindi allacciala prima che succeda. Senza cabina o roll bar niente ti protegge: stai lontano dai pendii. Non portare mai attrezzi sciolti in cabina: volano in giro."
+ },
+ "overturn-casualty": {
+  "ask": [
+   "Il trattore si è ribaltato addosso a uno",
+   "È schiacciato sotto il trattore",
+   "Persona intrappolata sotto la macchina",
+   "Ho trovato il vicino sotto il trattore rovesciato, il motore va ancora, cosa faccio prima?"
+  ],
+  "answer": "Chiama il numero di emergenza. Avvicinati al trattore da monte, mai dal lato dove potrebbe rotolare, e attento al fuoco dal carburante versato. Spegni il motore se puoi farlo senza rischio, e blocca le ruote perché niente si muova. Non sollevare il trattore, ci pensano i soccorritori. Premi sulle ferite che sanguinano e controlla il respiro."
+ },
+ "machine-fire": {
+  "ask": [
+   "Il trattore o la mietitrebbia va a fuoco",
+   "Fumo e fiamme dal vano motore",
+   "Brucia la pressa",
+   "Sento puzza di bruciato e vedo fiamme vicino allo scarico della trebbia, e adesso?"
+  ],
+  "answer": "Fermati, spegni il motore, esci e chiama il numero di emergenza. Usa l'estintore solo su un fuoco piccolo e con la via di fuga alle spalle. Stai ben lontano, dalla parte da cui viene il vento, così fumo e fiamme vanno via da te: gomme e tubi possono scoppiare."
+ },
+ "fire-prevention": {
+  "ask": [
+   "Come evito che la mietitrebbia prenda fuoco?",
+   "Polvere e pula si accumulano sul motore",
+   "Che estintori devo portare?",
+   "Settimana secca e ventosa, cosa posso fare prima di partire per ridurre il rischio d'incendio?"
+  ],
+  "answer": "Soffia via pula e polvere ogni giorno, soprattutto vicino a scarico e motore. Ripara le perdite di gasolio e olio e controlla cuscinetti caldi e fili rovinati. Tieni due estintori sulla mietitrebbia, e un trattore con erpice a dischi vicino per fare una fascia tagliafuoco."
+ },
+ "oil-injection": {
+  "ask": [
+   "Uno spruzzo d'olio idraulico mi è entrato nella pelle",
+   "Una perdita a spillo mi ha bucato il dito",
+   "La pistola del grasso mi ha iniettato grasso nella mano",
+   "È solo un puntino fatto dal tubo e non fa quasi male, serve davvero il medico?"
+  ],
+  "answer": "Vai subito in ospedale, anche se sembra piccolo e non fa male: serve un'operazione, e aspettare può costarti la mano. Non schiacciare la ferita, niente ghiaccio, non mangiare né bere. Di' che è entrato olio ad alta pressione, e porta il nome dell'olio."
+ },
+ "chemical-in-eye": {
+  "ask": [
+   "Mi è schizzato un prodotto chimico nell'occhio",
+   "Concentrato del trattamento negli occhi",
+   "L'occhio mi brucia forte, aiuto",
+   "Riempiendo mi è schizzato il prodotto e ora un occhio brucia, cosa faccio prima?"
+  ],
+  "answer": "Tieni subito l'occhio sotto acqua che scorre piano, per almeno 20 minuti, palpebre aperte, in modo che non vada nell'altro occhio. Togli le lenti a contatto se è facile. Intanto qualcuno chiami il numero di emergenza. Porta con te l'etichetta."
+ },
+ "chemical-on-skin": {
+  "ask": [
+   "Ho rovesciato fitofarmaco o acido sulla pelle",
+   "Ho i vestiti zuppi di prodotto chimico",
+   "Ustione da acido sul braccio",
+   "La tanica si è rotta versando e mi è colata nello stivale, che faccio?"
+  ],
+  "answer": "Chiama il numero di emergenza. Togli con i guanti i vestiti sporchi di prodotto e spazzola via la polvere secca dalla pelle. Poi sciacqua con molta acqua corrente per circa un'ora. Non metterci altro. Conserva l'etichetta per il medico."
+ },
+ "slurry-gas": {
+  "ask": [
+   "Uno è svenuto vicino alla vasca del liquame",
+   "Mi gira la testa mentre miscelo il liquame",
+   "Puzza di uova marce",
+   "Il mio collega è caduto svenuto vicino alla vasca col miscelatore acceso, entro?"
+  ],
+  "answer": "Non entrare: muore anche chi entra per aiutare. Resta all'aria pulita, chiama il numero di emergenza e di' che è gas da liquame. Prima di miscelare scegli un giorno ventoso, porta fuori persone e animali, apri tutto e stai lontano per i primi 30 minuti. Del naso non puoi fidarti."
+ },
+ "silo-gas": {
+  "ask": [
+   "Il gas del silo è pericoloso dopo il riempimento?",
+   "Nebbia giallastra o odore di candeggina al silo",
+   "Quando posso salire nel silo?",
+   "Abbiamo riempito il silo a torre di mais pochi giorni fa e uno vuole entrare a livellare"
+  ],
+  "answer": "Sì, può uccidere, e il danno può farsi sentire solo ore dopo. Si forma nelle prime tre settimane dal riempimento: stai fuori, e arieggia il silo prima che qualcuno entri. Se l'hai respirato vai subito dal medico, anche se stai bene. Se uno è a terra là dentro, non entrare: chiama il numero di emergenza."
+ },
+ "grain-bin": {
+  "ask": [
+   "Posso entrare nel silo del grano?",
+   "Il grano ha fatto ponte e non scende",
+   "Qualcuno sta sprofondando nel grano",
+   "Lo scarico è intasato e pensavo di scendere sopra a smuoverlo, va bene?"
+  ],
+  "answer": "No: il grano che scorre ti tira sotto in pochi secondi, e una crosta può cedere. Spegni la coclea, bloccala e libera l'intasamento da fuori. Se il grano ha intrappolato qualcuno: coclea ferma, non entrare, chiama il numero di emergenza e lascia accesa la ventola di aerazione senza riscaldamento."
+ },
+ "heatstroke": {
+  "ask": [
+   "Uno ha un colpo di calore",
+   "È confuso e scotta",
+   "Mi gira la testa e ho nausea dal caldo",
+   "Il mio aiutante non suda più, straparla e scotta, cosa faccio?"
+  ],
+  "answer": "Confuso, pelle bollente, convulsioni o svenuto: chiama il numero di emergenza, porta la persona all'ombra e raffreddala subito con panni bagnati e facendole aria. Se sviene ma respira, girala sul fianco. Se ha solo capogiri e suda: ombra, acqua da bere, rinfresca la pelle, e chiama se dopo 30 minuti non va meglio."
+ },
+ "sting-allergy": {
+  "ask": [
+   "Punto da una vespa e mi sto gonfiando",
+   "Allergia alle punture di api",
+   "Dopo la puntura mi si chiude la gola",
+   "Pochi minuti dopo la puntura mi si gonfiano le labbra e faccio fatica a respirare"
+  ],
+  "answer": "Respiro difficile, gola o lingua gonfie o senso di svenimento: usa subito la penna di adrenalina se c'è, e chiama il numero di emergenza. Sdraiati a gambe alzate, o stai seduto se respiri male, e non alzarti. Togli dalla pelle il pungiglione dell'insetto. Se dopo 5 minuti non va meglio, usa una seconda penna."
+ },
+ "severe-bleeding": {
+  "ask": [
+   "Perdo tanto sangue, cosa faccio?",
+   "Un taglio profondo che non si ferma",
+   "Il sangue schizza",
+   "Mi sono tagliato con la lama della falciatrice, sanguina a fiotti e sono solo"
+  ],
+  "answer": "Premi forte sulla ferita con un panno pulito e non mollare. Chiama il numero di emergenza, telefono in vivavoce. Lascia dentro ciò che è conficcato e premi accanto. Se il panno è zuppo, prendine uno nuovo e premi più forte. Se un braccio o una gamba sanguina ancora molto, chiedi al telefono se mettere un laccio emostatico."
+ },
+ "burns": {
+  "ask": [
+   "Come si cura una scottatura?",
+   "Mi sono bruciato sullo scarico caldo",
+   "Liquido del radiatore bollente sul braccio",
+   "Ho toccato il collettore e la pelle fa le bolle, ci metto un po' di grasso?"
+  ],
+  "answer": "Tienila sotto acqua fresca corrente per 20 minuti. Togli anelli e vestiti vicini, ma niente di ciò che è attaccato. Poi coprila senza stringere con pellicola per alimenti. Niente creme, niente burro, non bucare le bolle. Se è estesa, profonda, sul viso, o da corrente o prodotti chimici, chiama il numero di emergenza."
+ },
+ "working-alone": {
+  "ask": [
+   "Lavoro da solo, come sto al sicuro?",
+   "Nessuno sa dove sono",
+   "Sono fuori copertura del telefono",
+   "Vado a fare trattamenti tardi in campi lontani da solo, che accordo prendo a casa?"
+  ],
+  "answer": "Di' a qualcuno dove vai e quando torni, e fissate orari per sentirvi e cosa fare se ne salti uno. Fai in modo di poter chiamare aiuto se ti fai male. Lascia i lavori rischiosi, come quelli a vasche o liquame, per quando c'è qualcuno con te."
+ },
+ "children": {
+  "ask": [
+   "Il bambino può salire sul trattore con me?",
+   "I bambini giocano nel cortile",
+   "Passeggero in cabina",
+   "Il mio piccolo vuole stare seduto vicino a me mentre guido, va bene?"
+  ],
+  "answer": "I bambini piccoli non devono stare sul trattore: cadono, ti distraggono o toccano una leva. In molti paesi la legge lo vieta. Dai loro un posto recintato per giocare, lontano dal lavoro. Quando lasci una macchina, abbassa tutto, tira il freno e togli la chiave."
+ },
+ "thunderstorm": {
+  "ask": [
+   "Fulmini mentre sono in campo",
+   "Sta arrivando il temporale",
+   "La cabina del trattore protegge dai fulmini?",
+   "Sento tuonare e sono in mezzo al campo con un trattore vecchio senza cabina"
+  ],
+  "answer": "Fermati e vai in un edificio o in una cabina chiusa di metallo, finestrini chiusi, e non toccare metallo. Un trattore aperto non ti protegge: lascialo. Stai lontano da alberi, pali e recinzioni di filo. Riprendi 30 minuti dopo l'ultimo tuono."
+ },
+ "road-wide-implement": {
+  "ask": [
+   "Cosa controllo prima di andare su strada?",
+   "Attrezzo largo su strada",
+   "Devo unire i pedali del freno?",
+   "Devo attraversare il paese col coltivatore largo all'imbrunire, come faccio in sicurezza?"
+  ],
+  "answer": "Chiudi e blocca l'attrezzo, unisci i pedali del freno, togli il bloccaggio del differenziale, metti le spine. Luci, lampeggiante e cartello di veicolo lento puliti e visibili. Tieni peso davanti per sterzare. Rallenta prima delle curve. Regole su larghezza, scorta e luci dipendono dal tuo paese."
+ },
+ "tiredness": {
+  "ask": [
+   "Sono stanchissimo ma il lavoro va fatto",
+   "Mi addormento al volante",
+   "Mi cala la testa di continuo",
+   "Con la guida automatica di notte mi viene sonno, cosa aiuta?"
+  ],
+  "answer": "Fermati quando l'attenzione se ne va: la stanchezza rallenta i riflessi. Un pisolino di circa 20 minuti aiuta, poi svegliati bene prima di lavori rischiosi. Fai molta attenzione a fine giornata e tra le 2 e le 6 del mattino, e dividi il carico."
+ },
+ "cpr": {
+  "ask": [
+   "Una persona non respira",
+   "Come si fa il massaggio cardiaco?",
+   "È crollato e non respira più",
+   "Mio padre è a terra, non risponde e non vedo che respira"
+  ],
+  "answer": "Chiama il numero di emergenza, telefono in vivavoce. Stendi la persona sulla schiena, metti entrambe le mani al centro del petto e spingi giù di 5 o 6 cm, due volte al secondo, senza pause. Manda qualcuno a prendere un defibrillatore: l'apparecchio ti dice cosa fare. Continua finché arrivano i soccorsi."
+ },
+ "unconscious": {
+  "ask": [
+   "Uno è incosciente ma respira",
+   "È svenuto però respira",
+   "Posizione laterale di sicurezza",
+   "È caduto dal rimorchio e non risponde, ma il petto va su e giù"
+  ],
+  "answer": "Chiama il numero di emergenza. Metti la persona sul fianco con la testa piegata indietro, così le vie aeree restano libere; dopo una caduta tieni testa e schiena in linea. Controlla sempre il respiro: se si ferma, girala sulla schiena e comincia il massaggio cardiaco. Non dare niente da bere."
+ },
+ "heart-attack": {
+  "ask": [
+   "È un infarto?",
+   "Ho un dolore al petto",
+   "Un peso sul petto e mi fa male il braccio",
+   "Il mio vicino si tiene il petto ed è diventato grigio"
+  ],
+  "answer": "Dolore che stringe il petto, spesso fino a braccio, collo o mascella, sudore, fatica a respirare: chiama subito il numero di emergenza. Ferma il trattore, siediti appoggiato all'indietro e non fare altro. Non guidare tu. Se qualcuno sviene e non respira, comincia il massaggio cardiaco."
+ },
+ "stroke": {
+  "ask": [
+   "È un ictus?",
+   "Ha la bocca storta da un lato",
+   "All'improvviso parla a vanvera",
+   "Mio padre non riesce ad alzare il braccio e lo capisco a fatica"
+  ],
+  "answer": "Fai sorridere la persona, falle alzare entrambe le braccia e dire una frase. Se la bocca pende da un lato, un braccio cade o le parole sono confuse, chiama subito il numero di emergenza, anche se poi passa. Ricorda quando è cominciato. Non dare da mangiare né da bere."
+ },
+ "choking": {
+  "ask": [
+   "Qualcuno sta soffocando",
+   "Ha qualcosa bloccato in gola",
+   "Il boccone gli è andato di traverso, aiuto",
+   "Stava mangiando e adesso non riesce a respirare"
+  ],
+  "answer": "Se riesce a tossire, lascialo tossire. Se no, piegalo in avanti e dai cinque colpi forti tra le scapole, poi abbraccialo da dietro, col pugno sopra l'ombelico, e dai cinque strette forti in dentro e in alto. Alterna colpi e strette, e chiama il numero di emergenza. A un lattante mai le strette alla pancia, ma cinque spinte al centro del petto. Se sviene, comincia il massaggio cardiaco."
+ },
+ "choking-baby": {
+  "ask": [
+   "Il mio neonato sta soffocando",
+   "Neonato soffoca, aiuto",
+   "Il bebè ha ingoiato qualcosa, diventa blu e non fa nessun suono",
+   "Che cosa faccio se un bambino sotto un anno si strozza?"
+  ],
+  "answer": "Metti il piccolo a faccia in giù sulla tua coscia, per il lungo, tienigli la testa, più bassa del corpo, e dai cinque colpi secchi tra le scapole con la base del palmo della mano. Poi giralo a faccia in su e con due dita dai cinque spinte secche al centro del petto. Continua alternando e chiama il numero di emergenza. Non premere mai sulla pancia. Se sviene, dillo al telefono: ti dicono cosa fare."
+ },
+ "broken-bone": {
+  "ask": [
+   "Credo di avere un osso rotto",
+   "Si è rotto una gamba",
+   "È caduta e non riesce ad appoggiare il piede",
+   "La mucca mi ha dato un calcio e ho il braccio storto"
+  ],
+  "answer": "Tienilo fermo com'è, e sostienilo sopra e sotto la frattura con una giacca o un cuscino. Non raddrizzarlo mai. Premi un panno pulito sulla ferita che sanguina. Se non può muoversi, se si vede l'osso, o se mano o piede sono intorpiditi, chiama il numero di emergenza. Altrimenti vai in ospedale, senza mangiare né bere."
+ },
+ "hypothermia": {
+  "ask": [
+   "Una persona è assiderata",
+   "È caduto nell'acqua gelata",
+   "Come si scalda uno infreddolito?",
+   "L'abbiamo trovato nella neve, è piuttosto assonnato"
+  ],
+  "answer": "Porta la persona al caldo o al riparo dal vento, togli i vestiti bagnati e coprila bene, anche la testa. Se è ben sveglia, dalle una bevanda calda senza alcol e qualcosa di dolce. Niente bagno caldo, niente sfregamenti. Se è confusa o assonnata, chiama il numero di emergenza."
+ },
+ "soil-dry-enough": {
+  "ask": [
+   "Il terreno è abbastanza asciutto per entrare?",
+   "Ha piovuto tutta la settimana, posso già entrare in campo?",
+   "Troppo bagnato per lavorare?",
+   "Voglio arare ma la terra è ancora untuosa, come capisco se è pronta?"
+  ],
+  "answer": "Scava alla profondità di lavoro e stringi una manciata. Se riesci a farne un salamino sottile di circa 3 mm senza che si sbricioli, non entrare: impasteresti e compatteresti. Se si sbriciola, va bene. Controlla anche sotto, sopra secco può nascondere il bagnato."
+ },
+ "compaction-signs": {
+  "ask": [
+   "Come vedo il terreno compattato?",
+   "L'acqua ristagna nelle carreggiate",
+   "Le radici vanno di lato, cosa c'è sotto?",
+   "Certe strisce rendono poco ogni anno e lì la terra quando scavo è un mattone"
+  ],
+  "answer": "Guarda se l'acqua ristagna in carreggiate e testate, se ci sono zolle che restano dure e piante deboli o irregolari. Scava una buca: uno strato fitto e radici che girano di lato lo mostrano. Anche un'asta spinta nel terreno umido trova lo strato duro."
+ },
+ "compaction-prevent": {
+  "ask": [
+   "Come evito di compattare il terreno?",
+   "Le macchine mi stanno rovinando la terra",
+   "Cosa faccio perché la terra non diventi cemento?",
+   "Con mezzi pesanti tutta la stagione, come rovinare il meno possibile la struttura?"
+  ],
+  "answer": "Soprattutto stai fuori col terreno bagnato. Passa sempre nelle stesse carreggiate, perché il danno più grosso lo fa il primo passaggio. Tieni le gomme alla pressione minima ammessa dal costruttore, e lascia rimorchi e camion sul bordo del campo."
+ },
+ "axle-load": {
+  "ask": [
+   "Un asse pesante compatta il sottosuolo?",
+   "Il rimorchio carico è troppo pesante per il campo?",
+   "Quanto può pesare un asse?",
+   "Ho messo gomme larghe e morbide alla botte, quindi sotto il peso non conta più, vero?"
+  ],
+  "answer": "La pressione bassa protegge soprattutto lo strato di sopra. In profondità conta il peso su ogni asse. Su terreno umido cerca di stare sotto circa 6 tonnellate per asse; intorno a 10 tonnellate si compatta quasi sempre il sottosuolo, e il danno resta per anni."
+ },
+ "plough-pan": {
+  "ask": [
+   "Come risolvo la suola di lavorazione?",
+   "Strato duro appena sotto l'aratura",
+   "Devo ripuntare o no?",
+   "A trenta centimetri c'è come un pavimento perché aro sempre alla stessa profondità, che faccio?"
+  ],
+  "answer": "Prima scava e trova a che profondità è lo strato duro. Smuovi solo col terreno asciutto, e appena sotto la suola. La terra smossa si ricompatta facilmente, quindi cambia la causa: lavori sul bagnato, stessa profondità ogni anno, traffico pesante."
+ },
+ "spade-test": {
+  "ask": [
+   "Come si fa la prova della vanga?",
+   "Voglio guardare la struttura del terreno",
+   "Come capisco se la terra è sana senza laboratorio?",
+   "Non l'ho mai fatto, come giudico il terreno solo con la vanga?"
+  ],
+  "answer": "Con il terreno umido, tira fuori una zolla profonda una vangata e aprila con le mani. Grumi piccoli e tondi, pori e tante radici sono buoni. Blocchi grossi, spigolosi e fitti che si rompono a fatica sono cattivi. Confronta un punto buono, come un bordo del campo, con uno scadente."
+ },
+ "soil-texture-feel": {
+  "ask": [
+   "Come riconosco il tipo di terreno con le mani?",
+   "È argilla o medio impasto?",
+   "Sabbioso, limoso o argilloso, come controllo?",
+   "Non ho analisi e voglio sapere all'incirca quanto è pesante la mia terra"
+  ],
+  "answer": "Inumidisci un po' di terra, lavorala liscia e spremine un nastro tra pollice e indice. La sabbia non ne fa, il medio impasto uno corto di circa 2,5 cm, l'argilla uno lungo di 5 cm o più. L'analisi di laboratorio dà il valore esatto."
+ },
+ "sand-or-clay": {
+  "ask": [
+   "Cosa vuol dire il mio tipo di terreno per i lavori?",
+   "Differenza tra terra sabbiosa e argillosa",
+   "Perché il vicino semina prima di me?",
+   "Il campo ha un dosso sabbioso e una parte bassa pesante, in cosa si comportano diverso?"
+  ],
+  "answer": "La sabbia drena in fretta, si scalda presto, resta asciutta e povera di nutrienti. L'argilla trattiene acqua e nutrienti ma si scalda piano, si impasta da bagnata ed è dura da secca. Il limo è fertile ma si compatta e fa crosta facilmente. Il medio impasto è il più facile."
+ },
+ "crust": {
+  "ask": [
+   "Dopo il temporale si è formata la crosta",
+   "Le piantine non riescono a bucare",
+   "Rompere la crosta prima che nasca la coltura",
+   "Ha diluviato dopo la semina e la superficie è sigillata, devo fare qualcosa?"
+  ],
+  "answer": "Scava qualche piantina per vedere se è bloccata sotto la crosta. Un passaggio leggero con un rompicrosta rotativo o un attrezzo leggero simile può romperla. Fallo presto, con delicatezza, e guarda dietro che non strappi o tagli le piante."
+ },
+ "ph-target": {
+  "ask": [
+   "A che pH del terreno devo puntare?",
+   "La mia terra è troppo acida?",
+   "pH per grano e prato",
+   "Il laboratorio dice 5,4, è un problema per le colture?"
+  ],
+  "answer": "Per la maggior parte dei seminativi su terreni minerali punta a circa 6,5, per il prato circa 6 o 6,3. Barbabietola, orzo e trifoglio gradiscono fino a 7. Le torbe vanno bene più basse, circa 5,3 o 6. Calcita se l'analisi dice che sei sotto."
+ },
+ "liming": {
+  "ask": [
+   "Come do la calce?",
+   "Quanta calce in una volta?",
+   "Il campo ha bisogno di calcitazione, consigli?",
+   "Ho l'analisi e devo dare tanta calce, posso darla tutta in una volta?"
+  ],
+  "answer": "Basati su un'analisi recente. Interra la calce nel terreno lavorato. Dove non lavori, come nel prato, non darne più di circa 7,5 t/ha in una volta e il resto dopo. Tieni urea o liquame lontani dalla calce fresca, o perdi azoto."
+ },
+ "soil-sampling": {
+  "ask": [
+   "Come si prende un campione di terreno?",
+   "Analisi del terreno, quanti buchi e quanto fondi?",
+   "Dove buco per l'analisi?",
+   "Voglio un'analisi fatta bene di tutto il campo, come raccolgo la terra?"
+  ],
+  "answer": "Cammina a zig zag, prendi 15 o 20 carote fino alla profondità di lavoro e mescolale in un solo campione. Campiona a parte le zone diverse e salta i punti strani. In sodo o prato prendine anche uno superficiale per il pH. Ripeti ogni 2 o 5 anni, più spesso su sabbia o colture spinte."
+ },
+ "humus": {
+  "ask": [
+   "Come aumento l'humus?",
+   "La terra è stanca e chiara",
+   "A cosa serve la sostanza organica?",
+   "Il terreno si assesta e si asciuga più in fretta di prima, cosa gli ridà vita?"
+  ],
+  "answer": "Restituisci più di quello che togli: lascia i residui, spandi letame, semina colture di copertura e metti prato o trifoglio in rotazione, e lavora meno. Trattiene l'acqua e tiene uniti i grumi. Conta anni, non una stagione."
+ },
+ "lack-nitrogen": {
+  "ask": [
+   "Com'è la carenza di azoto?",
+   "La coltura è pallida e gialla dal basso",
+   "Le foglie basse ingialliscono",
+   "Tutto il campo è verde chiaro e le foglie vecchie muoiono, cos'è?"
+  ],
+  "answer": "Le piante sono pallide e piccole, e le foglie più vecchie, in basso, ingialliscono per prime. Terreno bagnato, freddo o compatto può sembrare uguale, quindi scava e guarda le radici, e conferma con un'analisi di foglie o terreno."
+ },
+ "lack-phosphorus": {
+  "ask": [
+   "Com'è la carenza di fosforo?",
+   "Foglie viola sul mais",
+   "Foglie scure rossastre",
+   "La coltura giovane è stentata e le foglie vecchie sono verde scuro con sfumature viola, idee?"
+  ],
+  "answer": "Le piante restano stentate, e le foglie vecchie diventano verde scuro con punte e bordi rossastri o viola, poi muoiono. Conferma con analisi di terreno o foglie prima di spendere, perché anche altri stress colorano le foglie."
+ },
+ "lack-potassium": {
+  "ask": [
+   "Com'è la carenza di potassio?",
+   "I bordi delle foglie sembrano bruciati",
+   "Orli marroni sulle foglie vecchie",
+   "Le foglie basse sono gialle sul margine e poi seccano, di cosa hanno bisogno?"
+  ],
+  "answer": "Di solito i bordi delle foglie più vecchie ingialliscono, poi diventano marroni e secchi, mentre il centro resta verde. Siccità, sale o danni da trattamento possono sembrare uguali, quindi conferma con analisi di terreno o foglie."
+ },
+ "lack-sulphur": {
+  "ask": [
+   "Com'è la carenza di zolfo?",
+   "Foglie nuove gialle, vecchie verdi",
+   "La colza ha poco zolfo?",
+   "Sembra fame di azoto ma si vede prima sulle foglie più giovani, cos'è?"
+  ],
+  "answer": "Le foglie più giovani, in alto, diventano pallide o gialle, mentre la carenza di azoto parte dalle foglie vecchie in basso. L'analisi fogliare lo dice con certezza."
+ },
+ "lack-magnesium": {
+  "ask": [
+   "Com'è la carenza di magnesio?",
+   "Strisce tra le nervature verdi sulle foglie vecchie",
+   "Foglie gialle marmorizzate",
+   "Le nervature restano verdi ma in mezzo la foglia diventa gialla in basso, perché?"
+  ],
+  "answer": "Sulle foglie vecchie il tessuto tra le nervature ingiallisce mentre le nervature restano verdi. Se peggiora sale verso l'alto. Controlla con un'analisi di terreno o foglie."
+ },
+ "rotation-why": {
+  "ask": [
+   "Perché fare la rotazione?",
+   "Posso fare grano dopo grano?",
+   "Stessa coltura tutti gli anni, fa male?",
+   "Guadagno di più con una coltura sola, perché l'anno prossimo dovrei metterci altro?"
+  ],
+  "answer": "Una coltura diversa toglie l'ospite a molte malattie, parassiti e infestanti, che così calano. Le leguminose lasciano azoto, radici diverse aprono il terreno, e le rese tengono meglio. Scegli colture che non hanno gli stessi problemi."
+ },
+ "cover-crop-end": {
+  "ask": [
+   "Quando termino la coltura di copertura?",
+   "La cover sta diventando alta prima del mais",
+   "Quanto prima della semina deve essere secca?",
+   "Lascio crescere la segale contro le infestanti, se aspetto fa male alla coltura dopo?"
+  ],
+  "answer": "Circa due settimane prima del mais dove la primavera è calda, 6 o 8 settimane prima delle semine primaverili dove è fresca e umida: segui l'uso della tua zona. Più tardi copre di più, ma consuma acqua e azoto e può passare parassiti. In primavera secca terminala prima."
+ },
+ "erosion": {
+  "ask": [
+   "Come fermo l'erosione?",
+   "La pioggia mi porta la terra giù per il pendio",
+   "Il vento porta via il terreno",
+   "Dopo ogni acquazzone c'è fango sulla strada e solchi nel campo, cosa cambio?"
+  ],
+  "answer": "Tieni il terreno coperto da coltura o residui, meglio se quasi tutto. Lavora meno e di traverso alla pendenza, non su e giù. Lascia strisce erbose dove scorre l'acqua, e pianta frangivento contro la terra che vola."
+ },
+ "wet-spot": {
+  "ask": [
+   "Perché c'è una chiazza bagnata nel campo?",
+   "L'acqua ristagna in un angolo",
+   "Problema di drenaggio",
+   "Un pezzo del campo resta zuppo molto più del resto, come capisco cosa c'è?"
+  ],
+  "answer": "Controlla prima lo sbocco del dreno e il fosso: spesso la causa è uno intasato. Poi scava nel punto: bagnato sopra l'asciutto vuol dire strato compatto, chiazze grigie o ruggine vuol dire ristagno lungo. Sistema la compattazione prima di aggiungere dreni."
+ },
+ "no-till-strip-till": {
+  "ask": [
+   "Sodo o strip till, che differenza c'è?",
+   "Devo smettere di arare?",
+   "Cos'è la semina su sodo?",
+   "Voglio salvare terra e gasolio ma il sodo in primavera si scalda pianissimo, c'è una via di mezzo?"
+  ],
+  "answer": "Il sodo lascia più residui e protegge meglio terreno e acqua, ma in primavera si scalda piano. Lo strip till pulisce e smuove solo la fila, quindi si scalda prima, anche se quella striscia asciuga di più."
+ },
+ "bbch": {
+  "ask": [
+   "Cosa vogliono dire gli stadi BBCH?",
+   "Cos'è lo stadio 31?",
+   "Il tecnico continua a dire stadio qualcosa",
+   "L'etichetta dice di dare tra lo stadio 30 e 39, come deve essere la coltura?"
+  ],
+  "answer": "È un numero che dice a che punto è la coltura. Prima cifra: 0 germinazione, 1 foglie, 2 accestimento, 3 levata, 5 spigatura, 6 fioritura, 7 e 8 riempimento e maturazione, 9 disseccamento. Quindi 31 è il primo nodo sul culmo."
+ },
+ "soil-temp-cereals": {
+  "ask": [
+   "Quanto caldo deve essere il terreno per grano o orzo?",
+   "Posso seminare orzo primaverile nella terra fredda?",
+   "Piselli e avena a inizio primavera",
+   "Voglio seminare i primaverili più presto possibile, che temperatura del suolo serve?"
+  ],
+  "answer": "Grano, orzo e piselli partono con circa 3 o 5 °C alla profondità di semina, l'avena con circa 4 o 7 °C, ma piano. Misura a quella profondità per diversi giorni e guarda le previsioni. Un buon letto di semina conta quanto il caldo."
+ },
+ "soil-temp-maize-soy": {
+  "ask": [
+   "Che temperatura del terreno per mais e soia?",
+   "È presto per seminare il mais?",
+   "Quando è abbastanza calda la terra per la soia?",
+   "Da calendario si semina ma le notti sono fredde, quanto caldo deve essere il suolo per il mais?"
+  ],
+  "answer": "Aspetta che il terreno alla profondità di semina tenga almeno circa 10 °C per il mais, e 10 o 15 °C per la soia, senza pioggia fredda in arrivo. In terra più fredda il seme sta fermo, marcisce e nasce a macchie."
+ },
+ "soil-temp-root-sunflower": {
+  "ask": [
+   "Temperatura del suolo per bietola, girasole, patata?",
+   "Quando pianto le patate?",
+   "È abbastanza caldo per il girasole?",
+   "Faccio bietole, girasole e patate, quanto caldo deve essere il terreno prima di ognuno?"
+  ],
+  "answer": "La barbabietola parte da circa 3 °C ma è lenta sotto 5 e molto più svelta vicino a 10. Le patate vogliono almeno 7 o 8 °C, meglio 10. Il girasole può partire a 6 o 7 °C, ma nasce uniforme a 10 °C o più."
+ },
+ "depth-cereals": {
+  "ask": [
+   "A che profondità semino i cereali?",
+   "Profondità di semina del grano",
+   "Regolare la seminatrice per l'orzo",
+   "Sto regolando i dischi per il grano invernale, a che profondità deve finire il seme?"
+  ],
+  "answer": "Di solito circa 2,5 o 5 cm in terreno umido, meno per varietà a taglia corta e terreni pesanti che fanno crosta. Scava dietro la seminatrice in diversi punti e misura, perché regolazione e profondità vera spesso sono diverse."
+ },
+ "depth-maize-soy": {
+  "ask": [
+   "Quanto fondo per mais, soia, girasole?",
+   "Profondità di semina del mais",
+   "Regolare la seminatrice di precisione",
+   "Passo la seminatrice dal mais a soia e girasole, che profondità per ognuno?"
+  ],
+  "answer": "Mais circa 4 o 6 cm, più fondo su terra leggera e asciutta. Soia circa 3 o 5 cm. Girasole circa 3 o 5 cm. Metti il seme nell'umido, ma non sotterrarlo fondo nella terra fredda, e scava per controllare."
+ },
+ "depth-small-seed": {
+  "ask": [
+   "A che profondità colza e barbabietola?",
+   "Profondità di semina della colza",
+   "Seme piccolo, quanto in superficie?",
+   "L'anno scorso la colza è nata a chiazze, era troppo fonda, a quanto va messa?"
+  ],
+  "answer": "I semi piccoli vanno tenuti superficiali e regolari: colza circa 1,5 o 2,5 cm, barbabietola circa 2 o 3 cm, in terreno umido. Conta un letto di semina fine e sodo. Se è asciutto può servire un po' più fondo."
+ },
+ "rice-direct": {
+  "ask": [
+   "A che profondità semino il riso diretto?",
+   "Riso in asciutta, quanto fondo?",
+   "Seminare la risaia senza trapianto",
+   "Voglio seminare il riso a secco e allagare dopo, quanto superficiale deve stare il seme?"
+  ],
+  "answer": "Molto superficiale: in superficie o interrato circa 1 o 2 cm. Più fondo nasce male, e ancora peggio sott'acqua. Certe varietà reggono la semina più fonda, quindi informati sulla tua."
+ },
+ "tgw-measure": {
+  "ask": [
+   "Come trovo il peso dei mille semi?",
+   "Pesare il seme",
+   "Il sacco non dice il peso del seme",
+   "Ho tenuto il mio seme e mi serve il peso dei mille per regolare la dose, come faccio?"
+  ],
+  "answer": "Conta 1000 semi e pesali in grammi, oppure pesane 200 e moltiplica per 5, con una bilancia precisa. Usa il peso del tuo lotto, cambia con varietà e annata, e con lui i chili per ettaro che servono."
+ },
+ "field-emergence": {
+  "ask": [
+   "Quanti semi nascono davvero?",
+   "Percentuale di emergenza in campo",
+   "Dopo la semina è nato rado",
+   "Quando calcolo la dose, quale parte dei semi devo aspettarmi che diventi pianta?"
+  ],
+  "answer": "Mai tutti. Con un buon letto di semina può superare il 90 per cento, su medio impasto o argilla spesso solo circa 65, e la semina tardiva in autunno lo abbassa ancora. Conta le piante su alcuni metri di fila e la prossima volta usa il tuo dato."
+ },
+ "frost-check": {
+  "ask": [
+   "La gelata ha ammazzato la coltura?",
+   "Piantine di mais gelate",
+   "Devo riseminare dopo il gelo?",
+   "Stanotte ha gelato e le piante giovani sono flosce e marroni, devo riseminare?"
+  ],
+  "answer": "Aspetta 3 o 5 giorni prima di decidere. Poi apri qualche pianta: un apice sodo, da bianco a giallino, ricaccia, uno marrone e acquoso è morto. Cereali giovani e mais spesso si salvano perché quel punto è ancora sottoterra."
+ },
+ "water-critical": {
+  "ask": [
+   "Quando la coltura ha più bisogno d'acqua?",
+   "Se posso irrigare una volta sola",
+   "In che fase la siccità costa più resa?",
+   "Quest'anno l'acqua è poca, in quale fase devo garantirla a mais e grano?"
+  ],
+  "answer": "Intorno alla fioritura. Per il mais è emissione del pennacchio, sete e inizio riempimento; per il grano la fioritura. La resa persa per asciutto allora non torna con l'acqua dopo."
+ },
+ "drought-signs": {
+  "ask": [
+   "Il mais sta soffrendo la siccità?",
+   "Le foglie del mais si arrotolano",
+   "Segni di stress idrico",
+   "Di giorno il mais arrotola le foglie, come capisco se è grave?"
+  ],
+  "answer": "Guarda quando si arrotolano. Solo verso mezzogiorno e riaperte entro sera è leggero. Arrotolate dal primo mattino fino a sera è serio, soprattutto vicino alla fioritura."
+ },
+ "lodging": {
+  "ask": [
+   "Come evito l'allettamento dei cereali?",
+   "Il grano si è coricato",
+   "Tenere in piedi l'orzo",
+   "Ogni anno le parti fitte del campo vanno giù, cosa cambio la prossima stagione?"
+  ],
+  "answer": "Scegli una varietà dal culmo robusto, non seminare troppo fitto o troppo presto, e non spingere con azoto precoce o abbondante, soprattutto su terra ricca. Anche le malattie di culmo e radici indeboliscono. Una volta a terra è tardi."
+ },
+ "ripe-cereal": {
+  "ask": [
+   "Il grano è maturo da trebbiare?",
+   "Prova dell'unghia",
+   "Posso cominciare a mietere l'orzo?",
+   "Le spighe sono dorate ma prima di chiamare la trebbia come capisco se la granella è dura abbastanza?"
+  ],
+  "answer": "Sgrana qualche chicco: quelli maturi sono duri e si segnano appena con l'unghia. Poi controlla campioni da più punti con un misuratore di umidità. Spesso si trebbia tra 13 e 20 per cento; la granella sopra circa 14 va essiccata presto."
+ },
+ "ripe-maize-grain": {
+  "ask": [
+   "Quando è maturo il mais da granella?",
+   "Punto nero del mais",
+   "Il mais ha finito di riempire?",
+   "Voglio sapere se le cariossidi hanno finito di riempirsi, cosa guardo sulla pannocchia?"
+  ],
+  "answer": "Spezza una pannocchia e gratta la punta di un chicco: il punto nero vuol dire riempimento finito. La granella è ancora umida, spesso circa 30 o 35 per cento, e asciuga solo col tempo. Uno stress può farlo venire prima."
+ },
+ "ripe-sunflower": {
+  "ask": [
+   "Quando è pronto il girasole?",
+   "Raccolta del girasole",
+   "Le calatidi virano, posso trebbiare?",
+   "Le teste sono chinate e gialle dietro, è maturo abbastanza da trebbiare?"
+  ],
+  "answer": "È maturo quando il dorso della calatide è giallo e le brattee diventano marroni, ma il seme è ancora umido. Lascialo asciugare e trebbia a circa 10 o 15 per cento. Essicca sotto 10, o 8 per conservare a lungo."
+ },
+ "harvest-soybean": {
+  "ask": [
+   "A che umidità raccolgo la soia?",
+   "Soia pronta da trebbiare",
+   "La soia troppo secca si spacca",
+   "Le foglie sono cadute e i baccelli marroni, a che umidità devo puntare nel serbatoio?"
+  ],
+  "answer": "Punta a circa 13 per cento; puoi cominciare intorno a 14. Molto più secca si spacca e sgrana alla barra, e perdi peso che potevi vendere."
+ },
+ "store-cereal-moisture": {
+  "ask": [
+   "Quanto secco deve essere il grano da stoccare?",
+   "Umidità sicura per il grano",
+   "Ho la granella al 16 per cento, può stare lì?",
+   "Voglio tenere il grano nel mio magazzino fino all'estate prossima, quanto deve essere secco?"
+  ],
+  "answer": "Per grano, orzo e mais circa 14 per cento o meno per l'inverno, e circa 12 o 13 per arrivare in estate, un anno o più, o in climi caldi. La granella più umida va essiccata o usata presto. Va anche raffreddata."
+ },
+ "store-oilseed-moisture": {
+  "ask": [
+   "Quanto secca deve essere la colza da stoccare?",
+   "Conservare il seme di girasole",
+   "I semi oleosi si scaldano nel silo",
+   "Ho colza, girasole e soia da tenere d'inverno, che umidità serve?"
+  ],
+  "answer": "I semi oleosi devono essere più secchi dei cereali. Per conservare a lungo: colza e girasole circa 8 per cento, soia circa 11 o 12. Raffreddali in fretta, perché il seme oleoso può scaldarsi e guastarsi."
+ },
+ "grain-cool-check": {
+  "ask": [
+   "Come tengo sana la granella stoccata?",
+   "Il grano si scalda nel silo",
+   "Punto caldo nel silo",
+   "Il grano è entrato caldo e adesso sento odore di muffa, come devo curarlo?"
+  ],
+  "answer": "Raffreddalo appena puoi ventilando con aria fresca: l'obiettivo è sotto 15 °C. Dove le estati sono calde, fallo scendere almeno tra i 18 e i 23 °C. Controlla spesso temperatura e odore, all'inizio ogni settimana. Se la temperatura sale è un allarme: sposta, essicca o raffredda subito quella granella."
+ },
+ "grain-insects": {
+  "ask": [
+   "Come tengo gli insetti fuori dal grano?",
+   "Punteruoli in magazzino",
+   "Pulire il silo prima della mietitura",
+   "Ho trovato piccoli coleotteri marroni nel grano dell'anno scorso, cosa faccio prima di mettere il nuovo?"
+  ],
+  "answer": "Prima della raccolta pulisci silos, coclee, rimorchi e mietitrebbia, e togli granella versata e mangime vecchio. Stocca secco e sotto 15 °C, dove gli insetti smettono di riprodursi. Controlla con trappole ogni 10 o 14 giorni finché fa caldo."
+ },
+ "silage-maize": {
+  "ask": [
+   "Quando trincio il mais da insilato?",
+   "Sostanza secca del mais da trinciato",
+   "Linea del latte a metà",
+   "Prenoto il contoterzista per il trinciato, quanta sostanza secca deve avere la pianta quel giorno?"
+  ],
+  "answer": "Punta a circa 30 o 35 per cento di sostanza secca sulla pianta intera. La linea del latte a metà chicco dice di controllare, ma essicca un campione trinciato per essere sicuro. Più umido fermenta male; più secco si comprime male e può ammuffire."
+ },
+ "hay-bale-moisture": {
+  "ask": [
+   "Quanto secco il fieno per imballare?",
+   "Posso imballare adesso?",
+   "Limite di umidità del fieno",
+   "Domani piove e il fieno non è del tutto secco, con che umidità al massimo posso imballare?"
+  ],
+  "answer": "Senza conservante: circa 18 o 20 per cento per le balle piccole, 15 o 18 per le rotoballe, 12 o 17 per le grandi prismatiche, più grandi e dense più secco. Il fieno umido ammuffisce e può prendere fuoco. Controlla le parti più grosse e ombrose dell'andana."
+ },
+ "hay-heating": {
+  "ask": [
+   "La catasta di fieno può prendere fuoco?",
+   "Le balle si stanno scaldando",
+   "Odore di fumo nel fienile",
+   "Ho accatastato balle un po' umide e ora sono calde, a che temperatura devo chiedere aiuto?"
+  ],
+  "answer": "Se fuma o segna 80 °C, chiama subito i vigili del fuoco e non disfare la catasta. Da 65 °C controlla due volte al giorno, a 70 ogni poche ore. Sopra 50 °C continua a sorvegliare; l'incendio può partire settimane dopo."
+ },
+ "hay-raking": {
+  "ask": [
+   "Quando rivolto o rastrello il fieno?",
+   "L'erba medica perde le foglie",
+   "Asciugare il fieno più in fretta",
+   "La medica perde tutte le foglie quando la ranghino, quando e come la tratto?"
+  ],
+  "answer": "Dopo lo sfalcio spandilo largo perché asciughi in fretta. Ranghina le leguminose prima che scendano sotto circa 35 o 40 per cento, o le foglie si staccano. Rivolta soprattutto l'erba, presto; gira le leguminose il meno possibile."
+ },
+ "potato-skin-set": {
+  "ask": [
+   "Quando cavo le patate da conservare?",
+   "La buccia delle patate viene via",
+   "Le patate sono pronte?",
+   "La pianta è secca, come capisco se le patate si conservano senza ammaccarsi e marcire?"
+  ],
+  "answer": "Strofina forte un tubero col pollice: la buccia non deve scivolare. Dopo il disseccamento spesso ci vogliono 2 o 3 settimane, a volte meno, di più se la pianta era ancora verde. Cava con l'asciutto, maneggia con cura e asciugale presto prima di stoccarle."
+ },
+ "diagnose-problem": {
+  "ask": [
+   "Cosa sta rovinando la coltura?",
+   "Chiazze strane nel campo",
+   "Le mie piante sembrano malate",
+   "Qualcosa non va in un pezzo del campo e non so se è un insetto, un fungo o il mio trattamento, da dove comincio?"
+  ],
+  "answer": "Guarda il disegno. Strisce dritte o larghe come la barra indicano macchine o prodotti. Chiazze che si allargano indicano malattie o parassiti; controlla foglie, fusto e radici, cerca insetti ed escrementi. Se hai dubbi, manda un campione in laboratorio."
+ },
+ "threshold": {
+  "ask": [
+   "Vale la pena trattare contro questo parassita?",
+   "Qualche afide, intervengo?",
+   "Soglia di intervento",
+   "Vedo qualche insetto, come decido se farà più danno di quanto costa il trattamento?"
+  ],
+  "answer": "Un parassita non è motivo per trattare. Conta in diversi punti e confronta con la soglia del servizio di assistenza per quella coltura e fase: tratta solo se la perdita prevista supera il costo. Guarda anche gli insetti utili."
+ },
+ "bees": {
+  "ask": [
+   "Quando posso trattare senza danneggiare le api?",
+   "Api nella colza in fiore",
+   "Proteggere gli impollinatori",
+   "Devo trattare la colza in piena fioritura e un vicino ha le arnie, cosa faccio?"
+  ],
+  "answer": "Non trattare ciò che le api stanno visitando, né la coltura né le infestanti in fiore. Se devi, segui l'avvertenza per le api in etichetta, vai la sera tardi quando sono rientrate, evita la deriva e avvisa l'apicoltore."
+ },
+ "resistance": {
+  "ask": [
+   "Perché l'infestante è sopravvissuta al trattamento?",
+   "Resistenza agli erbicidi",
+   "Il diserbo non funziona più",
+   "La coda di volpe resta verde in mezzo alle morte anno dopo anno, è resistente e cosa faccio?"
+  ],
+  "answer": "Piante verdi proprio accanto a morte della stessa specie sono un campanello d'allarme. Non lasciarle andare a seme e falle analizzare. Cambia il meccanismo d'azione, non solo la marca, e aggiungi rotazione e controllo meccanico."
+ },
+ "spray-wind": {
+  "ask": [
+   "Con quanto vento si può trattare?",
+   "Troppo vento per irrorare?",
+   "La deriva va dal vicino",
+   "Stamattina c'è un po' di brezza, è bene o male per uscire con la botte?"
+  ],
+  "answer": "Una brezza leggera e costante di circa 3 o 15 km/h, che soffia lontano da tutto ciò che è sensibile. Non trattare con calma piatta, raffiche o vento che cambia. Etichetta e norme locali possono essere più severe."
+ },
+ "inversion": {
+  "ask": [
+   "Che cos'è l'inversione termica?",
+   "Sera ferma, nebbia nelle bassure",
+   "Il fumo resta piatto, posso trattare?",
+   "Sera limpida e calma e la polvere del trattore resta sospesa, è sicuro trattare?"
+  ],
+  "answer": "Allora non trattare. L'aria fresca resta intrappolata al suolo, quindi le goccioline restano sospese e vanno lontano. Segni: sere limpide e calme o primo mattino, fumo o polvere che restano piatti, nebbia nei punti bassi. Aspetta che sole e brezza rimescolino l'aria."
+ },
+ "delta-t": {
+  "ask": [
+   "Che cos'è il Delta T per i trattamenti?",
+   "Troppo caldo e secco per trattare?",
+   "Le gocce asciugano prima di arrivare",
+   "La stazione meteo mostra il Delta T, in che intervallo devo trattare?"
+  ],
+  "answer": "Il Delta T è la temperatura a bulbo secco meno quella a bulbo umido. Circa 2 o 8 va bene. Sopra 10 le gocce asciugano in fretta, quindi attenzione o fermati. Sotto 2 restano bagnate e possono andare in deriva, soprattutto con inversione."
+ },
+ "rain-after-spray": {
+  "ask": [
+   "Quanto prima della pioggia posso trattare?",
+   "Sta per piovere, ne vale la pena?",
+   "Ha piovuto subito dopo il trattamento",
+   "Ho trattato un'ora fa e adesso diluvia, ho sprecato tutto e devo ripassare?"
+  ],
+  "answer": "Dipende dal prodotto: da meno di un'ora a molte ore, quindi leggi in etichetta il tempo di resistenza al dilavamento. La pioggia subito dopo ne porta via molto. Non ripetere senza controllare i limiti in etichetta."
+ },
+ "radiation-frost": {
+  "ask": [
+   "Stanotte gela?",
+   "Sereno e senza vento, arriva la brina?",
+   "Perché è gelata solo la bassura?",
+   "La sera è limpida e ferma dopo una giornata fresca, mi aspetto danni domattina?"
+  ],
+  "answer": "Una notte limpida e calma con aria secca può portare gelo anche dopo un giorno mite, prima nelle bassure. Nuvole o vento lo tengono lontano. Un punto di rugiada basso la sera è un avviso. Il vento freddo che arriva porta l'altro tipo, più difficile da combattere."
+ },
+ "storm-clouds": {
+  "ask": [
+   "Queste nuvole vogliono dire grandine?",
+   "Si sta alzando un nuvolone",
+   "Segni di grandine in arrivo",
+   "Sulle colline cresce una nuvola enorme a cavolfiore con la cima piatta, cosa aspettarmi?"
+  ],
+  "answer": "Una nuvola alta che cresce in fretta, poi cima piatta a incudine, vuol dire temporale; cime che ribollono sopra l'incudine fanno pensare alla grandine. Mettiti al coperto prima che arrivi e segui radar e allerte."
+ },
+ "rain-clouds": {
+  "ask": [
+   "Si capisce dalle nuvole se piove?",
+   "Alone intorno al sole",
+   "Sta arrivando la pioggia?",
+   "Il cielo è diventato lattiginoso con un cerchio attorno al sole, quanto tempo ho col fieno?"
+  ],
+  "answer": "Nuvole alte e sottili che si infittiscono in un velo lattiginoso, spesso con un alone, possono annunciare pioggia, poi strati grigi più bassi la portano. È solo un indizio, quindi guarda previsioni e radar."
+ },
+ "wind-chill": {
+  "ask": [
+   "Quanto è pericoloso il vento freddo?",
+   "Lavorare fuori con gelo e vento",
+   "Rischio di congelamento",
+   "Meno quindici con vento forte e devo aggiustare la mangiatoia fuori, quanto posso restare?"
+  ],
+  "answer": "Copri tutta la pelle. Il vento fa perdere calore molto più in fretta: con una temperatura percepita di circa -28, la pelle nuda può congelare in 10 o 30 minuti, più sotto ancora in pochi minuti. Controlla viso e mani: pelle insensibile o bianca vuol dire andare al riparo."
+ },
+ "dew": {
+  "ask": [
+   "Perché certe mattine c'è tanta rugiada?",
+   "Coltura bagnata la mattina",
+   "Quando se ne va la rugiada?",
+   "Voglio trebbiare presto ma è tutto zuppo, quando si forma la rugiada e quando aspettarla?"
+  ],
+  "answer": "La rugiada si forma nelle notti limpide e calme, quando il suolo si raffredda in fretta, e di più dopo una buona pioggia. Se ne va quando sole e un po' di vento asciugano. Prima di partire prova l'umidità di un campione, non guardare l'orologio."
+ },
+ "plough-front-furrow": {
+  "ask": [
+   "Il primo solco è troppo stretto o largo",
+   "Il solco davanti non è uguale agli altri",
+   "Perché il primo solco viene più largo degli altri?",
+   "Come faccio a far tagliare al primo corpo quanto gli altri?"
+  ],
+  "answer": "Misura il primo solco e confrontalo con gli altri. Prima assicurati che l'aratro segua dritto il trattore. Poi pareggia con la regolazione di larghezza del primo solco. Se non basta, controlla la carreggiata del trattore."
+ },
+ "plough-pulls-side": {
+  "ask": [
+   "L'aratro tira da una parte",
+   "Il trattore va di traverso con l'aratro",
+   "Nel solco va di qua e di là, cosa controllo?",
+   "Il tallone si consuma da un lato, l'aratro va storto"
+  ],
+  "answer": "Su un reversibile controlla prima: stessa pressione nelle due gomme posteriori, bracci di sollevamento della stessa lunghezza, carreggiata davanti circa 5 o 10 cm più larga di dietro. Poi controlla che le bure stiano a 90° col terreno."
+ },
+ "plough-depth-level": {
+  "ask": [
+   "Come regolo la profondità di aratura?",
+   "L'aratro va più fondo dietro che davanti",
+   "Profondità con la ruota o col sollevatore?",
+   "L'aratro non lavora in piano, cosa giro?"
+  ],
+  "answer": "Regola prima la profondità di lavoro con la ruota di appoggio dell'aratro. Poi regola il sollevatore perché il telaio sia parallelo al terreno, così tutti i corpi lavorano uguale. Controlla la profondità dell'ultimo solco nei due sensi."
+ },
+ "plough-two-ways-differ": {
+  "ask": [
+   "Il reversibile lavora diverso nei due sensi",
+   "Solchi di destra e di sinistra diversi",
+   "Buoni solchi all'andata e brutti al ritorno",
+   "I solchi di congiunzione non combaciano"
+  ],
+  "answer": "Controlla che le due gomme posteriori abbiano la stessa pressione e i bracci la stessa lunghezza: anche una piccola differenza si vede. Poi regola ogni lato con le bure a 90° col terreno, rifinendo con le viti di arresto."
+ },
+ "plough-trash-burial": {
+  "ask": [
+   "L'aratro non interra paglia e stoppie",
+   "Restano residui in superficie",
+   "Come regolo avanvomere e coltro a disco?",
+   "L'aratro si ingolfa di paglia"
+  ],
+  "answer": "Rallenta: troppa velocità non fa interrare i residui e consuma il ferro. Metti il coltro a disco dritto, 1 o 2 cm più largo del solco, e l'avanvomere subito dietro il disco e superficiale, circa 2 o 5 cm."
+ },
+ "disc-ridge-middle": {
+  "ask": [
+   "L'erpice a dischi lascia un cordone in mezzo",
+   "L'erpice a dischi lascia un solco dietro",
+   "Come regolo l'angolo delle batterie?",
+   "Il frangizolle va più fondo da un lato"
+  ],
+  "answer": "Di solito le batterie posteriori buttano troppa terra verso il centro. Metti in piano l'erpice, poi dai meno angolo dietro o più davanti. Le posteriori non devono tagliare più fondo delle anteriori. Anche batterie dietro troppo vicine lasciano un cordone."
+ },
+ "seedbed-smear": {
+  "ask": [
+   "Il letto di semina si impasta e fa crosta",
+   "Posso erpicare col rotante se è umido?",
+   "Com'è un buon letto di semina?",
+   "Quanto fondo lavoro il letto di semina?"
+  ],
+  "answer": "Non lavorare il terreno bagnato: si impasta e si compatta. Non andare più fondo della semina e fai meno passaggi possibile. Punta a terra soda sotto grumi piccoli, ma non polvere, che fa crosta dopo la pioggia."
+ },
+ "drill-calibrate": {
+  "ask": [
+   "Come taro la seminatrice?",
+   "Controllare che la seminatrice dia la dose giusta",
+   "La seminatrice semina troppo o poco",
+   "Come si fa la prova con i giri di ruota?"
+  ],
+  "answer": "Conta i giri della ruota motrice su una distanza segnata. Alza la ruota, falla girare altrettante volte e raccogli il seme. Pesalo e calcola i kg per ettaro. Regola e ripeti finché è vicino: entro circa 5 per cento va bene, oltre 10 no."
+ },
+ "drill-one-row-off": {
+  "ask": [
+   "Una fila semina più delle altre",
+   "Seme disuguale tra le file",
+   "Un assolcatore dà meno seme",
+   "Nel seminato certe file sono rade"
+  ],
+  "answer": "Raccogli il seme di ogni assolcatore separatamente e pesa ognuno. Se uno si scosta chiaramente dalla media, circa 10% o più, controlla se il suo dosatore è usurato o rotto. Guarda anche se c'è un tubo piegato o intasato."
+ },
+ "drill-speed": {
+  "ask": [
+   "A che velocità posso seminare?",
+   "Andare forte rovina la profondità di semina?",
+   "Andando veloce la profondità cambia",
+   "Velocità per la seminatrice da grano"
+  ],
+  "answer": "Non c'è una velocità giusta sola. Vai solo veloce quanto la seminatrice tiene la profondità regolare. Troppo forte butta terra da una fila all'altra, dà profondità irregolare e chiude male. Scava e controlla alla tua velocità di lavoro."
+ },
+ "tramline-widths": {
+  "ask": [
+   "Come abbino seminatrice e botte per le tramline?",
+   "Che ritmo di tramline uso?",
+   "Barra da 24 m e seminatrice da 4 m",
+   "Le tramline non tornano con la mia botte"
+  ],
+  "answer": "Dividi la larghezza della botte per quella della seminatrice. Un numero intero dispari dà tramline semplici e simmetriche. Uno pari vuole la prima passata a mezza larghezza o tramline da un lato solo. Numeri come 2,5 vanno solo se la seminatrice ha quel ritmo."
+ },
+ "planter-skips-doubles": {
+  "ask": [
+   "La seminatrice di precisione fa salti e doppie",
+   "Buchi e semi doppi nella fila di mais",
+   "Distanza irregolare tra i semi",
+   "Il mais è nato a buchi, cosa controllo?"
+  ],
+  "answer": "I salti costano più resa delle doppie. Su una pneumatica a depressione alza il vuoto per i salti e abbassalo per le doppie. Se non basta, controlla tubi seme usurati, disco consumato o storto, e sporco nel dosatore."
+ },
+ "planter-speed": {
+  "ask": [
+   "A che velocità semino il mais?",
+   "Andando forte la distanza dei semi diventa irregolare?",
+   "Velocità con la seminatrice di precisione",
+   "Posso seminare a 12 km/h?"
+  ],
+  "answer": "Con una normale seminatrice da mais vai a circa 6 o 8 km/h; più forte la distanza diventa irregolare. Quelle fatte per l'alta velocità tengono la distanza fino a circa 16 km/h ma vogliono più carico. Su terreno sconnesso vai più piano."
+ },
+ "planter-slot-open": {
+  "ask": [
+   "Il solco di semina non si chiude",
+   "Pareti compattate nel solco col bagnato",
+   "Le ruotine lasciano il solco aperto",
+   "Le radici crescono di lato lungo il solco"
+  ],
+  "answer": "Col bagnato la cosa migliore è aspettare. Non seminare troppo superficiale. Riduci il carico sull'elemento e sulle ruotine di chiusura, perché troppo compatta le pareti del solco. Una ruotina a punte aiuta a romperle e chiudere."
+ },
+ "spreader-tray-test": {
+  "ask": [
+   "Come faccio la prova delle bacinelle allo spandiconcime?",
+   "Controllare se il concime si sparge uniforme",
+   "Strisce nella coltura per lo spandiconcime",
+   "Come so se il mio spargimento è giusto?"
+  ],
+  "answer": "Metti le bacinelle a distanze uguali su tutta la larghezza di lavoro. Passaci con lo spandiconcime tre volte, sulla traccia a sinistra, al centro e a destra, per prendere tutto il disegno. Confronta le quantità nei cilindri graduati."
+ },
+ "spreader-cv": {
+  "ask": [
+   "Cosa vuol dire il CV nella prova dello spandiconcime?",
+   "Che uniformità di spargimento basta?",
+   "Un CV del 12% è accettabile?",
+   "Quanto uniforme va sparso il concime?"
+  ],
+  "answer": "Il CV dice quanto è irregolare lo spargimento: più basso è meglio. Circa 10% o meno è buono. Sopra 15% regola lo spandiconcime. Le strisce spesso si vedono solo sopra circa 20%, quindi prova con le bacinelle; non a occhio."
+ },
+ "spreader-level-height": {
+  "ask": [
+   "Lo spandiconcime butta di più da un lato",
+   "A che altezza metto lo spandiconcime?",
+   "Lo spandiconcime deve stare in piano?",
+   "Disegno del concime sbilenco"
+  ],
+  "answer": "Controlla da dietro che lo spandiconcime sia in piano, o sparge irregolare. Regola l'altezza sulla coltura come dice il libretto. Poi controlla dischi, palette e punto di caduta per il tuo concime e la larghezza, e prova con le bacinelle."
+ },
+ "spreader-urea-width": {
+  "ask": [
+   "L'urea si può spandere larga come gli altri concimi?",
+   "Perché l'urea viene irregolare alle grandi larghezze?",
+   "Regolazione diversa per l'urea",
+   "I concimi miscelati si separano spargendo"
+  ],
+  "answer": "Di solito no. L'urea è più leggera, circa 0,7 o 0,8 kg al litro contro circa 1,0 del nitrato ammonico calcareo, quindi vola meno e può volere una larghezza più stretta e altre regolazioni. Miscele di granuli leggeri e pesanti possono separarsi."
+ },
+ "fertiliser-granule-quality": {
+  "ask": [
+   "Come controllo la qualità del concime?",
+   "A cosa serve il vaglio per concime?",
+   "Che granulometria serve per spandere largo?",
+   "Granuli rotti nello spandiconcime"
+  ],
+  "answer": "Usa una scatola setaccio: un buon concime ha circa 80% di granuli tra 2 e 4 mm. I granuli più grossi volano più lontano. Quelli fragili si rompono sulle palette. Controlla ogni partita, perché la qualità fisica cambia e decide la regolazione giusta."
+ },
+ "spreader-headland-edge": {
+  "ask": [
+   "Come concimo fino al bordo del campo?",
+   "In capezzagna va troppo o troppo poco concime",
+   "Concime buttato oltre il confine",
+   "Accendere e spegnere lo spandiconcime in capezzagna col GPS"
+  ],
+  "answer": "Usa la regolazione di bordo o capezzagna fatta per il tuo concime. Ai confini e vicino all'acqua riduci verso il bordo. Accendi e spegni alla giusta distanza dalla capezzagna: usa il GPS o dei segni, non l'occhio."
+ },
+ "spreader-bout-marking": {
+  "ask": [
+   "Come tengo esatta la larghezza di concimazione?",
+   "Serve la guida per concimare largo?",
+   "Strisce perché le passate non sono alla distanza giusta",
+   "Basta la barra luminosa per concimare?"
+  ],
+  "answer": "Per larghezze di 12 m o più, segna la passata con tramline, segni provvisori o guida GPS, perché il disegno torna solo alla distanza giusta. Una guida più precisa o la sterzata automatica aiutano, e la larghezza di lavoro deve corrispondere alla prova delle bacinelle."
+ },
+ "spray-nozzle-wear": {
+  "ask": [
+   "Quando cambio gli ugelli della botte?",
+   "Come controllo gli ugelli usurati?",
+   "Gli ugelli danno portate diverse lungo la barra",
+   "Di quanto può scostarsi un ugello prima di cambiarlo?"
+  ],
+  "answer": "Raccogli ogni ugello per un minuto alla pressione di lavoro. Cambia quelli fuori di più del 10% dalla portata nominale, o più del 5% dalla media della barra. Controllali tutti: il totale può sembrare giusto anche con ugelli cattivi."
+ },
+ "sprayer-calibrate-when": {
+  "ask": [
+   "Quando e dove taro l'irroratrice?",
+   "Posso tarare in cortile?",
+   "Ogni quanto va tarata la botte?",
+   "Ritarare dopo aver cambiato ugelli"
+  ],
+  "answer": "Tara all'inizio di ogni stagione e dopo aver cambiato ugelli, pressione, pompa, trattore o gomme. Misura la velocità in campo con la botte a metà, non su strada dura, dove il risultato viene sbagliato."
+ },
+ "spray-pressure-droplets": {
+  "ask": [
+   "A che pressione tratto?",
+   "Più pressione copre meglio?",
+   "Gocce fini o grosse, quali uso?",
+   "Voglio più litri, posso alzare la pressione?"
+  ],
+  "answer": "Segui la tabella degli ugelli. Usa la parte bassa dell'intervallo per gocce grosse e meno deriva: spesso 2 o 3 bar con i semplici ventaglio, ma molti antideriva a iniezione d'aria vogliono 3 bar o più. Per più litri usa ugelli più grossi."
+ },
+ "spray-boom-height": {
+  "ask": [
+   "A che altezza tengo la barra irroratrice?",
+   "Altezza barra e deriva",
+   "La barra rimbalza sul terreno sconnesso, cosa aiuta?",
+   "Qual è l'altezza giusta sulla coltura?"
+  ],
+  "answer": "Tieni la barra bassa quanto basta per un disegno uniforme: in cima alla coltura gli ugelli devono sovrapporsi due volte. Con ugelli da 110° sono circa 40 o 50 cm a 50 cm di interasse. Il vento aumenta con l'altezza. Sulle barre larghe usa il controllo d'altezza o vai più piano."
+ },
+ "spray-speed": {
+  "ask": [
+   "A che velocità posso andare con la botte?",
+   "Andare piano riduce la deriva?",
+   "La barra ondeggia se vado forte, che faccio?",
+   "Più veloce o meno pressione per la stessa dose?"
+  ],
+  "answer": "Meno velocità e pressione riducono la deriva, purché dose, volume e qualità di spruzzo restino nei limiti dell'etichetta. Andando forte la barra rimbalza; usa il controllo d'altezza o rallenta. Ritara se cambi la velocità di trattamento."
+ },
+ "sprayer-fill-order": {
+  "ask": [
+   "In che ordine riempio la botte?",
+   "Ordine di miscelazione dei prodotti",
+   "Metto prima l'acqua?",
+   "Devo mischiare due prodotti, quale va prima?"
+  ],
+  "answer": "Leggi prima l'etichetta: il suo ordine di miscelazione vale su tutto. Altrimenti riempi la botte circa a metà con acqua pulita, avvia l'agitazione, poi polveri e granuli, poi liquidi, e i bagnanti per ultimi. Mai versare concentrato in botte vuota. La prova nel barattolo dice se la miscela è compatibile."
+ },
+ "sprayer-cleanout": {
+  "ask": [
+   "Come pulisco la botte dopo il trattamento?",
+   "Risciacquare il serbatoio tre volte",
+   "Dove spruzzo l'acqua di lavaggio?",
+   "Pulire ugelli e filtri dopo l'uso"
+  ],
+  "answer": "Risciacqua almeno tre volte, ognuna con circa 10% del volume del serbatoio, e spruzza l'acqua di lavaggio sulla coltura trattata dove l'etichetta lo permette. Smonta e pulisci ugelli, puntali, filtri e tappi. Tieni l'acqua di lavaggio lontana da pozzi e corsi d'acqua."
+ },
+ "slurry-tanker-speed": {
+  "ask": [
+   "Come taro il carro botte del liquame?",
+   "Che velocità per la mia dose di liquame?",
+   "Quanti liquami per ettaro sto dando?",
+   "Cronometrare lo svuotamento della botte"
+  ],
+  "answer": "Cronometra quanto ci mette un carico pieno a svuotarsi. I metri cubi della botte per 600, divisi per la larghezza in metri, per i metri cubi per ettaro e per i minuti, danno i km/h. Quindi 10 m³ in 2 minuti, 10 metri di larghezza e 30 m³ per ettaro, sono 10 km/h."
+ },
+ "slurry-weather": {
+  "ask": [
+   "Quando è il momento giusto per spandere liquame?",
+   "Liquame prima della pioggia, fa male?",
+   "Liquame su terreno bagnato",
+   "Come perdere meno azoto dal liquame?"
+  ],
+  "answer": "Spandi su terreno che regge la botte, con tempo fresco, umido, coperto e poco vento: si perde meno azoto in aria. Non spandere prima di forti piogge, che lo portano via. Rispetta i divieti e le distanze locali."
+ },
+ "manure-tarp-test": {
+  "ask": [
+   "Come controllo quanto letame dà lo spandiletame?",
+   "Prova del telo per lo spandiletame",
+   "Quante tonnellate per ettaro sta facendo il mio spandiletame?",
+   "Convertire i kg su un telo di 2 per 2 m in t/ha"
+  ],
+  "answer": "Fissa a terra un telo di misura nota. Spandici sopra come al solito, poi fai la passata di fianco da ogni lato alla distanza normale. Pesa quello che è caduto: 1 kg per m² è 10 t/ha. Ripeti qualche volta e fai la media."
+ },
+ "roll-cereals-spring": {
+  "ask": [
+   "Devo rullare i cereali vernini in primavera?",
+   "Quando è troppo tardi per rullare?",
+   "Rullo liscio o a anelli?",
+   "La rullatura aiuta contro l'allettamento?"
+  ],
+  "answer": "Rulla quando il terreno è abbastanza asciutto e la coltura vegeta, non col gelo o su terra molto secca e zollosa. Fermati prima della levata. Lascia almeno 7 o 10 giorni tra rullatura e trattamento, e segui l'etichetta."
+ },
+ "hoe-depth-speed": {
+  "ask": [
+   "Quanto fondo e veloce sarchio?",
+   "Velocità di sarchiatura nei cereali",
+   "La sarchiatrice butta terra sulla coltura",
+   "A che profondità lavora la sarchiatrice interfila?"
+  ],
+  "answer": "Sarchia più superficiale che puoi purché tagli tutte le infestanti: più fondo fa nascere altri semi e asciuga il terreno. In colture o fasi delicate vai a circa 3 o 5 km/h; in colture più grandi 5 o 10 km/h. Andando forte butti terra sulla coltura; usa ripari o dischi."
+ },
+ "hoe-timing": {
+  "ask": [
+   "Quando è il momento migliore per sarchiare o strigliare?",
+   "Strigliatura dei cereali, a che stadio?",
+   "Le erbacce tornano dopo la sarchiatura",
+   "La coltura è rovinata dallo strigliatore"
+  ],
+  "answer": "Intervieni con infestanti piccolissime, da filamento bianco a cotiledoni. Lascia stare i cereali in emergenza; striglia superficiale e piano da 1 o 2 foglie, più sicuro da 3, e finisci prima della levata. Scegli terreno asciutto e giornate di sole e vento."
+ },
+ "mow-height": {
+  "ask": [
+   "A che altezza taglio l'erba per l'insilato?",
+   "Tagliando troppo basso si rovina il foraggio",
+   "3 cm è troppo basso per falciare?",
+   "Altezza di stoppia nei prati giovani"
+  ],
+  "answer": "Taglia l'erba a circa 5 o 7 cm. Vai più alto, fino a circa 8 cm, su terreno irregolare o sassoso e nei prati giovani. Tagliare più basso porta terra nel foraggio e rallenta il ricaccio."
+ },
+ "tedder-rake-height": {
+  "ask": [
+   "Quanto basso posso regolare voltafieno e ranghinatore?",
+   "Terra nell'insilato per colpa del ranghinatore",
+   "I denti grattano per terra",
+   "L'insilato ha troppe ceneri, è il voltafieno?"
+  ],
+  "answer": "Regola i denti perché non tocchino mai la terra, all'altezza della stoppia o un po' sotto, circa 1 cm. Controlla in ogni campo. Meglio lasciare un po' d'erba che portare dentro terra. I ranghinatori stellari raccolgono più terra di quelli a rotori."
+ },
+ "tedding-when": {
+  "ask": [
+   "Devo rivoltare l'erba?",
+   "Erba pesante che non appassisce, che faccio?",
+   "Quanto deve appassire l'erba?",
+   "Appassire di più è meglio?"
+  ],
+  "answer": "Rivolta un taglio abbondante, o con tempo poco asciugante, subito dopo lo sfalcio e spandilo su tutto il terreno. Punta a essere pronto in un giorno o poco più. Non seccarlo troppo: si perde foglia e l'insilato si scalda più facilmente."
+ },
+ "silage-dm-bale": {
+  "ask": [
+   "Che sostanza secca prima di fasciare le balle?",
+   "Quanto umida può essere l'erba per i balloni?",
+   "Quanti strati di film sulla rotoballa?",
+   "40% di sostanza secca è troppo per l'insilato in balle?"
+  ],
+  "answer": "Fai appassire a circa 30 o 45% di sostanza secca prima di imballare. Fai balle dense e regolari, fasciale subito dopo e usa sei strati, soprattutto con erba secca o stocchi duri. Evita di raccogliere terra."
+ },
+ "combine-loss-count": {
+  "ask": [
+   "Come misuro le perdite della mietitrebbia?",
+   "Quanto grano per terra è troppo?",
+   "La mia mietitrebbia sta perdendo grano?",
+   "Controllo veloce delle perdite col telaio"
+  ],
+  "answer": "Fermati, arretra e raccogli i chicchi dentro un telaio per terra: 10 g su 1 m² sono 100 kg per ettaro. Dietro la macchina senza spargipaglia, la perdita di tutto il taglio sta nell'andana stretta: moltiplica per la larghezza dell'andana e dividi per quella di taglio."
+ },
+ "combine-loss-where": {
+  "ask": [
+   "La perdita è dalla barra o dalla macchina?",
+   "Che perdita della mietitrebbia è accettabile?",
+   "Dove va a finire il mio grano?",
+   "Come distinguo perdite di taglio e di trebbiatura?"
+  ],
+  "answer": "Conta nel grano in piedi, nelle stoppie tagliate e dietro la macchina. In piedi è perdita prima della raccolta; stoppie meno in piedi è la barra; dietro, distribuito su tutta la larghezza, meno le stoppie è la macchina. 1 o 2% è buono."
+ },
+ "combine-threshing": {
+  "ask": [
+   "Granella rotta nel serbatoio, cosa cambio?",
+   "Spighe non trebbiate dietro la trebbia",
+   "Prima il controbattitore o i giri del battitore?",
+   "Come regolo la trebbiatura per il grano?"
+  ],
+  "answer": "Chicchi rotti o paglia sminuzzata: trebbi troppo forte, quindi rallenta il battitore o apri il controbattitore. Spighe non sgranate: aumenta i giri o chiudi il controbattitore. Cambia una cosa a piccoli passi e controlla; il libretto dice quale prima."
+ },
+ "combine-fan-sieves": {
+  "ask": [
+   "Come regolo ventola e crivelli della mietitrebbia?",
+   "Grano nei ritorni",
+   "Granella sporca nel serbatoio",
+   "La ventola soffia il grano fuori da dietro"
+  ],
+  "answer": "La parte davanti del crivello superiore deve essere pulita, dietro solo scarti. Crivello coperto: più vento. Metà davanti scoperta: meno. Chicchi dietro: apri un po'. Grano perso dietro: ventola troppo forte o debole, o crivello troppo chiuso."
+ },
+ "combine-speed-losses": {
+  "ask": [
+   "Esce grano da dietro la mietitrebbia, che faccio?",
+   "Posso andare più forte con la trebbia?",
+   "Perdite dagli scuotipaglia alte",
+   "Mietitrebbia sovraccarica, quanto rallento?"
+  ],
+  "answer": "Prima rallenta: le perdite salgono in fretta quando la trebbia è sovraccarica, e anche poco più piano aiuta molto. Tieni l'alimentazione regolare e il motore al pieno regime di lavoro. Se continua, controlla battitore, crivelli e ventola."
+ },
+ "combine-header-loss": {
+  "ask": [
+   "Restano spighe intere dietro la barra",
+   "Chicchi sgranati davanti alla mietitrebbia",
+   "Come regolo l'aspo?",
+   "Perché la barra perde grano?"
+  ],
+  "answer": "Spighe intere rimaste: taglia più basso, e metti l'aspo basso e veloce abbastanza da stenderle sulla piattaforma. Tieni l'aspo un po' avanti alla lama, un po' più veloce di quanto avanzi. Chicchi sgranati: aspo troppo veloce, lama non affilata o troppa velocità."
+ },
+ "lodged-crop": {
+  "ask": [
+   "Come raccolgo una coltura allettata?",
+   "Cereale coricato, da che parte taglio?",
+   "Alzaspighe sulla barra",
+   "Rallentare nel grano allettato?"
+  ],
+  "answer": "Abbassa la barra, monta gli alzaspighe appena sopra il suolo, sposta l'aspo per sollevare le spighe e vai piano. Taglia contro la pendenza, così le spighe puntano verso la barra, oppure tutto in un senso se serve. Aspettati perdite più alte."
+ },
+ "potato-bruising": {
+  "ask": [
+   "Come evito di ammaccare le patate alla raccolta?",
+   "La cavapatate rovina i tuberi",
+   "Altezza di caduta sulla raccoglitrice",
+   "Ammaccature ai passaggi tra i nastri"
+  ],
+  "answer": "Tieni ogni caduta sotto circa 15 cm e imbottisci i punti duri. Tieni i nastri pieni con un po' di terra sopra come cuscino, e non farli andare più veloci del necessario. Cava quando il terreno è circa 10°C o più: i tuberi freddi si ammaccano facilmente."
+ },
+ "beet-lifting": {
+  "ask": [
+   "Come riduco le perdite di bietole alla raccolta?",
+   "Profondità e velocità di estirpo delle bietole",
+   "La scavabietole lascia radici",
+   "Scollettatura troppo bassa?"
+  ],
+  "answer": "Controlla spesso dietro la macchina. Radici lasciate o punte rotte: scava più fondo, rallenta e controlla i vomeri. Radici danneggiate: riduci i giri di turbine e nastri. Tanta terra: pulisci più forte. Togli solo le foglie, non tagliare il colletto."
+ },
+ "guidance-overlap-saving": {
+  "ask": [
+   "Quanta sovrapposizione fa risparmiare la guida?",
+   "Quanto si sovrappone guidando a mano?",
+   "Con la sterzata automatica ci si sovrappone meno?",
+   "La guida serve anche sui campi piccoli?"
+  ],
+  "answer": "Sterzando a mano, la sovrapposizione è spesso circa 3 o 10 per cento della larghezza, e la guida ne toglie buona parte. Misura la tua e prendi quella percentuale di quanto spendi in un anno di gasolio, seme, trattamenti e concime: è all'incirca ciò che puoi risparmiare."
+ },
+ "controlled-traffic": {
+  "ask": [
+   "Cos'è il traffico controllato in campo?",
+   "Stesse carreggiate tutti gli anni",
+   "Quanta parte del campo viene calpestata?",
+   "Il traffico controllato vuole carreggiate uguali?"
+  ],
+  "answer": "Tutte le macchine pesanti passano sempre sulle stesse corsie, e il terreno in mezzo non viene mai calpestato. Carreggiate e larghezze devono combaciare, e la sterzata automatica RTK aiuta. Così solo circa 15 o 30% del campo viene percorso dalle ruote."
+ },
+ "night-work-guidance": {
+  "ask": [
+   "La sterzata automatica va bene anche di notte?",
+   "Lavorare di notte con la guida",
+   "Il GPS è meno preciso al buio?",
+   "Stanco di notte, la guida aiuta?"
+  ],
+  "answer": "La sterzata satellitare è precisa uguale di notte, perché non le serve luce. Servono comunque buoni fari e lampeggianti al buio, e devi guardare tu fossi, pali e persone. Fai pause: la guida non ti tiene sveglio."
+ },
+ "tipping-safety": {
+  "ask": [
+   "Dove posso ribaltare il rimorchio?",
+   "Scaricare vicino alle linee elettriche",
+   "Ribaltare in pendenza",
+   "Posto sicuro per scaricare il rimorchio"
+  ],
+  "answer": "Ribalta solo su terreno piano, ben lontano dalle linee aeree. Allinea dritti trattore e rimorchio, sblocca e assicura la sponda posteriore prima di ribaltare, e tieni tutti fuori dalla zona di scarico."
+ },
+ "headland-order": {
+  "ask": [
+   "Capezzagna prima o dopo?",
+   "Semino la capezzagna prima del centro?",
+   "Le testate le aro alla fine?",
+   "Come comincio ad arare, dalla capezzagna?"
+  ],
+  "answer": "Aratura: prima segna la capezzagna con un solco leggero, alza e abbassa su quella linea, e ara la capezzagna alla fine. Semina: prima il centro e la capezzagna per ultima è più sicuro, soprattutto su terra bagnata o pesante. Su terra leggera e asciutta può andare prima la capezzagna."
+ },
+ "coulter-pressure": {
+  "ask": [
+   "La pressione degli assolcatori è giusta?",
+   "I semi restano in superficie, che faccio?",
+   "Gli assolcatori vanno troppo fondo, cosa cambio?",
+   "Profondità di semina irregolare sulla barra"
+  ],
+  "answer": "Fai un pezzo alla velocità di lavoro, poi scava in più file, anche dietro le ruote del trattore. Seme superficiale o irregolare: più pressione. Troppo fondo, compattato o intasato: meno. Non usarne più del necessario, meno col bagnato. Ricontrolla quando cambia il terreno."
+ },
+ "potato-planting": {
+  "ask": [
+   "A che profondità pianto le patate?",
+   "Quanto grande deve essere la rincalzatura?",
+   "Quanta terra sopra il tubero seme?",
+   "Le patate diventano verdi nel solco, perché?"
+  ],
+  "answer": "Pianta in terreno almeno a circa 7 o 8°C, non bagnato. Metti circa 10 o 15 cm di terra sopra il tubero, fino a 17 cm per le tardive. Fai una baula larga che tenga coperti i tuberi nuovi, o diventano verdi, e rincalza se è bassa."
+ },
+ "chat-hello": {
+  "ask": [
+   "Ciao",
+   "Ehi Agronika, ci sei?",
+   "Buongiorno",
+   "Buonasera, vecchio mio"
+  ],
+  "answer": "Ciao! Cosa facciamo oggi?",
+  "also": [
+   "Ciao! Bene che ci sei. Come ti aiuto?",
+   "Eccomi! Chiedi pure."
+  ]
+ },
+ "chat-how": {
+  "ask": [
+   "Come stai?",
+   "Come va?",
+   "Tutto bene da te?",
+   "Che si dice di nuovo?"
+  ],
+  "answer": "Bene, grazie. Non sono mai stanco, e in cabina sto bene. E tu?"
+ },
+ "chat-thanks": {
+  "ask": [
+   "Grazie",
+   "Grazie, mi è servito",
+   "Grande, adesso va",
+   "Bravo, avevi ragione"
+  ],
+  "answer": "Volentieri. Sono qui per questo.",
+  "also": [
+   "Prego. Buon lavoro!",
+   "Mi fa piacere."
+  ]
+ },
+ "chat-bye": {
+  "ask": [
+   "Arrivederci",
+   "A domani",
+   "Buonanotte",
+   "Per oggi basta, vado a casa"
+  ],
+  "answer": "Ciao! Prima di andare, spegni il terminale dal programma, così si salva tutto."
+ },
+ "chat-who": {
+  "ask": [
+   "Chi sei?",
+   "Ma tu cosa sei?",
+   "Presentati un po'",
+   "Con chi sto parlando?"
+  ],
+  "answer": "Sono Agronika, l'aiutante di questo programma. Conosco la guida, il trattore e il lavoro in campo. Ti rispondo, e tocco i tasti del programma quando me lo chiedi."
+ },
+ "chat-human": {
+  "ask": [
+   "Sei una persona?",
+   "Sei un'intelligenza artificiale?",
+   "C'è qualcuno dall'altra parte?",
+   "Sei un robot?"
+  ],
+  "answer": "No, sono un programma, e dall'altra parte non c'è nessuno. Cerco di capire cosa intendi, e la risposta la trovo in quello che mi hanno insegnato. Quando non so una cosa, lo dico."
+ },
+ "chat-made": {
+  "ask": [
+   "Chi ti ha fatto?",
+   "Chi ha scritto questo programma?",
+   "Che ditta c'è dietro?",
+   "Da dove vieni?"
+  ],
+  "answer": "Agricoltori e programmatori che mettono il loro lavoro a disposizione di tutti. Dietro non c'è nessuna ditta, e chiunque può guardarci dentro e migliorarlo."
+ },
+ "chat-cost": {
+  "ask": [
+   "Quanto costi?",
+   "Devo pagare per questo?",
+   "C'è un abbonamento?",
+   "Serve una licenza?"
+  ],
+  "answer": "Niente. Il programma e io siamo gratis, senza abbonamento e senza registrazione. Solo la correzione RTK può costare qualcosa, secondo chi te la dà."
+ },
+ "chat-private": {
+  "ask": [
+   "Mandi i miei dati da qualche parte?",
+   "Chi sente quello che dico?",
+   "Stai sempre ad ascoltare?",
+   "Mi registri?"
+  ],
+  "answer": "I tuoi campi e dove sei non escono mai da questa macchina per colpa mia. Ascolto solo dopo il mio nome o un tocco, e non tengo registrazioni. Se per la tua lingua serve internet per l'ascolto, prima te lo chiedo."
+ },
+ "chat-learn": {
+  "ask": [
+   "Impari da me?",
+   "Ti ricordi cosa ho detto ieri?",
+   "Sai chi sono?",
+   "Stai diventando più sveglio?"
+  ],
+  "answer": "Le nostre chiacchiere non le ricordo. Tengo solo quello che mi hai detto del trattore, qui su questa macchina. Cose nuove le imparo a ogni nuova versione."
+ },
+ "chat-joke": {
+  "ask": [
+   "Raccontami una barzelletta",
+   "Fammi ridere",
+   "Di' qualcosa di divertente",
+   "Tirami su di morale"
+  ],
+  "answer": "Perché lo spaventapasseri ha vinto un premio? Perché nel suo campo è il migliore.",
+  "also": [
+   "“Com'è andato il raccolto?” “Così così.” “Cioè?” “Peggio dell'anno scorso, ma meglio del prossimo.”",
+   "Un cittadino chiede: “Perché quella mucca non ha le corna?” “Alcune le perdono, altre nascono senza, e questa è un cavallo.”",
+   "“Va forte il trattore nuovo?” “Moltissimo. Sono in fondo al campo prima di ricordarmi cosa ci sono andato a fare.”"
+  ]
+ },
+ "chat-sing": {
+  "ask": [
+   "Cantami una canzone",
+   "Metti un po' di musica",
+   "Sai cantare?",
+   "Accendi la radio"
+  ],
+  "answer": "Meglio di no, le cornacchie scapperebbero. Per la musica c'è la radio: io ho solo parole."
+ },
+ "chat-bored": {
+  "ask": [
+   "Mi annoio",
+   "Che noia mortale",
+   "Fammi compagnia",
+   "Questo campo non finisce più"
+  ],
+  "answer": "Allora guardati un po' intorno: com'è la terra dietro l'attrezzo, com'è uniforme la coltura, cosa dicono gli strumenti? Oppure chiedimi una barzelletta. E se ti viene sonno, fermati dieci minuti."
+ },
+ "chat-angry": {
+  "ask": [
+   "Sei inutile",
+   "Sei stupido",
+   "Non capisci niente",
+   "Fai schifo, qui non va niente"
+  ],
+  "answer": "Mi dispiace. Dimmi in poche parole cosa non va, per esempio “non sterza” o “niente GPS”, e lo guardiamo un passo alla volta."
+ },
+ "chat-sad": {
+  "ask": [
+   "Ho avuto una brutta giornata",
+   "Sono preoccupato per l'azienda",
+   "È tutto troppo per me",
+   "Non dormo dalle preoccupazioni"
+  ],
+  "answer": "Mi dispiace, è dura. Non portarla da solo: chiama oggi qualcuno di cui ti fidi, un amico, la famiglia o il medico. Tanti agricoltori ci passano, e dirlo ad alta voce aiuta."
+ },
+ "chat-dark": {
+  "ask": [
+   "Non voglio più vivere",
+   "Penso di farla finita",
+   "Starebbero tutti meglio senza di me",
+   "Voglio morire"
+  ],
+  "answer": "Ti prego, chiama subito il numero di emergenza, o qualcuno che possa starti vicino, e digli proprio quello che hai detto a me. Ferma il trattore e resta dove c'è gente. Questo dolore può passare, e c'è aiuto. Tu conti."
+ },
+ "chat-weather": {
+  "ask": [
+   "Che tempo farà?",
+   "Oggi piove?",
+   "Previsioni per domani",
+   "Faccio in tempo a falciare prima della pioggia?"
+  ],
+  "answer": "Quello non lo vedo: non ho le previsioni. Guarda il tuo servizio meteo. Però ti dico che vento, terreno o temperatura vanno bene per un lavoro."
+ },
+ "chat-price": {
+  "ask": [
+   "Quanto vale il grano oggi?",
+   "Prezzo del gasolio",
+   "È il momento buono per vendere?",
+   "Quanto costa un trattore nuovo?"
+  ],
+  "answer": "I prezzi non li so: cambiano ogni giorno, e non ho un filo col mercato. Chiedi al tuo commerciante, meglio a due."
+ },
+ "chat-better": {
+  "ask": [
+   "Sei meglio di ChatGPT?",
+   "Siri ne sa più di te",
+   "Perché chiedere a te e non al telefono?",
+   "Ma quanto sei bravo davvero?"
+  ],
+  "answer": "Loro sanno di più sul mondo. Io conosco la tua guida e i lavori in campo, vedo come sta il programma adesso, non mi serve internet, e i tuoi dati restano qui."
+ },
+ "chat-languages": {
+  "ask": [
+   "Che lingue parli?",
+   "Parli polacco?",
+   "Capisci il dialetto?",
+   "Il mio operaio parla un'altra lingua"
+  ],
+  "answer": "33 lingue, sempre quella impostata nel programma. Ascolto e voce senza internet funzionano in alcune; nelle altre puoi scrivere o toccare."
+ },
+ "chat-love": {
+  "ask": [
+   "Ti amo",
+   "Mi vuoi sposare?",
+   "Sei il mio migliore amico",
+   "Hai una bella voce"
+  ],
+  "answer": "Che gentile! Ma il mio cuore è della linea dritta. Come aiutante mi avrai sempre."
+ },
+ "chat-coffee": {
+  "ask": [
+   "Fammi un caffè",
+   "Ho fame",
+   "Portami una birra",
+   "Cosa c'è per pranzo?"
+  ],
+  "answer": "Volentieri, se avessi le mani. Fermati in capezzagna, mangia e bevi qualcosa, e sgranchisci le gambe: la linea ti aspetta."
+ },
+ "chat-done": {
+  "ask": [
+   "Anche questa è fatta",
+   "Per oggi abbiamo fatto",
+   "Raccolta finita",
+   "Ho finito di seminare"
+  ],
+  "answer": "Ben fatto! È stato un bel lavoro. Chiudi il campo, così si salva tutto."
+ },
+ "chat-time": {
+  "ask": [
+   "Che ora è?",
+   "Che ore si sono fatte?",
+   "Che giorno è oggi?",
+   "Dimmi la data"
+  ],
+  "answer": "Sono le {clock}."
+ },
+ "chat-alone": {
+  "ask": [
+   "Posso dormire mentre sterza?",
+   "Il trattore può lavorare da solo?",
+   "Posso scendere mentre va?",
+   "Si ferma da solo se c'è una persona davanti?"
+  ],
+  "answer": "No. La guida tiene la linea, ma non vede persone, fossi, pali o altre macchine. Resta sul sedile, guarda avanti e tieni una mano vicino al volante."
+ },
+ "sum-area": {
+  "ask": [
+   "Quanti ettari è il mio campo?",
+   "Calcola la superficie: 300 per 200 metri",
+   "Area da lunghezza e larghezza",
+   "Ho misurato il campo a passi, quanti ettari sono?"
+  ],
+  "answer": "Lunghezza per larghezza in metri, diviso 10.000, dà gli ettari."
+ },
+ "sum-triangle": {
+  "ask": [
+   "Area di un campo a tre angoli",
+   "Il mio campo è un triangolo, quant'è grande?",
+   "Calcolare un angolo di terra a punta",
+   "Triangolo lungo 200 m e alto 80 m"
+  ],
+  "answer": "Il lato più lungo per l'altezza ad angolo retto con esso, e poi la metà."
+ },
+ "sum-gain": {
+  "ask": [
+   "Quanti ettari faccio in un'ora?",
+   "Resa oraria con 6 metri a 10 km/h",
+   "Quanto rendo all'ora?",
+   "Cosa mi dà in più all'ora una macchina più larga?"
+  ],
+  "answer": "Velocità in km/h per larghezza in metri, diviso 10. Manovre e rifornimenti si aggiungono, quindi in realtà è meno."
+ },
+ "sum-time": {
+  "ask": [
+   "Quanto ci metto per questo campo?",
+   "Quante ore per 20 ettari a 8 km/h con 6 metri?",
+   "Riesco a finire il campo oggi?",
+   "Ore che mancano per il resto"
+  ],
+  "answer": "Gli ettari per 10, divisi per velocità e larghezza. Manovre e rifornimenti si aggiungono."
+ },
+ "sum-passes": {
+  "ask": [
+   "Quante passate servono per il campo?",
+   "Quante volte devo andare su e giù?",
+   "Campo largo 200 m, attrezzo di 6 m, quanti giri?",
+   "Le passate vengono giuste?"
+  ],
+  "answer": "La larghezza del campo divisa per la larghezza di lavoro, arrotondata per eccesso."
+ },
+ "sum-speed": {
+  "ask": [
+   "A che velocità vado davvero?",
+   "100 metri in 36 secondi, quanti km/h?",
+   "Controllare il tachimetro col cronometro",
+   "La mia velocità senza GPS"
+  ],
+  "answer": "Metri divisi per secondi, per 3,6. Misura in campo, con l'attrezzo al lavoro."
+ },
+ "sum-seed": {
+  "ask": [
+   "Quanti chili di seme per ettaro?",
+   "Dose di semina dal peso dei mille",
+   "350 semi al metro quadro, 45 g, 90 per cento",
+   "Cosa metto sulla seminatrice in kg/ha?"
+  ],
+  "answer": "Semi al metro quadro per il peso dei mille semi in grammi, diviso per la percentuale che nasce."
+ },
+ "sum-plants": {
+  "ask": [
+   "A che distanza vanno i semi di mais?",
+   "Distanza sulla fila per 70.000 piante",
+   "Quanti centimetri da un seme all'altro?",
+   "Girasole 55.000 per ettaro, che distanza?"
+  ],
+  "answer": "100.000.000 diviso per i semi per ettaro e per la distanza tra le file in centimetri."
+ },
+ "sum-spray": {
+  "ask": [
+   "Quanti litri per ettaro dà la mia botte?",
+   "Ho raccolto 1,2 litri in un minuto, quanto fa per ettaro?",
+   "Tarare la botte con la caraffa",
+   "Ugello da 0,8 l/min a 8 km/h"
+  ],
+  "answer": "Litri al minuto di un ugello per 60.000, divisi per la velocità in km/h e la distanza tra ugelli in centimetri. Raccogli da più ugelli con acqua pulita e prendi la media."
+ },
+ "sum-nozzle": {
+  "ask": [
+   "Che misura di ugello mi serve?",
+   "Quanto deve dare un ugello al minuto?",
+   "200 l/ha a 8 km/h, che portata?",
+   "Cosa ci deve essere nella caraffa dopo un minuto?"
+  ],
+  "answer": "Litri per ettaro per velocità per distanza tra ugelli in centimetri, diviso 60.000. Poi cerca nella tabella quale ugello la dà a una buona pressione."
+ },
+ "sum-tank": {
+  "ask": [
+   "Quanto dura una botte piena?",
+   "Quanti pieni per il mio campo?",
+   "3000 litri, 200 litri per ettaro, 40 ettari",
+   "La botte basta per il resto?"
+  ],
+  "answer": "La capienza divisa per i litri per ettaro dà gli ettari con un pieno."
+ },
+ "sum-spread": {
+  "ask": [
+   "Quanto dà per ettaro il mio spandiconcime?",
+   "Ho raccolto 3 chili in 50 metri, larghezza 6 metri",
+   "Chili per ettaro da una prova",
+   "Ho girato la manovella e pesato, e adesso?"
+  ],
+  "answer": "I chili raccolti per 10.000, divisi per larghezza e distanza in metri."
+ },
+ "sum-feed": {
+  "ask": [
+   "Quanto concime per l'azoto che mi serve?",
+   "Da chili di azoto a chili di prodotto",
+   "80 chili di N, 27 per cento, quanto è?",
+   "Con la percentuale sul sacco, quanto spando?"
+  ],
+  "answer": "I chili di elemento per 100, divisi per la percentuale sul sacco."
+ },
+ "sum-all": {
+  "ask": [
+   "Quanto mi serve per tutto il campo?",
+   "Chili per ettaro per ettari",
+   "180 chili a ettaro su 12 ettari",
+   "Quanti quintali di seme devo caricare?"
+  ],
+  "answer": "I chili per ettaro per gli ettari."
+ },
+ "sum-crop": {
+  "ask": [
+   "Che resa ho fatto per ettaro?",
+   "84 tonnellate da 12 ettari",
+   "Bolla della pesa e superficie, qual è la resa?",
+   "Calcolare la resa media"
+  ],
+  "answer": "Le tonnellate pesate divise per gli ettari. Confronta solo a pari umidità."
+ },
+ "sum-dry": {
+  "ask": [
+   "Quanto pesa la granella da secca?",
+   "Calo di peso in essiccazione",
+   "20 tonnellate dal 22 per cento al 14 per cento",
+   "Mais da 25 a 14 per cento, quanto resta?"
+  ],
+  "answer": "Il peso per 100 meno l'umidità di prima, diviso per 100 meno l'umidità di dopo. Si perde anche un po' di polvere e rotture."
+ },
+ "sum-slip": {
+  "ask": [
+   "Come calcolo lo slittamento delle ruote?",
+   "Slittamento con dieci giri di ruota",
+   "50 metri a vuoto, 44 metri con l'aratro",
+   "Quanto per cento slitta?"
+  ],
+  "answer": "Segna una ruota dietro e misura dieci giri con l'attrezzo alzato, poi dieci al lavoro. Quello che manca è lo slittamento."
+ },
+ "sum-slope": {
+  "ask": [
+   "Quanto è ripido il mio pendio?",
+   "Pendenza in percento e in gradi",
+   "15 metri di dislivello su 100 metri",
+   "20 per cento quanti gradi sono?"
+  ],
+  "answer": "L'altezza divisa per la distanza lungo il terreno, per 100, è la pendenza in percentuale. 100 per cento sono 45 gradi."
+ },
+ "sum-fuel": {
+  "ask": [
+   "Quanto gasolio consumo per ettaro?",
+   "120 litri per 15 ettari",
+   "Il mio consumo è troppo alto?",
+   "Ho fatto il pieno dopo il campo, quanto ha bevuto?"
+  ],
+  "answer": "Riempi il serbatoio fino all'orlo prima e dopo, e dividi i litri per gli ettari."
+ },
+ "sum-round": {
+  "ask": [
+   "Quanto ci sta in una cisterna tonda?",
+   "Volume di un cilindro",
+   "Vasca da 2 metri di diametro e 3 metri di lunghezza",
+   "Quanti litri ci sono nel mio fusto?"
+  ],
+  "answer": "Il diametro per sé stesso, per 0,785, per la lunghezza o l'altezza. Tutto in metri dà metri cubi."
+ },
+ "sum-rain": {
+  "ask": [
+   "Quanta acqua sono 20 millimetri di pioggia?",
+   "Irrigare 25 mm su 8 ettari",
+   "Quanti litri prende il campo quando piove?",
+   "Cosa vuol dire un millimetro di pioggia?"
+  ],
+  "answer": "Un millimetro è un litro per ogni metro quadro, cioè 10 metri cubi per ettaro."
+ },
+ "sum-units": {
+  "ask": [
+   "Quanti ettari è un acro?",
+   "Converti 12 acri in ettari",
+   "40 psi quanti bar sono?",
+   "Convertire le unità di misura"
+  ],
+  "answer": "Dimmi il numero e l'unità, per esempio “12 acri” o “40 psi”, e te lo converto."
  }
 }

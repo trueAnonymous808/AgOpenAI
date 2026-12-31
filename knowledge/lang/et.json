@@ -632,7 +632,6 @@
   "ask": [
    "Mitu satelliiti on?",
    "Kus ma GPS-i andmeid näen?",
-   "Paranduse vanus",
    "Näita mulle HDOP-i",
    "Mitu satelliiti on vaates",
    "Kui värsked on parandusandmed?",
@@ -1711,15 +1710,12 @@
   "ask": [
    "Mida sa oskad?",
    "Mida ma sinult küsida võin?",
-   "Kes sa oled?",
-   "Tere",
+   "Millest sa midagi tead?",
    "Aita mind",
-   "Kas sa oled robot või inimene?",
-   "Milleks sa hea oled?",
-   "Too mõni näidisküsimus",
-   "Kas sa oskad minu eest sõita või ainult rääkida?"
+   "Too üks näidisküsimus",
+   "Kas sa teed ka midagi või ainult räägid?"
   ],
-  "answer": "Tunnen seda terminali: roolimist, GPS-i, jooni, põlde, võrke ja seadeid. Seletan ja näitan, kuhu puudutada. Ma ise kunagi ei rooli, ei lülita ega muuda midagi."
+  "answer": "Tunnen seda programmi, sinu traktorit ja põllutööd. Küsi või ütle, mida teha: „lülita automaatrool sisse“, „arvuta pindala“, „kuhu käib rooli nurgaandur?“. Tean ka esmaabi."
  },
  "tractor-check": {
   "ask": [
@@ -1761,5 +1757,3420 @@
    "Ütle, mida parandada"
   ],
   "answer": "Väärtused on kaardist vasakul: „{app:Auto Steer Configuration}“. Muuda ühte korraga, väikeste sammudega, ja sõida alguses aeglaselt."
+ },
+ "fit-plan": {
+  "ask": [
+   "Aita mul see traktorile paigaldada",
+   "Kuhu kõik käib?",
+   "Mul on karbitäis juppe, mis nüüd?",
+   "Milliseid osi mu vanale traktorile vaja on?"
+  ],
+  "answer": "Ütle, mis sul on, ja ma ütlen, kuhu iga osa käib ja miks."
+ },
+ "fit-sensor": {
+  "ask": [
+   "Kuhu käib rooli nurgaandur?",
+   "Kingpolt või roolisilinder anduri jaoks?",
+   "Kuidas andur telje külge kinnitada?",
+   "Milleks on rattanurga andur vajalik?"
+  ],
+  "answer": "See ütleb programmile mitu korda sekundis, kuhu rattad on suunatud. Seega käib see sinna, kus rool pöörab, ja peab seda järgima ilma igasuguse lõtkuta."
+ },
+ "fit-sensor-kind": {
+  "ask": [
+   "Millise rooli nurgaanduri ostma peaksin?",
+   "Kuidas nurgaandurit ühendada?",
+   "Kas andur vajab 5 volti?",
+   "Anduri juhtmete värvid"
+  ],
+  "answer": "Sellise, mis töötab 5 voldiga ja annab tagasi 0 kuni 5 volti. Neid kasutatakse enim; numbrid on anduri ja karbi suure pistiku viigud."
+ },
+ "fit-box": {
+  "ask": [
+   "Kuhu juhtkarp käib?",
+   "Kuidas karp suunata?",
+   "Kas karp võib istme all lahtiselt olla?",
+   "Miks karp nii kindlalt kinnitada tuleb?"
+  ],
+  "answer": "Kabiini, madalale, näiteks istme kõrvale. Kõvasti kinni kruvituna, loodis ja traktoriga sirgelt."
+ },
+ "fit-inside": {
+  "ask": [
+   "Mis karbi sees on?",
+   "Kirjelda mulle plaati",
+   "Mida Teensy teeb?",
+   "Avasin karbi, mida ma näen?"
+  ],
+  "answer": "All-in-One plaat, millel on need osad:"
+ },
+ "fit-plug": {
+  "ask": [
+   "Mis on suure pistiku igal viigul?",
+   "Karbi elektriskeem",
+   "Kuhu viiku mootor läheb?",
+   "Näita juhtkarbi pistikut"
+  ],
+  "answer": "Puuduta viiku ja ma ütlen, milleks see on."
+ },
+ "fit-antenna": {
+  "ask": [
+   "Kuhu katusel antenn käib?",
+   "Kas antenni võib kapotile panna?",
+   "Kas antenn vajab metallplaati?",
+   "Kas plastkatuse all antenn töötab?"
+  ],
+  "answer": "Katusele, väljapoole, vaba vaatega kogu taevale, traktori keskjoonele."
+ },
+ "fit-two-antennas": {
+  "ask": [
+   "Kas vajan üht või kaht antenni?",
+   "Milleks teine antenn hea on?",
+   "Kas kaks antenni tasub ära?",
+   "Kui kaugel peavad kaks antenni olema?"
+  ],
+  "answer": "Ühest piisab koos karbis oleva kaldeanduriga."
+ },
+ "fit-drive": {
+  "ask": [
+   "Mis peaks rooli keerama?",
+   "Elektrimootor või hüdroklapp?",
+   "Millise roolimootori valida?",
+   "Mida on vaja, et ta ise rooli keeraks?"
+  ],
+  "answer": "Kõigepealt vaata, mis traktoril juba on."
+ },
+ "fit-hydraulic": {
+  "ask": [
+   "Kuidas hüdrauliline rooliklapp ühendada?",
+   "Neli või viis voolikut rooliseadmel",
+   "Millist klapiplokki vajan?",
+   "Õliklapi paigaldamine rooli"
+  ],
+  "answer": "Loe voolikud rooli all oleval rooliseadmel kokku."
+ },
+ "fit-power": {
+  "ask": [
+   "Kust karp voolu saab?",
+   "Millist kaitset karp vajab?",
+   "Mu traktoril on 24 volti",
+   "Kui jämedad peavad juhtmed olema?"
+  ],
+  "answer": "Otse akult, läbi kaitsme ja lüliti, milleni istmelt ulatud."
+ },
+ "fit-override": {
+  "ask": [
+   "Kuidas ta märkab, et haaran rooli?",
+   "Mis siis, kui ise rooli keeran, kui ta juhib?",
+   "Rõhuandur või vooluandur?",
+   "Roolimise hädastopp"
+  ],
+  "answer": "Niipea kui haarad roolist, peab ta lahti laskma. Ära sellega sõida enne, kui ta seda teeb."
+ },
+ "fit-switches": {
+  "ask": [
+   "Kuidas roolilülitit ühendada?",
+   "Kuhu töölüliti ühendada?",
+   "Nupp või lüliti roolimiseks?",
+   "Haakel olev lüliti sektsioonidele"
+  ],
+  "answer": "Mõlemad ainult ühendavad oma viigu massiga, seega pinget nad ei vaja."
+ },
+ "fit-first-test": {
+  "ask": [
+   "Kõik on paigas, mida kõigepealt testida?",
+   "Esimene käivitus pärast paigaldust",
+   "Mis enne esimest sõitu?",
+   "Kontrollnimekiri pärast paigaldust"
+  ],
+  "answer": "Üks asi teise järel, aeglaselt, ja roolimine kõige lõpus:"
+ },
+ "how-steering": {
+  "ask": [
+   "Kuidas ta ise roolib?",
+   "Seleta, kuidas automaatrool töötab",
+   "Kust traktor teab, kuhu minna?",
+   "Kuidas karp ja tahvel omavahel räägivad?"
+  ],
+  "answer": "Vastuvõtja ütleb, kus traktor on, kaldeandur, kuidas ta kaldu on, ja nurgaandur, kuhu rattad on suunatud. Programm võrdleb seda sinu joonega ja ütleb karbile, kui palju keerata. Mootor või klapp teeb seda mitu korda sekundis."
+ },
+ "how-rtk": {
+  "ask": [
+   "Kuidas GPS saab sentimeetri täpne olla?",
+   "Kuidas RTK töötab?",
+   "Mida baasjaam teeb?",
+   "Miks telefoni GPS nii palju halvem on?"
+  ],
+  "answer": "Üksi eksib vastuvõtja meetri või kaks. Sinu lähedal seisab jaam täpselt teada kohal, näeb seega, kui palju satelliidid praegu eksivad, ja ütleb seda su vastuvõtjale. Järele jääb 2 kuni 3 cm."
+ },
+ "how-tilt": {
+  "ask": [
+   "Milleks kaldeandur on?",
+   "Mida güroskoop teeb?",
+   "Miks joon nõlval nihkub?",
+   "Kas BNO andur on vajalik?"
+  ],
+  "answer": "Antenn on umbes 3 m kõrgusel. Kui traktor kaldub ainult 1 kraadi, on antenn juba 5 cm rataste keskkohast kõrval. Kaldeandur ütleb, kui palju ta kaldub, ja programm lahutab selle."
+ },
+ "box-data": {
+  "ask": [
+   "Mida karp praegu ütleb?",
+   "Loe andmed karbist",
+   "Kas karp on elus?",
+   "Mitu kraadi rattad näitavad?"
+  ],
+  "answer": "Seda ütleb karp programmile:"
+ },
+ "counts-per-degree": {
+  "ask": [
+   "Mis on Counts Per Degree?",
+   "Rattad keeravad rohkem või vähem, kui ekraan näitab",
+   "CPD, mis number panna?",
+   "Panin rooli nurgaanduri peale ja nüüd küsib loendeid kraadi kohta, mida sinna kirjutada?"
+  ],
+  "answer": "See muudab anduri näidu kraadideks. Kui liiga suur, keeravad rattad küsitust rohkem, kui liiga väike, siis vähem. Ära paku huupi: „{app:Steer Wizard}“ mõõdab selle, kui sõidad RTK-ga ühtlast ringi umbes 5 km/h."
+ },
+ "ackermann": {
+  "ask": [
+   "Mida teeb Ackermann?",
+   "Vasakule keerab teisiti kui paremale",
+   "Vasakpöörete parandamine",
+   "Ühele poole keerates ei klapi mõõdetud nurk tegeliku ringiga, mis seade see on?"
+  ],
+  "answer": "Sisemine ja välimine esiratas ei keera sama nurga võrra; see seade tasandab vahe. 100 ei muuda midagi. „{app:Steer Wizard}“ mõõdab selle: sõidad ühtlast ringi vasakule umbes 20° rooliga ja ta arvutab väärtuse."
+ },
+ "max-steer-angle": {
+  "ask": [
+   "Mis on Max Steer Angle?",
+   "Keerab liiga laialt, kuigi ratas läheks veel",
+   "Rattad löövad roolides vastu piirajat",
+   "Kui suur võib olla suurim nurk, mida automaatrool mu traktoril kasutab?"
+  ],
+  "answer": "See on suurim nurk, mida automaatrool ratastelt küsib. Pane veidi alla mehaanilise piiraja: väiksem teeb pöörded laiaks, suurem surub vastu piirajat. „{app:Steer Wizard}“ oskab selle leida; siis keeravad rattad ise, nii et hoia kõik eemal."
+ },
+ "invert-was": {
+  "ask": [
+   "Andur näitab valele poole",
+   "Keerab joonest eemale lõpuni välja",
+   "Keeran paremale ja nurk läheb miinusesse",
+   "Keeran rooli paremale ja ekraanil läheb number negatiivseks, mis nüüd?"
+  ],
+  "answer": "Paremale keerates peab nurk olema positiivne. Kui näitab negatiivset, lülita sisse „{app:Invert WAS}“ aknas „{app:Auto Steer Configuration}“, „{app:▶ Full}“, sakk „{app:Hardware Config}“. Seisa paigal ja kontrolli enne automaatrooli kasutamist."
+ },
+ "invert-motor": {
+  "ask": [
+   "Mootor keerab valele poole",
+   "Vajutan paremale ja rattad lähevad vasakule",
+   "Pööra mootori suund ümber",
+   "Andur näitab õigesti, aga kui programm tahab paremale keerata, läheb rool vasakule"
+  ],
+  "answer": "Kõigepealt veendu, et andur näitab paremale positiivset. Kui mootor keerab siis ikka valesti, lülita „{app:Invert motor}“ aknas „{app:Auto Steer Configuration}“, „{app:▶ Full}“, sakk „{app:Hardware Config}“. Proovi paigal seistes „{app:Free Drive}“ abil, keegi ei tohi rataste juures olla."
+ },
+ "min-pwm": {
+  "ask": [
+   "Mis on Minimum To Move?",
+   "Väikseid parandusi ei toimu kunagi",
+   "Mootor ainult undab ega tee midagi",
+   "Rool hakkab liikuma alles siis, kui traktor on joonest juba kaugel"
+  ],
+  "answer": "„{app:Minimum To Move (low PWM)}“ on vähim võimsus, mis ületab mootori või klapi hõõrdumise. Tõsta vähehaaval, kuni rattad just reageerivad väikestele käskudele. Liiga väike: nad eiravad neid. Liiga suur: jõnksuv ja rahutu roolimine."
+ },
+ "max-pwm": {
+  "ask": [
+   "Mis on mootori Max Limit?",
+   "Rool keerleb liiga ägedalt",
+   "Pane mootor aeglasemalt keerama",
+   "Mootor keerab rooli nii kiiresti ja kõvasti, et hirmutab, kuidas piirata?"
+  ],
+  "answer": "„{app:Max Limit (high PWM)}“ sakil „{app:Gain / PWM}“ on suurim võimsus, mida mootor saab, seega piirab see rooli keeramise kiirust. Vähenda, kui rool liigub ägedalt; suurenda, kui raskel maal ta rooli keerata ei jaksa."
+ },
+ "fast-gain": {
+  "ask": [
+   "Teine võimendus suuremale kiirusele",
+   "Põllul korras, aga kiirel tööl närviline",
+   "Loogeldab ainult kiiresti sõites",
+   "Pritsin kiiresti ja külvan aeglaselt, kas rooli saab suurel kiirusel teise võimendusega juhtida?"
+  ],
+  "answer": "Jah: „{app:Gain above 12 km/h (0: off)}“ sakil „{app:Gain / PWM}“. Kuni 8 km/h juhib tavaline võimendus, alates 12 km/h see, vahepeal on segu. Väärtusega 0 teenib üks võimendus kõiki kiirusi."
+ },
+ "deadzone": {
+  "ask": [
+   "Mis on surnud tsoon?",
+   "Mootor tiksub ja otsib kogu aeg",
+   "Peata rooli pidev nihelemine",
+   "Sirgel joonel ei puhka mootor kunagi, vaid nügib karvavõrra edasi-tagasi"
+  ],
+  "answer": "Kui rattad on määratud viivituse jooksul soovitud nurgast „{app:Deadzone Heading (°)}“ piires, ei saada rool enam uusi nurki ja mootor puhkab. Veidi rahustab tõmblevat rooli; liiga palju teeb laisaks ja ta triivib joonelt."
+ },
+ "steer-response": {
+  "ask": [
+   "Mida teeb Steer Response?",
+   "Lõikab joonele liiga järsult",
+   "Tee roolimine rahulikumaks",
+   "Pure Pursuitis on üks liugur kiire ja aeglase vahel ja ma ei tea, mida see muudab"
+  ],
+  "answer": "„{app:Steer Response}“ määrab, kui kaugele ette joonel ta sihib. Kiire poole sihib lähedale: nobe, aga võib loogelda. Aeglase poole sihib kaugele: rahulik, aga jõuab hilja joonele tagasi. Muuda väikeste sammudega."
+ },
+ "speed-factor": {
+  "ask": [
+   "Mis on kiirusetegur?",
+   "Kiirelt loogeldab, aeglaselt korras",
+   "Vaata kiirusel kaugemale ette",
+   "Roomates hoiab joont kenasti, aga mida kiiremini sõidan, seda rohkem kõigub"
+  ],
+  "answer": "„{app:Look-ahead Speed Factor}“ sakil „{app:Deadzone / Timing}“ määrab, kui palju kaugemale ette Pure Pursuit sihib, kui sõidad kiiremini. Kui loogeldab ainult kiirusel, tõsta veidi; kui kiirelt järgib laisalt, vähenda."
+ },
+ "acquire-factor": {
+  "ask": [
+   "Mis on Acquire Factor?",
+   "Kui järsult ta joonele sõidab",
+   "Tule joonele tagasi õrnemalt",
+   "Kui lülitan sisse meeter või paar joonest eemal, mis number määrab, kui järsult ta joone poole keerab?"
+  ],
+  "answer": "Kui oled joonest kaugel, kasutatakse tavalist ettevaatekaugust korda „{app:Acquire Factor}“. Alla 1 sihib lähemale ja tuleb tagasi järsemalt; üle 1 tuleb õrnemalt. Katseta lagedal maal."
+ },
+ "integral": {
+  "ask": [
+   "Mida teeb Integral?",
+   "Jääb paar sentimeetrit joone kõrvale",
+   "Tõmba viimane jupp joonele",
+   "Sõidab väga rahulikult, aga alati veidi samale poole ega sulge viimast vahet"
+  ],
+  "answer": "„{app:Integral}“ lisab aegamisi roolimist, kuni kaugus joonest kaob. Kõigepealt nulli rooliandur ja külgkalle, need on tavaline põhjus. Siis tõsta ainult veidi: liiga palju paneb üle joone õõtsuma."
+ },
+ "stanley-sliders": {
+  "ask": [
+   "Stanley kaks liugurit",
+   "Stanley sõidab joonest üle",
+   "Häälesta mulle Stanley",
+   "Valisin Stanley ja seal on Aggressiveness ja Overshoot Reduction, kumba millal keerata?"
+  ],
+  "answer": "„{app:Aggressiveness}“ tõmbab joone poole: rohkem on kiirem, aga võib üle sõita. „{app:Overshoot Reduction}“ juhib sellele vastu, jälgides sõidusuunda. Tasakaalusta, kuni jõuad joonele kiiresti ja õõtsumata. Muuda korraga vähe."
+ },
+ "side-hill": {
+  "ask": [
+   "Külgkalde kompensatsioon",
+   "Nõlval sõidab joonest allpool",
+   "Roolimine nõlval ülesmäge",
+   "Mäeküljel põiki sõites libiseb traktor joone alla, kas on seadet, mis vastu juhib?"
+  ],
+  "answer": "„{app:Side-hill Compensation}“ aknas „{app:▶ Full}“, sakk „{app:Algorithm}“, lisab iga kaldekraadi kohta rooli ülesmäge. Alguses on see 0. Kontrolli enne külgkalde nulli, siis tõsta tillukeste sammudega tuttaval nõlval."
+ },
+ "uturn-compensation": {
+  "ask": [
+   "U-pöörde kompensatsioon",
+   "Sõidab pöörde liiga laialt või kitsalt",
+   "Iga pöörderiba pööre läheb üle",
+   "Automaatne pööre joonistub hästi, aga traktor sõidab joonistatud teest väljas, mida muuta?"
+  ],
+  "answer": "„{app:U-Turn Compensation}“ aknas „{app:▶ Full}“, sakk „{app:Algorithm}“, nihutab roolimist pööretes: miinuse poole läheb laiemaks, plussi poole kitsamaks. Kui traktor sõidab teest väljas, mine veidi plussi; kui lõikab seespoolt, siis miinusesse."
+ },
+ "min-steer-speed": {
+  "ask": [
+   "Laseb aeglaselt sõites lahti",
+   "Automaatrool kukub roomates paari sekundi pärast välja",
+   "Väikseim roolimiskiirus",
+   "Sõidan istutiga väga aeglaselt ja veidi aja pärast lülitab rool end välja"
+  ],
+  "answer": "Kui kiirus on umbes 8 sekundit alla „{app:Min steer speed}“, lülitub automaatrool välja. Vähenda seda väärtust või pane 0, siis piiri pole, sakil „{app:Speed Limits}“. Üle „{app:Max steer speed}“ lülitub kohe välja."
+ },
+ "wheel-sensors": {
+  "ask": [
+   "Laseb konarustel ise lahti",
+   "Rooli haaramise väljalülitus on liiga tundlik",
+   "Kukub iga roopa peal välja",
+   "Mul on rooli rõhuandur ja see lülitab välja, kuigi ma rooli ei puutunudki"
+  ],
+  "answer": "Sakil „{app:Turn Sensors}“ on igal anduril rakendumise väärtus. Kui näit selleni jõuab, laseb automaatrool lahti: liiga väike ja konarused lülitavad välja, liiga suur ja pead kõvasti tõmbama. Muuda väikeste sammudega ja proovi, et haaramine ikka vabastab."
+ },
+ "send-save": {
+  "ask": [
+   "Kas pean vajutama Send+Save?",
+   "Muutsin ära, aga midagi ei juhtu",
+   "Saada mu seaded karpi",
+   "Kui liigutan rooli liugureid, kuidas uued väärtused istme all olevasse juhtplokki jõuavad?"
+  ],
+  "answer": "Vajuta „{app:Send+Save}“ või „{app:OK}“ aknas „{app:Auto Steer Configuration}“: see salvestab väärtused ja saadab roolimoodulile. Selleks peab juhtimine olema sinu ekraanil. Muuda üht asja, saada ja proovi aeglaselt."
+ },
+ "steer-defaults": {
+  "ask": [
+   "Lähtesta roolimise seaded",
+   "Keerasin kõik liugurid sassi",
+   "Anna tehase rooliväärtused",
+   "Keerasin nii palju asju, et sõidab halvemini kui enne, kas saab algse juurde tagasi?"
+  ],
+  "answer": "„{app:Defaults}“ aknas „{app:Auto Steer Configuration}“ paneb küsimuse järel roolimise seaded algväärtustele. Rooliandur võib vajada uut kalibreerimist, nii et kontrolli enne sõitu. „{app:Steer Wizard}“ juhib sind läbi."
+ },
+ "smart-was-needs": {
+  "ask": [
+   "Smart WAS ei kogu näite",
+   "Smart WAS-is jääb Apply halliks",
+   "Kuidas Smart WAS-i jaoks sõita?",
+   "Vajutasin targa anduri nullimisel starti ja sõidan ringi, aga näitude arv peaaegu ei kasva"
+  ],
+  "answer": "Ta loeb ainult siis, kui automaatrool on sees, kiirus üle 2 km/h, oled joone lähedal ja sirgel; pöörded ei loe. Tee tavalist tööd pikkade sirgetega. Vajuta „{app:Apply}“, kui näite on vähemalt 200 ja kindlus 40%."
+ },
+ "heading-fusion": {
+  "ask": [
+   "Mis on suuna ühendamine?",
+   "Nool väriseb väikesel kiirusel",
+   "Usalda IMU-d rohkem",
+   "Üks liugur segab suuna jaoks kaldeandurit ja satelliite, kus see olema peaks?"
+  ],
+  "answer": "„{app:Heading fusion}“ määrab, kui tugevalt GPS parandab IMU antud suunda. Rohkem järgib GPS-i kiiremini, aga aeglaselt sõites väriseb; vähem on sujuvam, aga parandab nihet aeglaselt. Alguses on 30%; muuda vähe."
+ },
+ "min-gps-step": {
+  "ask": [
+   "Mis on Min GPS step?",
+   "Traktor keerleb ekraanil, kui seisan",
+   "Kaart pöörab, kui peatun",
+   "Kui seisan paigal, keerab väike traktor siia-sinna, mis seade aitab?"
+  ],
+  "answer": "Ühe antenniga eiratakse liikumisi, mis on väiksemad kui „{app:Min GPS step}“, nii et suund ei hüppa seistes ega roomates. Tõsta veidi, kui hüppab; liiga suure korral uueneb suund hilja."
+ },
+ "fix-to-fix": {
+  "ask": [
+   "Mis on fix-to-fix kaugus?",
+   "Suund uueneb kurvides aeglaselt",
+   "Suund jääb minust maha",
+   "Kui palju peab traktor liikuma, enne kui programm aru saab, kuhu ta on suunatud?"
+  ],
+  "answer": "Suund võetakse kahe asukoha vahel, mis on teineteisest vähemalt „{app:Fix-to-fix dist}“ kaugusel. Lühem reageerib kiiremini, aga mürab; pikem on kindlam, aga aeglasem. Alguses on pool meetrit."
+ },
+ "reverse-detection": {
+  "ask": [
+   "Traktor pöörab tagurdades ümber",
+   "Ta ei saa aru, et tagurdan",
+   "Tagasikäigu tuvastus",
+   "Kui tagurdan pöörderibal, vaatab joonis ekraanil äkki teisele poole"
+  ],
+  "answer": "Lülita sisse „{app:Reverse detection}“ akna „{app:Configure Vehicle…}“ GPS-i lehel. Siis näeb programm liikumise ja IMU järgi, et tagurdad. Kui suund on ikka vale, sõida paar meetrit edasi."
+ },
+ "dual-antenna-settings": {
+  "ask": [
+   "Kahe antenni seaded",
+   "Kahe antenniga näitab traktor küljele",
+   "Seadista mu kaksikantenn",
+   "Panin kaks antenni kõrvuti ja suund ekraanil on veerand ringi vale"
+  ],
+  "answer": "Lülita sisse „{app:Dual GPS}“ akna „{app:Configure Vehicle…}“ GPS-i lehel. „{app:Heading offset (°)}“ keerab mõõdetud suunda, kuni see klapib traktoriga, näiteks kui antennid pole sõidusuunaga risti. Kontrolli sirgel sõidul."
+ },
+ "roll-filter": {
+  "ask": [
+   "Mida teeb kaldefilter?",
+   "Asukoht väriseb konarlikul maal",
+   "Silu kaldeanduri näitu",
+   "Kaldenumber vilgub vagude peal kogu aeg ja joon õõtsub kaasa"
+  ],
+  "answer": "„{app:Roll filter}“ silub kalde näitu. Rohkem on kindlam, aga reageerib hiljem, nii et muutuval nõlval tuleb parandus hilja. Tõsta ainult nii palju, kui vaja."
+ },
+ "roll-invert": {
+  "ask": [
+   "Kas külgkalle on õiget pidi?",
+   "Nõlval läheb kaldeanduriga hullemaks",
+   "Pööra kalde suund ümber",
+   "Kuidas proovida, kas kaldeandur parandab õigele poole?"
+  ],
+  "answer": "Kalluta traktorit paremale, näiteks sõida üks pool vastasrattast kõrgemale pakule: kalle peab näitama positiivset arvu. Kui läheb negatiivseks, lülita sisse „{app:Invert roll}“. Vale pidi läheb asukoha viga nõlval väiksema asemel suuremaks."
+ },
+ "gps-dot-colours": {
+  "ask": [
+   "Mida tähendavad GPS-i täpi värvid?",
+   "Üleval olev täpp läks oranžiks",
+   "Punane täpp üleval, kas on halb?",
+   "GPS-i kirja kõrval olev väike tuluke muudab värvi, mida iga värv tähendab?"
+  ],
+  "answer": "Roheline on RTK fix, merevaigukollane RTK float, sinine DGPS, kollane tavaline GPS ja punane tähendab, et asukohta pole. Hall tähendab, et GPS-i andmeid ei tule üldse. Täpseks tööks oota rohelist."
+ },
+ "module-dot": {
+  "ask": [
+   "Mooduli tuli vilgub",
+   "Ekraani ülaosas vilgub lamp",
+   "Mida vilkuv täpp tähendab?",
+   "Moodulite täpp oli eile roheline ja täna muudkui vilgub"
+  ],
+  "answer": "Püsiv roheline: kõiki oodatud mooduleid on kuulda. Vilkuv merevaigukollane: mõni puudub. Vilkuv punane: ühtegi pole. Puuduta, et näha, milline, siis kontrolli selle toidet ja kaablit."
+ },
+ "section-colours": {
+  "ask": [
+   "Mida tähendavad sektsiooninuppude värvid?",
+   "Üks sektsiooninupp on imelik värv",
+   "Miks ta nüüd oranž on?",
+   "All olevad nummerdatud nupud lähevad punaseks, roheliseks, kollaseks ja muuks, mis mida tähendab?"
+  ],
+  "answer": "Punane on väljas, kollane käsitsi sees, roheline automaatselt sees ja hall automaatne, kuid praegu ei tööta. Oranž on sisselülitumine ja helesinine väljalülitumine. Puuduta nuppu, et vahetada välja, automaatne ja sees."
+ },
+ "min-coverage": {
+  "ask": [
+   "Mis on Min coverage?",
+   "Jätab väikesed vahed pritsimata",
+   "Lõpus tuleb liiga palju topelt",
+   "Sektsioonid lülituvad uuesti peaaegu tehtud maal või jätavad väikseid ribasid vahele, mis number see on?"
+  ],
+  "answer": "„{app:Min coverage (%)}“ määrab, millal sektsioon osaliselt tehtud maal sisse lülitub. Väärtusega 100 lülitab ka väike vahe: midagi ei jää vahele, ülekate on suurem. Väiksem jätab väikesed vahed ja säästab ainet."
+ },
+ "slow-speed-cutoff": {
+  "ask": [
+   "Sektsioonid lähevad aeglustades kinni",
+   "Roomates või tagurdades ei tööta midagi",
+   "Sektsioonide väljalülituskiirus",
+   "Kui peaaegu seisan või tagurdan, sulguvad kõik automaatsed sektsioonid, kas seda kiirust saab muuta?"
+  ],
+  "answer": "Alla „{app:Slow speed cutoff}“ lülituvad automaatsed sektsioonid välja, samuti tagurdades. Kui töötad väga aeglaselt, pane see väiksemaks riista lehel „{app:Sections}“. Käsitsi sisse lülitatud jäävad sisse."
+ },
+ "coverage-margin": {
+  "ask": [
+   "Mis on katvuse varu?",
+   "Käikude vahele jäävad peenikesed värvimata ribad",
+   "Sulge kaardil juuspeened vahed",
+   "Kaardil on käikude vahel väga kitsad tühjad triibud, kuigi sõitsin täpselt joonel"
+  ],
+  "answer": "„{app:Coverage margin}“ laiendab värvitud ala kummalgi küljel mõne sentimeetri võrra, et GPS-i võbelus ei jätaks juuspeeneid vahesid. See muudab ainult kirjet ja lülitamist, mitte sõitmist. Suur väärtus peidab päris vahelejätmised."
+ },
+ "boundary-sections": {
+  "ask": [
+   "Sektsioonid põllu serval",
+   "Pritsib üle piiri või jätab riba",
+   "Hoia aine põllu sees",
+   "Kas sektsioon peaks välja minema kohe, kui üks ots üle piiri ulatub, või jääma kauemaks sisse?"
+  ],
+  "answer": "„{app:Off outside boundary}“ sulgeb sektsiooni, kui see ulatub välja. „{app:On while half inside}“ hoiab sees, kuni vähemalt pool on sees: serva ei jää riba, aga veidi läheb üle. Vee või naabri lähedal hoia teine väljas."
+ },
+ "turn-off-delay": {
+  "ask": [
+   "Mis on väljalülitamise viivitus?",
+   "Tahan, et sektsioon töötaks veidi kauem",
+   "Lõpus lülitab liiga vara välja",
+   "Kas saab teha nii, et sektsioonid jäävad pärast sulgemiskäsku sekundiks lahti?"
+  ],
+  "answer": "„{app:Turn off delay (s)}“ hoiab sektsiooni nii kaua sees pärast väljalülitamise käsku. See toimib ainult siis, kui väljalülituse ettevaade on 0: kasuta üht kahest, mitte mõlemat."
+ },
+ "zones": {
+  "ask": [
+   "Sektsioonid tsoonidesse",
+   "Pihusteid on liiga palju, et ükshaaval puudutada",
+   "48 nuppu on hullus, grupeeri",
+   "Laial poomil on palju väikseid sektsioone, kas üks nupp saab terve rühma lülitada?"
+  ],
+  "answer": "Jah: riista lehel „{app:Sections}“ vali „{app:Zones}“. Määrad kuni 8 tsooni ja iga viimase sektsiooni; tsoonil on üks nupp ja selle sektsioonid lülituvad käsitsi koos."
+ },
+ "work-switch": {
+  "ask": [
+   "Mis on töölüliti?",
+   "Sektsioonid võiksid järgida riista allalaskmist",
+   "Külviku langetamisel sektsioonid sisse",
+   "Kas kolmepunktihaakel olev lüliti saab programmile öelda, et nüüd töötan?"
+  ],
+  "answer": "„{app:Work switch}“ riistal või haakel ütleb programmile, millal töötad. Riista lehel „{app:Switches}“ vali, kas see juhib automaatseid või käsisektsioone ja kas tööd tähendab suletud või avatud. Proovi paigal seistes."
+ },
+ "tool-type": {
+  "ask": [
+   "Millise riista tüübi valin?",
+   "Riist liigub kaardil valesti",
+   "Kas rippriist või järelveetav, mis nupp?",
+   "Mul on traktori ja külviku vahel veetav punkriga käru, mida valida?"
+  ],
+  "answer": "„{app:Rear Fixed}“ on taga kolmepunktihaakel, „{app:Front Fixed}“ ees, „{app:Trailing}“ veotiisli järel veetav, „{app:TBT}“ kui traktori ja riista vahel on käru. Vale tüüp paneb värvitud ala valesse kohta."
+ },
+ "reversible-plough": {
+  "ask": [
+   "Pöördadra nihe",
+   "Tagasiteel on adra nihe valel pool",
+   "Ader keerab ümber, kaart mitte",
+   "Mu ader töötab ühele küljele ja keerab igas otsas ümber, kuidas programmile öelda?"
+  ],
+  "answer": "Riista lehel „{app:Offset}“ lülita sisse „{app:Reversible plough}“ ja sisesta nihe nii, nagu see on A-st B-sse sõites. Programm vahetab tagasiteel poole ise."
+ },
+ "trailing-pivot": {
+  "ask": [
+   "Riist oma ratastest ees või taga?",
+   "Järelveetav riist värvib veidi vara või hilja",
+   "Milleks on pöördepunkti seade?",
+   "Mu järelveetav riist teeb tööd veidi oma ratastest eespool, kuhu selle sisestan?"
+  ],
+  "answer": "Riista lehel „{app:Pivot}“ sisesta, kui kaugel on tööjoon riista enda ratastest, ja vali „{app:Tool ahead of its wheels}“ või taga. Seda kasutatakse ainult järelveetava ja TBT riista puhul."
+ },
+ "antenna-behind": {
+  "ask": [
+   "Antenni kaugus: pluss või miinus?",
+   "Antenn on tagasillast tagapool",
+   "Kummale poole antenni kaugust lugeda?",
+   "Kust traktoril antenni kaugust ette mõõta ja kuidas kombainil?"
+  ],
+  "answer": "„{app:Antenna pivot}“ mõõdetakse tavalisel traktoril tagasillast, ette on pluss, taha miinus. Kombainil ja liigendraamiga traktoril mõõdetakse esisillast."
+ },
+ "hydraulic-times": {
+  "ask": [
+   "Hüdrotõstuki ajad",
+   "Riist tõuseb ainult poolele kõrgusele",
+   "Tõstab pöörderibal liiga hilja",
+   "Haake hakkab tõusma alles siis, kui olen juba pöörderibal, ega jõua lõpuni üles"
+  ],
+  "answer": "Lehel „{app:Machine}“ sea „{app:Raise time}“ ja „{app:Lower time}“, mitu sekundit klapp töötab, ning „{app:Look ahead}“, kui vara ta alustab. Mõõda kellaga ja proovi nii, et haake juures kedagi pole."
+ },
+ "relay-pins": {
+  "ask": [
+   "Mis väljund lülitab millist sektsiooni?",
+   "Sektsioon 1 avab vale klapi",
+   "Klapid on kõik segamini",
+   "Ekraani teine nupp lülitab kolmandat pihustirühma, kuidas parandada?"
+  ],
+  "answer": "Lehel „{app:Machine}“ ava „{app:Pin Config}“: vali igale viigule sektsioon, tõstuk üles või alla või tehnorada. Siis vajuta „{app:Save Profile}“. Proovi väljundeid paigal seistes, keegi ei tohi liikuvate osade juures olla."
+ },
+ "turn-radius": {
+  "ask": [
+   "Mis pöörderaadius sisestada?",
+   "Pööre on kitsam, kui traktor suudab",
+   "Traktor ei jõua seda silmust teha",
+   "Mis numbri panen automaatse pöörde raadiuseks, et veotiisel viga ei saaks?"
+  ],
+  "answer": "Sisesta väljale „{app:Radius}“ ring, mida saad riistaga mugavalt sõita: tiisel ega jõuvõtuvõll ei kiilu, rehvid ei puutu. Liiga väikest ta järgida ei suuda; suurem vajab igas otsas rohkem ruumi."
+ },
+ "settling-distance": {
+  "ask": [
+   "Mis on joondumise maa?",
+   "Pärast pööret on töö alguses veel viltu",
+   "Anna pärast pööret rohkem sirget",
+   "Pööre lõppeb ja riist vajab pikka maad, enne kui uut joont korralikult järgib"
+  ],
+  "answer": "„{app:Settling distance}“ on sirge maa, mida vajad järgmisel käigul, et pärast pööret joonele tagasi saada. Pikk järelveetav riist vajab rohkem. Lühemaga mahuvad pöörded rohkematesse käiguotstesse."
+ },
+ "max-turn-length": {
+  "ask": [
+   "Mis on Max Turn Length?",
+   "Ütleb, et pööre on liiga pikk",
+   "Ära sõida hiiglaslikke pöördeid",
+   "Programm ei pööra ja ütleb, et pööre vajaks rohkem meetreid kui lubatud"
+  ],
+  "answer": "„{app:Max Turn Length}“ on pikim automaatpööre meetrites, mida ta võib kavandada. Pikemast keeldub ja pöörad käsitsi. Tõsta, kui on mõeldud laiad hüpped üle paljude ridade; vähenda, kui kavandab suuri ringe."
+ },
+ "tram-width": {
+  "ask": [
+   "Tehnoraja laius ja pool",
+   "Tehnorajad tulevad valede rataste alla",
+   "Tehnorajad on valel pool",
+   "Prits on 24 meetrit ja külvik 4 meetrit, mida sisestada, et jäljed õigesse kohta tuleks?"
+  ],
+  "answer": "„{app:Tram width}“ on tehnoradade vahe, tavaliselt sinu pritsi laius. Kui märgid tulevad külviku valel poolel, kasuta „{app:Swap outer / inner}“ lehel „{app:Tram}“. Kontrolli esimene käik põllul üle."
+ },
+ "tram-first-pass": {
+  "ask": [
+   "Millisel käigul tehnorajad algavad?",
+   "Esimene tehnorada on valel ringil",
+   "Nihuta tehnoraja algust",
+   "Tahan, et esimene rattajälg tehtaks teisel ringil, mitte esimesel"
+  ],
+  "answer": "Lehel „{app:Tram}“ sea „{app:First tram pass}“ käigule, kust tehnorajad algavad. Loe oma esimesest käigust ja kontrolli joonist enne külvamist."
+ },
+ "lightbar": {
+  "ask": [
+   "Tulesriba või roolimisriba?",
+   "Üleval olev tulede rida on liiga jäme",
+   "Näita, kui palju mööda olen",
+   "Käsitsi roolides on kaardi ülaosas tuled, kuidas nende näitu muuta?"
+  ],
+  "answer": "Aknas „{app:Screen & Alerts}“ jaotises „{app:Guidance Bar}“ vali „{app:Light Bar}“ joonest kauguse või „{app:Steer Bar}“ rooli nurga jaoks. „{app:cm per pixel}“ seab tulesriba: väiksem reageerib väiksematele vigadele."
+ },
+ "draw-boundary": {
+  "ask": [
+   "Joonista piir ilma sõitmata",
+   "Pole aega põllule ringi peale teha",
+   "Märgi põllu serv kaardil",
+   "Kas saan põllu nurgad satelliitpildil puudutada, selle asemel et ümber sõita?"
+  ],
+  "answer": "Jah: aknas „{app:Boundary}“ vali „{app:Draw on Map}“ ja puuduta satelliitpildil nurki; vaja on internetti. Pilt ei pruugi täpselt klappida, nii et kontrolli serv traktoriga üle, enne kui seda kraavide juures usaldad."
+ },
+ "boundary-side": {
+  "ask": [
+   "Salvesta piir teiselt küljelt",
+   "Piir tuli poole laiuse võrra nihkes",
+   "Salvestamine riista servast",
+   "Kui sõidan ümber põllu, kumba riista külge peab programm piiriks?"
+  ],
+  "answer": "Salvestamisel vali „{app:Left side}“ või „{app:Right side}“ sellele servale, mis käib piki aeda, ja „{app:At the tool}“ või antenni juures. Sea enne alustamist ja hoia see serv päris piiril."
+ },
+ "contour-paths": {
+  "ask": [
+   "Kustuta kontuurrajad",
+   "Kontuur järgib vana vale rada",
+   "Vana kontuuripraht minema",
+   "Kontuuriga haarab ta pidevalt eelmise korra rada, mida ma enam ei taha"
+  ],
+  "answer": "Ava all joonte menüü ja vali „{app:Delete Contour Paths}“. See eemaldab selle põllu salvestatud kontuurrajad; katvus ja AB-jooned jäävad. Seda ei saa tagasi võtta."
+ },
+ "import-tracks": {
+  "ask": [
+   "Kasuta teise põllu jooni",
+   "Tegin sama joone kaks korda",
+   "Kopeeri AB-jooned üle",
+   "Mul on ühel põllul head juhtjooned ja tahan neid uuele ilma uuesti sõitmata"
+  ],
+  "answer": "Kui see põld on avatud, puuduta „{app:Field Tools}“, siis „{app:Import Tracks}“, vali teine põld ja jooned. Need jäävad maapinnal oma kohale, nii et see sobib samale maale, mitte kaugel olevale põllule."
+ },
+ "hotkeys": {
+  "ask": [
+   "Programmi klaviatuuriklahvid",
+   "Mul on klaviatuur või nupud ühendatud",
+   "Mis klahv lülitab automaatrooli?",
+   "Kas saan peamiste asjade jaoks kasutada puuteekraani asemel väikest päris nuppudega klahvistikku?"
+  ],
+  "answer": "Jah. Vaikimisi on A automaatrool, M käsisektsioonid, N automaatsektsioonid, G lipp, P toob joone sinu juurde, T ja Y nihutavad seda. Klahve muudad menüüs jaotises „{app:Hotkeys}“."
+ },
+ "ntrip-port": {
+  "ask": [
+   "Mis on NTRIP-i port ja mount?",
+   "Mis number porti käib?",
+   "Host, port, mount, mis nüüd?",
+   "RTK teenusepakkuja saatis aadressi, pordi ja mount pointi, kuhu igaüks läheb?"
+  ],
+  "answer": "„{app:Host}“ on serveri aadress, „{app:Port}“ selle number, sageli 2101, „{app:Mount}“ baas või võrk, mida kasutad, ning „{app:User}“ ja „{app:Pass}“ sinu kasutajatunnused. „{app:Find mount points}“ loetleb need; suur- ja väiketähed loevad."
+ },
+ "ntrip-fixed-position": {
+  "ask": [
+   "Saada casterile fikseeritud asukoht",
+   "Ühendus on, aga parandusi ei tule",
+   "Caster tahab mu asukohta",
+   "Server võtab mind vastu, aga ei saada midagi, keegi ütles, et ta peab teadma, kus traktor on"
+  ],
+  "answer": "Mõni teenus saadab andmeid alles siis, kui saab sinu asukoha; programm saadab vastuvõtja oma. Kui pead, märgi „{app:Tell the caster a fixed position instead of the receiver's}“ ja vajuta „{app:Where the tractor is now}“. Kauge asukoht annab valed parandused."
+ },
+ "gps-how-it-works": {
+  "ask": [
+   "Kuidas GPS teab, kus ma olen?",
+   "Seleta satelliitpositsioneerimist",
+   "Mida need satelliidid minu asukohaga teevad?",
+   "Miks on vaja vähemalt nelja satelliiti?"
+  ],
+  "answer": "Antenn mõõdab signaalide aja järgi, kui kaugel iga satelliit on, ja arvutab, kus need kaugused kokku saavad. Vaja on vähemalt nelja satelliiti, sest ka tema enda kella viga tuleb leida. Rohkem satelliite üle taeva teeb asukoha kindlamaks."
+ },
+ "gps-systems": {
+  "ask": [
+   "Millised satelliidisüsteemid on olemas?",
+   "GPS, GLONASS, Galileo, mis vahe on?",
+   "Igal pool on kirjas GNSS, mitte GPS, kas see on midagi muud?",
+   "Kas BeiDou ja Galileo loevad ka?"
+  ],
+  "answer": "GPS on Ameerika oma, GLONASS Venemaa, Galileo Euroopa ja BeiDou Hiina; kõik neli katavad kogu maailma. Jaapanil ja Indial on piirkondlikud. GNSS on nende kõigi ühine nimi. Mitut kasutav vastuvõtja näeb rohkem satelliite."
+ },
+ "gps-more-satellites": {
+  "ask": [
+   "Miks on rohkem satelliite parem?",
+   "Vähese satelliitide arvuga läks halvemaks",
+   "Ühel tunnil on satelliite palju, teisel vähe, kas see mõjutab roolimist?",
+   "Mis on DOP või HDOP?"
+  ],
+  "answer": "Rohkem satelliite annab vastuvõtjale rohkem valikut ja parema paigutuse taevas. Loeb just paigutus: seda kirjeldavad HDOP ja PDOP ning väiksem on parem. Ka suur arv puude või hoonete taga madalal võib olla kehv."
+ },
+ "gps-multipath": {
+  "ask": [
+   "Mis on mitmeteeline levi?",
+   "Asukoht hüppab suure lauda juures",
+   "Signaal põrkab asjadelt tagasi",
+   "Joon läheb segi, kui töötan silo ja plekk-katuse lähedal, mis toimub?"
+  ],
+  "answer": "Satelliidisignaalid peegelduvad seintelt, kuuridelt, metallilt ja veelt ning vastuvõtja peab pikemat teed õigeks. Siis võib asukoht hüpata või RTK fix kaduda. Pane antenn kõrgele ja vaba vaatega ning rooli suurte peegeldavate asjade lähedal käsitsi."
+ },
+ "gps-trees": {
+  "ask": [
+   "Miks kaob puude all RTK?",
+   "Fix kaob heki ääres",
+   "Metsa ääres läheb täpsus käest ja tuleb eemal tagasi",
+   "Kas ta näeb lehtedest läbi?"
+  ],
+  "answer": "Puud ja hooned varjavad ja peegeldavad signaale, aga RTK peab satelliite katkestusteta jälgima. Ta kukub float-i ja saab fixi tagasi, kui taevas avaneb. Ole seal valmis käsitsi roolima ja kontrolli joont enne, kui usaldad."
+ },
+ "gps-solar-storm": {
+  "ask": [
+   "Kas päikesetorm võib GPS-i segada?",
+   "Virmalised ja RTK on kehv",
+   "Kas päike segab täna signaali?",
+   "Kõik on seatud nagu alati, aga täpsus on kogu ümbruses kohutav, kas süüdi võib olla päike?"
+  ],
+  "answer": "Jah. Tugev torm atmosfääri ülakihtides võib suurendada vea ilma paranduseta umbes meetrilt kümnete meetriteni ja rikkuda RTK. Vaata kosmoseilma teadet, näiteks NOAA oma. Kui põhjus on see, oota; ära muuda seadeid."
+ },
+ "gps-sbas": {
+  "ask": [
+   "Mis on EGNOS või WAAS?",
+   "Tasuta parandus satelliidilt",
+   "Kas saab tasuta signaaliga ilma RTK-ta sõita?",
+   "Ekraanil on SBAS või DGPS, mis parandus see on ja kui hea?"
+  ],
+  "answer": "Need on satelliidilt saadetavad tasuta parandused: EGNOS Euroopas, WAAS Põhja-Ameerikas, mujal teised. Käigust käiku võib oodata umbes 15 kuni 30 cm ja jooned nihkuvad ajaga. Sobib ligikaudseks laotamiseks, mitte ridadeks."
+ },
+ "gps-ppp": {
+  "ask": [
+   "Mis on PPP parandus?",
+   "Parandus ilma baasjaamata",
+   "Lähedal pole baasi ega mobiililevi, kas saab muul moel head täpsust?",
+   "Miks PPP nii kaua sisse sõidab?"
+  ],
+  "answer": "PPP parandab satelliitide orbiite ja kelli, nii et lähedal baasjaama pole vaja. Täpsus ulatub detsimeetritest mõne sentimeetrini, aga enne peab koonduma: mõnest minutist poole tunni või kauemani, sõltuvalt teenusest. Oota see ära, enne kui jooni teed."
+ },
+ "rtk-float-to-fix": {
+  "ask": [
+   "Kui kaua läheb RTK fix-ini?",
+   "Pärast käivitamist ikka float",
+   "Fix tuleb ja läheb",
+   "Seisan õuel float-iga ja kell jookseb, kas oodata või on midagi valesti?"
+  ],
+  "answer": "Lageda taeva ja hea paranduse korral tuleb fix tavaliselt mõne sekundi kuni mõne minutiga. Kui jääb float-i, mine puudest ja hoonetest eemale ja kontrolli, et parandusandmed saabuvad. Kauge baas või peegeldused teevad aeglasemaks."
+ },
+ "rtk-base-distance": {
+  "ask": [
+   "Kui kaugel võib RTK baas olla?",
+   "Baas on 40 km kaugusel, kas sobib?",
+   "Kas kaugus jaamani loeb?",
+   "Valisin kauge tasuta casteri jaama ja fix on ebakindel, kas põhjus on kaugus?"
+  ],
+  "answer": "Hoia see nii lähedal kui saad; ühe baasi puhul on tavaline mugav kaugus umbes 10 kuni 20 km. Viga kasvab kaugusega ning fix tuleb aeglasemalt ja on ebakindlam. Vali lähim mountpoint või võrgu-RTK teenus."
+ },
+ "rtk-correction-age": {
+  "ask": [
+   "Mis on paranduse vanus?",
+   "Vanus muudkui kasvab",
+   "Vanad parandused",
+   "Paranduse vanuse number läks kolmekümneni ja siis kadus fix, miks?"
+  ],
+  "answer": "See on aeg viimase kasutatava paranduse jõudmisest vastuvõtjani. Tavaliselt on see mõni sekund. Kui kasvab, on internet või raadioside katkenud; piiri järel, sageli 60 sekundit, lõpetab vastuvõtja selle kasutamise."
+ },
+ "rtk-vrs": {
+  "ask": [
+   "Mis on VRS või võrgu-RTK?",
+   "Virtuaalne baasjaam",
+   "Miks teenus minu asukohta tahab?",
+   "Pakkujal on lähima jaama asemel üks mountpoint kogu riigile, kuidas see käib?"
+  ],
+  "answer": "Teenus kasutab mitut jaama ja arvutab parandused sinu asukohale, nagu baas seisaks lähedal. Seepärast peab vastuvõtja saatma oma asukoha casterile. Kui saatmine on väljas, ei pruugi selline mountpoint midagi anda."
+ },
+ "rtk-radio": {
+  "ask": [
+   "Kas interneti asemel saab raadiot kasutada?",
+   "Põldudel pole mobiililevi",
+   "Baas ilma internetita",
+   "Siin on levi peaaegu olematu, kas oma baasist saab parandust otse saata?"
+  ],
+  "answer": "Jah, oma baas saab parandust raadio teel saata. Vaja on head teed: künkad, puud ja hooned kahandavad ulatust, seega pane raadioantenn nii kõrgele kui saad. Lubatud sageduse ja võimsuse määravad kohalikud reeglid."
+ },
+ "rtk-base-place": {
+  "ask": [
+   "Kuhu baasjaam panna?",
+   "Parim koht baasi antennile",
+   "Mu baas annab kehva fixi, kuhu tõsta?",
+   "Tahan oma baasi tallu katusele või silole panna, mida silmas pidada?"
+  ],
+  "answer": "Pane selle antenn kõrgele, lageda taevaga igas suunas, eemale peegeldavatest plekk-katustest, seintest ja puudest. Hoia eemal tugevatest saatjatest ja elektriliinidest. Kinnita jäigalt: kui antenn kasvõi veidi liigub, liiguvad jooned kaasa."
+ },
+ "rtk-base-position": {
+  "ask": [
+   "Kuidas baasi asukoht teada saada?",
+   "Koordinaadid oma baasile",
+   "Mis asukoha baasi sisestan?",
+   "Baasjaam on üleval ja küsib laius- ja pikkuskraadi ning kõrgust, kust saan täpsed?"
+  ],
+  "answer": "Parim on geodeetiliselt mõõdetud punkt või koordinaadid, mis on mõõdetud parandusega teisest teadaolevast jaamast. Siis sisesta need baasi fikseeritud asukohaks. Iga sealne viga nihutab kõiki sinu asukohti sama palju."
+ },
+ "rtk-survey-in": {
+  "ask": [
+   "Mis on baasi survey-in?",
+   "Baas mõõdab ennast",
+   "Baas teeb ikka veel survey-in-i",
+   "Baas keskmistab juba ammu ega hakka saatma, mida ta teeb?"
+  ],
+  "answer": "Baas keskmistab enne saatmise alustamist oma asukohta. See on kiire, aga täpne ainult meetri või enama piires ja võib järgmine kord teistsugune tulla. Tänaseks sobib; püsivate joonte jaoks salvesta üks fikseeritud asukoht ja kasuta alati seda."
+ },
+ "rtk-base-moved": {
+  "ask": [
+   "Jooned nihkusid pärast baasi tõstmist",
+   "Panin baasi mujale ja nüüd ei klapi miski",
+   "Uus baas, vanad jooned",
+   "Käivitasime pärast talve baasi uuesti ja kõik põllud on pool meetrit küljele, miks?"
+  ],
+  "answer": "Sinu asukohti mõõdetakse baasi koordinaatidest. Kui baas nihkus, tegi uuesti survey-in-i või vahetasid jaama, nihkub kõik. Pane tagasi vana asukoht, kui salvestasid, või kontrolli teadaoleval märgil ja nihuta jooni."
+ },
+ "gps-f9p-um982": {
+  "ask": [
+   "F9P või UM982, mis vahe on?",
+   "Kumb vastuvõtja kiip on parem?",
+   "Unicore või u-blox?",
+   "Ostan vastuvõtjat ja räägitakse F9P-st ja UM982-st, mille poolest nad erinevad?"
+  ],
+  "answer": "Mõlemad annavad sentimeetritäpse RTK. u-blox F9P on üks antenn mooduli kohta, nii et suunaks on vaja kaht moodulit. Unicore UM982 võtab ühel moodulil kaks antenni ja annab suuna ise. Kontrolli, et karp ja tarkvara toetavad ostetavat."
+ },
+ "gps-update-rate": {
+  "ask": [
+   "Mis GPS-i sagedust on vaja?",
+   "Asukoht uueneb ainult kord sekundis",
+   "Kaart jõnksub ja rool on laisk",
+   "Traktor liigub ekraanil sammhaaval ja automaatrool reageerib hilja, kui tihti peaks asukoht tulema?"
+  ],
+  "answer": "Ise roolimiseks peaks vastuvõtja andma umbes 10 asukohta sekundis. 1 korral sekundis reageerib rool hilja ja kaart hüppab. Kontrolli vastuvõtja seadeid ja laadi sinna õige seadistus."
+ },
+ "gps-shaking-still": {
+  "ask": [
+   "Asukoht hüppab paigal seistes",
+   "Pargitud traktor uitab ekraanil",
+   "Seisan, aga täpp tantsib",
+   "Olen põllul peatunud ja asukoht liigub ise ringi, mida kontrollida?"
+  ],
+  "answer": "Vaata, kas sul on RTK fix; ilma selleta on kerge uitamine tavaline. Siis kontrolli, et antenn näeb lagedat taevast, lähedal pole peegeldavat metalli, parandus saabub ja vastuvõtja on seatud 10 asukohale sekundis."
+ },
+ "el-multimeter-volts": {
+  "ask": [
+   "Kuidas pinget mõõta?",
+   "Multimeetri kasutamine traktoril",
+   "Kuidas kontrollida, kas vool on olemas?",
+   "Ostsin odava testri ja tahan näha, kas vool jõuab pistikuni, kuhu käivad otsad ja lüliti?"
+  ],
+  "answer": "Sea tester alalispingele, must juhe COM-pessa, punane V-pessa. Must puhtale massile või aku miinusele, punane mõõdetavale kohale. Ära mõõda kunagi pinget, punane juhe A-pesas: see tekitab lühise."
+ },
+ "el-continuity": {
+  "ask": [
+   "Kuidas juhtme katkestust leida?",
+   "Testriga piiksutamine",
+   "Kas see kaabel on seest katki?",
+   "Kahtlustan, et üks juhtmekimbu juhe on isolatsiooni all katki, kuidas tõestada?"
+  ],
+  "answer": "Lülita enne vool välja. Sea tester järjepidevuse peale, võta mõlemad otsad lahti ja puuduta kummagi otsaga sama juhtme üht otsa. Piiks tähendab terve, vaikus katki. Kuulamise ajal liiguta kaablit."
+ },
+ "el-battery-voltage": {
+  "ask": [
+   "Mis pinge peab akul olema?",
+   "Kas aku on tühi?",
+   "Aku näitab vähe, mis nüüd?",
+   "Elektroonika käitub imelikult ja tahan teada, kas aku on laetud ja generaator töötab"
+  ],
+  "answer": "Puhkeolekus on umbes 12,6 V täis, 12,2 V umbes pool, 12,0 V või vähem peaaegu tühi. Töötava mootoriga oota umbes 13,5 kuni 14,7 V; kui sellest palju erineb, lase laadimissüsteem üle vaadata. 24 V masinatel on arvud kahekordsed."
+ },
+ "el-voltage-drop": {
+  "ask": [
+   "Ekraan taaskäivitub mootorit käivitades",
+   "Kõik teeb restardi, kui starter keerab",
+   "Pinge kukub käivitamisel",
+   "Võtit keerates lähevad tahvel ja roolikarp mustaks ja tulevad tagasi, kas midagi on katki?"
+  ],
+  "answer": "Starter tõmbab pinge alla ja elektroonika taaskäivitub. Kontrolli aku laetust, puhasta ja pinguta aku- ja massiklemmid ning võta toide otse akult. Käivita enne mootor, siis lülita juhtimine sisse."
+ },
+ "el-drop-test": {
+  "ask": [
+   "Kuidas halba massi leida?",
+   "Massiühenduse kontroll",
+   "Igal pool imelikud vead, äkki mass",
+   "Tuled tuhmuvad, andurid näitavad imelikke arve ja vead tulevad ja lähevad, kuidas massijuhet testriga proovida?"
+  ],
+  "answer": "Mõõda pinget aku miinuse ja seadme massi vahel, kui see on sees ja võtab voolu. Üle umbes 0,1 kuni 0,2 V viitab halvale massile: võta lahti, puhasta paljaks metalliks, pinguta ja mõõda uuesti."
+ },
+ "el-fuse": {
+  "ask": [
+   "Kaitse põleb kogu aeg läbi",
+   "Kaitse läks, kas panen suurema?",
+   "Jälle lasi kaitsme läbi",
+   "Uus kaitse läheb kohe, kui lülitan riista karbi sisse, kas panen tugevama, et peaks?"
+  ],
+  "answer": "Ära pane kunagi suuremat kaitset ega sillata seda: juhe võib põlema minna. Vaheta sama suurusega ja kui jälle põleb, otsi lühis või ülekoormus. Vaata hõõrdunud isolatsiooni, vett pistikutes ja mida viimati ühendasid."
+ },
+ "el-relay": {
+  "ask": [
+   "Kuidas releed testida?",
+   "Relee klõpsib, aga midagi ei juhtu",
+   "Kas see väike must kuubik on läbi?",
+   "Hüdrolukk või sektsiooni relee ei tööta ja mul on tester, mida klemmidelt mõõta?"
+  ],
+  "answer": "Klemmid 85 ja 86 on mähis, sageli umbes 50 kuni 120 oomi. Klemmid 30 ja 87 peavad puhkeolekus olema lahti ja kinni, kui annad mähisele 12 V. Ainult klõps ei tõesta kontakte. Kiire proov on vahetada sama tüüpi releega."
+ },
+ "el-corroded-plug": {
+  "ask": [
+   "Pistik on roheline ja roostes",
+   "Pistikusse sai vett",
+   "Kontaktid on rohelist korpa täis",
+   "Viga tuleb iga vihmaga tagasi ja üks pistik kabiini all on seest rohelisaks läinud, mida teha?"
+  ],
+  "answer": "Lülita vool välja, ava pistik ja lase kuivada. Puhasta kontaktid kontaktipuhasti ja väikese harjaga; pahasti söödud klemmid vaheta. Tihenda korralikult; veidi dielektrilist määret aitab, aga liiga palju võib kontakti takistada."
+ },
+ "el-crimp": {
+  "ask": [
+   "Kuidas teha head juhtmeühendust?",
+   "Pressida või keerata ja teipida?",
+   "Parandatud juhe läheb nädalaga jälle rikki",
+   "Pean juhtmekimbule uued klemmid panema ja need peavad vibratsiooni ja ilma taluma, kuidas teha?"
+  ],
+  "answer": "Kasuta juhtme jämedusele sobivat klemmi ja korralikke presstange, mitte näpitsaid, siis tõmba kergelt proovimiseks. Tihenda liimiga kahaneva toru või tihendatud pistikuga. Kinnita kaabel nii, et see ei kõigu ega hõõru."
+ },
+ "el-battery-safety": {
+  "ask": [
+   "Milline akujuhe võtta esimesena?",
+   "Aku ohutu lahtiühendamine",
+   "Kas miinus enne?",
+   "Pean aku välja võtma, et juhtmestikku teha, mis järjekorras, et sädet ei lööks?"
+  ],
+  "answer": "Võta esimesena lahti massijuhe, tavaliselt miinus, ja pane see viimasena tagasi. Nii ei löö sädet, kui võti puutub metalli. Kanna silmakaitset ja hoia tuli eemal: akudest eraldub gaasi, mis võib plahvatada."
+ },
+ "el-weld": {
+  "ask": [
+   "Keevitamine elektroonikaga traktoril",
+   "Kas tohib keevitada, kui juhtimine on peal?",
+   "Pean tiislit keevitama, mida lahti võtta?",
+   "Vaja keevitada pragunenud kinnitust ja roolikarp ning terminal on kabiinis, kas see rikub neid?"
+  ],
+  "answer": "Ühenda enne keevitamist akujuhtmed lahti ja võta juhtplokkide pistikud välja, muidu võib keevitusvool elektroonika hävitada. Pane keevituse massiklamber keevituskoha lähedale. Vaata ka traktori ja karbi juhendeid."
+ },
+ "el-water": {
+  "ask": [
+   "Elektroonika sai märjaks",
+   "Karp on vett täis",
+   "Survepesuri vesi läks kabiinikarpi",
+   "Katus lekkis öö läbi ja juhtplokk seisab vees, kas lülitan sisse ja vaatan?"
+  ],
+  "answer": "Ära lülita sisse. Katkesta toide, võta pistikud lahti, vala vesi välja ja lase täiesti kuivada, siis kontrolli pistikuid mustuse ja korrosiooni suhtes. Ära suuna survepesurit karpidele ega pistikutele; tihendid vananevad ja lekivad."
+ },
+ "el-interference": {
+  "ask": [
+   "Rool tõmbleb, kui raadiot kasutan",
+   "Jõnksud, kui raadiojaama võtit vajutan",
+   "Miski elektriline segab rooli",
+   "Rool jõnksatab või näidud hüppavad, kui vilkur, ventilaator või raadio töötab, kas see võib olla elektrimüra?"
+  ],
+  "answer": "Lülita kahtlasi asju ükshaaval välja, et süüdlane leida. Hoia anduri, antenni ja andmekaablid eemal toitekaablitest, mootoritest ja raadioantennidest; VHF-raadio antennist on hea hoida vähemalt 1 m. Kontrolli ka massid."
+ },
+ "el-fault-order": {
+  "ask": [
+   "Kust viga otsima hakata?",
+   "Miski ei tööta, mida kõigepealt?",
+   "Elektrivea otsimise sammud",
+   "Eile töötas süsteem hästi, täna on pooleldi surnud ja ma ei tea, kust alustada"
+  ],
+  "answer": "Küsi, mis viimati muutus. Siis kontrolli selles järjekorras: toide ja kaitse, mass, nähtavad pistikud ja kaablid ning alles siis karp või seaded. Muuda üht asja korraga ja proovi uuesti."
+ },
+ "el-battery-drain": {
+  "ask": [
+   "Aku läheb seistes tühjaks",
+   "Miski tühjendab öö jooksul akut",
+   "Nädalavahetuse järel surnud",
+   "Juhtimise paigaldamisest saati ei käivitu traktor paari päeva pärast, kuidas leida, mis voolu võtab?"
+  ],
+  "answer": "Miski jääb sisse. Kontrolli, et juhtimiskarp saab toite lüliti kaudu. Süüdlase leidmiseks lase mõõta voolu aku juures, kui kõik on väljas, siis tõmba kaitsmeid ükshaaval, kuni vool langeb."
+ },
+ "el-can-60-ohm": {
+  "ask": [
+   "Kuidas CAN-siini takistust kontrollida?",
+   "CAN-terminaatori test",
+   "ISOBUS- või roolisiin on surnud, mida mõõta?",
+   "Öeldi, et mõõda CAN high ja CAN low vahelt, kõik välja lülitatud, mis number peaks tulema?"
+  ],
+  "answer": "Toide välja, mõõda CAN high ja CAN low vahelt. Umbes 60 oomi on õige: kaks 120-oomist lõputakistit. Umbes 120 tähendab, et üks puudub või on katki, umbes 40 üks liiga palju, nulli lähedal lühis, näitu pole – liin katki."
+ },
+ "el-ethernet-cable": {
+  "ask": [
+   "Võrgukaablil pole ühendust",
+   "Etherneti tuli ei põle",
+   "Karp ja tahvel ei näe teineteist",
+   "Panin võrgukaabli terminali ja roolikarbi vahele ja pesas tuld ei ole, mis nüüd?"
+  ],
+  "answer": "Pime ühendustuli tähendab, et füüsilist ühendust pole: kontrolli, et mõlemal otsal on toide, lükka pistikud klõpsuni ja proovi teist kaablit. Võrgukaabel võib olla kuni 100 m, aga kabiinis on tavaliselt süüdi vibratsioon ja paindunud viigud."
+ },
+ "el-wifi-range": {
+  "ask": [
+   "WiFi ei ulatu põllule",
+   "Kabiinis on nõrk WiFi",
+   "Signaal kaob kuuri taga",
+   "Terminal kaotab leviala või talu võrgu kohe, kui eemale sõidan või metalluksed sulen, miks?"
+  ],
+  "answer": "WiFi tahab otsenähtavust; metall, seinad ja kaugus katkestavad selle kiiresti. 2,4 GHz ulatub tavaliselt kaugemale kui 5 GHz. Põllul kasuta telefoni jagatud netti või modemit kabiinis, mitte talu ruuterit."
+ },
+ "el-usb-12v": {
+  "ask": [
+   "Ära ühenda USB-d ja 12 V korraga",
+   "Plaadi flashimine USB kaudu",
+   "Kas võin sülearvuti ühendada, kui karp on voolu all?",
+   "Tahan roolimisplaadi püsivara sülearvutiga uuendada, kui see on traktoril, kas on ohtu?"
+  ],
+  "answer": "Levinud AgOpenGPS All-in-One plaadil ära ühenda USB-d Teensy külge, kui plaadil on 12 V peal: see võib asju rikkuda. Lülita enne 12 V välja, välja arvatud juhul, kui plaat on selleks ümber tehtud või kasutad USB-isolaatorit."
+ },
+ "iso-what": {
+  "ask": [
+   "Mis on ISOBUS?",
+   "Seleta ISOBUS-i lihtsalt",
+   "Mida ISOBUS-kleebis tähendab?",
+   "Uus prits on ISOBUS, mida see mulle annab võrreldes vanaga, millel oli oma karp?"
+  ],
+  "answer": "Traktorite, haakeriistade ja terminalide ühine keel, kirjas standardis ISO 11783, et üks ekraan saaks juhtida eri tootjate riistu. Igal seadmel pole kõiki funktsioone: töötab ainult see, mida toetavad kõik osad."
+ },
+ "iso-ut": {
+  "ask": [
+   "Mis on universaalterminal?",
+   "UT või VT ekraanil",
+   "Miks riista menüü mu ekraanile ilmub?",
+   "Müüja räägib UT-st ja virtuaalterminalist, kas see on ekraan ja mida see riistaga teeb?"
+  ],
+  "answer": "UT, ka virtuaalterminal, on ekraan, mis näitab riista enda lehti ja võtab sinu puudutusi vastu. Riist saadab lehed sinna, nii et üks terminal saab juhtida paljusid riistu."
+ },
+ "iso-task-controller": {
+  "ask": [
+   "Mis on TC-BAS, TC-GEO, TC-SC?",
+   "Task Controlleri tasemed",
+   "Mida on ISOBUS-il vaja automaatseteks sektsioonideks?",
+   "Brošüüris on kolm task controlleri liiki ja ma ei tea, millist sektsioonijuhtimiseks või muutuva normi jaoks vaja on"
+  ],
+  "answer": "TC-BAS salvestab tehtud töö kogused. TC-GEO töötab asukohtadega, näiteks väetuskaartidega. TC-SC lülitab sektsioone automaatselt asukoha ja ülekatte järgi. Vajalik peab olema nii terminalil kui ka riistal."
+ },
+ "iso-aux": {
+  "ask": [
+   "Juhtkang haakeriista jaoks",
+   "Mis on AUX-N?",
+   "Kangi nupud ei tee riistal midagi",
+   "Tahan pritsi kokku panna ja sektsioone lülitada traktori juhtkangilt või lülitikarbilt, mida see toetama peab?"
+  ],
+  "answer": "Lisajuhtimine lubab juhtkangil või lülitikarbil riista funktsioone juhtida; määrad need terminalis. On vana AUX-O ja uus AUX-N ning need omavahel ei tööta. Mõlemad pooled peavad klappima."
+ },
+ "iso-tim": {
+  "ask": [
+   "Mis on TIM?",
+   "Riist juhib traktorit",
+   "Press peaks traktori ise peatama",
+   "Kuulsin, et riist saab ise traktori kiirust muuta või hüdraulikat juhtida, kuidas see käib?"
+  ],
+  "answer": "TIM, Tractor Implement Management, lubab riistal juhtida traktori funktsioone, nagu kiirus või hüdroväljundid. Nii traktor kui ka riist peavad selleks olema sertifitseeritud ja kontrollivad enne teineteist. Ole valmis üle võtma."
+ },
+ "iso-stop-button": {
+  "ask": [
+   "Mis on ISOBUS-i stoppnupp?",
+   "ISB nupp",
+   "Suur punane nupp riista jaoks",
+   "Kabiinis on nupp kirjaga ISB, mida see välja lülitab, kui riista leht pole ekraanil?"
+  ],
+  "answer": "ISB, ISOBUS shortcut button, lülitab riista funktsioonid välja ka siis, kui selle riista leht pole näha. Mida see peatab, erineb riistati, seega loe juhendit ja proovi. See pole täielik hädaseiskamine."
+ },
+ "iso-aef-database": {
+  "ask": [
+   "Kas riist sobib mu traktoriga?",
+   "AEF andmebaasi kontroll",
+   "ISOBUS-i ühilduvus",
+   "Enne kasutatud külviku ostmist tahan teada, mis funktsioonid mu terminaliga töötavad, kust vaadata?"
+  ],
+  "answer": "Otsi AEF ISOBUS andmebaasist, veebis või selle äpis: vali traktor, terminal ja riist ning näed, millised funktsioonid koos töötavad. Loetletud tooted on sertifitseeritud; puuduv võib ikka töötada, aga pole tõestatud."
+ },
+ "iso-connectors": {
+  "ask": [
+   "Millised ISOBUS-pistikud on?",
+   "Ümmargune 9 viiguga pistik",
+   "Tagapesa ja kabiinipesa vahe",
+   "Taga on suur ümmargune pesa ja kabiinis väiksem, mis kuhu käib ISOBUS-il?"
+  ],
+  "answer": "Haakeriist käib tagumisse 9-viigulisse lahtitõmmatavasse pessa; see vabaneb, kui riist haakest lahti tuleb. Kabiinipesa on terminali või lisakarbi jaoks. Kui ei kasuta, pane kork peale ning hoia mustus ja vesi eemal."
+ },
+ "iso-no-show": {
+  "ask": [
+   "Haakeriist ei ilmu ekraanile",
+   "ISOBUS-riista ei näidata",
+   "Ühendasin ja ekraan jääb tühjaks",
+   "Prits on ühendatud, aga terminalis ei avane ükski leht ja aega on juba läinud, mida kontrollida?"
+  ],
+  "answer": "Oota enne: riista esimene laadimine võib võtta mitu minutit. Siis kontrolli, et pistik on lõpuni lukus, kontaktid puhtad, süüde ja riista toide sees ning kaitsmed korras. Taaskäivita ühendatuna ja vaata, et UT funktsioon on lubatud."
+ },
+ "iso-two-terminals": {
+  "ask": [
+   "Mul on kaks ISOBUS-terminali",
+   "Riist avaneb valel ekraanil",
+   "Vii riist teisele monitorile",
+   "Traktoril on oma ekraan ja mul on terminal ning riista lehed tulevad alati sellele, kuhu ma ei taha"
+  ],
+  "answer": "Igal terminalil on siinil number. Paljudel riistadel on seade nagu „VT number“ või „preferred VT“, mis valib ühe. Sea see riista menüüs või lülita soovimatul ekraanil terminalifunktsioon välja."
+ },
+ "iso-isoxml": {
+  "ask": [
+   "Mis on ISO-XML ja TASKDATA?",
+   "Lae ülesanne pulgalt",
+   "Terminal ei leia mu tööfaili",
+   "Talu tarkvara eksportis midagi USB-pulgale ja terminal ei näita töid, mis pulgal olema peab?"
+  ],
+  "answer": "ISO-XML on ISOBUS-i failivorming põldudele ja töödele, põhifail TASKDATA.XML, tavaliselt kaustas nimega TASKDATA. Pane see kaust pulga juurkausta. Kui terminal ei võta, kontrolli, millist vormingu versiooni ta toetab."
+ },
+ "iso-prescription": {
+  "ask": [
+   "Kuidas kasutada väetuskaarti?",
+   "Muutuv norm kaardi järgi",
+   "Laotur peaks põllu tsoonide järgi normi muutma",
+   "Sain väetise tsoonikaardi ja tahan, et riist seda järgiks, mida vaja on?"
+  ],
+  "answer": "Vaja on riista, mis võtab vastu normisignaali, terminali TC-GEO või oma kaardifunktsiooniga ning kaarti loetavas vormingus, ISO-XML või shapefile. Kontrolli ühikuid ja vaikimisi normi ning jälgi esimest sõitu."
+ },
+ "iso-non-isobus": {
+  "ask": [
+   "Mu haakeriistal pole ISOBUS-i",
+   "Vana prits, kas saan kasutada?",
+   "Sektsioonijuhtimine vanale masinale",
+   "Prits on vana oma lülitikarbiga, kas juhtimine saab midagi teha või pean uue ostma?"
+  ],
+  "answer": "Juhtimine ja katvuskaart töötavad iga riistaga. Automaatseteks sektsioonideks on vaja elektriklappe ja käske vastu võtvat kontrollerit: järelpaigaldatavat ISOBUS-arvutit või sektsioonikarpi. Küsi, mis su masinale sobib."
+ },
+ "tyre-pressure": {
+  "ask": [
+   "Mis rõhk peab traktori rehvides olema?",
+   "Rehvid näivad pehmed, kas nii on õige?",
+   "Mitu baari tagarehvidesse?",
+   "Riputan raske riista taha ja ei tea, mis rõhuni rehve pumbata"
+  ],
+  "answer": "Ühte kindlat arvu pole. Selgita välja kaal igal rehvil ja võta rõhk rehvitootja tabelist selle koormuse ja kiiruse jaoks. Põllul kasuta tabeli järgi väikseimat lubatut, haarduvuse ja väiksema tallamise nimel. Kontrolli külmade rehvidega."
+ },
+ "tyre-pressure-road": {
+  "ask": [
+   "Kas maanteel ja põllul peab rehvirõhk erinema?",
+   "Kas pumpan enne teele minekut juurde?",
+   "Rehvid kuluvad asfaldil kiiresti",
+   "Pool päeva sõidan teel ja pool künnan, üks rõhk või kaks?"
+  ],
+  "answer": "Jah, kui rehvitabel nii ütleb. Põld tahab väikest rõhku, et muld säiliks ja haarduvus oleks parem; kiire teesõit vajab rohkem, kuumuse ja kulumise vastu. Koormusele või kiirusele liiga väike rõhk rikub rehvi. Muuda rõhku tööd vahetades või võta raskema juhu arv."
+ },
+ "ballast": {
+  "ask": [
+   "Kui palju raskust ette ja taha panna?",
+   "Esiots läheb tõstes kergeks",
+   "Kas rattaraskusi on vaja?",
+   "Külvik taga, rool on nagu õhus, mida raskusega teha?"
+  ],
+  "answer": "Ainult nii palju, kui töö nõuab. Üldjuhul kannab veetava esiteljega traktor ees 35 kuni 40 protsenti kaalust, ilma selleta 25 kuni 35. Ripp-riist vajab ees rohkem, muidu ei saa roolida. Liigne raskus kulutab kütust ja tallab mulda. Arvud on juhendis."
+ },
+ "wheel-slip-measure": {
+  "ask": [
+   "Kuidas rattalibisemist mõõta?",
+   "Kas rattad libisevad liiga palju?",
+   "Kuidas teada, kas ma kaevan?",
+   "Vanas traktoris pole libisemisnäidikut, kas seda saab põllul arvutada?"
+  ],
+  "answer": "Märgi tagarehv ja põllul kaks punkti. Loe nende vahel pöörded, kui riist töötab, ja siis uuesti, kui see on üles tõstetud. Lahuta üks teisest, jaga esimese arvuga ja korruta 100-ga. Kui töös on 10 pööret ja tõstetuna 9, on see 10 protsenti."
+ },
+ "wheel-slip-value": {
+  "ask": [
+   "Kui palju libisemist on hea?",
+   "Vedades rattad kaevavad",
+   "Libisemine on 20 protsenti, mis nüüd?",
+   "Arvasin alati, et harides ei tohi rattad üldse libiseda, kas on õige?"
+  ],
+  "answer": "Mõningane libisemine on õige: põllul umbes 8 kuni 12 protsenti esisillaveoga, 10 kuni 15 kaherattaveoga. Kui rohkem, lisa raskust, vähenda rehvitabeli piires rõhku või kergenda koormust. Alla 8 protsendi tähendab tavaliselt, et vead liiga palju raskust."
+ },
+ "power-hop": {
+  "ask": [
+   "Traktor hüpleb vedades",
+   "Raske koormusega põrkimine",
+   "Galopeeriv traktor",
+   "Kui kuival kõrrepõllul kõvasti vean, hakkab terve traktor põrkama ja pean järele andma"
+  ],
+  "answer": "Anna kohe järele, hüplemine koormab jõuülekannet. Siis pane kõik rehvid tabeli rõhule vastavalt telje koormusele. Kui esisillaveoga traktor ikka hüpleb, tõsta esirehvide rõhku kuni rehvi maksimumini ja hoia tagumised madalal. Kontrolli ka kaalujaotust."
+ },
+ "four-wheel-drive": {
+  "ask": [
+   "Millal nelikvedu kasutada?",
+   "Kas esivedu võib terve päev sees olla?",
+   "Esirehvid kuluvad väga kiiresti",
+   "Lähen haagisega üle märja põllu ja sõidan siis koju, kas jätan esisilla sisse?"
+  ],
+  "answer": "Lülita sisse, kui vajad vedu: märg või pehme pinnas, raske veotöö, nõlvad, laaduritöö pehmel maal. Kõval teel võta välja, seal kuluvad esirehvid kiiresti ja jõuülekanne on pinges. Lülita sisse juhendi järgi, mitte sõidukiirusel teel."
+ },
+ "diff-lock": {
+  "ask": [
+   "Millal diferentsiaalilukku kasutada?",
+   "Üks tagaratas käib ringi ja teine seisab",
+   "Lukusta tagasild",
+   "Olen kinni, üks ratas keerleb, kas võin luku lihtsalt põhja lüüa?"
+  ],
+  "answer": "Kasuta, kui üks tagaratas hakkab libisema, väikesel kiirusel. Ära lülita sisse, kui üks ratas keerleb kiiresti ja teine seisab; peata enne rattad. Vabasta enne pööramist ja ära kasuta kunagi sõidukiirusel, muidu ei saa roolida."
+ },
+ "hitch-draft-position": {
+  "ask": [
+   "Mis on jõu- ja asendiregulatsioon?",
+   "Millise kangi kündmiseks kasutan?",
+   "Sügavus muutub ise",
+   "Panin niiduki külge ja see tõuseb ja langeb ise, mis seade on vale?"
+  ],
+  "answer": "Asendiregulatsioon hoiab haaket ühel kõrgusel: kasuta niidukile, laoturile, pritsile ja transpordiks. Jõuregulatsioon tõstab ja langetab veidi, et veojõud püsiks ühtlane, atradele ja kultivaatoritele. Asenditööks lükka jõukang lõpuni alla."
+ },
+ "top-link": {
+  "ask": [
+   "Kui pikk peab tsentraalhoob olema?",
+   "Riist ei seisa loodis",
+   "Millisesse auku tsentraalhoob panna?",
+   "Ader läheb ninaga sisse, aga tagumine ots vaevu puudutab, mida keerata?"
+  ],
+  "answer": "Pikenda või lühenda, kuni raam seisab töösügavusel loodis; õige pikkus on igal riistal erinev. Loevad ka traktori augud: ülemine auk paneb jõuregulatsiooni rohkem reageerima, alumist kasutatakse tavaliselt ilma selleta. Vaata mõlemat juhendit."
+ },
+ "implement-attach": {
+  "ask": [
+   "Kuidas ripp-riist ohutult taha haakida?",
+   "Tõmmitsa tihvtid ei taha klappida",
+   "Kas seisan tagurdamise ajal vahele?",
+   "Olen üksi ja pean alumised hoovad laoturi tihvtidele saama"
+  ],
+  "answer": "Tööta kindlal tasasel maal. Ära seisa kunagi traktori ja riista vahel, kui seisupidur pole peal, ja seiska mootor enne tihvtide panekut. Pärast ühendamist tõsta aeglaselt ja kontrolli, et miski ei kiilu, ei puutu kabiini ega tõmba jõuvõtuvõlli lahku."
+ },
+ "pto-speed": {
+  "ask": [
+   "540 või 1000 jõuvõtt, kumba vaja?",
+   "Võll ei lähe otsa peale",
+   "Mitu hammast on 540-l?",
+   "Ostsin kasutatud laoturi ja ei tea, mis pööretel seda käitada"
+  ],
+  "answer": "Kasuta pööreid, millele riist on ehitatud, need on kirjas riistal või juhendis. 540 otsal on tavaliselt 6 hammast, 1000 otsal 20 või 21. Ära ühenda neid kunagi adapteriga: 540-masina käitamine 1000-ga võib selle lõhkuda ja tükke laiali paisata."
+ },
+ "pto-shaft-length": {
+  "ask": [
+   "Kui pikk peab jõuvõtuvõll olema?",
+   "Kardaan kolksab tõstes",
+   "Kas võlli tuleb lühemaks lõigata?",
+   "Täispöördel ja ülestõstetuna näib võll peaaegu lahku tulevat või põhja jooksvat"
+  ],
+  "answer": "See ei tohi kunagi põhja joosta ja peab väljavenituna jääma korralikult üksteise sisse kogu tõste- ja pöördeulatuses. Kontrolli aeglaselt, mootor seisma. Kaitsed peavad katma mõlema pikkuse juures ja olema ketiga kinni. Lühenda ainult võlli tootja juhendi järgi."
+ },
+ "coupler-will-not-connect": {
+  "ask": [
+   "Hüdraulika kiirliitmik ei lähe sisse",
+   "Voolik ei taha pesasse minna",
+   "Vooliku ots on kivikõva",
+   "Voolik vedeles eilsest päikese käes ja nüüd ei saa seda traktorisse ühendada"
+  ],
+  "answer": "Voolikus on rõhk kinni. Lase riist alla, seiska mootor ja liiguta selle klapi kangi edasi-tagasi. Puhasta mõlemad otsad ja suru kokku. Ka päikese käes olnud voolik hoiab rõhku. Ära keera kunagi rõhu all liitmikku lahti: õli läheb naha sisse."
+ },
+ "slow-lift": {
+  "ask": [
+   "Hüdraulika on aeglane või nõrk",
+   "Haake vaevu tõstab",
+   "Laaduril pole jõudu",
+   "Täna hommikul tõuseb ader väga aeglaselt ja vahel jõnksuga, mis viga on?"
+  ],
+  "answer": "Kontrolli enne õlitaset, siis hüdraulikafiltrit ja imisõela. Jõnksuv liikumine tähendab, et õhk pääseb sisse: otsi leket imipoolelt. Kui õli ja filtrid on korras, lase mõõta pumba ja kaitseklapi rõhk."
+ },
+ "hydraulic-oil-warm": {
+  "ask": [
+   "Kas hüdroõli peab soojaks laskma?",
+   "Külmal hommikul hüdraulika jõnksutab",
+   "Kas pakasega võib käivitada ja kohe sõita?",
+   "Väljas on tublisti miinuses, kui kaua peab traktor enne tööd käima?"
+  ],
+  "answer": "Jah. Lase mootoril enne rasket tööd käia umbes poolte pööretega koormuseta; paljudes traktorites toidab sama õli käigukasti ja tõstukit ning külmalt töötamine võib neid rikkuda. Pehme ilmaga piisab mõnest minutist, käreda pakasega üle 20. Ajad on juhendis."
+ },
+ "hydraulic-oil-hot": {
+  "ask": [
+   "Hüdroõli läheb väga kuumaks",
+   "Õlitemperatuuri hoiatus hüdraulikal",
+   "Miks õli laaduriga keema läheb?",
+   "Ventilaator ja hüdromootor töötavad terve päeva ja õli on puudutamiseks liiga kuum"
+  ],
+  "answer": "Ära hoia kangi, kui silinder on lõpus: õli surub siis läbi kaitseklapi ja kuumeneb. Puhasta õlijahuti ja sõelad, kontrolli õlitaset ja vaata, et riista vooluhulga seade ja tagasivoolu ühendus klapivad selle juhendiga."
+ },
+ "hydraulic-leak": {
+  "ask": [
+   "Kuidas hüdraulikaleket ohutult leida?",
+   "Traktori alla tilgub õli",
+   "Torust pritsib peent udu",
+   "Silindrile minev toru on üleni märg, kas võin selle lihtsalt käega üle katsuda?"
+  ],
+  "answer": "Ära otsi kunagi käega: nõelpeen juga võib naha läbistada. Seiska mootor, lase riist alla, vabasta rõhk ja alles siis vaata. Pritsme leidmiseks liiguta papitükki piki toru. Vigased voolikud vaheta; ära lapi."
+ },
+ "save-fuel": {
+  "ask": [
+   "Kuidas vähem diislit kulutada?",
+   "Traktor joob kütust",
+   "Kas täispöördeid on vaja?",
+   "Äestan suure traktoriga täisgaasil, kas on odavam viis sõita?"
+  ],
+  "answer": "Kergel veotööl lülita käik üles ja võta gaas tagasi 70 kuni 80 protsendile nimipööretest: see säästab sageli umbes 10 protsenti. Mitte siis, kui jõuvõtuvõll vajab oma pöördeid. Kui suitseb musta või ei võta gaasi andes pöördeid üles, lülita alla."
+ },
+ "engine-does-not-crank": {
+  "ask": [
+   "Võtit keerates ei juhtu midagi",
+   "Starter ainult klõpsib",
+   "Traktor on hommikul surnud",
+   "Keeran võtit ja on vaikus, tuled süttivad, aga mootor ei liigu"
+  ],
+  "answer": "Kontrolli enne turvalukke: sidur või pidur all, jõuvõtt väljas, kangid neutraalis, istud toolil. Klõpsimine või aeglane keeramine tähendab nõrka akut või halba kaablit: puhasta ja pinguta klemmid ja lae aku. Ära sillata kunagi starteri klemme, traktor võib sinust üle sõita."
+ },
+ "cranks-no-start": {
+  "ask": [
+   "Mootor keerleb, aga ei käivitu",
+   "Diisel ei võta tuld",
+   "Aku on korras, aga käima ei lähe",
+   "Eile töötas hästi, täna keerab korralikult ja ei lähe käima, mida kontrollida?"
+  ],
+  "answer": "Kontrolli, et kütust on ja kraan lahti, ning lase veeeraldist vesi välja. Peatab ka ummistunud filter või õhk torudes, eriti pärast paagi tühjaks sõitmist. Külmaga oota, kuni hõõgküünla tuli kustub. Ära keera kaua; lase starteril katsete vahel jahtuda."
+ },
+ "bleed-fuel": {
+  "ask": [
+   "Diisel sai otsa, kuidas õhutada?",
+   "Õhk kütusesüsteemis",
+   "Sureb välja pärast kütusefiltri vahetust",
+   "Paak sai pöörderibal tühjaks, valasin täis ja ikka ei tööta"
+  ],
+  "answer": "Täida paak ja ava kütusekraan. Paljudel traktoritel on käsipump või need õhutavad end ise; muidu ava õhutuskruvi filtri juures ja pumpa, kuni mulle enam ei tule. Ära keera kunagi pihustite torusid lahti: sealne rõhk läheb naha sisse. Kruvi on juhendis näidatud."
+ },
+ "cold-start": {
+  "ask": [
+   "Kuidas diislit kange pakasega käivitada?",
+   "Külmaga ei lähe käima",
+   "Kas võib käivitusaerosooli sisse lasta?",
+   "Väljas on miinus viisteist ja vana traktor ainult köhib, kuidas aidata?"
+  ],
+  "answer": "Kasuta hõõgküünlaid või eelsoojendit ja oota, kuni tuli kustub, või pane plokisoojendi paariks tunniks vooluvõrku. Hoia aku laetud ning kasuta talvekütust ja -õli. Ära pihusta kunagi käivitusvedelikku mootorisse, millel on hõõgküünlad või sisselaske eelsoojendus: see võib plahvatada."
+ },
+ "diesel-gelling": {
+  "ask": [
+   "Diisel on külmaga paksuks läinud",
+   "Kütusefilter on parafiini täis",
+   "Käivitub ja sureb pakasega minuti pärast",
+   "Öösel oli kõva külm ja kütus ei jookse, kas võin filtrit leegiga soojendada?"
+  ],
+  "answer": "Ära kasuta kunagi filtril ega paagil leeki ega põletit. Vii traktor sooja või oota pehmemat ilma, siis pane uus kütusefilter. Tangi enne külmi talvediisel; hangumisvastane lisand aitab seda vältida, aga see lisatakse enne parafiini tekkimist."
+ },
+ "water-in-diesel": {
+  "ask": [
+   "Diislis on vesi",
+   "Veeeraldi lamp põleb või tops on täis",
+   "Lase kütusefiltrist vesi välja",
+   "Näen filtri all topsis tilku ja mustust, kuidas need välja saada?"
+  ],
+  "answer": "Seisva mootoriga ava veeeraldi all olev kraan, kuni tuleb puhast kütust, siis keera õrnalt kinni. Kontrolli iga päev. Kui vett tuleb edasi, on paak või sinu kütusemahuti saastunud. Niiske külma ilmaga hoia paagid täis, et kondensvett oleks vähem."
+ },
+ "overheating": {
+  "ask": [
+   "Mootor keeb üle, mida teha?",
+   "Temperatuurinäidik on punases",
+   "Kapoti alt tuleb auru",
+   "Palaval päeval niites ronib näit päris üles ja hoiatus süttib"
+  ],
+  "answer": "Lõpeta töö, pargi ohutult ja lase paar minutit koormuseta tühikäigul käia, siis seiska. Ära ava kuumalt radiaatori korki: tulikuum aur purskab välja. Jahtununa kontrolli jahutusvedelikku, ventilaatori rihma ning mustust sõeltel ja radiaatoril. Kui vedelik või rihm on läinud, peata kohe."
+ },
+ "radiator-cleaning": {
+  "ask": [
+   "Kuidas radiaatorit puhastada?",
+   "Sõelad on aganaid täis",
+   "Puhu jahuti läbi",
+   "Põhutööl kerkib temperatuur iga tunniga, mida ja kuidas puhastada?"
+  ],
+  "answer": "Seiska enne mootor. Tõmba sõelad välja ja puhasta, siis vaata jahuteid ja radiaatorit nende taga: ummistuvad ka hüdraulika ja konditsioneeri jahutid. Kasuta õrna õhku või vett, tugev juga painutab ribisid. Tolmus kontrolli mitu korda päevas."
+ },
+ "black-smoke": {
+  "ask": [
+   "Summutist tuleb musta suitsu",
+   "Koormuse all tahmab",
+   "Kas must suits on halb?",
+   "Kui rasket ketasäket vean, tuleb musti pilvi, rohkem kui varem"
+  ],
+  "answer": "Must suits tähendab, et õhu kohta on liiga palju kütust. Lülita alla või kergenda koormust, siis kontrolli õhufiltrit. Kui ikka suitseb, lase kontrollida kütuse kvaliteet ja pihustid."
+ },
+ "white-smoke": {
+  "ask": [
+   "Summutist tuleb valget suitsu",
+   "Käivitades puhub valget",
+   "Suits lõhnab toore diisli järele",
+   "Külmadel hommikutel on valge suits, kas see on probleem ja millal muretseda?"
+  ],
+  "answer": "Veidi külmal käivitusel, mis soojaga kaob, pole tavaliselt midagi. Püsiv valge suits võib olla põlemata kütus vigasest pihustist või halvast kütusest, või jahutusvedelik pääseb mootorisse. Kui jahutusvedeliku tase langeb, peata ja lase kontrollida."
+ },
+ "blue-smoke": {
+  "ask": [
+   "Summutist tuleb sinist suitsu",
+   "Mootor põletab õli",
+   "Kas sinine suits on tõsine?",
+   "Pärast õlivahetust suitseb siniselt, kas panin liiga palju?"
+  ],
+  "answer": "Sinine suits on põlev õli. Kontrolli taset: liiga palju õli või vale mark võib seda põhjustada. Kui tase on õige ja jätkub, võivad kolvirõngad või klapitihendid olla kulunud, nii et lase üle vaadata."
+ },
+ "oil-pressure-lamp": {
+  "ask": [
+   "Õlisurve lamp süttis",
+   "Punane õlikann põleb töö ajal",
+   "Õlihoiatus, kas saan koju sõita?",
+   "Keset põldu vilkus punane õlituli ja jäi põlema, mis nüüd?"
+  ],
+  "answer": "Seiska mootor kohe. Oota, siis kontrolli tasasel maal õlitaset ja otsi lekkeid. Kui on vähe, lisa. Kui lamp põleb edasi, kuigi tase on õige, ära käivita: pukseeri või kutsu mehaanik, muidu võib mootor hävida."
+ },
+ "warning-lamps": {
+  "ask": [
+   "Mida hoiatustuled tähendavad?",
+   "Armatuuril süttis tuli",
+   "Kas selle lambi pärast peab peatuma?",
+   "Süttis imelik oranž märk, aga traktor töötab hästi, kas võin edasi teha?"
+  ],
+  "answer": "Punane tähendab peatu kohe ja otsi põhjus, enamasti õlisurve, temperatuur või pidurid. Kollane või merevaigukollane tähendab ole ettevaatlik ja kontrolli varsti. Pärast käivitamist põlema jääv lamp vajab kontrolli. Märk otsi juhendist, margid erinevad."
+ },
+ "charge-lamp": {
+  "ask": [
+   "Akulamp jääb põlema",
+   "Generaator ei lae",
+   "Aku tühjeneb sõites",
+   "Laadimistuli hõõgub töö ajal, kas on ohutu jätkata?"
+  ],
+  "answer": "Generaator ei lae. Peatu varsti ja kontrolli ventilaatori rihma: katkine või lõtv rihm võib ka mootori üle kuumutada, seega jälgi temperatuuri. Kontrolli kaableid. Kui rihm on korras, lase laadimissüsteem parandada enne, kui aku tühjaks saab."
+ },
+ "power-loss": {
+  "ask": [
+   "Traktoril kadus võimsus",
+   "Ei vea enam nagu vanasti",
+   "Mootor lämbub koormuse all",
+   "Mitu päeva on ta loid olnud ja vajub igal tõusul ära, kust alustada?"
+  ],
+  "answer": "Alusta õhust ja kütusest: kontrolli õhufiltrit ja selle näidikut, siis musta või vähest kütust ja kütusefiltrit. Kui mootor on lihtsalt üle koormatud, lülita alla või kergenda koormust."
+ },
+ "air-filter": {
+  "ask": [
+   "Kui tihti õhufiltrit puhastada?",
+   "Õhufiltri näidik näitab punast",
+   "Puhu filtrielement läbi",
+   "Kas peaksin igal õhtul filtrit vastu ratast kloppima, et tolm välja saada?"
+  ],
+  "answer": "Hoolda siis, kui näidik või juhend ütleb, mitte harjumusest: iga puhastus võib seda rikkuda. Ära klopi kunagi. Kui puhud, siis väikese rõhuga, kuni umbes 2 baari, seestpoolt, siis vaata valguse vastu auke. Vaheta, kui on vigane või pärast paari puhastust."
+ },
+ "adblue": {
+  "ask": [
+   "Mida AdBlue kohta teada?",
+   "AdBlue külmus ära",
+   "Kuidas AdBlue puhas hoida?",
+   "Kas AdBlue kanister võib terve suve kuuri ääres päikese käes seista?"
+  ],
+  "answer": "Hoia suletult, puhtalt ja päikese eest varjus, parim alla 25 kraadi. Kasuta lehtrit ja kannu, mida millekski muuks ei kasutata, mustus rikub heitgaasisüsteemi. Külmub umbes miinus 11 juures ja kõlbab sulanult uuesti. Loputa pritsmed veega maha."
+ },
+ "adblue-in-diesel": {
+  "ask": [
+   "Panin AdBlue diislipaaki",
+   "Vale vedelik kütusepaagis",
+   "Diisel läks AdBlue paaki",
+   "Kogemata läks sorts sinist vedelikku kütuse hulka, kas võin lihtsalt läbi põletada?"
+  ],
+  "answer": "Ära käivita mootorit või seiska kohe, kui töötab. AdBlue on peamiselt vesi ja rikub pumba ja pihustid. Lase paak tühjendada ja süsteem kontrollida. Sama siis, kui diisel läks AdBlue paaki."
+ },
+ "dpf-regeneration": {
+  "ask": [
+   "Mis on regenereerimine ja kas võib katkestada?",
+   "Tahmafiltri lamp vilgub",
+   "Paigal regenereerimine",
+   "Küsib tahmafiltri puhastust ja ma olen kuival kõrrepõllul, mida teha?"
+  ],
+  "answer": "Heitgaasifilter põletab tahma ja läheb väga kuumaks. Lase lõpetada, kui see on ohutu, ja ära lükka pidevalt edasi. Kui küsib puhastust paigal seistes, sõida enne lagedale, eemale põhust, kuivast viljast ja hoonetest, ning käivita juhendi järgi."
+ },
+ "greasing": {
+  "ask": [
+   "Kui tihti määrida?",
+   "Milliseid määrdenipleid määrida?",
+   "Poldid kriuksuvad",
+   "Määrin traktorit ainult siis, kui meelde tuleb, milline on mõistlik kord?"
+  ],
+  "answer": "Järgi juhendi määrimisskeemi: esisilla liigendid ja pöördrusikad, tõstevardad, haake ja kardaaniristid on tavalised kohad, sageli iga 50 töötunni järel. Määri sagedamini märjas ja poris ning pärast pesu. Igasse piisab väikesest kogusest."
+ },
+ "daily-check": {
+  "ask": [
+   "Mida igal hommikul kontrollida?",
+   "Enne kui traktoriga teele lähen",
+   "Ring ümber traktori",
+   "Tahan kiiret rutiini, et põllul miski ei üllataks"
+  ],
+  "answer": "Tee ring peale: loigud all, mootoriõli, jahutusvedelik, hüdroõli ja kütus, rehvid ja rattamutrid, ventilaatori rihm, kaitsekatted ja jõuvõtu kaitse, tuled, turvavöö ja kustuti. Siis proovi pidureid ja rooli ning vaata, et lambid kustuvad."
+ },
+ "winter-storage": {
+  "ask": [
+   "Kuidas traktor talveks hoiule panna?",
+   "Seisab kuid kasutamata",
+   "Masina konserveerimine",
+   "Kombaini traktor ei liigu kevadeni, mida sellega nüüd teha?"
+  ],
+  "answer": "Puhasta, täida kütusepaak, kontrolli antifriisi tugevust ja vaheta vana mootoriõli. Määri, kata ka paljad silindrivarred. Pumpa rehvid veidi kõvemaks. Lae aku ja hoia laetud või võta välja. Jäta sidur lahutatuks, kui juhend seda soovitab."
+ },
+ "battery-charging": {
+  "ask": [
+   "Kuidas traktori akut laadida?",
+   "Aku on seismisest tühi",
+   "Akuvee lisamine",
+   "Kas võin seda öö läbi kinnises kuuris laadida?"
+  ],
+  "answer": "Lae õhurikkas kohas, eemal sädemetest ja leekidest: aku eraldab gaasi, mis võib plahvatada. Pane ja võta klambrid ainult väljalülitatud laadijaga. Ära lae kunagi külmunud akut. Kui purgid avanevad, peab hape plaate katma; lisa destilleeritud vett."
+ },
+ "jump-start": {
+  "ask": [
+   "Kuidas traktorit abikaablitega käivitada?",
+   "Käivitus teisest autost",
+   "Kumb kaabel enne?",
+   "Aku on õuel tühi ja naaber tuli pikapiga appi"
+  ],
+  "answer": "Ainult sama pinge, sõidukid ei puutu kokku, neutraalis, pidurid peal. Punane tühja aku plussile, siis abistaja plussile; must abistaja miinusele, siis surnud traktori paljale metallile akust eemal. Eemalda vastupidises järjekorras. Ära käivita kunagi külmunud akut; käivita istmelt."
+ },
+ "air-conditioning": {
+  "ask": [
+   "Konditsioneer ei jahuta",
+   "Kabiin on nagu ahi",
+   "Kondensaator ummistunud",
+   "Koristuse algusest puhub jahutus vaevu välisõhust külmemat"
+  ],
+  "answer": "Puhasta ees kondensaatori sõel ning kabiini värske õhu ja ringlusõhu filtrid; tavaliselt on süüdi ummistus. Kontrolli kompressori rihma. Kui ikka on soe, lase asjatundjal külmaainet kontrollida."
+ },
+ "cab-filter": {
+  "ask": [
+   "Millist kabiinifiltrit pritsimiseks vaja?",
+   "Kabiinis on mürgi lõhn",
+   "Söefilter kabiinile",
+   "Kas tavalisest õietolmufiltrist piisab, kui taimekaitsevahendeid pritsin?"
+  ],
+  "answer": "Tolmufilter ei peata auru. Pritsimisel kasuta aktiivsöefiltrit, kui kabiin ja preparaadi silt seda nõuavad, ja vaheta tootja juhise järgi, sageli igal hooajal. Ära oota lõhna. Hoia kotis."
+ },
+ "steering-play": {
+  "ask": [
+   "Kui palju on rooli lõtku liiga palju?",
+   "Rool on lõtv",
+   "Maanteel ujub küljele",
+   "Saan rooli päris palju keerata, enne kui esirattad liiguvad, kas see mõjutab automaatrooli?"
+  ],
+  "answer": "Mõjutab: lõtk võib panna automaatrooli uitama või otsima. Keera rooli õrnalt edasi-tagasi ja jälgi iga liigendit roolikarbist ratasteni: vardad, liigendiotsad, telje võll, rummud. Vaheta või pinguta see, mis liigub, enne kui rooli häälestad."
+ },
+ "kingpin-wear": {
+  "ask": [
+   "Kuidas esisilla kulumist kontrollida?",
+   "Esiratas loperdab",
+   "Kingpoldi lõtk",
+   "Esirehvid kuluvad imelikult ja pöörates kolksub eest"
+  ],
+  "answer": "Pargi ohutult, pidur peal, mootor seisma, ja toesta telg nii, et ratas on maast lahti. Kangita ratast üles-alla ja lükka küljelt küljele ning jälgi kingpolte, laagrit ja roolivarda otsi. Iga selge lõtk vajab parandust; uus määrimine ainult varjab seda."
+ },
+ "wheel-nuts": {
+  "ask": [
+   "Millal rattamutreid üle pingutada?",
+   "Rattamutter on lahti",
+   "Rattamutri pingutusmoment",
+   "Muutsin eile rööbet, kas ühest pingutamisest piisab?"
+  ],
+  "answer": "Pärast igat rattatööd pinguta esimeste töötundide järel üle ja uuesti, kuni mutrid püsivad kinni, ning uuel traktoril kontrolli tihti. Kasuta momentvõtit ja juhendi arvu, see erineb mudeliti ja teljeti. Ära sõida kunagi lahtise rattaga."
+ },
+ "towing": {
+  "ask": [
+   "Kuhu pukseerimisköis traktoril kinnitada?",
+   "Traktor on kinni, tõmba välja",
+   "Kett tsentraalhoova külge?",
+   "Tahan rasket haagist kraavist välja vedada, kuhu on ohutu kett panna?"
+  ],
+  "answer": "Tõmba ainult veotiislist või tootja pukseerimispunktist. Mitte kunagi tsentraalhoovast, tagasillast ega millestki veotiislist kõrgemal: traktor võib hetkega selili minna. Tõmba õrnalt, ilma jõnksudeta, ja hoia inimesed ketist kaugel."
+ },
+ "trailer-coupling": {
+  "ask": [
+   "Kuidas haagist ohutult haakida ja lahti võtta?",
+   "Haagise külge panemine",
+   "Kas seisan nende vahele?",
+   "Tagurdan üksi haagise juurde, mis on ohutu järjekord?"
+  ],
+  "answer": "Enne vahele minekut pane seisupidur peale, seiska mootor ja võta võti. Pärast haakimist kontrolli, et tihvt või riiv on lukus, ja tee õrn tõmbeproov. Enne lahtihaakimist pidurda ja toesta haagis, et see ei veereks."
+ },
+ "air-brakes": {
+  "ask": [
+   "Kuidas haagise õhkpidurid ühendada?",
+   "Punane ja kollane õhuvoolik",
+   "Haagise pidurid ei vabane",
+   "Suurel haagisel on kaks õhuvoolikut, kumb kuhu ja mida kontrollida?"
+  ],
+  "answer": "Pane enne mõlemad seisupidurid peale. Puhasta liitmikud, ühenda kollane, pidurisignaal, ja siis punane, toide. Kui haagis liigub, võta punane kohe lahti. Lase rõhul koguneda ja proovi pidureid enne teed. Lahti võta ainult haagise seisupidur peal."
+ },
+ "air-tank-drain": {
+  "ask": [
+   "Kas haagise õhupaaki peab tühjendama?",
+   "Õhupaagist tuleb vett",
+   "Pidurid külmuvad talvel",
+   "Õhkpidurid käituvad pakasega imelikult, kas neis võib olla vesi?"
+  ],
+  "answer": "Jah. Suruõhk jätab paakidesse vett ja õli, mis võivad pidurid rikkuda või külmutada. Ava iga paagi all olev kraan regulaarselt, niiske või pakaselise ilmaga iga päev, kuni tuleb ainult õhku, siis sulge."
+ },
+ "slope-tractor": {
+  "ask": [
+   "Kuidas nõlval ohutult töötada?",
+   "Põld on väga järsk",
+   "Kas ma lähen ümber?",
+   "Pean maja taga mäekülge harima, kuidas seal sõita?"
+  ],
+  "answer": "Pane turvavöö peale ja sõida ainult turvakabiiniga traktoriga. Hoidu märgadest või külmunud nõlvadest ja kraaviservadest. Pööra ülesmäge ja sõida alla otse, madala käiguga, mille valid üleval, mitte kunagi vabakäiguga. Kui kahtled, jäta see koht harimata."
+ },
+ "power-line-contact": {
+  "ask": [
+   "Masin puutus vastu elektriliini",
+   "Poom jäi juhtmetesse kinni",
+   "Õhuliinist lendab sädemeid, appi",
+   "Prits läks kokkupandult juhtmetesse ja ma istun veel traktoris"
+  ],
+  "answer": "Jää kabiini ja hoia kõik eemal. Kui saad, sõida masinaga liinist eemale. Helista elektrivõrgule ja hädaabinumbrile. Ainult siis, kui põleb: hüppa kaugele, jalad koos, ära puuduta kunagi korraga masinat ja maad ning liigu eemale väikeste hüpetega, jalad koos. Ära mine tagasi, enne kui öeldakse, et liin on pingevaba."
+ },
+ "power-line-avoid": {
+  "ask": [
+   "Kuidas õhuliinidest eemale hoida?",
+   "Üle mu põllu läheb liin",
+   "Poomide avamine juhtmete all",
+   "Enne uue rendipõllu pritsimist, kus on postid, millele mõelda?"
+  ],
+  "answer": "Otsi liinid üles enne alustamist ning planeeri teekond ja väravad nii, et hoiad neist eemale. Ava ja pane kokku poomid, tõsta kallur ja koorem neist kaugel. Pea iga liini pinge all olevaks. Ära hinda vahet silma järgi: küsi liini omanikult, kui lähedale tohib minna."
+ },
+ "electric-shock": {
+  "ask": [
+   "Keegi sai elektrilöögi",
+   "Ta hoiab ikka veel voolu all olevast kaablist kinni",
+   "Keevitus andis särtsu",
+   "Töökaaslane on katkise pikendusjuhtme küljes kinni ega saa lahti, mida teha?"
+  ],
+  "answer": "Helista hädaabinumbrile. Hoia kõrgepingeliinist väga kaugele. Pistikupesa või kaabli juures: ära puuduta inimest, kuni vool on peal, lülita see enne välja. Kui ei saa, seisa millelgi kuival ja lükka kaabel kuiva puuharjaga eemale. Kui inimene ei hinga, alusta südamemassaaži. Ka siis, kui kõik tundub korras: arsti juurde."
+ },
+ "pto-entanglement": {
+  "ask": [
+   "Keegi jäi jõuvõtuvõlli külge",
+   "Riided keerdusid võllile",
+   "Appi, võll haaras ta endasse",
+   "Isa on laoturi veovõlli küljes kinni ja traktor töötab veel"
+  ],
+  "answer": "Seiska mootor, võta võti ära ja helista hädaabinumbrile. Ära keera võlli kunagi mootoriga tagasi ja jäta vabastamine päästjatele. Suru tugeva verejooksu kohale kõvasti. Hoia inimene soojas ja paigal. Kui ta ei hinga, alusta südamemassaaži."
+ },
+ "pto-safety": {
+  "ask": [
+   "Kuidas jõuvõtuvõlli juures ohutu olla?",
+   "Võlli kaitse on katki",
+   "Kas tohib üle pöörleva võlli astuda?",
+   "Kummardun sageli üle pöörleva võlli masinat vaatama, kas see on tõesti ohtlik?"
+  ],
+  "answer": "Võll keerab riided enda ümber vähem kui sekundiga. Lülita jõuvõtuvõll välja ja seiska mootor, enne kui lähed lähedale, puhastad või reguleerid. Ära astu kunagi üle pöörleva võlli. Ära võta kaitseid kunagi maha ja vaheta katkised välja. Kanna liibuvaid riideid ja seo pikad juuksed kinni."
+ },
+ "unblock-machine": {
+  "ask": [
+   "Press või niiduk on ummistunud, kuidas puhastada?",
+   "Midagi on heedrisse kinni jäänud",
+   "Kas võin masina käima jätta ja tõmmata?",
+   "Mass on sisendis kinni ja selle väljatõmbamine võtaks vaid sekundi"
+  ],
+  "answer": "Ära tõmba kunagi, kui masin saab liikuda. Lülita ajam välja, seiska mootor, võta võti ja oota, kuni kõik osad on peatunud. Toesta ülestõstetud osad. Siis puhasta, võimaluse korral tööriistaga."
+ },
+ "under-raised-implement": {
+  "ask": [
+   "Kas tõstetud riista all tohib töötada?",
+   "Adraterade vahetamine adra all",
+   "Kas hüdrotõstuk hoiab seda kinni?",
+   "Pean midagi alt määrima, aga riist ripub ainult haakel"
+  ],
+  "answer": "Mitte siis, kui teda hoiab ainult hüdraulika: ta võib vajuda või äkki alla kukkuda. Toeta ta kindlatele tugedele või pakkudele, siis seiska mootor ja võta võti, enne kui alla lähed."
+ },
+ "tractor-tipping": {
+  "ask": [
+   "Mida teha, kui traktor hakkab ümber minema?",
+   "Ta läheb külili",
+   "Kas peaksin välja hüppama?",
+   "Olen kallakul ja tunnen, et ülemised rattad tõusevad, mida sel hetkel teha?"
+  ],
+  "answer": "Jää kabiini, hoia roolist kõvasti kinni ja ära püüa välja hüpata. Turvavöö hoiab sind kaitsva raami sees, seepärast pane see peale enne, kui midagi juhtub. Ilma kabiini või turvaraamita ei kaitse sind miski: hoidu nõlvadest. Ära kunagi hoia kabiinis lahtisi tööriistu: need lendavad ringi."
+ },
+ "overturn-casualty": {
+  "ask": [
+   "Traktor läks ümber ja keegi jäi alla",
+   "Ta on traktori alla kinni jäänud",
+   "Traktor on kraavis, rattad taevas",
+   "Leidsin naabri ümberläinud traktori alt, mootor veel töötab, mida kõigepealt?"
+  ],
+  "answer": "Helista hädaabinumbrile. Mine traktori juurde nõlva ülemiselt poolt, mitte kunagi sellelt küljelt, kuhu ta võib veereda, ja jälgi, et mahavoolanud kütus ei süttiks. Seiska mootor, kui saad selleni ohutult, ja toesta rattad, et miski edasi ei veereks. Ära tõsta traktorit, jäta see päästjatele. Suru verejooksule ja jälgi hingamist."
+ },
+ "machine-fire": {
+  "ask": [
+   "Traktor või kombain põleb",
+   "Mootoriruumist tuleb suitsu ja leeke",
+   "Pallipress läks põlema",
+   "Tunnen kõrbelõhna ja näen kombaini summuti juures leeke, mis nüüd?"
+  ],
+  "answer": "Peatu, seiska mootor, tule välja ja helista hädaabinumbrile. Kasuta kustutit ainult väikese tule puhul ja nii, et taganemistee jääb selja taha. Hoia kaugele, sellele poole, kust tuul puhub, et suits ja leegid liiguksid sinust eemale: rehvid ja torud võivad lõhkeda."
+ },
+ "fire-prevention": {
+  "ask": [
+   "Kuidas vältida kombaini põlemaminekut?",
+   "Mootorile koguneb tolm ja aganad",
+   "Millised kustutid peaksid kaasas olema?",
+   "Sel nädalal on väga kuiv ja tuuline, mida teha enne alustamist tuleohu vähendamiseks?"
+  ],
+  "answer": "Puhu aganad ja tolm iga päev maha, eriti summuti ja mootori ümbert. Paranda kütuse- ja õlilekked ning kontrolli, kas laagrid on kuumad või juhtmed vigased. Hoia kombainil kaks kustutit ja lähedal traktor ketasäkkega, et teha tuletõkkeriba."
+ },
+ "oil-injection": {
+  "ask": [
+   "Hüdroõli pritsis naha sisse",
+   "Peenike õlijuga voolikust lõikas sõrme",
+   "Määrdepüstol lasi kätte",
+   "Voolikust jäi vaid tilluke täpp ja eriti ei valuta, kas on tõesti arsti vaja?"
+  ],
+  "answer": "Mine kohe haiglasse, ka siis, kui see näib tilluke ega valuta: vaja on operatsiooni ja ootamine võib maksta käe. Ära pigista, ära pane jääd, ära söö ega joo midagi. Ütle, et õli tungis sisse suure rõhu all, ja võta õli nimetus kaasa."
+ },
+ "chemical-in-eye": {
+  "ask": [
+   "Kemikaali pritsis silma",
+   "Taimekaitsevahendi kontsentraat sattus silma",
+   "Silm kipitab hullult, aidake",
+   "Täitmisel pritsis ainet üles ja nüüd üks silm põleb, mida kõigepealt?"
+  ],
+  "answer": "Hoia silma kohe õrnalt voolava vee all vähemalt 20 minutit, silmalaud lahti, nii et vesi voolab teisest silmast eemale. Võta kontaktläätsed välja, kui see on lihtne. Lase kellelgi samal ajal helistada hädaabinumbrile. Võta pakendi silt kaasa."
+ },
+ "chemical-on-skin": {
+  "ask": [
+   "Mürk või hape läks naha peale",
+   "Riided on kemikaaliga läbi imbunud",
+   "Keemiline põletus",
+   "Kanister läks valamisel katki ja aine voolas saapasse, mida teha?"
+  ],
+  "answer": "Helista hädaabinumbrile. Pane kindad kätte, võta seljast riided, millele ainet sattus, ja harja kuiv pulber nahalt maha. Siis loputa rohke voolava veega umbes tund aega. Ära pane peale midagi muud. Hoia silt arsti jaoks alles."
+ },
+ "slurry-gas": {
+  "ask": [
+   "Keegi kukkus kokku lägahoidla juures",
+   "Läga segades läheb pea uimaseks",
+   "Mädamuna hais",
+   "Sõber kukkus segisti töötamise ajal mahuti kõrval teadvusetult maha, kas lähen juurde?"
+  ],
+  "answer": "Ära mine sisse: ka need, kes lähevad appi, surevad. Jää värske õhu kätte, helista hädaabinumbrile ja ütle, et tegu on lägagaasiga. Enne segamist vali tuuline päev, vii inimesed ja loomad välja, ava kõik ning hoia esimesed 30 minutit eemale. Nina peale ei saa loota."
+ },
+ "silo-gas": {
+  "ask": [
+   "Kas silogaas on pärast täitmist ohtlik?",
+   "Silo juures on kollakas vine või kloorilõhn",
+   "Millal tohib silotorni ronida?",
+   "Täitsime paar päeva tagasi silotorni maisiga ja keegi tahab minna seda tasandama"
+  ],
+  "answer": "Jah, see võib tappa ja kahju võib ilmneda alles tunde hiljem. Gaas tekib esimese kolme nädala jooksul pärast täitmist: püsi eemal ja tuuluta silo enne, kui keegi sisse läheb. Kui hingasid seda sisse, mine kohe arsti juurde, isegi kui enesetunne on hea. Kui keegi lamab seal sees, ära mine sisse: helista hädaabinumbrile."
+ },
+ "grain-bin": {
+  "ask": [
+   "Kas viljapunkrisse tohib sisse minna?",
+   "Vili on võlvunud ega voola",
+   "Keegi vajub vilja sisse",
+   "Väljalase on ummistunud ja mõtlesin ronida vilja peale seda torkima, kas tohib?"
+  ],
+  "answer": "Ei: voolav vili tõmbab sind sekunditega alla ja koorik võib murduda. Lülita tigu välja, lukusta see ja kõrvalda ummistus väljastpoolt. Kui keegi on kinni jäänud: lülita tigu välja, ära roni sisse, helista hädaabinumbrile ja lase tuulutusventilaatoril töötada ilma soojuseta."
+ },
+ "heatstroke": {
+  "ask": [
+   "Kellelgi on kuumarabandus",
+   "Ta on segaduses ja väga kuum",
+   "Kuumaga läheb pea uimaseks ja süda pahaks",
+   "Abiline ei higista enam, ajab segast juttu ja on tulikuum, mida teha?"
+  ],
+  "answer": "Segadus, kuum nahk, krambid või teadvusetus: helista hädaabinumbrile, vii inimene varju ja jahuta teda kohe märgade lappidega ja õhku lehvitades. Kui ta kaotab teadvuse, aga hingab, keera ta küljele. Kui on ainult peapööritus ja higistamine: vari, vett juua, jahuta nahka ja helista, kui 30 minuti pärast pole parem."
+ },
+ "sting-allergy": {
+  "ask": [
+   "Herilane nõelas ja paistetab üles",
+   "Olen mesilase nõelamise vastu allergiline",
+   "Pärast nõelamist kurk tõmbub kinni",
+   "Mõni minut pärast nõelamist huuled paistetavad ja raske on hingata"
+  ],
+  "answer": "Raske hingamine, paistes kurk või keel või minestustunne: kasuta kohe adrenaliini pensüstlit, kui see on olemas, ja helista hädaabinumbrile. Heida pikali, jalad üleval, või istu, kui hingata on raske, ja ära tõuse püsti. Eemalda putuka astel nahast. Kui 5 minuti pärast pole parem, kasuta teist pensüstlit."
+ },
+ "severe-bleeding": {
+  "ask": [
+   "Tugev verejooks, mida teha?",
+   "Sügav haav ei lakka veritsemast",
+   "Veri purskab",
+   "Lõikasin end niiduki teraga ja verd voolab ojana, olen üksi"
+  ],
+  "answer": "Suru puhta lapiga haavale kõvasti ja ära lase lahti. Helista hädaabinumbrile, telefon valjuhääldil. Jäta haavasse kinni jäänud ese paigale ja suru selle kõrvale. Kui lapp on läbi imbunud, võta uus ja suru tugevamini. Kui käsi või jalg jookseb ikka tugevalt verd, küsi telefonis žguti kohta."
+ },
+ "burns": {
+  "ask": [
+   "Kuidas põletust ravida?",
+   "Kõrvetasin end vastu kuuma summutit",
+   "Kuum jahutusvedelik tuli käele",
+   "Puudutasin väljalaskekollektorit ja nahk läheb villi, kas määrin midagi rasvast peale?"
+  ],
+  "answer": "Hoia põletuskohta jaheda voolava vee all 20 minutit. Võta ära sõrmused ja lähedal olevad riided, aga mitte midagi, mis on kinni jäänud. Siis pane peale lõdvalt toidukile. Ei kreemi ega võid, ära tee ville katki. Kui põletus on suur, sügav, näol või tekkinud elektrist või kemikaalidest, helista hädaabinumbrile."
+ },
+ "working-alone": {
+  "ask": [
+   "Töötan üksi, kuidas end kaitsta?",
+   "Keegi ei tea, kus ma olen",
+   "Põllul levi ei ole",
+   "Pritsin hilja õhtul üksi kaugetel põldudel, mida kodustega kokku leppida?"
+  ],
+  "answer": "Ütle kellelegi, kuhu lähed ja millal tagasi oled, ning leppige kokku kontrollajad ja mida teha, kui sa ühendust ei võta. Hoolitse, et saaksid vigastatuna abi kutsuda. Jäta ohtlikud tööd, näiteks mahutites või lägaga, ajaks, mil keegi on kaasas."
+ },
+ "children": {
+  "ask": [
+   "Kas laps tohib minuga traktoris sõita?",
+   "Lapsed mängivad õue peal",
+   "Lapsed talus",
+   "Väike poeg tahab sõidu ajal mu kõrval istuda, kas sobib?"
+  ],
+  "answer": "Väikestel lastel pole traktoris kohta: nad kukuvad välja, segavad sind või puutuvad kangi. Paljudes riikides on see seadusega keelatud. Anna neile tööst eemal aiaga piiratud mängukoht. Masina juurest lahkudes lase kõik alla, pane seisupidur peale ja võta võti."
+ },
+ "thunderstorm": {
+  "ask": [
+   "Lööb välku, kui olen põllul",
+   "Äikesetorm tuleb",
+   "Kas traktori kabiin on äikese ajal ohutu?",
+   "Kuulen müristamist ja olen lagedal vana kabiinita traktoriga"
+  ],
+  "answer": "Peatu ja mine hoonesse või kinnisesse metallkabiini, aknad kinni, ja ära puuduta metalli. Lahtine traktor ei kaitse sind: lahku sellest. Hoia eemale puudest, postidest ja traataedadest. Jätka alles siis, kui viimasest müristamisest on möödas 30 minutit."
+ },
+ "road-wide-implement": {
+  "ask": [
+   "Mida kontrollida enne teele sõitmist?",
+   "Lai riist maanteel",
+   "Kas piduripedaalid peab kokku lukustama?",
+   "Pean hämaras laia kultivaatori läbi küla viima, kuidas seda ohutult teha?"
+  ],
+  "answer": "Pane riist kokku ja lukusta, ühenda piduripedaalid, diferentsiaalilukk välja, tihvtid kohale. Tuled, vilkur ja aeglase sõiduki märk puhtad ja nähtavad. Hoia ees piisavalt raskust, et traktorit saaks roolida. Võta kurvides hoog maha. Laiuse, saatesõiduki ja tulede reeglid sõltuvad riigist."
+ },
+ "tiredness": {
+  "ask": [
+   "Olen väga väsinud, aga töö vajab tegemist",
+   "Jään roolis magama",
+   "Pikad koristuspäevad",
+   "Automaatrooliga kipun öösel tukkuma, mis aitab?"
+  ],
+  "answer": "Peatu, kui tähelepanu hajub: väsimus aeglustab reaktsiooni. Umbes 20-minutiline uinak aitab, siis ärka enne ohtlikku tööd korralikult üles. Ole eriti ettevaatlik päeva lõpus ning kella 2 ja 6 vahel hommikul ning jaga koormust teistega."
+ },
+ "cpr": {
+  "ask": [
+   "Keegi ei hinga",
+   "Kuidas teha südamemassaaži?",
+   "Süda on seisma jäänud, mis nüüd?",
+   "Isa lamab maas, ei vasta ja ma ei näe, et ta hingaks"
+  ],
+  "answer": "Helista hädaabinumbrile, telefon valjuhääldil. Pane inimene selili, aseta mõlemad käed rindkere keskele ja suru 5 kuni 6 cm sügavale, kaks korda sekundis, vahet pidamata. Saada keegi defibrillaatori järele: seade ütleb, mida teha. Jätka, kuni abi saabub."
+ },
+ "unconscious": {
+  "ask": [
+   "Keegi on teadvuseta, aga hingab",
+   "Stabiilne küliliasend",
+   "Kuidas inimene küljele keerata?",
+   "Ta kukkus haagiselt alla ega vasta, aga rindkere käib üles-alla"
+  ],
+  "answer": "Helista hädaabinumbrile. Keera inimene küljele, pea kuklasse, et hingamisteed püsiksid lahti; pärast kukkumist hoia pea ja selg ühel joonel. Jälgi kogu aeg hingamist: kui see lakkab, keera ta selili ja alusta südamemassaaži. Ära anna midagi juua."
+ },
+ "heart-attack": {
+  "ask": [
+   "Kas see on südameinfarkt?",
+   "Mul on valu rinnus",
+   "Rinnus pigistab, vasak käsi valutab, higistan",
+   "Naaber hoiab rinnast kinni ja on näost hall"
+  ],
+  "answer": "Pigistav valu rinnus, sageli kätte, kaela või lõualuusse, higi, raske hingamine: helista kohe hädaabinumbrile. Peata traktor, istu ja nõjatu tahapoole ning ära tee rohkem midagi. Ära sõida ise. Kui inimene minestab ega hinga, alusta südamemassaaži."
+ },
+ "stroke": {
+  "ask": [
+   "Kas see on insult?",
+   "Ühel pool on suunurk vajunud",
+   "Ta räägib äkki segast juttu",
+   "Isa ei jõua kätt tõsta ja ma saan temast vaevu aru"
+  ],
+  "answer": "Lase inimesel naeratada, tõsta mõlemad käed ja öelda üks lause. Kui suu vajub ühelt poolt, üks käsi vajub alla või sõnad on segased, helista kohe hädaabinumbrile, isegi kui see möödub. Jäta meelde, millal see algas. Ära anna süüa ega juua."
+ },
+ "choking": {
+  "ask": [
+   "Keegi lämbub",
+   "Midagi jäi kurku kinni",
+   "Ta ei saa hingata, just sõi",
+   "Ta tõmbas toidu valesse kurku ega saa õhku"
+  ],
+  "answer": "Kui ta saab köhida, lase köhida. Kui ei, kummarda ta ette ja löö viis korda tugevalt abaluude vahele. Siis võta tal selja tagant ümbert kinni, rusikas nabast ülalpool, ja tõmba viis korda tugevalt sissepoole ja üles. Jätka lööke ja tõmbeid vaheldumisi ja helista hädaabinumbrile. Imikule ära tee neid tõmbeid kunagi, vaid suru viis korda rindkere keskele. Kui kannatanu kaotab teadvuse, alusta südamemassaaži."
+ },
+ "choking-baby": {
+  "ask": [
+   "Mu beebi lämbub",
+   "Imik lämbub, kiiresti",
+   "Beebi neelas midagi alla, läheb siniseks ega tee häält",
+   "Mida teha, kui alla aastasel beebil jääb midagi kurku kinni?"
+  ],
+  "answer": "Pane beebi piki oma reit, nägu allapoole, toeta pead ja hoia see madalal, ning löö peopesa alumise osaga viis korda järsult abaluude vahele. Siis keera ta näoga ülespoole ja suru kahe sõrmega viis korda järsult rindkere keskele. Jätka vaheldumisi ja helista hädaabinumbrile. Ära suru kunagi kõhule. Kui beebi kaotab teadvuse, ütle seda telefonis: sulle öeldakse, mida teha."
+ },
+ "broken-bone": {
+  "ask": [
+   "Arvan, et luu on katki",
+   "Käsi murdus, mida teha?",
+   "Ta kukkus ega saa jalale astuda",
+   "Lehm lõi mind ja käsi on kõver"
+  ],
+  "answer": "Hoia paigal nii, nagu on, ja toesta jope või padjaga nii ülal- kui ka allpool murdekohta. Ära tõmba kunagi sirgeks. Suru veritsevale haavale puhas lapp. Kui ta ei saa liikuda, luu paistab või käsi või jalg on tundetu, helista hädaabinumbrile. Muidu mine haiglasse ning ära söö ega joo midagi."
+ },
+ "hypothermia": {
+  "ask": [
+   "Keegi on läbi külmunud",
+   "Ta kukkus jäisesse vette",
+   "Kuidas inimest üles soojendada?",
+   "Leidsime ta lume seest, ta on üsna unine"
+  ],
+  "answer": "Too inimene sooja või tuulevarju, võta märjad riided seljast ja mähi sisse, ka pea. Kui ta on täiesti ärkvel, anna sooja alkoholita jooki ja midagi magusat. Ei kuuma vanni ega hõõrumist. Kui ta on segaduses või unine, helista hädaabinumbrile."
+ },
+ "soil-dry-enough": {
+  "ask": [
+   "Kas muld on sõitmiseks piisavalt kuiv?",
+   "Sadas terve nädala, kas põllule juba saab?",
+   "Liiga märg, et töötada?",
+   "Tahan kündma hakata, aga muld näib veel rasvane, kuidas teada, et on valmis?"
+  ],
+  "answer": "Kaeva töösügavuseni ja pigista peotäit. Kui saad selle veeretada umbes 3 mm jämeduseks ussikeseks, mis ei pudene, püsi eemal: määriksid ja tallaksid selle kinni. Kui pudeneb, on paras. Vaata ka sügavamale, kuiv pind võib peita märga mulda."
+ },
+ "compaction-signs": {
+  "ask": [
+   "Kuidas mulla tihenemist näha?",
+   "Roobastes seisab vesi",
+   "Maa on kõva",
+   "Mõni põlluriba on igal aastal kehv ja kaevates on muld nagu telliskivi"
+  ],
+  "answer": "Vaata, kas roobastes ja pöörderibal seisab vesi, kas on kõvu kamakaid ning nõrku või ebaühtlasi taimi. Kaeva auk: tihe kiht ja külgsuunas pöörduvad juured näitavad seda. Ka niiskesse mulda surutud varras põrkab kõva kihi vastu."
+ },
+ "compaction-prevent": {
+  "ask": [
+   "Kuidas vältida mulla tallamist?",
+   "Masinad rikuvad mu maad",
+   "Vähem tihenemist",
+   "Kasutame terve hooaja raskeid masinaid, kuidas struktuuri võimalikult vähe kahjustada?"
+  ],
+  "answer": "Ennekõike hoidu märjast mullast. Sõida samades rööbastes, sest suurema osa kahju teeb esimene ülesõit. Hoia rehvides väikseim tootja lubatud rõhk ning viljahaagised ja veoautod põllu servas."
+ },
+ "axle-load": {
+  "ask": [
+   "Kas raske telg tihendab aluskihti?",
+   "Kas täis haagis on põllule liiga raske?",
+   "Kui raske võib üks telg olla?",
+   "Panin paakvankrile laiad pehmed rehvid, nii et sügaval kaal enam ei loe, eks?"
+  ],
+  "answer": "Madal rehvirõhk kaitseb peamiselt ülemist kihti. Sügaval loeb iga telje koormus. Niiskel mullal püüa jääda alla umbes 6 tonni telje kohta; umbes 10 tonni tihendab peaaegu alati aluskihti ja see kahju püsib aastaid."
+ },
+ "plough-pan": {
+  "ask": [
+   "Kuidas künnitallaga toime tulla?",
+   "Kõva kiht kohe künnisügavuse all",
+   "Kas sügavkobestada või mitte?",
+   "Iga aasta samalt sügavuselt kündes on kolmekümne sentimeetri peal nagu põrand, mis nüüd?"
+  ],
+  "answer": "Kaeva enne ja selgita, kui sügaval kõva kiht on. Kobesta ainult kuiva mulda ja vaid veidi tallast allapoole. Kobestatud muld tiheneb kergesti uuesti, nii et muuda põhjust: töö märjal mullal, iga aasta sama sügavus, raske liiklus."
+ },
+ "spade-test": {
+  "ask": [
+   "Kuidas teha labidaproovi?",
+   "Tahan mulla struktuuri vaadata",
+   "Kaeva ja vaata maad",
+   "Kuidas hinnata mulda ainult labidaga, pole seda kunagi teinud?"
+  ],
+  "answer": "Niiske mulla korral kaeva välja labidasügavune kamakas ja ava see käega. Väikesed ümarad sõmerad, poorid ja palju juuri on hea. Suured teravad tihedad tükid, mis murduvad raskelt, on halb. Võrdle head kohta, näiteks põlluserva, kehvaga."
+ },
+ "soil-texture-feel": {
+  "ask": [
+   "Kuidas käega mullatüüpi määrata?",
+   "Kas see on savi või liivsavi?",
+   "Mulla sõrmeproov",
+   "Analüüsi pole ja tahan umbkaudu teada, kui raske mu maa on"
+  ],
+  "answer": "Niisuta veidi mulda, mudi siledaks ning pigista pöidla ja sõrme vahel lindiks. Liiv linti ei anna, liivsavi lühikese, umbes 2,5 cm, savi pika, 5 cm või rohkem. Laborianalüüs annab täpse arvu."
+ },
+ "sand-or-clay": {
+  "ask": [
+   "Mida mu mullatüüp töödele tähendab?",
+   "Liiv- ja savimulla vahe",
+   "Miks naaber külvab minust varem?",
+   "Põllul on kerge liivane küngas ja raske madalik, kuidas need erinevalt käituvad?"
+  ],
+  "answer": "Liiv laseb vee kiiresti läbi, soojeneb vara, kuivab ja on toitainetevaene. Savi hoiab vett ja toitaineid, aga soojeneb aeglaselt, märjana määrib ja kuivana on kõva. Tolmjas muld on viljakas, aga tiheneb ja koorikub kergesti. Liivsavi on kõige lihtsam."
+ },
+ "crust": {
+  "ask": [
+   "Pärast paduvihma tekkis koorik",
+   "Tõusmed ei saa läbi",
+   "Löö koorik katki enne tärkamist",
+   "Pärast külvi valas ja nüüd on pind kinni, kas peaksin midagi tegema?"
+  ],
+  "answer": "Kaeva mõni tõusme välja ja vaata, kas nad on kõva kooriku all kinni. Kerge ülesõit rootoräkke või muu kerge riistaga võib kooriku purustada. Tee seda varakult, õrnalt ja vaata järele, et sa taimi ei tõmba ega lõika."
+ },
+ "ph-target": {
+  "ask": [
+   "Millist mulla pH-d sihtida?",
+   "Kas mu muld on liiga happeline?",
+   "pH nisule ja rohumaale",
+   "Labor näitab 5,4, kas see on kultuuridele probleem?"
+  ],
+  "answer": "Enamikul põllukultuuridel mineraalmullal sihi umbes 6,5, rohumaal umbes 6 kuni 6,3. Suhkrupeet, oder ja ristik taluvad hästi kuni 7. Turvasmullal piisab madalamast, umbes 5,3 kuni 6. Lubja, kui mullaproov näitab vähem."
+ },
+ "liming": {
+  "ask": [
+   "Kuidas lupja anda?",
+   "Kui palju lupja korraga?",
+   "Laota lupja happelisele põllule",
+   "Sain mullaproovi tulemuse ja pean palju lupjama, kas võin kõik korraga anda?"
+  ],
+  "answer": "Lähtu värskest mullaproovist. Sega lubi haritud mulda. Kus ei harita, näiteks rohumaal, anna korraga kuni umbes 7,5 t/ha ja ülejäänu hiljem. Hoia karbamiid ja läga värskest lubjast lahus, muidu lämmastik kaob."
+ },
+ "soil-sampling": {
+  "ask": [
+   "Kuidas mullaproovi võtta?",
+   "Põllult proov laborisse",
+   "Mitu auku ja kui sügavalt?",
+   "Tahan terve põllu korralikku mullaanalüüsi, kuidas proov õigesti koguda?"
+  ],
+  "answer": "Kõnni siksakis, võta 15 kuni 20 torket töösügavuseni ja sega üheks prooviks. Erinevad osad proovi eraldi ja jäta imelikud kohad vahele. Otsekülvil või rohumaal võta ka madal proov pH jaoks. Korda iga 2 kuni 5 aasta järel, liivmaal või intensiivsel kasvatusel sagedamini."
+ },
+ "humus": {
+  "ask": [
+   "Kuidas huumust koguda?",
+   "Muld väsib ja muutub heledaks",
+   "Orgaaniline aine",
+   "Maa vajub ja kuivab kiiremini kui varem, mis elu sinna tagasi toob?"
+  ],
+  "answer": "Anna tagasi rohkem, kui võtad: jäta jäägid, laota sõnnikut, kasvata vahekultuure ning külvikorras heina või ristikut ja hari vähem. Huumus hoiab vett ja sõmeraid koos. Arvesta aastatega, mitte ühe hooajaga."
+ },
+ "lack-nitrogen": {
+  "ask": [
+   "Milline näeb välja lämmastikupuudus?",
+   "Vili on kahvatu ja alt kollane",
+   "Alumised lehed kolletuvad",
+   "Terve põld on heleroheline ja vanad lehed kuivavad ära, mis see olla võib?"
+  ],
+  "answer": "Taimed on kahvatud ja väikesed ning vanemad, alumised lehed kolletuvad enne. Märg, külm või tihe muld võib näida samamoodi, nii et kaeva ja vaata juuri ning kinnita lehe- või mullaprooviga."
+ },
+ "lack-phosphorus": {
+  "ask": [
+   "Milline näeb välja fosforipuudus?",
+   "Maisil on lillakad lehed",
+   "Kas fosfaati on puudu?",
+   "Noor vili on kidur ja vanad lehed tumerohelised lilla varjundiga, mis see on?"
+  ],
+  "answer": "Taimed jäävad kängu ning vanemad lehed muutuvad tumeroheliseks punakate või lillade tippude ja servadega, hiljem surevad. Kinnita mulla- või leheprooviga enne, kui raha kulutad, sest ka muu stress võib lehti värvida."
+ },
+ "lack-potassium": {
+  "ask": [
+   "Milline näeb välja kaaliumipuudus?",
+   "Lehe servad on nagu kõrbenud",
+   "Vanadel lehtedel pruunid ääred",
+   "Alumised lehed on servast kollased ja siis kuivavad, millest neil puudu on?"
+  ],
+  "answer": "Tavaliselt muutuvad vanemate lehtede servad kollaseks, siis pruuniks ja kuivaks, keskosa jääb roheliseks. Põud, sool või pritsimiskahjustus võivad näida sarnased, seega kinnita mulla- või leheprooviga."
+ },
+ "lack-sulphur": {
+  "ask": [
+   "Milline näeb välja väävlipuudus?",
+   "Uued lehed kollased, vanad rohelised",
+   "Kas mu rapsil on väävlist puudu?",
+   "Paistab nagu lämmastikunälg, aga algab noorematest lehtedest, mis see on?"
+  ],
+  "answer": "Noorimad, ülemised lehed muutuvad kahvatuks või kollaseks, samas kui lämmastikupuudus algab all vanadest lehtedest. Leheproov ütleb kindlalt."
+ },
+ "lack-magnesium": {
+  "ask": [
+   "Milline näeb välja magneesiumipuudus?",
+   "Vanadel lehtedel triibud roheliste roodude vahel",
+   "Marmorjad kollased lehed",
+   "Alumistel lehtedel jäävad rood rohelisteks, aga vahed lähevad kollaseks, miks?"
+  ],
+  "answer": "Vanematel lehtedel muutub kude roodude vahel kollaseks, rood jäävad rohelisteks. Süvenedes levib see ülespoole. Kontrolli mulla- või leheprooviga."
+ },
+ "rotation-why": {
+  "ask": [
+   "Miks kultuure vahetada?",
+   "Kas nisu võib kasvatada nisu järel?",
+   "Külvikord",
+   "Teenin kõige rohkem ühe kultuuriga, miks panna järgmisel aastal sinna midagi muud?"
+  ],
+  "answer": "Teine kultuur võtab paljudelt haigustelt, kahjuritelt ja umbrohtudelt peremehe, nii et nad taanduvad. Liblikõielised jätavad lämmastikku, erinevad juured avavad mulla ja saagid püsivad paremini. Vali kultuurid, millel pole samu hädasid."
+ },
+ "cover-crop-end": {
+  "ask": [
+   "Millal vahekultuur hävitada?",
+   "Vahekultuur kasvab enne maisi kõrgeks",
+   "Kui kaua enne külvi peab see surnud olema?",
+   "Lasin rukkil umbrohu pärssimiseks kasvada, kas see kahjustab järgmist kultuuri, kui jätan kauemaks?"
+  ],
+  "answer": "Umbes kaks nädalat enne maisi, kus kevaded on soojad, 6 kuni 8 nädalat enne kevadkülvi, kus jahedad ja niisked: vaata, mis on kandis tavaline. Hiljem annab rohkem katet, aga kulutab vett ja lämmastikku ja võib kahjureid üle kanda. Kuival kevadel lõpeta varem."
+ },
+ "erosion": {
+  "ask": [
+   "Kuidas erosiooni peatada?",
+   "Vihm uhub mulla nõlvast alla",
+   "Tuul viib mulla ära",
+   "Pärast iga paduvihma on teel pori ja põllul vaod, mida saab muuta?"
+  ],
+  "answer": "Hoia maa kaetud kultuuri või jääkidega, soovitatavalt enamik ajast. Hari vähem ja tööta risti nõlva, mitte üles-alla. Jäta vee teele rohuribad ja istuta tuuletõkkeid tuuleerosiooni vastu."
+ },
+ "wet-spot": {
+  "ask": [
+   "Miks mu põllul on märg laik?",
+   "Ühes nurgas seisab vesi",
+   "Kas mu dreenid on ummistunud?",
+   "Osa põllust püsib ligumärg kaua pärast muud, kuidas viga leida?"
+  ],
+  "answer": "Kontrolli enne dreeni suuet ja kraavi: ummistus on sageli põhjus. Siis kaeva sealsamas: märg muld kuiva kohal tähendab tihenenud kihti, hallid või roostes laigud pikka liigniiskust. Kõrvalda tihenemine enne dreenide lisamist."
+ },
+ "no-till-strip-till": {
+  "ask": [
+   "Otsekülv või ribaharimine, mis vahe?",
+   "Kas peaksin kündmise lõpetama?",
+   "Külm märg seemneküna kõrres",
+   "Tahan mulda ja diislit säästa, aga otsekülvipõld soojeneb kevadel nii aeglaselt, kas on vahetee?"
+  ],
+  "answer": "Otsekülv jätab kõige rohkem jääke ning kaitseb mulda ja vett kõige paremini, aga soojeneb kevadel aeglaselt. Ribaharimine puhastab ja kobestab ainult rea, nii et soojeneb varem, kuigi see riba kuivab rohkem."
+ },
+ "bbch": {
+  "ask": [
+   "Mida tähendavad BBCH kasvufaasid?",
+   "Mis on faas 31?",
+   "Seleta sildil olevat BBCH koodi",
+   "Pritsi silt ütleb pritsida faasis 30 kuni 39, milline peab vili välja nägema?"
+  ],
+  "answer": "See on arv, mis näitab, kui kaugele kultuur on jõudnud. Esimene number: 0 idanemine, 1 lehed, 2 võrsumine, 3 kõrsumine, 5 loomine, 6 õitsemine, 7 ja 8 tera täitumine ja valmimine, 9 kuivamine. Seega 31 on kõrre esimene sõlm."
+ },
+ "soil-temp-cereals": {
+  "ask": [
+   "Kui soe peab muld olema nisu või odra jaoks?",
+   "Kas suviotra saab külma maasse külvata?",
+   "Kas on liiga külm külvata?",
+   "Tahan suviviljad võimalikult vara maha saada, mis mullatemperatuuri nad alustamiseks vajavad?"
+  ],
+  "answer": "Nisu, oder ja hernes alustavad külvisügavusel umbes 3 kuni 5 °C juures, kaer umbes 4 kuni 7 °C juures, aga aeglaselt. Mõõda sellel sügavusel mitu päeva ja vaata ilmateadet. Korralik seemneküna loeb sama palju kui soojus."
+ },
+ "soil-temp-maize-soy": {
+  "ask": [
+   "Mis mullasoojus maisile ja sojale?",
+   "Kas maisi külviks on liiga vara?",
+   "Mais külmas mullas",
+   "Kalender ütleb, et külviaeg, aga ööd on külmad, kui soe peab muld maisile olema?"
+  ],
+  "answer": "Oota, kuni muld püsib külvisügavusel maisile vähemalt umbes 10 °C ja sojale 10 kuni 15 °C ning külma vihma pole tulemas. Külmemas mullas seeme lebab, mädaneb ja tärkab ebaühtlaselt."
+ },
+ "soil-temp-root-sunflower": {
+  "ask": [
+   "Mullasoojus peedile, päevalillele, kartulile?",
+   "Millal kartulit panna?",
+   "Kas päevalillele on piisavalt soe?",
+   "Kasvatan peeti, päevalille ja kartulit, kui soe peab maa olema enne igaühe mahapanekut?"
+  ],
+  "answer": "Suhkrupeet alustab umbes 3 °C juurest, aga alla 5 aeglaselt ja umbes 10 juures palju kiiremini. Kartul tahab vähemalt 7 kuni 8 °C, parem 10. Päevalill võib alustada 6 kuni 7 °C juures, aga tärkab ühtlaselt 10 °C või soojema korral."
+ },
+ "depth-cereals": {
+  "ask": [
+   "Kui sügavale teravili külvata?",
+   "Nisu külvisügavus",
+   "Sea külvik viljale",
+   "Reguleerin talinisu jaoks seemendit, mis sügavusele seeme jääma peaks?"
+  ],
+  "answer": "Tavaliselt umbes 2,5 kuni 5 cm niiskesse mulda, madalamale lühikõrrelised sordid ja raske koorikuv muld. Kaeva külviku järel mitmes kohas ja mõõda, sest seade ja tegelik sügavus erinevad sageli."
+ },
+ "depth-maize-soy": {
+  "ask": [
+   "Kui sügavale mais, soja, päevalill?",
+   "Maisi külvisügavus",
+   "Sea täppiskülviku sügavus",
+   "Pean täppiskülviku maisilt sojale ja päevalillele ümber seadma, kui sügavale kumbki?"
+  ],
+  "answer": "Mais umbes 4 kuni 6 cm, kergel kuival mullal sügavamale. Soja umbes 3 kuni 5 cm. Päevalill umbes 3 kuni 5 cm. Pane seeme niiskusse, aga ära mata külmas mullas sügavale, ja kaeva kontrolliks."
+ },
+ "depth-small-seed": {
+  "ask": [
+   "Kui sügavale raps ja suhkrupeet?",
+   "Rapsi külvisügavus",
+   "Tilluke seeme, kui madalalt?",
+   "Raps tärkas mullu laiguti, kas seeme läks liiga sügavale ja mis sügavus peaks olema?"
+  ],
+  "answer": "Hoia väike seeme madalal ja ühtlaselt: raps umbes 1,5 kuni 2,5 cm, suhkrupeet umbes 2 kuni 3 cm, niiskesse mulda. Kindel peen seemneküna on tähtis. Kuivas võib vaja minna veidi sügavamale."
+ },
+ "rice-direct": {
+  "ask": [
+   "Kui sügavale riisi otse külvata?",
+   "Kuivalt külvatud riisi sügavus",
+   "Riisi külvamine ilma istutamata",
+   "Tahan riisi kuivalt põllule külvata ja hiljem üle ujutada, kui madalalt seeme olema peab?"
+  ],
+  "answer": "Väga madalalt: pinnale või umbes 1 kuni 2 cm sügavusele. Sügavamal tärkab seeme kehvasti, eriti vee all. Mõni sort talub sügavamat külvi, seega küsi oma sordi kohta."
+ },
+ "tgw-measure": {
+  "ask": [
+   "Kuidas leida tuhande tera massi?",
+   "Kaalu mu seemet",
+   "Kotil pole seemne massi kirjas",
+   "Jätsin oma seemet ja vajan külvinormi seadmiseks tuhande tera massi, kuidas saada?"
+  ],
+  "answer": "Loe 1000 seemet ja kaalu grammides või kaalu 200 ja korruta 5-ga, täpse kaaluga. Kasuta oma partii massi, see muutub sordi ja aastaga ning koos sellega ka vajalikud kilod hektari kohta."
+ },
+ "field-emergence": {
+  "ask": [
+   "Kui palju seemneid tegelikult tärkab?",
+   "Põldtärkamise protsent",
+   "Pärast külvi on hõre",
+   "Külvinormi arvutades, mis osa seemnetest peaksin lootma taimedeks saavat?"
+  ],
+  "answer": "Mitte kunagi kõik. Heas seemnekünas võib olla üle 90 protsendi, liivsavil või savil sageli ainult umbes 65 ning hiline sügiskülv vähendab veelgi. Loe taimi mõne meetri pikkusel realõigul ja kasuta järgmine kord oma arvu."
+ },
+ "frost-check": {
+  "ask": [
+   "Kas külm tappis mu vilja?",
+   "Külmunud maisitaimed",
+   "Kas peaksin ümber külvama?",
+   "Öösel külmetas ja noor vili näib närtsinud ja pruun, kas pean uuesti külvama?"
+  ],
+  "answer": "Oota enne otsustamist 3 kuni 5 päeva. Siis lõika mõni taim pooleks: tugev valge kuni kollakas kasvukuhik kasvab edasi, pruun vesine on surnud. Noor teravili ja mais jäävad sageli ellu, sest kuhik on veel mulla all."
+ },
+ "water-critical": {
+  "ask": [
+   "Millal vajab kultuur kõige rohkem vett?",
+   "Kui saan kasta ainult korra",
+   "Millal maksab põud kõige rohkem saaki?",
+   "Vett on sel aastal vähe, mis faasis peaksin kindlasti maisile ja nisule vett andma?"
+  ],
+  "answer": "Õitsemise ajal. Maisil on see pööriste ja niitide ilmumine ning tera täitumise algus; nisul õitsemine. Siis põuaga kaotatud saak hilisema veega tagasi ei tule."
+ },
+ "drought-signs": {
+  "ask": [
+   "Kas mu mais kannatab põua käes?",
+   "Maisi lehed keerduvad rulli",
+   "Veepuuduse tunnused",
+   "Mais keerab päeval lehed rulli, kuidas hinnata, kas see on tõsine?"
+  ],
+  "answer": "Jälgi, millal lehed rulluvad. Kui ainult keskpäeval ja õhtuks avanevad, on kerge. Kui rulli juba varahommikust õhtuni, on tõsine, eriti õitsemise lähedal."
+ },
+ "lodging": {
+  "ask": [
+   "Kuidas vilja lamandumist vältida?",
+   "Nisu läks pikali",
+   "Vili vajub enne koristust maha",
+   "Igal aastal kukuvad põllu tihedad kohad pikali, mida järgmisel hooajal teisiti teha?"
+  ],
+  "answer": "Vali tugeva kõrrega sort, ära külva liiga tihedalt ega vara ning ära anna varakult või palju lämmastikku, eriti rammusal mullal. Kõrre- ja juurehaigused nõrgestavad ka taimi. Kui juba pikali, on hilja."
+ },
+ "ripe-cereal": {
+  "ask": [
+   "Kas nisu on kombainimiseks küps?",
+   "Küüneproov",
+   "Kas võin odra koristust alustada?",
+   "Pead on kuldsed, aga enne kombaini kutsumist kuidas teada, et tera on piisavalt kõva?"
+  ],
+  "answer": "Hõõru mõni tera välja: küpsed on kõvad ja küünejälg jääb vaevu. Siis kontrolli mitmest kohast võetud proove niiskusemõõtjaga. Kombainitakse sageli 13 kuni 20 protsendi juures; üle umbes 14 niiskusega vili tuleb kiiresti kuivatada."
+ },
+ "ripe-maize-grain": {
+  "ask": [
+   "Millal on teramais küps?",
+   "Must kiht",
+   "Millal maisi teraks koristada?",
+   "Tahan teada, kas terade täitumine on lõppenud, mida tõlvikul vaadata?"
+  ],
+  "answer": "Murra tõlvik ja kraabi tera tippu: must kiht tähendab, et täitumine on läbi. Tera on siis veel märg, sageli umbes 30 kuni 35 protsenti, ja kuivab ainult ilmaga. Stress võib kihi vara tekitada."
+ },
+ "ripe-sunflower": {
+  "ask": [
+   "Millal on päevalill valmis?",
+   "Päevalille koristusaeg",
+   "Korvid pöörduvad, kas võin kombainida?",
+   "Korvid ripuvad ja on tagant kollased, kas see on peksmiseks piisavalt küps?"
+  ],
+  "answer": "Küps on, kui korvi tagakülg on kollane ja kandelehed pruunistuvad, aga seeme on veel märg. Lase kuivada ja kombaini umbes 10 kuni 15 protsendi juures. Kuivata alla 10, pikaks hoiuks 8 peale."
+ },
+ "harvest-soybean": {
+  "ask": [
+   "Mis niiskusega soja koristada?",
+   "Soja on kombainimiseks valmis",
+   "Oad on liiga kuivad ja lähevad pooleks",
+   "Lehed on langenud ja kaunad pruunid, mis niiskust punkris sihtida?"
+  ],
+  "answer": "Sihi umbes 13 protsenti; alustada võib umbes 14 juures. Palju kuivemad oad lõhenevad ja varisevad heedri juures ning kaotad kaalu, mille oleks saanud müüa."
+ },
+ "store-cereal-moisture": {
+  "ask": [
+   "Kui kuiv peab vili hoiule minema?",
+   "Nisu ohutu niiskus",
+   "Vili on 16 protsendiga, kas võib seista?",
+   "Tahan nisu oma laos järgmise suveni hoida, kui kuiv see olema peab?"
+  ],
+  "answer": "Nisul, odral ja maisil talveks umbes 14 protsenti või vähem ning umbes 12 kuni 13 suvesse, aastaks või kauemaks või kuumas kliimas hoidmiseks. Märjem vili tuleb kuivatada või kiiresti ära kasutada. Jahuta ka."
+ },
+ "store-oilseed-moisture": {
+  "ask": [
+   "Kui kuiv peab raps hoiule minema?",
+   "Päevalilleseemne hoidmine",
+   "Õliseemned lähevad punkris soojaks",
+   "Pean rapsi, päevalille ja soja üle talve hoidma, mis niiskust nad vajavad?"
+  ],
+  "answer": "Õliseemned peavad olema kuivemad kui teravili. Pikaks hoiuks: raps ja päevalill umbes 8 protsenti, soja umbes 11 kuni 12. Jahuta kiiresti, sest õline seeme võib kuumeneda ja rikneda."
+ },
+ "grain-cool-check": {
+  "ask": [
+   "Kuidas hoida vili laos terve?",
+   "Vili läheb punkris soojaks",
+   "Kuum kolle silos",
+   "Vili läks koristusel soojalt sisse ja nüüd tunnen kopituse lõhna, kuidas selle eest hoolitseda?"
+  ],
+  "answer": "Jahuta nii kiiresti kui saad, puhudes jahedat õhku läbi: eesmärk on alla 15 °C. Kuuma suvega maades vähemalt 18 kuni 23 °C peale. Kontrolli sageli temperatuuri ja lõhna, alguses kord nädalas. Tõusev temperatuur on hoiatus: tõsta ümber, kuivata või jahuta see vili kohe."
+ },
+ "grain-insects": {
+  "ask": [
+   "Kuidas putukad viljast eemal hoida?",
+   "Kärsakad laos",
+   "Puhasta punkrid enne koristust",
+   "Leidsin mullusest viljast väikesed pruunid mardikad, mida teha enne uue saagi sissepanekut?"
+  ],
+  "answer": "Enne koristust puhasta punkrid, teod, haagised ja kombain ning eemalda mahapudenenud vili ja vana sööt. Hoia kuivalt ja alla 15 °C, siis putukad ei paljune. Soojal ajal kontrolli püünistega iga 10 kuni 14 päeva järel."
+ },
+ "silage-maize": {
+  "ask": [
+   "Millal silomaisi hekseldada?",
+   "Silomaisi kuivaine",
+   "Kas mais on hekseldiks valmis?",
+   "Tellin maisisilo jaoks teenusetegija, mis kuivaine peaks taimedel sel päeval olema?"
+  ],
+  "answer": "Sihi kogu taimes umbes 30 kuni 35 protsenti kuivainet. Piimajoon tera keskel ütleb, et on aeg kontrollida, aga kindluseks kuivata hekseldatud proov. Märjem käärib halvasti; kuivem tiheneb halvasti ja võib hallitada."
+ },
+ "hay-bale-moisture": {
+  "ask": [
+   "Kui kuiv peab hein pressimiseks olema?",
+   "Pressimisniiskus",
+   "Kas võib juba pressida?",
+   "Homme tuleb vihma ja hein pole päris kuiv, mis on suurim niiskus, millega pressida võib?"
+  ],
+  "answer": "Ilma konservandita: umbes 18 kuni 20 protsenti väikestele pallidele, 15 kuni 18 rullidele, 12 kuni 17 suurtele kandilistele, mida suurem ja tihedam, seda kuivem. Niiskem hein hallitab ja võib süttida. Kontrolli kaare paksemaid ja varjulisemaid kohti."
+ },
+ "hay-heating": {
+  "ask": [
+   "Kas heinavirn võib põlema minna?",
+   "Pallid lähevad soojaks",
+   "Heinaküünis on suitsuhais",
+   "Ladusin veidi niisked pallid ja nüüd on need soojad, mis temperatuuri juures abi kutsuda?"
+  ],
+  "answer": "Kui suitseb või näitab 80 °C, kutsu kohe päästjad ja ära virna laiali tõmba. Alates 65 °C kontrolli kaks korda päevas, 70 juures iga paari tunni järel. Üle 50 °C jälgi edasi; tulekahju võib alata nädalaid pärast ladumist."
+ },
+ "hay-raking": {
+  "ask": [
+   "Millal heina kaarutada või vaalutada?",
+   "Lutserni lehed pudenevad",
+   "Kuivata hein kiiremini",
+   "Lutsernihein kaotab vaalutades kõik lehed, millal ja kuidas sellega ümber käia?"
+  ],
+  "answer": "Laota pärast niitmist laialt, et kuivaks kiiresti. Liblikõielised vaaluta enne, kui nad on kuivemad kui umbes 35 kuni 40 protsenti, muidu lehed pudenevad. Kaaruta peamiselt kõrrelisi, varakult; liblikõielisi keera nii vähe kui saad."
+ },
+ "potato-skin-set": {
+  "ask": [
+   "Millal kartul hoiuks üles võtta?",
+   "Kartuli koor tuleb maha",
+   "Kas kartul on valmis?",
+   "Pealsed on surnud, kuidas teada, et kartul säilib ega saa muljuda ja mädaneda?"
+  ],
+  "answer": "Hõõru mugulat kõvasti pöidlaga: koor ei tohi libiseda. Pealsete hävitamise järel võtab see sageli 2 kuni 3 nädalat, vahel vähem, rohelisena hävitatul kauem. Võta kuivaga, käitle õrnalt ja kuivata kiiresti enne hoiule panekut."
+ },
+ "diagnose-problem": {
+  "ask": [
+   "Mis mu vilja kahjustab?",
+   "Põllul on imelikud laigud",
+   "Taimed näivad haiged",
+   "Osal põllust on midagi valesti ja ma ei saa aru, kas putukas, seen või oma pritsimine, kust alustada?"
+  ],
+  "answer": "Vaata mustrit. Sirged triibud või pritsi laiused viitavad masinatele või kemikaalidele. Levivad laigud viitavad haigusele või kahjuritele; vaata lehti, vart ja juuri, otsi putukaid ja väljaheiteid. Kui pole kindel, saada proov laborisse."
+ },
+ "threshold": {
+  "ask": [
+   "Kas tasub selle kahjuri vastu pritsida?",
+   "Mõni lehetäi, kas tegutseda?",
+   "Tõrjekriteerium",
+   "Näen kultuuril putukaid, kuidas otsustada, kas need maksavad rohkem kui tõrje?"
+  ],
+  "answer": "Üks kahjur pole põhjus pritsida. Loe mitmes kohas ja võrdle nõuandeteenistuse tõrjekriteeriumiga selle kultuuri ja faasi jaoks: tõrju ainult siis, kui oodatav kahju on suurem kui kulu. Jälgi ka kasulikke putukaid."
+ },
+ "bees": {
+  "ask": [
+   "Millal pritsida mesilasi kahjustamata?",
+   "Mesilased õitsvas rapsis",
+   "Kaitse tolmeldajaid",
+   "Pean rapsi tõrjuma, aga see on täisõies ja naabril on tarud, mida teha?"
+  ],
+  "answer": "Ära pritsi seda, mida mesilased külastavad, ei kultuuri ega õitsvaid umbrohtusid. Kui pead tõrjuma, järgi sildi mesilaste hoiatust, mine hilja õhtul, kui nad on kodus, väldi triivi ja teata mesinikule."
+ },
+ "resistance": {
+  "ask": [
+   "Miks umbrohi elas pritsimise üle?",
+   "Herbitsiidiresistentsus",
+   "Prits ei mõju enam",
+   "Põldrebasesaba seisab aastast aastasse rohelisena surnud taimede vahel, kas see on resistentne ja mis nüüd?"
+  ],
+  "answer": "Rohelised taimed kohe sama liigi surnute kõrval on hoiatus. Ära lase neil seemet anda ja lase neid testida. Vaheta toimemehhanismi, mitte ainult kaubamärki, ning lisa külvikord ja mehaaniline tõrje."
+ },
+ "spray-wind": {
+  "ask": [
+   "Kui suure tuulega võib pritsida?",
+   "Liiga tuuline pritsimiseks?",
+   "Prits kandub naabrile",
+   "Hommikul on väike tuuleke, kas see on pritsiga minekuks hea või halb?"
+  ],
+  "answer": "Kerge ühtlane tuul umbes 3 kuni 15 km/h, mis puhub tundlikest asjadest eemale. Ära pritsi tuulevaikuses, puhanguti ega muutuva tuulega. Silt ja kohalikud reeglid võivad olla rangemad."
+ },
+ "inversion": {
+  "ask": [
+   "Mis on temperatuuri inversioon?",
+   "Vaikne õhtu, lohus udu",
+   "Suits hõljub madalal, kas võib pritsida?",
+   "Selge vaikne õhtu ja traktori tolm jääb õhku rippuma, kas on ohutu pritsida?"
+  ],
+  "answer": "Siis ära pritsi. Jahe õhk on maa lähedal lõksus, nii et peened piisad jäävad hõljuma ja triivivad kaugele. Tunnused: selged vaiksed õhtud või varahommikud, madalal hõljuv suits või tolm, udu madalates kohtades. Oota, kuni päike ja tuul õhu segavad."
+ },
+ "delta-t": {
+  "ask": [
+   "Mis on pritsimisel Delta T?",
+   "Liiga palav ja kuiv pritsimiseks?",
+   "Piisad kuivavad enne kohale jõudmist",
+   "Ilmajaam näitab Delta T arvu, mis vahemikus pritsida?"
+  ],
+  "answer": "Delta T on kuiva ja märja termomeetri näidu vahe. Umbes 2 kuni 8 on hea. Üle 10 kuivavad piisad kiiresti, seega ole ettevaatlik või lõpeta. Alla 2 jäävad märjaks ja võivad triivida, eriti inversiooniga."
+ },
+ "rain-after-spray": {
+  "ask": [
+   "Kui kaua enne vihma võib pritsida?",
+   "Vihm tuleb, kas tasub?",
+   "Vihmakindluse aeg",
+   "Pritsisin tund tagasi ja nüüd valab, kas see läks raisku ja pean uuesti tegema?"
+  ],
+  "answer": "See oleneb preparaadist: alla tunnist mitme tunnini, seega loe sildilt vihmakindluse aega. Varsti pärast pritsimist sadav vihm peseb suure osa maha. Ära pritsi uuesti, kontrollimata sildi piiranguid."
+ },
+ "radiation-frost": {
+  "ask": [
+   "Kas täna öösel tuleb öökülma?",
+   "Selge taevas ja tuuletu, kas tuleb külma?",
+   "Miks külmus ainult lohk?",
+   "Õhtu on pärast jahedat päeva selge ja vaikne, kas hommikul võib kahju oodata?"
+  ],
+  "answer": "Selge vaikne kuiva õhuga öö võib tuua külma ka pärast pehmet päeva, enne lohkudes. Pilved või tuul hoiavad selle eemal. Madal kastepunkt õhtul on hoiatus. Sisse puhuv külm tuul toob teist liiki külma, millega on raskem võidelda."
+ },
+ "storm-clouds": {
+  "ask": [
+   "Kas need pilved tähendavad rahet?",
+   "Kerkib kõrge pilv",
+   "Äikesepilv",
+   "Küngaste kohal kasvab tohutu lillkapsapilv lameda tipuga, mida oodata?"
+  ],
+  "answer": "Kiiresti kasvav kõrge pilv ja siis lame alasitipp tähendavad äikest; alasi kohal pulbitsevad tipud viitavad rahele. Mine varju enne, kui see kohale jõuab, ning jälgi ilmaradarit ja hoiatusi."
+ },
+ "rain-clouds": {
+  "ask": [
+   "Kas pilvedest näeb, et vihm tuleb?",
+   "Halo ümber päikese",
+   "Õhuke loor üle taeva",
+   "Taevas läks piimjaks ja päikese ümber on rõngas, kui palju mul heinaga aega on?"
+  ],
+  "answer": "Kõrged õhukesed pilved, mis tihenevad piimjaks looriks, sageli koos haloga, võivad tähendada, et vihm on tulekul, siis toovad selle madalamad hallid kihid. See on ainult vihje, nii et vaata ilmateadet ja radarit."
+ },
+ "wind-chill": {
+  "ask": [
+   "Kui ohtlik on külm tuul?",
+   "Õues töö pakase ja tuulega",
+   "Külmakahjustuse oht",
+   "Väljas on miinus viisteist tugeva tuulega ja pean söötjat parandama, kui kauaks võib õue jääda?"
+  ],
+  "answer": "Kata kogu nahk. Tuule käes kaotab keha soojust palju kiiremini: tuulekülma umbes -28 juures võib paljas nahk külmuda 10 kuni 30 minutiga, veel madalamal minutitega. Jälgi nägu ja käsi: tundetu või valge nahk tähendab, et mine varju."
+ },
+ "dew": {
+  "ask": [
+   "Miks on mõnel hommikul tugev kaste?",
+   "Vili on hommikul märg",
+   "Millal kaste kaob?",
+   "Tahan vara kombainima hakata, aga kõik on läbimärg, millal kaste tekib ja millal seda oodata?"
+  ],
+  "answer": "Kaste tekib selgetel tuulevaiksetel öödel, kui maapind kiiresti jahtub, ja rohkem pärast korralikku vihma. See kaob, kui päike ja kerge tuul kuivatavad. Enne alustamist testi proovi niiskust, ära vaata kella."
+ },
+ "plough-front-furrow": {
+  "ask": [
+   "Esimene vagu on liiga kitsas või lai",
+   "Eesmine vagu ei sobi teistega",
+   "Sea adra eesvao laius",
+   "Kuidas saada ader esimeses vaos sama laialt lõikama kui teistes?"
+  ],
+  "answer": "Mõõda esimene vagu ja võrdle teistega. Kõigepealt veendu, et ader käib traktori järel otse. Siis sobita eesvao laiuse regulaatoriga. Kui see ei ulatu, kontrolli traktori rattaseadet."
+ },
+ "plough-pulls-side": {
+  "ask": [
+   "Ader veab ühele poole",
+   "Traktor triivib adraga külje peale",
+   "Vaos uitab, mida kontrollida?",
+   "Miks ader liigub viltu?"
+  ],
+  "answer": "Pöördadra puhul kontrolli esmalt: sama rõhk mõlemas tagarehvis, mõlemad tõmmitsad sama pikad, esiratta rööbe umbes 5 kuni 10 cm laiem kui tagaratta. Siis kontrolli, et adra kered seisavad maapinnaga 90° all."
+ },
+ "plough-depth-level": {
+  "ask": [
+   "Kuidas künnisügavust seada?",
+   "Ader on taga sügavamal kui ees",
+   "Kuidas adra raam loodi seada?",
+   "Ader ei käi tasa, mida keerata?"
+  ],
+  "answer": "Sea töösügavus esmalt adra tugirattast. Siis reguleeri traktori haaket, et adra raam oleks maapinnaga paralleelne ja kõik kered töötaks ühesügavalt. Kontrolli viimase vao sügavust mõlemas sõidusuunas."
+ },
+ "plough-two-ways-differ": {
+  "ask": [
+   "Pöördader töötab kummalegi poole erinevalt",
+   "Vasak ja parem vagu näevad erinevad",
+   "Minnes hea, tulles halb künd",
+   "Miks ei ole töö adra mõlemal pöördel ühesugune?"
+  ],
+  "answer": "Kontrolli, et mõlemas tagarehvis on sama rõhk ja mõlemad tõmmitsad sama pikad: väikegi erinevus paistab. Siis sea kumbki pool nii, et kered seisavad maapinnaga 90° all, täpsustades pöördepiirikutega."
+ },
+ "plough-trash-burial": {
+  "ask": [
+   "Ader ei mata põhku ega kõrt",
+   "Jäägid jäävad künni peale",
+   "Kuidas eelsahka ja ketasnuga seada?",
+   "Kui kiiresti võib künda, et jäägid mulda läheks?"
+  ],
+  "answer": "Aeglusta: liiga suur kiirus ei lase jääke matta ja kulutab metalli. Sea ketasnuga püsti, 1 kuni 2 cm vaost laiemale, ja eelsahk kohe ketta taha madalalt, umbes 2 kuni 5 cm."
+ },
+ "disc-ridge-middle": {
+  "ask": [
+   "Ketasäke jätab keskele valli",
+   "Kettad kuhjavad mulla joonele",
+   "Kuidas ketasäkke nurka seada?",
+   "Randaal töötab ühelt poolt sügavamalt"
+  ],
+  "answer": "Tavaliselt viskavad tagumised kettaread liiga palju mulda sissepoole. Sea äke loodi, siis anna tagumistele väiksem nurk või eesmistele suurem. Tagumised ei tohi sügavamale lõigata kui eesmised. Ka liiga lähestikku tagumised jätavad valli."
+ },
+ "seedbed-smear": {
+  "ask": [
+   "Seemneküna määrdub ja koorikub",
+   "Kas niiskelt võib rootoräestada?",
+   "Kui sügavalt külvieelselt harida?",
+   "Kamakas või määritud seemneküna, mis läks valesti?"
+  ],
+  "answer": "Ära hari mulda märjana: see määrib ja tihendab. Hari mitte sügavamalt kui külvisügavus ja tee nii vähe ülesõite kui saad. Sihi kindlat põhja ja väikeseid sõmeraid peal, aga mitte tolmu, mis pärast vihma koorikub."
+ },
+ "drill-calibrate": {
+  "ask": [
+   "Kuidas külvikut kalibreerida?",
+   "Kontrolli, et külvik annab õige koguse",
+   "Külvik külvab liiga palju või vähe",
+   "Kuidas teha külvikuproov rattapööretega?"
+  ],
+  "answer": "Loe veoratta pöörded märgitud vahemaal. Tõsta ratas tungrauaga, keera nii mitu korda ja püüa seeme. Kaalu ja arvuta kg hektari kohta. Reguleeri ja korda, kuni on lähedal: umbes 5 protsendi piires on hea, üle 10 ei ole."
+ },
+ "drill-one-row-off": {
+  "ask": [
+   "Üks külviku rida külvab teistest rohkem",
+   "Üks seemendi annab vähem seemet",
+   "Mõni rida on viljas hõre",
+   "Kui palju tohivad külviku read erineda?"
+  ],
+  "answer": "Püüa iga seemendi seeme eraldi ja kaalu. Kui üks erineb keskmisest selgelt, umbes 10% või rohkem, kontrolli selle külviaparaati kulumise või vigastuse suhtes. Vaata ka, kas seemnetoru on murdunud või ummistunud."
+ },
+ "drill-speed": {
+  "ask": [
+   "Kui kiiresti võib külvata?",
+   "Kas kiirem sõit rikub külvisügavuse?",
+   "Kiiresti sõites sügavus kõigub",
+   "Mis sõidukiirus viljakülvikule?"
+  ],
+  "answer": "Ühte õiget kiirust pole. Sõida ainult nii kiiresti, et külvik hoiab sügavuse ühtlasena. Liiga kiire loobib mulda ühelt realt teisele, annab ebaühtlase sügavuse ja kehva sulgemise. Kaeva ja kontrolli töökiirusel."
+ },
+ "tramline-widths": {
+  "ask": [
+   "Kuidas sobitada külviku ja pritsi laius tehnoradadele?",
+   "Prits 24 m ja külvik 4 m",
+   "Miks peab pritsi laius olema külviku kordne?",
+   "Tehnorajad ei klapi mu pritsiga"
+  ],
+  "answer": "Jaga pritsi laius külviku laiusega. Paaritu täisarv annab lihtsad sümmeetrilised tehnorajad. Paarisarv vajab poole laiusega esimest käiku või ühepoolseid radu. Arvud nagu 2,5 toimivad ainult siis, kui külvikul on see muster."
+ },
+ "planter-skips-doubles": {
+  "ask": [
+   "Täppiskülvik jätab vahesid ja topeltseemneid",
+   "Maisireas on augud ja paarikud",
+   "Kumb viib rohkem saaki, vahe või topelt?",
+   "Maisi taimik on auklik, mida kontrollida?"
+  ],
+  "answer": "Vahed viivad rohkem saaki kui topeltseemned. Vaakumkülvikul tõsta vaakumit vahede ja vähenda topeltide korral. Kui ei aita, kontrolli kulunud seemnetorusid, kulunud või kõverat külviketast ja prahti külviaparaadis."
+ },
+ "planter-speed": {
+  "ask": [
+   "Kui kiiresti maisi külvata?",
+   "Kas kiirus teeb seemnevahed ebaühtlaseks?",
+   "Täppiskülviku kiirus",
+   "Kas võin külvata 12 km/h?"
+  ],
+  "answer": "Tavalise maisikülvikuga sõida umbes 6 kuni 8 km/h; kiiremini muutuvad vahed ebaühtlaseks. Suure kiiruse külvikud hoiavad vahesid kuni umbes 16 km/h, aga vajavad rohkem allasurvet. Konarlikul maal sõida aeglasemalt."
+ },
+ "planter-slot-open": {
+  "ask": [
+   "Külvivagu ei sulgu külviku järel",
+   "Vao seinad tihenevad märjas mullas",
+   "Millised sulgurrattad märjale mullale?",
+   "Juured kasvavad piki külvivagu külgsuunas"
+  ],
+  "answer": "Märjas mullas on parim oodata. Ära külva liiga madalalt. Vähenda reasektsiooni ja sulgurrataste survet, sest liigne tihendab vao seinu. Hammastega sulgurratas aitab need lõhkuda ja sulgeda."
+ },
+ "spreader-tray-test": {
+  "ask": [
+   "Kuidas teha laoturi kandikutesti?",
+   "Kontrolli, kas väetis jaotub ühtlaselt",
+   "Kuidas teada, et laotusmuster on õige?",
+   "Laoturist jäävad vilja triibud"
+  ],
+  "answer": "Pane kandikud võrdsete vahedega üle kogu töölaiuse. Sõida laoturiga neist üle kolmes käigus, vasakpoolsel, keskmisel ja parempoolsel tehnorajal, et kogu muster kätte saada. Võrdle koguseid mõõtesilindrites."
+ },
+ "spreader-cv": {
+  "ask": [
+   "Mida tähendab laoturi testi CV?",
+   "Mis laotusühtlus on piisavalt hea?",
+   "Kas 12% CV on lubatav?",
+   "Kui ühtlaselt peab väetist laotama?"
+  ],
+  "answer": "CV näitab, kui ebaühtlane laotus on: mida väiksem, seda parem. Umbes 10% või vähem on hea. Üle 15% reguleeri laoturit. Triibud paistavad sageli alles üle umbes 20%, seega testi kandikutega; ära hinda silma järgi."
+ },
+ "spreader-level-height": {
+  "ask": [
+   "Laotur viskab ühele poole rohkem",
+   "Kas väetiselaotur peab olema loodis?",
+   "Mis kõrgusel laotur taimikust?",
+   "Kuidas laoturi kõrgust seada?"
+  ],
+  "answer": "Kontrolli, et laotur on tagant vaadates loodis, muidu viskab ebaühtlaselt. Sea kõrgus taimiku kohal juhendi järgi. Siis kontrolli oma väetise ja laiuse jaoks kettaid, labasid ja langemiskohta ning testi kandikutega."
+ },
+ "spreader-urea-width": {
+  "ask": [
+   "Kas karbamiidi saab sama laialt laotada?",
+   "Miks karbamiid laial käigul ebaühtlaselt läheb?",
+   "Segaväetis eraldub laotamisel",
+   "Miks karbamiidi on raskem laotada kui salpeetrit?"
+  ],
+  "answer": "Tavaliselt mitte. Karbamiid on kergem, umbes 0,7 kuni 0,8 kg liitri kohta, ammooniumsalpeetril umbes 1,0, seega lendab lühemale ja võib vajada kitsamat laiust ja teisi seadeid. Kergete ja raskete graanulite segud võivad eralduda."
+ },
+ "fertiliser-granule-quality": {
+  "ask": [
+   "Kuidas väetise kvaliteeti kontrollida?",
+   "Milleks on väetise sõelkast?",
+   "Katkised graanulid laoturis",
+   "Kas väetise kvaliteet muudab laoturi seadet?"
+  ],
+  "answer": "Kasuta sõelkasti: heal väetisel on umbes 80% graanulitest 2 ja 4 mm vahel. Suuremad lendavad kaugemale. Nõrgad purunevad labadel. Kontrolli iga partiid, sest füüsiline kvaliteet kõigub ja määrab õige laoturi seade."
+ },
+ "spreader-headland-edge": {
+  "ask": [
+   "Kuidas laotada väetist põlluservani?",
+   "Pöörderibale läheb liiga vähe või palju",
+   "Millal laotur pöörderibal sisse lülitada?",
+   "Väetis lendab üle piiri"
+  ],
+  "answer": "Kasuta oma väetise jaoks mõeldud serva- või pöörderiba seadet. Piiride ja vee ääres vähenda serva poole. Lülita sisse ja välja õigel kaugusel pöörderibast: kasuta GPS-juhtimist või märke, mitte silma."
+ },
+ "spreader-bout-marking": {
+  "ask": [
+   "Kuidas hoida laoturi töölaius täpne?",
+   "Tehnorajad või GPS laoturile?",
+   "Triibud, sest käikude vahe on vale",
+   "Kas tulesribast piisab laotamiseks?"
+  ],
+  "answer": "Alates 12 m töölaiusest märgi laius tehnoradade, ajutiste märkide või GPS-juhtimisega, sest muster toimib ainult õige vahega. Täpsem juhtimine või automaatrool parandab seda ning töölaius peab klappima kandikutestiga."
+ },
+ "spray-nozzle-wear": {
+  "ask": [
+   "Millal pritsi pihustid vahetada?",
+   "Kuidas kulunud pihusteid leida?",
+   "Pihustite toodang erineb poomil",
+   "Kui palju tohib pihusti erineda enne vahetust?"
+  ],
+  "answer": "Püüa iga pihusti toodang ühe minuti jooksul töörõhul. Vaheta iga, mis erineb nimitoodangust üle 10% või poomi keskmisest üle 5%. Kontrolli kõik: kogusumma võib näida õige ka vigaste pihustitega."
+ },
+ "sprayer-calibrate-when": {
+  "ask": [
+   "Millal ja kus pritsi kalibreerida?",
+   "Kas võib õuel kalibreerida?",
+   "Kalibreeri uuesti pärast pihustite vahetust",
+   "Miks betoonil kalibreerimine on vale?"
+  ],
+  "answer": "Kalibreeri iga hooaja alguses ning pärast pihustite, rõhu, pumba, traktori või rehvide vahetust. Mõõda kiirus põllul pooltäis paagiga, mitte kõval teel, kus tulemus tuleb vale."
+ },
+ "spray-pressure-droplets": {
+  "ask": [
+   "Mis rõhuga pritsida?",
+   "Kas suurem rõhk annab parema katvuse?",
+   "Peened või jämedad piisad?",
+   "Tahan rohkem liitreid, kas võin rõhku tõsta?"
+  ],
+  "answer": "Järgi pihusti tabelit. Kasuta vahemiku alumist otsa, et saada jämedamad piisad ja vähem triivi: tavalistel lehvikpihustitel sageli 2 kuni 3 baari, aga paljud õhuinjektorpihustid vajavad 3 baari või rohkem. Rohkemaks liitrikoguseks võta suuremad pihustid."
+ },
+ "spray-boom-height": {
+  "ask": [
+   "Kui kõrgel peab pritsi poom olema?",
+   "Pritsimismuster triibuline, kas poom liiga madal?",
+   "Poom hüpleb konarlikul maal, mis aitab?",
+   "Õige kõrgus taimiku kohal?"
+  ],
+  "answer": "Hoia poom nii madalal, et muster püsib ühtlane: pihustid peavad taimiku ülaosas kattuma kahekordselt. 110° pihustitel on see umbes 40 kuni 50 cm 50 cm vahe juures. Tuul tugevneb kõrgusega. Laial poomil kasuta kõrguse juhtimist või sõida aeglasemalt, et hüplemist peatada."
+ },
+ "spray-speed": {
+  "ask": [
+   "Kui kiiresti pritsiga sõita?",
+   "Kas aeglasem sõit vähendab triivi?",
+   "Poom õõtsub kiirel sõidul, mida teha?",
+   "Sama doosi jaoks kiirem sõit või väiksem rõhk?"
+  ],
+  "answer": "Väiksem kiirus ja rõhk vähendavad triivi, kui doos, vedelikukogus ja pritsimiskvaliteet jäävad sildi piiresse. Kiire sõit paneb poomi hüplema; kasuta kõrguse juhtimist või aeglusta. Kui muudad pritsimiskiirust, kalibreeri uuesti."
+ },
+ "sprayer-fill-order": {
+  "ask": [
+   "Mis järjekorras pritsi paaki täita?",
+   "Paagisegu järjekord",
+   "Kahe preparaadi segamine, kumb enne?",
+   "Purgiproov enne segamist"
+  ],
+  "answer": "Loe enne silti: selle segamisjärjekord on ülimuslik. Muidu täida paak umbes pooleni puhta veega, käivita segaja, siis lisa pulbrid ja graanulid, siis vedelikud ja pindaktiivsed ained viimasena. Ära vala kunagi kontsentraati tühja paaki. Purgiproov näitab, kas segu sobib."
+ },
+ "sprayer-cleanout": {
+  "ask": [
+   "Kuidas prits pärast tööd puhastada?",
+   "Loputa paak kolm korda",
+   "Kuhu loputusvesi pritsida?",
+   "Kas pritsi peab iga päev puhastama?"
+  ],
+  "answer": "Loputa vähemalt kolm korda, iga kord umbes 10% paagi mahust, ja pritsi loputusvesi töödeldud kultuurile, kus silt lubab. Võta maha ja puhasta pihustid, otsad, sõelad ja otsakorgid. Hoia loputusvesi kaevudest ja ojadest eemal."
+ },
+ "slurry-tanker-speed": {
+  "ask": [
+   "Kuidas lägalaoturit kalibreerida?",
+   "Mis kiirus mu läganormile?",
+   "Mõõda, kui kaua paak tühjeneb",
+   "Kui palju läga hektarile annan?"
+  ],
+  "answer": "Mõõda, kui kaua täis paak tühjeneb. Paagi kuupmeetrid korda 600, jagatud laiusega meetrites, kuupmeetritega hektari kohta ja minutitega, annab km/h. Nii on 10 m³ 2 minutiga, 10 meetri laiusel ja 30 m³ hektarile, 10 km/h."
+ },
+ "slurry-weather": {
+  "ask": [
+   "Millal on õige läga laotada?",
+   "Läga enne vihma, kas on halb?",
+   "Kuidas läga lämmastikku vähem kaotada?",
+   "Läga laotamine jaheda või sooja ilmaga?"
+  ],
+  "answer": "Laota maale, mis paakvankrit kannab, jaheda niiske pilvise ja tuulevaikse ilmaga: õhku läheb vähem lämmastikku. Ära laota enne tugevat vihma, mis selle minema uhub. Pea kinni kohalikest keeluaegadest ja kaugustest."
+ },
+ "manure-tarp-test": {
+  "ask": [
+   "Kuidas mõõta, kui palju sõnnikut laotur annab?",
+   "Sõnnikulaoturi presenditest",
+   "Kaalu sõnnik kilelt ja leia tonnid hektarile",
+   "Mitu tonni hektarile mu laotur annab?"
+  ],
+  "answer": "Kinnita maha teadaoleva suurusega present. Laota sellest üle nagu tavaliselt, siis käik kummalgi küljel tavalise vahega. Kaalu peale jäänu: 1 kg ruutmeetril on 10 t/ha. Korda paar korda ja võta keskmine."
+ },
+ "roll-cereals-spring": {
+  "ask": [
+   "Kas taliteravilja tuleks kevadel rullida?",
+   "Millal on rullimiseks liiga hilja?",
+   "Rullimine kivide mulda surumiseks",
+   "Kas enne pritsimist võib rullida?"
+  ],
+  "answer": "Rulli, kui muld on piisavalt kuiv ja vili kasvab, mitte pakasega ega väga kuiva kamakaga. Lõpeta enne kõrsumist. Jäta rullimise ja pritsimise vahele vähemalt 7 kuni 10 päeva ja järgi silti."
+ },
+ "hoe-depth-speed": {
+  "ask": [
+   "Kui sügavalt ja kiiresti vaheltharida?",
+   "Vaheltharimise kiirus viljas",
+   "Haritsad loobivad mulda taimedele",
+   "Kui sügavale reavaheharits peaks minema?"
+  ],
+  "answer": "Hari nii madalalt, et kõik umbrohud veel läbi lõigatakse: sügavam töö toob rohkem seemneid üles ja kuivatab mulda. Tundlikus kultuuris või faasis sõida umbes 3 kuni 5 km/h; suuremas 5 kuni 10 km/h. Kiirem sõit loobib mulda taimedele; kasuta kaitsmeid või kettaid."
+ },
+ "hoe-timing": {
+  "ask": [
+   "Millal on parim aeg harida või äestada?",
+   "Vilja äestamine: mis kasvufaasis?",
+   "Umbrohi tuleb pärast harimist tagasi",
+   "Vili sai umbrohuäkkest kahjustada"
+  ],
+  "answer": "Mine siis, kui umbrohud on tillukesed, valgest niidist idulehtedeni. Jäta tärkav vili rahule; äesta madalalt ja aeglaselt alates 1 kuni 2 lehest, turvalisem alates 3, ja lõpeta enne kõrsumist. Vali kuiv muld ja päikseline tuuline ilm."
+ },
+ "mow-height": {
+  "ask": [
+   "Kui kõrgelt silorohtu niita?",
+   "Niidukõrgus ja muld silos",
+   "Liiga madal niide rikub sööda",
+   "Kas 3 cm on niitmiseks liiga lühike?"
+  ],
+  "answer": "Niida rohtu umbes 5 kuni 7 cm kõrguselt. Ebatasasel või kivisel maal ja noores rohumaas mine kõrgemale, kuni umbes 8 cm. Madalam niide toob sööta mulda ja aeglustab ädala kasvu."
+ },
+ "tedder-rake-height": {
+  "ask": [
+   "Kui madalale kaaruti ja vaaluti seada?",
+   "Silos on vaalutist muld",
+   "Piid kraabivad maad",
+   "Silos on liiga palju tuhka, kas süüdi on kaaruti?"
+  ],
+  "answer": "Sea piid nii, et nad kunagi mulda ei puuduta, kõrre kõrgusele või veidi alla, umbes 1 cm sellest madalamale. Kontrolli igal põllul. Parem jätta veidi rohtu kui tuua mulda. Rattavaalutid korjavad rohkem mulda kui rootorvaalutid."
+ },
+ "tedding-when": {
+  "ask": [
+   "Kas rohtu peaks kaarutama?",
+   "Millal silorohtu kaarutada?",
+   "Tihe rohi ei närbu, mida teha?",
+   "Kas pikem närbutamine on parem?"
+  ],
+  "answer": "Kaaruta tihedat saaki või kehva kuivamisilmaga kohe pärast niitmist ja laota üle kogu maa. Sihi valmis umbes ööpäevaga. Ära kuivata liiga: siis kaovad lehed ja silo kuumeneb kergemini."
+ },
+ "silage-dm-bale": {
+  "ask": [
+   "Mis kuivaine enne silo pallimist?",
+   "Kui märg tohib rohi olla rullsiloks?",
+   "Mitu kilekihti silorullile?",
+   "Kas 40% kuivainet on silorullidele liiga kuiv?"
+  ],
+  "answer": "Närbuta enne pallimist umbes 30 kuni 45% kuivainele. Tee tihedad ühtlased pallid, kiletada varsti pärast pallimist ja kasuta kuut kihti, eriti kuival või kõrrelisel rohul. Väldi mulla sissevõtmist."
+ },
+ "combine-loss-count": {
+  "ask": [
+   "Kuidas kombaini kadusid mõõta?",
+   "Loe terad kombaini järel maas",
+   "Terad ruutmeetril ja kilod hektarile",
+   "Kiire kaokontroll raamiga"
+  ],
+  "answer": "Peatu, tagurda ja korja maas raami sisse jäänud terad: 10 g 1 m² peal on 100 kg hektarile. Masina taga, kui puistur on väljas, on kogu heedrilaiuse kadu kitsas vaalus: korruta vaalu laiusega ja jaga lõikelaiusega."
+ },
+ "combine-loss-where": {
+  "ask": [
+   "Kas kadu on heedrist või masinast?",
+   "Kui suur kombaini kadu on lubatav?",
+   "Kuhu mu nisu kaob?",
+   "Kuidas eristada niitmis- ja peksukadu?"
+  ],
+  "answer": "Loe seisvas viljas, kõrrel ja masina taga. Seisvas on koristuseelne kadu; kõrre kadu miinus seisev on heeder; taga, üle kogu laiuse hajutatult, miinus kõrre on masin. 1 kuni 2% on hea."
+ },
+ "combine-threshing": {
+  "ask": [
+   "Punkris on purunenud tera, mida muuta?",
+   "Kombaini järel on peksmata pead",
+   "Trumli kiirus või korvi vahe?",
+   "Kuidas peksu nisu jaoks seada?"
+  ],
+  "answer": "Purunenud tera või peenestatud põhk: peks on liiga tugev, seega aeglusta trumlit või ava korvi. Pead jäävad peksmata: tõsta trumli pöördeid või sulge korvi. Muuda üht asja väikeste sammudega ja kontrolli; juhend ütleb, kumba enne."
+ },
+ "combine-fan-sieves": {
+  "ask": [
+   "Kuidas seada kombaini ventilaator ja sõelad?",
+   "Tera läheb tagastusse",
+   "Punkris on must vili",
+   "Ventilaator puhub tera tagant välja"
+  ],
+  "answer": "Ülemise sõela esiosa peab olema puhas, tagaosa kandma ainult prahti. Sõel kaetud: rohkem tuult. Esipool paljas: vähem. Tera tagaosas: ava veidi. Tera läheb taha kaduma: tuul liiga tugev või nõrk või sõel liiga kinni."
+ },
+ "combine-speed-losses": {
+  "ask": [
+   "Tera tuleb kombaini tagant välja, mis nüüd?",
+   "Kas võin kombainiga kiiremini sõita?",
+   "Klahvikadu on suur",
+   "Ülekoormatud kombain, kui palju aeglustada?"
+  ],
+  "answer": "Aeglusta kõigepealt: kaod kasvavad kiiresti, kui kombain on üle koormatud, ja juba veidi aeglasemalt aitab palju. Hoia etteanne ühtlane ja mootor täistöökiirusel. Kui jätkub, kontrolli trumlit, sõelu ja ventilaatorit."
+ },
+ "combine-header-loss": {
+  "ask": [
+   "Terved pead jäävad heedri taha maha",
+   "Varisenud tera kombaini ees",
+   "Kuidas haspel seada?",
+   "Miks heeder tera kaotab?"
+  ],
+  "answer": "Terved pead jäävad: lõika madalamalt ning sea haspel piisavalt madalale ja kiireks, et laotada need lauale. Hoia haspel veidi noast eespool, veidi kiirem sõidukiirusest. Tera variseb: haspel liiga kiire, nuga nüri või kiirus liiga suur."
+ },
+ "lodged-crop": {
+  "ask": [
+   "Kuidas lamandunud vilja koristada?",
+   "Lamavili, kummalt poolt lõigata?",
+   "Viljatõstjad heedril",
+   "Heedri kõrgus maas viljas"
+  ],
+  "answer": "Lase heeder alla, paigalda viljatõstjad veidi maapinna kohale, nihuta haspel päid tõstma ja sõida aeglaselt. Lõika vastu lamandumist, nii et pead on heedri poole, või vajadusel ainult ühes suunas. Arvesta suuremate kadudega."
+ },
+ "potato-bruising": {
+  "ask": [
+   "Kuidas vältida kartuli muljumist koristusel?",
+   "Kartulikombain vigastab mugulaid",
+   "Kukkumiskõrgus kombainil",
+   "Muljumine lintide üleminekutel"
+  ],
+  "answer": "Hoia iga kukkumine alla umbes 15 cm ja polsterda kõvad kohad. Hoia lindid täis ja veidi mulda peal padjaks ning ära aja neid kiiremini kui vaja. Võta, kui muld on umbes 10°C või soojem: külm mugul muljub kergesti."
+ },
+ "beet-lifting": {
+  "ask": [
+   "Kuidas vähendada peedikadusid?",
+   "Suhkrupeedi ülesvõtmise sügavus ja kiirus",
+   "Peedikombain kaotab juurikaid",
+   "Kas peet lõigatakse liiga madalalt?"
+  ],
+  "answer": "Kontrolli sageli kombaini taga. Juurikad maha jäänud või otsad murdunud: võta sügavamalt, aeglusta ja vaata sahkasid. Vigastatud juurikad: vähenda turbiini ja lintide kiirust. Palju mulda: puhasta tugevamalt. Eemalda ainult lehed, ära lõika pead."
+ },
+ "guidance-overlap-saving": {
+  "ask": [
+   "Kui palju juhtimine ülekatet säästab?",
+   "Kas automaatrool tasub ülekattega ära?",
+   "Kui suur ülekate tuleb käsitsi?",
+   "Kas väikestel põldudel on juhtimisest abi?"
+  ],
+  "answer": "Käsitsi roolides on ülekate sageli umbes 3 kuni 10 protsenti laiusest ja juhtimine kärbib sellest suure osa. Mõõda enda oma ja võta see protsent sellest, mida kütus, seeme, prits ja väetis aastas maksavad: nii palju võid umbes säästa."
+ },
+ "controlled-traffic": {
+  "ask": [
+   "Mis on püsiradadega põlluharimine?",
+   "Igal aastal samad rattajäljed",
+   "Kas automaatrool vähendab tallatud pinda?",
+   "Miks kõigile masinatele püsiradad?"
+  ],
+  "answer": "Kõik rasked masinad sõidavad alati samadel radadel ja vahepealset mulda ei tallata kunagi. Rööpe- ja töölaiused peavad klappima ning RTK automaatrool aitab. Siis tallatakse ainult umbes 15 kuni 30% põllust."
+ },
+ "night-work-guidance": {
+  "ask": [
+   "Kas automaatrool töötab öösel sama hästi?",
+   "Öine töö juhtimisega",
+   "Kas GNSS on pimedas ebatäpsem?",
+   "Öösel väsinud, kas juhtimine aitab?"
+  ],
+  "answer": "Satelliitjuhtimine on öösel sama täpne, sest ta ei vaja valgust. Pimedas on ikka vaja korralikke töötulesid ja vilkureid ning pead ise kraave, poste ja inimesi jälgima. Tee pause: juhtimine ei hoia sind ärkvel."
+ },
+ "tipping-safety": {
+  "ask": [
+   "Kus võib haagist kallutada?",
+   "Kallutamine õhuliinide lähedal",
+   "Kas traktor ja haagis peavad kallutades olema sirgelt?",
+   "Kallutamine nõlval"
+  ],
+  "answer": "Kalluta ainult tasasel maal, õhuliinidest kaugel. Sea traktor ja haagis sirgjoonele, vabasta ja kinnita tagaluuk enne kallutamist ning hoia kõik kallutusalast eemal."
+ },
+ "headland-order": {
+  "ask": [
+   "Pöörderiba enne või pärast?",
+   "Kas külvata pöörderiba enne keskosa?",
+   "Millal põlluotsad külvata?",
+   "Kuidas kündi alustada pöörderibaga?"
+  ],
+  "answer": "Künd: märgi pöörderiba esmalt madala vaoga, tõsta ja lase ader sellel joonel ning künna pöörderiba lõpus. Külv: keskosa enne ja pöörderiba lõpuks on kindlaim, eriti märjal või raskel mullal. Kergel kuival mullal võib toimida ka pöörderiba enne."
+ },
+ "coulter-pressure": {
+  "ask": [
+   "Kas mu külviku seemendi surve on õige?",
+   "Seemned jäävad peale, mis nüüd?",
+   "Seemendid lähevad liiga sügavale, mida muuta?",
+   "Külvisügavus on külviku laiuses ebaühtlane"
+  ],
+  "answer": "Sõida veidi töökiirusel, siis kaeva mitmes reas, ka traktori rataste taga. Seeme madalal või ebaühtlaselt: lisa survet. Liiga sügaval, tihenenud või ummistub: vähenda. Ära kasuta rohkem kui vaja, märjas mullas vähem. Kontrolli uuesti, kui muld muutub."
+ },
+ "potato-planting": {
+  "ask": [
+   "Kui sügavale kartul panna?",
+   "Kui suur peab kartulivagu olema?",
+   "Kui palju mulda seemnekartuli peale?",
+   "Kartul läheb vaos roheliseks, miks?"
+  ],
+  "answer": "Pane vähemalt umbes 7 kuni 8°C mulda, mitte märga. Seemne peal olgu umbes 10 kuni 15 cm mulda, põhikoristuse sordil kuni 17 cm. Tee lai vagu, mis hoiab uued mugulad kaetuna, muidu lähevad roheliseks, ja muldele uuesti, kui vagu on madal."
+ },
+ "chat-hello": {
+  "ask": [
+   "Tere",
+   "Tere, Agronika",
+   "Tere hommikust",
+   "Kuule, on seal keegi?"
+  ],
+  "answer": "Tere! Mida me täna teeme?",
+  "also": [
+   "Tere! Hea, et sa siin oled. Millega saan aidata?",
+   "Tervist! Olen siin. Küsi julgelt."
+  ]
+ },
+ "chat-how": {
+  "ask": [
+   "Kuidas läheb?",
+   "Kuidas elad?",
+   "Kuidas su päev oli?",
+   "Mis uudist?"
+  ],
+  "answer": "Hästi, aitäh. Ma ei väsi kunagi ja mulle meeldib kabiinis. Ja sinul?"
+ },
+ "chat-thanks": {
+  "ask": [
+   "Aitäh",
+   "Tänan, sellest oli abi",
+   "Super, nüüd töötab",
+   "Tubli, sul oli õigus"
+  ],
+  "answer": "Hea meelega. Selleks ma siin olen.",
+  "also": [
+   "Pole tänu väärt. Jõudu tööle!",
+   "Rõõm kuulda."
+  ]
+ },
+ "chat-bye": {
+  "ask": [
+   "Head aega",
+   "Homseni",
+   "Head ööd",
+   "Tänaseks aitab, lähen koju"
+  ],
+  "answer": "Head aega! Enne minekut lülita terminal programmist välja, et kõik salvestuks."
+ },
+ "chat-who": {
+  "ask": [
+   "Kes sa oled?",
+   "Tutvusta ennast",
+   "Kellega ma räägin?",
+   "Räägi endast midagi"
+  ],
+  "answer": "Olen Agronika, selle programmi abiline. Tunnen juhtimist, traktorit ja põllutööd. Vastan sulle ja vajutan programmi nuppe, kui palud."
+ },
+ "chat-human": {
+  "ask": [
+   "Kas sa oled inimene?",
+   "Kas sa oled tehisaru?",
+   "Kas sa oled robot?",
+   "Kas sul on tunded?"
+  ],
+  "answer": "Ei, olen programm ja teises otsas ei istu kedagi. Saan aru, mida mõtled, ja otsin vastuse sellest, mida mulle on õpetatud. Kui ma ei tea, siis ütlen."
+ },
+ "chat-made": {
+  "ask": [
+   "Kes sind tegi?",
+   "Mis firma sinu taga on?",
+   "Kust sa pärit oled?",
+   "Kes sind õpetas?"
+  ],
+  "answer": "Põllumehed ja programmeerijad, kes jagavad oma tööd kõigiga. Ühtegi firmat taga pole ja igaüks võib sisse vaadata ja paremaks teha."
+ },
+ "chat-cost": {
+  "ask": [
+   "Kui palju sa maksad?",
+   "Kas selle eest peab maksma?",
+   "Kas on kuutasu?",
+   "Millal prooviaeg lõpeb?"
+  ],
+  "answer": "Mitte midagi. Programm ja mina oleme tasuta, ilma tellimuse ja registreerumiseta. Ainult RTK parandus võib midagi maksta, olenevalt pakkujast."
+ },
+ "chat-private": {
+  "ask": [
+   "Kas sa saadad mu andmeid kuhugi?",
+   "Kes kuuleb, mida ma räägin?",
+   "Kas sa kuulad kogu aeg?",
+   "Kas keegi saab sinu kaudu mu järele nuhkida?"
+  ],
+  "answer": "Sinu põllud ja asukoht ei lahku minu kaudu sellest masinast. Kuulan ainult pärast nime ütlemist või puudutust ega salvesta midagi. Kui sinu keele kuulamiseks on vaja internetti, küsin enne."
+ },
+ "chat-learn": {
+  "ask": [
+   "Kas sa õpid minult?",
+   "Kas sa mäletad, mida ma eile ütlesin?",
+   "Kas sa lähed targemaks?",
+   "Kuidas sa seda kõike õppisid?"
+  ],
+  "answer": "Meie jutte ma ei mäleta. Hoian ainult seda, mida oled mulle traktori kohta rääkinud, siin masinas. Uusi asju õpin iga uue versiooniga."
+ },
+ "chat-joke": {
+  "ask": [
+   "Räägi üks nali",
+   "Aja mind naerma",
+   "Ütle midagi naljakat",
+   "Veel üks nali"
+  ],
+  "answer": "Miks hernehirmutis igal aastal auhinna saab? Sest ta paistab oma põllul silma.",
+  "also": [
+   "„Kuidas saak oli?“ „Keskmine.“ „Mida see tähendab?“ „Halvem kui mullu, aga parem kui tuleval aastal.“",
+   "Linnamees küsib: „Miks sel lehmal sarvi pole?“ „Mõnel kukuvad ära, mõni sünnib ilma, aga see siin on hobune.“",
+   "„Kas su uus traktor on kiire?“ „Väga. Olen põllu otsas, enne kui meelde tuleb, mille järele tulin.“"
+  ]
+ },
+ "chat-sing": {
+  "ask": [
+   "Laula mulle",
+   "Pane muusikat",
+   "Lülita raadio sisse",
+   "Vilista midagi"
+  ],
+  "answer": "Parem mitte, varesed lahkuksid põllult. Muusikaks on raadio: minul on ainult sõnad."
+ },
+ "chat-bored": {
+  "ask": [
+   "Mul on igav",
+   "Nii üksluine on",
+   "Räägi minuga",
+   "Siin kabiinis on üksildane"
+  ],
+  "answer": "Siis vaata veidi ringi: milline on muld riista taga, kui ühtlane on vili, mida näidikud näitavad? Või küsi nalja. Ja kui uni tuleb, peatu kümneks minutiks."
+ },
+ "chat-angry": {
+  "ask": [
+   "Sa oled kasutu",
+   "Sa oled loll",
+   "Sa ei saa millestki aru",
+   "Siin ei tööta mitte midagi"
+  ],
+  "answer": "Vabandust. Ütle paari sõnaga, mis viga on, näiteks „ei rooli“ või „GPS puudub“, ja vaatame samm-sammult."
+ },
+ "chat-sad": {
+  "ask": [
+   "Mul oli halb päev",
+   "Olen talu pärast mures",
+   "Kõik käib üle jõu",
+   "Ei saa muretsemisest magada"
+  ],
+  "answer": "Kahju kuulda, see on raske. Ära kanna seda üksi: helista täna kellelegi, keda usaldad, sõbrale, perele või arstile. Paljud põllumehed elavad seda läbi ja aitab, kui välja öelda."
+ },
+ "chat-dark": {
+  "ask": [
+   "Ma ei taha enam elada",
+   "Mõtlen kõigele lõpu tegemisele",
+   "Kõigil oleks ilma minuta parem",
+   "Ma tahan endale viga teha"
+  ],
+  "answer": "Palun helista kohe hädaabinumbrile või kellelegi, kes saab sinu juurde tulla, ja ütle neile just seda, mida mulle ütlesid. Peata traktor ja jää sinna, kus on inimesed. See valu võib mööduda ja abi on olemas. Sa oled tähtis."
+ },
+ "chat-weather": {
+  "ask": [
+   "Milline ilm tuleb?",
+   "Kas täna hakkab sadama?",
+   "Homne ilmateade",
+   "Kas jõuan enne vihma niita?"
+  ],
+  "answer": "Seda ma ei näe: ilmateadet mul pole. Vaata oma ilmateenistust. Aga võin öelda, milline tuul, muld või temperatuur tööks sobib."
+ },
+ "chat-price": {
+  "ask": [
+   "Mis nisu täna maksab?",
+   "Diisli hind",
+   "Kas praegu on hea aeg müüa?",
+   "Kui kallis on uus traktor?"
+  ],
+  "answer": "Hindu ma ei tea: need muutuvad iga päev ja mul pole turuga ühendust. Küsi kaupmehelt, parem kahelt."
+ },
+ "chat-better": {
+  "ask": [
+   "Kas sa oled parem kui ChatGPT?",
+   "Siri teab sinust rohkem",
+   "Miks küsida sinult, mitte telefonilt?",
+   "Kas sa tead kõike?"
+  ],
+  "answer": "Nemad teavad maailmast rohkem. Mina tunnen sinu juhtimist ja põllutööd, näen, mis seisus programm praegu on, ei vaja internetti ja sinu andmed jäävad siia."
+ },
+ "chat-languages": {
+  "ask": [
+   "Mis keeli sa räägid?",
+   "Kas sa räägid poola keelt?",
+   "Mu juht räägib teist keelt",
+   "Kas sa murret mõistad?"
+  ],
+  "answer": "33 keelt, alati seda, millele programm on seatud. Internetita kuulamine ja rääkimine töötab neist mõnes; teistes saad kirjutada või puudutada."
+ },
+ "chat-love": {
+  "ask": [
+   "Ma armastan sind",
+   "Kas sa abiellud minuga?",
+   "Sa oled mu parim sõber",
+   "Sul on ilus hääl"
+  ],
+  "answer": "Kena sinust! Aga mu süda kuulub sirgjoonele. Abilisena olen sul alati olemas."
+ },
+ "chat-coffee": {
+  "ask": [
+   "Tee mulle kohvi",
+   "Mul on kõht tühi",
+   "Too mulle õlu",
+   "Mis lõunaks on?"
+  ],
+  "answer": "Teeksin, kui mul käed oleksid. Peatu pöörderibal, söö ja joo midagi ning siruta jalgu: joon ootab sind."
+ },
+ "chat-done": {
+  "ask": [
+   "Sain põlluga valmis",
+   "Tänaseks on tehtud",
+   "Koristus on läbi",
+   "See oli viimane käik"
+  ],
+  "answer": "Tubli! See oli hea töö. Sulge põld, et kõik salvestuks."
+ },
+ "chat-time": {
+  "ask": [
+   "Mis kell on?",
+   "Mis päev täna on?",
+   "Ütle kuupäev",
+   "Kas juba on lõuna?"
+  ],
+  "answer": "Kell on {clock}."
+ },
+ "chat-alone": {
+  "ask": [
+   "Kas võin magada, kui ta roolib?",
+   "Kas traktor saab üksi töötada?",
+   "Kas ta peatub ise, kui inimene on ees?",
+   "Kas peab jälgima, kui automaatika on sees?"
+  ],
+  "answer": "Ei. Automaatrool hoiab joont, aga ei näe inimest, kraavi, posti ega teist masinat. Püsi istmel, vaata ette ja hoia käsi rooli lähedal."
+ },
+ "sum-area": {
+  "ask": [
+   "Mitu hektarit mu põld on?",
+   "Pindala pikkuse ja laiuse järgi",
+   "Kui suur on põld 250 m korda 120 m?",
+   "Sammusin põllu ära, mitu hektarit see on?"
+  ],
+  "answer": "Pikkus korda laius meetrites, jagatud 10 000-ga, annab hektarid."
+ },
+ "sum-triangle": {
+  "ask": [
+   "Kolmnurkse põllu pindala",
+   "Arvuta nurgatükk",
+   "Põld jookseb teravaks, mitu hektarit?",
+   "Kolmnurk 200 m pikk ja 80 m kõrge"
+  ],
+  "answer": "Pikim külg korda sellega risti olev kõrgus, ja sellest pool."
+ },
+ "sum-gain": {
+  "ask": [
+   "Mitu hektarit tunnis teen?",
+   "Hektarit tunnis 6 m riistaga kiirusel 10 km/h",
+   "Palju ma tunnis valmis saan?",
+   "Jõudlus kiiruse ja laiuse järgi"
+  ],
+  "answer": "Kiirus km/h korda laius meetrites, jagatud 10-ga. Lisanduvad pöörded ja täitmine, nii et tegelikult on vähem."
+ },
+ "sum-time": {
+  "ask": [
+   "Kui kaua selle põlluga läheb?",
+   "Mitu tundi 20 hektarile 8 km/h ja 6 meetriga?",
+   "Kas saan selle põllu täna valmis?",
+   "Mitu tundi on ülejäänule jäänud?"
+  ],
+  "answer": "Hektarid korda 10, jagatud kiiruse ja laiusega. Lisanduvad pöörded ja täitmine."
+ },
+ "sum-passes": {
+  "ask": [
+   "Mitu käiku põllul tuleb?",
+   "Mitu korda pean edasi-tagasi sõitma?",
+   "Põld 200 m lai, riist 6 m, mitu käiku?",
+   "Kas käigud tulevad täpselt välja?"
+  ],
+  "answer": "Põllu laius jagatud töölaiusega, ümardatud üles."
+ },
+ "sum-speed": {
+  "ask": [
+   "Kui kiiresti ma tegelikult sõidan?",
+   "100 meetrit 36 sekundiga, mitu km/h?",
+   "Kontrolli spidomeetrit stopperiga",
+   "Arvuta kiirus ilma GPS-ita"
+  ],
+  "answer": "Meetrid jagatud sekunditega, korda 3,6. Mõõda põllul, riist töös."
+ },
+ "sum-seed": {
+  "ask": [
+   "Mitu kilo seemet hektarile?",
+   "Külvinorm tuhande tera massi järgi",
+   "350 seemet ruutmeetrile, 45 g, 90 protsenti",
+   "Mitu kg/ha külvikule seada?"
+  ],
+  "answer": "Seemned ruutmeetril korda tuhande tera mass grammides, jagatud tärkamise protsendiga."
+ },
+ "sum-plants": {
+  "ask": [
+   "Kui tihedalt maisiseemned panna?",
+   "Vahe reas 70 000 taimele",
+   "Mitu sentimeetrit terast terani?",
+   "Täppiskülviku seemnevahe"
+  ],
+  "answer": "100 000 000 jagatud seemnetega hektari kohta ja reavahega sentimeetrites."
+ },
+ "sum-spray": {
+  "ask": [
+   "Mitu liitrit hektarile mu prits annab?",
+   "Püüdsin minutis 1,2 liitrit, mis see hektarile teeb?",
+   "Pritsi kalibreerimine mõõtekannuga",
+   "Pihusti 0,8 l/min kiirusel 8 km/h"
+  ],
+  "answer": "Ühe pihusti liitrid minutis korda 60 000, jagatud kiirusega km/h ja pihustite vahega sentimeetrites. Püüa mitmest pihustist puhast vett ja võta keskmine."
+ },
+ "sum-nozzle": {
+  "ask": [
+   "Mis suurusega pihustit vajan?",
+   "Kui palju peab üks pihusti minutis andma?",
+   "200 l/ha kiirusel 8 km/h, mis vooluhulk?",
+   "Vali pihusti minu kiirusele"
+  ],
+  "answer": "Liitrid hektarile korda kiirus korda pihustite vahe sentimeetrites, jagatud 60 000-ga. Siis vaata pihusti tabelist, milline annab selle sobiva rõhuga."
+ },
+ "sum-tank": {
+  "ask": [
+   "Kui kaugele üks paagitäis jätkub?",
+   "Mitu paagitäit mu põllule?",
+   "3000 liitrit, 200 liitrit hektarile, 40 hektarit",
+   "Kas paagist jätkub ülejäänuks?"
+  ],
+  "answer": "Paak jagatud liitritega hektari kohta annab ühe täitmise hektarid."
+ },
+ "sum-spread": {
+  "ask": [
+   "Palju mu laotur hektarile annab?",
+   "Korjasin 50 meetril 3 kilo, 6 meetrit lai",
+   "Proovisõidust kilod hektarile",
+   "Vändaga keerasin ja kaalusin, mis nüüd?"
+  ],
+  "answer": "Kogutud kilod korda 10 000, jagatud laiuse ja vahemaaga meetrites."
+ },
+ "sum-feed": {
+  "ask": [
+   "Kui palju väetist vajaliku lämmastiku jaoks?",
+   "80 kilo N, 27 protsenti, mitu kilo see on?",
+   "Toimeaine väetise koguseks",
+   "Kotil on protsent, kui palju laotada?"
+  ],
+  "answer": "Toitaine kilod korda 100, jagatud kotil oleva protsendiga."
+ },
+ "sum-all": {
+  "ask": [
+   "Kui palju on terve põllu peale vaja?",
+   "180 kilo hektarile 12 hektaril",
+   "Kui palju seemet peale laadida?",
+   "Mitu tonni väetist kokku?"
+  ],
+  "answer": "Kilod hektarile korda hektarid."
+ },
+ "sum-crop": {
+  "ask": [
+   "Mis saagikus hektarilt tuli?",
+   "84 tonni 12 hektarilt",
+   "Kaalutud koormast tonnid hektarilt",
+   "Arvuta keskmine saak"
+  ],
+  "answer": "Kaalutud tonnid jagatud hektaritega. Võrdle ainult sama niiskuse juures."
+ },
+ "sum-dry": {
+  "ask": [
+   "Palju vili kuivana kaalub?",
+   "Kaalukadu kuivatamisel",
+   "20 tonni 22 protsendilt 14 protsendile",
+   "Mais 25 pealt 14 protsendile, mis järele jääb?"
+  ],
+  "answer": "Kaal korda 100 miinus niiskus enne, jagatud 100 miinus niiskus pärast. Lisaks läheb veidi tolmu ja purunemist kaduma."
+ },
+ "sum-slip": {
+  "ask": [
+   "Kuidas rattalibisemist arvutada?",
+   "50 meetrit tühjalt, 44 meetrit adraga",
+   "Libisemine kriidimärgiga rehvil",
+   "Mitu protsenti libiseb?"
+  ],
+  "answer": "Märgi tagaratas ja mõõda kümme pööret, riist üleval, siis kümme, riist töös. Puudu jäänud osa on libisemine."
+ },
+ "sum-slope": {
+  "ask": [
+   "Kui järsk mu nõlv on?",
+   "Kalle protsentides ja kraadides",
+   "15 meetrit tõusu 100 meetri peale",
+   "Mitu kraadi on 20 protsenti?"
+  ],
+  "answer": "Kõrgus jagatud vahemaaga mööda maad, korda 100, on kalle protsentides. 100 protsenti on 45 kraadi."
+ },
+ "sum-fuel": {
+  "ask": [
+   "Mitu liitrit diislit hektarile kulub?",
+   "120 liitrit 15 hektarile",
+   "Kas mu kütusekulu on liiga suur?",
+   "Arvuta kütusekulu"
+  ],
+  "answer": "Tangi paak ääreni enne ja pärast ning jaga liitrid hektaritega."
+ },
+ "sum-round": {
+  "ask": [
+   "Palju mahub ümmargusse paaki?",
+   "Silindri ruumala",
+   "Paak 2 meetrit läbimõõdus ja 3 meetrit pikk",
+   "Ümmarguse silo mahutavus"
+  ],
+  "answer": "Läbimõõt iseendaga, korda 0,785, korda pikkus või kõrgus. Kõik meetrites annab kuupmeetrid."
+ },
+ "sum-rain": {
+  "ask": [
+   "Kui palju vett on 20 millimeetrit vihma?",
+   "Kuupmeetrid millimeetritest ja hektaritest",
+   "Kasta 25 mm 8 hektarile",
+   "Mida tähendab millimeeter vihma?"
+  ],
+  "answer": "Üks millimeeter on üks liiter igale ruutmeetrile, seega 10 kuupmeetrit hektarile."
+ },
+ "sum-units": {
+  "ask": [
+   "Mitu hektarit on aaker?",
+   "Teisenda 12 aakrit hektariteks",
+   "Palju on 40 psi baarides?",
+   "Ühikute teisendamine"
+  ],
+  "answer": "Ütle arv ja ühik, näiteks „12 aakrit“ või „40 psi“, ja ma teisendan."
  }
 }

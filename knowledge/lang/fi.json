@@ -632,7 +632,6 @@
   "ask": [
    "Montako satelliittia näkyy?",
    "Missä näen GPS-tiedot?",
-   "Korjauksen ikä",
    "Näytä HDOP",
    "Satelliittien määrä näkyvissä",
    "Kuinka tuoretta korjausdata on?",
@@ -1710,16 +1709,13 @@
  "what-can-you": {
   "ask": [
    "Mitä osaat?",
-   "Mitä voin kysyä sinulta?",
-   "Kuka olet?",
-   "Hei",
+   "Mitä sinulta voi kysyä?",
    "Auta minua",
-   "Oletko robotti vai ihminen?",
    "Mihin sinusta on hyötyä?",
    "Anna esimerkkikysymys",
-   "Osaatko ajaa puolestani vai vain jutella?"
+   "Osaatko tehdäkin jotain vai vain puhua?"
   ],
-  "answer": "Tunnen tämän päätteen: ohjauksen, GPS:n, linjat, pellot, verkot ja asetukset. Selitän ja näytän, mihin koskea. En koskaan ohjaa, kytke tai muuta mitään."
+  "answer": "Tunnen tämän ohjelman, traktorisi ja peltotyöt. Kysy tai käske: ”kytke ohjaus päälle”, ”laske ala”, ”minne kulma-anturi kuuluu?”. Osaan myös ensiavun."
  },
  "tractor-check": {
   "ask": [
@@ -1759,5 +1755,3420 @@
    "Kerro, mitä kannattaa parantaa"
   ],
   "answer": "Arvot ovat kartan vasemmalla puolella: ”{app:Auto Steer Configuration}”. Muuta yhtä kerrallaan, pienin askelin, ja aja aluksi hitaasti."
+ },
+ "fit-plan": {
+  "ask": [
+   "Auta asentamaan se traktoriin",
+   "Minne mikäkin osa tulee?",
+   "Laatikko täynnä osia, mitä nyt?",
+   "Haluan rakentaa ohjauksen traktoriini"
+  ],
+  "answer": "Kerro, mitä sinulla on, niin kerron, minne kukin osa tulee ja miksi."
+ },
+ "fit-sensor": {
+  "ask": [
+   "Minne pyörän kulma-anturi tulee?",
+   "Mille puolelle akselia anturi laitetaan?",
+   "Olka-akseliin vai ohjaussylinteriin?",
+   "Miten anturin tanko järjestetään?"
+  ],
+  "answer": "Se kertoo ohjelmalle monta kertaa sekunnissa, minne pyörät osoittavat. Siksi se tulee sinne, missä ohjaus kääntyy, ja sen pitää seurata sitä ilman mitään välystä."
+ },
+ "fit-sensor-kind": {
+  "ask": [
+   "Minkä kulma-anturin ostan?",
+   "Miten kulma-anturi kytketään?",
+   "Mikä anturin johto menee minne?",
+   "Käykö potentiometri pyörän kulmaan?"
+  ],
+  "answer": "Sellaisen, joka toimii 5 voltilla ja antaa takaisin 0–5 volttia. Näitä käytetään eniten; numerot ovat anturin ja boksin ison pistokkeen pinnit."
+ },
+ "fit-box": {
+  "ask": [
+   "Minne ohjausboksi tulee?",
+   "Voiko boksin asentaa ylösalaisin?",
+   "Mihin suuntaan boksin pitää olla?",
+   "Saako boksi olla irrallaan penkin alla?"
+  ],
+  "answer": "Ohjaamoon, alas, esimerkiksi penkin viereen. Tukevasti ruuvattuna, vaakasuoraan ja suoraan traktorin suuntaisesti."
+ },
+ "fit-inside": {
+  "ask": [
+   "Mitä boksin sisällä on?",
+   "Mihin Teensyä tarvitaan?",
+   "Kuvaile piirilevy minulle",
+   "Avasin boksin, mitä katselen?"
+  ],
+  "answer": "All-in-One-levy, jossa on nämä osat:"
+ },
+ "fit-plug": {
+  "ask": [
+   "Mitä kussakin ison pistokkeen pinnissä on?",
+   "Boksin kytkentäkaavio",
+   "Mihin pinniin moottori menee?",
+   "23-napainen liitin, mikä menee minne?"
+  ],
+  "answer": "Kosketa pinniä, niin kerron, mihin se on tarkoitettu."
+ },
+ "fit-antenna": {
+  "ask": [
+   "Minne kattoa antenni tulee?",
+   "Paras paikka GPS-antennille",
+   "Saako antennin laittaa konepellille?",
+   "Tarvitseeko antenni metallilevyn alleen?"
+  ],
+  "answer": "Katolle ulos, koko taivaan näkyvyydellä, traktorin keskilinjalle."
+ },
+ "fit-two-antennas": {
+  "ask": [
+   "Yksi vai kaksi antennia?",
+   "Mihin toisesta antennista on hyötyä?",
+   "Kannattaako kaksoisantenni?",
+   "Kuinka kauas kaksi antennia pitää laittaa?"
+  ],
+  "answer": "Yksi riittää, kun mukana on boksin kallistusanturi."
+ },
+ "fit-drive": {
+  "ask": [
+   "Mikä kääntää rattia?",
+   "Sähkömoottori vai hydrauliventtiili?",
+   "Onko Keya-moottori hyvä?",
+   "Traktorissa on automaattiohjausvalmius, mitä nyt?"
+  ],
+  "answer": "Katso ensin, mitä traktorissa jo on."
+ },
+ "fit-hydraulic": {
+  "ask": [
+   "Miten hydraulinen ohjausventtiili kytketään?",
+   "Neljä vai viisi letkua ohjausventtiilissä",
+   "Minkä venttiililohkon tarvitsen?",
+   "Mikä letku menee minne orbitrolilla?"
+  ],
+  "answer": "Laske letkut ratin alla olevasta ohjausyksiköstä."
+ },
+ "fit-power": {
+  "ask": [
+   "Mistä boksi saa virtansa?",
+   "Minkä sulakkeen boksi tarvitsee?",
+   "Traktorissani on 24 volttia",
+   "Kuinka paksut johtojen pitää olla?"
+  ],
+  "answer": "Suoraan akulta, sulakkeen ja katkaisimen kautta, johon yletät penkiltä."
+ },
+ "fit-override": {
+  "ask": [
+   "Miten se huomaa, että tartun rattiin?",
+   "Miten saan sen päästämään ratista irti?",
+   "Paineanturi vai virta-anturi?",
+   "Onko turvallista, kun pitää väistää?"
+  ],
+  "answer": "Heti kun tartut rattiin, sen pitää päästää irti. Älä aja sillä ennen kuin se tekee niin."
+ },
+ "fit-switches": {
+  "ask": [
+   "Miten ohjauskytkin kytketään?",
+   "Mihin työkytkin kytketään?",
+   "Nappi vai kytkin ohjaukseen?",
+   "Kytkin, joka kertoo, kun työkone on alhaalla"
+  ],
+  "answer": "Molemmat vain kytkevät pinninsä maahan, joten ne eivät tarvitse jännitettä."
+ },
+ "fit-first-test": {
+  "ask": [
+   "Kaikki on asennettu, mitä testaan ensin?",
+   "Ensikäynnistys asennuksen jälkeen",
+   "Miten tarkistan, että kytkin oikein?",
+   "Missä järjestyksessä kokeilen asioita?"
+  ],
+  "answer": "Yksi kerrallaan, rauhassa, ja ohjaus viimeisenä:"
+ },
+ "how-steering": {
+  "ask": [
+   "Miten se ohjaa itse?",
+   "Miten koko juttu toimii?",
+   "Miten boksi ja tabletti juttelevat keskenään?",
+   "Mitä satelliitin ja ratin välissä tapahtuu?"
+  ],
+  "answer": "Vastaanotin kertoo, missä traktori on, kallistusanturi, miten se kallistuu, ja kulma-anturi, minne pyörät osoittavat. Ohjelma vertaa sitä linjaasi ja kertoo boksille, paljonko ohjata. Moottori tai venttiili tekee sen monta kertaa sekunnissa."
+ },
+ "how-rtk": {
+  "ask": [
+   "Miten GPS voi olla sentin tarkka?",
+   "Miten RTK toimii?",
+   "Mitä tukiasema tekee?",
+   "Miksi puhelimen GPS on niin paljon huonompi?"
+  ],
+  "answer": "Yksinään vastaanotin on metrin tai pari pielessä. Lähellä oleva asema seisoo tarkasti tunnetussa paikassa, joten se näkee, kuinka paljon satelliitit ovat juuri nyt pielessä, ja kertoo sen vastaanottimellesi. Jäljelle jää 2–3 cm."
+ },
+ "how-tilt": {
+  "ask": [
+   "Mihin kallistusanturia tarvitaan?",
+   "Mitä gyroskooppi tekee?",
+   "Miksi linja siirtyy rinteessä?",
+   "Onko BNO-anturi välttämätön?"
+  ],
+  "answer": "Antenni on noin 3 m korkealla. Kun traktori kallistuu vain 1 asteen, antenni on jo 5 cm pyörien keskikohdan vieressä. Kallistusanturi kertoo, paljonko se kallistuu, ja ohjelma vähentää sen."
+ },
+ "box-data": {
+  "ask": [
+   "Mitä boksi nyt sanoo?",
+   "Lue tiedot boksista",
+   "Näytä moduulin reaaliaikaiset arvot",
+   "Mitä ohjausmoduuli mittaa?"
+  ],
+  "answer": "Näin boksi kertoo ohjelmalle:"
+ },
+ "counts-per-degree": {
+  "ask": [
+   "Mikä on Counts Per Degree?",
+   "Pyörät kääntyvät enemmän tai vähemmän kuin ruutu näyttää",
+   "CPD-arvo, mikä numero siihen?",
+   "Asensin kulma-anturin ja nyt kysytään pulsseja astetta kohti, mitä laitan?"
+  ],
+  "answer": "Se muuttaa anturin lukeman asteiksi. Liian suuri, ja pyörät kääntyvät pyydettyä enemmän, liian pieni, ja ne kääntyvät vähemmän. Älä arvaa: ”{app:Steer Wizard}” mittaa sen, kun ajat tasaista ympyrää noin 5 km/h RTK:lla."
+ },
+ "ackermann": {
+  "ask": [
+   "Mitä Ackermann tekee?",
+   "Kääntyy vasemmalle eri lailla kuin oikealle",
+   "Ackermann-säätö",
+   "Kun käännyn toiselle puolelle, mitattu kulma ei vastaa ympyrää, jota oikeasti ajan"
+  ],
+  "answer": "Sisä- ja ulkoetupyörä eivät käänny samaa kulmaa, ja tämä säätö korjaa sen. 100 ei muuta mitään. ”{app:Steer Wizard}” mittaa sen: ajat tasaista ympyrää vasemmalle noin 20° ohjauksella, ja se laskee arvon."
+ },
+ "max-steer-angle": {
+  "ask": [
+   "Mikä on suurin ohjauskulma?",
+   "Kääntyy liian laajasti, vaikka pyörät menisivät vielä",
+   "Pyörät paukkuvat päätyyn, kun se ohjaa",
+   "Mitä laitan suurimmaksi kulmaksi, jota automatiikka saa käyttää?"
+  ],
+  "answer": "Se on suurin kulma, jonka AutoSteer pyytää pyöriltä. Aseta se juuri ennen mekaanista rajoitinta: pienempi tekee käännökset laajoiksi, suurempi puskee rajoitinta vasten. ”{app:Steer Wizard}” osaa etsiä sen; pyörät kääntyvät silloin itsestään, joten pidä kaikki kaukana."
+ },
+ "invert-was": {
+  "ask": [
+   "Anturi näyttää väärää puolta",
+   "Ohjaa poispäin linjalta aivan päätyyn",
+   "Kulma menee miinukselle, kun käännän oikealle",
+   "Kulma-anturin suunta pitäisi kääntää"
+  ],
+  "answer": "Oikealle käännettäessä pitää näkyä positiivinen kulma. Jos näkyy negatiivinen, kytke ”{app:Invert WAS}” päälle kohdassa ”{app:Auto Steer Configuration}”, ”{app:▶ Full}”, välilehti ”{app:Hardware Config}”. Seiso paikallaan ja tarkista ennen kuin AutoSteeria käytetään."
+ },
+ "invert-motor": {
+  "ask": [
+   "Moottori pyörii väärään suuntaan",
+   "Painan oikealle ja pyörät menevät vasemmalle",
+   "Ohjaus toimii takaperin, apua",
+   "Anturi näyttää oikein, mutta ratti kääntyy vasemmalle, kun pitäisi oikealle"
+  ],
+  "answer": "Varmista ensin, että anturi näyttää oikean puolen positiivisena. Jos moottori sitten yhä pyörii väärin, vaihda ”{app:Invert motor}” kohdassa ”{app:Auto Steer Configuration}”, ”{app:▶ Full}”, välilehti ”{app:Hardware Config}”. Kokeile paikallaan toiminnolla ”{app:Free Drive}”, kukaan ei lähellä pyöriä."
+ },
+ "min-pwm": {
+  "ask": [
+   "Mikä on Minimum To Move?",
+   "Pienet korjaukset eivät koskaan tapahdu",
+   "Moottori vain surisee eikä mitään tapahdu",
+   "Ratti liikkuu vasta, kun traktori on jo kaukana linjalta"
+  ],
+  "answer": "”{app:Minimum To Move (low PWM)}” on pienin teho, joka voittaa moottorin tai venttiilin kitkan. Nosta sitä vähän kerrallaan, kunnes pyörät juuri vastaavat pieniin käskyihin. Liian pieni: ne eivät välitä niistä. Liian suuri: nykivä, levoton ohjaus."
+ },
+ "max-pwm": {
+  "ask": [
+   "Mikä on moottorin yläraja?",
+   "Ratti pyörii liian rajusti",
+   "Moottori hitaammaksi",
+   "Moottori vääntää rattia niin kovaa, että pelottaa, miten rajoitan sitä?"
+  ],
+  "answer": "”{app:Max Limit (high PWM)}” välilehdellä ”{app:Gain / PWM}” on suurin teho, jonka moottori saa, joten se rajoittaa, kuinka nopeasti ratti pyörii. Pienennä, jos ratti liikkuu rajusti; suurenna, jos se ei jaksa kääntää rattia raskaassa maassa."
+ },
+ "fast-gain": {
+  "ask": [
+   "Toinen vahvistus kovempaan vauhtiin",
+   "Pellolla hyvä, mutta nopeassa työssä hermostunut",
+   "Ohjaus pehmeämmäksi, kun ajan kovaa",
+   "Ruiskutan nopeasti ja kylvän hitaasti, saako isolle nopeudelle oman säädön?"
+  ],
+  "answer": "Saa: ”{app:Gain above 12 km/h (0: off)}” välilehdellä ”{app:Gain / PWM}”. 8 km/h asti ohjaa tavallinen vahvistus, 12 km/h alkaen tämä, ja välissä sekoitus. Arvolla 0 sama vahvistus palvelee kaikkia nopeuksia."
+ },
+ "deadzone": {
+  "ask": [
+   "Mikä on kuollut alue?",
+   "Moottori säätää ja naksuu koko ajan",
+   "Ratti nykii kuin hullu",
+   "Suoralla linjalla moottori ei lepää, vaan tönii edestakaisin hiukan"
+  ],
+  "answer": "Kun pyörät ovat ”{app:Deadzone Heading (°)}” sisällä halutusta kulmasta asetetun viiveen ajan, ohjaus lakkaa lähettämästä uusia kulmia ja moottori lepää. Pieni arvo rauhoittaa nykivän ratin; liian suuri tekee siitä laiskan, ja se valuu linjalta."
+ },
+ "steer-response": {
+  "ask": [
+   "Mitä Steer Response tekee?",
+   "Leikkaa linjalle liian jyrkästi",
+   "Miten saan ohjauksesta rauhallisemman?",
+   "Pure Pursuitissa on yksi liukusäädin nopean ja hitaan välillä, mitä se muuttaa?"
+  ],
+  "answer": "”{app:Steer Response}” määrää, kuinka kauas eteenpäin linjalla se tähtää. Nopeaa kohti se tähtää lähelle: ripeä, mutta voi vaappua. Hidasta kohti se tähtää kauas: tyyni, mutta palaa linjalle myöhään. Muuta pienin askelin."
+ },
+ "speed-factor": {
+  "ask": [
+   "Mikä on nopeuskerroin?",
+   "Vaappuu kovassa vauhdissa, hitaana hyvä",
+   "Alkaa hoippua vain isommilla nopeuksilla",
+   "Ryömiessä pitää linjan hienosti, mutta mitä kovempaa, sitä enemmän heiluu"
+  ],
+  "answer": "”{app:Look-ahead Speed Factor}” välilehdellä ”{app:Deadzone / Timing}” kertoo, kuinka paljon kauemmas Pure Pursuit tähtää vauhdin kasvaessa. Jos se vaappuu vain vauhdissa, suurenna vähän; jos se seuraa hitaasti kovassa vauhdissa, pienennä."
+ },
+ "acquire-factor": {
+  "ask": [
+   "Mikä on Acquire Factor?",
+   "Kuinka jyrkästi se ajaa linjalle?",
+   "Tulee linjalle kuin raivo härkä",
+   "Kun kytken parin metrin päässä linjasta, mikä luku päättää, kuinka kovaa se kääntyy?"
+  ],
+  "answer": "Kun olet selvästi sivussa linjalta, käytetään ”{app:Acquire Factor}” kertaa tavallinen ennakointimatka. Alle 1 tähtää lähemmäs ja palaa jyrkemmin; yli 1 palaa loivemmin. Kokeile muutoksia avoimella maalla."
+ },
+ "integral": {
+  "ask": [
+   "Mitä integraali tekee?",
+   "Jää muutaman sentin linjan viereen",
+   "Aina vähän toisella puolella",
+   "Ajaa hyvin tasaisesti, mutta ei koskaan kurota viimeistä rakoa umpeen"
+  ],
+  "answer": "”{app:Integral}” lisää ohjausta hitaasti, kunnes etäisyys linjaan häviää. Nollaa ensin kulma-anturi ja kallistus, ne ovat yleensä syynä. Suurenna sitten vain vähän: liian suuri saa sen heilumaan linjan yli."
+ },
+ "stanley-sliders": {
+  "ask": [
+   "Stanleyn kaksi liukusäädintä",
+   "Stanley menee linjan yli",
+   "Stanley on liian villi",
+   "Valitsin Stanleyn ja siinä on aggressiivisuus ja ylityksen vaimennus, kumpaa käännän milloin?"
+  ],
+  "answer": "”{app:Aggressiveness}” vetää kohti linjaa: suurempi on nopeampi, mutta voi mennä yli. ”{app:Overshoot Reduction}” ohjaa sitä vastaan seuraamalla kulkusuuntaa. Tasapainota ne, kunnes pääset linjalle nopeasti heilumatta. Yksi pieni muutos kerrallaan."
+ },
+ "side-hill": {
+  "ask": [
+   "Sivurinteen korjaus",
+   "Rinteessä kulkee linjan alapuolella",
+   "Traktori valuu alamäkeen rapukävelyä",
+   "Rinteen poikki ajaessa luisuu linjan alle, saako säädön, joka ohjaa vastaan?"
+  ],
+  "answer": "”{app:Side-hill Compensation}” kohdassa ”{app:▶ Full}”, välilehti ”{app:Algorithm}”, lisää ohjausta ylämäkeen jokaista kallistusastetta kohti. Se alkaa arvosta 0. Tarkista ensin kallistuksen nolla, ja suurenna sitten pienin askelin tutussa rinteessä."
+ },
+ "uturn-compensation": {
+  "ask": [
+   "U-käännöksen korjaus",
+   "Ajaa käännöksen liian laajasti tai tiukasti",
+   "Menee yli jokaisessa päistekäännöksessä",
+   "Käännös piirtyy hyvin, mutta traktori ajaa polun ulkopuolella, mitä muutan?"
+  ],
+  "answer": "”{app:U-Turn Compensation}” kohdassa ”{app:▶ Full}”, välilehti ”{app:Algorithm}”, siirtää ohjausta käännöksissä: miinusta kohti ulommas, plussaa kohti tiukemmin sisään. Jos traktori ajaa polun ulkopuolella, mene vähän plussalle; jos oikaisee sisäpuolelta, miinukselle."
+ },
+ "min-steer-speed": {
+  "ask": [
+   "Päästää irti, kun ajan hitaasti",
+   "Automaattiohjaus putoaa, kun ryömin",
+   "Potkaisee pois, kun hidastan, miksi?",
+   "Ajan istutuskoneella hyvin hitaasti ja hetken päästä ohjaus kytkeytyy itse pois"
+  ],
+  "answer": "Jos nopeus on alle ”{app:Min steer speed}” noin 8 sekuntia, AutoSteer kytkeytyy pois. Pienennä arvoa tai aseta 0, jolloin rajaa ei ole, välilehdellä ”{app:Speed Limits}”. Yli ”{app:Max steer speed}” se kytkeytyy pois heti."
+ },
+ "wheel-sensors": {
+  "ask": [
+   "Päästää itsestään irti töyssyissä",
+   "Käsi ratilla -katkaisu on liian herkkä",
+   "Putoaa pois joka uurteessa",
+   "Ohjauksessa on paineanturi ja se irtoaa, vaikka en ole koskenut rattiin"
+  ],
+  "answer": "Välilehdellä ”{app:Turn Sensors}” jokaisella anturilla on laukaisuarvo. AutoSteer päästää irti, kun lukema saavuttaa sen: liian pieni, ja töyssyt katkaisevat, liian suuri, ja pitää vetää kovaa. Muuta pienin askelin ja testaa, että rattiin tarttuminen yhä vapauttaa."
+ },
+ "send-save": {
+  "ask": [
+   "Pitääkö painaa Send+Save?",
+   "Muutin arvoa eikä mitään tapahdu",
+   "Saan asetukset boksiin?",
+   "Kun liikutan ohjauksen säätimiä, miten uudet arvot menevät istuimen alla olevaan boksiin?"
+  ],
+  "answer": "Paina ”{app:Send+Save}” tai ”{app:OK}” kohdassa ”{app:Auto Steer Configuration}”: se tallentaa arvot ja lähettää ne ohjausmoduulille. Tätä varten ruudulla pitää olla ohjaus. Muuta yksi asia, lähetä ja kokeile sitten hitaasti."
+ },
+ "steer-defaults": {
+  "ask": [
+   "Palauta ohjausasetukset",
+   "Sotkin kaikki säätimet",
+   "Anna tehdasarvot ohjaukselle",
+   "Säädin niin paljon, että ajaa huonommin, pääseekö takaisin alkuun?"
+  ],
+  "answer": "”{app:Defaults}” kohdassa ”{app:Auto Steer Configuration}” palauttaa ohjausasetukset alkuarvoihin, kun se on ensin varmistanut. Kulma-anturin kalibrointi voi olla tehtävä uudelleen, joten tarkista se ennen ajoa. ”{app:Steer Wizard}” opastaa läpi."
+ },
+ "smart-was-needs": {
+  "ask": [
+   "Smart WAS ei kerää näytteitä",
+   "Käytä-nappi pysyy harmaana Smart WASissa",
+   "Näytelaskuri jumissa, mitä nyt?",
+   "Aloitin älykkään anturinollan ja ajelen, mutta näytteiden määrä tuskin kasvaa"
+  ],
+  "answer": "Se laskee vain AutoSteer päällä, yli 2 km/h, lähellä linjaa ja suorilla osuuksilla; käännökset eivät kelpaa. Tee normaalisti työtä pitkillä suorilla vedoilla. Paina ”{app:Apply}”, kun näytteitä on vähintään 200 ja luottamus 40 %."
+ },
+ "heading-fusion": {
+  "ask": [
+   "Mikä on suunnan yhdistäminen?",
+   "Nuoli värisee hitaassa vauhdissa",
+   "Suunta pomppii kuin hullu",
+   "Liukusäädin sekoittaa kallistusanturin ja satelliitit suuntaan, mihin se kuuluu?"
+  ],
+  "answer": "”{app:Heading fusion}” määrää, kuinka voimakkaasti GPS korjaa IMU:n suuntaa. Suurempi seuraa GPS:ää nopeammin, mutta on hitaassa vauhdissa levottomampi; pienempi on tasaisempi, mutta korjaa ryömintää hitaasti. Se alkaa arvosta 30 %; muuta vähän."
+ },
+ "min-gps-step": {
+  "ask": [
+   "Mikä on GPS:n vähimmäisaskel?",
+   "Traktori pyörii ruudulla paikallaan seistessä",
+   "Kartta kääntyy, kun pysähdyn",
+   "Kun seison, pieni traktori vääntyilee sinne tänne, mikä säätö auttaa?"
+  ],
+  "answer": "Yhdellä antennilla ”{app:Min GPS step}” -arvoa pienemmät liikkeet jätetään huomiotta, ettei suunta hyppele seistessä tai ryömiessä. Nosta vähän, jos se hyppii; liian suurena suunta päivittyy myöhässä."
+ },
+ "fix-to-fix": {
+  "ask": [
+   "Mikä on Fix-to-fix-etäisyys?",
+   "Suunta päivittyy mutkissa hitaasti",
+   "Kulkusuunta laahaa perässä",
+   "Kuinka pitkälle traktorin pitää liikkua, että ohjelma tietää, minne se osoittaa?"
+  ],
+  "answer": "Suunta lasketaan kahdesta paikasta, joiden väli on vähintään ”{app:Fix-to-fix dist}”. Lyhyempi reagoi aiemmin, mutta on kohinaisempi; pidempi on vakaampi, mutta hitaampi. Se alkaa puolesta metristä."
+ },
+ "reverse-detection": {
+  "ask": [
+   "Traktori kääntyy ympäri, kun peruutan",
+   "Se ei huomaa, että pakitan",
+   "Peruutan ja nuoli kääntyy",
+   "Kun pakitan päisteeseen, piirros ruudulla katsookin yhtäkkiä toiseen suuntaan"
+  ],
+  "answer": "Kytke ”{app:Reverse detection}” päälle ”{app:Configure Vehicle…}”-kohdan GPS-sivulla. Silloin ohjelma näkee liikkeestä ja IMU:sta, että peruutat. Jos suunta on silti väärä, aja muutama metri eteenpäin."
+ },
+ "dual-antenna-settings": {
+  "ask": [
+   "Kahden antennin asetukset",
+   "Traktori osoittaa sivulle kahdella antennilla",
+   "Suunta on 90 astetta pielessä",
+   "Asensin kaksi antennia vierekkäin ja suunta on kääntynyt neljänneskierroksen"
+  ],
+  "answer": "Kytke ”{app:Dual GPS}” päälle ”{app:Configure Vehicle…}”-kohdan GPS-sivulla. ”{app:Heading offset (°)}” kiertää mitattua suuntaa, kunnes se vastaa traktoria, esimerkiksi kun antennit eivät ole kohtisuorassa ajosuuntaan. Tarkista suoralla ajolla."
+ },
+ "roll-filter": {
+  "ask": [
+   "Mitä kallistussuodin tekee?",
+   "Sijainti tärisee epätasaisella maalla",
+   "Kallistuslukema hyppii joka töyssyssä",
+   "Kallistus välkkyy koko ajan vakojen yli ja linja huojuu mukana"
+  ],
+  "answer": "”{app:Roll filter}” tasoittaa kallistuslukemaa. Suurempi on vakaampi, mutta reagoi myöhemmin, joten vaihtelevissa rinteissä korjaus tulee myöhässä. Suurenna vain sen verran kuin tarvitsee."
+ },
+ "roll-invert": {
+  "ask": [
+   "Onko kallistus oikein päin?",
+   "Rinteessä kallistusanturi vain pahentaa",
+   "Kallistus menee väärään suuntaan",
+   "Miten testaan, korjaako kallistusanturi oikealle puolelle?"
+  ],
+  "answer": "Kallista traktoria oikealle, esimerkiksi toinen puoli pölkyn päälle: kallistuksen pitää näyttää positiivista lukua. Jos se menee negatiiviseksi, kytke ”{app:Invert roll}” päälle. Väärin päin rinteiden paikkavirhe kasvaa eikä pienene."
+ },
+ "gps-dot-colours": {
+  "ask": [
+   "Mitä GPS-pisteen värit tarkoittavat?",
+   "Ylhäällä oleva piste muuttui meripihkanväriseksi",
+   "Punainen täplä ylhäällä, onko paha?",
+   "Pieni pyöreä valo GPS-tekstin vieressä vaihtaa väriä, mitä kukin tarkoittaa?"
+  ],
+  "answer": "Vihreä on RTK fix, meripihka on RTK float, sininen on DGPS, keltainen on tavallinen GPS ja punainen tarkoittaa, ettei sijaintia ole. Harmaa tarkoittaa, että GPS-dataa ei tule lainkaan. Tarkkaan työhön odota vihreää."
+ },
+ "module-dot": {
+  "ask": [
+   "Moduulivalo vilkkuu",
+   "Ylhäällä näytössä vilkkuu lamppu",
+   "Mitä vilkkuva piste tarkoittaa?",
+   "Moduulien piste oli eilen vihreä ja tänään se vain välkkyy"
+  ],
+  "answer": "Tasainen vihreä: kaikki odotetut moduulit kuuluvat. Vilkkuva meripihka: joitakin puuttuu. Vilkkuva punainen: ei yhtään. Kosketa sitä nähdäksesi mikä, ja tarkista sitten sen virta ja kaapeli."
+ },
+ "section-colours": {
+  "ask": [
+   "Mitä lohkonappien värit tarkoittavat?",
+   "Yksi lohkonappi on oudon värinen",
+   "Miksi se on nyt oranssi?",
+   "Alarivin numeroidut napit ovat punaisia, vihreitä, keltaisia ja muita, mitä kukin on?"
+  ],
+  "answer": "Punainen on pois, keltainen käsin päällä, vihreä automatiikalla päällä ja harmaa on automaatti, joka ei juuri nyt toimi. Oranssi on kytkeytymässä päälle ja syaani pois. Napauta nappia vaihtaaksesi pois, automaatti ja päällä."
+ },
+ "min-coverage": {
+  "ask": [
+   "Mikä on vähimmäiskattavuus?",
+   "Jättää pieniä rakoja ruiskuttamatta",
+   "Liikaa päällekkäisyyttä päissä",
+   "Lohkot kytkeytyvät lähes valmiin maan päällä tai hyppäävät kaistaleiden yli, mikä luku se on?"
+  ],
+  "answer": "”{app:Min coverage (%)}” päättää, milloin lohko kytkeytyy osittain tehdyn maan päällä. Arvolla 100 jo pieni rako kytkee sen: ei väliin jääneitä, enemmän päällekkäisyyttä. Pienemmät arvot jättävät pieniä rakoja ja säästävät tuotetta."
+ },
+ "slow-speed-cutoff": {
+  "ask": [
+   "Lohkot sammuvat, kun hidastan",
+   "Mikään ei toimi ryömiessä tai peruuttaessa",
+   "Ruiskutus loppuu matelussa, miksi?",
+   "Kun melkein pysähdyn, kaikki automaattilohkot sulkeutuvat, voiko sitä nopeutta muuttaa?"
+  ],
+  "answer": "”{app:Slow speed cutoff}” -arvon alapuolella automaattilohkot kytkeytyvät pois, ja myös peruuttaessa. Aseta pienemmäksi, jos teet työtä hyvin hitaasti, työkonesivulla ”{app:Sections}”. Käsin päälle kytketyt lohkot pysyvät päällä."
+ },
+ "coverage-margin": {
+  "ask": [
+   "Mikä on peiton marginaali?",
+   "Vetojen väliin jää ohuita värittömiä viiruja",
+   "Typerät kapeat raidat jää valkoisiksi",
+   "Kartalla näkyy kapeita tyhjiä kaistoja vetojen välissä, vaikka ajoin linjaa pitkin"
+  ],
+  "answer": "”{app:Coverage margin}” leventää maalattua aluetta kummaltakin puolelta muutaman sentin, niin ettei GPS:n huojunta jätä hiuksenhienoja rakoja. Se muuttaa vain kirjanpitoa ja kytkentää, ei ajoasi. Suuri arvo piilottaa oikeat väliin jääneet."
+ },
+ "boundary-sections": {
+  "ask": [
+   "Lohkot pellon reunalla",
+   "Ruiskuttaa rajan yli tai jättää kaistaleen",
+   "Reunarivi jää ruiskuttamatta",
+   "Pitäisikö lohkon sulkeutua heti, kun toinen pää menee rajan yli, vai pysyä pidempään?"
+  ],
+  "answer": "”{app:Off outside boundary}” sulkee lohkon, kun se ulottuu ulos. ”{app:On while half inside}” pitää sen päällä, kun vähintään puolet on sisällä: reunaan ei jää kaistaletta, mutta osa menee yli. Vesistön tai naapurin vieressä pidä jälkimmäinen pois."
+ },
+ "turn-off-delay": {
+  "ask": [
+   "Mikä on sammutusviive?",
+   "Haluan lohkon käyvän vielä vähän pidempään",
+   "Katkaisee liian aikaisin lopussa",
+   "Saako lohkot pysymään auki sekunnin sen jälkeen, kun niiden pitäisi sulkeutua?"
+  ],
+  "answer": "”{app:Turn off delay (s)}” pitää lohkon päällä sen verran sen jälkeen, kun se on käsketty pois. Se toimii vain, kun poiskytkennän ennakointi on 0: käytä jompaakumpaa, älä molempia."
+ },
+ "zones": {
+  "ask": [
+   "Lohkojen ryhmittely vyöhykkeisiin",
+   "Suuttimia on liikaa yksitellen napauteltaviksi",
+   "48 nappia on hulluutta, ryhmittele ne",
+   "Leveässä puomissa on paljon pieniä lohkoja, voiko yksi nappi kytkeä kokonaisen ryhmän?"
+  ],
+  "answer": "Voi: työkonesivulla ”{app:Sections}” valitse ”{app:Zones}”. Voit tehdä enintään 8 vyöhykettä ja kullekin viimeisen lohkon; vyöhykkeellä on yksi nappi, ja sen lohkot kytkeytyvät käsin yhdessä."
+ },
+ "work-switch": {
+  "ask": [
+   "Mikä on työkytkin?",
+   "Lohkojen pitäisi seurata, kun työkone lasketaan",
+   "Kylvökone päälle, kun lasken sen alas",
+   "Voiko kolmipistekiinnityksen kytkin kertoa ohjelmalle, että teen nyt töitä?"
+  ],
+  "answer": "”{app:Work switch}” työkoneessa tai nostolaitteessa kertoo ohjelmalle, milloin teet työtä. Työkonesivulla ”{app:Switches}” valitse, ohjaako se automaattisia vai käsinohjattuja lohkoja ja merkitseekö kiinni vai auki työtä. Testaa paikallaan."
+ },
+ "tool-type": {
+  "ask": [
+   "Minkä työkonetyypin valitsen?",
+   "Työkone heiluu kartalla väärin",
+   "Nostolaite vai hinattava, kumpi nappi?",
+   "Ilmakylvökone, jonka säiliökärry kulkee traktorin ja kylvöyksikön välissä, mitä valitsen?"
+  ],
+  "answer": "”{app:Rear Fixed}” takanostolaitteeseen, ”{app:Front Fixed}” etunostolaitteeseen, ”{app:Trailing}” vetopuomista hinattavaan, ”{app:TBT}” kun kärry on traktorin ja työkoneen välissä. Väärä tyyppi maalaa alueen väärään paikkaan."
+ },
+ "reversible-plough": {
+  "ask": [
+   "Kääntöauran sivusiirtymä",
+   "Auran siirtymä on paluuvedolla väärällä puolella",
+   "Aura kääntyy, mutta kartta ei",
+   "Aurani tekee työtä toiselle puolelle ja kääntyy joka päässä, miten kerron sen ohjelmalle?"
+  ],
+  "answer": "Työkonesivulla ”{app:Offset}” kytke ”{app:Reversible plough}” päälle ja syötä siirtymä sellaisena kuin se on A:sta B:hen ajettaessa. Ohjelma vaihtaa sitten puolen itse paluumatkalla."
+ },
+ "trailing-pivot": {
+  "ask": [
+   "Työkone pyörien edessä vai takana?",
+   "Hinattava kone maalaa hiukan aikaisin tai myöhään",
+   "Pivot-asetus, mitä varten se on?",
+   "Hinattava koneeni tekee työnsä vähän omien pyöriensä edessä, mihin se syötetään?"
+  ],
+  "answer": "Työkonesivulla ”{app:Pivot}” syötä, kuinka kaukana työlinja on työkoneen omista pyöristä, ja valitse ”{app:Tool ahead of its wheels}” tai takana. Sitä käytetään vain hinattavilla ja TBT-työkoneilla."
+ },
+ "antenna-behind": {
+  "ask": [
+   "Antennin paikka: plus vai miinus?",
+   "Antenni on taka-akselin takana",
+   "Mihin päin antennin etäisyys lasketaan?",
+   "Mistä mittaan traktorin antennin etäisyyden eteenpäin, entä puimurissa?"
+  ],
+  "answer": "”{app:Antenna pivot}” mitataan tavallisessa traktorissa taka-akselilta, eteenpäin on plus, taaksepäin miinus. Puimurissa ja runko-ohjatussa traktorissa se mitataan etuakselilta."
+ },
+ "hydraulic-times": {
+  "ask": [
+   "Nostolaitteen nostoajat",
+   "Työkone nousee vain puoliväliin",
+   "Nostaa liian myöhään päisteessä",
+   "Nostolaite alkaa nousta vasta, kun olen jo päisteessä, eikä pääse ylös asti"
+  ],
+  "answer": "Sivulla ”{app:Machine}” aseta ”{app:Raise time}” ja ”{app:Lower time}”, kuinka monta sekuntia venttiili on auki, ja ”{app:Look ahead}”, kuinka aikaisin se aloittaa. Mittaa kellolla ja testaa, kun kukaan ei ole nostolaitteen lähellä."
+ },
+ "relay-pins": {
+  "ask": [
+   "Mikä lähtö kytkee minkäkin lohkon?",
+   "Lohko 1 avaa väärän venttiilin",
+   "Venttiilit ovat ihan sekaisin",
+   "Toinen nappi ruudulla kytkee kolmannen suutinryhmän, miten korjaan sen?"
+  ],
+  "answer": "Sivulla ”{app:Machine}” avaa ”{app:Pin Config}”: valitse jokaiselle pinnille sen lohko, nosto tai lasku, tai ajoura. Paina sitten ”{app:Save Profile}”. Testaa lähdöt paikallaan, kun kukaan ei ole liikkuvien osien lähellä."
+ },
+ "turn-radius": {
+  "ask": [
+   "Minkä kääntösäteen syötän?",
+   "Käännös on tiukempi kuin traktori pystyy",
+   "Traktori ei mahdu tekemään sitä lenkkiä",
+   "Mikä säde automaattikäännökseen, ettei vetoaisa vaurioidu?"
+  ],
+  "answer": "Syötä kohtaan ”{app:Radius}” ympyrä, jonka ajat työkoneen kanssa mukavasti: vetoaisa tai voimanottoakseli ei ota kiinni, renkaat eivät osu. Liian pienellä se ei pysy mukana; suurempi vaatii enemmän tilaa joka päässä."
+ },
+ "settling-distance": {
+  "ask": [
+   "Mikä on asettumismatka?",
+   "Käännöksen jälkeen vielä vinossa, kun työ alkaa",
+   "Tulee riville sivuttain",
+   "Käännös loppuu ja työkone tarvitsee pitkän matkan ennen kuin seuraa uutta linjaa kunnolla"
+  ],
+  "answer": "”{app:Settling distance}” on suora matka, jonka tarvitset seuraavalla vedolla päästäksesi takaisin linjalle käännöksen jälkeen. Pitkä hinattava kone tarvitsee enemmän. Lyhyempi mahduttaa käännökset useampaan vedon päähän."
+ },
+ "max-turn-length": {
+  "ask": [
+   "Mikä on käännöksen suurin pituus?",
+   "Sanoo, että käännös on liian pitkä",
+   "Ei suostu kääntymään pituuden takia",
+   "Ohjelma ei käänny ja sanoo, että käännös vaatisi enemmän metrejä kuin sallitaan"
+  ],
+  "answer": "”{app:Max Turn Length}” on pisin automaattikäännös, jonka se saa suunnitella, metreinä. Pidempi hylätään ja käännät käsin. Suurenna, jos haluat pitkiä hyppyjä monen vedon yli; pienennä, jos se suunnittelee isoja kiertoteitä."
+ },
+ "tram-width": {
+  "ask": [
+   "Ajouraleveys ja kumpi puoli",
+   "Ajourat tulevat väärien pyörien kohdalle",
+   "Ajourat väärällä puolella",
+   "Ruisku on 24 metriä ja kylvökone 4 metriä, mitä syötän, että raiteet osuvat oikein?"
+  ],
+  "answer": "”{app:Tram width}” on ajourien väli, yleensä ruiskun leveys. Jos merkinnät tulevat kylvökoneen väärälle puolelle, käytä ”{app:Swap outer / inner}” sivulla ”{app:Tram}”. Tarkista ensimmäinen veto pellolla."
+ },
+ "tram-first-pass": {
+  "ask": [
+   "Millä vedolla ajourat alkavat?",
+   "Ensimmäinen ajoura on väärällä kierroksella",
+   "Ajoura väärällä rivillä",
+   "Haluan ensimmäisen raiteen toiselle kierrokselle enkä ensimmäiselle"
+  ],
+  "answer": "Aseta ”{app:First tram pass}” sivulla ”{app:Tram}” vedoksi, jolla ajourat alkavat. Laske ensimmäisestä vedostasi ja tarkista piirros ennen kylvöä."
+ },
+ "lightbar": {
+  "ask": [
+   "Valorivi vai ohjauspalkki?",
+   "Ylhäällä oleva valorivi on liian karkea",
+   "Näytä kuinka paljon olen sivussa",
+   "Ajan käsin ja kartan ylälaidassa on valoja, miten muutan, mitä ne näyttävät?"
+  ],
+  "answer": "Kohdassa ”{app:Screen & Alerts}”, ”{app:Guidance Bar}”, valitse ”{app:Light Bar}” etäisyydelle linjasta tai ”{app:Steer Bar}” ohjauskulmalle. ”{app:cm per pixel}” säätää valorivin: pienempi reagoi pienempiin virheisiin."
+ },
+ "draw-boundary": {
+  "ask": [
+   "Piirrä raja ilman ajamista",
+   "Ei ehdi ajaa pellon ympäri",
+   "Raja sohvalta, onnistuuko?",
+   "Voinko napsutella pellon kulmat ilmakuvalta sen sijaan, että ajan ympäri?"
+  ],
+  "answer": "Onnistuu: kohdassa ”{app:Boundary}” valitse ”{app:Draw on Map}” ja napauta kulmat satelliittikuvalta; se vaatii netin. Kuva ei ehkä osu tarkalleen, joten tarkista reuna traktorilla ennen kuin luotat siihen ojien vierellä."
+ },
+ "boundary-side": {
+  "ask": [
+   "Rajan tallennus toiselta puolelta",
+   "Raja tuli puolen leveyden verran pieleen",
+   "Reuna piirtyy oikean sisäpuolelle",
+   "Kun ajan pellon ympäri, kumman työkoneen reunan ohjelma ottaa rajaksi?"
+  ],
+  "answer": "Tallennuksessa valitse ”{app:Left side}” tai ”{app:Right side}” sille reunalle, joka kulkee aidan vieressä, ja ”{app:At the tool}” tai antennin kohta. Aseta se ennen aloitusta ja pidä se reuna oikealla rajalla."
+ },
+ "contour-paths": {
+  "ask": [
+   "Poista kontuuriurat",
+   "Kontuuri seuraa vanhaa väärää polkua",
+   "Vanhat kontuuriroskat pois",
+   "Kontuuri päällä se poimii koko ajan viime kerran polun, jota en enää halua"
+  ],
+  "answer": "Avaa alhaalta linjavalikko ja valitse ”{app:Delete Contour Paths}”. Se poistaa tämän pellon tallennetut kontuuripolut; peitto ja AB-linjat säilyvät. Sitä ei voi kumota."
+ },
+ "import-tracks": {
+  "ask": [
+   "Käytä toisen pellon linjoja",
+   "Tein saman linjan kahteen kertaan",
+   "Lainaa linjat naapurilohkolta",
+   "Minulla on hyvät ajolinjat tallessa yhdellä pellolla ja haluan ne uudelle ajamatta"
+  ],
+  "answer": "Pidä tämä pelto auki, kosketa ”{app:Field Tools}”, sitten ”{app:Import Tracks}”, ja valitse toinen pelto ja linjat. Ne pysyvät samoissa kohdissa maapallolla, joten tämä sopii samalle maalle, ei kaukaiselle pellolle."
+ },
+ "hotkeys": {
+  "ask": [
+   "Näppäimet ohjelmaan",
+   "Minulla on näppäimistö tai nappeja kiinni",
+   "Pikanäppäimiä, onko niitä?",
+   "Voiko pienellä oikeilla napeilla olevalla näppäimistöllä hoitaa pääasiat ilman näyttöä?"
+  ],
+  "answer": "Voi. Valmiina A on AutoSteer, M käsilohkot, N automaattilohkot, G lippu, P siirtää linjan luoksesi, T ja Y nykäisevät sitä. Vaihda näppäimet valikon kohdasta ”{app:Hotkeys}”."
+ },
+ "ntrip-port": {
+  "ask": [
+   "Mikä on NTRIP:n portti ja mount?",
+   "Mikä numero porttiin?",
+   "Isäntä, portti, mount, mitä mihinkin?",
+   "RTK-toimittaja lähetti listan osoitteesta, portista ja mount pointista, mihin kukin menee?"
+  ],
+  "answer": "”{app:Host}” on palvelimen osoite, ”{app:Port}” sen numero, usein 2101, ”{app:Mount}” käytettävä tukiasema tai verkko, ja ”{app:User}” ja ”{app:Pass}” tunnuksesi. ”{app:Find mount points}” listaa ne; isot ja pienet kirjaimet ovat eri asia."
+ },
+ "ntrip-fixed-position": {
+  "ask": [
+   "Lähetä casterille kiinteä sijainti",
+   "Yhteys on, mutta korjauksia ei tule",
+   "Caster haluaa sijaintini",
+   "Palvelin hyväksyy minut, mutta ei lähetä mitään, ja joku sanoi, että sen pitää tietää traktorin paikka"
+  ],
+  "answer": "Jotkin palvelut lähettävät dataa vasta saatuaan sijaintisi; ohjelma lähettää vastaanottimen sijainnin. Jos on pakko, merkitse ”{app:Tell the caster a fixed position instead of the receiver's}” ja paina ”{app:Where the tractor is now}”. Kaukana oleva sijainti antaa väärät korjaukset."
+ },
+ "gps-how-it-works": {
+  "ask": [
+   "Miten GPS tietää, missä olen?",
+   "Selitä satelliittipaikannus",
+   "Mitä ne satelliitit oikein tekevät sijaintini eteen?",
+   "Miksi se tarvitsee vähintään neljä satelliittia?"
+  ],
+  "answer": "Antenni mittaa signaalien kulkuajan, josta selviää etäisyys kuhunkin satelliittiin, ja laskee, missä nuo etäisyydet kohtaavat. Se tarvitsee vähintään neljä satelliittia, koska oma kellovirhekin pitää ratkaista. Useammat, hyvin taivaalle hajallaan, tekevät siitä vakaamman."
+ },
+ "gps-systems": {
+  "ask": [
+   "Mitä satelliittijärjestelmiä on olemassa?",
+   "Mikä ero on GPS:llä, GLONASSilla ja Galileolla?",
+   "Lukee joka paikassa GNSS eikä GPS, onko se eri asia?",
+   "Lasketaanko Beidou ja Galileo mukaan?"
+  ],
+  "answer": "GPS on amerikkalainen, GLONASS venäläinen, Galileo eurooppalainen ja BeiDou kiinalainen; kaikki neljä kattavat koko maailman. Japanilla ja Intialla on alueelliset. GNSS on yhteisnimi niille kaikille. Useaa käyttävä vastaanotin näkee enemmän satelliitteja."
+ },
+ "gps-more-satellites": {
+  "ask": [
+   "Miksi useampi satelliitti on parempi?",
+   "Vähillä satelliiteilla meni huonommin",
+   "Välillä satelliitteja on paljon, välillä vähän, vaikuttaako se ohjaukseen?",
+   "Mikä on DOP tai HDOP?"
+  ],
+  "answer": "Useampi satelliitti antaa vastaanottimelle enemmän valinnanvaraa ja paremman hajonnan taivaalla. Ratkaisevaa on tuo hajonta: HDOP ja PDOP kuvaavat sitä, ja pienempi on parempi. Suuri määrä matalalla puiden tai rakennusten takana voi silti olla huono."
+ },
+ "gps-multipath": {
+  "ask": [
+   "Mitä monitie-eteneminen on?",
+   "Sijainti hyppii ison navetan vieressä",
+   "Miksi se ryömii peltihallien lähellä?",
+   "Signaali kimpoilee seinistä ja linja sekoaa siilon ja peltikaton vieressä"
+  ],
+  "answer": "Satelliittisignaalit kimpoavat seinistä, halleista, pellistä ja vedestä, ja vastaanotin pitää pidempää reittiä todellisena. Sijainti voi silloin hypätä tai RTK fix kadota. Kiinnitä antenni korkealle avoimeen näkymään, ja aja käsin isojen heijastavien pintojen vieressä."
+ },
+ "gps-trees": {
+  "ask": [
+   "Miksi RTK katoaa puiden alla?",
+   "Fix putoaa pensasaidan kohdalla",
+   "Metsän puoleisella sivulla tarkkuus hajoaa ja palaa kauempana",
+   "Näkeekö se lehtien läpi?"
+  ],
+  "answer": "Puut ja rakennukset peittävät ja heijastavat signaaleja, ja RTK:n pitää seurata satelliitteja katkoitta. Se putoaa floatille ja saa fixin taas, kun taivas avautuu. Ole siellä valmiina ohjaamaan käsin, ja tarkista linja ennen kuin luotat siihen."
+ },
+ "gps-solar-storm": {
+  "ask": [
+   "Voiko aurinkomyrsky häiritä GPS:ää?",
+   "Revontulet ja RTK on huono",
+   "Sotkeeko aurinko signaalia tänään?",
+   "Kaikki on asetettu kuten aina, mutta tarkkuus on surkea koko pitäjässä, voiko se olla aurinko?"
+  ],
+  "answer": "Voi. Voimakas myrsky yläilmakehässä voi kasvattaa virheitä noin metristä kymmeniin metreihin ilman korjausta ja katkaista RTK:n. Tarkista avaruussääraportti, esimerkiksi NOAA:n. Jos syy on se, odota; älä muuta asetuksiasi."
+ },
+ "gps-sbas": {
+  "ask": [
+   "Mikä on EGNOS tai WAAS?",
+   "Ilmainen korjaus satelliitista",
+   "Voinko ajaa ilman RTK:ta ilmaisella signaalilla?",
+   "Riittääkö EGNOS ruiskutukseen?"
+  ],
+  "answer": "Ne ovat ilmaisia satelliitin lähettämiä korjauksia: EGNOS Euroopassa, WAAS Pohjois-Amerikassa, muualla muita. Vedosta vetoon tarkkuus on suunnilleen 15–30 cm, ja linjat siirtyvät ajan myötä. Kelpaa karkeaan levitykseen, ei riviviljelyyn."
+ },
+ "gps-ppp": {
+  "ask": [
+   "Mikä on PPP-korjaus?",
+   "Korjaus ilman tukiasemaa",
+   "Ei tukiasemaa lähellä eikä kännykkäkenttää, saako hyvää tarkkuutta muuten?",
+   "Miksi PPP:llä kestää niin kauan asettua?"
+  ],
+  "answer": "PPP korjaa satelliittien radat ja kellot, joten lähellä ei tarvita tukiasemaa. Se yltää desimetreistä muutamaan senttiin, mutta sen pitää ensin konvergoitua: muutamasta minuutista puoleen tuntiin tai enemmän palvelusta riippuen. Odota sitä ennen kuin teet linjoja."
+ },
+ "rtk-float-to-fix": {
+  "ask": [
+   "Kuinka kauan RTK fixin saaminen kestää?",
+   "Käynnistyksen jälkeen yhä float",
+   "Tänä aamuna fix ei tule millään",
+   "Seison pihassa floatilla ja kello käy, pitääkö odottaa vai onko jotain vialla?"
+  ],
+  "answer": "Avoimella taivaalla ja hyvällä korjauksella fix tulee yleensä sekunneista muutamaan minuuttiin. Jos se pysyy floatilla, mene kauemmas puista ja rakennuksista ja tarkista, että korjausdataa tulee. Kaukainen tukiasema tai heijastukset hidastavat sitä."
+ },
+ "rtk-base-distance": {
+  "ask": [
+   "Kuinka kaukana RTK-tukiasema saa olla?",
+   "Tukiasema on 40 km päässä, käykö se?",
+   "Vaikuttaako etäisyys asemaan?",
+   "Valitsin ilmaisen aseman kaukaa ja fix on epävakaa, onko etäisyys syynä?"
+  ],
+  "answer": "Pidä se niin lähellä kuin voit; noin 10–20 km on yhden tukiaseman tavallinen mukava etäisyys. Virhe kasvaa matkan mukana, ja fix tulee hitaammin ja pysyy huonommin. Valitse lähin mountpoint tai verkko-RTK-palvelu."
+ },
+ "rtk-correction-age": {
+  "ask": [
+   "Mikä on korjauksen ikä?",
+   "Ikä vain nousee",
+   "Vanhat korjaukset, mitä se tarkoittaa?",
+   "Pieni luku korjauksen iästä meni kolmeenkymmeneen ja sitten fix katosi, miksi?"
+  ],
+  "answer": "Se on aika siitä, kun vastaanotin sai viimeksi käyttökelpoisen korjauksen. Yleensä se pysyy muutamassa sekunnissa. Jos se vain nousee, netti- tai radioyhteys on poikki; rajan jälkeen, usein 60 sekunnin, vastaanotin lakkaa käyttämästä sitä."
+ },
+ "rtk-vrs": {
+  "ask": [
+   "Mikä on VRS tai verkko-RTK?",
+   "Virtuaalitukiasema",
+   "Miksi palvelu haluaa sijaintini?",
+   "Toimittaja tarjoaa yhden mountpointin koko maahan lähiaseman sijaan, miten se toimii?"
+  ],
+  "answer": "Palvelu käyttää useita asemia ja tekee korjaukset sinun sijaintiisi, ikään kuin tukiasema olisi vieressä. Siksi vastaanottimen pitää lähettää sijaintinsa casterille. Jos lähetys on pois, sellainen mountpoint ei ehkä anna mitään."
+ },
+ "rtk-radio": {
+  "ask": [
+   "Voiko netin sijaan käyttää radiota?",
+   "Pelloillani ei ole kännykkäkenttää",
+   "Tukiasema ilman nettiä",
+   "Puhelin ei juuri kuulu täällä, voiko oman tukiaseman korjauksen lähettää suoraan?"
+  ],
+  "answer": "Voi, oma tukiasema voi lähettää korjauksen radiolla. Se vaatii hyvän yhteysvälin: mäet, puut ja rakennukset lyhentävät kantamaa, joten nosta radioantenni niin korkealle kuin voit. Sallitut taajuudet ja tehot määräytyvät paikallisista säännöistä."
+ },
+ "rtk-base-place": {
+  "ask": [
+   "Minne sijoitan tukiaseman?",
+   "Tukiasemani antaa huonon fixin, minne siirrän sen?",
+   "Haluan oman tukiaseman tilalle, katolle vai siiloon, mitä katson?",
+   "Tukiasema navettaan"
+  ],
+  "answer": "Sijoita antenni korkealle, avoin taivas joka suuntaan, kauas heijastavista peltikatoista, seinistä ja puista. Pidä se kaukana voimakkaista lähettimistä ja sähkölinjoista. Kiinnitä se jäykästi: jos antenni liikkuu vähänkin, linjasi liikkuvat mukana."
+ },
+ "rtk-base-position": {
+  "ask": [
+   "Miten saan tukiaseman paikan?",
+   "Koordinaatit omalle tukiasemalle",
+   "Mitä sijaintia tukiasemaan kirjoitetaan?",
+   "Tukiasema on pystyssä ja kysyy leveyttä, pituutta ja korkeutta, mistä saan tarkat?"
+  ],
+  "answer": "Paras on mitattu kiintopiste tai koordinaatit, jotka mitataan toisen tunnetun aseman korjauksella. Syötä ne sitten tukiasemaan kiinteäksi paikaksi. Mikä tahansa virhe siinä siirtää kaikkia sijaintejasi saman verran."
+ },
+ "rtk-survey-in": {
+  "ask": [
+   "Mikä on tukiaseman survey-in?",
+   "Tukiasema mittaa itseään",
+   "Tukiasema tekee yhä survey-iniä",
+   "Tukiasema on keskiarvoistanut ikuisuuden eikä ala lähettää, mitä se tekee?"
+  ],
+  "answer": "Tukiasema laskee paikkansa keskiarvona ennen kuin alkaa lähettää. Se on nopeaa, mutta tarkkaa vain metrin tai sitä huonommin, ja voi tulla ensi kerralla erilaiseksi. Riittää tälle päivälle; säilytettäviä linjoja varten tallenna yksi kiinteä paikka ja käytä aina sitä."
+ },
+ "rtk-base-moved": {
+  "ask": [
+   "Linjat siirtyivät, kun tukiasemaa siirrettiin",
+   "Kaikki vedot ovat pielessä tukiaseman siirron jälkeen",
+   "Siirsin tukiaseman toiseen paikkaan ja mikään ei enää täsmää",
+   "Käynnistimme tukiaseman talven jälkeen ja joka pelto on puoli metriä sivussa, miksi?"
+  ],
+  "answer": "Sijaintisi mitataan tukiaseman koordinaateista. Jos tukiasema siirtyi, se mitattiin uudelleen tai vaihdoit asemaa, kaikki siirtyy. Palauta vanha paikka, jos tallensit sen, tai tarkista tunnetulla merkillä ja siirrä linjat."
+ },
+ "gps-f9p-um982": {
+  "ask": [
+   "Mikä ero on F9P:llä ja UM982:lla?",
+   "Kumpi vastaanotinpiiri on parempi?",
+   "Olen ostamassa vastaanotinta, mikä erottaa F9P:n ja UM982:n?",
+   "Unicore vai u-blox"
+  ],
+  "answer": "Molemmat antavat sentin RTK:n. u-bloxin F9P:ssä on yksi antenni moduulia kohti, joten suunta vaatii kaksi moduulia. Unicoren UM982 ottaa kaksi antennia yhteen moduuliin ja antaa suunnan itse. Tarkista, että boksisi ja ohjelmisto tukevat ostamaasi."
+ },
+ "gps-update-rate": {
+  "ask": [
+   "Minkä GPS-päivitystaajuuden tarvitsen?",
+   "Sijainti päivittyy vain kerran sekunnissa",
+   "Kartta nykii ja ohjaus on laiska",
+   "Traktori liikkuu ruudulla askelin ja automatiikka reagoi myöhässä, kuinka usein sijainnin pitää tulla?"
+  ],
+  "answer": "Ohjaamista varten vastaanottimen pitäisi antaa noin 10 sijaintia sekunnissa. Jos niitä tulee 1 sekunnissa, ohjaus reagoi myöhässä ja kartta hyppii. Tarkista vastaanottimen asetukset ja lataa siihen oikea konfiguraatio."
+ },
+ "gps-shaking-still": {
+  "ask": [
+   "Sijainti hyppii paikallaan seistessä",
+   "Traktori vaeltaa ruudulla parkissa",
+   "Seisoo paikallaan, mutta piste tanssii",
+   "Olen pysähdyksissä pellolla ja sijainti liikkuu itsestään, mitä tarkistan?"
+  ],
+  "answer": "Katso, onko sinulla RTK fix; ilman sitä pieni vaeltelu on normaalia. Tarkista sitten, että antenni näkee avoimen taivaan, mikään metalli ei heijasta lähellä, korjaus tulee perille ja vastaanotin antaa 10 sijaintia sekunnissa."
+ },
+ "el-multimeter-volts": {
+  "ask": [
+   "Miten mittaan jännitteen?",
+   "Yleismittari traktorissa",
+   "Näytä, miten tarkistan, tuleeko virtaa",
+   "Ostin halvan mittarin ja haluan nähdä, tuleeko virta pistokkeeseen, minne johdot ja nuppi?"
+  ],
+  "answer": "Aseta mittari DC-voltteihin, musta johto COM-liittimeen, punainen V-liittimeen. Musta puhtaaseen maahan tai akun miinukseen, punainen mitattavaan kohtaan. Älä koskaan mittaa voltteja punainen johto A-liittimessä: siitä tulee oikosulku."
+ },
+ "el-continuity": {
+  "ask": [
+   "Miten testaan, onko johto poikki?",
+   "Piippaustesti mittarilla",
+   "Onko tämä kaapeli rikki sisältä?",
+   "Epäilen, että johtosarjassa on johto poikki eristeen sisällä, miten todistan sen?"
+  ],
+  "answer": "Kytke ensin virta pois. Aseta mittari läpimenotestiin, irrota molemmat päät ja kosketa saman johdon kumpaankin päähän yhdellä mittapäällä. Piippaus tarkoittaa ehjää, ei piippausta poikki. Heiluttele kaapelia kuunnellessasi."
+ },
+ "el-battery-voltage": {
+  "ask": [
+   "Mikä jännite akussa pitää olla?",
+   "Onko akku tyhjä?",
+   "Akku näyttää vähän, mitä nyt?",
+   "Elektroniikka käyttäytyy oudosti ja haluan tietää, onko akku ladattu ja lataako laturi"
+  ],
+  "answer": "Levossa noin 12,6 V on täysi, 12,2 V noin puolillaan, 12,0 V tai alle on lähes tyhjä. Moottorin käydessä odota noin 13,5–14,7 V; selvästi sen ulkopuolella tarkastuta latausjärjestelmä. 24 V koneissa luvut ovat kaksinkertaiset."
+ },
+ "el-voltage-drop": {
+  "ask": [
+   "Näyttö käynnistyy uudelleen startatessa",
+   "Kaikki buuttaa, kun startti pyörii",
+   "Boksi nollautuu joka startilla",
+   "Kun käännän avainta, tabletti ja ohjausboksi pimenevät ja palaavat, onko jotain rikki?"
+  ],
+  "answer": "Startti vetää jännitteen alas ja elektroniikka käynnistyy uudelleen. Tarkista akun varaus, puhdista ja kiristä akun ja maadoituksen liittimet ja ota syöttö suoraan akulta. Käynnistä moottori ensin ja kytke opastus vasta sitten."
+ },
+ "el-drop-test": {
+  "ask": [
+   "Miten löydän huonon maadoituksen?",
+   "Outoja vikoja joka puolella, ehkä maa?",
+   "Valot himmenevät, anturit antavat outoja lukemia ja viat tulevat ja menevät, miten testaan maadoitusliuskan?",
+   "Jännitehäviötesti"
+  ],
+  "answer": "Mittaa voltit akun miinuksen ja osan maadoituksen väliltä, kun osa on päällä ja ottaa virtaa. Yli noin 0,1–0,2 V viittaa huonoon maahan: avaa liitos, puhdista paljaalle metallille, kiristä ja mittaa uudelleen."
+ },
+ "el-fuse": {
+  "ask": [
+   "Sulake palaa koko ajan",
+   "Saanko laittaa isomman sulakkeen?",
+   "Sulake poksahti taas",
+   "Uusi sulake palaa heti, kun kytken työkoneboksin, laitanko vahvemman, että kestää?"
+  ],
+  "answer": "Älä koskaan laita isompaa sulaketta äläkä ohita sitä: johto voi silloin syttyä. Vaihda samanarvoiseen, ja jos se palaa taas, etsi oikosulku tai ylikuorma. Katso hankautunutta eristettä, vettä pistokkeissa ja mitä kytkit viimeksi."
+ },
+ "el-relay": {
+  "ask": [
+   "Miten testaan releen?",
+   "Rele naksahtaa, mutta mitään ei tapahdu",
+   "Onko tämä pieni musta kuutio kuollut?",
+   "Hydrauliikan lukko tai lohkorele ei toimi ja minulla on mittari, mitä mittaan pinneistä?"
+  ],
+  "answer": "Pinnit 85 ja 86 ovat kela, usein noin 50–120 ohmia. Pinnien 30 ja 87 pitää olla levossa auki ja kiinni, kun kelalle antaa 12 V. Pelkkä naksahdus ei todista kosketinten toimivan. Vaihto samanlaiseen releeseen on nopea testi."
+ },
+ "el-corroded-plug": {
+  "ask": [
+   "Pistoke on vihreä ja hapettunut",
+   "Liittimeen pääsi vettä",
+   "Liittimet ovat vihreän karstan peitossa",
+   "Vika palaa aina sateella ja yksi pistoke ohjaamon alla on mennyt sisältä vihreäksi, mitä teen?"
+  ],
+  "answer": "Katkaise virta, avaa pistoke ja anna kuivua. Puhdista pinnit kontaktisuihkeella ja pienellä harjalla; vaihda pahasti syöpyneet liittimet. Tiivistä kunnolla; vähän dielektristä rasvaa auttaa, mutta liika voi estää kosketuksen."
+ },
+ "el-crimp": {
+  "ask": [
+   "Miten teen hyvän johtoliitoksen?",
+   "Puristusliitin vai kierto ja teippi?",
+   "Korjaamani johto pettää taas viikossa",
+   "Johtosarjaan pitää laittaa uudet liittimet, jotka kestävät tärinän ja sään, miten teen sen?"
+  ],
+  "answer": "Käytä johdon koolle sopivaa liitintä ja kunnollista puristuspihtiä, ei yleispihtejä, ja vedä sitten kevyesti kokeeksi. Tiivistä liimallisella kutistesukalla tai tiiviillä liittimellä. Kiinnitä kaapeli, ettei se heilu tai hankaa."
+ },
+ "el-battery-safety": {
+  "ask": [
+   "Kumpi akkukaapeli irrotetaan ensin?",
+   "Akun turvallinen irrottaminen",
+   "Haluan irrottaa akun ennen korjausta",
+   "Akku pitää ottaa pois johtotöiden ajaksi, missä järjestyksessä, ettei kipinöi?"
+  ],
+  "answer": "Irrota maakaapeli, yleensä miinus, ensin ja kiinnitä se viimeisenä. Näin ei kipinöi, jos avain osuu metalliin. Käytä silmäsuojaimia ja pidä avotuli kaukana: akuista tulee kaasua, joka voi räjähtää."
+ },
+ "el-weld": {
+  "ask": [
+   "Hitsaus traktorissa, jossa on elektroniikkaa",
+   "Saako hitsata, kun opastus on asennettu?",
+   "Pitää hitsata vetoaisa, mitä irrotan?",
+   "Halkeama kiinnikkeessä pitää hitsata ja ohjausboksi ja näyttö ovat ohjaamossa, vaurioituvatko ne?"
+  ],
+  "answer": "Irrota akkukaapelit ja ohjausboksien pistokkeet ennen hitsausta, muuten hitsausvirta voi tuhota elektroniikan. Kiinnitä hitsauslaitteen maapuristin lähelle saumaa. Katso myös traktorin ja boksin ohjeet."
+ },
+ "el-water": {
+  "ask": [
+   "Elektroniikka kastui",
+   "Boksi on täynnä vettä",
+   "Painepesurin vettä meni ohjaamoboksiin",
+   "Katto vuoti yöllä ja ohjausboksi seisoo vedessä, voinko kytkeä sen päälle kokeeksi?"
+  ],
+  "answer": "Älä kytke sitä päälle. Katkaise virta, irrota pistokkeet, valuta vesi ja anna kuivua kokonaan, tarkista sitten pistokkeet lialta ja hapettumilta. Älä suuntaa painepesuria bokseihin ja liittimiin; tiivisteet vanhenevat ja vuotavat."
+ },
+ "el-interference": {
+  "ask": [
+   "Ohjaus nykii, kun radiota käyttää",
+   "Nykii, kun painan radiopuhelimen tangenttia",
+   "Jokin sähkö häiritsee ohjausta",
+   "Ratti potkii tai arvot hyppivät, kun majakka, puhallin tai radio on päällä, voiko olla häiriö?"
+  ],
+  "answer": "Sammuta epäillyt laitteet yksi kerrallaan, niin löydät syyllisen. Pidä anturi-, antenni- ja datakaapelit erillään virtakaapeleista, moottoreista ja radioantenneista; vähintään 1 m VHF-antennista on hyvä tavoite. Tarkista myös maadoitukset."
+ },
+ "el-fault-order": {
+  "ask": [
+   "Mistä aloitan vian etsimisen?",
+   "Mikään ei toimi, mitä ensin?",
+   "Vianetsinnän järjestys sähköviassa",
+   "Järjestelmä toimi eilen ja tänään se on puolikuollut, en tiedä, mistä aloittaa"
+  ],
+  "answer": "Kysy ensin, mitä muutettiin viimeksi. Tarkista sitten tässä järjestyksessä: virta ja sulake, maadoitus, näkyvät pistokkeet ja kaapelit, ja vasta sitten boksi tai asetukset. Muuta yksi asia kerrallaan ja testaa uudelleen."
+ },
+ "el-battery-drain": {
+  "ask": [
+   "Akku tyhjenee seistessä",
+   "Jokin imee akun yön aikana",
+   "Viikonlopun jälkeen ihan kuollut",
+   "Traktori ei käynnisty muutaman päivän päästä opastuksen asennuksesta, miten löydän virtaa syövän?"
+  ],
+  "answer": "Jokin jää päälle. Tarkista, että opastusboksi saa virran katkaisimen kautta. Vian löytämiseksi mittauta akun virta, kun kaikki on pois päältä, ja irrota sitten sulake kerrallaan, kunnes virta putoaa."
+ },
+ "el-can-60-ohm": {
+  "ask": [
+   "Miten tarkistan CAN-väylän vastuksen?",
+   "CAN-päätevastuksen testi",
+   "ISOBUS- tai ohjausväylä on kuollut, mitä mittaan?",
+   "Käskettiin mitata CAN high ja CAN low väliltä kaikki sammutettuna, mikä luku pitäisi tulla?"
+  ],
+  "answer": "Virta pois, mittaa CAN high ja CAN low väliltä. Noin 60 ohmia on oikein: kaksi 120 ohmin päätevastusta. Noin 120 tarkoittaa, että yksi puuttuu tai on rikki, noin 40 yksi liikaa, lähellä nollaa oikosulku, ei lukemaa katkos."
+ },
+ "el-ethernet-cable": {
+  "ask": [
+   "Verkkokaapelissa ei ole yhteyttä",
+   "Verkkoportin valo ei syty",
+   "Boksi ja tabletti eivät näe toisiaan",
+   "Kytkin verkkokaapelin näytön ja ohjausboksin väliin eikä liittimessä pala valoa, mitä nyt?"
+  ],
+  "answer": "Pimeä linkkivalo tarkoittaa, ettei fyysistä yhteyttä ole: tarkista, että molemmissa päissä on virta, paina liittimet, kunnes ne naksahtavat, ja kokeile toista kaapelia. Verkkokaapeli saa olla jopa 100 m, mutta ohjaamossa tärinä ja taipuneet pinnit ovat yleisin vaiva."
+ },
+ "el-wifi-range": {
+  "ask": [
+   "WiFi ei kanna pellolle",
+   "Heikko WiFi ohjaamossa",
+   "Signaali katoaa hallin takana",
+   "Näyttö kadottaa kännykän tai tilan verkon heti, kun ajan pois tai suljen peltiovet, miksi?"
+  ],
+  "answer": "WiFi tarvitsee selvän näköyhteyden; metalli, seinät ja etäisyys katkaisevat sen nopeasti. 2.4 GHz kantaa yleensä pidemmälle kuin 5 GHz. Pellolla käytä kännykän nettijakoa tai modeemia ohjaamossa, älä tilan reititintä."
+ },
+ "el-usb-12v": {
+  "ask": [
+   "Älä kytke USB:tä ja 12 V:a yhtä aikaa",
+   "Piirilevyn päivitys USB:n kautta",
+   "Voinko kytkeä läppärin, kun boksissa on virta?",
+   "Haluan päivittää ohjauslevyn ohjelmiston läppärillä sen ollessa traktorissa, onko vaaraa?"
+  ],
+  "answer": "Yleisellä AgOpenGPS All-in-One -levyllä älä kytke USB:tä Teensyyn, kun levyllä on 12 V: se voi rikkoa osia. Kytke 12 V ensin pois, ellei levyä ole muokattu sitä varten tai käytä USB-erotinta."
+ },
+ "iso-what": {
+  "ask": [
+   "Mikä on ISOBUS?",
+   "Selitä ISOBUS yksinkertaisesti",
+   "Uusi ruiskuni on ISOBUS, mitä se antaa verrattuna vanhaan omalla boksillaan?",
+   "Yksi pistoke kaikille koneille"
+  ],
+  "answer": "Yhteinen kieli traktoreille, työkoneille ja näytöille, määritelty standardissa ISO 11783, niin että yksi näyttö ohjaa eri merkkien koneita. Kaikissa laitteissa ei ole kaikkia toimintoja: vain se, mitä kaikki osat tukevat, toimii."
+ },
+ "iso-ut": {
+  "ask": [
+   "Mikä on Universal Terminal?",
+   "Mitä UT näytöllä tarkoittaa?",
+   "Miksi työkoneen valikko ilmestyy näytölleni?",
+   "Myyjä puhuu UT:sta ja virtuaalinäytöstä, mikä se on ja mitä se tekee koneen kanssa?"
+  ],
+  "answer": "UT, eli virtuaaliterminaali, on näyttö, joka näyttää työkoneen omat sivut ja ottaa vastaan kosketuksesi. Työkone lähettää sivut sille, joten yksi näyttö voi ohjata monia työkoneita."
+ },
+ "iso-task-controller": {
+  "ask": [
+   "Mitä ovat TC-BAS, TC-GEO ja TC-SC?",
+   "Task Controllerin tasot",
+   "Mitä tarvitsen automaattiseen lohko-ohjaukseen ISOBUSilla?",
+   "Esitteessä on kolme task controller -lajia enkä tiedä, mitä tarvitsen lohko-ohjaukseen tai määränsäätöön"
+  ],
+  "answer": "TC-BAS tallentaa tehdyn työn kokonaismäärät. TC-GEO toimii sijaintien kanssa, kuten levityskartat. TC-SC kytkee lohkot automaattisesti sijainnin ja päällekkäisyyden mukaan. Sekä näytön että työkoneen pitää tukea sitä, jonka haluat."
+ },
+ "iso-aux": {
+  "ask": [
+   "Ohjaussauva työkoneen käyttöön",
+   "Mikä on AUX-N?",
+   "Vivun napit eivät tee mitään työkoneelle",
+   "Haluan taittaa ruiskun ja kytkeä lohkot traktorin ohjaussauvalla tai kytkinrasialla, mitä sen pitää tukea?"
+  ],
+  "answer": "Lisäohjaus antaa ohjaussauvan tai kytkinrasian käyttää työkoneen toimintoja; ne määrität näytöllä. On vanha, AUX-O, ja uusi, AUX-N, eivätkä ne toimi keskenään. Molempien puolten pitää olla samaa."
+ },
+ "iso-tim": {
+  "ask": [
+   "Mikä on TIM?",
+   "Työkone ohjaa traktoria",
+   "Paalaimen pitäisi itse pysäyttää traktori",
+   "Kuulin, että työkone voi muuttaa traktorin nopeutta tai käyttää sen hydrauliikkaa itse, miten se tehdään?"
+  ],
+  "answer": "TIM, Tractor Implement Management, antaa työkoneen ohjata traktorin toimintoja, kuten nopeutta tai ulkohydrauliikan venttiilejä. Sekä traktorin että työkoneen pitää olla sertifioitu, ja ne tarkistavat toisensa ennen toimintaa. Ole valmiina ottamaan ohjat."
+ },
+ "iso-stop-button": {
+  "ask": [
+   "Mikä on ISOBUSin pysäytysnappi?",
+   "ISB-nappi",
+   "Iso punainen nappi työkoneelle",
+   "Ohjaamossa on nappi, jossa lukee ISB, mitä se sammuttaa, jos työkoneen sivu ei ole näytöllä?"
+  ],
+  "answer": "ISB, ISOBUS-pikanappi, sammuttaa työkoneen toimintoja, vaikka koneen sivu ei olisi näkyvissä. Mitä se pysäyttää, vaihtelee koneittain, joten lue sen ohje ja kokeile. Se ei ole täysi hätäpysäytys."
+ },
+ "iso-aef-database": {
+  "ask": [
+   "Toimiiko työkone traktorini kanssa?",
+   "AEF-tietokannan tarkistus",
+   "Sopivatko nämä kaksi yhteen?",
+   "Ennen kuin ostan käytetyn kylvökoneen, haluan tietää, mitkä toiminnot toimivat näytölläni, mistä katson?"
+  ],
+  "answer": "Katso AEF ISOBUS Database netistä tai sen sovelluksesta: valitse traktori, näyttö ja työkone, niin se näyttää, mitkä toiminnot toimivat yhdessä. Listatut tuotteet ovat sertifioituja; listaamaton voi silti toimia, mutta sitä ei ole todennettu."
+ },
+ "iso-connectors": {
+  "ask": [
+   "Mitä ISOBUS-pistokkeita on?",
+   "Se pyöreä 9-napainen pistoke",
+   "Mikä ero takapistorasialla ja ohjaamon pistorasialla on?",
+   "Takana on iso pyöreä pistorasia ja ohjaamossa pienempi, mitä kumpaankin kytketään?"
+  ],
+  "answer": "Työkone kytketään takana olevaan 9-napaiseen irtoavaan pistorasiaan; se irtoaa, jos vetokytkentä pettää. Ohjaamon pistorasia on näytölle tai lisäboksille. Laita suojatulppa, kun et käytä, ja pidä lika ja vesi poissa."
+ },
+ "iso-no-show": {
+  "ask": [
+   "Työkone ei näy näytöllä",
+   "Kytkin pistokkeen ja näyttö pysyy tyhjänä",
+   "Ruisku on kytkettynä, mutta sivua ei tule ja on kulunut aikaa, mitä tarkistan?",
+   "ISOBUS-kone puuttuu"
+  ],
+  "answer": "Odota ensin: työkoneen ensimmäinen lataus voi kestää useita minuutteja. Tarkista sitten, että pistoke on kunnolla lukittu, pinnit puhtaat, virta-avain ja työkoneen virta päällä ja sulakkeet ehjät. Käynnistä uudelleen kone kytkettynä ja tarkista, että UT-toiminto on käytössä."
+ },
+ "iso-two-terminals": {
+  "ask": [
+   "Minulla on kaksi ISOBUS-näyttöä",
+   "Työkone avautuu väärälle näytölle",
+   "Siirrä työkone toiselle näytölle",
+   "Traktorissa on oma näyttö ja minulla omani, ja koneen sivut tulevat aina väärään, miten valitsen?"
+  ],
+  "answer": "Jokaisella näytöllä on väylällä numero. Monessa työkoneessa on asetus, kuten \"VT number\" tai \"preferred VT\", joka valitsee yhden. Aseta se koneen valikossa, tai kytke näyttötoiminto pois siitä näytöstä, jota et halua."
+ },
+ "iso-isoxml": {
+  "ask": [
+   "Mitä ovat ISO-XML ja TASKDATA?",
+   "Työn lataaminen tikulta",
+   "Näyttö ei löydä työtiedostoani",
+   "Tilaohjelma vei jotain USB-tikulle, mutta näyttö ei näytä töitä, mitä tikulla pitää olla?"
+  ],
+  "answer": "ISO-XML on ISOBUSin tiedostomuoto pelloille ja töille, päätiedostona TASKDATA.XML, yleensä TASKDATA-kansiossa. Laita kansio tikun juureen. Jos sitä ei hyväksytä, tarkista, mitä formaattiversiota näyttösi tukee."
+ },
+ "iso-prescription": {
+  "ask": [
+   "Miten käytän levityskarttaa?",
+   "Vaihteleva määrä kartalta",
+   "Levittimen pitäisi muuttaa määrää pellon vyöhykkeittäin",
+   "Sain lannoituksen vyöhykekartan ja haluan, että työkone seuraa sitä, mitä tarvitsen?"
+  ],
+  "answer": "Tarvitset työkoneen, joka ottaa vastaan määräsignaalin, näytön, jossa on TC-GEO tai oma karttatoiminto, ja kartan muodossa, jota se lukee, ISO-XML tai shapefile. Tarkista yksiköt ja oletusmäärä ja seuraa ensimmäistä ajoa."
+ },
+ "iso-non-isobus": {
+  "ask": [
+   "Työkoneessani ei ole ISOBUSia",
+   "Vanha ruisku, voiko sitä käyttää?",
+   "Lohko-ohjaus vanhaan koneeseen",
+   "Vanhassa ruiskussa on oma kytkinrasia, voiko opastus tehdä sille jotain vai pitääkö ostaa uusi?"
+  ],
+  "answer": "Opastus ja peittokartta toimivat minkä tahansa työkoneen kanssa. Automaattilohkoihin tarvitaan sähköventtiilit ja ohjain, joka ottaa komentoja: jälkiasennettava ISOBUS-ohjainyksikkö tai lohkoboksi. Kysy, mikä sopii koneeseesi."
+ },
+ "tyre-pressure": {
+  "ask": [
+   "Mikä paine traktorin renkaissa pitää olla?",
+   "Renkaat näyttävät pehmeiltä, onko se oikein?",
+   "Montako baaria takarenkaisiin?",
+   "Laitan raskaan koneen perään enkä tiedä, mihin paineeseen pumppaan"
+  ],
+  "answer": "Yhtä ainoaa lukua ei ole. Selvitä kunkin renkaan kuorma ja ota paine rengasvalmistajan taulukosta sille kuormalle ja nopeudelle. Pellolla käytä taulukon alinta sallittua, pidon ja vähäisemmän tiivistymisen takia. Tarkista kylmistä renkaista."
+ },
+ "tyre-pressure-road": {
+  "ask": [
+   "Eri paine tiellä ja pellolla?",
+   "Pumppaanko lisää ennen tielle lähtöä?",
+   "Renkaat kuluvat asvaltilla nopeasti",
+   "Ajan puolet päivästä tiellä ja puolet kynnän, yksi paine vai kaksi?"
+  ],
+  "answer": "Kyllä, jos rengastaulukko niin sanoo. Pelto haluaa matalan paineen, se säästää maata ja pitää paremmin; nopea tieajo tarvitsee enemmän lämpöä ja kulumista vastaan. Liian matala kuormaan tai nopeuteen nähden rikkoo renkaan. Säädä työtä vaihtaessa, tai käytä valmistajan lukua raskaampaan tapaukseen."
+ },
+ "ballast": {
+  "ask": [
+   "Paljonko painoa eteen ja taakse?",
+   "Keula kevenee, kun nostan",
+   "Tarvitsenko lisäpainoja?",
+   "Kylvökone takana ohjaus tuntuu olemattomalta, mitä teen painoille?"
+  ],
+  "answer": "Vain sen verran kuin työ tarvitsee. Ohjeena: etuvetotraktorissa 35–40 prosenttia painosta on edessä, ilman etuvetoa 25–35. Nostolaitekone vaatii enemmän eteen, muuten et pysty ohjaamaan. Liika paino kuluttaa polttoainetta ja tiivistää maata. Käyttöohjeessa on luvut."
+ },
+ "wheel-slip-measure": {
+  "ask": [
+   "Miten mittaan pyörien luiston?",
+   "Luistavatko pyörät liikaa?",
+   "Luistotesti pellolla",
+   "Tässä vanhassa traktorissa ei ole luistomittaria, voiko sen laskea pellolla?"
+  ],
+  "answer": "Merkitse takarengas ja kaksi kohtaa pellolle. Laske kierrokset niiden välillä työkone työssä, sitten uudelleen työkone nostettuna. Vähennä toinen toisesta, jaa ensimmäisellä luvulla ja kerro sadalla, 100. Jos työssä on 10 kierrosta ja nostettuna 9, se on 10 prosenttia."
+ },
+ "wheel-slip-value": {
+  "ask": [
+   "Paljonko luistoa on hyvä?",
+   "Pyörät sutivat vetäessä",
+   "Luisto on 20 prosenttia, mitä nyt?",
+   "Luulin, ettei pyörien pidä luistaa muokatessa ollenkaan, pitääkö paikkansa?"
+  ],
+  "answer": "Vähän luistoa kuuluu asiaan: pellolla noin 8–12 prosenttia etuvedolla, 10–15 takavedolla. Jos enemmän, lisää painoa, laske painetta rengastaulukon rajoissa tai kevennä kuormaa. Alle 8 prosenttia tarkoittaa yleensä, että mukana on liikaa painoa."
+ },
+ "power-hop": {
+  "ask": [
+   "Traktori pomppii ja hyppii vetäessä",
+   "Hyppii kuin hevonen kuivassa maassa",
+   "Miten lopetan pomppimisen kuorman alla?",
+   "Kun vedän kovaa kuivalla sängellä, koko traktori alkaa pomppia ja joudun helpottamaan"
+  ],
+  "answer": "Helpota heti, pomppiminen rasittaa voimansiirtoa. Aseta sitten kaikki renkaat taulukon paineeseen kunkin akselin kuorman mukaan. Jos etuvetotraktori pomppii yhä, nosta eturenkaiden painetta renkaan enimmäisarvoon asti ja pidä takana matala. Tarkista myös painonjako."
+ },
+ "four-wheel-drive": {
+  "ask": [
+   "Milloin käytän nelivetoa?",
+   "Voiko etuvedon pitää päällä koko päivän?",
+   "Eturenkaat kuluvat kovin nopeasti",
+   "Ajan kärryllä märän pellon yli ja sitten kotiin, jätänkö etuvedon päälle?"
+  ],
+  "answer": "Kytke, kun tarvitset vetoa: märkä tai pehmeä maa, raskas veto, rinteet, kuormaajatyö pehmeällä. Ota pois kovalla tiellä, jossa eturenkaat kuluvat nopeasti ja voimansiirto rasittuu. Kytke ohjekirjan mukaan, älä tienopeudessa."
+ },
+ "diff-lock": {
+  "ask": [
+   "Milloin käytän tasauspyörästön lukkoa?",
+   "Toinen takapyörä sutii ja toinen seisoo",
+   "Olen jumissa ja yksi pyörä pyörii",
+   "Voinko vain tallata lukon päälle, kun pyörä sutii?"
+  ],
+  "answer": "Käytä sitä, kun toinen takapyörä alkaa luistaa, hiljaisella nopeudella. Älä kytke, kun toinen pyörii nopeasti ja toinen seisoo; pysäytä pyörät ensin. Vapauta ennen kääntymistä äläkä koskaan käytä tienopeudessa, muuten et pysty ohjaamaan."
+ },
+ "hitch-draft-position": {
+  "ask": [
+   "Mikä on vetovastus- ja asentosäätö?",
+   "Mitä vipua käytän kyntöön?",
+   "Työsyvyys muuttuu itsestään",
+   "Laitoin niittokoneen ja se nousee ja laskee itsestään, mikä säätö on väärin?"
+  ],
+  "answer": "Asentosäätö pitää nostolaitteen yhdellä korkeudella: käytä sitä niittokoneisiin, levittimiin, ruiskuihin ja siirtoajoon. Vetovastussäätö nostaa ja laskee vähän pitääkseen vedon tasaisena, auroille ja äkeille. Asentotyössä laita vetovastusvipu aivan alas."
+ },
+ "top-link": {
+  "ask": [
+   "Kuinka pitkä työntövarren pitää olla?",
+   "Työkone ei ole suorassa",
+   "Äkeen etuosa kaivaa syvemmälle kuin takaosa",
+   "Aura menee kärjellä maahan, mutta takaosa tuskin koskee, mitä kierrän?"
+  ],
+  "answer": "Pidennä tai lyhennä, kunnes runko on vaakasuorassa työsyvyydessä; oikea pituus on eri koneilla eri. Myös traktorin reiät vaikuttavat: ylempi reikä saa vetovastussäädön reagoimaan enemmän, alempi on tavallinen ilman sitä. Katso molempien ohjekirjat."
+ },
+ "implement-attach": {
+  "ask": [
+   "Miten kytken nostolaitekoneen turvallisesti?",
+   "Nostovarsien tapit eivät osu kohdalle",
+   "Seisonko välissä, kun peruutan?",
+   "Olen yksin ja pitää saada nostovarret levittimen tappeihin"
+  ],
+  "answer": "Tee se tasaisella kovalla pohjalla. Älä koskaan seiso traktorin ja koneen välissä, ellei seisontajarru ole päällä, ja sammuta moottori ennen tappien laittamista. Kytkemisen jälkeen nosta hitaasti ja tarkista, ettei mikään ota kiinni, tartu ohjaamoon tai vedä nivelakselia irti."
+ },
+ "pto-speed": {
+  "ask": [
+   "540 vai 1000 voimanotto, kumpi?",
+   "Nivelakseli ei sovi tappiin",
+   "Montako uraa on 540:ssa?",
+   "Ostin käytetyn levittimen enkä tiedä, millä nopeudella sitä käytetään"
+  ],
+  "answer": "Käytä nopeutta, jolle kone on tehty, se näkyy koneessa tai ohjekirjassa. 540-tapissa on yleensä 6 uraa, 1000-tapissa 20 tai 21. Älä koskaan liitä niitä sovittimella: 540-koneen pyörittäminen 1000:lla voi rikkoa sen ja sinkoilla osia."
+ },
+ "pto-shaft-length": {
+  "ask": [
+   "Kuinka pitkä nivelakselin pitää olla?",
+   "Nivelakseli paukkuu, kun nostan",
+   "Pitääkö akselia katkaista?",
+   "Täydessä kääntökulmassa ja nostettuna akseli on melkein irti tai painuu pohjaan"
+  ],
+  "answer": "Se ei saa koskaan pohjata, ja ääriasennossa putkien pitää yhä olla reilusti päällekkäin koko nosto- ja kääntöalueella. Tarkista hitaasti moottori sammutettuna. Suojusten pitää peittää akseli molemmilla pituuksilla ja olla ketjutettu. Lyhennä vain akselin valmistajan ohjeen mukaan."
+ },
+ "coupler-will-not-connect": {
+  "ask": [
+   "Hydrauliikan pikaliitin ei mene kiinni",
+   "Letku ei painu pesään",
+   "Urospää on kivikova",
+   "Letku oli auringossa eilisestä ja nyt en saa sitä kiinni traktoriin"
+  ],
+  "answer": "Järjestelmään on jäänyt painetta. Laske työkone, sammuta moottori ja liikuta kyseisen venttiilin vipua edestakaisin. Puhdista molemmat päät ja paina ne yhteen. Auringossa ollut letku pitää myös painetta. Älä koskaan avaa liitosta paineen alaisena: öljy menee ihon läpi."
+ },
+ "slow-lift": {
+  "ask": [
+   "Hydrauliikka on hidas tai heikko",
+   "Nostolaite tuskin nousee",
+   "Kylmänä nostaa hyvin, lämpimänä ei",
+   "Aamulla aura nousee hitaasti ja välillä nykii, mikä vikana?"
+  ],
+  "answer": "Tarkista ensin öljyn määrä, sitten hydrauliikkasuodatin ja imusihti. Nykivä liike tarkoittaa, että ilmaa pääsee sisään: etsi vuotoja imupuolelta. Jos öljy ja suodattimet ovat kunnossa, mittauta pumpun ja ylipaineventtiilin paine."
+ },
+ "hydraulic-oil-warm": {
+  "ask": [
+   "Pitääkö hydrauliöljy lämmittää?",
+   "Hydrauliikka nykii pakkasaamuna",
+   "Vaihteisto on talvella jäykkä",
+   "Ulkona on kova pakkanen, kuinka kauan traktorin pitää käydä ennen työtä?"
+  ],
+  "answer": "Kyllä. Käytä moottoria noin puolikierroksilla ilman kuormaa ennen raskasta työtä; monessa traktorissa sama öljy syöttää vaihteistoa ja nostolaitetta, ja kylmänä käyttö voi rikkoa ne. Muutama minuutti voi riittää leudolla säällä, yli 20 kovassa pakkasessa. Ohjekirja antaa ajat."
+ },
+ "hydraulic-oil-hot": {
+  "ask": [
+   "Hydrauliöljy kuumenee kovasti",
+   "Hydrauliikan lämpövaroitus",
+   "Vipua pidetään ja se ulvoo",
+   "Puhallin ja hydraulimoottori käyvät koko päivän ja öljy on liian kuumaa koskea"
+  ],
+  "answer": "Älä pidä vipua, kun sylinteri on päässä: öljy puskee silloin ylipaineventtiilin läpi ja kuumenee. Puhdista öljynjäähdytin ja sihdit, tarkista öljyn määrä ja katso, että työkoneen virtausasetus ja paluuliitäntä vastaavat sen ohjekirjaa."
+ },
+ "hydraulic-leak": {
+  "ask": [
+   "Miten etsin hydrauliikkavuodon turvallisesti?",
+   "Traktorin alle tippuu öljyä",
+   "Putkesta suihkuaa hienoa sumua",
+   "Sylinterin putki on märkä, voiko sitä tunnustella käsin?"
+  ],
+  "answer": "Älä koskaan etsi sitä kädellä: neulanreiän suihku voi lävistää ihon. Sammuta moottori, laske työkone, päästä paine pois ja katso sitten. Suihkun paikantamiseen vie pahvinpalaa letkua pitkin. Vaihda vaurioituneet letkut; älä paikkaa niitä."
+ },
+ "save-fuel": {
+  "ask": [
+   "Miten säästän dieseliä?",
+   "Traktori juo polttoainetta",
+   "Tarvitaanko täysiä kierroksia?",
+   "Äestän isolla traktorilla täydellä kaasulla, onko halvempaa tapaa?"
+  ],
+  "answer": "Kevyessä vetotyössä vaihda vaihdetta ylemmäs ja ota kaasu takaisin 70–80 prosenttiin nimelliskierroksista: se säästää usein noin 10 prosenttia. Ei silloin, kun voimanotto tarvitsee nopeutensa. Jos savuttaa mustaa tai ei kiihdy kaasua lisätessä, vaihda pienemmälle."
+ },
+ "engine-does-not-crank": {
+  "ask": [
+   "Mitään ei tapahdu, kun käännän avainta",
+   "Startti vain naksuttaa",
+   "Moottori pyörii hyvin laiskasti",
+   "Käännän avainta ja on hiljaista, valot syttyvät, mutta moottori ei liikahda"
+  ],
+  "answer": "Tarkista ensin turvakytkimet: kytkin tai jarru pohjassa, voimanotto pois, vivut vapaalla, istut penkillä. Naksutus tai hidas pyöriminen tarkoittaa heikkoa akkua tai huonoa kaapelia: puhdista ja kiristä kengät ja lataa. Älä koskaan oikosulje startin napoja, traktori voi ajaa päällesi."
+ },
+ "cranks-no-start": {
+  "ask": [
+   "Moottori pyörii, mutta ei käynnisty",
+   "Starttaa ja starttaa eikä syty",
+   "Akku on hyvä, mutta ei lähde",
+   "Eilen kävi hienosti, tänään pyörii hyvin mutta ei lähde käyntiin, mitä tarkistan?"
+  ],
+  "answer": "Tarkista, että polttoainetta on ja hana auki, ja valuta vesi erottimesta. Tukkeutunut suodatin tai ilma putkissa estää myös, varsinkin tankin ajamisen tyhjäksi jälkeen. Pakkasella odota hehkun merkkivalon sammumista. Älä startaa pitkään; anna startin jäähtyä yritysten välillä."
+ },
+ "bleed-fuel": {
+  "ask": [
+   "Diesel loppui, miten ilmaan sen?",
+   "Ilmaa polttoainejärjestelmässä",
+   "Sammuu suodattimen vaihdon jälkeen",
+   "Tankki tyhjeni päisteessä, täytin sen eikä vieläkään käy"
+  ],
+  "answer": "Täytä tankki ja avaa polttoainehana. Monessa traktorissa on käsipumppu tai se ilmaa itsensä; muuten avaa suodattimen ilmausruuvi ja pumppaa, kunnes kuplia ei tule. Älä koskaan löysää suuttimille meneviä putkia: niiden paine menee ihon läpi. Ohjekirja näyttää ruuvin."
+ },
+ "cold-start": {
+  "ask": [
+   "Miten käynnistän dieselin kovassa pakkasessa?",
+   "Ei lähde kylmässä",
+   "Voiko siihen suihkuttaa starttisprayta?",
+   "Ulkona on viisitoista astetta pakkasta ja vanha traktori vain yskii, voiko auttaa?"
+  ],
+  "answer": "Käytä hehkutulppia tai lämmitintä ja odota valoa, tai kytke lohkolämmitin muutamaksi tunniksi. Pidä akku ladattuna ja käytä talvipolttoainetta ja -öljyä. Älä koskaan suihkuta starttisprayta moottoriin, jossa on hehkutulpat tai imusarjan lämmitin: se voi räjähtää."
+ },
+ "diesel-gelling": {
+  "ask": [
+   "Diesel on sakeutunut pakkasessa",
+   "Polttoainesuodatin on parafiinin tukkima",
+   "Käynnistyy ja sammuu minuutin päästä pakkasella",
+   "Kova pakkanen yöllä eikä polttoaine kulje, voiko suodatinta lämmittää liekillä?"
+  ],
+  "answer": "Älä koskaan käytä liekkiä tai kuumailmaa suodattimeen tai tankkiin. Siirrä traktori lämpimään tai odota leudompaa säätä, vaihda sitten uusi suodatin. Tankkaa talvidieseliä ennen pakkasia; hyytymisenestoaine auttaa estämään, mutta se lisätään ennen kuin polttoaine sakenee."
+ },
+ "water-in-diesel": {
+  "ask": [
+   "Dieselissä on vettä",
+   "Vesivaroitus tai erottimen kuppi on täynnä",
+   "Sameaa polttoainetta lasikupissa",
+   "Suodattimen alla pienessä kupissa näkyy pisaroita ja likaa, miten saan ne pois?"
+  ],
+  "answer": "Moottori sammutettuna avaa vedenerottimen alla oleva tyhjennys, kunnes tulee puhdasta polttoainetta, ja sulje varovasti. Tarkista päivittäin. Jos vettä tulee yhä, traktorin tankki tai varasto on likaantunut. Pidä tankit täysinä kylmällä kostealla säällä kondenssin vähentämiseksi."
+ },
+ "overheating": {
+  "ask": [
+   "Moottori kuumenee liikaa, mitä teen?",
+   "Lämpömittari on punaisella",
+   "Konepellin alta tulee höyryä",
+   "Niitän helteellä ja neula nousee huippuun ja varoitus syttyy"
+  ],
+  "answer": "Lopeta työ, pysäköi turvallisesti ja anna käydä joutokäyntiä ilman kuormaa muutama minuutti, sammuta sitten. Älä avaa jäähdyttimen korkkia kuumana: polttava höyry purkautuu. Jäähtyneenä tarkista jäähdytysneste, hihna ja sihtien ja jäähdyttimen lika. Jos neste tai hihna on poissa, sammuta heti."
+ },
+ "radiator-cleaning": {
+  "ask": [
+   "Miten puhdistan jäähdyttimen?",
+   "Sihdit ovat ruumenten tukkimat",
+   "Pöly tukkii säleikön",
+   "Olkitöissä lämpö hiipii ylös joka tunti, mitä puhdistan ja miten?"
+  ],
+  "answer": "Sammuta ensin moottori. Vedä sihdit ulos ja puhdista ne, tarkista sitten jäähdyttimet ja kennot takaa: hydrauliikan ja ilmastoinnin kennot tukkeutuvat myös. Käytä mietoa ilmaa tai vettä, kova suihku taivuttaa lamellit. Pölyssä tarkista monta kertaa päivässä."
+ },
+ "black-smoke": {
+  "ask": [
+   "Pakoputkesta tulee mustaa savua",
+   "Savuttaa mustaa kuorman alla",
+   "Onko musta savu paha?",
+   "Kun vedän raskasta lautasäestä, se syöksee mustia pilviä, enemmän kuin ennen"
+  ],
+  "answer": "Musta savu tarkoittaa liikaa polttoainetta ilmaan nähden. Vaihda pienemmälle tai kevennä kuormaa, tarkista sitten ilmansuodatin. Jos savuttaa yhä, tarkistuta polttoaineen laatu ja suuttimet."
+ },
+ "white-smoke": {
+  "ask": [
+   "Valkoista savua pakoputkesta",
+   "Puskee valkoista käynnistäessä",
+   "Savu haisee raa'alta dieseliltä",
+   "Pakkasaamuina tulee valkoista savua, onko se ongelma ja milloin pitää huolestua?"
+  ],
+  "answer": "Vähän kylmäkäynnistyksessä, joka häviää lämmetessä, on yleensä harmitonta. Pysyvä valkoinen savu voi olla palamatonta polttoainetta huonosta suuttimesta tai polttoaineesta, tai jäähdytysnestettä moottorissa. Jos nesteen taso laskee, pysäytä ja tarkistuta."
+ },
+ "blue-smoke": {
+  "ask": [
+   "Sinistä savua pakoputkesta",
+   "Moottori polttaa öljyä",
+   "Lisään öljyä jatkuvasti ja savuttaa sinistä",
+   "Öljynvaihdon jälkeen savuttaa sinistä, laitoinko liikaa?"
+  ],
+  "answer": "Sininen savu on palavaa öljyä. Tarkista määrä: liika öljy tai väärä laatu voi aiheuttaa sen. Jos määrä on oikea ja savu jatkuu, männänrenkaat tai venttiilitiivisteet voivat olla kuluneet, joten tarkistuta."
+ },
+ "oil-pressure-lamp": {
+  "ask": [
+   "Öljynpaineen merkkivalo syttyi",
+   "Punainen öljykannu palaa työn aikana",
+   "Painemittari putosi",
+   "Punainen öljyvalo välähti ja jäi palamaan keskelle peltoa, mitä nyt?"
+  ],
+  "answer": "Sammuta moottori heti. Odota, tarkista sitten öljyn määrä tasaisella maalla ja etsi vuotoja. Lisää, jos on vähän. Jos valo jää palamaan, vaikka määrä on oikea, älä käytä moottoria: hinauta tai kutsu asentaja, muuten moottori voi tuhoutua."
+ },
+ "warning-lamps": {
+  "ask": [
+   "Mitä varoitusvalot tarkoittavat?",
+   "Mittaristoon syttyi valo",
+   "Pitääkö tämän valon takia pysähtyä?",
+   "Outo oranssi merkki syttyi ja traktori käy hyvin, voiko jatkaa?"
+  ],
+  "answer": "Punainen tarkoittaa, että pysähdy heti ja etsi syy, yleensä öljynpaine, lämpö tai jarrut. Keltainen tai oranssi tarkoittaa varovaisuutta ja pikaista tarkistusta. Käynnistyksen jälkeen palamaan jäävä valo pitää tarkistaa. Katso merkki ohjekirjasta, merkit eroavat."
+ },
+ "charge-lamp": {
+  "ask": [
+   "Akkuvalo jää palamaan",
+   "Laturi ei lataa",
+   "Punainen akkumerkki",
+   "Latausvalo hehkuu työn aikana, voiko jatkaa turvallisesti?"
+  ],
+  "answer": "Laturi ei lataa. Pysähdy pian ja tarkista hihna: katkennut tai löysä hihna voi myös kuumentaa moottorin, joten seuraa lämpöä. Tarkista kaapelit. Jos hihna on kunnossa, korjauta latausjärjestelmä ennen kuin akku tyhjenee."
+ },
+ "power-loss": {
+  "ask": [
+   "Traktorista on hävinnyt teho",
+   "Ei vedä niin kuin ennen",
+   "Moottori tukehtuu kuorman alla",
+   "Muutaman päivän se on ollut laiska ja hyytyy mäissä, mistä aloitan?"
+  ],
+  "answer": "Aloita ilmasta ja polttoaineesta: tarkista ilmansuodatin ja sen ilmaisin, sitten likainen tai vähäinen polttoaine ja polttoainesuodatin. Jos moottori on vain ylikuormitettu, vaihda pienemmälle tai kevennä kuormaa."
+ },
+ "air-filter": {
+  "ask": [
+   "Kuinka usein puhdistan ilmansuodattimen?",
+   "Suodattimen ilmaisin näyttää punaista",
+   "Pöly töissä tukkii suodattimen",
+   "Pitäisikö suodatinta kopauttaa renkaaseen joka ilta pölyn takia?"
+  ],
+  "answer": "Huolla se, kun ilmaisin tai ohjekirja niin sanoo, älä tottumuksesta: jokainen puhdistus voi vaurioittaa sitä. Älä koskaan kopauta. Jos puhallat, käytä matalaa painetta, enintään noin 2 baaria, sisäpuolelta ja katso sitten valoa vasten reikiä. Vaihda, jos vaurioitunut tai muutaman puhdistuksen jälkeen."
+ },
+ "adblue": {
+  "ask": [
+   "Mitä AdBluesta pitää tietää?",
+   "AdBlue jäätyi",
+   "Miten AdBlue pysyy puhtaana?",
+   "Voiko AdBlue-kanisteri seistä auringossa navetan vieressä koko kesän?"
+  ],
+  "answer": "Pidä se suljettuna, puhtaana ja auringolta suojassa, mieluiten alle 25 asteessa. Käytä suppiloa ja kannua, joita ei käytetä muuhun, lika pilaa pakojärjestelmän. Se jäätyy noin miinus 11 asteessa ja kelpaa sulaneena. Huuhtele roiskeet vedellä."
+ },
+ "adblue-in-diesel": {
+  "ask": [
+   "Kaadoin AdBlueta dieseltankkiin",
+   "Väärää nestettä polttoainetankissa",
+   "Dieseliä AdBlue-säiliössä",
+   "Vahingossa loiskahti sinistä nestettä polttoaineeseen, voiko sen vain ajaa läpi?"
+  ],
+  "answer": "Älä käynnistä moottoria, tai sammuta heti, jos käy. AdBlue on enimmäkseen vettä ja rikkoo pumpun ja suuttimet. Tyhjennytä tankki ja tarkistuta järjestelmä. Sama, jos dieseliä meni AdBlue-säiliöön."
+ },
+ "dpf-regeneration": {
+  "ask": [
+   "Mikä on regenerointi, saako keskeyttää?",
+   "Hiukkassuodattimen valo vilkkuu",
+   "Pakokaasu kuumenee kovasti",
+   "Se pyytää puhdistamaan hiukkassuodattimen ja olen kuivalla sänkipellolla, mitä teen?"
+  ],
+  "answer": "Hiukkassuodatin polttaa nokeaan pois ja kuumenee todella paljon. Anna sen mennä loppuun, kun se on turvallista, äläkä lykkää sitä jatkuvasti. Jos se pyytää puhdistusta paikallaan, aja ensin aukealle, kauas oljista, kuivasta kasvustosta ja rakennuksista, ja käynnistä ohjekirjan mukaan."
+ },
+ "greasing": {
+  "ask": [
+   "Kuinka usein rasvaan?",
+   "Mitkä nipat rasvaan?",
+   "Tapit vinkuvat",
+   "Rasvaan traktorin vain silloin kun muistan, millainen olisi järkevä rutiini?"
+  ],
+  "answer": "Seuraa ohjekirjan voitelukaaviota: etuakselin nivelet ja kääntönivelet, nostotangot, nostolaitteen ja nivelakselin nivelet ovat tavallisia kohtia, usein 50 tunnin välein. Rasvaa useammin märässä ja mudassa ja pesun jälkeen. Vähän joka kohtaan riittää."
+ },
+ "daily-check": {
+  "ask": [
+   "Mitä tarkistan joka aamu?",
+   "Ennen kuin lähden traktorilla",
+   "Päivittäinen kierros traktorin ympäri",
+   "Haluan nopean rutiinin, ettei mikään yllätä pellolla"
+  ],
+  "answer": "Kierrä ympäri: lätäköt alla, moottoriöljy, jäähdytysneste, hydrauliöljy ja polttoaine, renkaat ja pyöränmutterit, hihna, suojukset ja voimanoton suoja, valot, turvavyö ja sammutin. Testaa sitten jarrut ja ohjaus ja seuraa, että merkkivalot sammuvat."
+ },
+ "winter-storage": {
+  "ask": [
+   "Miten säilytän traktorin talven yli?",
+   "Se seisoo kuukausia käyttämättä",
+   "Koneen talvisäilytys",
+   "Puimuritraktori ei liiku ennen kevättä, mitä sille nyt teen?"
+  ],
+  "answer": "Puhdista, täytä polttoainetankki, tarkista pakkasnesteen vahvuus ja vaihda vanha moottoriöljy. Rasvaa, myös paljaat sylinterinvarret. Pumppaa renkaat vähän kovemmiksi. Lataa akku ja pidä se ladattuna, tai ota pois. Jätä kytkin irti, jos ohjekirja neuvoo."
+ },
+ "battery-charging": {
+  "ask": [
+   "Miten lataan traktorin akun?",
+   "Akku on tyhjä seisomisen jälkeen",
+   "Akku hengissä talven yli",
+   "Voinko ladata sitä yön yli suljetussa vajassa?"
+  ],
+  "answer": "Lataa ilmavassa paikassa, kauas kipinöistä ja liekeistä: akusta tulee kaasua, joka voi räjähtää. Kiinnitä ja irrota puristimet vain laturi pois päältä. Älä koskaan lataa jäätynyttä akkua. Jos kennot aukeavat, hapon pitää peittää levyt; lisää tislattua vettä."
+ },
+ "jump-start": {
+  "ask": [
+   "Miten käynnistän traktorin apuvirralla?",
+   "Käynnistys apukaapeleilla",
+   "Kumpi kaapeli ensin?",
+   "Akku on tyhjä pihassa ja naapuri tuli lava-autolla auttamaan"
+  ],
+  "answer": "Vain sama jännite, ajoneuvot eivät koske toisiinsa, vaihde vapaalla, jarrut päällä. Punainen tyhjän akun plussaan, sitten auttajan plussaan; musta auttajan miinukseen, sitten kuolleen traktorin paljaaseen metalliin kauas akusta. Irrota päinvastaisessa järjestyksessä. Älä koskaan käynnistä jäätynyttä akkua apuvirralla; käynnistä penkiltä."
+ },
+ "air-conditioning": {
+  "ask": [
+   "Ilmastointi ei viilennä",
+   "Ohjaamo on kuin uuni",
+   "Ilmastointi on heikko",
+   "Puhaltaa, mutta tuskin kylmempää kuin ulkona sadonkorjuun alusta asti"
+  ],
+  "answer": "Puhdista etupuolen lauhduttimen sihti ja ohjaamon raitis- ja kiertoilmasuodattimet; tukkeutuneet ovat yleisin syy. Tarkista kompressorin hihna. Jos yhä lämmintä, anna pätevän henkilön tarkistaa kylmäaine."
+ },
+ "cab-filter": {
+  "ask": [
+   "Mikä ohjaamosuodatin ruiskutukseen?",
+   "Haistan ruiskutusainetta ohjaamossa",
+   "Aktiivihiilisuodatin ohjaamoon",
+   "Riittääkö tavallinen siitepölysuodatin, kun levitän kasvinsuojeluaineita?"
+  ],
+  "answer": "Pölysuodatin ei pysäytä höyryä. Ruiskutukseen käytä aktiivihiilisuodatinta, jos ohjaamosi ja valmisteen etiketti sitä vaativat, ja vaihda se valmistajan ohjeen mukaan, usein joka kausi. Älä odota hajua. Säilytä se pussissa."
+ },
+ "steering-play": {
+  "ask": [
+   "Kuinka paljon ohjauksen välystä on liikaa?",
+   "Ratti on löysä",
+   "Se vaeltaa tiellä",
+   "Voin kääntää rattia aika paljon ennen kuin etupyörät liikkuvat, onko automaattiohjaukselle väliä?"
+  ],
+  "answer": "On väliä: välys voi saada automaattiohjauksen vaeltamaan tai säätämään jatkuvasti. Käännä rattia varovasti edestakaisin ja katso jokainen nivel ohjausventtiililtä pyörille: tangot, raidetangon päät, akselin nivel, navat. Vaihda tai kiristä löysät ennen ohjauksen säätämistä."
+ },
+ "kingpin-wear": {
+  "ask": [
+   "Miten tarkistan etuakselin kulumisen?",
+   "Etupyörä vispaa",
+   "Olka-akselin välys",
+   "Eturenkaat kuluvat oudosti ja edestä kolahtaa, kun käännän"
+  ],
+  "answer": "Pysäköi turvallisesti, jarru päällä, moottori sammutettuna, ja tue akseli niin, että pyörä on irti maasta. Vänkää pyörää ylös ja alas ja työnnä sivulta sivulle ja seuraa olka-akseleita, laakeria ja raidetangon päitä. Selvä löysyys pitää korjata; rasvaaminen vain peittää sen."
+ },
+ "wheel-nuts": {
+  "ask": [
+   "Milloin kiristän pyöränmutterit uudelleen?",
+   "Pyöränmutteri on löysällä",
+   "Pyöränmutterien kireys",
+   "Muutin eilen raideväliä, riittääkö yksi kiristys?"
+  ],
+  "answer": "Aina pyörätöiden jälkeen kiristä uudelleen ensimmäisten työtuntien jälkeen ja uudelleen, kunnes mutterit pysyvät kireinä, ja uudella traktorilla tarkista usein. Käytä momenttiavainta ja ohjekirjan arvoa, se vaihtelee mallin ja akselin mukaan. Älä koskaan aja löysällä pyörällä."
+ },
+ "towing": {
+  "ask": [
+   "Mihin traktorissa kiinnitän hinausköyden?",
+   "Traktori on jumissa, vedä se irti",
+   "Ketju työntövarteen?",
+   "Haluan vetää raskaan kärryn ojasta, mihin ketjun saa turvallisesti?"
+  ],
+  "answer": "Vedä vain vetopuomista tai valmistajan hinauspisteestä. Älä koskaan työntövarresta, taka-akselista tai mistään vetopuomin yläpuolelta: traktori voi keikahtaa ympäri selälleen hetkessä. Vedä rauhallisesti, ei nykäyksiä, ja pidä ihmiset kaukana ketjusta."
+ },
+ "trailer-coupling": {
+  "ask": [
+   "Miten kytken ja irrotan perävaunun turvallisesti?",
+   "Perävaunun kytkeminen",
+   "Seisonko niiden väliin?",
+   "Peruutan yksin kärryn luo, mikä on turvallinen järjestys?"
+  ],
+  "answer": "Ennen väliin menoa kytke seisontajarru, sammuta moottori ja ota avain. Kytkemisen jälkeen tarkista, että tappi tai salpa on lukossa, ja tee varovainen vetokoe. Ennen irrotusta jarruta ja kiilaa kärry, ettei se pääse vierimään."
+ },
+ "air-brakes": {
+  "ask": [
+   "Miten kytken perävaunun paineilmajarrut?",
+   "Punainen ja keltainen ilmaletku",
+   "Perävaunun jarrut eivät vapaudu",
+   "Isossa kärryssä on kaksi ilmaletkua, kumpi menee minne ja mitä tarkistan?"
+  ],
+  "answer": "Kytke ensin molemmat seisontajarrut. Puhdista liittimet, liitä keltainen, jarrusignaali, ja sitten punainen, syöttö. Jos kärry liikkuu, irrota punainen heti. Anna paineen nousta ja kokeile jarrut ennen tielle menoa. Irrota vain kärryn seisontajarru päällä."
+ },
+ "air-tank-drain": {
+  "ask": [
+   "Pitääkö perävaunun ilmasäiliö tyhjentää?",
+   "Ilmasäiliöstä tulee vettä",
+   "Jarrut jäätyvät talvella",
+   "Ilmajarrut käyttäytyvät oudosti pakkasella, voiko niissä olla vettä?"
+  ],
+  "answer": "Pitää. Paineilmasta jää vettä ja öljyä säiliöihin, ne voivat pilata tai jäädyttää jarrut. Avaa jokaisen säiliön alla oleva tyhjennys säännöllisesti, kostealla tai pakkassäällä päivittäin, kunnes tulee vain ilmaa, ja sulje."
+ },
+ "slope-tractor": {
+  "ask": [
+   "Miten työskentelen rinteessä turvallisesti?",
+   "Pelto on tosi jyrkkä",
+   "Kaatuuko traktori mäessä?",
+   "Pitää muokata talon takana oleva mäenrinne, miten ajan?"
+  ],
+  "answer": "Pidä turvavyö kiinni ja aja vain turvaohjaamolla varustetulla traktorilla. Vältä märkiä ja jäisiä rinteitä sekä ojan reunoja. Käänny ylämäkeen päin, ja aja alas suoraan pienellä vaihteella, jonka valitset jo mäen päällä, ei koskaan vapaalla. Jos epäilyttää, jätä se kohta ajamatta."
+ },
+ "power-line-contact": {
+  "ask": [
+   "Koneeni osui sähkölinjaan",
+   "Puomi on kiinni johdoissa",
+   "Kipinöitä ilmajohdosta, apua",
+   "Ruisku osui kasaan taitettuna johtoihin ja istun vielä traktorissa"
+  ],
+  "answer": "Pysy ohjaamossa ja pidä kaikki muut kaukana. Aja kone irti johdosta, jos pystyt. Soita sähköyhtiöön ja hätänumeroon. Vain jos syttyy tuli: hyppää kauas jalat yhdessä, älä koskaan koske yhtä aikaa koneeseen ja maahan, ja jatka poispäin pienin hypyin, jalat yhdessä. Älä palaa ennen kuin linjan on ilmoitettu olevan jännitteetön."
+ },
+ "power-line-avoid": {
+  "ask": [
+   "Miten pysyn kaukana ilmajohdoista?",
+   "Pellon yli menee sähkölinja",
+   "Kuinka lähelle johtoja saa mennä koneella?",
+   "Uudella vuokrapellolla on pylväitä, mitä mietin ennen ruiskutusta?"
+  ],
+  "answer": "Etsi johdot ennen kuin aloitat ja suunnittele ajoreitti ja portit niin, että kierrät ne. Taita ja avaa puomit, kippaa lavat ja nosta kuormat selvästi kaukana johdoista. Pidä jokaista johtoa jännitteisenä. Älä arvioi välimatkaa silmällä: kysy linjan omistajalta, kuinka lähelle saa mennä."
+ },
+ "electric-shock": {
+  "ask": [
+   "Joku on saanut sähköiskun",
+   "Hän pitää yhä kiinni jännitteisestä johdosta",
+   "Sähkötapaturman ensiapu",
+   "Työkaveri on kiinni rikkinäisessä jatkojohdossa eikä saa irti"
+  ],
+  "answer": "Soita hätänumeroon. Pysy kaukana suurjännitelinjasta. Pistorasialla tai johdolla: älä koske ihmiseen, kun virta on päällä, katkaise virta ensin. Jos et voi, seiso jonkin kuivan päällä ja työnnä johto pois kuivalla puuharjalla. Jos hän ei hengitä, aloita paineluelvytys. Vaikka kaikki näyttäisi olevan hyvin: lääkäriin."
+ },
+ "pto-entanglement": {
+  "ask": [
+   "Joku on jäänyt kiinni voimanottoakseliin",
+   "Vaate on kiertynyt akselin ympärille",
+   "Akseli nappasi hänet, apua",
+   "Isä on sotkeutunut levittimen nivelakseliin ja traktori käy yhä"
+  ],
+  "answer": "Sammuta moottori, ota avain pois ja soita hätänumeroon. Älä koskaan pyöritä akselia moottorilla takaisinpäin, ja jätä irrottaminen pelastajille. Paina runsaasti vuotavaa haavaa lujasti. Pidä autettava lämpimänä ja paikallaan. Jos hän ei hengitä, aloita paineluelvytys."
+ },
+ "pto-safety": {
+  "ask": [
+   "Miten olen turvassa voimanoton lähellä?",
+   "Nivelakselin suojus on rikki",
+   "Saako pyörivän akselin yli astua?",
+   "Kurottelen usein pyörivän akselin yli katsomaan konetta, onko se vaarallista?"
+  ],
+  "answer": "Akseli kietoo vaatteet ympärilleen alle sekunnissa. Kytke voimanotto pois ja sammuta moottori ennen kuin menet lähelle, avaat tukosta tai säädät. Älä koskaan astu pyörivän akselin yli. Älä koskaan irrota suojuksia, ja vaihda rikkinäiset. Käytä ihonmyötäisiä vaatteita ja sido pitkät hiukset."
+ },
+ "unblock-machine": {
+  "ask": [
+   "Paalain tai niittokone tukkeutui, miten avaan sen?",
+   "Leikkuupöytään on jumiutunut jotain",
+   "Saako nyöriä kiskoa koneen käydessä?",
+   "Kasvusto juuttui syöttöön ja sen nykäisisi irti sekunnissa"
+  ],
+  "answer": "Älä koskaan kisko sitä, kun kone voi vielä liikkua. Kytke käyttö pois, sammuta moottori, ota avain ja odota, että kaikki osat ovat pysähtyneet. Tue ylös nostetut osat. Avaa vasta sitten tukos, mieluiten työkalulla."
+ },
+ "under-raised-implement": {
+  "ask": [
+   "Saako nostetun työkoneen alla tehdä töitä?",
+   "Auran kärkien vaihto nostetun auran alla",
+   "Riittääkö nostolaite pitämään sen ylhäällä?",
+   "Pitäisi rasvata alta, ja kone on vain nostovarsien varassa"
+  ],
+  "answer": "Ei, jos sitä kannattelee vain hydrauliikka: se voi valua tai pudota yllättäen. Aseta se tukevien pukkien tai pölkkyjen varaan, sammuta sitten moottori ja ota avain ennen kuin menet alle."
+ },
+ "tractor-tipping": {
+  "ask": [
+   "Mitä teen, jos traktori alkaa kaatua?",
+   "Nyt se menee nurin",
+   "Pitääkö hypätä pois?",
+   "Olen penkalla ja ylärinteen pyörät nousevat, mikä on oikea teko sillä hetkellä?"
+  ],
+  "answer": "Pysy ohjaamossa, pidä ratista lujasti kiinni äläkä yritä hypätä ulos. Turvavyö pitää sinut suojaavan kehikon sisällä, joten kiinnitä se ennen kuin mitään tapahtuu. Ilman ohjaamoa tai turvakaarta mikään ei suojaa: pysy pois rinteistä. Älä koskaan pidä irtotyökaluja ohjaamossa: ne lentelevät."
+ },
+ "overturn-casualty": {
+  "ask": [
+   "Traktori on kaatunut ihmisen päälle",
+   "Hän on puristuksissa traktorin alla",
+   "Traktori on ojassa ylösalaisin",
+   "Löysin naapurin kaatuneen traktorin alta, moottori käy vielä, mitä ensin?"
+  ],
+  "answer": "Soita hätänumeroon. Mene traktorin luo rinteen yläpuolelta, ei koskaan siltä puolelta, jonne se voi pyörähtää, ja varo valuneen polttoaineen syttymistä. Sammuta moottori, jos yletyt turvallisesti, ja tue pyörät, ettei mikään vieri. Älä nosta traktoria, jätä se pelastajille. Paina vuotavaa haavaa ja tarkkaile hengitystä."
+ },
+ "machine-fire": {
+  "ask": [
+   "Traktori tai puimuri on tulessa",
+   "Moottoritilasta tulee savua ja liekkejä",
+   "Puimuripalo, mitä teen?",
+   "Haistan palaneen ja näen liekkejä pakoputken luona, mitä nyt?"
+  ],
+  "answer": "Pysäytä, sammuta moottori, poistu ohjaamosta ja soita hätänumeroon. Käytä sammutinta vain pieneen paloon ja niin, että pakotie on selkäsi takana. Pysy kaukana, sillä puolella, josta tuuli puhaltaa, jotta savu ja liekit menevät poispäin: renkaat ja letkut voivat räjähtää."
+ },
+ "fire-prevention": {
+  "ask": [
+   "Miten estän puimurin syttymisen?",
+   "Pölyä ja ruumenia kertyy moottorin päälle",
+   "Mitä sammuttimia pitää olla mukana?",
+   "On hyvin kuivaa ja tuulista, mitä teen ennen aloitusta, ettei syty?"
+  ],
+  "answer": "Puhalla ruumenet ja pöly pois päivittäin, varsinkin pakoputken ja moottorin ympäriltä. Korjaa polttoaine- ja öljyvuodot ja tarkista, ettei ole kuumia laakereita tai vaurioituneita johtoja. Pidä puimurissa kaksi sammutinta ja lähellä traktori ja lautasmuokkain palokaistan tekemistä varten."
+ },
+ "oil-injection": {
+  "ask": [
+   "Hydrauliöljyä suihkusi ihon sisään",
+   "Neulanreikävuoto letkussa puhkaisi sormen",
+   "Rasvaprässi ruiskautti käteen",
+   "Letkusta tuli vain pieni piste eikä juuri satu, pitääkö oikeasti lääkäriin?"
+  ],
+  "answer": "Lähde heti sairaalaan, vaikka jälki näyttäisi pieneltä eikä sattuisi: se vaatii leikkauksen, ja odottelu voi viedä käden. Älä purista, älä laita jäätä, älä syö äläkä juo. Sano, että öljyä on tunkeutunut ihoon kovalla paineella, ja ota öljyn nimi mukaan."
+ },
+ "chemical-in-eye": {
+  "ask": [
+   "Kemikaalia roiskui silmään",
+   "Ruiskutusainetta meni silmiin",
+   "Lannoiteliuosta silmässä, kirvelee pahasti",
+   "Täyttäessä roiskahti ja toista silmää polttaa, mitä ensin?"
+  ],
+  "answer": "Huuhtele silmää heti miedosti juoksevalla vedellä, ainakin 20 minuuttia, luomet auki, niin että vesi valuu poispäin toisesta silmästä. Ota piilolinssit pois, jos se käy helposti. Pyydä sillä välin jotakuta soittamaan hätänumeroon. Ota myyntipäällyksen etiketti mukaan."
+ },
+ "chemical-on-skin": {
+  "ask": [
+   "Kaadoin torjunta-ainetta tai happoa iholle",
+   "Vaatteet ovat märkinä kemikaalista",
+   "Happoa käsivarressa",
+   "Kanisteri hajosi kaataessa ja ainetta valui saappaaseen, mitä teen?"
+  ],
+  "answer": "Soita hätänumeroon. Riisu vaatteet, joihin ainetta on joutunut, käsineet kädessä, ja harjaa kuiva jauhe pois iholta. Huuhtele sitten runsaalla juoksevalla vedellä noin tunnin ajan. Älä laita iholle mitään muuta. Säilytä etiketti lääkäriä varten."
+ },
+ "slurry-gas": {
+  "ask": [
+   "Joku lyyhistyi lietesäiliön viereen",
+   "Minua huimaa lietettä sekoittaessa",
+   "Haisee mädältä kananmunalta lietalan luona",
+   "Kaveri kaatui tajuttomana säiliön viereen sekoittimen käydessä, menenkö sinne?"
+  ],
+  "answer": "Älä mene sinne: myös ne, jotka menevät auttamaan, kuolevat. Pysy raittiissa ilmassa, soita hätänumeroon ja sano, että kyse on lietekaasusta. Valitse sekoittamiseen tuulinen päivä, vie ihmiset ja eläimet pois, avaa kaikki ja pysy poissa ensimmäiset 30 minuuttia. Hajuaistiin ei voi luottaa."
+ },
+ "silo-gas": {
+  "ask": [
+   "Onko siilokaasu vaarallista täytön jälkeen?",
+   "Siilolla kellertävää usvaa tai kloorin hajua",
+   "Milloin säilörehusiiloon saa kiivetä?",
+   "Täytimme tornisiilon maissilla muutama päivä sitten ja joku haluaa mennä tasaamaan sitä"
+  ],
+  "answer": "Kyllä, se voi tappaa, ja oireet voivat tulla vasta tuntien päästä. Sitä syntyy kolmen ensimmäisen viikon aikana täytöstä: pysy poissa ja tuuleta siilo ennen kuin kukaan menee sisään. Jos olet hengittänyt sitä, mene heti lääkäriin, vaikka voisit hyvin. Jos joku makaa siellä, älä mene sisään: soita hätänumeroon."
+ },
+ "grain-bin": {
+  "ask": [
+   "Saako viljasiiloon mennä?",
+   "Vilja on holvaantunut eikä valu",
+   "Joku uppoaa viljaan",
+   "Purkuaukko on tukossa, ajattelin kiivetä päältä tökkimään sitä, käykö?"
+  ],
+  "answer": "Ei: valuva vilja vetää sinut pinnan alle sekunneissa, ja kuorettunut pinta voi pettää. Pysäytä ruuvi, lukitse se ja avaa tukos ulkopuolelta. Jos joku jää kiinni: ruuvi pois päältä, älä kiipeä sisään, soita hätänumeroon ja anna ilmastuspuhaltimen käydä ilman lämpöä."
+ },
+ "heatstroke": {
+  "ask": [
+   "Jollakulla on lämpöhalvaus",
+   "Hän on sekava ja todella kuuma",
+   "Minua huimaa ja oksettaa helteessä",
+   "Apulainen lakkasi hikoilemasta, puhuu sekavia ja on tulikuuma, mitä teen?"
+  ],
+  "answer": "Jos hän on sekava, iho on kuuma, tulee kouristuksia tai taju menee: soita hätänumeroon, vie hänet varjoon ja viilennä heti märillä pyyhkeillä ja ilmaa löyhyttämällä. Jos taju menee mutta hengitys kulkee, käännä kylkiasentoon. Jos vain huimaa ja hikoiluttaa: varjoon, vettä juotavaksi, viilennä ihoa, ja soita, jos ei helpota 30 minuutissa."
+ },
+ "sting-allergy": {
+  "ask": [
+   "Ampiainen pisti ja alkaa turvota",
+   "Allerginen mehiläisen pistoille",
+   "Kurkku menee umpeen piston jälkeen",
+   "Pari minuuttia piston jälkeen huulet turpoavat ja on vaikea hengittää"
+  ],
+  "answer": "Vaikea hengitys, turvonnut kurkku tai kieli tai pyörrytys: käytä adrenaliinikynää heti, jos sellainen on, ja soita hätänumeroon. Käy makuulle jalat ylhäällä, tai istu, jos hengittäminen on vaikeaa, äläkä nouse. Poista hyönteisen pistin ihosta. Jos ei helpota 5 minuutissa, käytä toinen kynä."
+ },
+ "severe-bleeding": {
+  "ask": [
+   "Runsas verenvuoto, mitä teen?",
+   "Syvä haava, joka ei lakkaa vuotamasta",
+   "Verta suihkuaa",
+   "Viilsin itseni niittokoneen terään ja verta valuu, olen yksin"
+  ],
+  "answer": "Paina haavaa lujasti puhtaalla kankaalla äläkä päästä irti. Soita hätänumeroon, puhelin kaiuttimelle. Jätä haavassa oleva esine paikalleen ja paina sen vierestä. Jos kangas kastuu läpi, ota uusi ja paina kovemmin. Jos käsi tai jalka vuotaa yhä pahasti, kysy puhelimessa kiristyssiteestä."
+ },
+ "burns": {
+  "ask": [
+   "Miten hoidan palovamman?",
+   "Poltin itseni kuumaan pakoputkeen",
+   "Jäähdyttimestä tuli kuumaa nestettä käteen",
+   "Koskin pakosarjaan ja iho rakkuloi, laitanko siihen rasvaa?"
+  ],
+  "answer": "Pidä palovammaa viileän juoksevan veden alla 20 minuuttia. Riisu sormukset ja lähellä olevat vaatteet, mutta älä mitään, mikä on tarttunut kiinni. Peitä sitten löyhästi tuorekelmulla. Ei voidetta, ei voita, älä puhkaise rakkuloita. Jos vamma on laaja, syvä, kasvoissa tai sähkön tai kemikaalin aiheuttama, soita hätänumeroon."
+ },
+ "working-alone": {
+  "ask": [
+   "Teen töitä yksin, miten pysyn turvassa?",
+   "Kukaan ei tiedä, missä olen",
+   "Kuuluvuusalueen ulkopuolella töissä",
+   "Ruiskutan myöhään kaukopelloilla yksinäni, mitä pitäisi sopia kotona?"
+  ],
+  "answer": "Kerro jollekulle, minne menet ja milloin palaat, ja sopikaa yhteydenottoajat ja mitä tehdään, jos yksi jää väliin. Varmista, että saat hälytettyä apua, jos loukkaannut. Jätä vaaralliset työt, kuten säiliö- tai lietetyöt, siihen, kun joku on mukana."
+ },
+ "children": {
+  "ask": [
+   "Saako lapsi olla mukana traktorissa?",
+   "Lapset leikkivät pihassa",
+   "Kyytiläinen ohjaamossa",
+   "Pikkupoika haluaa istua vieressä, kun ajan, käykö se?"
+  ],
+  "answer": "Pienet lapset eivät kuulu traktoriin: he putoavat, vievät huomiosi tai koskevat vipuun. Monessa maassa laki kieltää sen. Anna heille aidattu leikkipaikka erillään töistä. Kun lähdet koneelta, laske kaikki alas, kytke seisontajarru ja ota avain."
+ },
+ "thunderstorm": {
+  "ask": [
+   "Salamoi, kun olen pellolla",
+   "Ukkonen on tulossa",
+   "Onko traktorin ohjaamo turvallinen ukkosella?",
+   "Jyrisee ja olen aukealla vanhalla traktorilla, jossa ei ole ohjaamoa"
+  ],
+  "answer": "Lopeta ja mene rakennukseen tai umpinaiseen metalliohjaamoon, ikkunat kiinni, äläkä koske metalliin. Avotraktori ei suojaa: poistu siitä. Pysy kaukana puista, pylväistä ja lanka-aidoista. Jatka töitä vasta 30 minuuttia viimeisen jyrähdyksen jälkeen."
+ },
+ "road-wide-implement": {
+  "ask": [
+   "Mitä tarkistan ennen maantielle lähtöä?",
+   "Leveä työkone tiellä",
+   "Pitääkö jarrupolkimet lukita yhteen?",
+   "Pitää viedä leveä äes kylän läpi hämärässä, miten teen sen turvallisesti?"
+  ],
+  "answer": "Taita työkone ja lukitse se, lukitse jarrupolkimet yhteen, tasauspyörästön lukko pois, sokat paikalleen. Valot, majakka ja hitaan ajoneuvon kilpi puhtaina ja näkyvissä. Pidä etupainoa, että ohjaus toimii. Hidasta mutkiin. Leveys-, saattaja- ja valomääräykset riippuvat maasta."
+ },
+ "tiredness": {
+  "ask": [
+   "Olen todella väsynyt, mutta työ on tehtävä",
+   "Nukahtamassa rattiin",
+   "Pitkät puintipäivät väsyttävät",
+   "Automaattiohjauksella alkaa yöllä nukuttaa, mikä auttaa?"
+  ],
+  "answer": "Pysähdy, kun ajatus alkaa harhailla: väsymys hidastaa reaktioita. Noin 20 minuutin torkut auttavat, herää sitten kunnolla ennen vaarallisia töitä. Ole erityisen tarkka päivän lopussa ja kello 2 ja 6 välillä aamuyöllä, ja jakakaa työt."
+ },
+ "cpr": {
+  "ask": [
+   "Joku ei hengitä",
+   "Miten paineluelvytys tehdään?",
+   "Sydän on pysähtynyt, mitä nyt?",
+   "Isä makaa tuossa, ei vastaa enkä näe hengitystä"
+  ],
+  "answer": "Soita hätänumeroon, puhelin kaiuttimelle. Aseta autettava selälleen, laita molemmat kädet keskelle rintakehää ja paina 5–6 cm syvään, kaksi kertaa sekunnissa, tauotta. Lähetä joku hakemaan defibrillaattori ja tee, mitä laite sanoo. Jatka, kunnes apu tulee."
+ },
+ "unconscious": {
+  "ask": [
+   "Tajuton, mutta hengittää",
+   "Kylkiasento, miten se tehdään?",
+   "Hän pyörtyi eikä herää",
+   "Hän putosi peräkärryltä eikä vastaa, mutta rinta nousee ja laskee"
+  ],
+  "answer": "Soita hätänumeroon. Käännä autettava kyljelleen ja taivuta päätä taaksepäin, niin että hengitystiet pysyvät auki; putoamisen jälkeen pidä pää ja selkä samassa linjassa. Tarkkaile hengitystä koko ajan: jos se lakkaa, käännä selälleen ja aloita paineluelvytys. Älä anna mitään juotavaa."
+ },
+ "heart-attack": {
+  "ask": [
+   "Onko tämä sydänkohtaus?",
+   "Rintaan sattuu",
+   "Puristaa rinnasta ja käsivarteen koskee",
+   "Naapuri pitelee rintaansa ja on mennyt harmaaksi"
+  ],
+  "answer": "Puristava kipu rinnassa, joka usein säteilee käsivarteen, kaulaan tai leukaan, hikoilu, hengenahdistus: soita hätänumeroon heti. Pysäytä traktori, istu alas takakenoon äläkä tee muuta. Älä aja itse. Jos joku menettää tajunsa eikä hengitä, aloita paineluelvytys."
+ },
+ "stroke": {
+  "ask": [
+   "Onko tämä aivohalvaus?",
+   "Hänen suupielensä roikkuu toiselta puolelta",
+   "Yhtäkkiä puhe menee ihan sekaisin",
+   "Isä ei saa kättä ylös ja puheesta tuskin saa selvää"
+  ],
+  "answer": "Pyydä häntä hymyilemään, nostamaan molemmat kädet ja sanomaan lause. Jos suupieli roikkuu, toinen käsi vajoaa tai puhe on sekavaa, soita hätänumeroon heti, vaikka oire menisi ohi. Paina mieleen, milloin se alkoi. Älä anna syötävää tai juotavaa."
+ },
+ "choking": {
+  "ask": [
+   "Joku tukehtuu",
+   "Jotain on juuttunut kurkkuun",
+   "Ruoka meni väärään kurkkuun eikä hän saa ilmaa",
+   "Miten saan sen pois henkitorvesta?"
+  ],
+  "answer": "Jos hän pystyy yskimään, anna yskiä. Jos ei, taivuta häntä eteenpäin ja lyö viisi kovaa iskua lapaluiden väliin. Kierrä sitten kädet takaa hänen ympärilleen, nyrkki navan yläpuolelle, ja nykäise viisi kertaa kovaa sisään ja ylös. Jatka iskuja ja nykäisyjä vuorotellen, ja soita hätänumeroon. Älä koskaan nykäise vauvaa vatsasta, vaan paina viisi kertaa keskeltä rintakehää. Jos autettava menettää tajuntansa, aloita paineluelvytys."
+ },
+ "choking-baby": {
+  "ask": [
+   "Vauvani tukehtuu",
+   "Vauva ei saa henkeä",
+   "Vauva nielaisi jotain, sinertää eikä saa ääntä",
+   "Mitä teen, kun alle vuoden ikäinen vauva tukehtuu?"
+  ],
+  "answer": "Aseta vauva pitkittäin reitesi päälle, kasvot alaspäin, tue päätä ja pidä se alhaalla, ja lyö kämmenen tyvellä viisi napakkaa iskua lapaluiden väliin. Käännä sitten vauva kasvot ylöspäin ja paina kahdella sormella viisi kertaa napakasti keskeltä rintakehää. Jatka vuorotellen, ja soita hätänumeroon. Älä koskaan paina vatsaa. Jos vauva menettää tajuntansa, sano se puhelimeen: sieltä neuvotaan, mitä teet."
+ },
+ "broken-bone": {
+  "ask": [
+   "Luu taitaa olla poikki",
+   "Hän mursi jalkansa",
+   "Kaatui eikä pysty astumaan jalalle",
+   "Lehmä potkaisi ja käsivarsi on vinossa"
+  ],
+  "answer": "Pidä se paikallaan siinä asennossa kuin se on, ja tue takilla tai tyynyllä murtuman ylä- ja alapuolelta. Älä koskaan suorista. Paina vuotavaa haavaa puhtaalla kankaalla. Jos hän ei pysty liikkumaan, luu näkyy tai käsi tai jalka on tunnoton, soita hätänumeroon. Muuten mene sairaalaan, äläkä syö tai juo mitään."
+ },
+ "hypothermia": {
+  "ask": [
+   "Joku on aivan jäässä",
+   "Hän putosi jääkylmään veteen",
+   "Miten lämmitän kylmettyneen ihmisen?",
+   "Löysimme hänet hangesta, hän on aika unelias"
+  ],
+  "answer": "Vie autettava lämpimään tai tuulensuojaan, riisu märät vaatteet ja kääri hänet lämpimästi, pää myös. Jos hän on täysin hereillä, anna lämmintä alkoholitonta juomaa ja jotain makeaa. Ei kuumaa kylpyä, ei hieromista. Jos hän on sekava tai unelias, soita hätänumeroon."
+ },
+ "soil-dry-enough": {
+  "ask": [
+   "Onko maa tarpeeksi kuivaa ajaa?",
+   "Pääseekö pellolle jo, satoi koko viikon",
+   "Onko liian märkää töihin?",
+   "Haluan aloittaa kynnön, mutta maa näyttää vielä rasvaiselta, mistä tiedän, että se on valmis?"
+  ],
+  "answer": "Kaiva työsyvyyteen ja purista kourallinen. Jos saat siitä pyöritettyä ohuen noin 3 mm madon, joka ei murene, pysy poissa: liiskaisit ja tiivistäisit maan. Jos se murenee, se on valmista. Tarkista myös pinnan alta, kuiva pinta voi kätkeä märän maan."
+ },
+ "compaction-signs": {
+  "ask": [
+   "Miten näen maan tiivistymisen?",
+   "Vesi seisoo pyöränjäljissäni",
+   "Juuret kasvavat sivulle, mikä siellä on vialla?",
+   "Joka vuosi jotkin kaistat kasvustosta ovat heikkoja ja maa tuntuu tiililtä kaivaessa"
+  ],
+  "answer": "Etsi seisovaa vettä jäljissä ja päisteissä, kovina pysyviä kokkareita ja heikkoa tai epätasaista kasvustoa. Kaiva kuoppa: tiivis kerros ja sivulle kääntyvät juuret paljastavat sen. Kosteaan maahan työnnetty tanko kohtaa myös kovan kerroksen."
+ },
+ "compaction-prevent": {
+  "ask": [
+   "Miten vältän maan tiivistymisen?",
+   "Koneeni pilaavat maan",
+   "Mitä teen, ettei maa muutu betoniksi?",
+   "Ajamme raskaalla kalustolla koko kauden, miten vahingoitamme rakennetta mahdollisimman vähän?"
+  ],
+  "answer": "Ennen kaikkea pysy pois märältä maalta. Aja samoja raiteita, sillä suurin osa vahingosta tulee ensimmäisellä ylityksellä. Aja renkaat valmistajan sallimalla matalimmalla paineella ja pidä viljakärryt ja kuorma-autot pellon reunassa."
+ },
+ "axle-load": {
+  "ask": [
+   "Tiivistääkö raskas akseli pohjamaata?",
+   "Onko kuormattu perävaunu liian painava pellolle?",
+   "Pelastaako matala rengaspaine syvät kerrokset?",
+   "Laitoin säiliövaunuun leveät pehmeät renkaat, niin painolla ei enää ole väliä syvällä, eikö?"
+  ],
+  "answer": "Matala rengaspaine suojaa lähinnä pintakerrosta. Syvällä ratkaisee kunkin akselin paino. Kosteassa maassa yritä pysyä alle noin 6 tonnin akselipainon; noin 10 tonnia tiivistää lähes aina pohjamaan, ja se vaurio kestää vuosia."
+ },
+ "plough-pan": {
+  "ask": [
+   "Miten hoidan kyntöanturan?",
+   "Kova kerros juuri kyntösyvyyden alla",
+   "Jankkuroinko vai en?",
+   "Kolmenkymmenen sentin kohdalla on kova lattia, kun olen kyntänyt joka vuosi samaan syvyyteen, mitä nyt?"
+  ],
+  "answer": "Kaiva ensin ja selvitä, kuinka syvällä kova kerros on. Kuohkeuta vain, kun maa on kuivaa, ja vain juuri anturan alapuolelle. Kuohkeutettu maa tiivistyy helposti uudelleen, joten muuta aiheuttajaa: märkänä työskentely, sama syvyys joka vuosi, raskas liikenne."
+ },
+ "spade-test": {
+  "ask": [
+   "Miten teen lapiotestin?",
+   "Haluan katsoa maan rakennetta",
+   "Miten näen ilman laboratoriota, onko maa terve?",
+   "Näytä, miten maata arvioidaan pelkällä lapiolla, en ole tehnyt sitä ennen"
+  ],
+  "answer": "Kun maa on kostea, kaiva lapion syvyinen paakku ja avaa se käsin. Pienet pyöreät murut, huokoset ja runsas juuristo ovat hyviä. Isot terävät tiiviit kokkareet, jotka murtuvat kovasti, ovat huonoja. Vertaa hyvää kohtaa, kuten pellon reunaa, huonoon."
+ },
+ "soil-texture-feel": {
+  "ask": [
+   "Miten tunnistan maalajin käsin?",
+   "Onko tämä savea vai hiuetta?",
+   "Haluan tietää, millaista maata minulla on",
+   "Ei ole laboratoriotulosta ja haluan tietää suunnilleen, kuinka raskasta maa on"
+  ],
+  "answer": "Kostuta vähän maata, työstä se sileäksi ja purista peukalon ja etusormen välistä nauha. Hiekka ei tee nauhaa, hiue lyhyen noin 2,5 cm, savi pitkän 5 cm tai enemmän. Laboratoriotesti antaa tarkan luvun."
+ },
+ "sand-or-clay": {
+  "ask": [
+   "Mitä maalaji merkitsee työlle?",
+   "Ero hiekka- ja savimaan välillä",
+   "Miksi naapuri kylvää aikaisemmin kuin minä?",
+   "Pellollani on kevyt hiekkakumpu ja raskas alanko, miten ne käyttäytyvät eri tavalla?"
+  ],
+  "answer": "Hiekka kuivuu nopeasti, lämpenee aikaisin ja käy kuivaksi ja köyhäksi ravinteista. Savi pitää vettä ja ravinteita, mutta lämpenee hitaasti, liisteröityy märkänä ja on kovaa kuivana. Hiesu on viljava, mutta tiivistyy ja kuorettuu helposti. Hiue on helpoin."
+ },
+ "crust": {
+  "ask": [
+   "Rankkasateen jälkeen pinta kuorettui",
+   "Oraat eivät pääse läpi",
+   "Myrskyn jälkeen pinta on kovaksi paahtunut",
+   "Satoi kaatamalla kylvön jälkeen ja nyt pinta on umpinainen, pitääkö tehdä jotain?"
+  ],
+  "answer": "Kaiva muutama orastaimi esiin ja katso, ovatko ne jumissa kovan kuoren alla. Kevyt ajo pyöröharalla tai vastaavalla kevyellä koneella voi rikkoa kuoren. Tee se ajoissa, varovasti, ja tarkista takaa, ettei taimia repeydy tai katkea."
+ },
+ "ph-target": {
+  "ask": [
+   "Mikä pH minulla pitäisi olla?",
+   "Onko maani liian hapan?",
+   "Minkä luvun haluan viljavuustutkimukseen?",
+   "Labra sanoo 5,4, onko se ongelma kasveilleni?"
+  ],
+  "answer": "Useimmille peltokasveille kivennäismaalla tavoittele noin 6,5, nurmelle noin 6–6,3. Sokerijuurikas, ohra ja apila tykkäävät jopa 7:stä. Turvemaalla viihdytään matalammalla, noin 5,3–6. Kalkitse, jos maa-analyysi näyttää, että olet alle."
+ },
+ "liming": {
+  "ask": [
+   "Miten kalkitsen?",
+   "Paljonko kalkkia kerralla?",
+   "Levitä kalkkia happamalle pellolle, vinkkejä?",
+   "Viljavuustutkimus tuli ja pitää kalkita paljon, voiko kaiken laittaa kerralla?"
+  ],
+  "answer": "Toimi tuoreen maa-analyysin mukaan. Muokkaa kalkki muokattuun maahan. Muokkaamattomalle, kuten nurmelle, levitä enintään noin 7,5 t/ha kerralla ja loput myöhemmin. Pidä urea ja liete erillään tuoreesta kalkista, muuten typpeä häviää."
+ },
+ "soil-sampling": {
+  "ask": [
+   "Miten otan maanäytteen?",
+   "Montako pistoa ja kuinka syvältä?",
+   "Näytteet pellosta laboratorioon",
+   "Haluan kunnon maa-analyysin koko pellosta, miten näytteet kerätään oikein?"
+  ],
+  "answer": "Kävele siksakkia ja ota 15–20 pistoa työsyvyyteen ja sekoita ne yhdeksi näytteeksi. Ota erilaisista kohdista erikseen ja jätä poikkeavat paikat väliin. Suorakylvössä ja nurmella ota myös matala näyte pH:ta varten. Toista 2–5 vuoden välein, hiekalla ja raskaassa viljelyssä useammin."
+ },
+ "humus": {
+  "ask": [
+   "Miten kasvatan humusta?",
+   "Maa alkaa väsyä ja kalveta",
+   "Miksi humuksella on väliä?",
+   "Maa liettyy ja kuivuu nopeammin kuin ennen, mikä tuo siihen elämää takaisin?"
+  ],
+  "answer": "Anna takaisin enemmän kuin otat: jätä olki, levitä lantaa, kasvata kerääjäkasveja ja nurmea tai apilaa viljelykierrossa ja muokkaa vähemmän. Se pitää vettä ja murut koossa. Odota vuosia, ei yhtä kautta."
+ },
+ "lack-nitrogen": {
+  "ask": [
+   "Miltä typen puute näyttää?",
+   "Kasvusto on kalpea ja kellastuu alhaalta",
+   "Alalehdet kellastuvat",
+   "Koko pelto näyttää vaaleanvihreältä ja vanhat lehdet kuolevat, mitä se voi olla?"
+  ],
+  "answer": "Kasvit ovat kalpeita ja pieniä, ja vanhemmat alalehdet kellastuvat ensin. Märkä, kylmä tai tiivistynyt maa voi näyttää samalta, joten kaiva ja tarkista juuret ja varmista lehti- tai maa-analyysillä."
+ },
+ "lack-phosphorus": {
+  "ask": [
+   "Miltä fosforin puute näyttää?",
+   "Maissin lehdet purppuraisia",
+   "Tummanpunertavat lehdet",
+   "Nuori kasvusto on kitukasvuista ja vanhat lehdet tumman vihreitä purppuraan vivahtaen, mistä on kyse?"
+  ],
+  "answer": "Kasvit jäävät pieniksi, ja vanhemmat lehdet muuttuvat tummanvihreiksi punertavin tai purppuraisin kärjin ja reunoin, myöhemmin kuolevat. Varmista maa- tai lehtianalyysillä ennen kuin käytät rahaa, koska muukin stressi värjää lehtiä."
+ },
+ "lack-potassium": {
+  "ask": [
+   "Miltä kaliumin puute näyttää?",
+   "Lehtien reunat näyttävät palaneilta",
+   "Vanhojen lehtien reunat ruskeina",
+   "Alalehdet ovat keltaisia reunoilta ja sitten kuivuvat, mitä puuttuu?"
+  ],
+  "answer": "Yleensä vanhempien lehtien reunat kellastuvat, sitten ruskettuvat ja kuivuvat, keskiosa pysyy vihreänä. Kuivuus, suola tai ruiskutusvaurio voivat näyttää samalta, joten varmista maa- tai lehtianalyysillä."
+ },
+ "lack-sulphur": {
+  "ask": [
+   "Miltä rikin puute näyttää?",
+   "Uudet lehdet keltaisia, vanhat vihreitä",
+   "Kärsiikö rypsini rikin puutteesta?",
+   "Näyttää typen puutteelta, mutta näkyy ensin nuorimmissa lehdissä, mikä se on?"
+  ],
+  "answer": "Nuorimmat, ylimmät lehdet vaalenevat tai kellastuvat, kun taas typen puute alkaa vanhoista alalehdistä. Lehtianalyysi kertoo varmasti."
+ },
+ "lack-magnesium": {
+  "ask": [
+   "Miltä magnesiumin puute näyttää?",
+   "Juovia vihreiden suonten välissä vanhoissa lehdissä",
+   "Marmorikuvioiset keltaiset lehdet",
+   "Alalehdissä suonet pysyvät vihreinä, mutta väli kellastuu, miksi?"
+  ],
+  "answer": "Vanhemmissa lehdissä suonten väli kellastuu ja suonet pysyvät vihreinä. Se leviää ylöspäin, jos pahenee. Tarkista maa- tai lehtianalyysillä."
+ },
+ "rotation-why": {
+  "ask": [
+   "Miksi viljelykiertoa?",
+   "Voiko vehnää viljellä vehnän perään?",
+   "Sama kasvi joka vuosi, onko se huono?",
+   "Tienaan eniten yhdellä kasvilla, miksi laittaisin ensi vuonna pellolle jotain muuta?"
+  ],
+  "answer": "Eri kasvi vie isännän monelta taudilta, tuholaiselta ja rikkakasvilta, joten ne hupenevat. Palkokasvit jättävät typpeä, erilaiset juuret avaavat maata ja sadot pysyvät paremmin. Valitse kasveja, joilla ei ole samoja vaivoja."
+ },
+ "cover-crop-end": {
+  "ask": [
+   "Milloin lopetan kerääjäkasvin?",
+   "Kerääjäkasvi venähtää ennen maissia",
+   "Kuinka kauan ennen kylvöä sen pitää olla kuollut?",
+   "Annoin rukiin kasvaa rikkojen kurissapitoon, haittaako se seuraavaa kasvia, jos jätän pidempään?"
+  ],
+  "answer": "Noin kaksi viikkoa ennen maissia siellä, missä keväät ovat lämpimiä, 6–8 viikkoa ennen kevätkylvöä viileässä ja kosteassa: toimi paikallisen tavan mukaan. Myöhemmin saa enemmän peittoa, mutta se kuluttaa vettä ja typpeä ja voi siirtää tuholaisia. Kuivana keväänä lopeta aiemmin."
+ },
+ "erosion": {
+  "ask": [
+   "Miten estän eroosion?",
+   "Sade huuhtoo maani rinnettä alas",
+   "Maa lentää tuulen mukana",
+   "Joka kaatosateen jälkeen tiellä on mutaa ja pellolla uomia, mitä voin muuttaa?"
+  ],
+  "answer": "Pidä maa kasvuston tai jätteen peittämänä, mieluiten suurin osa. Muokkaa vähemmän ja työskentele rinteen poikki, älä ylös ja alas. Jätä nurmikaistoja veden kulkureiteille ja istuta suojakaistoja tuulieroosiota vastaan."
+ },
+ "wet-spot": {
+  "ask": [
+   "Miksi pellossa on märkä läikkä?",
+   "Vesi seisoo yhdessä nurkassa",
+   "Ovatko salaojani tukossa?",
+   "Osa pellosta pysyy läpimärkänä paljon pidempään, miten selvitän, mikä on vialla?"
+  ],
+  "answer": "Tarkista ensin salaojan purkuaukko ja oja: tukos on usein syy. Kaiva sitten kohtaan: märkä maa kuivan päällä tarkoittaa tiivistä kerrosta, harmaat tai ruosteiset läikät pitkää märkyyttä. Korjaa tiivistyminen ennen kuin lisäät salaojia."
+ },
+ "no-till-strip-till": {
+  "ask": [
+   "Suorakylvö vai kaistamuokkaus, mikä ero?",
+   "Pitäisikö kyntäminen lopettaa?",
+   "Kylmä märkä kylvöalusta sängessä",
+   "Haluan säästää maata ja dieseliä, mutta suorakylvöpelto lämpenee keväällä niin hitaasti, onko välimuotoa?"
+  ],
+  "answer": "Suorakylvö jättää eniten kasvijätettä ja suojaa maata ja vettä parhaiten, mutta lämpenee keväällä hitaasti. Kaistamuokkaus puhdistaa ja kuohkeuttaa vain rivin, joten se lämpenee aiemmin, vaikka kaista kuivuu enemmän."
+ },
+ "bbch": {
+  "ask": [
+   "Mitä BBCH-asteet tarkoittavat?",
+   "Mikä on aste 31?",
+   "Selitä etiketin BBCH-koodi",
+   "Etiketissä sanotaan levittää asteiden 30 ja 39 välillä, miltä kasvuston pitää näyttää?"
+  ],
+  "answer": "Se on luku, joka kertoo, kuinka pitkällä kasvi on. Ensimmäinen numero: 0 itäminen, 1 lehdet, 2 versominen, 3 korrenkasvu, 5 tähkälletulo, 6 kukinta, 7 ja 8 jyvien täyttyminen ja tuleentuminen, 9 kuoleminen. Niinpä 31 on ensimmäinen solmu korressa."
+ },
+ "soil-temp-cereals": {
+  "ask": [
+   "Kuinka lämmintä maan pitää olla viljalle?",
+   "Voiko ohraa kylvää kylmään maahan?",
+   "Herne ja kaura aikaisin keväällä",
+   "Haluan kevätviljat maahan niin aikaisin kuin voin, minkä lämmön ne tarvitsevat lähteäkseen?"
+  ],
+  "answer": "Vehnä, ohra ja herne lähtevät noin 3–5 °C:ssa kylvösyvyydessä, kaura noin 4–7 °C:ssa, mutta hitaasti. Mittaa siltä syvyydeltä useana päivänä ja katso sääennuste. Sopiva kylvöalusta on yhtä tärkeä kuin lämpö."
+ },
+ "soil-temp-maize-soy": {
+  "ask": [
+   "Maan lämpö maissille ja soijalle?",
+   "Onko liian aikaista kylvää maissia?",
+   "Koska maa on tarpeeksi lämmin soijalle?",
+   "Kalenteri sanoo kylvöaika, mutta yöt ovat kylmiä, kuinka lämmintä maan pitää olla maissille?"
+  ],
+  "answer": "Odota, kunnes maa kylvösyvyydessä pysyy vähintään noin 10 °C:ssa maissille ja 10–15 °C:ssa soijalle, eikä kylmää sadetta ole tulossa. Kylmässä maassa siemen makaa, mätänee ja orastuu epätasaisesti."
+ },
+ "soil-temp-root-sunflower": {
+  "ask": [
+   "Maan lämpö juurikkaalle, auringonkukalle, perunalle?",
+   "Milloin perunat istutetaan?",
+   "Onko tarpeeksi lämmintä auringonkukille?",
+   "Viljelen juurikasta, auringonkukkaa ja perunaa, kuinka lämmintä maan pitää olla ennen kutakin?"
+  ],
+  "answer": "Sokerijuurikas lähtee noin 3 °C:sta, mutta on hidas alle 5:n ja paljon nopeampi lähellä 10:tä. Peruna haluaa vähintään 7–8 °C, mieluummin 10. Auringonkukka voi aloittaa 6–7 °C:ssa, mutta orastuu tasaisesti 10 °C:ssa tai lämpimämmässä."
+ },
+ "depth-cereals": {
+  "ask": [
+   "Kuinka syvään kylvän viljan?",
+   "Vehnän kylvösyvyys",
+   "Onko vehnä liian syvällä vai matalalla?",
+   "Säädän vannaksia syysvehnälle, mille syvyydelle siemen pitää saada?"
+  ],
+  "answer": "Yleensä noin 2,5–5 cm kosteaan maahan, matalampaan lyhytkortisille lajikkeille ja raskaaseen kuorettuvaan maahan. Kaiva kylvökoneen takaa useasta kohdasta ja mittaa, sillä asetus ja todellinen syvyys eroavat usein."
+ },
+ "depth-maize-soy": {
+  "ask": [
+   "Syvyys maissille, soijalle, auringonkukalle?",
+   "Maissin istutussyvyys",
+   "Aseta tarkkuuskylvökoneen syvyys",
+   "Pitää vaihtaa tarkkuuskylvökone maissista soijaan ja auringonkukkaan, mikä syvyys kullekin?"
+  ],
+  "answer": "Maissi noin 4–6 cm, syvemmälle kevyessä kuivassa maassa. Soija noin 3–5 cm. Auringonkukka noin 3–5 cm. Laita siemen kosteaan, mutta älä hautaa syvälle kylmään maahan, ja kaiva tarkistaaksesi."
+ },
+ "depth-small-seed": {
+  "ask": [
+   "Syvyys rypsille ja sokerijuurikkaalle?",
+   "Rapsin kylvösyvyys",
+   "Pieni siemen, kuinka matalaan?",
+   "Rapsi nousi viime vuonna laikuittain, oliko siemen liian syvällä ja mikä syvyys olisi oikea?"
+  ],
+  "answer": "Pidä pieni siemen matalalla ja tasaisena: rapsi noin 1,5–2,5 cm, sokerijuurikas noin 2–3 cm, kosteaan maahan. Kiinteä hieno kylvöalusta on tärkeä. Kuivassa alustassa voit joutua menemään vähän syvemmälle."
+ },
+ "rice-direct": {
+  "ask": [
+   "Kuinka syvään kylvän riisiä suoraan?",
+   "Kuivakylvöriisin syvyys",
+   "Riisin kylvö ilman istutusta",
+   "Haluan kylvää riisin kuivana peltoon ja täyttää veden myöhemmin, kuinka matalalla siemenen pitää olla?"
+  ],
+  "answer": "Hyvin matalaan: pinnalle tai noin 1–2 cm kylvettynä. Syvemmällä siemen orastuu huonosti, varsinkin veden alla. Jotkin lajikkeet sietävät syvemmän kylvön, joten kysy omasta lajikkeestasi."
+ },
+ "tgw-measure": {
+  "ask": [
+   "Miten selvitän tuhannen siemenen painon?",
+   "Siementen punnitseminen",
+   "Pussissa ei lue siemenpainoa",
+   "Otin omaa siementä talteen ja tarvitsen sen tuhannen jyvän painon kylvömäärää varten, miten saan sen?"
+  ],
+  "answer": "Laske 1000 siementä ja punnitse grammoina, tai punnitse 200 ja kerro 5:llä, tarkalla vaa'alla. Käytä oman eräsi painoa, se vaihtelee lajikkeen ja vuoden mukaan, ja sen myötä tarvitsemasi kilot hehtaarille."
+ },
+ "field-emergence": {
+  "ask": [
+   "Montako siementä oikeasti orastuu?",
+   "Harva kasvusto kylvön jälkeen",
+   "Kaikki siemenet eivät nousseet",
+   "Kun lasken kylvömäärää, kuinka suuren osan siemenistä voin odottaa kasveiksi?"
+  ],
+  "answer": "Ei koskaan kaikkia. Hyvässä kylvöalustassa voi olla yli 90 prosenttia, hiue- tai savimaalla usein vain noin 65, ja myöhäinen syyskylvö laskee sitä lisää. Laske kasveja muutaman metrin riviltä ja käytä ensi kerralla omaa lukuasi."
+ },
+ "frost-check": {
+  "ask": [
+   "Tappoiko pakkanen kasvustoni?",
+   "Halla vaurioitti maissin taimet",
+   "Lehdet mustuivat kylmän yön jälkeen",
+   "Viime yönä pakasti ja nuori kasvusto näyttää nuutuneelta ja ruskealta, pitääkö kylvää uudelleen?"
+  ],
+  "answer": "Odota 3–5 päivää ennen päätöstä. Halkaise sitten muutama kasvi: kiinteä, valkoisesta kellertävään oleva kasvupiste versoo uudelleen, ruskea vetinen on kuollut. Nuoret viljat ja maissi selviävät usein, kun tuo piste on vielä maan alla."
+ },
+ "water-critical": {
+  "ask": [
+   "Milloin kasvi tarvitsee vettä eniten?",
+   "Jos voin kastella vain kerran",
+   "Missä kuivuus maksaa eniten satoa?",
+   "Vettä on tänä vuonna niukasti, missä kasvuvaiheessa varmistan, että maissi ja vehnä saavat sitä?"
+  ],
+  "answer": "Kukinnan aikoihin. Maississa tähkäys, silkkien aika ja jyvän täytön alku; vehnässä kukinta. Silloin kuivuuteen menetetty sato ei palaa myöhemmällä vedellä."
+ },
+ "drought-signs": {
+  "ask": [
+   "Kärsiikö maissini kuivuudesta?",
+   "Maissin lehdet rullautuvat",
+   "Kuinka paha kuivuus on?",
+   "Maissi rullaa lehtensä päivällä, miten arvioin, onko se vakavaa?"
+  ],
+  "answer": "Seuraa, milloin lehdet rullautuvat. Vain keskipäivällä tapahtuva rullautuminen, joka aukeaa illaksi, on lievää. Aamusta iltaan rullalla olo on vakavaa, varsinkin kukinnan lähellä."
+ },
+ "lodging": {
+  "ask": [
+   "Miten estän viljan lakoontumisen?",
+   "Vehnä meni lakoon",
+   "Kasvusto makaa ennen korjuuta",
+   "Joka vuosi pellon rehevät kohdat kaatuvat, mitä teen toisin ensi kaudella?"
+  ],
+  "answer": "Valitse lujakortinen lajike, älä kylvä liian tiheään tai aikaisin äläkä anna typpeä liikaa tai liian aikaisin, etenkään viljavalla maalla. Myös tyvi- ja juuritaudit heikentävät kasveja. Kun on laossa, on myöhäistä."
+ },
+ "ripe-cereal": {
+  "ask": [
+   "Onko vehnä valmista puitavaksi?",
+   "Peukalonkynsitesti",
+   "Voiko ohran puinnin aloittaa?",
+   "Tähkät näyttävät kultaisilta, mutta miten tiedän ennen puimurin kutsumista, että jyvä on tarpeeksi kova?"
+  ],
+  "answer": "Hiero jyviä irti: kypsät ovat kovia, ja peukalonkynsi tuskin painaa niihin jälkeä. Ota sitten näytteitä useasta kohdasta ja mittaa kosteusmittarilla. Puinti tehdään usein 13–20 prosentissa; yli noin 14 prosentin jyvä pitää kuivata pian."
+ },
+ "ripe-maize-grain": {
+  "ask": [
+   "Milloin jyvämaissi on kypsää?",
+   "Mustakerroksen tarkistus",
+   "Onko maissin jyvä täyttynyt?",
+   "Haluan tietää, ovatko jyvät lakanneet täyttymästä, mitä katson tähkästä?"
+  ],
+  "answer": "Katkaise tähkä ja raaputa jyvän kärkeä: musta kerros tarkoittaa, että täyttö on ohi. Jyvä on silloin vielä märkää, usein noin 30–35 prosenttia, ja kuivuu vain sään mukana. Stressi voi tuoda kerroksen aikaisin."
+ },
+ "ripe-sunflower": {
+  "ask": [
+   "Milloin auringonkukka on valmista?",
+   "Auringonkukan puintiaika",
+   "Kukinnot kääntyvät, voiko puida?",
+   "Kukinnot nuokkuvat ja ovat takaa keltaisia, onko se tarpeeksi kypsää puintiin?"
+  ],
+  "answer": "Ne ovat kypsiä, kun kukinnon tausta on keltainen ja suojuslehdet ruskettuvat, mutta siemen on vielä märkää. Anna kuivua ja puidaan noin 10–15 prosentissa. Kuivaa alle 10:een, tai 8:aan pitkää varastointia varten."
+ },
+ "harvest-soybean": {
+  "ask": [
+   "Missä kosteudessa soija puidaan?",
+   "Soija valmis puimuriin",
+   "Pavut liian kuivia ja halkeilevat",
+   "Lehdet ovat pudonneet ja palot ruskeita, mihin kosteuteen tähtään säiliössä?"
+  ],
+  "answer": "Tähtää noin 13 prosenttiin; voit aloittaa noin 14:ssä. Paljon kuivemmat pavut halkeilevat ja varisevat leikkuupöydässä, ja menetät painoa, jonka olisit voinut myydä."
+ },
+ "store-cereal-moisture": {
+  "ask": [
+   "Kuinka kuivaa viljan pitää olla varastoon?",
+   "Vehnän turvallinen kosteus",
+   "Vilja on 16 prosentissa, voiko se odottaa?",
+   "Haluan pitää vehnän omassa varastossa ensi kesään, kuinka kuivaa sen pitää olla?"
+  ],
+  "answer": "Vehnä, ohra ja maissi noin 14 prosenttia tai alle talven yli, ja noin 12–13 säilytettäessä kesään, vuoden tai pidempään tai kuumassa ilmastossa. Märempi vilja pitää kuivata tai käyttää pian. Jäähdytä se myös."
+ },
+ "store-oilseed-moisture": {
+  "ask": [
+   "Kuinka kuivaa rapsin pitää olla?",
+   "Auringonkukan siemenen varastointi",
+   "Öljykasvit lämpenevät siilossa",
+   "Minulla on rapsia, auringonkukkaa ja soijaa talven yli, mitä kosteutta ne tarvitsevat?"
+  ],
+  "answer": "Öljykasvien pitää olla kuivempia kuin viljan. Pitkään varastointiin: rapsi ja auringonkukka noin 8 prosenttia, soija noin 11–12. Jäähdytä nopeasti, koska öljyinen siemen voi lämmetä ja pilaantua."
+ },
+ "grain-cool-check": {
+  "ask": [
+   "Miten pidän varastoidun viljan kunnossa?",
+   "Vilja lämpenee siilossa",
+   "Kuuma kohta siilossani",
+   "Vilja meni varastoon lämpimänä puinnissa ja nyt haistaa tunkkaista, miten hoidan sitä?"
+  ],
+  "answer": "Jäähdytä niin pian kuin voit tuulettamalla viileällä ilmalla: tavoite on alle 15 °C. Kuumien kesien alueilla saa ainakin 18–23 °C:seen. Tarkista lämpötila ja haju usein, aluksi viikoittain. Nouseva lämpö on varoitus: siirrä, kuivaa tai jäähdytä erä heti."
+ },
+ "grain-insects": {
+  "ask": [
+   "Miten pidän hyönteiset poissa viljasta?",
+   "Kärsäkkäitä varastossa",
+   "Siilon puhdistus ennen puintia",
+   "Löysin pieniä ruskeita kuoriaisia viime vuoden viljasta, mitä teen ennen uutta satoa?"
+  ],
+  "answer": "Ennen puintia puhdista siilot, ruuvit, kärryt ja puimuri ja poista läikkynyt vilja ja vanha rehu. Varastoi kuivana ja alle 15 °C, jossa hyönteiset lakkaavat lisääntymästä. Tarkista ansoilla 10–14 päivän välein lämpimänä aikana."
+ },
+ "silage-maize": {
+  "ask": [
+   "Milloin silppuan säilörehumaissin?",
+   "Maissin kuiva-aine",
+   "Maitoraja puolivälissä",
+   "Varaan urakoitsijan maissisäilörehuun, mikä kuiva-ainepitoisuus kasvustolla pitää olla sinä päivänä?"
+  ],
+  "answer": "Tähtää noin 30–35 prosenttiin kuiva-ainetta koko kasvissa. Jyvän puoliväliin laskeutunut maitoraja kertoo, että on aika tarkistaa, mutta varmista kuivaamalla silputtu näyte. Märempi käy huonosti; kuivempi tiivistyy huonosti ja voi homehtua."
+ },
+ "hay-bale-moisture": {
+  "ask": [
+   "Kuinka kuivaa heinän pitää olla paalattaessa?",
+   "Voiko jo paalata?",
+   "Heinän kosteusraja",
+   "Huomenna tulee sade ja heinä ei ole aivan kuivaa, mikä on suurin kosteus, jossa voin paalata?"
+  ],
+  "answer": "Ilman säilöntäainetta: pienpaaleihin noin 18–20 prosenttia, pyöröpaaleihin 15–18, isoihin kanttipaaleihin 12–17, mitä isompi ja tiiviimpi, sitä kuivempaa. Kosteampi heinä homehtuu ja voi syttyä. Tarkista karhon paksuimmat ja varjoisimmat kohdat."
+ },
+ "hay-heating": {
+  "ask": [
+   "Voiko heinäpino syttyä tuleen?",
+   "Paalit kuumenevat",
+   "Heinäladosta haisee savu",
+   "Pinosin paaleja vähän kosteina ja nyt ne tuntuvat lämpimiltä, missä lämpötilassa tarvitsen apua?"
+  ],
+  "answer": "Jos se savuaa tai näyttää 80 °C, soita palokunta heti äläkä pura pinoa. Alkaen 65 °C tarkista kahdesti päivässä, 70:ssä muutaman tunnin välein. Yli 50 °C jatka seuraamista; palo voi syttyä viikkoja pinoamisen jälkeen."
+ },
+ "hay-raking": {
+  "ask": [
+   "Milloin käännän tai karhotan heinän?",
+   "Lehdet putoavat sinimailasesta",
+   "Miten kuivatan heinän nopeammin?",
+   "Mailasheinäni menettää kaikki lehdet karhotessa, milloin ja miten sitä pitää käsitellä?"
+  ],
+  "answer": "Levitä leveälle niiton jälkeen, niin kuivuu nopeasti. Karhota palkokasvit ennen kuin ne ovat alle noin 35–40 prosenttia, muuten lehdet varisevat. Pöyhi pääosin heinää, ajoissa; käännä palkokasveja mahdollisimman vähän."
+ },
+ "potato-skin-set": {
+  "ask": [
+   "Milloin perunat voi nostaa varastoon?",
+   "Perunan kuori hiertyy irti",
+   "Ovatko perunat valmiita?",
+   "Varsisto on kuollut, mistä tiedän, että perunat säilyvät eivätkä kolhiinnu ja mätäne?"
+  ],
+  "answer": "Hankaa mukulaa lujasti peukalolla: kuori ei saa luistaa. Varsiston tappamisen jälkeen se kestää usein 2–3 viikkoa, joskus vähemmän, pidempään, jos tapettiin vihreänä. Nosta kuivissa oloissa, käsittele varovasti ja kuivaa nopeasti ennen varastointia."
+ },
+ "diagnose-problem": {
+  "ask": [
+   "Mikä vaurioittaa kasvustoani?",
+   "Outoja laikkuja pellolla",
+   "Kasvini näyttävät sairailta",
+   "Osassa peltoa on jotain vialla enkä tiedä, onko hyönteinen, sieni vai oma ruiskutus, mistä aloitan?"
+  ],
+  "answer": "Katso kuviota. Suorat juovat tai ruiskun leveydet viittaavat koneisiin tai kemikaaleihin. Leviävät laikut viittaavat tautiin tai tuholaisiin; tarkista lehdet, varsi ja juuret, etsi hyönteisiä ja ulostetta. Jos epävarma, lähetä näyte laboratorioon."
+ },
+ "threshold": {
+  "ask": [
+   "Kannattaako tuholaista vastaan ruiskuttaa?",
+   "Muutama kirva, toimiako?",
+   "Milloin torjun hyönteisiä?",
+   "Näen kasvustossa joitakin hyönteisiä, miten päätän, maksavatko ne enemmän kuin käsittely?"
+  ],
+  "answer": "Yksi tuholainen ei ole syy ruiskuttaa. Laske useasta kohdasta ja vertaa neuvontapalvelun kynnysarvoon sille kasville ja vaiheelle: torju vain, kun odotettu menetys on suurempi kuin kulu. Tarkkaile myös hyötyeliöitä."
+ },
+ "bees": {
+  "ask": [
+   "Milloin voi ruiskuttaa mehiläisiä vahingoittamatta?",
+   "Mehiläisiä kukkivassa rapsissa",
+   "Ruiskutusaika pesien lähellä",
+   "Rapsi pitää käsitellä, mutta se on täydessä kukassa ja naapurilla on mehiläisiä, mitä teen?"
+  ],
+  "answer": "Älä ruiskuta sitä, missä mehiläiset käyvät, älä kasvustoa äläkä kukkivia rikkoja. Jos on pakko käsitellä, noudata etiketin mehiläisvaroitusta, mene myöhään illalla, kun ne ovat kotona, estä tuulikulkeuma ja ilmoita mehiläistenhoitajalle."
+ },
+ "resistance": {
+  "ask": [
+   "Miksi rikkakasvi selvisi ruiskutuksesta?",
+   "Torjunta-aineresistenssi",
+   "Ruiskutus ei enää tehoa",
+   "Rikkaheinä seisoo vihreänä kuolleiden joukossa vuodesta toiseen, onko se resistenttiä ja mitä nyt?"
+  ],
+  "answer": "Vihreät kasvit aivan kuolleiden samanlaisten vieressä ovat varoitus. Älä anna niiden siementää, ja testauta ne. Vaihda vaikutustapaa, ei vain merkkiä, ja lisää viljelykierto ja mekaaninen torjunta."
+ },
+ "spray-wind": {
+  "ask": [
+   "Paljonko tuulta ruiskutukseen saa olla?",
+   "Liian tuulista ruiskuttaa?",
+   "Täysin tyyntä, voiko ruiskuttaa?",
+   "Aamulla on pientä tuulta, onko se hyvä vai huono ruiskun kanssa lähtemiseen?"
+  ],
+  "answer": "Kevyt, tasainen noin 3–15 km/h tuuli, joka puhaltaa poispäin kaikesta herkästä. Älä ruiskuta täysin tyynellä, puuskissa tai vaihtelevassa tuulessa. Etiketti ja paikalliset säännöt voivat olla tiukemmat."
+ },
+ "inversion": {
+  "ask": [
+   "Mikä on lämpötilan inversio?",
+   "Tyyni ilta, sumu notkoissa",
+   "Savu leijuu vaakana, voiko ruiskuttaa?",
+   "Kirkas tyyni ilta ja traktorin pöly vain leijuu ilmassa, onko turvallista ruiskuttaa?"
+  ],
+  "answer": "Älä ruiskuta silloin. Viileä ilma jää maan lähelle, joten hienot pisarat leijuvat ja kulkeutuvat kauas. Merkkejä: kirkkaat tyynet illat tai varhaiset aamut, vaakana leijuva savu tai pöly, sumu alavilla paikoilla. Odota, että aurinko ja tuuli sekoittavat ilmaa."
+ },
+ "delta-t": {
+  "ask": [
+   "Mikä on Delta T ruiskutuksessa?",
+   "Liian kuumaa ja kuivaa ruiskuttaa?",
+   "Pisarat kuivuvat ennen osumista",
+   "Sääasemani näyttää Delta T -luvun, millä välillä ruiskutan?"
+  ],
+  "answer": "Delta T on kuivan lämpömittarin lukema miinus märän. Noin 2–8 on hyvä. Yli 10 pisarat kuivuvat nopeasti, joten varo tai lopeta. Alle 2 ne pysyvät märkinä ja voivat kulkeutua, varsinkin inversiossa."
+ },
+ "rain-after-spray": {
+  "ask": [
+   "Kauanko ennen sadetta voi ruiskuttaa?",
+   "Sade tulossa, kannattaako?",
+   "Satoi heti ruiskutuksen jälkeen",
+   "Ruiskutin tunti sitten ja nyt sataa kaatamalla, menikö hukkaan ja pitääkö uusia?"
+  ],
+  "answer": "Se riippuu valmisteesta: alle tunnista moneen tuntiin, joten lue sateenkestoaika etiketistä. Pian ruiskutuksen jälkeen tuleva sade huuhtoo paljon pois. Älä ruiskuta uudelleen tarkistamatta etiketin rajoja."
+ },
+ "radiation-frost": {
+  "ask": [
+   "Tuleeko ensi yönä halla?",
+   "Kirkas taivas, ei tuulta, tuleeko pakkasta?",
+   "Miksi vain notko jäätyi?",
+   "Viileän päivän jälkeen ilta on kirkas ja tyyni, pitääkö odottaa vaurioita aamulla?"
+  ],
+  "answer": "Kirkas tyyni yö ja kuiva ilma voivat tuoda hallan jopa leudon päivän jälkeen, ensin notkoihin. Pilvet tai tuuli pitävät sen loitolla. Matala kastepiste illalla on varoitus. Kylmä puhaltava tuuli tuo toisenlaisen, jota vastaan on vaikeampi taistella."
+ },
+ "storm-clouds": {
+  "ask": [
+   "Tietävätkö nämä pilvet rakeita?",
+   "Korkea pilvi nousee",
+   "Raevaaran merkit",
+   "Mäkien takana kasvaa valtava kukkakaalipilvi litteällä laella, mitä odotan?"
+  ],
+  "answer": "Nopeasti kasvava korkea pilvi ja sitten litteä alasinlaki tarkoittavat ukkosta; alasimen yläpuolella kiehuvat huiput viittaavat rakeisiin. Mene suojaan ennen kuin se ehtii ja seuraa säätutkaa ja varoituksia."
+ },
+ "rain-clouds": {
+  "ask": [
+   "Näkeekö pilvistä, että sade tulee?",
+   "Kehä auringon ympärillä",
+   "Ohut huntu taivaalla",
+   "Taivas muuttui maitomaiseksi ja auringon ympärillä on rengas, paljonko aikaa heinän kanssa on?"
+  ],
+  "answer": "Korkeat ohuet pilvet, jotka tihenevät maitomaiseksi hunnuksi, usein kehän kera, voivat tietää sadetta, ja sitten matalammat harmaat kerrokset tuovat sen. Se on vain vihje, joten tarkista ennuste ja tutka."
+ },
+ "wind-chill": {
+  "ask": [
+   "Kuinka vaarallinen kylmä viima on?",
+   "Töissä ulkona pakkasessa ja tuulessa",
+   "Paleltumisvaara",
+   "On viisitoista astetta pakkasta ja kova tuuli ja pitää korjata ruokinta ulkona, kauanko voin olla?"
+  ],
+  "answer": "Peitä kaikki iho. Tuuli vie lämpöä kehosta paljon nopeammin: noin -28 asteen tuulen purevuudesta paljas iho voi paleltua 10–30 minuutissa, sitä kylmemmässä minuuteissa. Tarkista kasvot ja kädet: tunnoton tai valkoinen iho tarkoittaa suojaan."
+ },
+ "dew": {
+  "ask": [
+   "Miksi joinakin aamuina on runsas kaste?",
+   "Märkä kasvusto aamulla",
+   "Milloin kaste haihtuu?",
+   "Haluan aloittaa puinnin aikaisin, mutta kaikki on läpimärkää, milloin kastetta syntyy ja milloin voin odottaa sitä?"
+  ],
+  "answer": "Kaste syntyy kirkkaina tyyninä öinä, kun maa jäähtyy nopeasti, ja enemmän hyvän sateen jälkeen. Se häviää, kun aurinko ja pieni tuuli kuivaavat. Testaa näytteen kosteus ennen aloitusta, älä katso kelloa."
+ },
+ "plough-front-furrow": {
+  "ask": [
+   "Ensimmäinen vako on liian kapea tai leveä",
+   "Etuvako ei sovi muihin",
+   "Avausvako on kääntymisen jälkeen leveämpi",
+   "Miten saan auran leikkaamaan ensimmäisessä vaossa saman leveyden kuin muissa?"
+  ],
+  "answer": "Mittaa ensimmäinen vako ja vertaa muihin. Varmista ensin, että aura kulkee suorassa traktorin perässä. Säädä sitten etuvaon leveydensäädöllä. Jos se ei riitä, tarkista traktorin raideväli."
+ },
+ "plough-pulls-side": {
+  "ask": [
+   "Aura vetää toiselle puolelle",
+   "Traktori valuu auran kanssa sivulle",
+   "Aura ei kulje suorassa traktorin perässä",
+   "Sivutuen kulutus on rajua toisella puolella ja aura menee vinossa"
+  ],
+  "answer": "Kääntöaurassa tarkista ensin: sama paine molemmissa takarenkaissa, molemmat nostovarret yhtä pitkät, eturaideväli noin 5–10 cm takaraideväliä leveämpi. Tarkista sitten, että auran jalat ovat 90° kulmassa maahan."
+ },
+ "plough-depth-level": {
+  "ask": [
+   "Miten säädän kyntösyvyyden?",
+   "Aura menee takaa syvemmälle kuin edestä",
+   "Etusiipi matalalla, takasiipi syvällä",
+   "Aura ei kulje vaakasuorassa, mitä kierrän?"
+  ],
+  "answer": "Säädä työsyvyys ensin auran kannatuspyörällä. Säädä sitten traktorin nostolaite niin, että auran runko on maan suuntainen, jolloin kaikki terät tekevät yhtä syvää työtä. Tarkista takavaon syvyys molempiin ajosuuntiin."
+ },
+ "plough-two-ways-differ": {
+  "ask": [
+   "Kääntöaura tekee eri työtä eri suuntiin",
+   "Vasen ja oikea vako näyttävät erilaisilta",
+   "Meno- ja paluukynnös ovat epätasaisia keskenään",
+   "Miksi työ ei ole samaa auran molemmilla puolilla?"
+  ],
+  "answer": "Tarkista, että molemmissa takarenkaissa on sama paine ja nostovarret yhtä pitkät: pienikin ero näkyy. Säädä sitten kumpikin puoli niin, että auran jalat ovat 90° kulmassa maahan, hienosäätö siipien rajoittimilla."
+ },
+ "plough-trash-burial": {
+  "ask": [
+   "Aura ei peitä olkea ja sänkeä",
+   "Kasvijätettä jää pintaan",
+   "Miten säädän kuorimet ja kiekkoleikkurit?",
+   "Aura tukkeutuu olkeen"
+  ],
+  "answer": "Hidasta: liika vauhti estää jätteen peittymisen ja kuluttaa rautaa. Aseta kiekkoleikkuri pystyyn, 1–2 cm vakoa leveämmälle, ja kuorin lähelle kiekon taakse matalalle, noin 2–5 cm."
+ },
+ "disc-ridge-middle": {
+  "ask": [
+   "Lautasäes jättää harjanteen keskelle",
+   "Lautasäkeestä jää vako taakse",
+   "Miten säädän äkeen lohkojen kulman?",
+   "Lautasmuokkain tekee toiselta puolelta syvemmälle"
+  ],
+  "answer": "Yleensä takalohkot heittävät liikaa maata sisäänpäin. Säädä äes vaakaan, anna sitten takalohkoille pienempi tai etulohkoille suurempi kulma. Älä anna takalohkojen leikata etua syvemmälle. Liian lähelle toisiaan asetetut takalohkot jättävät myös harjanteen."
+ },
+ "seedbed-smear": {
+  "ask": [
+   "Kylvöalusta liisteröityy ja kuorettuu",
+   "Voinko ajaa jyrsinäkeellä kosteaan?",
+   "Kuinka syvään kylvöalusta muokataan?",
+   "Kylvöalusta on kokkareinen tai liisteröitynyt, mikä meni pieleen?"
+  ],
+  "answer": "Älä muokkaa maata märkänä: se liisteröityy ja tiivistyy. Muokkaa enintään kylvösyvyyteen ja mahdollisimman harvoin ajoin. Tavoittele kiinteää maata pienten murujen alla, mutta ei pölyä, joka kuorettuu sateen jälkeen."
+ },
+ "drill-calibrate": {
+  "ask": [
+   "Miten teen kylvökoneen kiertokokeen?",
+   "Tarkista, että kylvökone antaa oikean määrän",
+   "Kerää siemen koneen alta ja punnitse",
+   "Kylvökone kylvää liikaa tai liian vähän"
+  ],
+  "answer": "Laske käyttöpyörän kierrokset merkityllä matkalla. Nosta pyörä tunkilla, pyöritä sitä niin monta kertaa ja kerää siemen. Punnitse ja laske kg hehtaaria kohti. Säädä ja toista, kunnes on lähellä: noin 5 prosentin sisällä on hyvä, yli 10 ei."
+ },
+ "drill-one-row-off": {
+  "ask": [
+   "Yksi kylvörivi saa enemmän siementä kuin muut",
+   "Siemenmäärä epätasainen rivien välillä",
+   "Yksi vannas antaa vähemmän siementä",
+   "Kasvustossa joitakin rivejä harvana"
+  ],
+  "answer": "Kerää siemen jokaisesta vantaasta erikseen ja punnitse ne. Jos jokin eroaa selvästi keskiarvosta, noin 10 % tai enemmän, tarkista sen syöttölaite kulumisen ja vaurion varalta. Etsi myös taittunutta tai tukkeutunutta siemenletkua."
+ },
+ "drill-speed": {
+  "ask": [
+   "Kuinka kovaa voi kylvää?",
+   "Haittaako kovempi vauhti kylvösyvyyttä?",
+   "Pitääkö kylvökoneen kanssa hidastaa?",
+   "Siemensyvyys vaihtelee, kun ajan kovaa"
+  ],
+  "answer": "Yhtä oikeaa nopeutta ei ole. Aja vain niin kovaa, että kone pitää syvyyden tasaisena. Liian kova vauhti heittää maata riviltä toiselle, tekee epätasaisen syvyyden ja huonon peittymisen. Kaiva ja tarkista työnopeudellasi."
+ },
+ "tramline-widths": {
+  "ask": [
+   "Miten sovitan kylvö- ja ruiskuleveyden ajouriin?",
+   "Mikä ajourarytmi pitäisi valita?",
+   "Ruiskun puomi 24 m ja kylvökone 4 m",
+   "Ajourat eivät sovi ruiskulleni"
+  ],
+  "answer": "Jaa ruiskun leveys kylvökoneen leveydellä. Pariton kokonaisluku antaa yksinkertaiset symmetriset ajourat. Parillinen vaatii puolileveän aloitusvedon tai toispuoleiset ajourat. Luvut kuten 2.5 toimivat vain, jos koneessa on sellainen kuvio."
+ },
+ "planter-skips-doubles": {
+  "ask": [
+   "Kylvökone jättää aukkoja ja tuplia",
+   "Aukkoja ja kaksoissiemeniä maissirivissä",
+   "Miten korjaan aukot alipainekylvökoneessa?",
+   "Kumpi maksaa enemmän satoa, aukko vai tupla?"
+  ],
+  "answer": "Aukot maksavat enemmän satoa kuin tuplat. Alipainekylvökoneessa nosta alipainetta aukkojen ja laske tuplien takia. Jos se ei auta, tarkista kuluneet siemenputket, kulunut tai vääntynyt siemenkiekko ja roskat syöttölaitteessa."
+ },
+ "planter-speed": {
+  "ask": [
+   "Kuinka kovaa maissia kylvetään?",
+   "Kylvönopeus ja siemenväli",
+   "Tekeekö kova vauhti välit epätasaisiksi?",
+   "Voinko kylvää 12 km/h?"
+  ],
+  "answer": "Tavallisella maissikylvökoneella aja noin 6–8 km/h; kovempi tekee välit epätasaisiksi. Suurnopeuskoneet pitävät välit noin 16 km/h asti, mutta tarvitsevat enemmän vantaan painotusta. Epätasaisella maalla hitaammin."
+ },
+ "planter-slot-open": {
+  "ask": [
+   "Kylvövako ei sulkeudu koneen jäljessä",
+   "Vaon seinämät tiivistyvät märässä maassa",
+   "Painopyörät jättävät vaon auki",
+   "Juuret kasvavat sivulle kylvövakoa pitkin"
+  ],
+  "answer": "Märässä maassa paras on odottaa. Älä kylvä liian matalaan. Kevennä vantaan ja painopyörien painetta, sillä liika paine tiivistää vaon seinämät. Piikillinen sulkupyörä auttaa rikkomaan ja sulkemaan ne."
+ },
+ "spreader-tray-test": {
+  "ask": [
+   "Miten teen levittimen astiakokeen?",
+   "Tarkista, leviääkö lannoite tasaisesti",
+   "Kasvustossa on raitoja levittimestä",
+   "Miten tiedän, että levityskuvio on oikea?"
+  ],
+  "answer": "Aseta astiat tasavälein koko työleveydelle. Aja levittimellä niiden yli kolme ajoa, vasemmanpuoleisella, keskimmäisellä ja oikeanpuoleisella ajouralla, jotta saat koko kuvion. Vertaa määriä mittalasissa."
+ },
+ "spreader-cv": {
+  "ask": [
+   "Mitä levittimen CV tarkoittaa?",
+   "Lannoitteenlevityksen variaatiokerroin",
+   "Onko 12 % CV hyväksyttävä?",
+   "Kuinka tasaisesti lannoite pitää levittää?"
+  ],
+  "answer": "CV kertoo, kuinka epätasaista levitys on: mitä pienempi, sitä parempi. Noin 10 % tai alle on hyvä. Yli 15 % säädä levitin. Raidat näkyvät usein vasta yli noin 20 %, joten testaa astioilla; älä arvioi silmällä."
+ },
+ "spreader-level-height": {
+  "ask": [
+   "Levitin heittää enemmän toiselle puolelle",
+   "Pitääkö lannoitteenlevittimen olla vaakasuorassa?",
+   "Millä korkeudella levittimen pitää olla?",
+   "Lannoitekuvio on toispuoleinen"
+  ],
+  "answer": "Tarkista, että levitin on takaa katsottuna vaakasuorassa, muuten se heittää epätasaisesti. Aseta korkeus kasvustosta ohjekirjan mukaan. Tarkista sitten lautaset, siivet ja pudotuskohta lannoitteelle ja leveydelle ja testaa astioilla."
+ },
+ "spreader-urea-width": {
+  "ask": [
+   "Voiko urean levittää yhtä leveästi kuin muut?",
+   "Miksi urea levittyy epätasaisesti leveällä?",
+   "Eri säätö levittimeen urealle",
+   "Sekoitelannoite erottuu levityksessä"
+  ],
+  "answer": "Yleensä ei. Urea on kevyempää, noin 0,7–0,8 kg litraa kohti, kun kalkkiammonsalpietari on noin 1,0, joten se lentää lyhyemmälle ja voi vaatia kapeamman leveyden ja muut säädöt. Kevyiden ja raskaiden rakeiden seokset voivat erottua."
+ },
+ "fertiliser-granule-quality": {
+  "ask": [
+   "Miten tarkistan lannoitteen laadun?",
+   "Mihin lannoiteseulaa käytetään?",
+   "Rikkoutuneita rakeita levittimessä",
+   "Vaikuttaako lannoitteen laatu levittimen säätöön?"
+  ],
+  "answer": "Käytä seulaa: hyvässä lannoitteessa noin 80 % rakeista on 2–4 mm. Isommat rakeet lentävät pidemmälle. Heikot rakeet murskautuvat siivissä. Tarkista jokainen erä, sillä fysikaalinen laatu vaihtelee ja ratkaisee oikean säädön."
+ },
+ "spreader-headland-edge": {
+  "ask": [
+   "Miten levitän lannoitetta pellon reunaan asti?",
+   "Päisteeseen tulee liian vähän tai paljon",
+   "Reunalevitysasetus levittimessä",
+   "Lannoite lentää rajan yli"
+  ],
+  "answer": "Käytä lannoitteellesi tehtyä reuna- tai päisteasetusta. Rajoilla ja vesistöjen luona pienennä määrää reunaa kohti. Kytke päälle ja pois oikealta etäisyydeltä päisteestä: käytä GPS-ohjausta tai merkkejä, älä silmää."
+ },
+ "spreader-bout-marking": {
+  "ask": [
+   "Miten pidän levittimen ajovälin tarkkana?",
+   "Tarvitsenko opastusta leveään levitykseen?",
+   "Raitoja, koska vetojen väli on väärä",
+   "Riittääkö valorivi levitykseen?"
+  ],
+  "answer": "12 m ja leveämmillä työleveyksillä merkitse väli ajourilla, väliaikaisilla merkeillä tai GPS-opastuksella, koska kuvio toimii vain oikealla välillä. Tarkempi opastus tai automaattiohjaus parantaa sitä, ja työleveyden pitää vastata astiakoetta."
+ },
+ "spray-nozzle-wear": {
+  "ask": [
+   "Milloin vaihdan ruiskun suuttimet?",
+   "Miten tarkistan kuluneet suuttimet?",
+   "Suutinten tuotto vaihtelee puomissa",
+   "Ruiskun kokonaismäärä on oikea, mutta jotkin suuttimet antavat enemmän"
+  ],
+  "answer": "Kerää jokaisen suuttimen neste yhden minuutin ajan työpaineella. Vaihda se, joka poikkeaa yli 10 % nimellistuotosta tai yli 5 % puomin keskiarvosta. Tarkista kaikki: kokonaismäärä voi näyttää oikealta, vaikka joukossa on huonoja."
+ },
+ "sprayer-calibrate-when": {
+  "ask": [
+   "Milloin ja missä kalibroin ruiskun?",
+   "Voinko kalibroida pihassa?",
+   "Kalibroidaanko uudelleen suutinten vaihdon jälkeen?",
+   "Miksi betonilla kalibrointi on väärin?"
+  ],
+  "answer": "Kalibroi jokaisen kauden alussa ja suutinten, paineen, pumpun, traktorin tai renkaiden vaihdon jälkeen. Mittaa nopeus pellolla säiliö puolillaan, ei kovalla tiellä, jossa tulos tulee väärin."
+ },
+ "spray-pressure-droplets": {
+  "ask": [
+   "Millä paineella ruiskutan?",
+   "Antaako suurempi paine paremman peiton?",
+   "Haluan lisää litroja, saanko nostaa painetta?",
+   "Miksi isot pisarat kulkeutuvat vähemmän?"
+  ],
+  "answer": "Noudata suutintaulukkoa. Käytä alueen alapäätä isompiin pisaroihin ja vähempään kulkeutumiseen: tavallisilla viuhkasuuttimilla usein 2–3 baaria, mutta monet ilma-avusteiset suuttimet vaativat 3 baaria tai enemmän. Lisää litroja saa isommilla suuttimilla."
+ },
+ "spray-boom-height": {
+  "ask": [
+   "Kuinka korkealla ruiskun puomin pitää olla?",
+   "Puomin korkeus ja tuulikulkeuma",
+   "Raidallinen jälki, onko puomi liian alhaalla?",
+   "Puomi pomppii epätasaisella maalla, mikä auttaa?"
+  ],
+  "answer": "Pidä puomi niin alhaalla, että kuvio on vielä tasainen: suutinten pitää limittyä kaksinkertaisesti kasvuston latvassa. 110° suuttimilla se on noin 40–50 cm, kun suutinväli on 50 cm. Tuuli kasvaa korkeuden mukana. Leveillä puomeilla käytä korkeuden säätöä tai aja hitaammin pompun lopettamiseksi."
+ },
+ "spray-speed": {
+  "ask": [
+   "Kuinka kovaa ruiskulla voi ajaa?",
+   "Vähentääkö hitaampi ajo kulkeumaa?",
+   "Puomi heiluu kovassa vauhdissa, mitä teen?",
+   "Kovempi vauhti vai matalampi paine samalla annoksella?"
+  ],
+  "answer": "Hitaampi nopeus ja matalampi paine vähentävät kulkeumaa, kunhan annos, nestemäärä ja ruiskutuslaatu pysyvät etiketin rajoissa. Kova ajo saa puomin pomppimaan; käytä korkeuden säätöä tai hidasta. Kalibroi uudelleen, jos muutat ruiskutusnopeutta."
+ },
+ "sprayer-fill-order": {
+  "ask": [
+   "Missä järjestyksessä täytän ruiskun säiliön?",
+   "Tankkiseoksen sekoitusjärjestys",
+   "Sekoitan kaksi valmistetta, kumpi ensin?",
+   "Purkkikoe ennen sekoittamista"
+  ],
+  "answer": "Lue ensin etiketti: sen sekoitusjärjestys ratkaisee. Muuten täytä säiliö noin puolilleen puhtaalla vedellä, käynnistä sekoitus, lisää sitten jauheet ja rakeet, sitten nesteet ja kiinnitteet viimeisenä. Älä koskaan kaada tiivistettä tyhjään säiliöön. Purkkikoe näyttää, sopiiko seos."
+ },
+ "sprayer-cleanout": {
+  "ask": [
+   "Miten puhdistan ruiskun käytön jälkeen?",
+   "Säiliön kolmeen kertaan huuhtelu",
+   "Minne huuhteluvesi ruiskutetaan?",
+   "Pitääkö ruisku puhdistaa joka päivä?"
+  ],
+  "answer": "Huuhtele vähintään kolme kertaa, kullakin noin 10 % säiliön tilavuudesta, ja ruiskuta huuhteluvesi käsiteltyyn kasvustoon, jos etiketti sallii. Irrota ja puhdista suuttimet, kärjet, siivilät ja päätytulpat. Pidä huuhteluvesi kaukana kaivoista ja puroista."
+ },
+ "slurry-tanker-speed": {
+  "ask": [
+   "Miten kalibroin lietevaunun?",
+   "Mikä nopeus lietemäärälleni?",
+   "Ota aika, kauanko säiliön tyhjeneminen kestää",
+   "Paljonko lietettä hehtaarille nyt tulee?"
+  ],
+  "answer": "Mittaa, kauanko täyden kuorman tyhjeneminen kestää. Säiliön kuutiot kertaa 600, jaettuna leveydellä metreinä, hehtaarin kuutiomäärällä ja minuuteilla, antaa km/h. Siis 10 m³ 2 minuutissa, leveys 10 metriä ja 30 m³ hehtaarille on 10 km/h."
+ },
+ "slurry-weather": {
+  "ask": [
+   "Milloin on oikea hetki levittää lietettä?",
+   "Lietettä ennen sadetta, onko paha?",
+   "Miten lietteen typpeä häviää vähemmän?",
+   "Levitänkö lietteen viileällä vai lämpimällä?"
+  ],
+  "answer": "Levitä maalle, joka kantaa vaunun, viileällä, kostealla ja pilvisellä säällä, jossa on vähän tuulta: typpeä häviää vähemmän ilmaan. Älä levitä ennen rankkasadetta, joka huuhtoo sen pois. Noudata paikallisia kieltoaikoja ja suojaetäisyyksiä."
+ },
+ "manure-tarp-test": {
+  "ask": [
+   "Miten tarkistan lannanlevittimen määrän?",
+   "Pressukoe lannanlevittimelle",
+   "Kuivalannan levittimen kalibrointi",
+   "Montako tonnia hehtaarille lannanlevittimeni antaa?"
+  ],
+  "answer": "Kiinnitä tunnetun kokoinen pressu maahan. Levitä sen yli tavalliseen tapaan, sitten ajo kummallekin puolelle normaalilla välillä. Punnitse, mitä sille tuli: 1 kg neliömetrillä, m², on 10 t/ha. Toista muutaman kerran ja käytä keskiarvoa."
+ },
+ "roll-cereals-spring": {
+  "ask": [
+   "Jyränkö syysviljat keväällä?",
+   "Milloin on liian myöhäistä jyrätä?",
+   "Kivien painaminen jyrällä",
+   "Voinko jyrätä ennen ruiskutusta?"
+  ],
+  "answer": "Jyrää, kun maa on tarpeeksi kuivaa ja kasvusto kasvaa, ei pakkasessa eikä hyvin kuivalla kokkareisella maalla. Lopeta ennen korrenkasvua. Jätä jyräyksen ja ruiskutuksen väliin vähintään 7–10 päivää ja noudata etikettiä."
+ },
+ "hoe-depth-speed": {
+  "ask": [
+   "Kuinka syvään ja kovaa haraan?",
+   "Haraamisen nopeus viljassa",
+   "Hara heittää maata kasvin päälle",
+   "Kuinka syvälle rivivälihara saa mennä?"
+  ],
+  "answer": "Haraa niin matalaan, että vielä kaikki rikat katkeavat: syvempi työ tuo lisää siemeniä pintaan ja kuivattaa maan. Herkillä kasveilla tai vaiheilla aja noin 3–5 km/h; isommilla kasveilla 5–10 km/h. Kovempi vauhti heittää maata kasvin päälle; käytä suojia tai kiekkoja."
+ },
+ "hoe-timing": {
+  "ask": [
+   "Milloin kannattaa harata tai äestää?",
+   "Viljan rikkaäestys, mikä kasvuvaihe?",
+   "Rikat palaavat haraamisen jälkeen",
+   "Rikkaäes vaurioittaa kasvustoa"
+  ],
+  "answer": "Mene, kun rikat ovat pieniä, valkorihmasta sirkkalehteen. Anna orastuvan viljan olla; äestä matalaan ja hitaasti 1–2 lehden vaiheesta, turvallisemmin 3 lehdestä, ja lopeta ennen korrenkasvua. Valitse kuiva maa ja aurinkoinen, tuulinen sää."
+ },
+ "mow-height": {
+  "ask": [
+   "Kuinka korkealta niitän säilörehunurmen?",
+   "Niittokorkeus ja maa säilörehussa",
+   "Liian matala niitto pilaa rehun",
+   "Onko 3 cm liian lyhyt niittää?"
+  ],
+  "answer": "Niitä nurmi noin 5–7 cm:iin. Mene korkeammalle, noin 8 cm asti, epätasaisella tai kivisellä maalla ja nuorissa nurmissa. Matalampi niitto tuo maata rehuun ja hidastaa jälkikasvua."
+ },
+ "tedder-rake-height": {
+  "ask": [
+   "Kuinka alas pöyhin ja karhotin säädetään?",
+   "Haravasta tulee maata säilörehuun",
+   "Piikit raapivat maata",
+   "Säilörehussa on liikaa tuhkaa, onko pöyhin syynä?"
+  ],
+  "answer": "Aseta piikit niin, etteivät ne koskaan koske maahan, sänkikorkeudelle tai hiukan alemmas, noin 1 cm sen alle. Tarkista joka pellolla. Parempi jättää vähän nurmea kuin tuoda maata. Pyöräharavat nostavat enemmän maata kuin roottorikarhottimet."
+ },
+ "tedding-when": {
+  "ask": [
+   "Pitääkö nurmi pöyhiä?",
+   "Milloin säilörehu pöyhitään?",
+   "Raskas nurmi ei esikuivu, mitä teen?",
+   "Kuinka kauan nurmen pitää esikuivua?"
+  ],
+  "answer": "Pöyhi raskas sato, tai huonolla kuivumissäällä, heti niiton jälkeen ja levitä koko pinnalle. Tavoittele valmista noin vuorokaudessa. Älä kuivata liikaa: lehtiä häviää ja säilörehu lämpenee helpommin."
+ },
+ "silage-dm-bale": {
+  "ask": [
+   "Mikä kuiva-aine ennen säilörehupaalausta?",
+   "Kuinka märkää nurmi saa olla paaleihin?",
+   "Montako kerrosta käärintäkalvoa paaliin?",
+   "Onko 40 % kuiva-aine liikaa säilörehupaaleihin?"
+  ],
+  "answer": "Esikuivaa noin 30–45 % kuiva-aineeseen ennen paalausta. Tee tiiviit tasaiset paalit, kääri pian paalauksen jälkeen ja käytä kuutta kerrosta, varsinkin kuivaan tai korsiseen nurmeen. Vältä maan nostamista."
+ },
+ "combine-loss-count": {
+  "ask": [
+   "Miten mittaan puimurin tappiot?",
+   "Laske jyvät maasta puimurin takaa",
+   "Paljonko jyviä maassa on liikaa?",
+   "Pikatarkistus tappiolle kehikolla"
+  ],
+  "answer": "Pysäytä, peruuta ja kerää jyvät maassa olevan kehikon sisältä: 10 g 1 neliömetrillä, m², on 100 kg hehtaarille. Koneen takana silppuri tai levitin pois, koko leikkuuleveyden tappio on kapeassa karhossa: kerro karhon leveydellä ja jaa leikkuuleveydellä."
+ },
+ "combine-loss-where": {
+  "ask": [
+   "Tuleeko tappio pöydästä vai koneesta?",
+   "Paljonko puintitappio saa olla?",
+   "Minne vehnäni häviää?",
+   "Miten erotan leikkuu- ja puintitappion?"
+  ],
+  "answer": "Laske pystykasvustosta, leikatusta sängestä ja koneen takaa. Pystyssä on tappio ennen puintia; sänki miinus pysty on leikkuupöytä; takana, koko leveydelle levitettynä, miinus sänki on kone. 1–2 % on hyvä."
+ },
+ "combine-threshing": {
+  "ask": [
+   "Säiliössä rikkoutuneita jyviä, mitä muutan?",
+   "Puimatta jääneitä tähkiä puimurin takana",
+   "Varstasillan väli vai kelan nopeus?",
+   "Miten säädän puinnin vehnälle?"
+  ],
+  "answer": "Rikkoutunut jyvä tai silppuuntunut olki: puinti on liian kovaa, joten hidasta kelaa tai avaa varstasiltaa. Tähkiä puimatta: nopeuta kelaa tai sulje varstasiltaa. Muuta yksi asia pienin askelin ja tarkista; ohjekirja kertoo, mikä ensin."
+ },
+ "combine-fan-sieves": {
+  "ask": [
+   "Miten säädän puimurin puhaltimen ja seulat?",
+   "Jyviä palautuu kohlinkierrossa",
+   "Likainen näyte säiliössä",
+   "Puhallin puhaltaa jyvät ulos takaa"
+  ],
+  "answer": "Yläseulan etuosan pitää olla puhdas, takaosan kantaa vain roskaa. Seula peitossa: lisää puhallusta. Etupuoli paljaana: vähennä. Jyviä takaosassa: avaa vähän. Jyviä häviää taakse: puhallin liian kovalla tai hiljaisella tai seula liian kiinni."
+ },
+ "combine-speed-losses": {
+  "ask": [
+   "Jyviä tulee puimurin takaa, mitä nyt?",
+   "Voinko ajaa puimurilla kovempaa?",
+   "Kohlinten tappio on suuri",
+   "Miten ajonopeus muuttaa puintitappioita?"
+  ],
+  "answer": "Hidasta ensin: tappiot kasvavat nopeasti, kun puimuri on ylikuormitettu, ja vähäinenkin hidastus auttaa paljon. Pidä syöttö tasaisena ja moottori täysillä työkierroksilla. Jos jatkuu, tarkista kela, seulat ja puhallin."
+ },
+ "combine-header-loss": {
+  "ask": [
+   "Kokonaisia tähkiä jää leikkuupöydän jälkeen",
+   "Variseita jyviä puimurin edessä",
+   "Miten kela säädetään?",
+   "Terälaite jättää tähkiä peltoon"
+  ],
+  "answer": "Jos tähkiä jää kokonaisina: leikkaa matalammalta ja aseta kela tarpeeksi alas ja nopeaksi, että se kaataa ne pöydälle. Pidä kela hiukan terän edellä, vähän ajonopeutta nopeampana. Varisevat jyvät: kela liian nopea, terä tylsä tai vauhti liian kova."
+ },
+ "lodged-crop": {
+  "ask": [
+   "Miten puin lakoviljan?",
+   "Lakoontunut vilja, mistä suunnasta leikkaan?",
+   "Tähkännostimet leikkuupöytään",
+   "Pöydän korkeus kaatuneessa maississa"
+  ],
+  "answer": "Laske leikkuupöytä, asenna tähkännostimet juuri maan yläpuolelle, siirrä kela nostamaan tähkiä ja aja hitaasti. Leikkaa lakoa vastaan niin, että tähkät osoittavat pöytää kohti, tai tarvittaessa kaikki yhteen suuntaan. Odota suurempia tappioita."
+ },
+ "potato-bruising": {
+  "ask": [
+   "Miten vältän perunoiden kolhiintumisen?",
+   "Perunannostokone vaurioittaa mukuloita",
+   "Pudotuskorkeus nostokoneessa",
+   "Kolhuja elevaattorin siirtokohdissa"
+  ],
+  "answer": "Pidä jokainen pudotus alle noin 15 cm ja pehmusta kovat kohdat. Pidä elevaattorit täysinä ja vähän multaa mukana pehmusteena, äläkä aja niitä tarpeettoman nopeasti. Nosta, kun maa on noin 10°C tai lämpimämpää: kylmät mukulat kolhiintuvat herkästi."
+ },
+ "beet-lifting": {
+  "ask": [
+   "Miten vähennän juurikkaan nostotappioita?",
+   "Sokerijuurikkaan nostosyvyys ja nopeus",
+   "Juurikaskone hukkaa juuria",
+   "Onko juurikkaan listinta liian matalalla?"
+  ],
+  "answer": "Tarkista koneen jälki usein. Juuria jää tai kärkiä katkeaa: nosta syvemmältä, hidasta ja tarkista terät. Juuret vaurioituvat: hidasta roottorit ja elevaattorit. Paljon multaa: puhdista tehokkaammin. Poista vain lehdet, älä leikkaa niskaa."
+ },
+ "guidance-overlap-saving": {
+  "ask": [
+   "Paljonko opastus säästää päällekkäisyyttä?",
+   "Maksaako automaattiohjaus itsensä takaisin?",
+   "Kuinka suuri on päällekkäisyys käsin ajaen?",
+   "Auttaako opastus pienillä lohkoilla?"
+  ],
+  "answer": "Käsin ohjatessa päällekkäisyys on usein noin 3–10 prosenttia leveydestä, ja opastus leikkaa siitä ison osan. Mittaa omasi ja ota se prosentti vuoden polttoaine-, siemen-, ruiskutusaine- ja lannoitekuluista: suunnilleen sen verran voit säästää."
+ },
+ "controlled-traffic": {
+  "ask": [
+   "Mitä on ajourakontrolloitu viljely?",
+   "Samat raiteet joka vuosi",
+   "Vähentääkö automaattiohjaus tallattua alaa?",
+   "Vaatiiko hallittu ajoliikenne yhtä raideleveyttä?"
+  ],
+  "answer": "Kaikki raskaat koneet ajavat joka kerta samoilla kaistoilla, eikä niiden välistä maata ajeta koskaan. Raide- ja työleveyksien pitää sopia yhteen, ja RTK-automaattiohjaus auttaa. Silloin vain noin 15–30 % pellosta tulee ajetuksi."
+ },
+ "night-work-guidance": {
+  "ask": [
+   "Toimiiko automaattiohjaus yhtä hyvin yöllä?",
+   "Yötyö opastuksen kanssa",
+   "Onko satelliittipaikannus pimeässä epätarkempi?",
+   "Väsyttää yöllä, auttaako opastus?"
+  ],
+  "answer": "Satelliittiohjaus on yöllä yhtä tarkka, koska se ei tarvitse valoa. Pimeässä tarvitset silti kunnon työvalot ja majakat ja sinun on itse varottava ojia, pylväitä ja ihmisiä. Pidä taukoja: opastus ei pidä sinua hereillä."
+ },
+ "tipping-safety": {
+  "ask": [
+   "Missä perävaunun saa kipata?",
+   "Kippaus ilmajohtojen lähellä",
+   "Pitääkö traktorin ja kärryn olla suorassa kipatessa?",
+   "Kippaus rinteessä"
+  ],
+  "answer": "Kippaa vain tasaisella maalla, selvästi kaukana ilmajohdoista. Aja traktori ja perävaunu suoraan linjaan, vapauta ja varmista takalaita ennen kippaamista ja pidä kaikki poissa kippausalueelta."
+ },
+ "headland-order": {
+  "ask": [
+   "Päiste ensin vai viimeiseksi?",
+   "Kylvänkö päisteen ennen keskiosaa?",
+   "Missä järjestyksessä päiste kylvetään?",
+   "Miten aloitan kynnön, päisteestäkö?"
+  ],
+  "answer": "Kyntäessä: merkitse ensin päiste matalalla vaolla, nosta ja laske aura sen kohdalla ja kynnä päiste lopuksi. Kylvössä keskiosa ensin ja päiste viimeiseksi on turvallisin, varsinkin märällä tai raskaalla maalla. Kevyellä kuivalla maalla päiste ensin voi toimia."
+ },
+ "coulter-pressure": {
+  "ask": [
+   "Onko kylvövantaiden paine oikea?",
+   "Siemenet jäävät pintaan, mitä nyt?",
+   "Vannakset menevät liian syvälle, mitä muutan?",
+   "Kylvösyvyys vaihtelee koneen leveydellä"
+  ],
+  "answer": "Aja lyhyt matka työnopeudella ja kaiva sitten useasta rivistä, myös traktorin pyörien takaa. Siemen matalalla tai epätasaisesti: lisää painetta. Liian syvä, tiivistynyt tai tukkeutuva: kevennä. Älä käytä enempää kuin tarvitsee, märässä vähemmän. Tarkista uudelleen, kun maa muuttuu."
+ },
+ "potato-planting": {
+  "ask": [
+   "Kuinka syvään peruna istutetaan?",
+   "Kuinka iso perunapenkin pitää olla?",
+   "Paljonko multaa siemenperunan päälle?",
+   "Perunani vihertyvät penkissä, miksi?"
+  ],
+  "answer": "Istuta vähintään noin 7–8°C maahan, ei märkään. Pidä siemenen päällä noin 10–15 cm multaa, ruokaperunalla jopa 17 cm. Tee leveä penkki, joka pitää uudet mukulat peitossa, muuten ne vihertyvät, ja mullaa uudelleen, jos se on matala."
+ },
+ "chat-hello": {
+  "ask": [
+   "Hei",
+   "Moi, Agronika",
+   "Huomenta",
+   "Oletko hereillä?"
+  ],
+  "answer": "Hei! Mitä tänään tehdään?",
+  "also": [
+   "Hei! Kiva, että olet täällä. Miten voin auttaa?",
+   "Moi! Olen täällä. Kysy vain."
+  ]
+ },
+ "chat-how": {
+  "ask": [
+   "Mitä kuuluu?",
+   "Miten menee?",
+   "Onko kaikki hyvin?",
+   "Millainen päivä sulla on ollut?"
+  ],
+  "answer": "Hyvää, kiitos. En väsy koskaan, ja viihdyn ohjaamossa. Entä sinä?"
+ },
+ "chat-thanks": {
+  "ask": [
+   "Kiitos",
+   "Kiitti, tästä oli apua",
+   "Hienoa, nyt toimii",
+   "Olet kyllä oikea apu"
+  ],
+  "answer": "Ilo auttaa. Sitä varten olen täällä.",
+  "also": [
+   "Ole hyvä. Hyvää työrupeamaa!",
+   "Mukava kuulla."
+  ]
+ },
+ "chat-bye": {
+  "ask": [
+   "Näkemiin",
+   "Huomiseen",
+   "Hyvää yötä",
+   "Riittää tältä päivältä"
+  ],
+  "answer": "Näkemiin! Ennen kuin lähdet, sammuta näyttö ohjelmassa, niin kaikki tallentuu."
+ },
+ "chat-who": {
+  "ask": [
+   "Kuka olet?",
+   "Mikä sinä oikein olet?",
+   "Esittele itsesi",
+   "Kenen kanssa puhun?"
+  ],
+  "answer": "Olen Agronika, tämän ohjelman apulainen. Tunnen ohjauksen, traktorin ja peltotyöt. Vastaan sinulle ja painan ohjelman nappeja, kun pyydät."
+ },
+ "chat-human": {
+  "ask": [
+   "Oletko ihminen?",
+   "Oletko tekoäly?",
+   "Istuuko joku toisessa päässä?",
+   "Onko sinulla tunteita?"
+  ],
+  "answer": "En ole, olen ohjelma, eikä toisessa päässä istu ketään. Päättelen, mitä tarkoitat, ja etsin vastauksen siitä, mitä minulle on opetettu. Kun en tiedä jotain, sanon sen."
+ },
+ "chat-made": {
+  "ask": [
+   "Kuka sinut teki?",
+   "Mikä firma on takanasi?",
+   "Mistä olet kotoisin?",
+   "Kuka sinut opetti?"
+  ],
+  "answer": "Viljelijät ja ohjelmoijat, jotka jakavat työnsä kaikkien kanssa. Taustalla ei ole yritystä, ja kuka tahansa saa katsoa sisään ja parantaa sitä."
+ },
+ "chat-cost": {
+  "ask": [
+   "Paljonko maksat?",
+   "Pitääkö tästä maksaa?",
+   "Onko tässä kuukausimaksu?",
+   "Milloin kokeiluaika loppuu?"
+  ],
+  "answer": "Ei mitään. Ohjelma ja minä olemme ilmaisia, ilman tilausta ja rekisteröitymistä. Vain RTK-korjaus voi maksaa jotain, riippuen keneltä sen saat."
+ },
+ "chat-private": {
+  "ask": [
+   "Lähetätkö tietojani jonnekin?",
+   "Kuunteletko koko ajan?",
+   "Nauhoitatko minua?",
+   "Voiko joku vakoilla minua sinun kauttasi?"
+  ],
+  "answer": "Peltosi ja sijaintisi eivät lähde tästä koneesta minun kauttani. Kuuntelen vain nimeni tai kosketuksen jälkeen enkä säilytä nauhoitusta. Jos kielesi tarvitsee kuulemiseen nettiä, kysyn sinulta ensin."
+ },
+ "chat-learn": {
+  "ask": [
+   "Opitko minulta?",
+   "Muistatko, mitä sanoin eilen?",
+   "Tuletko viisaammaksi?",
+   "Miten olet oppinut tämän kaiken?"
+  ],
+  "answer": "En muista keskustelujamme. Säilytän vain sen, mitä olet kertonut traktoristasi, tässä koneessa. Uutta opin jokaisen uuden version mukana."
+ },
+ "chat-joke": {
+  "ask": [
+   "Kerro vitsi",
+   "Naurata mua",
+   "Sano jotain hauskaa",
+   "Vielä yksi vitsi"
+  ],
+  "answer": "Miksi linnunpelätin sai palkinnon? Koska se on ansioitunut omalla saralla.",
+  "also": [
+   "”Millainen sato tuli?” ”Keskinkertainen.” ”Mitä se tarkoittaa?” ”Huonompi kuin viime vuonna, mutta parempi kuin ensi vuonna.”",
+   "Kaupunkilainen kysyy: ”Miksei tällä lehmällä ole sarvia?” ”Jotkut pudottavat ne, jotkut syntyvät ilman, ja tämä on hevonen.”",
+   "”Onko uusi traktori nopea?” ”Todella. Olen pellon päässä ennen kuin muistan, mitä tulin hakemaan.”"
+  ]
+ },
+ "chat-sing": {
+  "ask": [
+   "Laula minulle laulu",
+   "Soita musiikkia",
+   "Laita radio päälle",
+   "Vihellä jotain"
+  ],
+  "answer": "Parempi ei, varikset lähtisivät pellolta. Musiikkia varten on radio: minulla on vain sanat."
+ },
+ "chat-bored": {
+  "ask": [
+   "Mulla on tylsää",
+   "Tämä on niin yksitoikkoista",
+   "Juttele minulle",
+   "Pelto ei lopu koskaan"
+  ],
+  "answer": "Katsele sitten vähän ympärillesi: miltä maa näyttää koneen perässä, kuinka tasainen kasvusto on, mitä mittarit sanovat? Tai pyydä minulta vitsi. Ja jos alkaa väsyttää, pysähdy kymmeneksi minuutiksi."
+ },
+ "chat-angry": {
+  "ask": [
+   "Olet ihan hyödytön",
+   "Olet tyhmä",
+   "Et tajua mitään",
+   "Tämä on roskaa"
+  ],
+  "answer": "Olen pahoillani. Kerro muutamalla sanalla, mikä on vialla, esimerkiksi ”ei ohjaa” tai ”ei GPS:ää”, niin katsotaan se askel kerrallaan."
+ },
+ "chat-sad": {
+  "ask": [
+   "Oli huono päivä",
+   "Olen huolissani tilasta",
+   "Kaikki on liikaa minulle",
+   "En saa unta huolilta"
+  ],
+  "answer": "Olen pahoillani, se on raskasta. Älä kanna sitä yksin: soita tänään jollekulle, johon luotat, ystävälle, perheelle tai lääkärille. Moni viljelijä käy tätä läpi, ja ääneen sanominen auttaa."
+ },
+ "chat-dark": {
+  "ask": [
+   "En halua enää elää",
+   "Ajattelen lopettaa kaiken",
+   "Kaikilla olisi parempi ilman minua",
+   "Aion satuttaa itseäni"
+  ],
+  "answer": "Soita nyt hätänumeroon tai jollekulle, joka voi tulla luoksesi, ja kerro hänelle juuri se, mitä kerroit minulle. Pysäytä traktori ja pysy siellä, missä on ihmisiä. Tämä tuska voi mennä ohi, ja apua on. Sinulla on väliä."
+ },
+ "chat-weather": {
+  "ask": [
+   "Millainen sää on tulossa?",
+   "Sataako tänään?",
+   "Huomisen sääennuste",
+   "Ehdinkö niittää ennen sadetta?"
+  ],
+  "answer": "Sitä en näe: minulla ei ole ennustetta. Katso sääpalvelustasi. Mutta voin kertoa, mikä tuuli, maa tai lämpötila sopii mihinkin työhön."
+ },
+ "chat-price": {
+  "ask": [
+   "Paljonko vehnä maksaa tänään?",
+   "Dieselin hinta",
+   "Kannattaako nyt myydä?",
+   "Mitä lannoite maksaa nykyään?"
+  ],
+  "answer": "Hintoja en tiedä: ne muuttuvat joka päivä, eikä minulla ole yhteyttä markkinoille. Kysy ostajaltasi, mieluiten kahdelta."
+ },
+ "chat-better": {
+  "ask": [
+   "Oletko parempi kuin ChatGPT?",
+   "Siri tietää enemmän kuin sinä",
+   "Miksi kysyisin sinulta enkä puhelimeltani?",
+   "Tiedätkö kaiken?"
+  ],
+  "answer": "Ne tietävät enemmän maailmasta. Minä tunnen ohjauksesi ja peltotyösi, näen, miten ohjelma juuri nyt voi, en tarvitse nettiä, ja tietosi pysyvät täällä."
+ },
+ "chat-languages": {
+  "ask": [
+   "Mitä kieliä puhut?",
+   "Osaatko puhua puolaa?",
+   "Kuljettajani puhuu muuta kieltä",
+   "Ymmärrätkö murretta?"
+  ],
+  "answer": "33 kieltä, aina sitä, johon ohjelma on asetettu. Kuuleminen ja puhuminen ilman nettiä toimii joillakin niistä; muilla voit kirjoittaa tai koskettaa."
+ },
+ "chat-love": {
+  "ask": [
+   "Rakastan sinua",
+   "Menisitkö naimisiin kanssani?",
+   "Onko sinulla poikaystävää?",
+   "Sinulla on kiva ääni"
+  ],
+  "answer": "Ystävällisesti sanottu! Mutta sydämeni kuuluu suoralle linjalle. Apulaisena sinulla on minut aina."
+ },
+ "chat-coffee": {
+  "ask": [
+   "Keitä mulle kahvit",
+   "Mulla on nälkä",
+   "Tuo olut",
+   "Mitä on lounaaksi?"
+  ],
+  "answer": "Keittäisin, jos minulla olisi kädet. Pysähdy päisteeseen, syö ja juo jotain ja venyttele jalkoja: linja odottaa sinua."
+ },
+ "chat-done": {
+  "ask": [
+   "Pelto tuli valmiiksi",
+   "Tältä päivältä riittää työt",
+   "Sadonkorjuu on ohi",
+   "Kylvöt on tehty"
+  ],
+  "answer": "Hienoa! Siinä oli hyvä urakka. Sulje pelto, niin kaikki tallentuu."
+ },
+ "chat-time": {
+  "ask": [
+   "Paljonko kello on?",
+   "Mikä päivä tänään on?",
+   "Kerro päivämäärä",
+   "Joko on keskipäivä?"
+  ],
+  "answer": "Se on {clock}."
+ },
+ "chat-alone": {
+  "ask": [
+   "Voinko nukkua, kun se ohjaa?",
+   "Voiko traktori tehdä työtä yksin?",
+   "Saanko nousta ulos kesken ajon?",
+   "Pitääkö vahtia, kun ohjaus on päällä?"
+  ],
+  "answer": "Et voi. Ohjaus pitää linjan, mutta se ei näe ihmistä, ojaa, pylvästä eikä toista konetta. Pysy penkillä, katso eteen ja pidä käsi ratin lähellä."
+ },
+ "sum-area": {
+  "ask": [
+   "Montako hehtaaria peltoni on?",
+   "Laske ala: 300 kertaa 200 metriä",
+   "Astelin pellon, montako hehtaaria se on?",
+   "Pituus kertaa leveys hehtaareiksi"
+  ],
+  "answer": "Pituus kertaa leveys metreinä jaettuna 10 000:lla antaa hehtaarit."
+ },
+ "sum-triangle": {
+  "ask": [
+   "Kolmikulmaisen pellon ala",
+   "Peltoni on kolmio, miten iso se on?",
+   "Kiilapalan pinta-alan lasku",
+   "Kolmio 200 m pitkä ja 80 m korkea"
+  ],
+  "answer": "Pisin sivu kertaa sitä vastaan kohtisuora korkeus, ja siitä puolet."
+ },
+ "sum-gain": {
+  "ask": [
+   "Montako hehtaaria teen tunnissa?",
+   "Hehtaarit tunnissa 6 metrin koneella ja 10 km/h",
+   "Työsaavutus nopeudesta ja leveydestä",
+   "Mitä leveämpi kone tuo tuntiin lisää?"
+  ],
+  "answer": "Nopeus km/h kertaa leveys metreinä, jaettuna 10:llä. Käännökset ja täytöt tulevat päälle, joten todellisuudessa vähemmän."
+ },
+ "sum-time": {
+  "ask": [
+   "Kuinka kauan tähän peltoon menee?",
+   "20 hehtaaria 8 km/h ja 6 metrillä, montako tuntia?",
+   "Saanko tämän pellon valmiiksi tänään?",
+   "Paljonko tunteja lopulle jää?"
+  ],
+  "answer": "Hehtaarit kertaa 10, jaettuna nopeudella ja leveydellä. Käännökset ja täytöt tulevat päälle."
+ },
+ "sum-passes": {
+  "ask": [
+   "Montako vetoa pellolle tarvitaan?",
+   "Pelto 200 m leveä, kone 6 m, montako ajoa?",
+   "Kuinka monta kertaa edestakaisin?",
+   "Meneekö vetojen määrä tasan?"
+  ],
+  "answer": "Pellon leveys jaettuna työleveydellä, pyöristettynä ylöspäin."
+ },
+ "sum-speed": {
+  "ask": [
+   "Kuinka kovaa oikeasti ajan?",
+   "100 metriä 36 sekunnissa, montako km/h?",
+   "Nopeusmittarin tarkistus sekuntikellolla",
+   "Nopeuteni ilman GPS:ää"
+  ],
+  "answer": "Metrit jaettuna sekunneilla, kertaa 3,6. Mittaa pellolla työkone työssä."
+ },
+ "sum-seed": {
+  "ask": [
+   "Montako kiloa siementä hehtaarille?",
+   "Kylvömäärä tuhannen siemenen painosta",
+   "350 siementä neliölle, 45 g, 90 prosenttia",
+   "Mitä asetan kylvökoneeseen kg/ha?"
+  ],
+  "answer": "Siemeniä neliömetrille kertaa tuhannen siemenen paino grammoina, jaettuna itämisprosentilla."
+ },
+ "sum-plants": {
+  "ask": [
+   "Kuinka tiheään maissin siemenet laitetaan?",
+   "Siemenväli rivissä 70 000 kasville",
+   "Sentit siemenestä siemeneen",
+   "Auringonkukkaa 55 000 hehtaarille, mikä väli?"
+  ],
+  "answer": "100 000 000 jaettuna hehtaarin siemenmäärällä ja rivivälillä sentteinä."
+ },
+ "sum-spray": {
+  "ask": [
+   "Montako litraa hehtaarille ruiskuni antaa?",
+   "Keräsin minuutissa 1,2 litraa, paljonko hehtaarille?",
+   "Ruiskun kalibrointi mittakannulla",
+   "Suutin 0,8 l/min ja 8 km/h"
+  ],
+  "answer": "Yhden suuttimen litrat minuutissa kertaa 60 000, jaettuna nopeudella km/h ja suutinvälillä sentteinä. Kerää useasta suuttimesta puhdasta vettä ja ota keskiarvo."
+ },
+ "sum-nozzle": {
+  "ask": [
+   "Minkä suutinkoon tarvitsen?",
+   "Paljonko yhden suuttimen pitää antaa minuutissa?",
+   "200 l/ha ja 8 km/h, mikä virtaama?",
+   "Suuttimen valinta nopeudelleni"
+  ],
+  "answer": "Litrat hehtaarille kertaa nopeus kertaa suutinväli sentteinä, jaettuna 60 000:lla. Katso sitten suutintaulukosta, mikä antaa sen hyvällä paineella."
+ },
+ "sum-tank": {
+  "ask": [
+   "Kuinka pitkälle yksi säiliö riittää?",
+   "Montako säiliöllistä pellolle menee?",
+   "3000 litraa, 200 litraa hehtaarille, 40 hehtaaria",
+   "Riittääkö säiliö loppuun?"
+  ],
+  "answer": "Säiliön tilavuus jaettuna hehtaarin litramäärällä antaa hehtaarit yhtä täyttöä kohti."
+ },
+ "sum-spread": {
+  "ask": [
+   "Paljonko levittimeni antaa hehtaarille?",
+   "Kylvökoneen koelevitys",
+   "Keräsin 3 kiloa 50 metrillä, leveys 6 metriä",
+   "Veivasin ja punnitsin, mitä nyt?"
+  ],
+  "answer": "Kerätyt kilot kertaa 10 000, jaettuna leveydellä ja matkalla metreinä."
+ },
+ "sum-feed": {
+  "ask": [
+   "Paljonko lannoitetta tarvitsemaani typpeen?",
+   "Typpikiloista lannoitekiloiksi",
+   "80 kiloa typpeä, 27 prosenttia, paljonko?",
+   "Säkin prosentti, paljonko levitän?"
+  ],
+  "answer": "Ravinnekilot kertaa 100, jaettuna säkin prosenttiluvulla."
+ },
+ "sum-all": {
+  "ask": [
+   "Paljonko tarvitsen koko pellolle?",
+   "180 kiloa hehtaarille ja 12 hehtaaria",
+   "Paljonko siementä pitää lastata?",
+   "Montako tonnia lannoitetta yhteensä?"
+  ],
+  "answer": "Kilot hehtaaria kohti kertaa hehtaarit."
+ },
+ "sum-crop": {
+  "ask": [
+   "Mikä oli satoni hehtaarilta?",
+   "84 tonnia 12 hehtaarilta",
+   "Kuinka hyvä sato täällä oli?",
+   "Vaakalappu ja ala, mikä on sato?"
+  ],
+  "answer": "Punnitut tonnit jaettuna hehtaareilla. Vertaa vain samassa kosteudessa."
+ },
+ "sum-dry": {
+  "ask": [
+   "Paljonko vilja painaa kuivana?",
+   "Kuivauksen painohävikki",
+   "20 tonnia 22 prosentista 14 prosenttiin",
+   "Paljonko vettä ajan kuivuriin?"
+  ],
+  "answer": "Paino kertaa 100 miinus alkukosteus, jaettuna 100 miinus loppukosteus. Lisäksi häviää vähän pölyä ja rikkoutunutta jyvää."
+ },
+ "sum-slip": {
+  "ask": [
+   "Miten lasken pyörien luiston?",
+   "50 metriä tyhjänä, 44 metriä auran kanssa",
+   "Luistaako pyöräni liikaa?",
+   "Luiston mittaus liidulla renkaasta"
+  ],
+  "answer": "Merkitse takapyörä ja mittaa kymmenen kierrosta työkone ylhäällä, sitten kymmenen työkone työssä. Puuttuva osa on luisto."
+ },
+ "sum-slope": {
+  "ask": [
+   "Kuinka jyrkkä rinteeni on?",
+   "15 metriä nousua 100 metrillä",
+   "Kaltevuus prosentteina ja asteina",
+   "Onko tämä mäki liian jyrkkä?"
+  ],
+  "answer": "Korkeus jaettuna maan pintaa pitkin mitatulla matkalla, kertaa 100, on kaltevuus prosentteina. 100 prosenttia on 45 astetta."
+ },
+ "sum-fuel": {
+  "ask": [
+   "Paljonko dieseliä kuluu hehtaarille?",
+   "120 litraa 15 hehtaarille",
+   "Onko kulutukseni liian suuri?",
+   "Tankkasin pellon jälkeen, paljonko meni?"
+  ],
+  "answer": "Täytä tankki piripintaan ennen ja jälkeen ja jaa litrat hehtaareilla."
+ },
+ "sum-round": {
+  "ask": [
+   "Paljonko pyöreään säiliöön mahtuu?",
+   "Lieriön tilavuus",
+   "Säiliö 2 metriä halkaisijaltaan ja 3 metriä pitkä",
+   "Montako litraa tynnyrissäni on?"
+  ],
+  "answer": "Halkaisija kertaa halkaisija, kertaa 0,785, kertaa pituus tai korkeus. Kaikki metreinä antaa kuutiometrit."
+ },
+ "sum-rain": {
+  "ask": [
+   "Paljonko vettä on 20 millimetriä sadetta?",
+   "Kuutiot millimetreistä ja hehtaareista",
+   "Kastelu 25 mm 8 hehtaarille",
+   "Mitä yksi millimetri sadetta tarkoittaa?"
+  ],
+  "answer": "Yksi millimetri on yksi litra jokaiselle neliömetrille, siis 10 kuutiometriä hehtaarille."
+ },
+ "sum-units": {
+  "ask": [
+   "Montako hehtaaria on eekkeri?",
+   "Muunna 12 eekkeriä hehtaareiksi",
+   "Paljonko 40 psi on baareina?",
+   "Jalat metreiksi"
+  ],
+  "answer": "Sano luku ja yksikkö, esimerkiksi ”12 eekkeriä” tai ”40 psi”, niin muunnan sen."
  }
 }

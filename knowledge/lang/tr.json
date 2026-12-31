@@ -632,7 +632,6 @@
   "ask": [
    "Kaç uydu var?",
    "GPS verilerini nereden görürüm?",
-   "Düzeltmenin yaşı",
    "HDOP değerini göster",
    "Görünen uydu sayısı",
    "Düzeltme verisi ne kadar taze?",
@@ -1711,15 +1710,13 @@
   "ask": [
    "Neler yapabilirsin?",
    "Sana ne sorabilirim?",
-   "Sen kimsin?",
-   "Merhaba",
+   "Başka neler biliyorsun?",
    "Yardım et",
-   "Robot musun insan mı?",
    "Ne işe yararsın?",
    "Örnek bir soru ver",
-   "Benim yerime sürer misin, yoksa sadece konuşur musun?"
+   "Bir şey yapabiliyor musun, yoksa sadece konuşur musun?"
   ],
-  "answer": "Bu terminali bilirim: direksiyon, GPS, çizgiler, tarlalar, ağlar ve ayarlar. Anlatır, nereye dokunacağınızı gösteririm. Asla direksiyon çevirmem, bir şeyi açıp kapatmam, değiştirmem."
+  "answer": "Bu programı, traktörünüzü ve tarla işini bilirim. Sorun ya da ne yapayım söyleyin: direksiyonu aç, alanı hesapla, teker açı sensörü nereye takılır? İlk yardımı da bilirim."
  },
  "tractor-check": {
   "ask": [
@@ -1761,5 +1758,3420 @@
    "Neyi iyileştireyim, söyle"
   ],
   "answer": "Değerler soldaki {app:Auto Steer Configuration} içindedir. Her seferinde birini, küçük adımlarla değiştirin ve başta yavaş sürün."
+ },
+ "fit-plan": {
+  "ask": [
+   "Traktöre takmama yardım et",
+   "Her şey nereye gelecek?",
+   "Kurulum kılavuzu",
+   "Elimde bir kutu dolusu parça var, şimdi ne olacak?"
+  ],
+  "answer": "Sizde ne olduğunu söyleyin, her parçanın nereye ve neden gideceğini söyleyeyim."
+ },
+ "fit-sensor": {
+  "ask": [
+   "Teker açı sensörü nereye takılır?",
+   "Direksiyon sensörünü dingile nasıl sabitlerim?",
+   "Sensör için aks başı mı silindir mi?",
+   "Belden kırma traktörde sensör montajı"
+  ],
+  "answer": "Programa tekerlerin nereye baktığını saniyede defalarca söyler. Bu yüzden dönüşün olduğu yere girer ve onu boşluksuz izlemeli."
+ },
+ "fit-sensor-kind": {
+  "ask": [
+   "Hangi teker açı sensörünü almalıyım?",
+   "Sensörün telleri nereye gider?",
+   "Land Rover yükseklik sensörü direksiyon sensörü olur mu?",
+   "Sensöre 5 volt gerekiyor mu?"
+  ],
+  "answer": "5 voltla çalışan ve 0 ila 5 volt veren bir tane. En çok bunlar kullanılır; rakamlar sensörün ve kutudaki büyük soketin pinleridir."
+ },
+ "fit-box": {
+  "ask": [
+   "Kontrol kutusu nereye konur?",
+   "Kutuyu kabinde nereye koyayım?",
+   "Kutu baş aşağı takılır mı?",
+   "Kutu koltuğun altında serbest durabilir mi?"
+  ],
+  "answer": "Kabinde, alçakta, örneğin koltuğun yanında. Sağlam vidalı, terazide ve traktör boyunca düz."
+ },
+ "fit-inside": {
+  "ask": [
+   "Kutunun içinde ne var?",
+   "Teensy ne yapar?",
+   "All-in-One kartında hangi çipler var?",
+   "Kutuyu açtım, neye bakıyorum?"
+  ],
+  "answer": "All-in-One kartı, üstünde şu parçalarla:"
+ },
+ "fit-plug": {
+  "ask": [
+   "Büyük soketin hangi pininde ne var?",
+   "Kutunun bağlantı şeması",
+   "Motor hangi pine gider?",
+   "Hangi pinler şase?"
+  ],
+  "answer": "Bir pine dokunun, ne işe yaradığını söyleyeyim."
+ },
+ "fit-antenna": {
+  "ask": [
+   "Anten tavanda nereye konur?",
+   "GPS anteni için en iyi yer",
+   "Anteni kaputa koyabilir miyim?",
+   "Antenin altına metal levha lazım mı?"
+  ],
+  "answer": "Tavanda, dışarıda, bütün gökyüzünü açık görecek yerde, traktörün orta çizgisinde."
+ },
+ "fit-two-antennas": {
+  "ask": [
+   "Bir anten mi iki anten mi lazım?",
+   "İkinci anten ne işe yarar?",
+   "Çift anten paraya değer mi?",
+   "İki anten ne kadar aralıklı olmalı?"
+  ],
+  "answer": "Bir tanesi, kutudaki eğim sensörüyle birlikte yeter."
+ },
+ "fit-drive": {
+  "ask": [
+   "Direksiyonu ne çevirsin?",
+   "Elektrik motoru mu hidrolik valf mi?",
+   "Keya motor iyi mi?",
+   "Traktörüm direksiyona hazır, şimdi ne?"
+  ],
+  "answer": "Önce traktörde zaten ne olduğuna bakın."
+ },
+ "fit-hydraulic": {
+  "ask": [
+   "Hidrolik direksiyon valfi nasıl bağlanır?",
+   "Direksiyon ünitesinde dört mü beş mi hortum?",
+   "Açık merkez mi yük duyarlı mı?",
+   "Danfoss direksiyon valfi"
+  ],
+  "answer": "Direksiyon simidinin altındaki direksiyon ünitesindeki hortumları sayın."
+ },
+ "fit-power": {
+  "ask": [
+   "Kutu elektriğini nereden alır?",
+   "Kutuya hangi sigorta lazım?",
+   "Traktörüm 24 volt",
+   "Kablolar ne kalınlıkta olmalı?"
+  ],
+  "answer": "Doğrudan aküden, koltuktan ulaşabildiğiniz sigorta ve şalter üzerinden."
+ },
+ "fit-override": {
+  "ask": [
+   "Direksiyonu tuttuğumu nasıl anlıyor?",
+   "Yönlendirirken ben çevirirsem ne olur?",
+   "Direksiyonun acil durdurması",
+   "Basınç sensörü mü akım sensörü mü?"
+  ],
+  "answer": "Direksiyonu tuttuğunuz anda bırakmalı. Bunu yapmadan onunla sürmeyin."
+ },
+ "fit-switches": {
+  "ask": [
+   "Direksiyon şalteri nasıl bağlanır?",
+   "İş şalterini nereye bağlarım?",
+   "Ayak şalteri nasıl kablolanır?",
+   "Kutuya hangi şalterler bağlanabilir?"
+  ],
+  "answer": "İkisi de yalnız pinini şaseye bağlar, yani voltaj istemezler."
+ },
+ "fit-first-test": {
+  "ask": [
+   "Her şey takıldı, ilk neyi deneyeyim?",
+   "Doğru bağladığımı nasıl anlarım?",
+   "İlk sürüşten önce ne yapılır?",
+   "Kurulum sonrası kontrol listesi"
+  ],
+  "answer": "Birer birer, yavaşça, direksiyon en son:"
+ },
+ "how-steering": {
+  "ask": [
+   "Kendi kendine nasıl yönlendiriyor?",
+   "Bütün sistem nasıl çalışıyor?",
+   "Uydu ile teker arasında ne oluyor?",
+   "Neden ağ kablosu gerekiyor?"
+  ],
+  "answer": "Alıcı traktörün nerede olduğunu, eğim sensörü nasıl yattığını, teker açı sensörü tekerlerin nereye baktığını söyler. Program bunu çizginizle karşılaştırıp kutuya ne kadar kırılacağını söyler. Motor ya da valf bunu saniyede defalarca yapar."
+ },
+ "how-rtk": {
+  "ask": [
+   "GPS nasıl santim hassasiyetinde olabiliyor?",
+   "RTK nasıl çalışır?",
+   "Baz istasyonu ne yapar?",
+   "Telefonumun GPS'i neden bu kadar kötü?"
+  ],
+  "answer": "Alıcı tek başına bir iki metre sapar. Yakındaki istasyon tam bilinen bir noktada durur, uyduların şu an ne kadar saptığını görür ve alıcınıza söyler. Geriye 2 ila 3 santim kalır."
+ },
+ "how-tilt": {
+  "ask": [
+   "Eğim sensörü ne işe yarar?",
+   "Jiroskop ne yapar?",
+   "Yamaçta nasıl çalışıyor?",
+   "BNO sensörü gerekli mi?"
+  ],
+  "answer": "Anten yaklaşık 3 metre yukarıda. Traktör yalnız 1 derece yatınca anten tekerlerin ortasından 5 santim yana gelir. Eğim sensörü ne kadar yattığını söyler, program onu çıkarır."
+ },
+ "box-data": {
+  "ask": [
+   "Kutu şimdi ne diyor?",
+   "Teker açı sensörü şu an kaç okuyor?",
+   "Kontrol kutusu düzgün çalışıyor mu?",
+   "Modülün canlı değerlerini göster"
+  ],
+  "answer": "Kutunun programa söyledikleri:"
+ },
+ "counts-per-degree": {
+  "ask": [
+   "Counts Per Degree nedir?",
+   "Tekerler ekranda yazandan fazla ya da az dönüyor",
+   "Derece başına sayım değerini ayarla",
+   "Teker açı sensörünü taktım, şimdi derece başına sayım soruyor, ne yazayım?"
+  ],
+  "answer": "Sensör değerini dereceye çevirir. Fazla yüksekse tekerler istenenden çok, fazla düşükse az döner. Kafadan yazmayın: RTK varken saatte yaklaşık 5 kilometre hızla sabit bir daire sürerken {app:Steer Wizard} ölçer."
+ },
+ "ackermann": {
+  "ask": [
+   "Ackermann ne işe yarar?",
+   "Sola dönüşü sağa dönüşünden farklı",
+   "Ackermann ayarı",
+   "Bir yana dönünce ölçülen açı gerçek daireyle uyuşmuyor, hangi ayar bu?"
+  ],
+  "answer": "İçteki ve dıştaki ön teker aynı açıyla dönmez; bu ayar onu telafi eder. 100 hiçbir şeyi değiştirmez. {app:Steer Wizard} ölçer: direksiyon yaklaşık 20 derece kırılıyken sola sabit bir daire sürersiniz, o da değeri hesaplar."
+ },
+ "max-steer-angle": {
+  "ask": [
+   "En büyük direksiyon açısı nedir?",
+   "Teker daha dönebilirken geniş dönüyor",
+   "Daha keskin dönsün",
+   "Oto direksiyonun kullanacağı en büyük açıyı traktörümde kaç yazayım?"
+  ],
+  "answer": "Oto direksiyonun tekerlerden istediği en büyük açıdır. Mekanik dayanağın hemen altına ayarlayın: küçükse dönüş geniş olur, büyükse dayanağa zorlar. {app:Steer Wizard} bulabilir; o sırada tekerler kendi döner, herkesi uzak tutun."
+ },
+ "invert-was": {
+  "ask": [
+   "Sensör ters tarafı gösteriyor",
+   "Çizgiden kaçıp sonuna kadar kırıyor",
+   "Teker sensörünün yönünü çevir",
+   "Direksiyonu sağa çeviriyorum, ekrandaki sayı eksiye düşüyor, ne yapayım?"
+  ],
+  "answer": "Sağa dönüş artı açı göstermeli. Eksi gösteriyorsa {app:Auto Steer Configuration} içinde {app:▶ Full}, {app:Hardware Config} sekmesinde {app:Invert WAS} açın. Oto direksiyon kullanılmadan önce dururken kontrol edin."
+ },
+ "invert-motor": {
+  "ask": [
+   "Motor ters yöne dönüyor",
+   "Sağ diyorum, tekerler sola gidiyor",
+   "Motorun dönüş yönünü çevir",
+   "Sensör doğru okuyor ama program sağa kırmak isteyince teker sola dönüyor"
+  ],
+  "answer": "Önce sensörün sağı artı gösterdiğinden emin olun. Motor hâlâ ters dönüyorsa {app:Auto Steer Configuration} içinde {app:▶ Full}, {app:Hardware Config} sekmesinde {app:Invert motor} ayarını değiştirin. Dururken {app:Free Drive} ile deneyin, tekerlerin yanında kimse olmasın."
+ },
+ "min-pwm": {
+  "ask": [
+   "Hareket için en az güç nedir?",
+   "Küçük düzeltmeleri hiç yapmıyor",
+   "Motor sadece uğulduyor, bir şey yapmıyor",
+   "Teker ancak traktör çizgiden çok sapınca dönüyor, ufak hataları görmüyor"
+  ],
+  "answer": "{app:Minimum To Move (low PWM)}, motorun ya da valfin sürtünmesini yenen en az güçtür. Tekerler küçük komutlara ancak karşılık verene kadar azar azar artırın. Az olursa duymazlar. Çok olursa direksiyon sarsak ve huzursuz olur."
+ },
+ "max-pwm": {
+  "ask": [
+   "Motorun en yüksek güç sınırı nedir?",
+   "Direksiyon çok sert dönüyor",
+   "Motor daha yavaş çevirsin",
+   "Motor direksiyonu öyle hızlı ve güçlü çeviriyor ki korkuyorum, nasıl sınırlarım?"
+  ],
+  "answer": "{app:Gain / PWM} sekmesindeki {app:Max Limit (high PWM)}, motora giden en fazla güçtür, yani direksiyonu ne kadar hızlı çevireceğini sınırlar. Teker sert hareket ediyorsa düşürün; ağır toprakta tekeri çeviremiyorsa yükseltin."
+ },
+ "fast-gain": {
+  "ask": [
+   "Yüksek hız için ikinci kazanç",
+   "Tarlada iyi ama hızlı işte tedirgin",
+   "Hızlı giderken daha yumuşak kırsın",
+   "İlaçlamayı hızlı, ekimi yavaş yapıyorum, yüksek hızda ayrı oransal kazanç olur mu?"
+  ],
+  "answer": "Olur: {app:Gain / PWM} sekmesinde {app:Gain above 12 km/h (0: off)}. Saatte 8 kilometreye kadar normal kazanç, 12 kilometreden sonra bu, arada ikisinin karışımı kırar. 0 yazarsanız her hızda tek kazanç kullanılır."
+ },
+ "deadzone": {
+  "ask": [
+   "Ölü bölge nedir?",
+   "Motor durmadan arıyor, tıkırdıyor",
+   "Tekerin sürekli oynamasını kes",
+   "Düz çizgide motor hiç dinlenmiyor, kıl payı ileri geri dürtüyor"
+  ],
+  "answer": "Tekerler ayarlanan gecikme boyunca istenen açıya {app:Deadzone Heading (°)} kadar yakınsa direksiyon yeni açı göndermez ve motor dinlenir. Biraz olunca teker seğirmesi geçer; fazla olunca tembelleşir ve çizgiden kayar."
+ },
+ "steer-response": {
+  "ask": [
+   "Steer Response ne yapar?",
+   "Çizgiye çok sert giriyor",
+   "Direksiyon daha sakin olsun",
+   "Pure Pursuit'te hızlı ile yavaş arasında tek sürgü var, neyi değiştiriyor bilmiyorum"
+  ],
+  "answer": "{app:Steer Response}, çizgide ne kadar ileriye nişan aldığıdır. Hızlıya doğru yakına bakar: çevik, ama yalpalayabilir. Yavaşa doğru uzağa bakar: sakin, ama çizgiye geç döner. Küçük adımlarla değiştirin."
+ },
+ "speed-factor": {
+  "ask": [
+   "Hız çarpanı nedir?",
+   "Hızlıyken yalpalıyor, yavaşken iyi",
+   "Hızlanınca daha ileriye baksın",
+   "Ağır giderken çizgiyi güzel tutuyor ama hızlandıkça sağa sola daha çok sallanıyor"
+  ],
+  "answer": "{app:Deadzone / Timing} sekmesindeki {app:Look-ahead Speed Factor}, hız arttıkça Pure Pursuit'in ne kadar daha ileriye bakacağını söyler. Yalnız hızda yalpalıyorsa biraz artırın; hızlıyken geç takip ediyorsa azaltın."
+ },
+ "acquire-factor": {
+  "ask": [
+   "Yakalama çarpanı nedir?",
+   "Çizgiye ne kadar dik girdiğini ayarla",
+   "Çizgiye boğa gibi saldırıyor",
+   "Çizgiden bir iki metre uzakta devreye alınca ne kadar sert döneceğini hangi sayı belirler?"
+  ],
+  "answer": "Çizgiden epey uzaktayken normal ileri bakış {app:Acquire Factor} ile çarpılır. 1'in altında daha yakına nişan alır, sert döner; 1'in üstünde yumuşak döner. Denemeyi açık arazide yapın."
+ },
+ "integral": {
+  "ask": [
+   "İntegral ne işe yarar?",
+   "Çizginin birkaç santim yanında kalıyor",
+   "Son kısmı da çizgiye çeksin",
+   "Çok düzgün gidiyor ama hep aynı yana az kaçık, o açığı hiç kapatmıyor"
+  ],
+  "answer": "{app:Integral}, çizgiye olan uzaklık kaybolana kadar yavaşça direksiyon ekler. Önce teker sensörünü ve yatışı sıfırlayın, genelde sebep onlardır. Sonra azıcık artırın: fazlası çizginin iki yanına salındırır."
+ },
+ "stanley-sliders": {
+  "ask": [
+   "Stanley'deki iki sürgü",
+   "Stanley çizgiyi aşıp geçiyor",
+   "Stanley ayarını yap, çok vahşi",
+   "Stanley seçtim, saldırganlık ve aşma azaltma var, hangisini ne zaman çevireyim?"
+  ],
+  "answer": "{app:Aggressiveness} çizgiye doğru çeker: fazlası hızlıdır ama karşıya geçebilir. {app:Overshoot Reduction} yönünüze bakarak buna karşı kırar. Salınmadan çabucak çizgiye oturana kadar dengeleyin. Her seferinde küçük tek değişiklik yapın."
+ },
+ "side-hill": {
+  "ask": [
+   "Yamaç telafisi",
+   "Meyilde çizginin altında kalıyor",
+   "Traktör aşağı doğru yengeç gibi gidiyor",
+   "Bayırı yandan sürerken traktör hep çizginin altına kayıyor, buna karşı bir ayar var mı?"
+  ],
+  "answer": "{app:▶ Full} içinde {app:Algorithm} sekmesindeki {app:Side-hill Compensation}, her yatış derecesi için yokuş yukarı kırma ekler. 0'dan başlar. Önce yatış sıfırını kontrol edin, sonra bildiğiniz bir yamaçta ufak adımlarla artırın."
+ },
+ "uturn-compensation": {
+  "ask": [
+   "U dönüşü telafisi",
+   "Dönüşü çok geniş ya da çok dar alıyor",
+   "Dönüşü daha iyi takip etsin",
+   "Otomatik dönüş güzel çiziliyor ama traktör çizilen yolun dışından gidiyor, ne değiştireyim?"
+  ],
+  "answer": "{app:▶ Full} içinde {app:Algorithm} sekmesindeki {app:U-Turn Compensation} dönüşte direksiyonu kaydırır: eksiye doğru daha dıştan, artıya doğru daha içten. Traktör yolun dışından gidiyorsa biraz artıya; içten kesiyorsa eksiye alın."
+ },
+ "min-steer-speed": {
+  "ask": [
+   "Yavaş gidince direksiyonu bırakıyor",
+   "En düşük direksiyon hızı",
+   "Sürünürken de tutsun",
+   "Ekim makinesiyle çok yavaş gidiyorum, az sonra oto direksiyon kendi kapanıyor"
+  ],
+  "answer": "Yaklaşık 8 saniye {app:Min steer speed} altında kalınca oto direksiyon kapanır. {app:Speed Limits} sekmesinde bu değeri düşürün ya da sınır olmasın diye 0 yazın. {app:Max steer speed} üstünde ise hemen kapanır."
+ },
+ "wheel-sensors": {
+  "ask": [
+   "Tümsekte kendi kendine bırakıyor",
+   "El direksiyonda kesmesi çok hassas",
+   "Bırakması için ne kadar sert tutmalıyım, ayarla",
+   "Direksiyonda basınç sensörü var, hiç dokunmadım ama devreden çıkıyor"
+  ],
+  "answer": "{app:Turn Sensors} sekmesinde her sensörün bir tetik değeri vardır. Okuma ona ulaşınca oto direksiyon bırakır: düşükse tümsek kapatır, yüksekse sert asılmanız gerekir. Küçük adımlarla değiştirin, sonra tutunca hâlâ bıraktığını deneyin."
+ },
+ "send-save": {
+  "ask": [
+   "Send+Save basmam şart mı?",
+   "Değiştirdim ama bir şey olmuyor",
+   "Ayarlarım kutuya gitsin",
+   "Direksiyon sürgülerini oynattıktan sonra yeni değerler koltuk altındaki kutuya nasıl gider?"
+  ],
+  "answer": "{app:Auto Steer Configuration} içinde {app:Send+Save} ya da {app:OK} düğmesine basın: değerleri kaydedip direksiyon modülüne gönderir. Bunun için kumanda sizin ekranınızda olmalı. Tek şeyi değiştirin, gönderin, sonra yavaşça deneyin."
+ },
+ "steer-defaults": {
+  "ask": [
+   "Direksiyon ayarlarını sıfırla",
+   "Bütün sürgüleri birbirine karıştırdım",
+   "Direksiyonu fabrika değerlerine döndür",
+   "O kadar şey çevirdim ki eskisinden kötü gidiyor, baştaki haline dönebilir miyim?"
+  ],
+  "answer": "{app:Auto Steer Configuration} içindeki {app:Defaults}, sorduktan sonra direksiyon ayarlarını başlangıç değerlerine döndürür. Teker sensörü kalibrasyonu yeniden gerekebilir, sürmeden kontrol edin. {app:Steer Wizard} sizi adım adım götürür."
+ },
+ "smart-was-needs": {
+  "ask": [
+   "Smart WAS örnek toplamıyor",
+   "Smart WAS'ta uygula düğmesi soluk kalıyor",
+   "Örnek sayacı takıldı, ne oluyor?",
+   "Akıllı sensör sıfırlamada başlata bastım, dolaşıyorum ama örnek sayısı pek artmıyor"
+  ],
+  "answer": "Yalnız oto direksiyon açıkken, saatte 2 kilometre üstünde, çizgiye yakın ve düz kısımlarda sayar; dönüşler sayılmaz. Uzun düz geçişlerle normal çalışın. En az 200 örnek ve yüzde 40 güvenden sonra {app:Apply} düğmesine basın."
+ },
+ "heading-fusion": {
+  "ask": [
+   "Yön birleştirme ayarı nedir?",
+   "Düşük hızda ok titriyor",
+   "IMU'ya daha çok güvensin",
+   "Yön için yatış sensörüyle uyduyu karıştıran bir sürgü var, nerede durmalı?"
+  ],
+  "answer": "{app:Heading fusion}, GPS'in IMU yönünü ne kadar güçlü düzelteceğini söyler. Fazlası GPS'i çabuk izler ama yavaşta titrek olur; azı daha yumuşaktır ama kaymayı ağır düzeltir. Yüzde 30 ile başlar; az az değiştirin."
+ },
+ "min-gps-step": {
+  "ask": [
+   "En küçük GPS adımı nedir?",
+   "Dururken traktör ekranda dönüp duruyor",
+   "GPS oynamasını yok say",
+   "Durduğumda küçük traktör bir o yana bir bu yana dönüyor, hangi ayar düzeltir?"
+  ],
+  "answer": "Tek antende {app:Min GPS step} değerinden küçük hareketler sayılmaz, böylece durunca ya da sürünürken yön zıplamaz. Zıplıyorsa biraz artırın; fazla büyük olursa yön geç güncellenir."
+ },
+ "fix-to-fix": {
+  "ask": [
+   "Fix'ten fix'e mesafe nedir?",
+   "Virajda yön geç güncelleniyor",
+   "Yön arkamdan geliyor, çabuk tepki versin",
+   "Traktör ne kadar ilerleyince program nereye baktığını hesaplıyor?"
+  ],
+  "answer": "Yön, aralarında en az {app:Fix-to-fix dist} olan iki konumdan alınır. Kısa olunca erken tepki verir ama gürültülüdür; uzun olunca sağlam ama yavaştır. Yarım metre ile başlar."
+ },
+ "reverse-detection": {
+  "ask": [
+   "Geri gidince traktör ters dönüyor",
+   "Geri vitesi algılamıyor",
+   "Geri geri gelirken ok çevriliyor",
+   "Tarla başına geri yanaşınca ekrandaki resim birden öbür yöne bakıyor"
+  ],
+  "answer": "{app:Configure Vehicle…} GPS sayfasında {app:Reverse detection} açın. Program o zaman hareketten ve IMU'dan geri gittiğinizi anlar. Yön yine de yanlışsa birkaç metre ileri sürün."
+ },
+ "dual-antenna-settings": {
+  "ask": [
+   "İki antenin ayarları",
+   "İki antenle traktör yan bakıyor",
+   "Çift antenimi kur, yön 90 derece kaçık",
+   "İki anteni yan yana taktım, ekrandaki yön çeyrek daire dönmüş"
+  ],
+  "answer": "{app:Configure Vehicle…} GPS sayfasında {app:Dual GPS} açın. {app:Heading offset (°)} ölçülen yönü traktöre uyana kadar çevirir, örneğin antenler gidiş yönüne dik değilse. Düz bir sürüşte kontrol edin."
+ },
+ "roll-filter": {
+  "ask": [
+   "Yatış filtresi ne yapar?",
+   "Bozuk zeminde konum titriyor",
+   "Yatış okumasını yumuşat",
+   "Yatış sayısı karıklarda sürekli oynuyor, çizgi de onunla sallanıyor"
+  ],
+  "answer": "{app:Roll filter} yatış okumasını yumuşatır. Fazlası daha sakindir ama geç tepki verir, değişen yamaçta düzeltme geç gelir. Gerektiği kadar artırın."
+ },
+ "roll-invert": {
+  "ask": [
+   "Yatışın yönü doğru mu?",
+   "Eğim sensörüyle yamaçta daha kötü oluyor",
+   "Yatış yönünü ters çevir",
+   "Eğim sensörünün doğru tarafa düzelttiğini nasıl denerim?"
+  ],
+  "answer": "Traktörü sağa yatırın, örneğin bir yanını takoza çıkarın: yatış artı sayı göstermeli. Eksiye giderse {app:Invert roll} açın. Ters yönde yamaçtaki konum hatası küçüleceğine büyür."
+ },
+ "gps-dot-colours": {
+  "ask": [
+   "GPS noktasının renkleri ne demek?",
+   "Üstteki nokta turuncuya döndü",
+   "Üstte kırmızı nokta var, kötü mü?",
+   "GPS yazısının yanındaki küçük yuvarlak ışık renk değiştiriyor, her renk neyi anlatıyor?"
+  ],
+  "answer": "Yeşil RTK fix, turuncu RTK float, mavi DGPS, sarı düz GPS, kırmızı konum yok demektir. Gri ise hiç GPS verisi gelmiyor demektir. Hassas iş için yeşili bekleyin."
+ },
+ "module-dot": {
+  "ask": [
+   "Modül ışığı yanıp sönüyor",
+   "Ekranın üstünde bir lamba kırpıyor",
+   "Yanıp sönen nokta ne demek?",
+   "Modül noktası dün yeşildi, bugün durmadan yanıp sönüyor"
+  ],
+  "answer": "Sabit yeşil: beklenen her modül duyuluyor. Turuncu yanıp sönüyorsa: bazıları eksik. Kırmızı yanıp sönüyorsa: hiçbiri yok. Hangisi olduğunu görmek için dokunun, sonra onun elektriğine ve kablosuna bakın."
+ },
+ "section-colours": {
+  "ask": [
+   "Bölüm düğmesi renkleri ne demek?",
+   "Bir bölüm düğmesi tuhaf renkte",
+   "Şimdi neden turuncu oldu?",
+   "Alttaki numaralı düğmeler kırmızı, yeşil, sarı oluyor, her biri ne demek?"
+  ],
+  "answer": "Kırmızı kapalı, sarı elle açık, yeşil otomatikle açık, gri ise otomatik ama şu an çalışmıyor demektir. Turuncu açılıyor, camgöbeği kapanıyor. Kapalı, otomatik ve açık arasında geçmek için düğmeye dokunun."
+ },
+ "min-coverage": {
+  "ask": [
+   "En az kaplama ayarı nedir?",
+   "İlaçlanmamış küçük boşluklar bırakıyor",
+   "Her boşluğu doldursun, uçta çift atmasın",
+   "Neredeyse bitmiş yerde bölümler yine açılıyor ya da ince şeritleri atlıyor, hangi sayı bu?"
+  ],
+  "answer": "{app:Min coverage (%)}, kısmen işlenmiş yerde bölümün ne zaman açılacağını belirler. 100'de küçücük boşluk bile açtırır: atlama olmaz, bindirme artar. Düşük değer küçük boşluk bırakır, ilaçtan tasarruf eder."
+ },
+ "slow-speed-cutoff": {
+  "ask": [
+   "Yavaşlayınca bölümler kapanıyor",
+   "Ağır giderken ya da geri giderken hiçbir şey çalışmıyor",
+   "Bölümlerin kapanma hızı",
+   "Neredeyse durunca otomatik bölümlerin hepsi kapanıyor, o hızı değiştirebilir miyim?"
+  ],
+  "answer": "{app:Slow speed cutoff} altında otomatik bölümler kapanır, geri giderken de. Çok yavaş çalışıyorsanız ekipman sayfası {app:Sections} içinde daha düşük ayarlayın. Elle açılan bölümler açık kalır."
+ },
+ "coverage-margin": {
+  "ask": [
+   "Kaplama payı nedir?",
+   "Geçişler arasında ince boyasız çizgiler",
+   "Haritadaki kıl gibi boşlukları kapat",
+   "Tam çizgiden sürdüğüm halde haritada geçişler arasında daracık boş şeritler görünüyor"
+  ],
+  "answer": "{app:Coverage margin}, boyanan yeri her yanda birkaç santim genişletir; GPS oynaması kıl gibi boşluk bırakmaz. Sürüşünüzü değil, yalnız kaydı ve açıp kapamayı değiştirir. Büyük değer gerçek atlamaları gizler."
+ },
+ "boundary-sections": {
+  "ask": [
+   "Tarla kenarında bölümler",
+   "Sınırın dışına ilaç atıyor ya da şerit bırakıyor",
+   "İlaç tarlanın içinde kalsın",
+   "Bir ucu sınırdan taşar taşmaz bölüm kapansın mı, yoksa daha açık mı kalsın?"
+  ],
+  "answer": "{app:Off outside boundary}, dışarı taşan bölümü kapatır. {app:On while half inside}, en az yarısı içerideyken açık tutar: kenarda şerit kalmaz ama biraz dışarı taşar. Su ya da komşu yakınında ikincisini kapalı tutun."
+ },
+ "turn-off-delay": {
+  "ask": [
+   "Kapanma gecikmesi nedir?",
+   "Bölüm biraz daha açık kalsın",
+   "Sonda çok erken kesiyor",
+   "Kapan dendikten sonra bölümler bir saniye daha açık kalsın, olur mu?"
+  ],
+  "answer": "{app:Turn off delay (s)}, kapan komutundan sonra bölümü o kadar süre açık tutar. Yalnız kapanma ileri bakışı 0 iken çalışır: ikisinden birini kullanın, ikisini birden değil."
+ },
+ "zones": {
+  "ask": [
+   "Bölümleri zonlara ayırma",
+   "Tek tek basılmayacak kadar çok memem var",
+   "Birkaç bölümü tek düğmeye bağla",
+   "Geniş bumumda çok küçük bölüm var, tek düğme koca bir grubu açıp kapatabilir mi?"
+  ],
+  "answer": "Evet: ekipman sayfası {app:Sections} içinde {app:Zones} seçin. En fazla 8 zon ve her birinin son bölümünü ayarlarsınız; zonun tek düğmesi olur, bölümleri elle birlikte açılıp kapanır."
+ },
+ "work-switch": {
+  "ask": [
+   "İş anahtarı nedir?",
+   "Ekipman inince bölümler de açılsın",
+   "Mibzeri indirince kendi başlasın",
+   "Üç nokta askısındaki bir şalter, programa şimdi çalıştığımı bildirebilir mi?"
+  ],
+  "answer": "Ekipmandaki ya da askıdaki bir {app:Work switch}, programa ne zaman çalıştığınızı bildirir. Ekipman sayfası {app:Switches} içinde otomatik mi elle mi bölümleri sürsün, kapalı mı açık mı çalışıyor sayılsın, seçin. Dururken deneyin."
+ },
+ "tool-type": {
+  "ask": [
+   "Hangi ekipman tipini seçeyim?",
+   "Haritada alet yanlış savruluyor",
+   "Askılı mı çekilir mi, hangi düğme?",
+   "Traktörle mibzer arasında depo arabası çekilen havalı ekim makinem var, neyi seçeyim?"
+  ],
+  "answer": "Arkada üç nokta için {app:Rear Fixed}, önde {app:Front Fixed}, çeki okunda çekilen için {app:Trailing}, traktörle alet arasında araba varsa {app:TBT}. Yanlış tip boyanan alanı yanlış yere koyar."
+ },
+ "reversible-plough": {
+  "ask": [
+   "Döner pulluk için kaçıklık",
+   "Dönüşte pulluk kaçıklığı ters tarafta kalıyor",
+   "Her tarla başında kaçıklık değişsin",
+   "Pulluğum bir yana devirir, her uçta döner, bunu programa nasıl anlatırım?"
+  ],
+  "answer": "Ekipman sayfası {app:Offset} içinde {app:Reversible plough} açın ve kaçıklığı A'dan B'ye giderkenki haliyle yazın. Dönüş geçişinde program tarafı kendi değiştirir."
+ },
+ "trailing-pivot": {
+  "ask": [
+   "Alet tekerlerinin önünde mi arkasında mı?",
+   "Çekilir alet biraz erken ya da geç boyuyor",
+   "Aletin dingilden nerede çalıştığını ayarla",
+   "Çekilir aletim kendi tekerlerinin biraz önünde iş yapıyor, bunu nereye yazarım?"
+  ],
+  "answer": "Ekipman sayfası {app:Pivot} içinde çalışma çizgisinin aletin kendi tekerlerine uzaklığını yazın ve {app:Tool ahead of its wheels} ya da arkasında seçin. Yalnız çekilir ve TBT aletlerde kullanılır."
+ },
+ "antenna-behind": {
+  "ask": [
+   "Anten mesafesi artı mı eksi mi?",
+   "Antenim arka dingilin gerisinde",
+   "Anten uzaklığı hangi yöne sayılır?",
+   "Traktörde anten ileri mesafesini nereden ölçerim, biçerde nasıl?"
+  ],
+  "answer": "{app:Antenna pivot}, normal traktörde arka dingilden ölçülür, ileri artı, geri eksidir. Biçerdöverde ve belden kırma traktörde ön dingilden ölçülür."
+ },
+ "hydraulic-times": {
+  "ask": [
+   "Hidrolik kaldırma süreleri",
+   "Ekipman yarıya kadar kalkıyor",
+   "Askı ne kadar süre çalışsın, ayarla",
+   "Askı ben tarla başına girdikten sonra kalkmaya başlıyor ve tam kalkmıyor"
+  ],
+  "answer": "{app:Machine} sayfasında {app:Raise time} ve {app:Lower time}, yani valfin kaç saniye çalışacağını, ve ne kadar erken başlayacağını {app:Look ahead} ayarlayın. Saatle ölçün, askının yanında kimse yokken deneyin."
+ },
+ "relay-pins": {
+  "ask": [
+   "Hangi çıkış hangi bölümü açıyor?",
+   "Bölüm 1 yanlış valfi açıyor",
+   "Makine modülünün pinlerini ata",
+   "Ekrandaki ikinci düğme üçüncü meme grubunu açıyor, nasıl düzeltirim?"
+  ],
+  "answer": "{app:Machine} sayfasında {app:Pin Config} açın: her pin için bölümünü, kaldırma indirme ya da ilaç yolunu seçin. Sonra {app:Save Profile} düğmesine basın. Çıkışları dururken, hareketli parçaların yanında kimse yokken deneyin."
+ },
+ "turn-radius": {
+  "ask": [
+   "Dönüş yarıçapına ne yazayım?",
+   "Dönüş traktörümün yapabileceğinden dar",
+   "Dönüş dairesini ayarla",
+   "Çeki oku zarar görmesin diye otomatik dönüş yarıçapını kaç yapayım?"
+  ],
+  "answer": "{app:Radius} alanına aletle rahat sürebileceğiniz daireyi yazın: çeki oku ve kuyruk mili zorlanmasın, lastik sürtmesin. Küçük olursa takip edemez; büyük olursa her uçta daha çok yer ister."
+ },
+ "settling-distance": {
+  "ask": [
+   "Oturma mesafesi nedir?",
+   "Dönüşten sonra iş başlarken hâlâ yamuk",
+   "Dönüşten sonra biraz daha düz mesafe ver",
+   "Dönüş bitiyor, aletin yeni çizgiye oturması için uzun yol gerekiyor"
+  ],
+  "answer": "{app:Settling distance}, dönüşten sonra sonraki geçişte çizgiye oturmak için gereken düz yoldur. Uzun çekilir alet daha fazlasını ister. Kısa olunca dönüşler daha çok geçiş ucuna sığar."
+ },
+ "max-turn-length": {
+  "ask": [
+   "En uzun dönüş boyu nedir?",
+   "Dönüş çok uzun diyor",
+   "Dev gibi dönüşler yapmasın",
+   "Program dönmüyor, dönüşün izin verilenden fazla metre tuttuğunu söylüyor"
+  ],
+  "answer": "{app:Max Turn Length}, planlayabileceği en uzun otomatik dönüştür, metre olarak. Daha uzunu reddedilir, elle dönersiniz. Çok sıra atlayan geniş dönüş istiyorsanız artırın; büyük dolambaç planlıyorsa azaltın."
+ },
+ "tram-width": {
+  "ask": [
+   "İlaç yolu genişliği ve tarafı",
+   "İlaç yolları yanlış tekerlere geliyor",
+   "Pülverizatör enime göre yolları ayarla",
+   "Pülverizatörüm 24 metre, mibzer 4 metre, izler doğru düşsün diye ne yazayım?"
+  ],
+  "answer": "{app:Tram width}, ilaç yollarının aralığıdır, genelde pülverizatörünüzün genişliği. İzler mibzerin ters tarafına geliyorsa {app:Tram} sayfasında {app:Swap outer / inner} kullanın. İlk geçişi tarlada kontrol edin."
+ },
+ "tram-first-pass": {
+  "ask": [
+   "İlaç yolları hangi geçişte başlar?",
+   "İlk ilaç yolu yanlış turda",
+   "İlaç yolu başlangıcını kaydır",
+   "İlk teker izi birinci turda değil ikinci turda yapılsın istiyorum"
+  ],
+  "answer": "{app:Tram} sayfasındaki {app:First tram pass} değerini ilaç yollarının başladığı geçişe ayarlayın. İlk geçişinizden sayın ve ekmeden önce çizimi kontrol edin."
+ },
+ "lightbar": {
+  "ask": [
+   "Işık çubuğu mu direksiyon çubuğu mu?",
+   "Üstteki ışık sırası çok kaba",
+   "Çizgiden ne kadar kaçtığımı göster",
+   "Elle sürerken haritanın üstünde ışıklar var, gösterdikleri nasıl değişir?"
+  ],
+  "answer": "{app:Screen & Alerts} içinde {app:Guidance Bar} altında çizgiye uzaklık için {app:Light Bar}, direksiyon açısı için {app:Steer Bar} seçin. {app:cm per pixel} ışık çubuğunu ayarlar: küçüğü ufak hataya da tepki verir."
+ },
+ "draw-boundary": {
+  "ask": [
+   "Sürmeden sınır çiz",
+   "Tarlayı dolaşacak vaktim yok",
+   "Sınırı uydu görüntüsünde çizebilir miyim?",
+   "Tarlanın köşelerine havadan resimde tıklayıp dolaşmaktan kurtulabilir miyim?"
+  ],
+  "answer": "Evet: {app:Boundary} içinde {app:Draw on Map} seçin ve uydu görüntüsünde köşelere dokunun; internet ister. Görüntü tam oturmayabilir, hendek yanında güvenmeden önce kenarı traktörle kontrol edin."
+ },
+ "boundary-side": {
+  "ask": [
+   "Sınırı öbür taraftan kaydet",
+   "Sınır yarım en kaçık çıktı",
+   "Aletin kenarından kaydet",
+   "Tarlayı dolaşırken program aletin hangi yanını sınır alıyor?"
+  ],
+  "answer": "Kayıt sırasında, çit boyunca giden kenar için {app:Left side} ya da {app:Right side}, ayrıca {app:At the tool} veya anteni seçin. Başlamadan ayarlayın ve o kenarı gerçek sınırda tutun."
+ },
+ "contour-paths": {
+  "ask": [
+   "Kontur yollarını sil",
+   "Kontur eski yanlış izi takip ediyor",
+   "Eski kontur çöpünü at",
+   "Kontur açıkken geçen seferden kalan, artık istemediğim bir izi tutup duruyor"
+  ],
+  "answer": "Alttaki çizgi menüsünü açıp {app:Delete Contour Paths} seçin. Bu tarlanın kayıtlı kontur yollarını siler; kaplama ve AB çizgileri kalır. Geri alınamaz."
+ },
+ "import-tracks": {
+  "ask": [
+   "Başka tarlanın çizgilerini kullan",
+   "Aynı çizgiyi iki kere yaptım",
+   "Komşu tarladan AB çizgisi al",
+   "Bir tarlada güzel çizgilerim kayıtlı, yeni tarlada yeniden sürmeden istiyorum"
+  ],
+  "answer": "Bu tarla açıkken {app:Field Tools}, sonra {app:Import Tracks} öğesine dokunup öbür tarlayı ve çizgileri seçin. Yeryüzündeki yerlerinde kalırlar, yani aynı arazi içindir, uzak tarla için değil."
+ },
+ "hotkeys": {
+  "ask": [
+   "Program için klavye tuşları",
+   "Klavye ya da düğme takılı, kısayollar var mı?",
+   "Oto direksiyonu hangi tuş açar?",
+   "Ekrana dokunmak yerine gerçek düğmeli küçük bir tuş takımı kullanabilir miyim?"
+  ],
+  "answer": "Evet. Hazır halde A oto direksiyon, M elle bölümler, N otomatik bölümler, G bayrak, P çizgiyi size getirir, T ve Y kaydırır. Tuşları menüde {app:Hotkeys} altında değiştirin."
+ },
+ "ntrip-port": {
+  "ask": [
+   "NTRIP portu ve mount nedir?",
+   "Port yerine hangi sayı yazılır?",
+   "NTRIP alanlarını doldur",
+   "RTK sağlayıcım adres, port ve mount point gönderdi, hangisi nereye?"
+  ],
+  "answer": "{app:Host} sunucu adresi, {app:Port} numarası, çoğu zaman 2101, {app:Mount} kullandığınız baz ya da ağ, {app:User} ve {app:Pass} giriş bilgilerinizdir. {app:Find mount points} listeler; büyük küçük harf önemlidir."
+ },
+ "ntrip-fixed-position": {
+  "ask": [
+   "Caster'a sabit konum gönder",
+   "Bağlandı ama düzeltme gelmiyor",
+   "Baza nerede olduğumu bildir",
+   "Sunucu beni kabul ediyor ama bir şey yollamıyor, traktörün yerini bilmesi gerekiyormuş"
+  ],
+  "answer": "Bazı servisler ancak konumunuzu alınca veri yollar; program alıcınınkini gönderir. Mecbursanız {app:Tell the caster a fixed position instead of the receiver's} işaretleyip {app:Where the tractor is now} düğmesine basın. Uzak konum yanlış düzeltme verir."
+ },
+ "gps-how-it-works": {
+  "ask": [
+   "GPS nerede olduğumu nasıl biliyor?",
+   "Uydudan konum bulmayı anlat",
+   "Uydular konumum için aslında ne yapıyor?",
+   "Neden en az dört uydu lazım?"
+  ],
+  "answer": "Anteniniz sinyallerin süresini ölçüp her uydunun uzaklığını bulur ve bu mesafelerin kesiştiği yeri hesaplar. En az dört uydu gerekir, çünkü alıcının kendi saat hatası da çözülmelidir. Gökyüzüne iyi yayılmış daha çok uydu daha sağlam yapar."
+ },
+ "gps-systems": {
+  "ask": [
+   "Hangi uydu sistemleri var?",
+   "GPS, GLONASS, Galileo farkı ne?",
+   "Her yerde GNSS yazıyor, GPS'ten başka bir şey mi?",
+   "BeiDou ile Galileo da sayılıyor mu?"
+  ],
+  "answer": "GPS Amerikan, GLONASS Rus, Galileo Avrupa, BeiDou Çin sistemidir; dördü de dünyayı kapsar. Japonya ve Hindistan'ın bölgesel sistemleri vardır. Hepsinin ortak adı GNSS'tir. Birkaçını kullanan alıcı daha çok uydu görür."
+ },
+ "gps-more-satellites": {
+  "ask": [
+   "Uydu çok olunca neden iyi?",
+   "Az uyduyla daha kötüydü",
+   "Bir saat çok uydu, sonra az, direksiyonu etkiler mi?",
+   "DOP ve HDOP ne demek?"
+  ],
+  "answer": "Daha çok uydu alıcıya daha fazla seçenek ve gökte daha iyi yayılım verir. Önemli olan bu yayılımdır: HDOP ve PDOP onu anlatır, küçüğü iyidir. Ağaç ya da bina arkasında alçaktaki çok sayıda uydu yine de zayıf olabilir."
+ },
+ "gps-multipath": {
+  "ask": [
+   "Çoklu yol yansıması nedir?",
+   "Büyük ambarın yanında konum zıplıyor",
+   "Sac hangar yanında neden kayıyor?",
+   "Silo ve çelik çatı yanında çizgi delirdi, ne oluyor?"
+  ],
+  "answer": "Uydu sinyalleri duvar, sundurma, metal ve sudan seker, alıcı uzun yolu gerçek sanar. Konum zıplayabilir ya da RTK fix gidebilir. Anteni yükseğe, gökyüzünü açık görecek yere takın; büyük yansıtıcıların yanında elle sürün."
+ },
+ "gps-trees": {
+  "ask": [
+   "Ağaç altında RTK neden gidiyor?",
+   "Çit kenarında fix düşüyor",
+   "Orman kenarında doğruluk dağılıp ileride geri geliyor",
+   "Yaprakların arasından görebiliyor mu?"
+  ],
+  "answer": "Ağaçlar ve binalar sinyali keser ve yansıtır, RTK ise uyduları kesintisiz takip etmek zorundadır. Float'a düşer, gökyüzü açılınca yine fix olur. Orada elle sürmeye hazır olun ve çizgiye güvenmeden kontrol edin."
+ },
+ "gps-solar-storm": {
+  "ask": [
+   "Güneş fırtınası GPS'i bozar mı?",
+   "Kuzey ışıkları çıktı, RTK berbat",
+   "Her şey aynı ama bütün ilçede doğruluk kötü, güneşten mi?",
+   "Güneş patlaması oldu, fix yok"
+  ],
+  "answer": "Evet. Üst atmosferde güçlü bir fırtına, düzeltmesiz hatayı yaklaşık bir metreden onlarca metreye çıkarabilir ve RTK'yı bozabilir. NOAA'nınki gibi bir uzay hava raporuna bakın. Sebep oysa bekleyin; ayarlarınızı değiştirmeyin."
+ },
+ "gps-sbas": {
+  "ask": [
+   "EGNOS ya da WAAS nedir?",
+   "Uydudan bedava düzeltme",
+   "Ücretsiz sinyalle RTK'sız sürebilir miyim?",
+   "EGNOS ilaçlamaya yeter mi?"
+  ],
+  "answer": "Uydudan gönderilen ücretsiz düzeltmelerdir: Avrupa'da EGNOS, Kuzey Amerika'da WAAS, başka yerlerde başkaları. Geçişten geçişe yaklaşık 15 ila 30 santim beklenir, çizgiler zamanla kayar. Kaba serpme için iyi, sıra işi için değil."
+ },
+ "gps-ppp": {
+  "ask": [
+   "PPP düzeltmesi nedir?",
+   "Baz istasyonsuz düzeltme",
+   "PPP ile RTK farkı ne?",
+   "Yakında baz yok, internet de yok, iyi doğruluk için başka yol var mı?"
+  ],
+  "answer": "PPP uydu yörünge ve saatlerini düzeltir, yakında baz istasyonu gerekmez. Desimetreden birkaç santime ulaşır ama önce oturması gerekir: servise göre birkaç dakikadan yarım saate ya da daha fazlaya. Çizgi çekmeden önce bekleyin."
+ },
+ "rtk-float-to-fix": {
+  "ask": [
+   "RTK fix ne kadar sürede gelir?",
+   "Açtım, hâlâ float",
+   "Avluda float'ta bekliyorum, beklesem mi yoksa bir arıza mı var?",
+   "Bu sabah fix bir türlü gelmiyor"
+  ],
+  "answer": "Gökyüzü açık ve düzeltme iyiyse fix çoğunlukla birkaç saniyeden birkaç dakikaya kadar gelir. Float kalırsa ağaç ve binalardan uzaklaşın, düzeltme verisi geliyor mu bakın. Uzak baz ya da yansımalar yavaşlatır."
+ },
+ "rtk-base-distance": {
+  "ask": [
+   "RTK bazı ne kadar uzakta olabilir?",
+   "Baz 40 kilometre uzakta, olur mu?",
+   "İstasyona uzaklık önemli mi?",
+   "Uzak bir bedava istasyon seçtim, fix oynak, sebebi mesafe mi?"
+  ],
+  "answer": "Olabildiğince yakın tutun; tek baz için genelde rahat mesafe yaklaşık 10 ila 20 kilometredir. Hata mesafeyle büyür, fix yavaşlar ve oynaklaşır. En yakın mountpoint'i ya da ağ RTK servisini seçin."
+ },
+ "rtk-correction-age": {
+  "ask": [
+   "Düzeltme yaşı nedir?",
+   "Yaş durmadan artıyor",
+   "Yaş sayısı büyüyor, sonra RTK gidiyor",
+   "Düzeltme kaç saniyelik diyen sayı otuza çıktı, fix gitti, neden?"
+  ],
+  "answer": "Alıcıya ulaşan son kullanılabilir düzeltmeden beri geçen süredir. Normalde birkaç saniyede kalır. Sürekli artıyorsa internet ya da telsiz bağlantısı kopmuştur; bir sınırdan sonra, çoğu zaman 60 saniye, alıcı onu kullanmaz."
+ },
+ "rtk-vrs": {
+  "ask": [
+   "VRS ya da ağ RTK nedir?",
+   "Sanal baz istasyonu ne demek?",
+   "Servis neden konumumu istiyor?",
+   "Sağlayıcı yakın istasyon yerine bütün ülke için tek mountpoint veriyor, nasıl çalışıyor?"
+  ],
+  "answer": "Servis birkaç istasyonu kullanıp bulunduğunuz yer için düzeltme üretir, sanki yanınızda baz varmış gibi. Bu yüzden alıcınız konumunu caster'a göndermelidir. Gönderme kapalıysa böyle bir mountpoint hiçbir şey vermeyebilir."
+ },
+ "rtk-radio": {
+  "ask": [
+   "İnternet yerine telsiz olur mu?",
+   "Tarlalarımda telefon çekmiyor",
+   "Telsizle RTK",
+   "Kapsama neredeyse yok, kendi bazımdan düzeltmeyi doğrudan yollayabilir miyim?"
+  ],
+  "answer": "Evet, kendi bazınız düzeltmeyi telsizle gönderebilir. İyi bir yol ister: tepe, ağaç ve bina menzili kısaltır, telsiz antenini olabildiğince yükseğe koyun. Hangi frekans ve güce izin olduğunu yerel kurallar belirler."
+ },
+ "rtk-base-place": {
+  "ask": [
+   "Baz istasyonunu nereye koyayım?",
+   "Baz anteni için en iyi yer",
+   "Bazım kötü fix veriyor, nereye taşıyayım?",
+   "Çiftliğe kendi bazımızı çatıya ya da siloya takacağız, neye dikkat edelim?"
+  ],
+  "answer": "Antenini yükseğe, dört yanı gökyüzüne açık, yansıtan metal çatı, duvar ve ağaçlardan uzağa koyun. Güçlü vericilerden ve elektrik hatlarından uzak tutun. Sağlam sabitleyin: anten azıcık oynarsa çizgileriniz de oynar."
+ },
+ "rtk-base-position": {
+  "ask": [
+   "Baz konumumu nasıl bulurum?",
+   "Kendi bazımın koordinatları",
+   "Baza hangi konumu yazacağım?",
+   "Baz istasyonunu kurdum, enlem, boylam, yükseklik istiyor, doğrusunu nereden alırım?"
+  ],
+  "answer": "En iyisi ölçülmüş bir nokta ya da bilinen başka istasyonun düzeltmesiyle ölçülen koordinatlardır. Sonra bunları baza sabit konum olarak yazın. Oradaki hata bütün konumlarınızı aynı miktarda kaydırır."
+ },
+ "rtk-survey-in": {
+  "ask": [
+   "Bazda survey-in nedir?",
+   "Baz kendini ölçüyor, ne kadar sürer?",
+   "Baz hâlâ konum ölçüyor",
+   "Bazım yıllardır ortalama alıyor gibi, göndermeye başlamıyor, ne yapıyor?"
+  ],
+  "answer": "Baz, göndermeye başlamadan kendi konumunun ortalamasını alır. Hızlıdır ama doğruluğu bir metre ya da daha kötüdür, sonraki sefer farklı çıkabilir. Bugün için iyi; saklayacağınız çizgiler için tek sabit konum kaydedip hep onu kullanın."
+ },
+ "rtk-base-moved": {
+  "ask": [
+   "Bazı taşıdım, çizgiler kaydı",
+   "Baz yerinden oynadı, geçişler tutmuyor",
+   "Bazı başka yere koydum, hiçbir şey oturmuyor",
+   "Kıştan sonra bazı yeniden açtık, kayıtlı tarlalar yarım metre yana kaymış, neden?"
+  ],
+  "answer": "Konumlarınız baz koordinatlarından ölçülür. Baz taşındıysa, yeniden ölçüldüyse ya da istasyon değiştirdiyseniz her şey kayar. Eski konumu kaydettiyseniz geri koyun ya da bilinen bir işarete bakıp çizgileri kaydırın."
+ },
+ "gps-f9p-um982": {
+  "ask": [
+   "F9P ile UM982 farkı ne?",
+   "Hangi alıcı çipi daha iyi?",
+   "İki kartı karşılaştır",
+   "Alıcı alacağım, herkes F9P ve UM982 diyor, onları ne ayırıyor?"
+  ],
+  "answer": "İkisi de santimlik RTK verir. u-blox F9P modül başına tek antendir, yön için iki modül gerekir. Unicore UM982 tek modülde iki anten alır ve yönü kendi verir. Aldığınızı kutunuzun ve yazılımınızın desteklediğine bakın."
+ },
+ "gps-update-rate": {
+  "ask": [
+   "GPS kaç Hz olmalı?",
+   "Konum saniyede bir geliyor",
+   "Harita sarsılıyor, direksiyon tembel",
+   "Ekrandaki traktör adım adım gidiyor, oto direksiyon geç tepki veriyor, konum ne sıklıkta gelmeli?"
+  ],
+  "answer": "Kendi direksiyonla sürüş için alıcı saniyede yaklaşık 10 konum vermeli. Saniyede 1 olunca direksiyon geç tepki verir, harita zıplar. Alıcının ayarlarına bakın ve doğru yapılandırmayı yükleyin."
+ },
+ "gps-shaking-still": {
+  "ask": [
+   "Dururken konum zıplıyor",
+   "Park halinde traktör ekranda geziyor",
+   "Duruyorum ama nokta oynuyor",
+   "Tarlada durdum, konum kendi kendine gezip duruyor, neye bakayım?"
+  ],
+  "answer": "RTK fix var mı bakın; yoksa biraz gezinmesi normaldir. Sonra antenin gökyüzünü açık gördüğüne, yakında yansıtan metal olmadığına, düzeltmenin geldiğine ve alıcının saniyede 10 konuma ayarlı olduğuna bakın."
+ },
+ "el-multimeter-volts": {
+  "ask": [
+   "Voltaj nasıl ölçülür?",
+   "Traktörde avometre kullanmak",
+   "Elektrik var mı nasıl bakarım?",
+   "Ucuz bir ölçü aleti aldım, fişe akım geliyor mu bakacağım, uçlar ve düğme nereye?"
+  ],
+  "answer": "Aleti DC volta alın, siyah ucu COM'a, kırmızı ucu V girişine takın. Siyah temiz şaseye ya da akü eksisine, kırmızı ölçtüğünüz noktaya. Kırmızı uç A girişindeyken asla volt ölçmeyin: kısa devre olur."
+ },
+ "el-continuity": {
+  "ask": [
+   "Kopuk kablo nasıl bulunur?",
+   "Ölçü aletiyle bip testi",
+   "Kablo içeriden kopuk mu?",
+   "Tesisatta bir tel izolasyonun altında kopmuş galiba, nasıl kanıtlarım?"
+  ],
+  "answer": "Önce elektriği kesin. Aleti süreklilik konumuna alın, iki ucu da sökün ve aynı telin iki ucuna birer prob değdirin. Bip sesi sağlam, ses yoksa kopuk demektir. Dinlerken kabloyu oynatın."
+ },
+ "el-battery-voltage": {
+  "ask": [
+   "Akü kaç volt olmalı?",
+   "Aküm bitmiş mi?",
+   "12 volt akü kontrolü",
+   "Elektronik tuhaf davranıyor, akü dolu mu, şarj dinamosu çalışıyor mu bilmek istiyorum"
+  ],
+  "answer": "Dinlenmiş halde yaklaşık 12,6 volt dolu, 12,2 volt yarı, 12,0 volt ve altı neredeyse boştur. Motor çalışırken yaklaşık 13,5 ila 14,7 volt beklenir; çok dışındaysa şarj sistemine baktırın. 24 voltluk makinelerde değerler ikiye katlanır."
+ },
+ "el-voltage-drop": {
+  "ask": [
+   "Marş basınca ekran yeniden açılıyor",
+   "Motoru çalıştırınca her şey sıfırlanıyor",
+   "Marşta voltaj düşüyor",
+   "Anahtarı çevirince tablet ve direksiyon kutusu kararıp geri geliyor, bozuk mu?"
+  ],
+  "answer": "Marş motoru voltajı düşürür, elektronik yeniden başlar. Akü şarjına bakın, akü ve şase kutup başlarını temizleyip sıkın, beslemeyi doğrudan aküden alın. Önce motoru çalıştırın, sonra yönlendirmeyi açın."
+ },
+ "el-drop-test": {
+  "ask": [
+   "Kötü şaseyi nasıl bulurum?",
+   "Toprak bağlantısını test et",
+   "Her yerde tuhaf arızalar, galiba şase",
+   "Lambalar sönük, sensörler saçmalıyor, şase kablosunu ölçü aletiyle nasıl denerim?"
+  ],
+  "answer": "Parça açık ve akım çekerken akü eksisi ile parçanın şasesi arasında volt ölçün. Yaklaşık 0,1 ila 0,2 volttan fazlası kötü şaseyi gösterir: sökün, çıplak metale kadar temizleyin, sıkın ve yeniden ölçün."
+ },
+ "el-fuse": {
+  "ask": [
+   "Sigorta durmadan atıyor",
+   "Sigorta yandı, daha büyüğünü takayım mı?",
+   "Sigorta yine patladı",
+   "Ekipman kutusunu açar açmaz yeni sigorta gidiyor, tutsun diye kalınını takayım mı?"
+  ],
+  "answer": "Asla daha büyük sigorta takmayın, köprü de yapmayın: tel yanabilir. Aynı değerde sigorta takın, yine atarsa kısa devreyi ya da aşırı yükü bulun. Soyulmuş izolasyona, soketlerdeki suya ve en son ne bağladığınıza bakın."
+ },
+ "el-relay": {
+  "ask": [
+   "Röle nasıl test edilir?",
+   "Röle tıklıyor ama bir şey olmuyor",
+   "Şu küçük siyah küp bozuk mu?",
+   "Bölüm rölesi çalışmıyor, ölçü aletim var, hangi bacakları ölçeyim?"
+  ],
+  "answer": "85 ve 86 numaralı bacaklar bobindir, çoğu zaman yaklaşık 50 ila 120 ohm. 30 ve 87 boştayken açık, bobine 12 volt verince kapalı olmalı. Tıklama tek başına kontağı kanıtlamaz. Aynı tip röleyle değiştirmek hızlı testtir."
+ },
+ "el-corroded-plug": {
+  "ask": [
+   "Soket yeşermiş, oksitlenmiş",
+   "Konnektöre su girmiş",
+   "Kontaklar yeşil pasla dolu",
+   "Her yağmurda arıza dönüyor, kabin altındaki soketin içi yeşermiş, ne yapayım?"
+  ],
+  "answer": "Elektriği kesin, soketi açıp kurumaya bırakın. Pinleri kontak spreyi ve küçük fırçayla temizleyin; çok yenmiş uçları değiştirin. İyice sızdırmaz kapatın; biraz dielektrik gres yardım eder, fazlası teması engelleyebilir."
+ },
+ "el-crimp": {
+  "ask": [
+   "İyi kablo eki nasıl yapılır?",
+   "Sıkma mı yoksa burup bant mı?",
+   "Tamir ettiğim tel bir haftada yine koptu",
+   "Tesisata yeni uç takacağım, sarsıntıya ve havaya dayansın, nasıl yapayım?"
+  ],
+  "answer": "Kablo kesitine uygun pabuç ve pense değil düzgün bir sıkma pensesi kullanın, sonra hafifçe çekip deneyin. Yapışkanlı ısıyla daralan makaron ya da sızdırmaz konnektörle kapatın. Kabloyu sallanmayacak, sürtünmeyecek şekilde bağlayın."
+ },
+ "el-battery-safety": {
+  "ask": [
+   "Aküde önce hangi kutup sökülür?",
+   "Aküyü güvenle sökmek",
+   "Tamirden önce akü kablosunu çıkaracağım",
+   "Tesisat için aküyü çıkaracağım, kıvılcım olmasın diye hangi sırayla?"
+  ],
+  "answer": "Önce şase kablosunu, normalde eksiyi, sökün, en son onu takın. Böylece anahtar metale değerse kıvılcım çıkmaz. Gözlük takın, alevi uzak tutun: akü patlayabilen gaz çıkarır."
+ },
+ "el-weld": {
+  "ask": [
+   "Elektronikli traktörde kaynak yapmak",
+   "Yönlendirme takılıyken kaynak olur mu?",
+   "Çeki okuna kaynak yapacağım, neyi sökeyim?",
+   "Çatlak bir braket var, kutu ve ekran kabinde, zarar görür mü?"
+  ],
+  "answer": "Kaynaktan önce akü kablolarını sökün ve kontrol kutularının soketlerini çekin, yoksa kaynak akımı elektroniği yakabilir. Kaynak makinesinin şase pensesini kaynağa yakın bağlayın. Traktör ve kutu kılavuzlarına da bakın."
+ },
+ "el-water": {
+  "ask": [
+   "Elektronik ıslandı",
+   "Kutu su doldu",
+   "Basınçlı su kabindeki kutuya girdi",
+   "Çatı gece aktı, kontrol kutusu suda duruyor, açıp bakayım mı?"
+  ],
+  "answer": "Açmayın. Elektriği kesin, soketleri çıkarın, suyu boşaltıp tamamen kurumaya bırakın, sonra soketlerde kir ve paslanmaya bakın. Kutu ve konnektörlere basınçlı su tutmayın; contalar eskir ve sızdırır."
+ },
+ "el-interference": {
+  "ask": [
+   "Telsizle konuşunca direksiyon seğiriyor",
+   "Telsize basınca zıplıyor",
+   "Direksiyonu elektriksel bir şey bozuyor",
+   "Tepe lambası, fan ya da radyo açıkken teker tekme atıyor, elektrik gürültüsü olabilir mi?"
+  ],
+  "answer": "Şüphelileri tek tek kapatıp bulun. Sensör, anten ve veri kablolarını güç kablolarından, motorlardan ve telsiz antenlerinden uzak tutun; VHF telsiz anteninden en az 1 metre iyi hedeftir. Şaseleri de kontrol edin."
+ },
+ "el-fault-order": {
+  "ask": [
+   "Arızayı nereden aramaya başlayayım?",
+   "Hiçbir şey çalışmıyor, önce ne?",
+   "Elektrik arızası bulma sırası",
+   "Sistem dün iyiydi, bugün yarı ölü, nereden başlayacağımı bilmiyorum"
+  ],
+  "answer": "En son neyin değiştiğini sorun. Sonra sırayla bakın: güç ve sigorta, şase, görünen soket ve kablolar, ancak ondan sonra kutu ya da ayarlar. Her seferinde tek şeyi değiştirip yeniden deneyin."
+ },
+ "el-battery-drain": {
+  "ask": [
+   "Akü dururken boşalıyor",
+   "Bir şey gece aküyü bitiriyor",
+   "Hafta sonundan sonra akü ölü",
+   "Yönlendirmeyi taktığımızdan beri birkaç gün sonra marş basmıyor, neyin akım çektiğini nasıl bulurum?"
+  ],
+  "answer": "Bir şey açık kalıyor. Yönlendirme kutusunun bir şalter üzerinden beslendiğine bakın. Bulmak için her şey kapalıyken aküdeki akımı ölçtürün, sonra akım düşene kadar sigortaları tek tek çekin."
+ },
+ "el-can-60-ohm": {
+  "ask": [
+   "CAN hattı direnci nasıl ölçülür?",
+   "CAN sonlandırma testi",
+   "ISOBUS ya da direksiyon hattı ölü, neyi ölçeyim?",
+   "Her şey kapalıyken CAN high ile CAN low arasını ölç dediler, kaç çıkmalı?"
+  ],
+  "answer": "Elektrik kapalıyken CAN high ile CAN low arasını ölçün. Yaklaşık 60 ohm doğrudur: iki adet 120 ohm uç direnci. Yaklaşık 120 birinin eksik ya da bozuk, 40 bir fazla, sıfıra yakın kısa devre, değer yoksa hat kopuk demektir."
+ },
+ "el-ethernet-cable": {
+  "ask": [
+   "Ağ kablosunda bağlantı yok",
+   "Ethernet ışığı yanmıyor",
+   "Kutu ile tablet birbirini görmüyor",
+   "Terminalle direksiyon kutusu arasına ağ kablosu taktım, sokette ışık yok, ne yapayım?"
+  ],
+  "answer": "Bağlantı ışığı sönükse fiziksel temas yoktur: iki uçta da elektrik var mı bakın, fişleri klik diyene kadar itin, başka kablo deneyin. Ağ kablosu 100 metreye kadar olabilir ama kabinde genelde sorun titreşim ve eğik pinlerdir."
+ },
+ "el-wifi-range": {
+  "ask": [
+   "WiFi tarlaya yetişmiyor",
+   "Kabinde WiFi zayıf",
+   "Sundurmanın arkasında sinyal gidiyor",
+   "Uzaklaşınca ya da metal kapıları kapatınca terminal ağı hemen kaybediyor, neden?"
+  ],
+  "answer": "WiFi açık görüş ister; metal, duvar ve mesafe hemen keser. 2,4 gigahertz genelde 5 gigahertzden uzağa gider. Tarlada çiftlik modemini değil, telefon paylaşımını ya da kabindeki bir modemi kullanın."
+ },
+ "el-usb-12v": {
+  "ask": [
+   "USB ile 12 voltu birlikte bağlama",
+   "Kartı USB'den güncellemek",
+   "Kutu elektrikliyken laptop takabilir miyim?",
+   "Direksiyon kartının yazılımını traktör üstündeyken laptopla güncellemek istiyorum, tehlikesi var mı?"
+  ],
+  "answer": "Yaygın AgOpenGPS All-in-One kartında, kartta 12 volt varken Teensy'ye USB bağlamayın: bir şeyler bozulabilir. Kart buna göre değiştirilmediyse ya da USB izolatörü kullanmıyorsanız önce 12 voltu kapatın."
+ },
+ "iso-what": {
+  "ask": [
+   "ISOBUS nedir?",
+   "ISOBUS'u basitçe anlat",
+   "ISOBUS etiketi ne demek?",
+   "Yeni pülverizatörüm ISOBUS diyor, kendi kutulu eskiye göre bana ne verir?"
+  ],
+  "answer": "Traktör, ekipman ve terminallerin ortak dilidir, ISO 11783'te tanımlıdır; böylece tek ekran farklı markaların ekipmanını yönetir. Her cihazda her işlev yoktur: yalnız bütün parçaların desteklediği çalışır."
+ },
+ "iso-ut": {
+  "ask": [
+   "Universal Terminal nedir?",
+   "Ekranda UT ya da VT ne demek?",
+   "Ekipmanın menüsü neden ekranıma geliyor?",
+   "Bayi UT ve sanal terminal diyor, bu ekran mı, ekipmanla ne yapıyor?"
+  ],
+  "answer": "UT, sanal terminal de denir, ekipmanın kendi sayfalarını gösteren ve dokunuşlarınızı alan ekrandır. Ekipman sayfaları ona gönderir, böylece tek terminal birçok ekipman çalıştırır."
+ },
+ "iso-task-controller": {
+  "ask": [
+   "TC-BAS, TC-GEO, TC-SC nedir?",
+   "Task Controller seviyeleri",
+   "ISOBUS'ta otomatik bölüm için ne lazım?",
+   "Broşürde üç görev kontrolörü yazıyor, bölüm kontrolü ya da değişken oran için hangisi gerek?"
+  ],
+  "answer": "TC-BAS yapılan işin toplamlarını kaydeder. TC-GEO uygulama haritası gibi konumlarla çalışır. TC-SC konum ve bindirmeye göre bölümleri otomatik açıp kapatır. Terminal de ekipman da istediğinizi desteklemeli."
+ },
+ "iso-aux": {
+  "ask": [
+   "Ekipman için joystick kullanmak",
+   "AUX-N nedir?",
+   "Kolumdaki düğmeler ekipmanda bir şey yapmıyor",
+   "Pülverizatörü traktör joystick'inden ya da düğme kutusundan katlayıp bölüm açmak istiyorum, ne desteklemeli?"
+  ],
+  "answer": "Yardımcı kumanda, joystick ya da düğme kutusunun ekipman işlevlerini yönetmesini sağlar; atamaları terminalde yaparsınız. Eskisi AUX-O, yenisi AUX-N'dir ve birbiriyle çalışmaz. İki taraf uyumlu olmalı."
+ },
+ "iso-tim": {
+  "ask": [
+   "TIM nedir?",
+   "Ekipman traktörü yönetiyor",
+   "Balya makinesi traktörü kendi durdursun",
+   "Ekipman traktörün hızını ya da hidroliğini kendi değiştirebiliyormuş, nasıl oluyor?"
+  ],
+  "answer": "TIM, Tractor Implement Management, ekipmanın hız ya da hidrolik çıkışlar gibi traktör işlevlerini yönetmesini sağlar. Hem traktör hem ekipman bunun için sertifikalı olmalı, çalışmadan birbirini denetlerler. Devralmaya hazır durun."
+ },
+ "iso-stop-button": {
+  "ask": [
+   "ISOBUS durdurma düğmesi nedir?",
+   "ISB kısayol tuşu",
+   "Ekipman için büyük kırmızı düğme",
+   "Kabinde ISB yazan bir düğme var, ekipman sayfası ekranda değilken neyi kapatır?"
+  ],
+  "answer": "ISB, ISOBUS kısayol düğmesi, o ekipmanın sayfası görünmese bile ekipman işlevlerini kapatır. Neyi durdurduğu ekipmana göre değişir, kılavuzunu okuyup deneyin. Tam bir acil stop değildir."
+ },
+ "iso-aef-database": {
+  "ask": [
+   "Ekipmanım traktörümle çalışır mı?",
+   "AEF veritabanından bak",
+   "Bu ikisi uyumlu mu?",
+   "İkinci el mibzer almadan terminalimde hangi işlevlerin çalışacağını nereden öğrenirim?"
+  ],
+  "answer": "AEF ISOBUS Database'e internetten ya da uygulamasından bakın: traktör, terminal ve ekipmanı seçin, hangi işlevlerin birlikte çalıştığını gösterir. Listedekiler sertifikalıdır; olmayan yine çalışabilir ama kanıtlanmamıştır."
+ },
+ "iso-connectors": {
+  "ask": [
+   "Hangi ISOBUS soketleri var?",
+   "Yuvarlak 9 pinli fiş",
+   "Arka soketle kabin soketi farkı",
+   "Arkada büyük, kabinde küçük yuvarlak soket var, ISOBUS'ta ne nereye takılır?"
+  ],
+  "answer": "Ekipman arkadaki 9 pinli kopabilir sokete takılır; bağlantı ayrılırsa kendiliğinden kurtulur. Kabin içindeki soket terminal ya da ek kutu içindir. Kullanmayınca kapağını takın, kir ve suyu uzak tutun."
+ },
+ "iso-no-show": {
+  "ask": [
+   "Ekipmanım ekranda çıkmıyor",
+   "ISOBUS ekipmanı görünmüyor",
+   "Taktım, ekran boş kalıyor",
+   "Pülverizatör bağlı ama bir süre oldu, terminalde sayfa gelmiyor, neye bakayım?"
+  ],
+  "answer": "Önce bekleyin: ekipman ilk yüklemede birkaç dakika sürebilir. Sonra fiş tam kilitli mi, pinler temiz mi, kontak ve ekipman gücü açık mı, sigortalar sağlam mı bakın. Takılıyken yeniden başlatın ve UT işlevinin açık olduğuna bakın."
+ },
+ "iso-two-terminals": {
+  "ask": [
+   "İki ISOBUS terminalim var",
+   "Ekipman yanlış ekranda açılıyor",
+   "Ekipmanı öbür monitöre al",
+   "Traktörün ekranı ve benim terminalim var, sayfalar hep istemediğimde açılıyor"
+  ],
+  "answer": "Her terminalin hatta bir numarası vardır. Birçok ekipmanda VT numarası ya da tercih edilen VT gibi bir ayar birini seçer. Ekipmanın menüsünden ayarlayın ya da istemediğiniz ekranda terminal işlevini kapatın."
+ },
+ "iso-isoxml": {
+  "ask": [
+   "ISO-XML ve TASKDATA nedir?",
+   "Bellekten görev yükle",
+   "Terminal iş dosyamı bulmuyor",
+   "Çiftlik programım belleğe bir şey aktardı, terminalde iş görünmüyor, bellekte ne olmalı?"
+  ],
+  "answer": "ISO-XML tarla ve işler için ISOBUS dosya biçimidir, ana dosyası TASKDATA.XML olup genelde TASKDATA klasöründedir. O klasörü belleğin en üstüne koyun. Kabul etmezse terminalinizin hangi sürümü okuduğuna bakın."
+ },
+ "iso-prescription": {
+  "ask": [
+   "Uygulama haritası nasıl kullanılır?",
+   "Haritadan değişken oranlı atma",
+   "Gübre serpme tarlanın bölgesine göre oranı değiştirsin",
+   "Gübre için bölgeli harita aldım, ekipman ona uysun istiyorum, ne lazım?"
+  ],
+  "answer": "Oran sinyali alan bir ekipman, TC-GEO'lu ya da kendi harita işlevi olan bir terminal ve okuyabildiği biçimde, ISO-XML ya da shapefile, bir harita gerekir. Birimleri ve varsayılan oranı kontrol edin, ilk geçişi izleyin."
+ },
+ "iso-non-isobus": {
+  "ask": [
+   "Ekipmanımda ISOBUS yok",
+   "Eski pülverizatörü kullanabilir miyim?",
+   "Eski makinede bölüm kontrolü",
+   "Pülverizatör eski, kendi düğme kutusu var, yönlendirme ona yine bir şey yapar mı, yoksa yenisi mi?"
+  ],
+  "answer": "Yönlendirme ve kaplama haritası her ekipmanla yine çalışır. Otomatik bölüm için elektrikli valfler ve komut alan bir kontrolör gerekir: sonradan takılan bir ISOBUS iş bilgisayarı ya da bölüm kutusu. Makinenize ne uyar, sorun."
+ },
+ "tyre-pressure": {
+  "ask": [
+   "Traktör lastiklerine kaç hava basayım?",
+   "Lastiklerim yumuşak duruyor, normal mi?",
+   "Arka lastiğe kaç bar?",
+   "Ağır bir ekipman asıyorum, lastiği kaça şişireceğimi bilmiyorum"
+  ],
+  "answer": "Tek bir rakam yoktur. Her lastiğe binen yükü bulun ve basıncı lastik üreticisinin o yük ve hız tablosundan alın. Tarlada tablonun izin verdiği en düşüğü kullanın, çekiş artar, toprak az sıkışır. Lastik soğukken ölçün."
+ },
+ "tyre-pressure-road": {
+  "ask": [
+   "Yolda ve tarlada lastik basıncı farklı mı olmalı?",
+   "Yola çıkmadan hava basayım mı?",
+   "Lastiklerim asfaltta çabuk aşınıyor",
+   "Günün yarısı yolda, yarısı sürümde, tek basınç mı iki mi?"
+  ],
+  "answer": "Evet, lastik tablosu öyle diyorsa. Tarla düşük basınç ister, toprağı korur ve iyi tutar; hızlı yol sürüşü ısınma ve aşınmaya karşı daha fazlasını ister. Yüke ya da hıza göre düşük basınç lastiği bozar. İş değişince ayarlayın ya da zor durum için üretici değerini kullanın."
+ },
+ "ballast": {
+  "ask": [
+   "Öne ve arkaya ne kadar ağırlık koyayım?",
+   "Kaldırınca ön taraf hafifliyor",
+   "Balast ağırlıkları nereye takılır?",
+   "Arkada mibzerle direksiyon boş geliyor, ağırlık için ne yapayım?"
+  ],
+  "answer": "Yalnız işin gerektirdiği kadar. Kabaca, ön çekişli traktör ağırlığının yüzde 35 ila 40'ını önde taşır, ön çekişsiz 25 ila 35'ini. Askılı ekipman önde daha fazlasını ister, yoksa direksiyon tutmaz. Fazla ağırlık mazot yakar ve toprağı sıkıştırır. Rakamlar kılavuzunuzda."
+ },
+ "wheel-slip-measure": {
+  "ask": [
+   "Patinaj nasıl ölçülür?",
+   "Tekerlerim çok mu kayıyor?",
+   "Patinaj testi yap",
+   "Bu eski traktörde patinaj göstergesi yok, tarlada hesaplamanın yolu var mı?"
+  ],
+  "answer": "Arka lastiği ve tarlada iki noktayı işaretleyin. Aradaki tekerlek turlarını ekipman işteyken sayın, sonra kaldırılmışken tekrar sayın. Birini ötekinden çıkarın, ilk sayıya bölün ve 100 ile çarpın. İşte 10, kaldırılmışken 9 turla yüzde 10 eder."
+ },
+ "wheel-slip-value": {
+  "ask": [
+   "Ne kadar patinaj iyidir?",
+   "Çekerken tekerler dönüp duruyor",
+   "Patinaj yüzde 20, şimdi ne yapayım?",
+   "Toprak işlerken tekerler hiç kaymamalı sanıyordum, öyle mi?"
+  ],
+  "answer": "Biraz kayma doğrudur: tarlada ön çekiş destekliyle yaklaşık yüzde 8 ila 12, iki çekerde 10 ila 15. Fazlaysa ağırlık ekleyin, tablo içinde basıncı düşürün ya da yükü hafifletin. Yüzde 8'in altı genelde fazla ağırlık taşıdığınızı gösterir."
+ },
+ "power-hop": {
+  "ask": [
+   "Traktör çekerken hoplayıp zıplıyor",
+   "Kuru toprakta at gibi sıçrıyor",
+   "Yük altında sekmeyi durdur",
+   "Kuru anızda sert çekince bütün traktör hoplamaya başlıyor, gazı kesmem gerekiyor"
+  ],
+  "answer": "Hemen yükü azaltın, hoplamak aktarmayı zorlar. Sonra bütün lastikleri her dingilin yüküne göre tablo basıncına ayarlayın. Ön çekişli traktör yine hopluyorsa ön lastik basıncını lastiğin en fazlasına kadar artırın, arkayı düşük tutun. Ağırlık dağılımına da bakın."
+ },
+ "four-wheel-drive": {
+  "ask": [
+   "Dört çeker ne zaman açılır?",
+   "Ön çekişi bütün gün açık bırakabilir miyim?",
+   "Ön lastikler çok çabuk aşınıyor",
+   "Islak tarladan römork çekip sonra eve süreceğim, ön dingil takılı kalsın mı?"
+  ],
+  "answer": "Çekiş lazımken açın: ıslak ya da gevşek zemin, ağır çeki, yamaç, yumuşak yerde kepçe işi. Sert yolda kapatın, ön lastikler çabuk aşınır ve aktarma zorlanır. Kılavuzun dediği gibi açın, yol hızında açmayın."
+ },
+ "diff-lock": {
+  "ask": [
+   "Diferansiyel kilidi ne zaman kullanılır?",
+   "Bir arka teker dönüyor, öteki duruyor",
+   "Arka dingili kilitle",
+   "Bir teker boşa dönerek saplandım, kilide basıversem olur mu?"
+  ],
+  "answer": "Bir arka teker kaymaya başlayınca, düşük hızda kullanın. Biri hızla dönüp öbürü dururken takmayın; önce tekerleri durdurun. Dönmeden önce bırakın ve yol hızında asla kullanmayın, yoksa direksiyon tutmaz."
+ },
+ "hitch-draft-position": {
+  "ask": [
+   "Çeki kontrolü ve pozisyon kontrolü nedir?",
+   "Sürümde hangi kolu kullanayım?",
+   "Askı durmadan inip çıkıyor",
+   "Biçme makinesini taktım, kendi kendine inip kalkıyor, hangi ayar yanlış?"
+  ],
+  "answer": "Pozisyon kontrolü askıyı tek yükseklikte tutar: biçme, gübre serpme, pülverizatör ve taşıma için. Çeki kontrolü çekişi eşit tutmak için biraz indirip kaldırır, pulluk ve kültivatör için. Pozisyon işinde çeki kolunu en alta alın."
+ },
+ "top-link": {
+  "ask": [
+   "Orta kol ne kadar uzun olmalı?",
+   "Ekipmanım düz durmuyor",
+   "Kültivatörün önü arkasından derine giriyor",
+   "Pulluk ucuyla giriyor ama arkası zor değiyor, neyi çevireyim?"
+  ],
+  "answer": "Çalışma derinliğinde çatı düz durana kadar uzatıp kısaltın; doğru boy her ekipmanda farklıdır. Traktördeki delik de önemli: üst delik çeki kontrolünü daha duyarlı yapar, onsuz genelde alt delik kullanılır. İki kılavuza da bakın."
+ },
+ "implement-attach": {
+  "ask": [
+   "Askılı ekipman güvenle nasıl bağlanır?",
+   "Kol pimleri bir türlü oturmuyor",
+   "Üç nokta askısına takmak",
+   "Yalnızım, gübre serpme pimlerine alt kolları yetiştirmem lazım"
+  ],
+  "answer": "Sert ve düz zeminde çalışın. El freni çekili değilse traktörle ekipman arasında asla durmayın, pim takmadan motoru durdurun. Bağladıktan sonra yavaşça kaldırın; bir şey sıkışmasın, kabine takılmasın ve kuyruk milini çekip ayırmasın, kontrol edin."
+ },
+ "pto-speed": {
+  "ask": [
+   "540 mı 1000 mi kuyruk mili lazım?",
+   "Mil çıkışa uymuyor",
+   "540 kaç çentikli?",
+   "İkinci el gübre serpme aldım, hangi devirde çevireceğimi bilmiyorum"
+  ],
+  "answer": "Ekipmanın üzerinde ya da kılavuzunda yazan devri kullanın. 540 çıkışında genelde 6, 1000 çıkışında 20 ya da 21 çentik vardır. İkisini adaptörle asla birleştirmeyin: 540 makinesini 1000'de çevirmek onu kırar ve parça fırlatır."
+ },
+ "pto-shaft-length": {
+  "ask": [
+   "Şaft ne kadar uzun olmalı?",
+   "Kaldırırken şaft vuruyor",
+   "Şaftı kesmem gerekir mi?",
+   "Direksiyon sonuna kırık ve askı kalkıkken şaft neredeyse ayrılacak ya da sıkışacak gibi"
+  ],
+  "answer": "Hiç dibe vurmamalı ve gerildiğinde yeterli bindirme kalmalı, bütün kaldırma ve dönüş aralığında. Motor kapalıyken bunu yavaşça kontrol edin. Muhafazalar iki boyda da örtmeli ve zincirli kalmalı. Yalnız şaft üreticisinin talimatına göre kısaltın."
+ },
+ "coupler-will-not-connect": {
+  "ask": [
+   "Hidrolik rakor yerine girmiyor",
+   "Hortum sokete itilmiyor",
+   "Sıkışmış hidrolik basınç",
+   "Hortum dünden beri güneşte kaldı, şimdi traktöre takamıyorum"
+  ],
+  "answer": "Basınç içeride kalmış. Ekipmanı indirin, motoru durdurun ve o valfin kolunu ileri geri oynatın. İki ucu temizleyip birbirine itin. Güneşte kalan hortum da basınç tutar. Basınç altında asla rakor gevşetmeyin: yağ derinin içine geçer."
+ },
+ "slow-lift": {
+  "ask": [
+   "Hidrolik yavaş ya da zayıf",
+   "Askı zar zor kalkıyor",
+   "Kepçede güç yok",
+   "Bu sabah pulluk çok yavaş, arada sarsıla sarsıla kalkıyor, ne oldu?"
+  ],
+  "answer": "Önce yağ seviyesine, sonra hidrolik filtreye ve emiş süzgecine bakın. Sarsak hareket hava girdiğini gösterir: emiş tarafında kaçak arayın. Yağ ve filtreler iyiyse pompayı ve emniyet valfini basınç testine verin."
+ },
+ "hydraulic-oil-warm": {
+  "ask": [
+   "Hidrolik yağını ısıtmam gerekir mi?",
+   "Soğuk sabahta hidrolik sarsılıyor",
+   "Donda çalıştırıp hemen yola çıkayım mı?",
+   "Hava sıfırın epey altında, işe girmeden traktör ne kadar çalışsın?"
+  ],
+  "answer": "Evet. Ağır işten önce motoru yüksüz, yarı devirde çalıştırın; çok traktörde aynı yağ şanzımanı ve hidroliği besler, soğukken zorlamak zarar verir. Ilık havada birkaç dakika yeter, sert donda 20'den fazla. Süreler kılavuzunuzda."
+ },
+ "hydraulic-oil-hot": {
+  "ask": [
+   "Hidrolik yağı çok ısınıyor",
+   "Hidrolik yağ sıcaklığı uyarısı",
+   "Kol basılı tutunca cayır cayır ötüyor",
+   "Fan ve hidrolik motor bütün gün çalışınca yağ elle tutulmayacak kadar sıcak"
+  ],
+  "answer": "Silindir sona geldiyse kolu tutmayın: yağ emniyet valfinden zorla geçer ve ısınır. Yağ radyatörünü ve süzgeçleri temizleyin, seviyeye bakın, ekipmanın debi ayarı ve dönüş bağlantısı kılavuzuna uyuyor mu bakın."
+ },
+ "hydraulic-leak": {
+  "ask": [
+   "Hidrolik kaçağı güvenle nasıl bulurum?",
+   "Traktörün altına yağ damlıyor",
+   "Borudan ince bir püskürme var",
+   "Silindire giden boru her yanı ıslak, elimle yoklayıversem olur mu?"
+  ],
+  "answer": "Asla elle aramayın: iğne ucu gibi fışkırma deriyi delebilir. Motoru durdurun, ekipmanı indirin, basıncı boşaltın, sonra bakın. Püskürmeyi izlemek için hat boyunca bir karton tutun. Bozuk hortumu değiştirin; yamamayın."
+ },
+ "save-fuel": {
+  "ask": [
+   "Daha az mazot nasıl yakarım?",
+   "Traktör mazotu içiyor",
+   "Hafif işte yakıt tasarrufu",
+   "Büyük traktörle tam gazda tırmık çekiyorum, daha ucuz sürmenin yolu var mı?"
+  ],
+  "answer": "Hafif çeki işinde vites büyütüp gazı anma devrinin yüzde 70 ila 80'ine çekin: çoğu zaman yaklaşık yüzde 10 tasarruf eder. Kuyruk milinin devri gerekiyorsa olmaz. Siyah duman çıkarıyor ya da gaza basınca toparlanmıyorsa vites küçültün."
+ },
+ "engine-does-not-crank": {
+  "ask": [
+   "Anahtarı çeviriyorum, hiçbir şey olmuyor",
+   "Marş sadece tık diyor",
+   "Motor zar zor dönüyor",
+   "Anahtarı çeviriyorum, ışıklar yanıyor ama motor kıpırdamıyor"
+  ],
+  "answer": "Önce emniyet kilitlerine bakın: debriyaj ya da fren basılı, kuyruk mili kapalı, vitesler boşta, koltukta oturur halde. Tık sesi ya da ağır dönme zayıf akü veya kötü kablo demektir: kutup başlarını temizleyip sıkın ve şarj edin. Marş uçlarını asla köprülemeyin, traktör sizi ezebilir."
+ },
+ "cranks-no-start": {
+  "ask": [
+   "Motor dönüyor ama çalışmıyor",
+   "Marş basıyor, ateşleme yok",
+   "Marş dönüyor, motor ölü",
+   "Dün iyiydi, bugün güzel dönüyor ama tutmuyor, neye bakayım?"
+  ],
+  "answer": "Mazot var mı, musluk açık mı bakın, su ayırıcıdaki suyu boşaltın. Tıkalı filtre ya da hatta hava da durdurur, özellikle deposu biterse. Soğukta kızdırma lambasının sönmesini bekleyin. Uzun marş basmayın; denemeler arasında marş motoru soğusun."
+ },
+ "bleed-fuel": {
+  "ask": [
+   "Mazotum bitti, havasını nasıl alırım?",
+   "Yakıt sisteminde hava var",
+   "Filtre değiştirince stop ediyor",
+   "Depo tarla başında bitti, doldurdum ama hâlâ çalışmıyor"
+  ],
+  "answer": "Depoyu doldurun ve yakıt musluğunu açın. Çok traktörde el pompası vardır ya da kendi havasını alır; yoksa filtredeki hava alma vidasını açıp kabarcık kalmayana kadar pompalayın. Enjektör borularını asla gevşetmeyin: oradaki basınç deriyi deler. Vidayı kılavuz gösterir."
+ },
+ "cold-start": {
+  "ask": [
+   "Sert donda dizel nasıl çalıştırılır?",
+   "Soğukta çalışmıyor",
+   "Eter spreyi sıkabilir miyim?",
+   "Dışarısı eksi 15, eski traktör sadece öksürüyor, yardımı var mı?"
+  ],
+  "answer": "Kızdırma bujisi ya da ısıtıcıyı kullanıp lambayı bekleyin ya da birkaç saat blok ısıtıcı takın. Aküyü dolu tutun, kışlık mazot ve yağ kullanın. Kızdırma bujili ya da emme ısıtıcılı motora asla eter spreyi sıkmayın: patlayabilir."
+ },
+ "diesel-gelling": {
+  "ask": [
+   "Mazot soğukta koyulaştı",
+   "Yakıt filtresi parafinle tıkandı",
+   "Donda çalışıp bir dakikada stop ediyor",
+   "Gece sert don oldu, mazot geçmiyor, filtreyi ateşle ısıtsam olur mu?"
+  ],
+  "answer": "Filtreye ya da depoya asla alev veya pürmüz tutmayın. Traktörü sıcağa alın ya da havanın yumuşamasını bekleyin, sonra yeni yakıt filtresi takın. Dondan önce kışlık mazot doldurun; donma önleyici katkı yardım eder ama mazot mumlaşmadan konur."
+ },
+ "water-in-diesel": {
+  "ask": [
+   "Mazotta su var",
+   "Su lambası yandı, ayırıcı kabı dolu",
+   "Yakıt filtresinin suyunu boşalt",
+   "Filtrenin altındaki küçük kapta damla ve pislik görüyorum, nasıl çıkarırım?"
+  ],
+  "answer": "Motor kapalıyken su ayırıcının altındaki tapayı temiz mazot gelene kadar açın, sonra hafifçe kapatın. Her gün bakın. Su gelmeye devam ediyorsa depo ya da stok tankınız kirlenmiş. Soğuk nemli havada yoğuşma olmasın diye depoyu dolu tutun."
+ },
+ "overheating": {
+  "ask": [
+   "Motor hararet yapıyor, ne yapayım?",
+   "Sıcaklık göstergesi kırmızıda",
+   "Kaputun altından buhar çıkıyor",
+   "Sıcak günde ot biçerken ibre tepeye vuruyor, uyarı yanıyor"
+  ],
+  "answer": "İşi bırakın, güvenli yere park edin, birkaç dakika yüksüz rölantide bırakıp stop edin. Sıcakken radyatör kapağını açmayın: kaynar buhar fışkırır. Soğuyunca antifriz, vantilatör kayışı ve süzgeç ile radyatördeki pisliğe bakın. Su ya da kayış yoksa hemen durdurun."
+ },
+ "radiator-cleaning": {
+  "ask": [
+   "Radyatör nasıl temizlenir?",
+   "Süzgeçler saman dolu",
+   "Petekleri üflemek",
+   "Saman işinde sıcaklık saat saat yükseliyor, neyi nasıl temizleyeyim?"
+  ],
+  "answer": "Önce motoru durdurun. Süzgeçleri çıkarıp temizleyin, sonra arkadaki soğutucu ve radyatöre bakın: hidrolik ve klima peteği de tıkanır. Hafif hava ya da su kullanın, sert jet petekleri eğer. Tozda günde birkaç kez bakın."
+ },
+ "black-smoke": {
+  "ask": [
+   "Egzozdan siyah duman çıkıyor",
+   "Yük altında kara duman atıyor",
+   "Siyah duman kötü mü?",
+   "Ağır diskaro çekerken eskisinden fazla kara bulut çıkarıyor"
+  ],
+  "answer": "Siyah duman havaya göre fazla yakıt demektir. Vites küçültün ya da yükü azaltın, sonra hava filtresine bakın. Yine duman veriyorsa yakıt kalitesine ve enjektörlere baktırın."
+ },
+ "white-smoke": {
+  "ask": [
+   "Egzozdan beyaz duman geliyor",
+   "Çalışınca beyaz atıyor",
+   "Beyaz bulut geçmiyor, çiğ mazot kokuyor",
+   "Soğuk sabah beyaz duman oluyor, sorun mu, ne zaman endişeleneyim?"
+  ],
+  "answer": "Soğuk çalıştırmada ısınınca geçen az duman genelde bir şey değildir. Geçmeyen beyaz duman bozuk enjektör ya da kötü yakıttan yanmamış mazot veya motora giren antifriz olabilir. Antifriz eksiliyorsa durun ve baktırın."
+ },
+ "blue-smoke": {
+  "ask": [
+   "Egzozdan mavi duman çıkıyor",
+   "Motor yağ yakıyor",
+   "Sürekli yağ ekliyorum, mavi tütüyor",
+   "Yağ değişiminden beri mavi duman var, fazla mı koydum?"
+  ],
+  "answer": "Mavi duman yanan yağdır. Seviyeye bakın: fazla yağ ya da yanlış viskozite sebep olabilir. Seviye doğruysa ve sürüyorsa segmanlar ya da sübap keçeleri aşınmış olabilir, baktırın."
+ },
+ "oil-pressure-lamp": {
+  "ask": [
+   "Yağ basınç lambası yandı",
+   "Çalışırken kırmızı yağdanlık lambası",
+   "Yağ uyarısı var, eve sürebilir miyim?",
+   "Tarlanın ortasında kırmızı yağ ışığı kırpıp yanık kaldı, şimdi ne olacak?"
+  ],
+  "answer": "Motoru hemen durdurun. Bekleyin, sonra düz zeminde yağ seviyesine bakın ve kaçak arayın. Azsa ekleyin. Seviye doğruyken lamba yanık kalıyorsa çalıştırmayın: çektirin ya da usta çağırın, yoksa motor bozulabilir."
+ },
+ "warning-lamps": {
+  "ask": [
+   "Uyarı lambaları ne demek?",
+   "Gösterge panelinde bir ışık yandı",
+   "Bu lambada durmalı mıyım?",
+   "Tuhaf turuncu bir sembol yandı, traktör iyi çalışıyor, devam edeyim mi?"
+  ],
+  "answer": "Kırmızı: hemen durup sebebini bulun, çoğunlukla yağ basıncı, sıcaklık ya da fren. Sarı ya da turuncu: dikkatli olun ve yakında bakın. Çalıştırdıktan sonra sönmeyen lamba kontrol ister. Sembole kılavuzdan bakın, markalar farklıdır."
+ },
+ "charge-lamp": {
+  "ask": [
+   "Akü lambası sönmüyor",
+   "Şarj dinamosu doldurmuyor",
+   "Kırmızı akü sembolü",
+   "Çalışırken şarj lambası yanıyor, devam etmek güvenli mi?"
+  ],
+  "answer": "Alternatör şarj etmiyor. Kısa sürede durup vantilatör kayışına bakın: kopuk ya da gevşek kayış motoru da ısıtır, sıcaklığı izleyin. Kabloları kontrol edin. Kayış sağlamsa akü boşalmadan şarj sistemini onartın."
+ },
+ "power-loss": {
+  "ask": [
+   "Traktör güçten düştü",
+   "Eskisi gibi çekemiyor",
+   "Motor yük altında boğuluyor",
+   "Birkaç gündür uyuşuk, her yokuşta bayılıyor, nereden başlayayım?"
+  ],
+  "answer": "Hava ve yakıtla başlayın: hava filtresine ve göstergesine, sonra pis ya da az mazota ve yakıt filtresine bakın. Motor sadece fazla yükleniyorsa vites küçültün ya da yükü azaltın."
+ },
+ "air-filter": {
+  "ask": [
+   "Hava filtresi ne sıklıkta temizlenir?",
+   "Hava filtresi göstergesi kırmızı",
+   "Filtre elemanını üflemek",
+   "Her akşam filtreyi tekere vurup tozunu silkelemeli miyim?"
+  ],
+  "answer": "Alışkanlıktan değil, gösterge ya da kılavuz deyince bakım yapın: her temizlik zarar verebilir. Asla vurmayın. Üflerseniz düşük basınçla, en fazla yaklaşık 2 bar, içten dışa, sonra ışığa tutup delik arayın. Hasarlıysa ya da birkaç temizlikten sonra değiştirin."
+ },
+ "adblue": {
+  "ask": [
+   "AdBlue hakkında ne bilmeliyim?",
+   "AdBlue dondu",
+   "AdBlue nasıl temiz saklanır?",
+   "AdBlue bidonu yaz boyu ambarın yanında güneşte durabilir mi?"
+  ],
+  "answer": "Kapalı, temiz ve güneşten uzak tutun, en iyisi 25 derecenin altı. Huniyi ve bidonu başka iş için kullanmayın, pislik egzoz sistemini bozar. Yaklaşık eksi 11'de donar, çözülünce yine kullanılır. Dökülenleri suyla durulayın."
+ },
+ "adblue-in-diesel": {
+  "ask": [
+   "Mazot deposuna AdBlue koydum",
+   "Depoya yanlış sıvı doldurdum",
+   "AdBlue deposuna mazot gitti",
+   "Yanlışlıkla mavi sıvıdan biraz yakıta kaçtı, öyle çalıştırıp yakabilir miyim?"
+  ],
+  "answer": "Motoru çalıştırmayın, çalışıyorsa hemen durdurun. AdBlue çoğunlukla sudur, pompaya ve enjektörlere zarar verir. Depoyu boşalttırıp sistemi kontrol ettirin. AdBlue deposuna mazot gittiyse de aynısı."
+ },
+ "dpf-regeneration": {
+  "ask": [
+   "Rejenerasyon nedir, durdurabilir miyim?",
+   "Partikül filtresi lambası yanıp sönüyor",
+   "Park halinde rejenerasyon",
+   "Partikül filtresini temizle diyor, kuru anız tarlasındayım, ne yapayım?"
+  ],
+  "answer": "Egzoz filtresi kurumunu yakıyor ve çok ısınıyor. Güvenliyse bitmesine izin verin, sürekli ertelemeyin. Dururken temizlik istiyorsa önce samandan, kuru üründen ve binalardan uzak açık yere çekin ve kılavuzdaki gibi başlatın."
+ },
+ "greasing": {
+  "ask": [
+   "Ne sıklıkta gres basmalıyım?",
+   "Hangi gresörlükleri yağlayayım?",
+   "Pimler gıcırdıyor",
+   "Traktörü aklıma gelince gresliyorum, düzenli bir usul nasıl olur?"
+  ],
+  "answer": "Kılavuzdaki çizelgeyi izleyin: ön dingil mafsalları ve direksiyon mafsalları, kaldırma kolları, askı ve şaft mafsalları olağan noktalar, çoğu zaman 50 saatte bir. Islakta, çamurda ve yıkamadan sonra daha sık. Her birine az miktar yeter."
+ },
+ "daily-check": {
+  "ask": [
+   "Her sabah neye bakmalıyım?",
+   "Traktörle yola çıkmadan önce",
+   "Günlük kontrol turu",
+   "Tarlada sürpriz yaşamamak için kısa bir alışkanlık istiyorum"
+  ],
+  "answer": "Etrafında dolaşın: altında gölcük, motor yağı, antifriz, hidrolik yağı ve mazot, lastik ve bijon, vantilatör kayışı, muhafazalar ve kuyruk mili kapağı, lambalar, emniyet kemeri ve söndürücü. Sonra fren ve direksiyonu deneyin, lambaların söndüğünü görün."
+ },
+ "winter-storage": {
+  "ask": [
+   "Traktörü kışa nasıl kaldırırım?",
+   "Aylarca kullanılmadan duracak",
+   "Kış için depolama",
+   "Biçerdöver traktörü bahara kadar kıpırdamayacak, şimdi ne yapayım?"
+  ],
+  "answer": "Temizleyin, mazot deposunu doldurun, antifriz derecesine bakın, eski motor yağını değiştirin. Gresleyin, açıktaki silindir millerini de yağlayın. Lastikleri biraz sert şişirin. Aküyü doldurup dolu tutun ya da çıkarın. Kılavuz öneriyorsa debriyajı ayrık bırakın."
+ },
+ "battery-charging": {
+  "ask": [
+   "Traktör aküsü nasıl şarj edilir?",
+   "Akü durmaktan boşalmış",
+   "Akü suyu tamamlamak",
+   "Kapalı sundurmada gece boyunca şarj edebilir miyim?"
+  ],
+  "answer": "Havadar yerde, kıvılcım ve alevden uzakta şarj edin: patlayabilen gaz çıkarır. Kutup maşalarını yalnız şarj cihazı kapalıyken takıp çıkarın. Donmuş aküyü asla şarj etmeyin. Kapakları açılıyorsa asit plakaları örtmeli; saf su ekleyin."
+ },
+ "jump-start": {
+  "ask": [
+   "Traktöre takviye nasıl yapılır?",
+   "Takviye kablosuyla çalıştır",
+   "Önce hangi kablo takılır?",
+   "Avluda akü bitti, komşu kamyonetiyle yardıma geldi"
+  ],
+  "answer": "Yalnız aynı voltaj, araçlar birbirine değmesin, vites boş, frenler çekili. Kırmızıyı biten artıya, sonra yardımcı artıya; siyahı yardımcı eksiye, sonra bitik traktörde aküden uzak çıplak metale. Sökerken ters sırayla. Donmuş aküye asla takviye yapmayın; marşa koltuktan basın."
+ },
+ "air-conditioning": {
+  "ask": [
+   "Klima soğutmuyor",
+   "Kabin fırın gibi",
+   "Kabinde soğuk hava yok",
+   "Hasat başladığından beri üflüyor ama dışarıdan pek serin değil"
+  ],
+  "answer": "Öndeki kondenser süzgecini ve kabin taze hava ile devirdaim filtrelerini temizleyin; genelde sebep tıkalı olanlardır. Kompresör kayışına bakın. Hâlâ sıcaksa gazı ehil birine kontrol ettirin."
+ },
+ "cab-filter": {
+  "ask": [
+   "İlaçlamada hangi kabin filtresi lazım?",
+   "Kabinde ilaç kokusu alıyorum",
+   "Karbonlu kabin filtresi",
+   "Bitki koruma ilacı atarken sıradan polen filtresi yeter mi?"
+  ],
+  "answer": "Toz filtresi buharı tutmaz. Kabininiz ve ilacın etiketi istiyorsa ilaçlamada aktif karbon filtre takın ve üreticinin dediği gibi, çoğu zaman her sezon, değiştirin. Koku gelmesini beklemeyin. Poşette saklayın."
+ },
+ "steering-play": {
+  "ask": [
+   "Direksiyon boşluğu ne kadarı fazladır?",
+   "Direksiyon simidi gevşek",
+   "Yolda sağa sola geziyor",
+   "Ön tekerler oynayana kadar direksiyonu epey çevirebiliyorum, otomatik sürüş için önemli mi?"
+  ],
+  "answer": "Önemli: boşluk otomatik direksiyonu gezdirir ya da arattırır. Direksiyonu hafifçe sağa sola çevirirken kutudan tekerlere kadar her mafsala bakın: rotlar, rot başları, dingil mafsalı, göbekler. Direksiyonu ayarlamadan önce oynayanı değiştirin ya da sıkın."
+ },
+ "kingpin-wear": {
+  "ask": [
+   "Ön dingil aşınmasına nasıl bakılır?",
+   "Ön teker yalpalıyor",
+   "Aks başı boşluğu",
+   "Ön lastikler tuhaf aşınıyor, dönerken önden tıkırtı geliyor"
+  ],
+  "answer": "Güvenli park edin, el freni çekili, motor kapalı, teker yerden kalkacak şekilde dingili sehpaya alın. Aks başlarını, rulmanı ve rot başlarını izlerken tekeri levyeyle yukarı aşağı oynatıp yana itin. Belirgin boşluk onarım ister; taze gres yalnız gizler."
+ },
+ "wheel-nuts": {
+  "ask": [
+   "Bijonlar ne zaman tekrar sıkılır?",
+   "Bir teker somunu gevşek",
+   "Bijon sıkma torku",
+   "Dün iz genişliğini değiştirdim, bir kez sıkmak yeter mi?"
+  ],
+  "answer": "Her teker işinden sonra ilk çalışma saatlerinden sonra tekrar, somunlar sıkı kalana kadar yine sıkın, yeni traktörde sık bakın. Tork anahtarı ve kılavuzdaki değeri kullanın, model ve dingile göre değişir. Gevşek tekerle asla sürmeyin."
+ },
+ "towing": {
+  "ask": [
+   "Traktöre çekme halatı nereye bağlanır?",
+   "Traktörüm saplandı, çıkar",
+   "Arızalı traktörü çekmek",
+   "Ağır römorku hendekten çekeceğim, zinciri güvenle nereye takayım?"
+  ],
+  "answer": "Yalnız çeki demirinden ya da üreticinin çekme noktasından çekin. Orta koldan, arka dingilden ya da çeki demirinden yüksek hiçbir yerden asla: traktör bir anda geriye devrilebilir. Sarsmadan yavaşça çekin, insanları zincirden uzak tutun."
+ },
+ "trailer-coupling": {
+  "ask": [
+   "Römork güvenle nasıl takılıp çıkarılır?",
+   "Römork bağlamak",
+   "Yokuşta römorku ayırmak",
+   "Römorka tek başıma geri geliyorum, güvenli sıra ne?"
+  ],
+  "answer": "Araya girmeden el frenini çekin, motoru durdurun ve anahtarı alın. Bağladıktan sonra pim ya da mandal kilitli mi bakıp hafif çekme denemesi yapın. Ayırmadan önce römorkun frenini çekip takoz koyun, yuvarlanmasın."
+ },
+ "air-brakes": {
+  "ask": [
+   "Römorkun havalı freni nasıl bağlanır?",
+   "Kırmızı ve sarı hava hortumları",
+   "Römork freni bırakmıyor",
+   "İki hava hortumlu büyük römorkum var, hangisi nereye ve neye bakayım?"
+  ],
+  "answer": "Önce iki el frenini de çekin. Rakorları temizleyin, fren sinyali olan sarıyı, sonra besleme olan kırmızıyı bağlayın. Römork kayarsa kırmızıyı hemen sökün. Hava dolsun, yola çıkmadan frenleri deneyin. Yalnız römorkun el freni çekiliyken ayırın."
+ },
+ "air-tank-drain": {
+  "ask": [
+   "Römork hava tankını boşaltmalı mıyım?",
+   "Hava tankından su çıkıyor",
+   "Kışın frenler donuyor",
+   "Havalı frenlerim donda tuhaf davranıyor, içlerinde su olabilir mi?"
+  ],
+  "answer": "Evet. Basınçlı hava tanklarda su ve yağ bırakır, frenleri bozabilir ya da dondurabilir. Her tankın altındaki tapayı düzenli, nemli ve donlu havada her gün yalnız hava gelene kadar açın, sonra kapatın."
+ },
+ "slope-tractor": {
+  "ask": [
+   "Yamaçta nasıl güvenli çalışırım?",
+   "Tarla çok dik, devrilir miyim?",
+   "Meyilli arazide römorkla yokuş aşağı",
+   "Evin arkasındaki bayırı sürmem lazım, nasıl gideyim?"
+  ],
+  "answer": "Kemeri takın ve yalnız emniyet kabinli traktör kullanın. Islak veya donmuş yamaçlardan ve hendek kenarlarından uzak durun. Dönüşü yokuş yukarı yapın, aşağıya da tepede seçtiğiniz düşük viteste düz inin, asla boşta inmeyin. Kuşkunuz varsa o yere girmeyin."
+ },
+ "power-line-contact": {
+  "ask": [
+   "Makinem elektrik teline değdi",
+   "Bum tellere takıldı",
+   "Havai hattan kıvılcım çıkıyor, yardım",
+   "Katlı pülverizatör kalkıp tellere girdi, ben hâlâ traktörde oturuyorum"
+  ],
+  "answer": "Kabinde kalın ve herkesi uzak tutun. Yapabiliyorsanız makineyi sürerek telden uzaklaştırın. Elektrik dağıtım şirketini ve acil çağrı numarasını arayın. Yalnız yangın çıkarsa: iki ayağınız bitişik, uzağa atlayın, makineye ve yere aynı anda asla dokunmayın, sonra ayaklarınız hep bitişik, küçük sıçrayışlarla uzaklaşın. Size hatta elektrik kalmadığı söylenmeden geri dönmeyin."
+ },
+ "power-line-avoid": {
+  "ask": [
+   "Elektrik hatlarından nasıl uzak dururum?",
+   "Tarlamın üstünden tel geçiyor",
+   "Tellerin altında bum açıp katlamak",
+   "Direkli yeni bir kiralık tarlayı ilaçlamadan önce neye dikkat edeyim?"
+  ],
+  "answer": "İşe başlamadan hatların yerini belirleyin, yolunuzu ve giriş kapılarını ona göre planlayın. Bumları katlayıp açmayı, damper kaldırmayı ve yük kaldırmayı hatlardan iyice uzakta yapın. Her teli elektrikli sayın. Mesafeyi göz kararı ölçmeyin: ne kadar yaklaşabileceğinizi hattın sahibine sorun."
+ },
+ "electric-shock": {
+  "ask": [
+   "Birini elektrik çarptı",
+   "Hâlâ elektrikli kabloyu tutuyor",
+   "Kaynak makinesinden çarpılana ilk yardım",
+   "Arkadaşım yırtık uzatma kablosuna yapışmış, bırakamıyor, ne yapayım?"
+  ],
+  "answer": "Acil çağrı numarasını arayın. Yüksek gerilim hattından çok uzak durun. Priz veya kabloda: akım varken çarpılan kişiye dokunmayın, önce akımı kesin. Kesemiyorsanız kuru bir şeyin üstüne basın ve kabloyu kuru tahta saplı süpürgeyle itin. Solunum yoksa kalp masajına başlayın. Her şey yolunda görünse bile doktora gidin."
+ },
+ "pto-entanglement": {
+  "ask": [
+   "Biri kuyruk miline kapıldı",
+   "Elbisesi şafta dolandı",
+   "Kol şafta sıkıştı, yardım edin",
+   "Babam gübre serpme makinesinin miline dolandı, traktör hâlâ çalışıyor"
+  ],
+  "answer": "Motoru durdurun, kontak anahtarını alın ve acil çağrı numarasını arayın. Şaftı asla motorla geri döndürmeyin, sıkışanı çıkarmayı kurtarma ekiplerine bırakın. Ağır kanama varsa üstüne sıkıca bastırın. Kişiyi sıcak ve hareketsiz tutun. Solunum yoksa kalp masajına başlayın."
+ },
+ "pto-safety": {
+  "ask": [
+   "Kuyruk milinin yanında nasıl güvende olurum?",
+   "Şaft muhafazası kırık",
+   "Dönen milin üstünden atlayabilir miyim?",
+   "Makineye bakarken dönen şaftın üstünden eğiliyorum, gerçekten tehlikeli mi?"
+  ],
+  "answer": "Şaft, giysiyi bir saniyeden kısa sürede kendine dolar. Yaklaşmadan, tıkanıklık açmadan veya ayar yapmadan önce kuyruk milini kapatıp motoru durdurun. Dönen milin üstünden asla geçmeyin. Muhafazaları asla sökmeyin, kırık olanları değiştirin. Dar giysi giyin, uzun saçı toplayın."
+ },
+ "unblock-machine": {
+  "ask": [
+   "Balya makinesi tıkandı, nasıl açarım?",
+   "Tablaya bir şey sıkıştı",
+   "Makine çalışırken çekip alabilir miyim?",
+   "Ekin ağza takıldı, bir saniyede çekip çıkarıvereceğim"
+  ],
+  "answer": "Parçalar hâlâ hareket edebilirken asla asılıp çekmeyin. Tahriki ayırın, motoru durdurun, anahtarı alın ve her parça durana kadar bekleyin. Kaldırılmış kısımları destekleyin. Sonra tıkanıklığı açın, mümkünse bir alet kullanın."
+ },
+ "under-raised-implement": {
+  "ask": [
+   "Kaldırılmış ekipmanın altında çalışılır mı?",
+   "Pulluğun altında uç demiri değiştireceğim",
+   "Hidrolik tutar mı, altına girsem olur mu?",
+   "Altını yağlamam lazım ama alet sadece askı kollarında duruyor"
+  ],
+  "answer": "Yalnız hidrolik tutuyorsa hayır: yavaşça inebilir ya da aniden düşebilir. Sağlam sehpa veya takoz üstüne oturtun, sonra motoru durdurup anahtarı alın, ancak ondan sonra altına girin."
+ },
+ "tractor-tipping": {
+  "ask": [
+   "Traktör devrilmeye başlarsa ne yaparım?",
+   "Traktör yana yatıyor, atlayayım mı?",
+   "Devrilme anında doğru hareket",
+   "Bayırdayım, üst tekerler kalkıyor gibi, o anda ne yapılır?"
+  ],
+  "answer": "Kabinde kalın, direksiyonu sıkı tutun ve atlamayı denemeyin. Kemer sizi koruyan çerçevenin içinde tutar, onun için bir şey olmadan önce takın. Kabin veya koruma demiri yoksa sizi hiçbir şey korumaz: yamaçlara girmeyin. Kabinde asla sabitlenmemiş alet bulundurmayın: sağa sola uçuşurlar."
+ },
+ "overturn-casualty": {
+  "ask": [
+   "Traktör birinin üstüne devrildi",
+   "Adam traktörün altında sıkıştı",
+   "Traktör hendekte ters dönmüş, altında biri var",
+   "Komşumu devrilen traktörün altında buldum, motor hâlâ çalışıyor, önce ne?"
+  ],
+  "answer": "Acil çağrı numarasını arayın. Traktöre yokuşun üst tarafından yaklaşın, yuvarlanabileceği taraftan asla yaklaşmayın, dökülen yakıttan yangın çıkmasına karşı dikkat edin. Güvenle ulaşabiliyorsanız motoru durdurun ve traktör daha fazla yuvarlanmasın diye tekerleklere takoz koyun. Traktörü kaldırmaya çalışmayın, onu kurtarma ekiplerine bırakın. Kanayan yere bastırın ve solunumu izleyin."
+ },
+ "machine-fire": {
+  "ask": [
+   "Traktör veya biçerdöver yanıyor",
+   "Motor bölmesinden duman ve alev çıkıyor",
+   "Balya makinesi tutuştu",
+   "Biçerin egzozu civarında yanık kokusu ve alev var, ne yapayım?"
+  ],
+  "answer": "Durun, motoru kapatın, inin ve acil çağrı numarasını arayın. Söndürücüyü yalnız küçük yangında, kaçış yolunuz arkanızdayken kullanın. İyice geride, rüzgârın geldiği tarafta durun, duman ve alev sizden uzağa gitsin: lastikler ve borular patlayabilir."
+ },
+ "fire-prevention": {
+  "ask": [
+   "Biçerdöver yanmasın diye ne yapmalıyım?",
+   "Motorda toz saman birikiyor",
+   "Hasatta yangın riski, hangi söndürücüler?",
+   "Bu hafta hava çok kuru ve rüzgârlı, işe başlamadan yangın riskini nasıl azaltırım?"
+  ],
+  "answer": "Samanı ve tozu her gün hava tutup temizleyin, özellikle egzoz ve motor çevresini. Yakıt ve yağ kaçaklarını giderin, ısınan yatak ve hasarlı kablo var mı bakın. Biçerdöverde iki yangın söndürücü taşıyın, yangın şeridi açmak için yakında diskli bir traktör hazır bulundurun."
+ },
+ "oil-injection": {
+  "ask": [
+   "Hidrolik yağı derimin içine fışkırdı",
+   "İğne deliği kaçak parmağımı kesti",
+   "Gres tabancası elime sıktı",
+   "Hortumdan minicik bir nokta oldu, pek acımıyor, doktora gitmeli miyim?"
+  ],
+  "answer": "Küçücük görünse ve acımasa bile hemen hastaneye gidin: ameliyat gerekir, beklemek eli kaybettirebilir. Sıkmayın, buz koymayın, bir şey yemeyin içmeyin. Yağın yüksek basınçla derinin içine girdiğini söyleyin ve yağın adını yanınıza alın."
+ },
+ "chemical-in-eye": {
+  "ask": [
+   "Gözüme kimyasal sıçradı",
+   "İlaç konsantresi gözüme kaçtı",
+   "Gübre eriyiği göze geldi, çok yakıyor",
+   "Doldururken ilaç sıçradı, bir gözüm yanıyor, önce ne yapayım?"
+  ],
+  "answer": "Gözü hemen hafif akan suyun altında, göz kapakları açık, en az 20 dakika tutun; su öbür göze akmasın. Kolaysa lensi çıkarın. Bu sırada biri acil çağrı numarasını arasın. Etiketi yanınıza alın."
+ },
+ "chemical-on-skin": {
+  "ask": [
+   "Üstüme tarım ilacı ya da asit döküldü",
+   "Elbisem kimyasala bulandı",
+   "Kola asit geldi, yanıyor",
+   "Dökerken bidon patladı, çizmemin içine aktı, ne yapayım?"
+  ],
+  "answer": "Acil çağrı numarasını arayın. Bulaşan giysileri eldivenle çıkarın, kuru tozu deriden fırçayla silkeleyin. Sonra bol akan suyla yaklaşık bir saat yıkayın. Üstüne başka bir şey sürmeyin. Etiketi doktor için saklayın."
+ },
+ "slurry-gas": {
+  "ask": [
+   "Sıvı gübre çukurunun yanında biri bayıldı",
+   "Gübre karıştırırken başım dönüyor",
+   "Çürük yumurta kokusu, gübre gazı tehlikesi",
+   "Arkadaşım karıştırıcı çalışırken tankın yanında bayıldı, içeri gireyim mi?"
+  ],
+  "answer": "İçeri girmeyin: kurtarmaya girenler de ölür. Açık havada kalın, acil çağrı numarasını arayın ve sıvı gübre gazı olduğunu söyleyin. Karıştırmadan önce rüzgârlı bir gün seçin, insan ve hayvanları çıkarın, her yeri açın ve ilk 30 dakika uzak durun. Burnunuza güvenemezsiniz."
+ },
+ "silo-gas": {
+  "ask": [
+   "Doldurduktan sonra silo gazı tehlikeli mi?",
+   "Siloda sarı duman ve çamaşır suyu kokusu",
+   "Siloya ne zaman girilir?",
+   "Kule siloya birkaç gün önce mısır doldurduk, biri düzeltmeye girmek istiyor"
+  ],
+  "answer": "Evet, öldürebilir ve zararı saatler sonra ortaya çıkabilir. Gaz, dolumdan sonraki ilk üç haftada oluşur: içeri girmeyin, biri girmeden önce siloyu havalandırın. Soluduysanız kendinizi iyi hissetseniz bile hemen doktora gidin. İçeride biri yatıyorsa girmeyin: acil çağrı numarasını arayın."
+ },
+ "grain-bin": {
+  "ask": [
+   "Tahıl silosunun içine girebilir miyim?",
+   "Buğday köprü yaptı, akmıyor",
+   "Biri tahılın içine batıyor",
+   "Çıkış tıkandı, üstten inip sopayla dürtsem olur mu?"
+  ],
+  "answer": "Hayır: akan tahıl sizi saniyeler içinde içine çeker, üstteki kabuk da kırılabilir. Helezonu kapatıp kilitleyin ve tıkanıklığı dışarıdan açın. Biri tahılda sıkıştıysa: helezonu kapatın, içine girmeyin, acil çağrı numarasını arayın ve havalandırma fanını ısıtmasız çalıştırın."
+ },
+ "heatstroke": {
+  "ask": [
+   "Birine sıcak çarptı",
+   "Kafası karışık, vücudu alev gibi",
+   "Sıcakta başım dönüyor, midem bulanıyor",
+   "Yardımcım terlemeyi kesti, saçmalıyor, ateş gibi yanıyor, ne yapayım?"
+  ],
+  "answer": "Kafa karışıklığı, sıcak deri, havale veya bayılma: acil çağrı numarasını arayın, kişiyi gölgeye alın, ıslak bezlerle ve yelpazeleyerek hemen serinletin. Bayılmış ama nefes alıyorsa yan yatırın. Yalnız baş dönmesi ve terleme varsa: gölge, içecek su, deriyi serinletin; 30 dakika sonra düzelmediyse acil çağrı numarasını arayın."
+ },
+ "sting-allergy": {
+  "ask": [
+   "Eşek arısı soktu, şişiyorum",
+   "Arı sokmasına alerjim var",
+   "Sokmadan sonra boğazım kapanıyor",
+   "Arı soktuktan birkaç dakika sonra dudaklarım şişti, nefes almakta zorlanıyorum"
+  ],
+  "answer": "Zor nefes alma, boğaz veya dilde şişme ya da bayılacak gibi olma: varsa adrenalin kalemini hemen kullanın ve acil çağrı numarasını arayın. Bacaklar yukarıda yatın, nefes zorsa oturun, ayağa kalkmayın. Arının iğnesini deriden çıkarın. 5 dakikada düzelmezse ikinci kalemi kullanın."
+ },
+ "severe-bleeding": {
+  "ask": [
+   "Ağır kanama var, ne yapayım?",
+   "Derin kesik, kan durmuyor",
+   "Bıçak bacağımı kesti, kan fışkırıyor",
+   "Biçme makinesinin bıçağıyla kesildim, çok kan akıyor, yalnızım"
+  ],
+  "answer": "Yaraya temiz bir bezle sıkıca bastırın ve bırakmayın. Acil çağrı numarasını arayın, telefonu hoparlöre alın. Yarada saplı kalan bir şey varsa çıkarmayın, yanından bastırın. Bez kanla dolarsa yenisini koyup daha sıkı bastırın. Kol veya bacak hâlâ çok kanıyorsa telefonda turnikeyi sorun."
+ },
+ "burns": {
+  "ask": [
+   "Yanık nasıl tedavi edilir?",
+   "Elim sıcak egzoza değdi, yandı",
+   "Radyatörden sıcak su koluma döküldü",
+   "Manifolda dokundum, deri su topluyor, üstüne yağ sürsem mi?"
+  ],
+  "answer": "Serin akan suyun altında 20 dakika tutun. Yakındaki yüzük ve giysileri çıkarın, ama yapışanı çekmeyin. Sonra üstünü streç filmle gevşekçe örtün. Krem, tereyağı sürmeyin, su toplayan yeri patlatmayın. Yanık büyükse, derinse, yüzdeyse ya da elektrik veya kimyasaldan olduysa acil çağrı numarasını arayın."
+ },
+ "working-alone": {
+  "ask": [
+   "Yalnız çalışıyorum, nasıl güvende olurum?",
+   "Kimse nerede olduğumu bilmiyor",
+   "Telefon çekmeyen yerde tek başıma",
+   "Gece geç saatte uzak tarlada tek başıma ilaçlıyorum, evde nasıl bir düzen kurayım?"
+  ],
+  "answer": "Birine nereye gittiğinizi ve ne zaman döneceğinizi söyleyin, haber verme saatlerini ve aramazsanız ne yapılacağını kararlaştırın. Yaralanırsanız yardım çağırabileceğinizden emin olun. Tank ya da sıvı gübre gibi riskli işleri yanınızda biri varken yapın."
+ },
+ "children": {
+  "ask": [
+   "Çocuğum traktörde yanıma binebilir mi?",
+   "Çocuklar avluda oynuyor",
+   "Kabinde yolcu, çocuk güvenliği",
+   "Küçük oğlum ben sürerken yanımda oturmak istiyor, olur mu?"
+  ],
+  "answer": "Küçük çocuğun traktörde işi yoktur: düşebilir, dikkatinizi dağıtır ya da bir kola dokunur. Birçok ülkede yasaktır. Ona işten uzak, çitli bir oyun yeri yapın. Makineden inerken her şeyi indirin, el frenini çekin ve anahtarı alın."
+ },
+ "thunderstorm": {
+  "ask": [
+   "Tarladayken şimşek çakıyor",
+   "Fırtına geliyor, traktör kabini güvenli mi?",
+   "Gök gürültülü havada balya yapıyorum",
+   "Gök gürlüyor, açıktayım, altımda kabinsiz eski bir traktör var"
+  ],
+  "answer": "Durun, bir binaya ya da camları kapalı metal kabine girin ve metale dokunmayın. Üstü açık traktör korumaz: onu bırakın. Ağaçlardan, direklerden ve tel çitlerden uzak durun. Son gök gürültüsünden 30 dakika sonra devam edin."
+ },
+ "road-wide-implement": {
+  "ask": [
+   "Yola çıkmadan neye bakmalıyım?",
+   "Geniş ekipmanla yolda gitmek",
+   "Fren pedallarını kilitlemem gerekir mi?",
+   "Akşam karanlığında geniş kültivatörü köyün içinden geçireceğim, nasıl güvenli yaparım?"
+  ],
+  "answer": "Ekipmanı katlayıp kilitleyin, fren pedallarını birbirine kilitleyin, diferansiyel kilidi devrede olmasın, pimler takılı olsun. Farlar, tepe lambası ve yavaş araç levhası temiz ve görünür olsun. Direksiyon tutsun diye önde yeterli ağırlık olsun. Virajda yavaşlayın. Genişlik, refakat aracı ve aydınlatma kuralları ülkenize göre değişir."
+ },
+ "tiredness": {
+  "ask": [
+   "Çok yorgunum ama iş bitmeli",
+   "Direksiyonda uyukluyorum",
+   "Uzun hasat günlerinde yorgunluk",
+   "Oto direksiyonla gece uykum geliyor, ne işe yarar?"
+  ],
+  "answer": "Dikkatiniz dağılmaya başlayınca durun: yorgunluk tepkinizi yavaşlatır. Yaklaşık 20 dakikalık kestirme iyi gelir, sonra riskli işten önce iyice ayılın. Gün sonunda ve sabaha karşı 2 ile 6 arasında çok dikkatli olun, işi paylaşın."
+ },
+ "cpr": {
+  "ask": [
+   "Biri nefes almıyor",
+   "Kalp masajı nasıl yapılır?",
+   "Kalbi durdu, çabuk ne yapayım?",
+   "Babam yerde yatıyor, cevap vermiyor, nefes göremiyorum"
+  ],
+  "answer": "Acil çağrı numarasını arayın, telefonu hoparlöre alın. Kişiyi sırt üstü yatırın, iki elinizi göğsünün ortasına koyun ve saniyede iki kez, 5 ila 6 santimetre çökecek kadar, ara vermeden bastırın. Birini defibrilatör getirmeye gönderin: cihaz size ne yapacağınızı söyler. Yardım gelene kadar sürdürün."
+ },
+ "unconscious": {
+  "ask": [
+   "Biri baygın ama nefes alıyor",
+   "Yan yatış pozisyonu nasıl verilir?",
+   "Bayıldı, uyanmıyor",
+   "Römorktan düştü, seslenince cevap vermiyor ama göğsü inip kalkıyor"
+  ],
+  "answer": "Acil çağrı numarasını arayın. Kişiyi yan çevirin, başını geriye eğin ki soluk yolu açık kalsın; düşme olduysa başı ve sırtı aynı hizada tutun. Solunumu sürekli izleyin: durursa sırt üstü çevirip kalp masajına başlayın. İçecek bir şey vermeyin."
+ },
+ "heart-attack": {
+  "ask": [
+   "Bu kalp krizi mi?",
+   "Göğsümde ağrı var",
+   "Göğüs sıkışıyor, sol kol ağrıyor, terliyorum",
+   "Komşum göğsünü tutuyor, yüzü kül gibi oldu"
+  ],
+  "answer": "Göğüste baskı gibi bir ağrı, çoğu zaman kola, boyna ya da çeneye vuran, terleme, nefes darlığı: hemen acil çağrı numarasını arayın. Traktörü durdurun, geriye yaslanarak oturun ve başka bir şey yapmayın. Kendiniz araç kullanmayın. Biri bayılır ve nefes almazsa kalp masajına başlayın."
+ },
+ "stroke": {
+  "ask": [
+   "Bu felç olabilir mi?",
+   "Ağzının bir tarafı sarktı",
+   "Birden saçma sapan konuşmaya başladı",
+   "Babam kolunu kaldıramıyor, ne dediğini de zor anlıyorum"
+  ],
+  "answer": "Gülümsemesini, iki kolunu kaldırmasını ve bir cümle söylemesini isteyin. Ağız bir yana kayıyor, kol düşüyor ya da sözler karışıyorsa, geçse bile hemen acil çağrı numarasını arayın. Ne zaman başladığını aklınızda tutun. Yiyecek içecek vermeyin."
+ },
+ "choking": {
+  "ask": [
+   "Biri boğuluyor, nefes borusuna bir şey kaçtı",
+   "Boğazında lokma kaldı",
+   "Yemek yerken tıkandı, nefes alamıyor",
+   "Yanlış yuttu, hava alamıyor, nasıl çıkarırım?"
+  ],
+  "answer": "Öksürebiliyorsa bırakın öksürsün. Öksüremiyorsa öne eğin ve kürek kemiklerinin arasına beş kez sert vurun, sonra arkasından sarılın, yumruğunuzu göbek deliğinin yukarısına koyun, içe ve yukarı doğru beş kez sertçe çekin. Vurmayı ve çekmeyi dönüşümlü olarak sürdürün ve acil çağrı numarasını arayın. Bebeğin karnını asla böyle çekmeyin, göğsünün ortasına beş kez bastırın. Boğulan kişi bayılırsa kalp masajına başlayın."
+ },
+ "choking-baby": {
+  "ask": [
+   "Bebeğim boğuluyor",
+   "Bebek tıkandı, çabuk",
+   "Bebek bir şey yuttu, morarıyor, sesi çıkmıyor",
+   "Bir yaşından küçük bebeğin boğazına bir şey kaçarsa ne yapayım?"
+  ],
+  "answer": "Bebeği uyluğunuz boyunca yüzüstü yatırın, başını destekleyip aşağıda tutun ve elinizin topuğuyla kürek kemiklerinin arasına beş kez sertçe vurun. Sonra yüzünü yukarı çevirin ve iki parmağınızla göğsünün ortasına beş kez hızlı ve sert bastırın. İkisini dönüşümlü olarak sürdürün ve acil çağrı numarasını arayın. Karnına asla bastırmayın. Bayılırsa bunu telefonda söyleyin: ne yapacağınızı size söylerler."
+ },
+ "broken-bone": {
+  "ask": [
+   "Galiba kemik kırıldı",
+   "Kolu kırıldı, ne yapayım?",
+   "Düştü, ayağının üstüne basamıyor",
+   "İnek tekme attı, kolum yamuk duruyor"
+  ],
+  "answer": "Olduğu gibi hareketsiz tutun, kırığın yukarısından ve aşağısından ceket ya da yastıkla destekleyin. Asla düzeltmeye çalışmayın. Kanayan yaraya temiz bezle bastırın. Kıpırdayamıyorsa, kemik görünüyorsa ya da el veya ayak uyuşuksa acil çağrı numarasını arayın. Bunlar yoksa yine de hastaneye gidin, bir şey yemeyin içmeyin."
+ },
+ "hypothermia": {
+  "ask": [
+   "Biri donmak üzere",
+   "Buzlu suya düştü",
+   "Saatlerdir soğukta kaldı, titremesi durmuyor",
+   "Onu karda bulduk, uykulu gibi, nasıl ısıtayım?"
+  ],
+  "answer": "Sıcak bir yere ya da rüzgârdan korunaklı yere alın, ıslak giysileri çıkarın ve kişiyi sarıp örtün, başını da. Bilinci tam açıksa alkolsüz sıcak bir içecek ve tatlı bir şey verin. Sıcak banyo yaptırmayın, ovuşturmayın. Kafası karışık ya da uykuluysa acil çağrı numarasını arayın."
+ },
+ "soil-dry-enough": {
+  "ask": [
+   "Toprak tarlaya girecek kadar kuru mu?",
+   "Hafta boyu yağdı, tarlaya girebilir miyim?",
+   "Tav geldi mi, sürsem berbat eder miyim?",
+   "Sürmeye başlamak istiyorum ama toprak yağlı duruyor, hazır olduğunu nasıl anlarım?"
+  ],
+  "answer": "İşleme derinliğine kadar kazıp bir avuç sıkın. Yaklaşık 3 milimetrelik ince bir solucan gibi yuvarlanıp ufalanmıyorsa girmeyin: sıvar ve sıkıştırırsınız. Ufalanıyorsa tavındadır. Yüzeyin altına da bakın, kuru üst ıslak toprağı saklayabilir."
+ },
+ "compaction-signs": {
+  "ask": [
+   "Toprak sıkışması nasıl anlaşılır?",
+   "Teker izlerimde su göllenip kalıyor",
+   "Tarlam taş gibi mi oldu, nasıl bakarım?",
+   "Her yıl bazı şeritlerde ürün zayıf, kazınca toprak tuğla gibi"
+  ],
+  "answer": "İzlerde ve tarla başında göllenen suya, sert kalan kesek ile zayıf ya da düzensiz bitkiye bakın. Çukur kazın: yoğun bir tabaka ve yana dönen kökler gösterir. Nemli toprağa batırılan çubuk da sert tabakaya takılır."
+ },
+ "compaction-prevent": {
+  "ask": [
+   "Toprağı sıkıştırmadan nasıl çalışırım?",
+   "Makinelerim toprağımı mahvediyor",
+   "Toprak beton olmasın diye ne yapayım?",
+   "Bütün sezon ağır aletlerle geziyoruz, yapıya en az nasıl zarar veririz?"
+  ],
+  "answer": "Her şeyden önce ıslak toprağa girmeyin. Hep aynı teker izlerini kullanın, çünkü zararın çoğu ilk geçişte olur. Lastikleri üreticinin izin verdiği en düşük basınçta kullanın, tahıl römorku ve kamyonu tarla kenarında tutun."
+ },
+ "axle-load": {
+  "ask": [
+   "Ağır dingil alt toprağı sıkıştırır mı?",
+   "Dolu römorkum tarla için fazla mı ağır?",
+   "Düşük lastik basıncı derinleri kurtarır mı?",
+   "Tankere geniş yumuşak lastik taktım, artık altta ağırlık fark etmez, değil mi?"
+  ],
+  "answer": "Düşük lastik basıncı daha çok üst tabakayı korur. Derinde önemli olan her dingilin yüküdür. Nemli toprakta dingil başı yaklaşık 6 tonun altında kalmaya çalışın; 10 ton civarı alt toprağı neredeyse hep sıkıştırır, zarar yıllarca kalır."
+ },
+ "plough-pan": {
+  "ask": [
+   "Pulluk tabanı nasıl giderilir?",
+   "Sürüm derinliğinin hemen altında sert tabaka",
+   "Dip kazan çekeyim mi çekmeyeyim mi?",
+   "Her yıl aynı derinlikten sürmekten otuz santimde döşeme gibi kabuk oldu, ne yapayım?"
+  ],
+  "answer": "Önce kazıp sert tabakanın derinliğini bulun. Yalnız toprak kuruyken ve yalnız tabanın hemen altından gevşetin. Gevşeyen toprak kolay yine sıkışır, sebebini değiştirin: ıslakta çalışma, her yıl aynı derinlik, ağır trafik."
+ },
+ "spade-test": {
+  "ask": [
+   "Bel testi nasıl yapılır?",
+   "Toprağımın yapısına bakmak istiyorum",
+   "Laboratuvarsız toprağım sağlıklı mı nasıl anlarım?",
+   "Hiç yapmadım, sadece kürekle toprağa nasıl not verilir, gösterin"
+  ],
+  "answer": "Toprak nemliyken bel boyu derinlikte bir blok çıkarıp elle açın. Küçük yuvarlak topaklar, gözenekler ve bol kök iyidir. Büyük, keskin, yoğun ve zor kırılan parçalar kötüdür. Tarla kenarı gibi iyi bir yeri kötü yerle karşılaştırın."
+ },
+ "soil-texture-feel": {
+  "ask": [
+   "Toprak tipimi elle nasıl anlarım?",
+   "Bu killi mi tınlı mı?",
+   "Parmakla toprak testi",
+   "Tahlil sonucum yok, toprağımın ne kadar ağır olduğunu kabaca öğrenmek istiyorum"
+  ],
+  "answer": "Biraz toprağı ıslatıp yoğurun ve başparmakla işaret parmağı arasında şerit çıkarın. Kum şerit vermez, tın yaklaşık 2,5 santimlik kısa, kil 5 santim ya da daha uzun verir. Kesin değeri tahlil verir."
+ },
+ "sand-or-clay": {
+  "ask": [
+   "Toprak tipim işime ne demek?",
+   "Kumlu ve killi toprak farkı",
+   "Komşum neden benden erken ekiyor?",
+   "Tarlamda hafif kumlu bir sırt ve ağır bir dip var, neden farklı davranıyorlar?"
+  ],
+  "answer": "Kum çabuk süzer, erken ısınır, kurur ve besince fakirdir. Kil su ve besini tutar ama geç ısınır, ıslakken sıvanır, kuruyken serttir. Silt verimlidir ama kolay sıkışır ve kaymak bağlar. Tın en kolayıdır."
+ },
+ "crust": {
+  "ask": [
+   "Sağanaktan sonra kaymak bağladı",
+   "Fideler yüzeyi delip çıkamıyor",
+   "Çıkıştan önce kaymağı kır",
+   "Ekimden sonra çok yağdı, yüzey mühürlendi, bir şey yapmalı mıyım?"
+  ],
+  "answer": "Birkaç fideyi kazıp sert kabuğun altında sıkışmış mı bakın. Döner çapa ya da benzeri hafif bir aletle hafif geçiş kaymağı kırar. Erken ve nazik yapın, arkanıza bakıp bitki çekip kesmediğinizi kontrol edin."
+ },
+ "ph-target": {
+  "ask": [
+   "Toprak pH'ı kaç olmalı?",
+   "Toprağım fazla asit mi?",
+   "Buğday ve çayır için ideal pH",
+   "Tahlilde 5,4 çıkmış, ürünlerim için sorun mu?"
+  ],
+  "answer": "Mineral toprakta çoğu tarla ürünü için yaklaşık 6,5, çayır için 6 ila 6,3 hedefleyin. Pancar, arpa ve yonca 7'ye kadar sever. Turba toprağı daha düşükte, yaklaşık 5,3 ila 6 iyidir. Tahlil altında gösteriyorsa kireçleyin."
+ },
+ "liming": {
+  "ask": [
+   "Kireç nasıl atılır?",
+   "Bir seferde ne kadar kireç?",
+   "Asit tarlaya kireç serpmek",
+   "Tahlil geldi, çok kireç lazım, hepsini bir kerede atsam olur mu?"
+  ],
+  "answer": "Yeni bir toprak tahliline göre atın. Kireci sürülmüş toprağa karıştırın. Sürmediğiniz yerde, örneğin çayırda, bir kerede yaklaşık 7,5 ton hektardan fazla atmayın, gerisini sonra verin. Üre ya da sıvı gübreyi taze kireçten ayrı tutun, yoksa azot kaybolur."
+ },
+ "soil-sampling": {
+  "ask": [
+   "Toprak numunesi nasıl alınır?",
+   "Tahlil için tarladan örnek al",
+   "Kaç yerden ve ne derinlikte?",
+   "Bütün tarlanın düzgün bir toprak tahlilini istiyorum, doğru toplama nasıl olur?"
+  ],
+  "answer": "Zikzak yürüyüp işleme derinliğine kadar 15 ila 20 örnek alın ve karıştırıp tek numune yapın. Farklı kısımları ayrı alın, tuhaf noktaları atlayın. Doğrudan ekim ya da çayırda pH için bir de sığ alın. 2 ila 5 yılda bir, kumda ya da ağır ürün alımında daha sık tekrarlayın."
+ },
+ "humus": {
+  "ask": [
+   "Humus nasıl artırılır?",
+   "Toprağım yorgun ve soluk",
+   "Organik madde yıllar içinde nasıl yükselir?",
+   "Toprak eskisinden çabuk çöküp kuruyor, ona can ne getirir?"
+  ],
+  "answer": "Aldığınızdan fazlasını geri verin: anızı bırakın, ahır gübresi atın, örtü bitkisi ekin, münavebeye çayır ya da yonca koyun, daha az işleyin. Su tutar, topakları dağılmaz. Bir sezon değil, yıllar bekleyin."
+ },
+ "lack-nitrogen": {
+  "ask": [
+   "Azot eksikliği neye benzer?",
+   "Ürün soluk, alttan sararıyor",
+   "Alt yapraklar sararıyor",
+   "Bütün tarla açık yeşil, yaşlı yapraklar kuruyor, ne olabilir?"
+  ],
+  "answer": "Bitkiler soluk ve cılız olur, önce yaşlı alt yapraklar sararır. Islak, soğuk ya da sıkışmış toprak da böyle görünebilir, kazıp köklere bakın ve yaprak ya da toprak tahliliyle doğrulayın."
+ },
+ "lack-phosphorus": {
+  "ask": [
+   "Fosfor eksikliği neye benzer?",
+   "Mısırımın yaprakları morarıyor",
+   "Koyu kızıl yapraklar",
+   "Genç ürün bodur, yaşlı yapraklar mora çalan koyu yeşil, ne dersiniz?"
+  ],
+  "answer": "Bitkiler bodur kalır, yaşlı yaprakların ucu ve kenarı kızıl ya da morumsu koyu yeşile döner, sonra ölür. Başka stresler de yaprak boyayabilir, para harcamadan toprak ya da yaprak tahliliyle doğrulayın."
+ },
+ "lack-potassium": {
+  "ask": [
+   "Potasyum eksikliği neye benzer?",
+   "Yaprak kenarları yanmış gibi",
+   "Yaşlı yaprakta kahverengi çerçeve",
+   "Alt yaprakların kenarı sararıp kuruyor, neyi eksik?"
+  ],
+  "answer": "Genelde yaşlı yaprakların kenarı sararır, sonra kahverengi olup kurur, ortası yeşil kalır. Kuraklık, tuz ya da ilaç zararı benzer görünebilir, toprak ya da yaprak tahliliyle doğrulayın."
+ },
+ "lack-sulphur": {
+  "ask": [
+   "Kükürt eksikliği neye benzer?",
+   "Yeni yapraklar sarı, eskiler yeşil",
+   "Kolzamda kükürt mü eksik?",
+   "Azot açlığı gibi ama en genç yapraklarda başlıyor, bu ne?"
+  ],
+  "answer": "En genç, üst yapraklar soluk ya da sarı olur, azot eksikliği ise alttaki yaşlı yapraklardan başlar. Yaprak tahlili kesin söyler."
+ },
+ "lack-magnesium": {
+  "ask": [
+   "Magnezyum eksikliği neye benzer?",
+   "Yaşlı yaprakta yeşil damarlar arası çizgili",
+   "Mermer desenli sarı yapraklar",
+   "Damarlar yeşil ama alt yapraklarda arası sararıyor, neden?"
+  ],
+  "answer": "Yaşlı yapraklarda damar arası doku sararır, damarlar yeşil kalır. Kötüleşirse yukarı yayılır. Toprak ya da yaprak tahliliyle kontrol edin."
+ },
+ "rotation-why": {
+  "ask": [
+   "Neden münavebe yapmalıyım?",
+   "Buğday üstüne buğday olur mu?",
+   "Her yıl aynı ürünü ekmek kötü mü?",
+   "En çok bir üründen kazanıyorum, seneye o tarlaya neden başkasını ekeyim?"
+  ],
+  "answer": "Farklı ürün birçok hastalık, zararlı ve otun barınağını ortadan kaldırır, onlar azalır. Baklagiller azot bırakır, farklı kökler toprağı açar, verim daha iyi tutunur. Aynı dertleri paylaşmayan ürünler seçin."
+ },
+ "cover-crop-end": {
+  "ask": [
+   "Örtü bitkisi ne zaman bitirilmeli?",
+   "Mısırdan önce örtü bitkisi boylanıyor",
+   "Ekimden ne kadar önce ölmüş olmalı?",
+   "Ot bastırsın diye çavdarı bıraktım, daha uzun dursa sonraki ürüne zarar verir mi?"
+  ],
+  "answer": "Baharı ılık yerde mısırdan yaklaşık iki hafta önce, serin ve nemli yerde yazlık ekimden 6 ila 8 hafta önce: yörenizde olağan olana bakın. Geç bırakmak örtüyü artırır ama su ve azot tüketir, zararlı taşıyabilir. Kurak baharda erken bitirin."
+ },
+ "erosion": {
+  "ask": [
+   "Erozyon nasıl durdurulur?",
+   "Yağmur toprağımı yokuş aşağı götürüyor",
+   "Rüzgâr toprağı uçuruyor",
+   "Her sağanaktan sonra yolda çamur, tarlada oluklar, neyi değiştireyim?"
+  ],
+  "answer": "Toprağı mümkünse büyük oranda ürün ya da anızla örtülü tutun. Daha az işleyin, yokuş aşağı değil yamaca dik çalışın. Suyun aktığı yerde çim şeritleri bırakın, uçan toprağa karşı rüzgâr perdesi dikin."
+ },
+ "wet-spot": {
+  "ask": [
+   "Tarlamda neden ıslak bir yer var?",
+   "Bir köşede su duruyor",
+   "Drenajlarım tıkalı mı?",
+   "Tarlanın bir kısmı çok sonra bile çamur, sorunu nasıl bulurum?"
+  ],
+  "answer": "Önce drenaj ağzına ve hendeğe bakın: çoğu zaman sebep tıkanıktır. Sonra o noktayı kazın: kurunun üstünde ıslak toprak sıkışmış tabakayı, gri ya da paslı lekeler uzun su altında kalmayı gösterir. Drenaj döşemeden sıkışmayı giderin."
+ },
+ "no-till-strip-till": {
+  "ask": [
+   "Anıza ekim ile şerit sürüm farkı ne?",
+   "Sürmeyi bıraksam mı?",
+   "Doğrudan ekim",
+   "Toprağı ve mazotu korumak istiyorum ama anıza ekim tarlam baharda geç ısınıyor, orta yol var mı?"
+  ],
+  "answer": "Anıza ekim en çok artık bırakır, toprağı ve suyu en iyi korur ama baharda yavaş ısınır. Şerit sürüm yalnız sırayı temizleyip gevşetir, böylece erken ısınır, ama o şerit daha çok kurur."
+ },
+ "bbch": {
+  "ask": [
+   "BBCH gelişme dönemleri ne demek?",
+   "31 dönemi nedir?",
+   "Etiketteki BBCH kodunu anlat",
+   "İlaç etiketi 30 ile 39 arasında at diyor, ürünüm nasıl görünmeli?"
+  ],
+  "answer": "Ürünün ne kadar ilerlediğini gösteren sayıdır. İlk rakam: 0 çimlenme, 1 yaprak, 2 kardeşlenme, 3 sapa kalkma, 5 başaklanma, 6 çiçek, 7 ve 8 dane dolumu ve olum, 9 kuruma. 31 sapta ilk boğumdur."
+ },
+ "soil-temp-cereals": {
+  "ask": [
+   "Buğday arpa için toprak kaç derece olmalı?",
+   "Yazlık arpayı soğuk toprağa ekebilir miyim?",
+   "Ekim için daha çok mu soğuk?",
+   "Yazlık tahılı olabildiğince erken ekmek istiyorum, başlamaları için toprak kaç derece olsun?"
+  ],
+  "answer": "Buğday, arpa ve bezelye ekim derinliğinde yaklaşık 3 ila 5 derecede, yulaf 4 ila 7 derecede çimlenmeye başlar ama yavaştır. O derinlikte birkaç gün ölçün, hava tahminine bakın. Düzgün tohum yatağı sıcaklık kadar önemlidir."
+ },
+ "soil-temp-maize-soy": {
+  "ask": [
+   "Mısır ve soya için toprak sıcaklığı",
+   "Mısır ekmek için erken mi?",
+   "Soya için toprak ne zaman yeterince ılık?",
+   "Takvim ekim zamanı diyor ama geceler soğuk, mısır için toprak kaç derece olmalı?"
+  ],
+  "answer": "Ekim derinliğinde toprak mısır için en az 10 derece, soya için 10 ila 15 derece tutunana kadar ve soğuk yağmur beklenmiyorken bekleyin. Soğuk toprakta tohum yatar, çürür, çıkış düzensiz olur."
+ },
+ "soil-temp-root-sunflower": {
+  "ask": [
+   "Pancar, ayçiçeği, patates için toprak sıcaklığı",
+   "Patates ne zaman dikilir?",
+   "Ayçiçeği için yeterince ılık mı?",
+   "Pancar, ayçiçeği, patates ekiyorum, her biri girmeden toprak ne kadar ılık olmalı?"
+  ],
+  "answer": "Şeker pancarı yaklaşık 3 derecede başlar ama 5'in altında yavaştır, 10 civarında çok hızlanır. Patates en az 7 ila 8 derece ister, 10 daha iyi. Ayçiçeği 6 ila 7 derecede başlayabilir ama 10 derece ya da üstünde düzgün çıkar."
+ },
+ "depth-cereals": {
+  "ask": [
+   "Tahıl kaç santim derine ekilir?",
+   "Buğday ekim derinliği",
+   "Mibzeri arpa için ayarla",
+   "Kışlık buğdayda ayakları ayarlıyorum, tohum ne derinlikte kalmalı?"
+  ],
+  "answer": "Genelde nemli toprağa yaklaşık 2,5 ila 5 santim; kısa saplı çeşitlerde ve ağır, kaymak bağlayan toprakta daha sığ. Mibzerin arkasında birkaç yeri kazıp ölçün, ayar ile gerçek derinlik çoğu zaman farklıdır."
+ },
+ "depth-maize-soy": {
+  "ask": [
+   "Mısır, soya, ayçiçeği kaç santime?",
+   "Mısır ekim derinliği",
+   "Soya ve ayçiçeği tohum derinliği",
+   "Hassas mibzeri mısırdan soya ve ayçiçeğine çevireceğim, her biri ne derinlikte?"
+  ],
+  "answer": "Mısır yaklaşık 4 ila 6 santim, hafif kuru toprakta daha derin. Soya yaklaşık 3 ila 5 santim. Ayçiçeği yaklaşık 3 ila 5 santim. Tohumu neme koyun ama soğuk toprakta derine gömmeyin, kazıp bakın."
+ },
+ "depth-small-seed": {
+  "ask": [
+   "Kanola ve şeker pancarı derinliği",
+   "Küçük tohum ne kadar sığ ekilir?",
+   "Kolzaya mibzer ayarı",
+   "Geçen yıl kolzam yer yer çıktı, tohum çok derin miydi, ne derinlikte olmalı?"
+  ],
+  "answer": "Küçük tohumu sığ ve eşit ekin: kanola yaklaşık 1,5 ila 2,5 santim, şeker pancarı yaklaşık 2 ila 3 santim, nemli toprağa. Sıkı, ince tohum yatağı önemli. Kuru yatakta biraz daha derin gerekebilir."
+ },
+ "rice-direct": {
+  "ask": [
+   "Çeltik doğrudan ekimde ne derinlikte?",
+   "Kuruya çeltik ekimi",
+   "Fidesiz çeltik ekmek",
+   "Çeltiği kuruya mibzerle ekip sonra su basacağım, tohum ne kadar sığ olmalı?"
+  ],
+  "answer": "Çok sığ: yüzeye ya da mibzerle yaklaşık 1 ila 2 santime. Daha derindeki tohum kötü çıkar, su altında daha da fazla. Bazı çeşitler derin ekime dayanır, sizinkini sorun."
+ },
+ "tgw-measure": {
+  "ask": [
+   "Bin dane ağırlığı nasıl bulunur?",
+   "Tohumumu tart",
+   "Çuvalda tane ağırlığı yazmıyor",
+   "Kendi tohumumu sakladım, ekim normu için bin tane ağırlığını nasıl bulurum?"
+  ],
+  "answer": "1000 tane sayıp gram olarak tartın ya da hassas terazide 200 tane tartıp 5 ile çarpın. Kendi partinizin ağırlığını kullanın, çeşide ve yıla göre değişir, hektara gereken kilo da onunla değişir."
+ },
+ "field-emergence": {
+  "ask": [
+   "Tohumun gerçekte kaçı çıkar?",
+   "Tarla çıkış yüzdesi",
+   "Ekimden sonra seyrek çıktı",
+   "Ekim normunu hesaplarken tohumun ne kadarının bitki olacağını varsayayım?"
+  ],
+  "answer": "Asla hepsi değil. İyi tohum yatağında yüzde 90'ı geçebilir, tınlı ya da killi toprakta çoğu zaman yalnız yaklaşık 65, geç güz ekimi daha da düşürür. Birkaç metre sırada bitki sayıp seneye kendi rakamınızı kullanın."
+ },
+ "frost-check": {
+  "ask": [
+   "Don ürünümü öldürdü mü?",
+   "Mısır fideleri dondan yandı",
+   "Soğuk geceden sonra yapraklar karardı",
+   "Dün gece don oldu, genç ürün solgun ve kahverengi, yeniden ekmem lazım mı?"
+  ],
+  "answer": "Karar vermeden 3 ila 5 gün bekleyin. Sonra birkaç bitkiyi yarın: sert, beyaz ya da sarımsı büyüme noktası yeniden sürer, kahverengi sulu olan ölmüştür. Genç tahıl ve mısır çoğu zaman kurtulur, çünkü o nokta henüz toprağın altındadır."
+ },
+ "water-critical": {
+  "ask": [
+   "Ürün suya en çok ne zaman ihtiyaç duyar?",
+   "Bir kere sulayabilirsem ne zaman?",
+   "Kuraklık verimi en çok nerede düşürür?",
+   "Bu yıl su az, mısır ve buğday hangi dönemde suyu mutlaka almalı?"
+  ],
+  "answer": "Çiçeklenme civarında. Mısırda tepe püskülü, koçan püskülü ve erken dane dolumu; buğdayda çiçeklenme. O sırada kuraklıktan kaybedilen verim sonraki suyla geri gelmez."
+ },
+ "drought-signs": {
+  "ask": [
+   "Mısırım susuzluk mu çekiyor?",
+   "Mısır yaprakları kıvrılıyor",
+   "Kuraklık ne kadar kötü?",
+   "Mısır gündüz yapraklarını sarıyor, ciddi mi nasıl anlarım?"
+  ],
+  "answer": "Yaprağın ne zaman sarıldığına bakın. Yalnız öğle vakti sarılıp akşam açılıyorsa hafiftir. Sabahtan sarılıp akşama sürüyorsa ciddidir, en çok da çiçeklenme yakınında."
+ },
+ "lodging": {
+  "ask": [
+   "Tahılda yatmayı nasıl önlerim?",
+   "Buğdayım yere serildi",
+   "Arpayı ayakta tut",
+   "Her yıl tarlanın gür yerleri yatıyor, gelecek sezon neyi farklı yapayım?"
+  ],
+  "answer": "Sağlam saplı çeşit seçin, sık ya da erken ekmeyin, özellikle güçlü toprakta erken veya ağır azot vermeyin. Sap ve kök hastalıkları da bitkiyi zayıflatır. Yattıktan sonra artık geçtir."
+ },
+ "ripe-cereal": {
+  "ask": [
+   "Buğdayım biçilecek kadar oldu mu?",
+   "Tırnak testi",
+   "Arpa hasadına başlayabilir miyim?",
+   "Başaklar altın gibi ama biçerdöveri çağırmadan danenin yeterince sert olduğunu nasıl anlarım?"
+  ],
+  "answer": "Birkaç daneyi ovup çıkarın: olgun dane serttir, tırnakla zor iz alır. Sonra farklı yerlerden örnekleri nem ölçerle ölçün. Biçim çoğunlukla yüzde 13 ila 20'de yapılır; yaklaşık 14'ün üstündeki dane hemen kurutulmalı."
+ },
+ "ripe-maize-grain": {
+  "ask": [
+   "Danelik mısır ne zaman olgun?",
+   "Siyah tabaka kontrolü",
+   "Mısırım dane dolumunu bitirdi mi?",
+   "Danelerin dolmayı bırakıp bırakmadığını öğrenmek istiyorum, koçanda neye bakayım?"
+  ],
+  "answer": "Koçanı kırıp bir danenin ucunu kazıyın: siyah tabaka dolumun bittiğini gösterir. Dane o zaman hâlâ yaştır, çoğu zaman yaklaşık yüzde 30 ila 35, yalnız havayla kurur. Stres tabakayı erken getirebilir."
+ },
+ "ripe-sunflower": {
+  "ask": [
+   "Ayçiçeği ne zaman hazır?",
+   "Ayçiçeği hasat zamanı",
+   "Tablalar dönüyor, biçebilir miyim?",
+   "Tablalar sarkık, arkası sarı, harmanlanacak kadar olgun mu?"
+  ],
+  "answer": "Tabla arkası sarı, brakteler kahverengi olunca olgundur ama tohum hâlâ yaştır. Kurumasını bekleyin ve yaklaşık yüzde 10 ila 15'te biçin. 10'un altına, uzun depolama için 8'e kurutun."
+ },
+ "harvest-soybean": {
+  "ask": [
+   "Soya hangi nemde biçilir?",
+   "Soya biçilmeye hazır",
+   "Taneler çok kuru, yarılıyor",
+   "Yapraklar döküldü, baklalar kahverengi, depoda hangi nemi hedefleyeyim?"
+  ],
+  "answer": "Yaklaşık yüzde 13 hedefleyin; 14 civarında başlayabilirsiniz. Çok kurusu yarılır ve tablada saçılır, satabileceğiniz ağırlığı kaybedersiniz."
+ },
+ "store-cereal-moisture": {
+  "ask": [
+   "Tahıl depolamak için ne kadar kuru olmalı?",
+   "Buğday için güvenli nem",
+   "Danem yüzde 16, silo da durabilir mi?",
+   "Buğdayı kendi depomda seneye yaza kadar tutacağım, ne kadar kuru olmalı?"
+  ],
+  "answer": "Buğday, arpa ve mısır kış için yaklaşık yüzde 14 ya da altı; yaza, bir yıl ya da fazlasına veya sıcak iklimde saklamak için yaklaşık 12 ila 13. Yaş dane kurutulmalı ya da yakında kullanılmalı. Serin de tutun."
+ },
+ "store-oilseed-moisture": {
+  "ask": [
+   "Kanola depoya ne kadar kuru girmeli?",
+   "Yağlı tohumlar silo da ısınıyor",
+   "Ayçiçeği tohumu saklamak",
+   "Kolza, ayçiçeği ve soyayı kış boyu tutacağım, hangi neme ihtiyaçları var?"
+  ],
+  "answer": "Yağlı tohum tahıldan kuru olmalı. Uzun saklama için: kanola ve ayçiçeği yaklaşık yüzde 8, soya yaklaşık 11 ila 12. Çabuk soğutun, çünkü yağlı tohum ısınıp bozulabilir."
+ },
+ "grain-cool-check": {
+  "ask": [
+   "Depodaki dane nasıl sağlam kalır?",
+   "Silodaki buğday ısınıyor",
+   "Depo sıcaklığı kontrolü",
+   "Hasatta sıcak girdi, şimdi küf kokusu alıyorum, nasıl bakayım?"
+  ],
+  "answer": "Serin hava vererek olabildiğince çabuk soğutun: hedef 15 derecenin altı. Yazı sıcak yerde en az 18 ila 23 dereceye indirin. Sıcaklık ve kokuyu sık, başta haftada bir kontrol edin. Yükselen sıcaklık uyarıdır: o daneyi hemen aktarın, kurutun ya da soğutun."
+ },
+ "grain-insects": {
+  "ask": [
+   "Tahılda böceklenmeyi nasıl önlerim?",
+   "Depoda buğday biti var",
+   "Hasattan önce siloyu temizle",
+   "Geçen yılki danede küçük kahverengi böcekler buldum, yenisi girmeden ne yapayım?"
+  ],
+  "answer": "Hasattan önce ambarları, helezonları, römorkları ve biçerdöveri temizleyin, dökülen dane ve eski yemi atın. Kuru ve 15 derecenin altında saklayın, böcek orada üremez. Sıcakken 10 ila 14 günde bir tuzaklarla bakın."
+ },
+ "silage-maize": {
+  "ask": [
+   "Silajlık mısır ne zaman biçilir?",
+   "Silaj mısırında kuru madde",
+   "Silaj için mısır hazır mı?",
+   "Silaj müteahhidini ayırtacağım, o gün bitkide kuru madde kaç olmalı?"
+  ],
+  "answer": "Bütün bitkide yaklaşık yüzde 30 ila 35 kuru madde hedefleyin. Danenin yarısındaki süt çizgisi kontrol zamanını söyler, emin olmak için parçalanmış örnek kurutun. Yaşı kötü fermente olur, kurusu zor sıkışır ve küflenebilir."
+ },
+ "hay-bale-moisture": {
+  "ask": [
+   "Balya için kuru ot ne kadar kuru olmalı?",
+   "Balyalama nemi kaç?",
+   "Şimdi balya yapabilir miyim?",
+   "Yarın yağmur var, ot tam kurumadı, en fazla hangi nemde balyalarım?"
+  ],
+  "answer": "Koruyucusuz: küçük balyada yaklaşık yüzde 18 ila 20, yuvarlakta 15 ila 18, büyük prizmada 12 ila 17, büyük ve sıkı olanda daha kuru. Nemli ot küflenir ve tutuşabilir. Sıranın en kalın, gölgeli yerlerine bakın."
+ },
+ "hay-heating": {
+  "ask": [
+   "Ot yığını tutuşur mu?",
+   "Balyalar ısınıyor",
+   "Ot yığınından buhar çıkıyor",
+   "Balyaları biraz nemli istifledim, şimdi sıcak, hangi derecede yardım çağırayım?"
+  ],
+  "answer": "Duman çıkıyorsa ya da 80 derece gösteriyorsa hemen itfaiyeyi arayın ve yığını dağıtmayın. 65 dereceden itibaren günde iki kez, 70'te birkaç saatte bir bakın. 50 derecenin üstünde izlemeye devam edin; yangın istiflemeden haftalar sonra çıkabilir."
+ },
+ "hay-raking": {
+  "ask": [
+   "Kuru ot ne zaman çevrilir ya da toplanır?",
+   "Yoncanın yaprakları dökülüyor",
+   "Otu daha çabuk kurutmak",
+   "Yonca tırmığında bütün yaprak dökülüyor, ne zaman ve nasıl yapayım?"
+  ],
+  "answer": "Biçtikten sonra geniş serin ki çabuk kurusun. Baklagilleri yaklaşık yüzde 35 ila 40'tan kuru olmadan toplayın, yoksa yaprak dökülür. Çevirmeyi daha çok çimde, erken yapın; baklagilleri olabildiğince az çevirin."
+ },
+ "potato-skin-set": {
+  "ask": [
+   "Depoluk patates ne zaman sökülür?",
+   "Patates kabuğu soyuluyor",
+   "Sap öldürdükten sonra hasat",
+   "Saplar kurudu, patates zedelenmeden ve çürümeden saklanacak mı nasıl anlarım?"
+  ],
+  "answer": "Bir yumruyu başparmakla sertçe ovun: kabuk kaymamalı. Saplar öldürüldükten sonra bu çoğu zaman 2 ila 3 hafta, bazen daha az, yeşilken öldürülen üründe daha uzun sürer. Kuru havada sökün, nazik tutun, depodan önce çabuk kurutun."
+ },
+ "diagnose-problem": {
+  "ask": [
+   "Ürünüme ne zarar veriyor?",
+   "Tarlada tuhaf lekeler",
+   "Hastalık mı böcek mi başka şey mi?",
+   "Tarlanın bir yerinde sorun var, böcek mi mantar mı kendi ilacım mı bilemiyorum, nereden başlayayım?"
+  ],
+  "answer": "Desene bakın. Düz şeritler ya da pülverizatör eninde izler makine veya kimyasalı gösterir. Yayılan lekeler hastalık ya da zararlıyı; yaprak, sap ve kökü kontrol edin, böcek ve dışkı arayın. Emin değilseniz laboratuvara örnek gönderin."
+ },
+ "threshold": {
+  "ask": [
+   "Bu zararlıya ilaç atmaya değer mi?",
+   "Birkaç yaprak biti var, atayım mı?",
+   "Ekonomik zarar eşiği",
+   "Ürünümde böcek görüyorum, ilaç masrafından çok zarar verecekler mi nasıl karar veririm?"
+  ],
+  "answer": "Bir zararlı ilaçlama sebebi değildir. Birkaç yerde sayın ve o ürün ve dönem için tarım danışmanlığının eşiğiyle karşılaştırın: yalnız beklenen kayıp masraftan büyükse atın. Yararlı böceklere de bakın."
+ },
+ "bees": {
+  "ask": [
+   "Arılara zarar vermeden ne zaman ilaçlanır?",
+   "Çiçekteki kanolada arılar",
+   "Kovan yakınında ilaçlama saati",
+   "Kanola tam çiçekte, komşunun kovanları var, ilaçlamam gerek, ne yapayım?"
+  ],
+  "answer": "Arıların gezdiği şeye, ne ürüne ne çiçekli ota, ilaç atmayın. Mecbursanız etiketteki arı uyarısına uyun, arılar kovandayken akşam geç atın, sürüklenmeyi önleyin ve arıcıya haber verin."
+ },
+ "resistance": {
+  "ask": [
+   "Ot ilaçlamadan neden sağ kaldı?",
+   "Herbisit direnci",
+   "İlaç artık etki etmiyor",
+   "Tilki kuyruğu yıldan yıla ölü bitkiler arasında yeşil duruyor, dirençli mi, şimdi ne?"
+  ],
+  "answer": "Aynı türden ölülerin hemen yanında yeşil kalan bitkiler uyarıdır. Tohum dökmelerine izin vermeyin, test ettirin. Yalnız markayı değil etki şeklini değiştirin, münavebe ve mekanik mücadele ekleyin."
+ },
+ "spray-wind": {
+  "ask": [
+   "İlaçlama için ne kadar rüzgâr uygun?",
+   "İlaçlamak için fazla mı rüzgârlı?",
+   "Hiç esmiyor, atayım mı?",
+   "Sabah hafif bir esinti var, pülverizatörle çıkmak için iyi mi kötü mü?"
+  ],
+  "answer": "Hassas yerlerden uzağa esen, saatte yaklaşık 3 ila 15 kilometrelik hafif, düzenli esinti. Tam durgunlukta, sağanak rüzgârda ya da yön değiştiren rüzgârda atmayın. Etiket ve yerel kurallar daha sıkı olabilir."
+ },
+ "inversion": {
+  "ask": [
+   "Sıcaklık terselmesi nedir?",
+   "Durgun akşam, çukurda sis",
+   "Duman yatay duruyor, ilaç atayım mı?",
+   "Açık durgun bir akşam, traktörün tozu havada asılı kalıyor, ilaçlamak güvenli mi?"
+  ],
+  "answer": "O zaman ilaç atmayın. Soğuk hava yere yakın hapsolur, ince damlalar asılı kalıp uzağa sürüklenir. Belirtiler: açık durgun akşam ya da sabah, yatay duman ya da toz, alçakta sis. Güneş ve esinti havayı karıştırana kadar bekleyin."
+ },
+ "delta-t": {
+  "ask": [
+   "İlaçlamada Delta T nedir?",
+   "İlaçlamak için fazla sıcak ve kuru mu?",
+   "Delta T değeri kaç olmalı?",
+   "Hava istasyonum Delta T sayısı gösteriyor, hangi aralıkta ilaçlayayım?"
+  ],
+  "answer": "Delta T kuru termometre eksi ıslak termometre sıcaklığıdır. Yaklaşık 2 ila 8 iyidir. 10'un üstünde damlalar çabuk kurur, dikkat edin ya da durun. 2'nin altında ıslak kalır ve sürüklenebilir, özellikle terselmede."
+ },
+ "rain-after-spray": {
+  "ask": [
+   "Yağmurdan ne kadar önce ilaçlayabilirim?",
+   "İlaç yağmura dayanma süresi",
+   "İlaçtan hemen sonra yağdı",
+   "Bir saat önce attım, şimdi bardaktan boşanıyor, boşa mı gitti, tekrar mı atayım?"
+  ],
+  "answer": "Ürüne göre bir saatin altından saatlerce değişir, etiketteki yağmura dayanma süresini okuyun. İlaçtan kısa süre sonraki yağmur çoğunu yıkar. Etiket sınırlarına bakmadan tekrar atmayın."
+ },
+ "radiation-frost": {
+  "ask": [
+   "Bu gece don olur mu?",
+   "Hava açık, rüzgâr yok, don gelir mi?",
+   "Neden yalnız çukur yer dondu?",
+   "Serin bir günün ardından akşam açık ve durgun, sabaha zarar beklemeli miyim?"
+  ],
+  "answer": "Açık, durgun, kuru havalı gece ılık bir günden sonra bile don getirebilir, önce çukurlara. Bulut ya da rüzgâr engeller. Akşam düşük çiy noktası uyarıdır. Soğuk rüzgârla gelen öbür don türüyle mücadele daha zordur."
+ },
+ "storm-clouds": {
+  "ask": [
+   "Bu bulutlar dolu demek mi?",
+   "Uzun bir bulut yükseliyor",
+   "Fırtınadan önce gökyüzünü okumak",
+   "Tepelerin üstünde düz tepeli kocaman karnabahar bulutu büyüyor, ne beklemeliyim?"
+  ],
+  "answer": "Hızla yükselen bulut, sonra düz örs tepe gök gürültülü fırtına demektir; örsün üstüne fışkıran tepeler doluyu düşündürür. Gelmeden siper alın, hava radarını ve uyarıları izleyin."
+ },
+ "rain-clouds": {
+  "ask": [
+   "Buluttan yağmur geleceği anlaşılır mı?",
+   "Güneşin çevresinde hale",
+   "Gökyüzünde ince tül var",
+   "Gök süt gibi oldu, güneşte halka var, otum için ne kadar vaktim var?"
+  ],
+  "answer": "Süt gibi bir tüle kalınlaşan yüksek ince bulutlar, çoğu zaman haleyle, yağmurun yaklaştığını gösterebilir, sonra alçak gri tabakalar getirir. Yalnız bir ipucudur, tahmin ve radara bakın."
+ },
+ "wind-chill": {
+  "ask": [
+   "Soğuk rüzgâr ne kadar tehlikeli?",
+   "Donda rüzgârda dışarıda çalışmak",
+   "Yüzüm uyuşuyor dışarıda",
+   "Eksi 15 ve sert rüzgâr, dışarıda yemliği onarmam lazım, ne kadar kalabilirim?"
+  ],
+  "answer": "Bütün cildi örtün. Rüzgâr vücudun ısı kaybını çok hızlandırır: hissedilen yaklaşık -28'den itibaren çıplak deri 10 ila 30 dakikada donabilir, daha düşükte dakikalar içinde. Yüze ve ellere bakın: uyuşuk ya da beyaz deri sığınağa gitmek demektir."
+ },
+ "dew": {
+  "ask": [
+   "Bazı sabahlar neden çok çiy olur?",
+   "Sabah ekin ıslak",
+   "Çiy ne zaman kalkar?",
+   "Erken biçmek istiyorum ama her yer sırılsıklam, çiy ne zaman oluşur, ne zaman beklemeli?"
+  ],
+  "answer": "Çiy açık, durgun gecelerde, toprak çabuk soğuyunca ve iyi bir yağmurdan sonra daha çok oluşur. Güneş ve hafif rüzgâr kurutunca gider. Saate değil, başlamadan ölçtüğünüz nem örneğine bakın."
+ },
+ "plough-front-furrow": {
+  "ask": [
+   "İlk karık fazla dar ya da geniş",
+   "Baş karığım ötekilere uymuyor",
+   "Dönüşten sonraki ilk karık neden daha geniş?",
+   "Pulluğun ilk karığı öbürleriyle aynı eni nasıl kessin?"
+  ],
+  "answer": "İlk karığı ölçüp ötekilerle karşılaştırın. Önce pulluğun traktörün arkasında düz gittiğinden emin olun. Sonra ilk karık genişliği ayarıyla eşitleyin. Yetmiyorsa traktörün iz genişliğine bakın."
+ },
+ "plough-pulls-side": {
+  "ask": [
+   "Pulluk bir yana çekiyor",
+   "Traktör pullukla yana kayıyor",
+   "Pulluk traktörün arkasında düz gitmiyor",
+   "Taban demiri hep bir yanda aşınıyor, pulluk eğri yürüyor"
+  ],
+  "answer": "Döner pullukta önce şunlara bakın: iki arka lastikte aynı basınç, iki alt kol aynı boyda, ön iz genişliği arkadan yaklaşık 5 ila 10 santim geniş. Sonra pulluk ayaklarının yere 90 derece durduğuna bakın."
+ },
+ "plough-depth-level": {
+  "ask": [
+   "Sürüm derinliği nasıl ayarlanır?",
+   "Pulluk arkada önden derin",
+   "Ön gövde sığ, arka gövde derin",
+   "Pulluk düz yürümüyor, neyi çevireyim?"
+  ],
+  "answer": "Çalışma derinliğini önce pulluğun tarla tekerinde ayarlayın. Sonra pulluk çatısı yere paralel olsun diye traktör askısını ayarlayın, böylece bütün gövdeler eşit derinlikte çalışır. Arka karık derinliğini iki yönde de kontrol edin."
+ },
+ "plough-two-ways-differ": {
+  "ask": [
+   "Döner pulluğum her yönde farklı çalışıyor",
+   "Giderken iyi, gelirken kötü sürüyor",
+   "Birleşme karıkları tutmuyor",
+   "Sağ ve sol devirmede iş neden aynı olmuyor?"
+  ],
+  "answer": "İki arka lastikte aynı basınç, iki alt kolda aynı boy olduğuna bakın: küçük fark bile belli olur. Sonra her yanı pulluk ayakları yere 90 derece duracak şekilde ayarlayın, ince ayarı dayama vidalarıyla yapın."
+ },
+ "plough-trash-burial": {
+  "ask": [
+   "Pulluk anızı gömmüyor",
+   "Üstte çöp bırakıyor",
+   "Ön pulluk ve disk koltır nasıl ayarlanır?",
+   "Artığı gömmek için ne hızla sürebilirim?"
+  ],
+  "answer": "Yavaşlayın: fazla hız artığın gömülmesini engeller ve metali aşındırır. Disk bıçağı dik, karıktan 1 ila 2 santim geniş; ön pulluğu diskin hemen arkasına, sığ, yaklaşık 2 ila 5 santime ayarlayın."
+ },
+ "disc-ridge-middle": {
+  "ask": [
+   "Diskaro ortada sırt bırakıyor",
+   "Diskaro arkada çukur ya da iz bırakıyor",
+   "Diskaro disk açısı nasıl ayarlanır?",
+   "Diskaro bir yanda derine giriyor"
+  ],
+  "answer": "Genelde arka takımlar toprağı fazla içe atar. Diskaroyu teraziye alın, sonra arkaya daha az ya da öne daha çok açı verin. Arka, önden derin kesmesin. Arka takımlar çok yakınsa da sırt kalır."
+ },
+ "seedbed-smear": {
+  "ask": [
+   "Tohum yatağı sıvanıp kaymak bağlıyor",
+   "Nemliyken rotovatörle işleyebilir miyim?",
+   "İyi tohum yatağı nasıl görünür?",
+   "Tohum yatağını tohumdan derin mi işlemeli?"
+  ],
+  "answer": "Toprak yaşken işlemeyin: sıvanır ve sıkışır. Ekim derinliğinden derine inmeyin, olabildiğince az geçiş yapın. Sıkı zeminde küçük topaklar hedefleyin, ama toz olmasın, yağmurda kaymak bağlar."
+ },
+ "drill-calibrate": {
+  "ask": [
+   "Mibzer nasıl kalibre edilir?",
+   "Mibzer doğru miktar atıyor mu?",
+   "Mibzerin altında tohumu toplayıp tartmak",
+   "Mibzer fazla ya da az ekiyor"
+  ],
+  "answer": "Belli bir mesafede tahrik tekerinin turunu sayın. Tekeri kaldırın, o kadar çevirin ve tohumu toplayın. Tartıp hektara kiloyu hesaplayın. Yaklaşana kadar ayarlayıp tekrarlayın: yaklaşık yüzde 5 içinde iyi, 10'un üstü iyi değil."
+ },
+ "drill-one-row-off": {
+  "ask": [
+   "Bir sıra diğerlerinden fazla ekiyor",
+   "Sıralar arasında tohum eşit değil",
+   "Bir ayak az tohum veriyor",
+   "Bazı sıralar ürün seyrek, neye bakayım?"
+  ],
+  "answer": "Her ayaktan tohumu ayrı ayrı toplayıp tartın. Biri ortalamadan belirgin, yaklaşık yüzde 10 ya da fazla ayrılıyorsa dağıtıcısında aşınma ya da hasar arayın. Bükük ya da tıkalı tohum borusuna da bakın."
+ },
+ "drill-speed": {
+  "ask": [
+   "Mibzerle ne hızda ekmeli?",
+   "Hızlı gitmek derinliği bozar mı?",
+   "Ekimde yavaşlamalı mıyım?",
+   "Hızlı sürünce tohum derinliği değişiyor"
+  ],
+  "answer": "Tek bir doğru hız yoktur. Mibzerin derinliği eşit tuttuğu kadar hızlı gidin. Fazla hız toprağı bir sıradan ötekine atar, derinlik düzensiz olur, kapanma kötüleşir. Çalışma hızında kazıp bakın."
+ },
+ "tramline-widths": {
+  "ask": [
+   "Mibzerle pülverizatör enini ilaç yoluna nasıl uydururum?",
+   "Hangi ilaç yolu ritmini kullanayım?",
+   "Bum 24 metre, mibzer 4 metre",
+   "Pülverizatörüme ilaç yolları uymuyor"
+  ],
+  "answer": "Pülverizatör enini mibzer enine bölün. Tek tam sayı basit simetrik yol verir. Çift sayı yarım enli ilk geçiş ya da tek taraflı yol ister. 2,5 gibi sayılar ancak mibzerde o düzen varsa olur."
+ },
+ "planter-skips-doubles": {
+  "ask": [
+   "Hassas ekim atlama ve çift atıyor",
+   "Mısır sırasında boşluk ve çift tane",
+   "Vakumlu mibzerde atlama nasıl giderilir?",
+   "Mısır çıkışında gedik var, neye bakayım?"
+  ],
+  "answer": "Atlama çifte göre daha çok verim götürür. Vakumlu mibzerde atlamada vakumu artırın, çiftte azaltın. Yaramazsa aşınmış tohum borusu, aşınmış ya da yamuk ekici plaka ve dağıtıcıda pislik arayın."
+ },
+ "planter-speed": {
+  "ask": [
+   "Mısır ne hızda ekilir?",
+   "Ekim hızı ve tohum aralığı",
+   "Bozuk zeminde ekim hızı",
+   "Saatte 12 kilometreyle ekebilir miyim?"
+  ],
+  "answer": "Sıradan mısır mibzeriyle saatte yaklaşık 6 ila 8 kilometre; hızlısı aralığı bozar. Yüksek hız için yapılan mibzerler saatte yaklaşık 16 kilometreye kadar aralığı tutar ama daha çok baskı ister. Bozuk zeminde yavaşlayın."
+ },
+ "planter-slot-open": {
+  "ask": [
+   "Ekim izi arkada kapanmıyor",
+   "Yaş toprakta yan duvar sıkışması",
+   "Baskı tekerleri izi açık bırakıyor",
+   "Kökler tohum izi boyunca yana uzuyor"
+  ],
+  "answer": "Yaş toprakta beklemek en iyisi. Çok sığ ekmeyin. Sıra ünitesinin ve kapama tekerlerinin baskısını azaltın, fazlası iz yanlarını sıkıştırır. Dişli kapama tekeri onları kırıp kapatmaya yardım eder."
+ },
+ "spreader-tray-test": {
+  "ask": [
+   "Gübre serpme tepsi testi nasıl yapılır?",
+   "Gübre eşit dağılıyor mu kontrolü",
+   "Üründe gübre serpmeden şeritler",
+   "Düzensiz serpmeyi hangi test gösterir?"
+  ],
+  "answer": "Tepsileri bütün iş genişliğine eşit aralıkla dizin. Serpmeyi üç geçişle, sol, orta ve sağ ilaç yolunda, üstlerinden sürün, bütün deseni yakalayın. Miktarları ölçü silindirinde karşılaştırın."
+ },
+ "spreader-cv": {
+  "ask": [
+   "Serpme testinde CV ne demek?",
+   "Ne kadar eşit serpme yeterli?",
+   "Yüzde 12 CV kabul edilir mi?",
+   "Tepsi testi sonucumun notu ne?"
+  ],
+  "answer": "CV serpmenin ne kadar düzensiz olduğunu gösterir: düşüğü iyidir. Yaklaşık yüzde 10 ya da altı iyi. 15'in üstünde serpmeyi ayarlayın. Şeritler çoğunlukla ancak yaklaşık 20'nin üstünde görünür, o yüzden gözle değil tepsiyle deneyin."
+ },
+ "spreader-level-height": {
+  "ask": [
+   "Gübre serpme bir yana fazla atıyor",
+   "Gübre serpme terazide mi durmalı?",
+   "Serpme ürünün ne kadar üstünde olmalı?",
+   "Desen bir yana yatık, önce neye bakayım?"
+  ],
+  "answer": "Arkadan bakınca serpme terazide mi kontrol edin, yoksa eşit atmaz. Ürün üstü yüksekliği kılavuzdaki gibi ayarlayın. Sonra gübrenize ve genişliğe göre disk, kanat ve düşme noktasına bakın ve tepsiyle deneyin."
+ },
+ "spreader-urea-width": {
+  "ask": [
+   "Üre diğer gübreler kadar geniş atılır mı?",
+   "Üre geniş ende neden düzensiz dağılıyor?",
+   "Üre için ayrı serpme ayarı",
+   "Karışım gübre serperken neden ayrışıyor?"
+  ],
+  "answer": "Genelde hayır. Üre hafiftir, litrede yaklaşık 0,7 ila 0,8 kilo, CAN ise yaklaşık 1,0, bu yüzden daha az uzağa gider; daha dar en ve başka ayar gerekebilir. Hafif ve ağır taneli karışımlar ayrışabilir."
+ },
+ "fertiliser-granule-quality": {
+  "ask": [
+   "Gübre kalitesi nasıl kontrol edilir?",
+   "Gübre eleme kutusu ne işe yarar?",
+   "Geniş serpme için tane iriliği",
+   "Serpmede kırık gübre taneleri"
+  ],
+  "answer": "Eleme kutusu kullanın: iyi gübrede tanelerin yaklaşık yüzde 80'i 2 ila 4 milimetre arasındadır. İri tane uzağa gider. Zayıf tane kanatta kırılır. Her partiye bakın, fiziksel kalite değişir ve doğru ayarı o belirler."
+ },
+ "spreader-headland-edge": {
+  "ask": [
+   "Tarla kenarına kadar gübre nasıl atılır?",
+   "Tarla başında gübre az ya da fazla kalıyor",
+   "Serpmede sınır ayarı",
+   "Gübre sınırın dışına saçılıyor"
+  ],
+  "answer": "Gübrenize göre yapılmış sınır ya da tarla başı ayarını kullanın. Sınır ve suda kenara doğru azaltın. Tarla başından doğru mesafede açıp kapatın: göz kararı değil, GPS kontrolü ya da işaret kullanın."
+ },
+ "spreader-bout-marking": {
+  "ask": [
+   "Gübre serpme aralığı nasıl tam tutulur?",
+   "Geniş gübre atmak için yönlendirme lazım mı?",
+   "24 metre serpme için geçiş işaretleme",
+   "Serpme için ışık çubuğu yeter mi?"
+  ],
+  "answer": "12 metre ve üstü enlerde genişliği ilaç yolu, geçici işaret ya da GPS yönlendirmesiyle belirleyin, çünkü desen ancak doğru aralıkta oturur. Hassas yönlendirme ya da oto direksiyon iyileştirir; çalışma eni tepsi testine uymalı."
+ },
+ "spray-nozzle-wear": {
+  "ask": [
+   "Pülverizatör memeleri ne zaman değişir?",
+   "Aşınmış meme nasıl anlaşılır?",
+   "Bum boyunca meme debisi farklı",
+   "Toplam doğru ama bazı memeler fazla atıyor"
+  ],
+  "answer": "Her memeyi çalışma basıncında bir dakika toplayın. Anma debisinden yüzde 10'dan ya da bumun ortalamasından yüzde 5'ten fazla sapanı değiştirin. Hepsini kontrol edin: toplam, kötüleri varken de doğru görünebilir."
+ },
+ "sprayer-calibrate-when": {
+  "ask": [
+   "Pülverizatör ne zaman ve nerede kalibre edilir?",
+   "Avluda kalibrasyon yapılır mı?",
+   "Memeleri değiştirince yeniden kalibrasyon",
+   "Betonda kalibrasyon neden yanlış?"
+  ],
+  "answer": "Her sezon başında ve meme, basınç, pompa, traktör ya da lastik değişince kalibre edin. Hızı tarlada, depo yarı doluyken ölçün; sert yolda sonuç yanlış çıkar."
+ },
+ "spray-pressure-droplets": {
+  "ask": [
+   "Hangi basınçta ilaçlayayım?",
+   "Yüksek basınç daha iyi kaplar mı?",
+   "İnce damla mı iri damla mı?",
+   "Daha çok litre için basıncı artırabilir miyim?"
+  ],
+  "answer": "Meme çizelgesine uyun. İri damla ve az sürüklenme için aralığın altını kullanın: düz yelpaze memede çoğu zaman 2 ila 3 bar, ama birçok hava emişli meme 3 bar ya da üstü ister. Daha çok litre için büyük meme takın."
+ },
+ "spray-boom-height": {
+  "ask": [
+   "Bum yüksekliği ne olmalı?",
+   "Yükseklik ve sürüklenme",
+   "Desen çizgili, bum çok mu alçak?",
+   "Engebede bum zıplıyor, ne işe yarar?"
+  ],
+  "answer": "Deseni eşit veren en alçakta tutun: memeler ürün tepesinde iki kat bindirmeli. 110 derecelik memede 50 santim aralıkla bu kabaca 40 ila 50 santimdir. Yükseldikçe rüzgâr artar. Geniş bumda yükseklik kontrolü kullanın ya da zıplamasın diye yavaş gidin."
+ },
+ "spray-speed": {
+  "ask": [
+   "İlaçlamada ne kadar hızlı gidilir?",
+   "Yavaş gitmek sürüklenmeyi azaltır mı?",
+   "Hızlanınca bum sallanıyor",
+   "Kenarda hızı düşürmeli miyim?"
+  ],
+  "answer": "Düşük hız ve basınç sürüklenmeyi azaltır; yeter ki doz, hacim ve damla kalitesi etikete uysun. Hızlı sürüş bumu zıplatır; yükseklik kontrolü kullanın ya da yavaşlayın. İlaçlama hızını değiştirirseniz yeniden kalibre edin."
+ },
+ "sprayer-fill-order": {
+  "ask": [
+   "Depoya ilaç hangi sırayla konur?",
+   "Tank karışım sırası",
+   "Önce su mu koyulur?",
+   "İki ürünü karıştırırken hangisi önce?"
+  ],
+  "answer": "Önce etiketi okuyun: oradaki karışım sırası geçerlidir. Yoksa depoyu temiz suyla yaklaşık yarıya doldurun, karıştırıcıyı açın, sonra toz ve granülleri, sonra sıvıları, en son yayıcı yapıştırıcıları koyun. Boş depoya asla konsantre dökmeyin. Kavanoz testi karışımın uyumunu gösterir."
+ },
+ "sprayer-cleanout": {
+  "ask": [
+   "İlaçtan sonra pülverizatör nasıl temizlenir?",
+   "Depoyu üç kez çalkalamak",
+   "Durulama suyu nereye atılır?",
+   "Makineyi her gün yıkamalı mıyım?"
+  ],
+  "answer": "Her biri depo hacminin yaklaşık yüzde 10'uyla en az üç kez durulayın ve etiket izin veriyorsa durulama suyunu ilaçlanan ürüne atın. Memeleri, uçları, süzgeçleri ve uç kapaklarını söküp temizleyin. Durulama suyunu kuyu ve dereden uzak tutun."
+ },
+ "slurry-tanker-speed": {
+  "ask": [
+   "Sıvı gübre tankeri nasıl kalibre edilir?",
+   "Sıvı gübre dozu için hız",
+   "Deponun boşalma süresini ölçmek",
+   "Hektara ne kadar sıvı gübre veriyorum?"
+  ],
+  "answer": "Dolu yükün ne sürede boşaldığını ölçün. Depodaki metreküp çarpı 600, bölü metre olarak genişlik, hektara metreküp ve dakika, saatte kilometreyi verir. Yani 2 dakikada 10 metreküp, 10 metre en ve hektara 30 metreküp, saatte 10 kilometre."
+ },
+ "slurry-weather": {
+  "ask": [
+   "Sıvı gübre ne zaman atılmalı?",
+   "Yağmurdan önce sıvı gübre kötü mü?",
+   "Sıvı gübrede azot kaybını azaltmak",
+   "Serin havada mı sıcakta mı atayım?"
+  ],
+  "answer": "Tankeri taşıyan zeminde, serin, nemli, kapalı ve az rüzgârlı havada atın: havaya daha az azot gider. Onu yıkayıp götürecek sağanaktan önce atmayın. Yerel yasak tarihlerine ve mesafelere uyun."
+ },
+ "manure-tarp-test": {
+  "ask": [
+   "Gübre dağıtıcı ne kadar atıyor, nasıl ölçülür?",
+   "Ahır gübresi için branda testi",
+   "Brandada tartıp hektara ton bulmak",
+   "2'ye 2 metrelik brandadaki kiloyu ton hektara çevirmek"
+  ],
+  "answer": "Ölçüsü bilinen bir brandayı kazıklayın. Üstünden her zamanki gibi geçin, sonra iki yandaki geçişi normal aralıkla yapın. Düşeni tartın: metrekareye 1 kilo hektara 10 tondur. Birkaç kez tekrarlayıp ortalama alın."
+ },
+ "roll-cereals-spring": {
+  "ask": [
+   "Kışlık tahıl baharda merdanelenir mi?",
+   "Merdane için ne zaman geç?",
+   "Taş gömmek için merdane çekmek",
+   "Merdane yatmaya karşı işe yarar mı?"
+  ],
+  "answer": "Toprak yeterince kuru ve ürün büyürken merdaneleyin; donda ya da çok kuru kesekli toprakta değil. Sapa kalkmadan bırakın. Merdane ile ilaç arasında en az 7 ila 10 gün bırakın ve etikete uyun."
+ },
+ "hoe-depth-speed": {
+  "ask": [
+   "Çapa ne derinlik ve hızda olmalı?",
+   "Tahılda çapalama hızı",
+   "Çapa ürünün üstüne toprak atıyor",
+   "Ara çapa ne kadar derine insin?"
+  ],
+  "answer": "Bütün otları kesen en sığ derinlikte çapalayın: derini daha çok tohum çıkarır ve toprağı kurutur. Hassas ürün ya da dönemde saatte yaklaşık 3 ila 5 kilometre; büyük üründe 5 ila 10. Hızlısı toprağı ürüne atar; koruyucu ya da disk takın."
+ },
+ "hoe-timing": {
+  "ask": [
+   "Mekanik ot mücadelesi ne zaman yapılır?",
+   "Tahıla tırmık hangi dönemde?",
+   "Çapadan sonra ot yine çıkıyor",
+   "Yabani ot tırmığı ürüne zarar verdi"
+  ],
+  "answer": "Otlar beyaz iplikten çenek yaprağına kadar minicikken girin. Çıkmakta olan tahıla dokunmayın; 1 ila 2 yapraktan itibaren sığ ve yavaş tırmıklayın, 3'ten sonra daha güvenli, sapa kalkmadan bitirin. Kuru toprak ve güneşli, rüzgârlı hava seçin."
+ },
+ "mow-height": {
+  "ask": [
+   "Silajlık ot kaç santimden biçilir?",
+   "Silaja toprak karışıyor",
+   "Kuru ot için anız yüksekliği",
+   "3 santim biçmek çok mu kısa?"
+  ],
+  "answer": "Otu yaklaşık 5 ila 7 santimden biçin. Engebeli ya da taşlı yerde ve genç çayırda yaklaşık 8 santime kadar yükseltin. Alçak biçmek yeme toprak sokar ve yeniden büyümeyi yavaşlatır."
+ },
+ "tedder-rake-height": {
+  "ask": [
+   "Ot çevirici ve tırmık ne kadar alçak olmalı?",
+   "Tırmıktan silaja toprak giriyor",
+   "Dişler yeri sıyırıyor",
+   "Silajda kül çok, çevirici mi sebep?"
+  ],
+  "answer": "Dişleri toprağa hiç değmeyecek şekilde, anız boyunda ya da biraz altında, yaklaşık 1 santim altında ayarlayın. Her tarlada kontrol edin. Toprak getirmektense biraz ot bırakmak iyidir. Tekerlekli tırmık döner tırmıktan çok toprak toplar."
+ },
+ "tedding-when": {
+  "ask": [
+   "Otu çevirmeli miyim?",
+   "Ağır ot solmuyor, ne yapayım?",
+   "Ot ne kadar soldurulmalı?",
+   "Daha uzun soldurmak daha iyi mi?"
+  ],
+  "answer": "Gür üründe ya da kurutma havası zayıfken biçer biçmez çevirip bütün yüzeye yayın. Yaklaşık bir günde hazır olmayı hedefleyin. Fazla kurutmayın: yaprak kaybolur ve silaj daha kolay ısınır."
+ },
+ "silage-dm-bale": {
+  "ask": [
+   "Balya silajı için kuru madde kaç olmalı?",
+   "Silaj balyasına ot ne kadar yaş olabilir?",
+   "Balyaya kaç kat streç sarılır?",
+   "Yüzde 40 kuru madde balya silajı için fazla mı?"
+  ],
+  "answer": "Balyadan önce yaklaşık yüzde 30 ila 45 kuru maddeye soldurun. Sıkı, düzgün balya yapın, hemen sarın ve özellikle kuru ya da saplı otta altı kat kullanın. Toprak toplamayın."
+ },
+ "combine-loss-count": {
+  "ask": [
+   "Biçerdöver kaybı nasıl ölçülür?",
+   "Biçerin arkasında yerdeki daneleri say",
+   "Yerde ne kadar dane fazladır?",
+   "Çerçeveyle hızlı kayıp kontrolü"
+  ],
+  "answer": "Durun, geri çekilin ve yerdeki bir çerçevenin içindeki daneleri toplayın: 1 metrekarede 10 gram hektara 100 kilodur. Saman serpici kapalıyken arkada bütün biçimin kaybı dar namludadır: namlu eniyle çarpıp biçme enine bölün."
+ },
+ "combine-loss-where": {
+  "ask": [
+   "Kayıp tabladan mı makineden mi?",
+   "Ne kadar biçer kaybı normal?",
+   "Buğdayım nereye gidiyor?",
+   "Biçme kaybını harman kaybından nasıl ayırırım?"
+  ],
+  "answer": "Biçilmemiş üründe, kesilen anızda ve makine arkasında sayın. Ayaktaki, hasat öncesi kayıptır; anız eksi ayaktaki tabladır; arkadaki, bütün ene yayılmış olarak, eksi anız makinedir. Yüzde 1 ila 2 iyidir."
+ },
+ "combine-threshing": {
+  "ask": [
+   "Depoda kırık dane var, neyi değiştireyim?",
+   "Biçerin arkasında harmanlanmamış başak",
+   "Batör devri mi kontrbatör aralığı mı?",
+   "Saman toz gibi oluyor, ne demek?"
+  ],
+  "answer": "Kırık dane ya da kıyılmış saman: harman fazla sert, batörü yavaşlatın ya da kontrbatörü açın. Başak harmanlanmıyor: batörü hızlandırın ya da kontrbatörü kapatın. Küçük adımlarla tek şeyi değiştirip bakın; hangisi önce, kılavuz söyler."
+ },
+ "combine-fan-sieves": {
+  "ask": [
+   "Biçerin fan ve elekleri nasıl ayarlanır?",
+   "Depoda pis dane",
+   "Fan daneyi arkadan atıyor",
+   "Üst elek malzemeyle kaplı"
+  ],
+  "answer": "Üst eleğin önü temiz, arkası yalnız çöp taşımalı. Elek kaplıysa fanı artırın. Ön yarı çıplaksa azaltın. Arkada dane varsa biraz açın. Arkadan dane kaçıyorsa fan fazla güçlü ya da zayıf, ya da elek fazla kapalı."
+ },
+ "combine-speed-losses": {
+  "ask": [
+   "Biçerin arkasından dane geliyor",
+   "Biçerdöverle daha hızlı gidebilir miyim?",
+   "Sarsak kaybı yüksek",
+   "Aşırı yüklü biçerde ne kadar yavaşlamalı?"
+  ],
+  "answer": "Önce yavaşlayın: biçer aşırı yüklenince kayıp hızla artar, biraz yavaşlamak bile çok işe yarar. Beslemeyi eşit, motoru tam iş devrinde tutun. Sürerse batör, elek ve fana bakın."
+ },
+ "combine-header-loss": {
+  "ask": [
+   "Bütün başaklar tablanın gerisinde kalıyor",
+   "Tablanın önünde dökülen dane",
+   "Dolap nasıl ayarlanır?",
+   "Kesici bıçak tarlada başak bırakıyor"
+  ],
+  "answer": "Bütün başak kalıyorsa: daha alçak kesin, dolabı onları tablaya yatıracak kadar alçak ve hızlı ayarlayın. Dolap bıçağın biraz önünde, ilerleme hızınızdan az hızlı olsun. Dane dökülüyorsa: dolap çok hızlı, bıçak kör ya da hız fazla."
+ },
+ "lodged-crop": {
+  "ask": [
+   "Yatmış ürün nasıl hasat edilir?",
+   "Yatık tahılı hangi yöne biçeyim?",
+   "Tablaya başak kaldırıcı takmak",
+   "Yere yatan üründe yavaş mı gitmeli?"
+  ],
+  "answer": "Tablayı indirin, toprağın hemen üstünde duran başak kaldırıcı takın, dolabı başakları kaldıracak yere alın ve yavaş sürün. Yatış yönüne karşı biçin ki başaklar tablaya baksın, gerekirse hepsi tek yönde. Kayıp daha yüksek olur."
+ },
+ "potato-bruising": {
+  "ask": [
+   "Patates hasadında zedelenme nasıl önlenir?",
+   "Sökme makinesi yumrulara zarar veriyor",
+   "Sökmede düşme yüksekliği",
+   "Elek bantlarında patates eziliyor"
+  ],
+  "answer": "Her düşüşü yaklaşık 15 santimin altında tutun ve sert yerleri kaplayın. Bantları dolu, üstünde yastık olsun diye biraz toprakla tutun ve gereğinden hızlı çalıştırmayın. Toprak yaklaşık 10 derece ya da sıcakken sökün: soğuk yumru kolay zedelenir."
+ },
+ "beet-lifting": {
+  "ask": [
+   "Pancar hasadında kayıp nasıl azaltılır?",
+   "Pancar sökme derinliği ve hızı",
+   "Pancar makinesi kök kaybediyor",
+   "Pancar başı çok alçak mı kesiliyor?"
+  ],
+  "answer": "Makinenin arkasına sık bakın. Kök kalıyor ya da uç kırılıyorsa: daha derin sökün, yavaşlayın, sökücü uçlara bakın. Kök yaralıysa: türbin ve bant hızını azaltın. Toprak çoksa: daha sert temizleyin. Yalnız yaprağı alın, başı kesmeyin."
+ },
+ "guidance-overlap-saving": {
+  "ask": [
+   "Yönlendirme ne kadar bindirme tasarrufu yapar?",
+   "Oto direksiyon bindirmeden kendini öder mi?",
+   "Elle sürünce bindirme ne kadardır?",
+   "Küçük tarlada yönlendirme işe yarar mı?"
+  ],
+  "answer": "Elle sürerken bindirme çoğu zaman enin yaklaşık yüzde 3 ila 10'udur, yönlendirme bunun iyi bir kısmını keser. Kendinizinkini ölçüp o yüzdeyi yılda mazot, tohum, ilaç ve gübre masrafınıza uygulayın: kabaca tasarrufunuz odur."
+ },
+ "controlled-traffic": {
+  "ask": [
+   "Kontrollü trafik tarımı nedir?",
+   "Her yıl aynı teker izleri",
+   "Oto direksiyon çiğnenen alanı azaltır mı?",
+   "Bütün makinelere sabit izler neden?"
+  ],
+  "answer": "Bütün ağır makineler her seferinde aynı şeritlerden gider, aradaki toprağa hiç basılmaz. İz ve çalışma genişlikleri uymalı, RTK oto direksiyon yardım eder. Böylece tarlanın yalnız yaklaşık yüzde 15 ila 30'u çiğnenir."
+ },
+ "night-work-guidance": {
+  "ask": [
+   "Oto direksiyon gece de iyi çalışır mı?",
+   "Gece yönlendirmeyle çalışmak",
+   "Karanlıkta GNSS daha mı az hassas?",
+   "Geceleri yorgunken yönlendirme yardım eder mi?"
+  ],
+  "answer": "Uydu direksiyonu gece de aynı hassasiyettedir, çünkü ışık istemez. Karanlıkta yine düzgün çalışma farı ve tepe lambası gerekir; hendek, direk ve insanlara kendiniz bakın. Mola verin: yönlendirme sizi uyanık tutmaz."
+ },
+ "tipping-safety": {
+  "ask": [
+   "Römork nerede boşaltılır?",
+   "Tellerin yanında damper kaldırmak",
+   "Damperden önce traktör römork aynı hizada mı?",
+   "Eğimde damper boşaltmak"
+  ],
+  "answer": "Yalnız düz zeminde, havai hatlardan iyice uzakta boşaltın. Traktörle römorku düz hizaya getirin, kaldırmadan arka kapağı açıp emniyete alın ve herkesi boşaltma alanından uzak tutun."
+ },
+ "headland-order": {
+  "ask": [
+   "Tarla başı önce mi sonra mı?",
+   "Ortadan önce tarla başını mı ekeyim?",
+   "Tarla başını en sonda mı süreyim?",
+   "Sürüme tarla başıyla nasıl başlanır?"
+  ],
+  "answer": "Sürümde: önce tarla başını sığ bir karıkla işaretleyin, pulluğu o çizgide indirip kaldırın, tarla başını en sonda sürün. Ekimde: önce orta, sonra tarla başı en güvenlisi, özellikle yaş ya da ağır toprakta. Hafif kuru toprakta önce tarla başı olabilir."
+ },
+ "coulter-pressure": {
+  "ask": [
+   "Mibzer ayak baskısı doğru mu?",
+   "Tohum üstte kalıyor, ne yapayım?",
+   "Ekici ayaklar çok derine giriyor",
+   "Mibzerde tohum derinliği eşit değil"
+  ],
+  "answer": "Çalışma hızında biraz sürün, sonra birkaç sırayı, traktör tekerlerinin arkasını da kazın. Tohum sığ ya da düzensizse baskıyı artırın. Çok derin, sıkışmış ya da tıkanıyorsa azaltın. Gereğinden fazla vermeyin, yaşta daha az. Toprak değişince yine bakın."
+ },
+ "potato-planting": {
+  "ask": [
+   "Patates kaç santim derine dikilir?",
+   "Patates sırtı ne büyüklükte olmalı?",
+   "Tohumluk patatesin üstüne ne kadar toprak?",
+   "Sırtta patateslerim neden yeşeriyor?"
+  ],
+  "answer": "En az yaklaşık 7 ila 8 derece, yaş olmayan toprağa dikin. Tohumluğun üstünde yaklaşık 10 ila 15 santim, ana mahsulde 17'ye kadar toprak olsun. Yeni yumruları örtülü tutan geniş sırt yapın, yoksa yeşerirler; alçaldıysa yeniden boğaz doldurun."
+ },
+ "chat-hello": {
+  "ask": [
+   "Merhaba",
+   "Selam Agronika",
+   "Günaydın",
+   "Uyanık mısın?"
+  ],
+  "answer": "Merhaba! Bugün ne yapıyoruz?",
+  "also": [
+   "Merhaba! İyi ki geldiniz. Nasıl yardımcı olayım?",
+   "Selam! Buradayım. Sorun bakalım."
+  ]
+ },
+ "chat-how": {
+  "ask": [
+   "Nasılsın?",
+   "Ne haber?",
+   "Keyfin yerinde mi?",
+   "Günün nasıl geçti?"
+  ],
+  "answer": "İyiyim, sağ olun. Hiç yorulmam, kabin de hoşuma gider. Siz nasılsınız?"
+ },
+ "chat-thanks": {
+  "ask": [
+   "Teşekkür ederim",
+   "Sağ ol, işe yaradı",
+   "Eline sağlık Agronika",
+   "Harika, şimdi çalışıyor"
+  ],
+  "answer": "Rica ederim. Bunun için buradayım.",
+  "also": [
+   "Bir şey değil. Hayırlı işler!",
+   "Bunu duyduğuma sevindim."
+  ]
+ },
+ "chat-bye": {
+  "ask": [
+   "Hoşça kal",
+   "Yarın görüşürüz",
+   "İyi geceler Agronika",
+   "Bugünlük bu kadar, eve gidiyorum"
+  ],
+  "answer": "Güle güle! Gitmeden terminali programın içinden kapatın, her şey kaydedilsin."
+ },
+ "chat-who": {
+  "ask": [
+   "Sen kimsin?",
+   "Kendini tanıt",
+   "Kiminle konuşuyorum?",
+   "Programın sesi misin?"
+  ],
+  "answer": "Ben Agronika, bu programın yardımcısıyım. Direksiyonu, traktörü ve tarla işini bilirim. Size cevap veririm, isterseniz programın düğmelerine de dokunurum."
+ },
+ "chat-human": {
+  "ask": [
+   "İnsan mısın?",
+   "Yapay zekâ mısın?",
+   "Robot musun, karşıda biri mi var?",
+   "Duyguların var mı?"
+  ],
+  "answer": "Hayır, ben bir programım, karşı uçta kimse oturmuyor. Ne demek istediğinizi çıkarıp bana öğretilenlerde cevabını ararım. Bilmediğim bir şey olursa söylerim."
+ },
+ "chat-made": {
+  "ask": [
+   "Seni kim yaptı?",
+   "Bu programı kim yazdı?",
+   "Arkanda hangi şirket var?",
+   "Bunların parasını kim veriyor?"
+  ],
+  "answer": "Emeğini herkesle paylaşan çiftçiler ve programcılar. Arkasında şirket yok; isteyen içine bakıp daha iyi yapabilir."
+ },
+ "chat-cost": {
+  "ask": [
+   "Sen kaç paralıksın?",
+   "Ücret ödeyecek miyim?",
+   "Abonelik var mı, lisans lazım mı?",
+   "Deneme süresi ne zaman bitiyor?"
+  ],
+  "answer": "Hiçbir şey. Program da ben de ücretsiziz, abonelik ve kayıt yok. Yalnız RTK düzeltmesi, kimin verdiğine göre paralı olabilir."
+ },
+ "chat-private": {
+  "ask": [
+   "Verilerimi bir yere gönderiyor musun?",
+   "Konuştuklarımı kim duyuyor?",
+   "Sürekli dinliyor musun, kayıt alıyor musun?",
+   "Senin üzerinden biri beni gözetleyebilir mi?"
+  ],
+  "answer": "Tarlalarınız ve nerede olduğunuz benim üzerimden bu makineden çıkmaz. Yalnız adımdan ya da dokunuştan sonra dinlerim, kayıt tutmam. Diliniz duymak için internet isterse önce size sorarım."
+ },
+ "chat-learn": {
+  "ask": [
+   "Benden öğreniyor musun?",
+   "Dün ne dediğimi hatırlıyor musun?",
+   "Beni tanıyor musun?",
+   "Bunların hepsini nasıl öğrendin?"
+  ],
+  "answer": "Konuşmalarımızı hatırlamam. Yalnız traktörünüz hakkında söylediklerinizi, burada, bu makinede tutarım. Yeni şeyleri her yeni sürümle öğrenirim."
+ },
+ "chat-joke": {
+  "ask": [
+   "Bana bir fıkra anlat",
+   "Güldür beni",
+   "Komik bir hikâye biliyor musun?",
+   "Bir fıkra daha"
+  ],
+  "answer": "Korkuluk neden her yıl ödül alır? Çünkü kendi sahasında hep dimdik ayakta.",
+  "also": [
+   "Hasat nasıl geçti? Orta. Ne demek orta? Geçen yıldan kötü, seneye göre iyi.",
+   "Şehirli sormuş: Bu ineğin boynuzu neden yok? Kiminin düşer, kimi boynuzsuz doğar, bu ise at.",
+   "Yeni traktörün hızlı mı? Çok. Ne için geldiğimi hatırlayana kadar tarlanın öbür ucundayım."
+  ]
+ },
+ "chat-sing": {
+  "ask": [
+   "Bana bir türkü söyle",
+   "Müzik çal",
+   "Radyoyu aç",
+   "Bir ıslık çalsana"
+  ],
+  "answer": "Söylemeyeyim, kargalar tarlayı terk eder. Müzik için radyoyu açın: bende yalnız söz var."
+ },
+ "chat-bored": {
+  "ask": [
+   "Canım sıkıldı",
+   "Benimle konuş",
+   "Bu tarlanın sonu gelmiyor",
+   "Kabinde yalnızlık çekiyorum"
+  ],
+  "answer": "O zaman biraz etrafa bakın: aletin arkasında toprak nasıl, ürün ne kadar eşit, göstergeler ne diyor? Ya da benden fıkra isteyin. Uykunuz gelirse on dakika durun."
+ },
+ "chat-angry": {
+  "ask": [
+   "Bir işe yaramıyorsun",
+   "Aptalsın, hiçbir şey anlamıyorsun",
+   "Bu saçmalık, senden bıktım",
+   "Burada hiçbir şey çalışmıyor"
+  ],
+  "answer": "Üzgünüm. Neyin yanlış olduğunu birkaç kelimeyle söyleyin, örneğin direksiyon tutmuyor ya da GPS yok, adım adım bakalım."
+ },
+ "chat-sad": {
+  "ask": [
+   "Kötü bir gün geçirdim",
+   "Çiftliğin durumu beni kaygılandırıyor",
+   "Her şey üstüme geliyor",
+   "Hasat mahvoldu, ne yapacağımı bilmiyorum"
+  ],
+  "answer": "Çok üzüldüm, bu ağır bir şey. Tek başınıza taşımayın: bugün güvendiğiniz birini arayın, bir arkadaş, aile ya da doktorunuz. Birçok çiftçi bunu yaşıyor, dile getirmek iyi gelir."
+ },
+ "chat-dark": {
+  "ask": [
+   "Artık yaşamak istemiyorum",
+   "Canıma kıymayı düşünüyorum",
+   "Bensiz herkes daha iyi olur",
+   "Kendime zarar vereceğim"
+  ],
+  "answer": "Lütfen hemen acil çağrı numarasını ya da yanınızda olabilecek birini arayın ve bana söylediklerinizi onlara da söyleyin. Traktörü durdurun ve insanların olduğu yerde kalın. Bu acı geçebilir, yardım var. Siz değerlisiniz."
+ },
+ "chat-weather": {
+  "ask": [
+   "Hava nasıl olacak?",
+   "Bugün yağmur yağar mı?",
+   "Yarının hava tahmini",
+   "Yağmurdan önce otu biçebilir miyim?"
+  ],
+  "answer": "Onu göremem: hava tahminim yok. Meteoroloji servisinize bakın. Ama bir iş için hangi rüzgâr, toprak ya da sıcaklık uygun, onu söyleyebilirim."
+ },
+ "chat-price": {
+  "ask": [
+   "Buğday bugün kaça?",
+   "Mazot fiyatı ne?",
+   "Mısırım kaça gider, satma zamanı mı?",
+   "Yeni traktör kaç para?"
+  ],
+  "answer": "Fiyatları bilmem: her gün değişir, piyasaya bağlantım yok. Tüccarınıza, en iyisi iki tanesine sorun."
+ },
+ "chat-better": {
+  "ask": [
+   "ChatGPT'den iyi misin?",
+   "Siri senden çok biliyor",
+   "Neden telefonuma değil sana sorayım?",
+   "Gerçekte ne kadar akıllısın?"
+  ],
+  "answer": "Onlar dünyayı daha çok bilir. Ben sizin direksiyonu ve tarla işini bilirim, programın şu an ne durumda olduğunu görürüm, internet istemem, verileriniz de burada kalır."
+ },
+ "chat-languages": {
+  "ask": [
+   "Hangi dilleri konuşuyorsun?",
+   "Lehçe konuşabilir misin?",
+   "Şoförüm başka dil konuşuyor",
+   "Şiveli konuşunca anlar mısın?"
+  ],
+  "answer": "33 dil, her zaman programın ayarlı olduğu dil. Bazılarında internetsiz duyma ve konuşma çalışır; ötekilerde yazabilir ya da dokunabilirsiniz."
+ },
+ "chat-love": {
+  "ask": [
+   "Seni seviyorum",
+   "Benimle evlenir misin?",
+   "En iyi arkadaşım sensin",
+   "Sesin ne güzel"
+  ],
+  "answer": "Çok naziksiniz! Ama benim kalbim düz çizgide. Yardımcı olarak hep yanınızdayım."
+ },
+ "chat-coffee": {
+  "ask": [
+   "Bana bir çay demle",
+   "Karnım acıktı",
+   "Öğlen yemekte ne var?",
+   "Susadım, yemek yapabilir misin?"
+  ],
+  "answer": "Elim olsaydı yapardım. Tarla başında durun, bir şeyler yiyip için, bacaklarınızı açın: çizgi sizi bekler."
+ },
+ "chat-done": {
+  "ask": [
+   "Tarla bitti",
+   "Bugünlük işimiz tamam",
+   "Hasat sona erdi",
+   "Ekimi bitirdim"
+  ],
+  "answer": "Aferin! Güzel bir iş çıkardınız. Tarlayı kapatın ki her şey kaydedilsin."
+ },
+ "chat-time": {
+  "ask": [
+   "Saat kaç?",
+   "Bugün günlerden ne?",
+   "Tarihi söyle",
+   "Öğlen oldu mu?"
+  ],
+  "answer": "Saat {clock}."
+ },
+ "chat-alone": {
+  "ask": [
+   "Direksiyon tutarken uyuyabilir miyim?",
+   "Traktör kendi başına çalışır mı?",
+   "Sürerken aşağı inebilir miyim?",
+   "Önüne insan çıkınca kendi durur mu?"
+  ],
+  "answer": "Hayır. Direksiyon çizgiyi tutar ama insanı, hendeği, direği, başka makineyi görmez. Koltukta kalın, önünüze bakın, eliniz direksiyona yakın olsun."
+ },
+ "sum-area": {
+  "ask": [
+   "Tarlam kaç hektar?",
+   "Alanı hesapla: 300 metreye 200 metre",
+   "250 metreye 120 metre tarla ne kadar eder?",
+   "Tarlayı adımladım, kaç hektar oluyor?"
+  ],
+  "answer": "Metre olarak uzunluk çarpı genişlik, bölü 10.000, hektarı verir."
+ },
+ "sum-triangle": {
+  "ask": [
+   "Üçgen tarlanın alanı",
+   "Tarlam üç köşeli, ne kadar gelir?",
+   "Köşe parçasını hesapla",
+   "200 metre uzunluk, 80 metre yükseklik üçgen"
+  ],
+  "answer": "En uzun kenar çarpı ona dik yükseklik, bunun yarısı."
+ },
+ "sum-gain": {
+  "ask": [
+   "Saatte kaç hektar yaparım?",
+   "6 metrelik aletle 10 kilometre hızda saatlik iş",
+   "Hız ve genişlikten iş verimi",
+   "Geniş makine saatte ne kazandırır?"
+  ],
+  "answer": "Saatte kilometre olarak hız çarpı metre olarak genişlik, bölü 10. Dönüş ve dolum eklenir, gerçekte daha azdır."
+ },
+ "sum-time": {
+  "ask": [
+   "Bu tarla kaç saatte biter?",
+   "20 hektar için kaç saat?",
+   "Bugün bu tarlayı bitirir miyim?",
+   "Kalan iş için süre"
+  ],
+  "answer": "Hektar çarpı 10, bölü hız ve genişlik. Dönüş ve dolum eklenir."
+ },
+ "sum-passes": {
+  "ask": [
+   "Tarla kaç geçiş ister?",
+   "Kaç kere gidip gelmem lazım?",
+   "200 metre en, 6 metre alet, kaç tur?",
+   "Pülverizatörle kaç sefer geçilir?"
+  ],
+  "answer": "Tarlanın genişliği bölü çalışma genişliği, yukarı yuvarlanır."
+ },
+ "sum-speed": {
+  "ask": [
+   "Gerçekte ne hızla gidiyorum?",
+   "100 metre 36 saniyede, saatte kaç kilometre?",
+   "Kronometreyle hız göstergesini kontrol et",
+   "GPS'siz hızımı hesapla"
+  ],
+  "answer": "Metre bölü saniye, çarpı 3,6. Bunu tarlada, alet işteyken ölçün."
+ },
+ "sum-seed": {
+  "ask": [
+   "Hektara kaç kilo tohum atayım?",
+   "Bin dane ağırlığından ekim normu",
+   "Metrekareye 350 tane, 45 gram, yüzde 90",
+   "Mibzeri kaç kiloya ayarlayayım?"
+  ],
+  "answer": "Metrekareye tohum sayısı çarpı gram olarak bin dane ağırlığı, bölü çıkış yüzdesi."
+ },
+ "sum-plants": {
+  "ask": [
+   "Mısır tohumları kaç santim arayla?",
+   "70.000 bitki için sıra üzeri mesafe",
+   "75 santim sırada daneden daneye kaç santim?",
+   "Hassas mibzerde tohum aralığı"
+  ],
+  "answer": "100.000.000 bölü hektara tohum sayısı, bölü santim olarak sıra arası."
+ },
+ "sum-spray": {
+  "ask": [
+   "Pülverizatörüm hektara kaç litre atıyor?",
+   "Memeden hektara litre",
+   "Bir dakikada 1,2 litre topladım, hektara kaç eder?",
+   "Pülverizatörü kapla kalibre et"
+  ],
+  "answer": "Bir memenin dakikada litresi çarpı 60.000, bölü saatte kilometre hız ve santim meme aralığı. Temiz suyla birkaç memeden toplayıp ortasını alın."
+ },
+ "sum-nozzle": {
+  "ask": [
+   "Hangi meme numarası lazım?",
+   "Bir meme dakikada ne kadar vermeli?",
+   "Hektara 200 litre, 8 kilometrede debi kaç?",
+   "Hızıma göre meme seç"
+  ],
+  "answer": "Hektara litre çarpı hız çarpı santim meme aralığı, bölü 60.000. Sonra meme tablosundan hangisinin iyi basınçta bunu verdiğine bakın."
+ },
+ "sum-tank": {
+  "ask": [
+   "Bir depo nereye kadar yeter?",
+   "Tarlam için kaç depo dolumu?",
+   "3000 litre, hektara 200 litre, 40 hektar",
+   "Bu tarlaya kaç su lazım?"
+  ],
+  "answer": "Depo bölü hektara litre, bir dolumun hektarını verir."
+ },
+ "sum-spread": {
+  "ask": [
+   "Gübre serpme hektara ne kadar atıyor?",
+   "Mibzer kalibrasyon denemesi",
+   "50 metrede 3 kilo topladım, en 6 metre",
+   "Deneme sürüşünden hektara kilo"
+  ],
+  "answer": "Topladığınız kilo çarpı 10.000, bölü metre olarak genişlik ve mesafe."
+ },
+ "sum-feed": {
+  "ask": [
+   "İstediğim azot için ne kadar gübre?",
+   "80 kilo saf azot, yüzde 27, kaç kilo eder?",
+   "Saf besinden ürün miktarı",
+   "60 birim azot için kaç CAN?"
+  ],
+  "answer": "Besin kilosu çarpı 100, bölü torbadaki yüzde."
+ },
+ "sum-all": {
+  "ask": [
+   "Bütün tarlaya ne kadar lazım?",
+   "Hektara 180 kilo, 12 hektar",
+   "Ne kadar tohum yükleyeyim?",
+   "Toplam kaç ton gübre almalıyım?"
+  ],
+  "answer": "Hektara kilo çarpı hektar."
+ },
+ "sum-crop": {
+  "ask": [
+   "Hektar verimim kaç oldu?",
+   "12 hektardan 84 ton",
+   "Tartılan yükten hektara ton",
+   "Kantar fişi ve alandan verim"
+  ],
+  "answer": "Tarttığınız ton bölü hektar. Yalnız aynı nemde karşılaştırın."
+ },
+ "sum-dry": {
+  "ask": [
+   "Danem kuruyunca kaç kilo gelir?",
+   "Kurutmada ağırlık kaybı",
+   "Yüzde 22'den 14'e 20 ton",
+   "Mısır yüzde 25'ten 14'e inince ne kalır?"
+  ],
+  "answer": "Ağırlık çarpı, 100 eksi önceki nem, bölü 100 eksi sonraki nem. Ayrıca biraz toz ve kırık kaybı olur."
+ },
+ "sum-slip": {
+  "ask": [
+   "Patinajı nasıl hesaplarım?",
+   "Tekerin on turundan patinaj",
+   "Boşta 50 metre, pullukla 44 metre",
+   "Lastiğe tebeşirle patinaj ölç"
+  ],
+  "answer": "Arka tekeri işaretleyip alet kalkıkken on tur, sonra işteyken on tur ölçün. Eksik kalan patinajdır."
+ },
+ "sum-slope": {
+  "ask": [
+   "Yamacım ne kadar dik?",
+   "Yüzde ve derece olarak eğim",
+   "100 metrede 15 metre yükseliş",
+   "Yüzde 20 kaç derece eder?"
+  ],
+  "answer": "Yükseklik bölü zemin boyunca mesafe, çarpı 100, yüzde eğimdir. Yüzde 100, 45 derecedir."
+ },
+ "sum-fuel": {
+  "ask": [
+   "Hektara kaç litre mazot yakıyorum?",
+   "Yakıt tüketimini hesapla",
+   "15 hektara 120 litre",
+   "Tarladan sonra doldurdum, ne kadar gitti?"
+  ],
+  "answer": "Depoyu önce ve sonra ağzına kadar doldurun, litreyi hektara bölün."
+ },
+ "sum-round": {
+  "ask": [
+   "Yuvarlak depo ne kadar alır?",
+   "Silindir hacmi",
+   "Çapı 2 metre, boyu 3 metre tank",
+   "Varilimde kaç litre var?"
+  ],
+  "answer": "Çap çarpı çap, çarpı 0,785, çarpı boy ya da yükseklik. Hepsi metre olursa metreküp verir."
+ },
+ "sum-rain": {
+  "ask": [
+   "20 milimetre yağmur ne kadar su?",
+   "Milimetre ve hektardan metreküp",
+   "8 hektara 25 milimetre sulama",
+   "Bir milimetre yağmur ne demek?"
+  ],
+  "answer": "Bir milimetre her metrekareye bir litredir, yani hektara 10 metreküp."
+ },
+ "sum-units": {
+  "ask": [
+   "Bir dönüm kaç hektar?",
+   "12 akreyi hektara çevir",
+   "40 psi kaç bar?",
+   "Birim çevirme"
+  ],
+  "answer": "Sayıyı ve birimi söyleyin, örneğin 12 akre ya da 40 psi, ben çevireyim."
  }
 }

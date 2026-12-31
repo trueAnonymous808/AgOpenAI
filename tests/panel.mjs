@@ -78,7 +78,7 @@ async function browser(folder, sound) {
       const down = async s => mouse('mousePressed', await at(s)), up = async s => mouse('mouseReleased', await at(s));
       // As a person touches: two touches within 0.4 s on the same spot are one that slipped (ui/ask.js), unless that is what is tried.
       let last = 0;
-      return { js, to, at, down, up, async click(s, gap = 450) { await at(s); await sleep(last + gap - Date.now()); last = Date.now(); await down(s); await up(s); }, text: () => js(`() => document.querySelector('.aoa-body').innerText`),
+      return { js, to, at, down, up, async click(s, gap = 450) { await at(s); await sleep(Math.max(0, last + gap - Date.now())); last = Date.now(); await down(s); await up(s); }, text: () => js(`() => document.querySelector('.aoa-body').innerText`),
         async picture(name) { const { data } = await to('Page.captureScreenshot', {}); mkdirSync(join(WORK, 'pictures'), { recursive: true }); writeFileSync(join(WORK, 'pictures', name + '.png'), Buffer.from(data, 'base64')); } };
     },
     // For a case that failed: what its pages show, and what the browser said.
@@ -91,10 +91,10 @@ async function browser(folder, sound) {
   };
 }
 
-// A stand-in for the program on the machine: keeps what it was given, and says one text after the other, the last again and again. [2, text]: it takes 2 s longer.
+// A stand-in for the program on the machine: keeps what it was given, and says one text after the other, the last again and again. [2, text]: it takes 2 s longer. { text, sure: 0.5 }: so sure of each word.
 const hears = (...says) => folder => {
   const windows = process.platform === 'win32', script = join(folder, 'hear.py'), program = join(folder, windows ? 'hear.cmd' : 'hear'), python = windows ? PYTHON.replace(/^\/(\w)\//, '$1:/') : PYTHON;
-  writeFileSync(script, `import os, shutil, sys, time\nn = 0\nwhile os.path.exists(os.path.join(${JSON.stringify(folder)}, f"got{n}.wav")): n += 1\nshutil.copy(sys.argv[-1], os.path.join(${JSON.stringify(folder)}, f"got{n}.wav"))\nsays = ${JSON.stringify(says)}\nsaid = says[min(n, len(says) - 1)]\nif isinstance(said, list): time.sleep(said[0]); said = said[1]\nprint(said)\n`);
+  writeFileSync(script, `import os, shutil, sys, time\nn = 0\nwhile os.path.exists(os.path.join(${JSON.stringify(folder)}, f"got{n}.wav")): n += 1\nshutil.copy(sys.argv[-1], os.path.join(${JSON.stringify(folder)}, f"got{n}.wav"))\nsays = ${JSON.stringify(says)}\nsaid = says[min(n, len(says) - 1)]\nif isinstance(said, list): time.sleep(said[0]); said = said[1]\nif isinstance(said, dict):\n    for w in said['text'].split(): sys.stderr.buffer.write(f' p={said["sure"]:.4f} plog=-1 word_start=true "\u2581{w}"\\n'.encode())\n    said = said['text']\nprint(said)\n`);
   writeFileSync(program, windows ? `@"${python}" -X utf8 "${script}" %*\r\n` : `#!/bin/sh\nexec "${python}" -X utf8 "${script}" "$@"\n`, { mode: 0o755 });
   writeFileSync(join(folder, 'model.bin'), 'x');
   return { program, model: join(folder, 'model.bin') };
@@ -234,6 +234,18 @@ const CASES = {
       await until('softer while the machine looks', () => p.js('() => loud[0] < 0.5'), 30000);
       await until('looked', () => got(1));
       await until('and as loud as before', () => p.js('() => loud[1] === 1'));
+    });
+  },
+  async 'heard badly: it says so, and shows what it heard'() {
+    await stage({ sound: QUESTION, model: async () => assert.fail('it went out'), here: hears({ text: 'Miért nem kormányoz a traktor?', sure: 0.5 }), voices: true }, async ({ open, said }) => {
+      const p = await open('hu'), dim = () => p.js(`() => document.querySelector('.aoa-dim')?.innerText ?? null`);
+      await p.js(PLAYS);
+      await p.click('#st-ask');
+      await p.at(MIC); await p.click(MIC);
+      await until('told', async () => await dim() === HU.dim);
+      assert.equal(await p.js(`() => document.querySelector('.aoa-heard').innerText`), 'Miért nem kormányoz a traktor?');
+      await until('aloud, too', () => said().some(t => t.length > 5 && HU.dim.startsWith(t)), 30000);
+      await p.picture('dim-hu');
     });
   },
   async 'consent, one touch, answer, and no more'() {
@@ -929,6 +941,100 @@ const CASES = {
       assert.ok((await p.text()).includes(DEEDS.text.control));
       await p.js(`() => { m.app = false; }`);
       await until('no program, no tiles', () => p.js(`() => !document.querySelector('.aoa-tile')`));
+    });
+  },
+  // Before anything is mounted: what is on the tractor is touched or told, and from then on the answers are for this tractor.
+  async 'fitting: what is on the tractor, told and touched'() {
+    await stage({ sound: NOTHING, model: async () => ({ text: '' }) }, async ({ open }) => {
+      const p = await open('hu'), F = JSON.parse(readFileSync(join(TOP, 'knowledge/fit/hu.json'), 'utf-8')), T = F.talk;
+      const type = words => p.js(`t => { document.querySelector('.aoa-ask input').value = t; document.querySelector('.aoa-ask button').click(); }`, words), ask = id => p.js(`async t => { [...document.querySelectorAll('.aoa-q')].find(e => e.innerText === t).click(); }`, JSON.parse(readFileSync(join(TOP, 'knowledge/lang/hu.json'), 'utf-8'))[id].ask[0]);
+      const pressed = () => p.js(`() => [...document.querySelectorAll('.aoa-choice [aria-pressed=true]')].map(e => e.innerText)`), has = async (...all) => { const s = await p.text(); for (const [code, is] of all) assert.equal(s.includes(F.points[code]), is, code); };
+      await p.click('#st-ask'); await until('topics', () => p.js(`() => document.querySelectorAll('.aoa-q').length > 5`));
+      await ask('fit-plan'); await until('the talk', async () => (await p.text()).includes(T.how)); assert.deepEqual(await pressed(), []);
+      await type('Csuklós traktorom van, Keya motorral és egy antennával.'); await until('marked', async () => (await pressed()).length === 3); assert.deepEqual(await pressed(), [T.joint, T.keya, T.one]); await p.picture('fit-talk-hu');
+      await button(p, T.v4, '.aoa-way'); await until('touched', async () => (await pressed()).length === 4);
+      await button(p, T.go); await until('the plan', async () => (await p.text()).includes(T.plan)); await p.picture('fit-plan-hu');
+      await has(['sensor-joint', true], ['sensor-axle', false], ['drive-keya', true], ['drive-valve', false], ['antenna-sizes-joint', true], ['grab-valve', false], ['power-pins', true]);
+      await ask('fit-sensor'); await until('the sensor', async () => (await p.text()).includes(F.points['sensor-middle'])); await has(['sensor-joint', true], ['sensor-axle', false]); assert.ok((await p.text()).includes(T.mine));
+      // It is still known when the page is loaded again, and can be changed.
+      const q = await p.js(`() => localStorage.getItem('aoa-fit')`); assert.deepEqual(JSON.parse(q), { frame: 'joint', drive: 'keya', roof: 'one', board: 'v4' });
+    });
+  },
+  // A wrong pin burns the electronics: nothing is said before it is known which board it is, and what was asked for is shown.
+  async 'fitting: the plug of the box, pin by pin'() {
+    await stage({ sound: NOTHING, model: async () => ({ text: '' }) }, async ({ open }) => {
+      const p = await open('hu'), F = JSON.parse(readFileSync(join(TOP, 'knowledge/fit/hu.json'), 'utf-8')), P = F.plug, T = F.talk, says = () => p.js(`() => document.querySelector('.aoa-a')?.innerText || ''`);
+      const pin = n => p.js(`n => [...document.querySelectorAll('.aoa-pin')].find(e => e.innerText === String(n)).click()`, n), title = JSON.parse(readFileSync(join(TOP, 'knowledge/lang/hu.json'), 'utf-8'))['fit-plug'].ask[0];
+      await p.click('#st-ask'); await until('topics', () => p.js(`() => document.querySelectorAll('.aoa-q').length > 5`));
+      await p.js(`t => [...document.querySelectorAll('.aoa-q')].find(e => e.innerText === t).click()`, title); await until('the card', async () => (await p.text()).includes(P.which));
+      assert.equal(await p.js(`() => document.querySelectorAll('.aoa-pin').length`), 0); await p.picture('fit-plug-0-hu');
+      await button(p, T.v4, '.aoa-way'); await until('the pins', () => p.js(`() => document.querySelectorAll('.aoa-pin').length === 23`));
+      assert.deepEqual(await p.js(`() => [...document.querySelectorAll('.aoa-plug div')].map(d => [...d.children].map(e => +e.innerText))`), [[1, 2, 3, 4, 5, 6, 7, 8], [9, 10, 11, 12, 13, 14, 15], [16, 17, 18, 19, 20, 21, 22, 23]]);
+      await pin(18); assert.ok((await says()).includes(P['motor-power'])); await p.picture('fit-plug-hu'); assert.ok(await p.js(`() => { const r = document.querySelector('.aoa-pin').getBoundingClientRect(); return r.width >= 44 && r.height >= 48; }`));
+      await button(p, T.v2, '.aoa-way'); await until('the other board', async () => (await says()).includes(P['can2-high'])); assert.ok(!(await says()).includes(P['motor-power']));
+      await button(p, T.else, '.aoa-way'); await until('unknown', async () => (await p.text()).includes(P.unknown)); assert.equal(await p.js(`() => document.querySelectorAll('.aoa-pin').length`), 0);
+      await p.click('.aoa-body .aoa-back'); await until('menu', () => p.js(`() => !!document.querySelector('.aoa-tile')`));
+    });
+  },
+  // Read from right to left, too: the words turn round, the plug does not.
+  async 'fitting: the plug does not turn round, in any language'() {
+    await stage({ sound: NOTHING, model: async () => ({ text: '' }) }, async ({ open }) => {
+      for (const lang of ['ur', 'ta', 'de']) {
+        const p = await open(lang), F = JSON.parse(readFileSync(join(TOP, `knowledge/fit/${lang}.json`), 'utf-8')), all = JSON.parse(readFileSync(join(TOP, `knowledge/lang/${lang}.json`), 'utf-8'));
+        const fits = async what => assert.deepEqual(await p.js(`() => [...document.querySelectorAll('#aoa-panel, #aoa-panel *')].filter(e => e.scrollWidth > e.clientWidth + 1 && e.clientWidth && getComputedStyle(e).overflowX !== 'visible').map(e => e.className + ': ' + e.innerText.slice(0, 40))`), [], lang + ' ' + what);
+        const ask = id => p.js(`t => [...document.querySelectorAll('.aoa-q')].find(e => e.innerText === t).click()`, all[id].ask[0]);
+        await p.click('#st-ask'); await until('topics', () => p.js(`() => document.querySelectorAll('.aoa-q').length > 5`));
+        await ask('fit-plug'); await until('the card', async () => (await p.text()).includes(F.plug.which)); await fits('which');
+        await button(p, F.talk.v4, '.aoa-way'); await until('the pins', () => p.js(`() => document.querySelectorAll('.aoa-pin').length === 23`)); await fits('plug'); await p.picture('fit-plug-' + lang);
+        assert.ok(await p.js(`() => { const x = n => [...document.querySelectorAll('.aoa-pin')].find(e => e.innerText === String(n)).getBoundingClientRect().left; return x(1) < x(2) && x(2) < x(8) && x(9) < x(15) && x(16) < x(23); }`), lang);
+        await p.click('.aoa-body .aoa-back'); await until('menu', () => p.js(`() => !!document.querySelector('.aoa-tile')`));
+        await ask('fit-plan'); await until('the talk', async () => (await p.text()).includes(F.talk.how)); await fits('talk'); await p.picture('fit-talk-' + lang);
+        await button(p, F.talk.joint, '.aoa-way'); await button(p, F.talk.go); await until('the plan', async () => (await p.text()).includes(F.talk.plan)); await fits('plan'); await p.picture('fit-plan-' + lang); await p.js(`() => localStorage.removeItem('aoa-fit')`);
+      }
+    });
+  },
+  async 'fitting: what the box says now follows the wheel'() {
+    await stage({ sound: NOTHING, model: async () => ({ text: '' }) }, async ({ open }) => {
+      const p = await open('hu'), B = JSON.parse(readFileSync(join(TOP, 'knowledge/fit/hu.json'), 'utf-8')).box, title = JSON.parse(readFileSync(join(TOP, 'knowledge/lang/hu.json'), 'utf-8'))['box-data'].ask[0], bare = async () => (await p.text()).replace(/[\u2066\u2069]/g, '');
+      await p.click('#st-ask'); await until('topics', () => p.js(`() => document.querySelectorAll('.aoa-q').length > 5`));
+      await p.js(`t => [...document.querySelectorAll('.aoa-q')].find(e => e.innerText === t).click()`, title); await until('the values', async () => (await bare()).includes(B.angle.replace('{n}', '◄ 3.4°'))); await p.picture('box-hu');
+      await p.js(`() => { m.box.angle = 12.6; m.box.pwm = -51; }`); await until('it follows', async () => (await bare()).includes(B.angle.replace('{n}', '12.6° ►')) && (await bare()).includes(B.pwm.replace('{n}', '20 %')));
+      await p.js(`() => { m.steerModule = false; }`); await until('silent', async () => (await p.text()).includes(B.silent)); assert.ok(!(await bare()).includes('12.6'));
+    });
+  },
+  // The driver sees every number that it was worked out with, and can say, touch or type another one.
+  async 'a sum: said, typed, another unit, begun again'() {
+    await stage({ sound: NOTHING, model: async () => ({ text: '' }) }, async ({ open }) => {
+      const p = await open('hu'), S = JSON.parse(readFileSync(join(TOP, 'knowledge/sums/hu.json'), 'utf-8')), L = JSON.parse(readFileSync(join(TOP, 'knowledge/lang/hu.json'), 'utf-8'));
+      const out = () => p.js(`() => { const e = document.querySelector('.aoa-out'); return e && !e.hidden ? e.innerText.replace(/[\u2066-\u2069]/g, '') : ''; }`), odd = () => p.js(`() => !document.querySelector('.aoa-odd').hidden`);
+      const rows = () => p.js(`() => [...document.querySelectorAll('.aoa-add')].map(r => [r.querySelector('input').value, r.querySelector('button')?.innerText])`);
+      const type = words => p.js(`t => { document.querySelector('.aoa-ask input').value = t; document.querySelector('.aoa-ask button').click(); }`, words), put = (n, v) => p.js(`(a) => { const e = document.querySelectorAll('.aoa-add input')[a[0]]; e.value = a[1]; e.dispatchEvent(new Event('input')); }`, [n, v]);
+      const ask = async id => { await p.js(`t => [...document.querySelectorAll('.aoa-q')].find(e => e.innerText === t).click()`, L[id].ask[0]); await until('the card', async () => (await p.text()).includes(S.how)); };
+      const home = async () => { await p.click('.aoa-body .aoa-back'); await until('menu', () => p.js(`() => !!document.querySelector('.aoa-tile')`)); };
+      await p.click('#st-ask'); await until('topics', () => p.js(`() => document.querySelectorAll('.aoa-q').length > 5`));
+      await ask('sum-area'); assert.equal(await out(), ''); assert.deepEqual(await rows(), [['', 'm'], ['', 'm']]);
+      await type('Háromszáz méter hosszú és kétszáz széles'); await until('reckoned', async () => await out() === 'Ez 6 ha.'); assert.deepEqual(await rows(), [['300', 'm'], ['200', 'm']]); await p.picture('sum-area-hu');
+      await put(1, '250,5'); await until('typed', async () => await out() === 'Ez 7,52 ha.');
+      await p.js(`() => document.querySelectorAll('.aoa-add button')[0].click()`); await until('300 km can not be', async () => (await rows())[0][1] === 'km' && await odd() && !await out());
+      await put(0, '0,3'); await until('kilometres', async () => await out() === 'Ez 7,52 ha.' && !await odd());
+      await button(p, S.anew); await until('empty', async () => (await rows()).every(r => r[0] === '') && !await out() && !await odd());
+      await home(); await ask('sum-seed'); await type('350 szem, 48 gramm, 95 százalék'); await until('the seed', async () => await out() === 'Ez 177 kg/ha.');
+      assert.ok(await p.js(`() => [...document.querySelectorAll('.aoa-add input, .aoa-unit:not(:disabled)')].every(e => e.getBoundingClientRect().height >= 48) && document.querySelector('.aoa-body').scrollWidth <= document.querySelector('.aoa-body').clientWidth`)); await p.picture('sum-seed-hu');
+      // Anything else that is said there is a question as ever.
+      await type(L['roll-zero'].ask[0]); await until('a question', async () => (await p.text()).includes(L['roll-zero'].ask[0]) && !await p.js(`() => !!document.querySelector('.aoa-add')`));
+    });
+  },
+  // Small talk is answered, but it is no subject of the menu; the time is the page's own.
+  async 'small talk: in turn, and what time it is'() {
+    await stage({ sound: NOTHING, model: async () => ({ text: '' }) }, async ({ open }) => {
+      const p = await open('hu'), L = JSON.parse(readFileSync(join(TOP, 'knowledge/lang/hu.json'), 'utf-8'));
+      await p.click('#st-ask'); await until('topics', () => p.js(`() => document.querySelectorAll('.aoa-q').length > 5`));
+      const titles = await p.js(`() => [...document.querySelectorAll('.aoa-q')].map(e => e.innerText)`); assert.ok(titles.includes(L['sum-area'].ask[0])); assert.ok(!titles.includes(L['chat-hello'].ask[0]));
+      const type = words => p.js(`t => { document.querySelector('.aoa-ask input').value = t; document.querySelector('.aoa-ask button').click(); }`, words), body = () => p.js(`() => document.querySelector('.aoa-body').innerText`);
+      const said = new Set(), all = [L['chat-hello'].answer, ...L['chat-hello'].also];
+      for (let n = 0; n < 3; n++) { await p.js(`() => { document.querySelector('.aoa-body').innerHTML = ''; }`); await type(L['chat-hello'].ask[1]); let now; await until('hello', async () => { now = await body(); return all.some(t => now.includes(t)); }); said.add(all.find(t => now.includes(t))); }
+      assert.deepEqual([...said].sort(), [...all].sort());
+      await type(L['chat-time'].ask[0]); await until('the clock', async () => /\d\d?:\d\d/.test(await body())); assert.ok(!(await body()).includes('{clock}')); await p.picture('chat-time-hu');
     });
   },
   // Practising at the kitchen table: the simulator by a word and at a touch, and an answer that fits it. Its tile is there only while it is on.

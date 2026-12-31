@@ -52,6 +52,17 @@ class Pieces(unittest.TestCase):
                            ("ABC, xAB, AB2, ISOBUS", "ABC, xAB, AB2, ISOBUS."), ("Pendrive: pendrive-ot, pendrive-ról", "pendrájv: pendrájvot, pendrájvról."), ("„AB”", "ábé."), ("をABで", "をábéで."), ("ab rtk wifi", "ab rtk wifi.")):
             self.assertEqual(aloud.sentences(text, words), [said])
 
+    def test_units_as_they_are_said(self):
+        hu = {"km/h": ["kilométer per óra", "kmh"], "cm": ["centiméter"], "m": ["méter"], "m²": ["négyzetméter"], "%": ["százalék"], "°": ["fok"], "°C": ["celsius fok"], "kg/ha": ["kilogramm per hektár"], "in": ["hüvelyk"], "ha": ["hektár"]}
+        for text, said in (("8–12 km/h-val menj.", "8–12 kilométer per órával menj."), ("5 cm-rel, 40%-kal, 40 %", "5 centiméterrel, 40 százalékkal, 40 százalék."), ("10 g 1 m²-en", "10 g 1 négyzetméteren."),
+                           ("15 °C alatt, 90°-ban", "15 celsius fok alatt, 90 fokban."), ("a kg/ha szám", "a kilogramm per hektár szám."), ("12 V-os", "12 voltos."), ("V aljzat", "V aljzat."),
+                           ("4 in 5 mm x2", "4 in 5 mm x2."), ("3 m 2 cm/s, ha 10 mért", "3 méter 2 cm s, ha 10 mért.")):
+            self.assertEqual(aloud.sentences(text, {"#V": "volt"}, units=hu), [said])
+        for text, said in (("Patinaj %12, en çok 10-15 %.", "Patinaj yüzde 12, en çok yüzde 10-15."), ("5 % kadar", "yüzde 5 kadar."), ("%0,5", "yüzde 0,5.")):
+            self.assertEqual(aloud.sentences(text, None, units={"%": ["yüzde"]}), [said])
+        self.assertEqual(aloud.sentences("约10%。", None, units={"%": ["%", "百分之"]}), ["约百分之10。"])
+        self.assertEqual(aloud.sentences("About 8 km/h, or 10°C.", None, units={"km/h": "kilometres per hour", "°C": ["degrees Celsius"]}), ["About 8 kilometres per hour, or 10 degrees Celsius."])
+
     def test_a_quick_voice_says_the_first_sentence_whole(self):
         text = "Look whether the antenna sees the sky, and whether its cable is plugged in, and whether the light is on."
         self.assertEqual((len(aloud.sentences(text)), aloud.sentences(text, first=aloud.PIECE)), (2, [text]))
@@ -101,7 +112,7 @@ class Voices(unittest.TestCase):
             for word, said in all_.items():
                 self.assertEqual((word, said), (word.strip(), said.strip()), lang)
                 self.assertTrue(word and said and word != said, (lang, word))
-                self.assertIn(said, aloud.sentences(word, all_)[0], (lang, word))
+                self.assertIn(said, aloud.sentences(f"12 {word[1:]}" if word[0] == "#" else word, all_)[0], (lang, word))
 
     def test_every_voice_can_be_fetched_and_checked(self):
         for name, v in self.ALL["voices"].items():

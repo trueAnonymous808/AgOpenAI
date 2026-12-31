@@ -632,7 +632,6 @@
   "ask": [
    "Ile jest satelitów?",
    "Gdzie zobaczyć dane GPS?",
-   "Wiek poprawki",
    "Pokaż mi HDOP",
    "Liczba widocznych satelitów",
    "Jak świeże są dane korekcji?",
@@ -1711,15 +1710,15 @@
   "ask": [
    "Co potrafisz?",
    "O co mogę cię pytać?",
-   "Kim jesteś?",
-   "Cześć",
+   "Na czym się znasz?",
+   "Co jeszcze wiesz?",
    "Pomóż mi",
-   "Jesteś robotem czy człowiekiem?",
+   "O co cię pytać?",
    "Do czego się przydajesz?",
    "Daj przykładowe pytanie",
-   "Umiesz prowadzić za mnie czy tylko gadasz?"
+   "Umiesz coś zrobić, czy tylko gadasz?"
   ],
-  "answer": "Znam ten terminal: kierowanie, GPS, linie, pola, sieci i ustawienia. Tłumaczę i pokazuję, gdzie dotknąć. Nigdy sam nie kieruję, niczego nie włączam ani nie zmieniam."
+  "answer": "Znam ten program, twój ciągnik i robotę w polu. Pytaj albo mów, co zrobić: „włącz kierowanie”, „policz powierzchnię”, „gdzie dać czujnik skrętu kół?”. Znam też pierwszą pomoc."
  },
  "tractor-check": {
   "ask": [
@@ -1759,5 +1758,3420 @@
    "Powiedz, co poprawić"
   ],
   "answer": "Wartości są w oknie {app:Auto Steer Configuration} z lewej strony mapy. Zmieniaj po jednej, małymi krokami, i na początku jedź powoli."
+ },
+ "fit-plan": {
+  "ask": [
+   "Pomóż mi założyć to na ciągnik",
+   "Gdzie co zamontować?",
+   "Mam karton pełen części, co teraz?",
+   "Jakie części potrzebuję do starego ciągnika?"
+  ],
+  "answer": "Powiedz mi, co masz, a ja powiem, gdzie idzie każda część i dlaczego."
+ },
+ "fit-sensor": {
+  "ask": [
+   "Gdzie dać czujnik skrętu kół?",
+   "Zwrotnica czy siłownik pod czujnik?",
+   "Jak przymocować czujnik WAS do osi?",
+   "Po co jest czujnik kąta skrętu i gdzie go wstawić?"
+  ],
+  "answer": "Mówi programowi wiele razy na sekundę, gdzie patrzą koła. Dlatego idzie tam, gdzie się skręca, i musi podążać bez żadnego luzu."
+ },
+ "fit-sensor-kind": {
+  "ask": [
+   "Jaki czujnik skrętu kupić?",
+   "Jak podłączyć czujnik kąta kół?",
+   "Czy czujnik potrzebuje 5 woltów?",
+   "Który kabel czujnika gdzie idzie?"
+  ],
+  "answer": "Taki, który pracuje na 5 V i oddaje od 0 do 5 V. Te są używane najczęściej; liczby to piny czujnika i dużej wtyczki w skrzynce."
+ },
+ "fit-box": {
+  "ask": [
+   "Gdzie zamontować skrzynkę sterującą?",
+   "Czy mogę dać skrzynkę do góry nogami?",
+   "Czy skrzynka może leżeć luzem pod siedzeniem?",
+   "Czemu skrzynka musi być tak mocno przykręcona?"
+  ],
+  "answer": "W kabinie, nisko, na przykład obok siedzenia. Przykręcona mocno, poziomo i prosto wzdłuż ciągnika."
+ },
+ "fit-inside": {
+  "ask": [
+   "Co jest w skrzynce?",
+   "Co robi Teensy?",
+   "Do czego jest Cytron?",
+   "Otworzyłem skrzynkę, na co patrzę?"
+  ],
+  "answer": "Płyta All-in-One, a na niej takie części:"
+ },
+ "fit-plug": {
+  "ask": [
+   "Co jest na którym pinie dużej wtyczki?",
+   "Schemat podłączenia skrzynki",
+   "Do czego jest pin 7?",
+   "Złącze 23-pinowe, co gdzie idzie?"
+  ],
+  "answer": "Dotknij pinu, a powiem ci, do czego służy."
+ },
+ "fit-antenna": {
+  "ask": [
+   "Gdzie na dachu dać antenę?",
+   "Czy można dać antenę na masce?",
+   "Czy antena potrzebuje blachy pod spodem?",
+   "Montaż grzybka GPS"
+  ],
+  "answer": "Na dachu, na zewnątrz, z wolnym widokiem na całe niebo, na środkowej linii ciągnika."
+ },
+ "fit-two-antennas": {
+  "ask": [
+   "Potrzebuję jednej anteny czy dwóch?",
+   "Po co druga antena?",
+   "Dwie anteny, czy to się opłaca?",
+   "Czemu inni mają dwa grzybki na dachu?"
+  ],
+  "answer": "Jedna wystarczy, razem z czujnikiem przechyłu w skrzynce."
+ },
+ "fit-drive": {
+  "ask": [
+   "Co ma kręcić kierownicą?",
+   "Silnik elektryczny czy zawór hydrauliczny?",
+   "Jaki napęd do kierownicy wybrać?",
+   "Co pasuje do starego ciągnika, żeby sam skręcał?"
+  ],
+  "answer": "Najpierw zobacz, co ciągnik już ma."
+ },
+ "fit-hydraulic": {
+  "ask": [
+   "Jak podłączyć zawór hydrauliczny do kierowania?",
+   "Cztery albo pięć węży przy orbitrolu",
+   "Jaki blok zaworów potrzebuję?",
+   "Który wąż gdzie przy układzie kierowniczym?"
+  ],
+  "answer": "Policz węże przy orbitrolu pod kierownicą."
+ },
+ "fit-power": {
+  "ask": [
+   "Skąd skrzynka bierze prąd?",
+   "Jaki bezpiecznik do skrzynki?",
+   "Czy mogę zasilać z zapalniczki?",
+   "Mam w ciągniku 24 wolty"
+  ],
+  "answer": "Prosto z akumulatora, przez bezpiecznik i wyłącznik, do którego sięgniesz z fotela."
+ },
+ "fit-override": {
+  "ask": [
+   "Skąd wie, że łapię za kierownicę?",
+   "Jak sprawić, żeby puściło kierownicę?",
+   "Czujnik ciśnienia czy prądu?",
+   "Czy to bezpieczne, jak muszę nagle ominąć?"
+  ],
+  "answer": "Gdy tylko złapiesz kierownicę, musi puścić. Nie jedź z tym, zanim tak nie zrobi."
+ },
+ "fit-switches": {
+  "ask": [
+   "Jak podłączyć włącznik kierowania?",
+   "Gdzie podłączyć włącznik roboczy?",
+   "Przycisk czy przełącznik do kierowania?",
+   "Chcę przycisk na dźwigni do włączania kierowania"
+  ],
+  "answer": "Oba tylko łączą swój pin z masą, więc nie potrzebują napięcia."
+ },
+ "fit-first-test": {
+  "ask": [
+   "Wszystko zamontowane, co sprawdzić najpierw?",
+   "Pierwsze uruchomienie po montażu",
+   "Jak sprawdzić, czy dobrze podłączyłem?",
+   "Czy mogę już włączyć i jechać?"
+  ],
+  "answer": "Po kolei, powoli, a kierowanie na końcu:"
+ },
+ "how-steering": {
+  "ask": [
+   "Jak to samo kieruje?",
+   "Wytłumacz, jak działa automatyczne kierowanie",
+   "Co program robi z tymi wszystkimi czujnikami?",
+   "Co się dzieje między satelitą a kołem?"
+  ],
+  "answer": "Odbiornik mówi, gdzie jest ciągnik, czujnik przechyłu, jak się przechyla, a czujnik skrętu, gdzie patrzą koła. Program porównuje to z twoją linią i mówi skrzynce, jak mocno skręcić. Silnik albo zawór to robi, wiele razy na sekundę."
+ },
+ "how-rtk": {
+  "ask": [
+   "Jak GPS może być dokładny do centymetra?",
+   "Jak działa RTK?",
+   "Po co mi dane poprawkowe?",
+   "Czemu GPS w telefonie jest dużo gorszy?"
+  ],
+  "answer": "Sam odbiornik myli się o metr lub dwa. Stacja blisko ciebie stoi w miejscu znanym dokładnie, więc widzi, jak bardzo satelity teraz się mylą, i mówi to twojemu odbiornikowi. Zostaje 2 do 3 cm."
+ },
+ "how-tilt": {
+  "ask": [
+   "Po co czujnik przechyłu?",
+   "Co robi IMU w skrzynce?",
+   "Czemu linia przesuwa się na zboczu?",
+   "Skąd wie, że ciągnik stoi krzywo?"
+  ],
+  "answer": "Antena siedzi jakieś 3 m wysoko. Gdy ciągnik przechyli się tylko o 1 stopień, antena jest już 5 cm obok środka kół. Czujnik przechyłu mówi, o ile się przechyla, a program to odejmuje."
+ },
+ "box-data": {
+  "ask": [
+   "Co teraz mówi skrzynka?",
+   "Odczytaj dane ze skrzynki",
+   "Co pokazuje czujnik skrętu?",
+   "Czy sterownik działa jak trzeba?"
+  ],
+  "answer": "Oto, co skrzynka mówi programowi:"
+ },
+ "counts-per-degree": {
+  "ask": [
+   "Co to jest CPD, impulsy na stopień?",
+   "Koła skręcają bardziej albo mniej, niż pokazuje ekran",
+   "Ile ma być tego CPD?",
+   "Zamontowałem czujnik skrętu i pyta o impulsy na stopień, co tam wpisać?"
+  ],
+  "answer": "Przelicza odczyt czujnika na stopnie. Za duża wartość i koła skręcają bardziej, niż trzeba, za mała i skręcają mniej. Nie zgaduj: {app:Steer Wizard} zmierzy to, gdy jedziesz w równym kółku około 5 km/h z RTK."
+ },
+ "ackermann": {
+  "ask": [
+   "Co robi ustawienie Ackermanna?",
+   "W lewo skręca inaczej niż w prawo",
+   "Popraw mi skręty w lewo",
+   "Przy skręcie w jedną stronę zmierzony kąt nie zgadza się z kołem, które naprawdę jadę, co to za ustawienie?"
+  ],
+  "answer": "Wewnętrzne i zewnętrzne koło przednie nie skręcają o ten sam kąt; to ustawienie to wyrównuje. 100 nic nie zmienia. {app:Steer Wizard} to zmierzy: jedziesz w równym kółku w lewo ze skrętem około 20°, a on wylicza wartość."
+ },
+ "max-steer-angle": {
+  "ask": [
+   "Co to jest maksymalny kąt skrętu?",
+   "Skręca za szeroko, choć koła mogłyby bardziej",
+   "Koła walą o ogranicznik, jak sam kieruje",
+   "Jaki największy kąt wpisać, żeby autoprowadzenie nie przesadzało na moim ciągniku?"
+  ],
+  "answer": "To największy kąt, jakiego autoprowadzenie żąda od kół. Ustaw go tuż przed mechanicznym ogranicznikiem: za mały daje szerokie zawracanie, za duży dopycha do oporu. {app:Steer Wizard} potrafi go znaleźć; koła ruszają wtedy same, więc nikogo nie dopuszczaj."
+ },
+ "invert-was": {
+  "ask": [
+   "Czujnik skrętu pokazuje odwrotną stronę",
+   "Odjeżdża od linii i skręca do oporu",
+   "Obrócić kierunek czujnika kół",
+   "Kręcę w prawo, a liczba na ekranie robi się ujemna, co teraz?"
+  ],
+  "answer": "Przy skręcie w prawo kąt musi być dodatni. Jeśli jest ujemny, włącz {app:Invert WAS} w {app:Auto Steer Configuration}, {app:▶ Full}, zakładka {app:Hardware Config}. Stój w miejscu i sprawdź to, zanim użyjesz autoprowadzenia."
+ },
+ "invert-motor": {
+  "ask": [
+   "Silnik kierowania kręci w złą stronę",
+   "Daję w prawo, a koła idą w lewo",
+   "Kierownica działa na odwrót, pomocy",
+   "Czujnik pokazuje dobrze, ale jak program chce w prawo, to kierownica kręci w lewo"
+  ],
+  "answer": "Najpierw sprawdź, czy czujnik pokazuje prawo jako plus. Potem, jeśli silnik dalej kręci w złą stronę, przełącz {app:Invert motor} w {app:Auto Steer Configuration}, {app:▶ Full}, zakładka {app:Hardware Config}. Sprawdź na postoju przez {app:Free Drive}, nikogo przy kołach."
+ },
+ "min-pwm": {
+  "ask": [
+   "Co to jest minimalna moc, żeby ruszyć?",
+   "Małe poprawki w ogóle nie wychodzą",
+   "Silnik tylko buczy i nic nie robi",
+   "Koło rusza dopiero, jak ciągnik jest już daleko od linii, małe błędy olewa"
+  ],
+  "answer": "{app:Minimum To Move (low PWM)} to najmniejsza moc, która pokonuje opory silnika lub zaworu. Podnoś po trochu, aż koła zaczną reagować na małe polecenia. Za mała: nie reagują. Za duża: szarpie i kierowanie jest nerwowe."
+ },
+ "max-pwm": {
+  "ask": [
+   "Co to jest maksymalna moc silnika?",
+   "Kierownica kręci się zbyt gwałtownie",
+   "Zwolnić obroty silnika kierowania",
+   "Silnik kręci kierownicą tak szybko i mocno, że aż strach, jak to ograniczyć?"
+  ],
+  "answer": "{app:Max Limit (high PWM)} w zakładce {app:Gain / PWM} to największa moc, jaką dostaje silnik, więc ogranicza, jak szybko kręci kierownicą. Zmniejsz, jeśli koło chodzi gwałtownie; zwiększ, jeśli na ciężkiej ziemi nie daje rady obrócić kierownicy."
+ },
+ "fast-gain": {
+  "ask": [
+   "Drugie wzmocnienie na większą prędkość",
+   "W polu dobrze, ale przy szybkiej robocie nerwowy",
+   "Wężykuje tylko jak jadę szybko",
+   "Pryskam szybko, a sieję wolno, czy kierowanie może mieć inne wzmocnienie przy dużej prędkości?"
+  ],
+  "answer": "Tak: {app:Gain above 12 km/h (0: off)} w zakładce {app:Gain / PWM}. Do 8 km/h kieruje zwykłe wzmocnienie, od 12 km/h to drugie, pomiędzy mieszanka. Przy 0 jedno wzmocnienie obsługuje każdą prędkość."
+ },
+ "deadzone": {
+  "ask": [
+   "Co to jest martwa strefa?",
+   "Silnik cały czas szuka i cyka",
+   "Kierownica ciągle drga jak głupia",
+   "Na prostej silnik nie odpoczywa i wciąż po włosku poprawia tam i z powrotem"
+  ],
+  "answer": "Gdy koła są w granicach {app:Deadzone Heading (°)} od żądanego kąta przez ustawioną zwłokę, kierowanie przestaje słać nowe kąty i silnik odpoczywa. Mała strefa uspokaja drgającą kierownicę; za duża ją rozleniwia i ucieka z linii."
+ },
+ "steer-response": {
+  "ask": [
+   "Co robi Steer Response?",
+   "Za ostro wcina się na linię",
+   "Żeby kierował spokojniej",
+   "W Pure Pursuit jest suwak od szybko do wolno i nie wiem, co on zmienia"
+  ],
+  "answer": "{app:Steer Response} to jak daleko przed siebie na linii celuje. W stronę szybko celuje blisko: reaguje żwawo, ale może wężykować. W stronę wolno celuje daleko: spokojnie, ale później wraca na linię. Zmieniaj małymi krokami."
+ },
+ "speed-factor": {
+  "ask": [
+   "Co to jest współczynnik prędkości?",
+   "Wolno dobrze, a szybko wężykuje",
+   "Patrzeć dalej do przodu przy prędkości",
+   "Trzyma linię ładnie, jak się czołgam, a im szybciej jadę, tym bardziej buja na boki"
+  ],
+  "answer": "{app:Look-ahead Speed Factor} w zakładce {app:Deadzone / Timing} mówi, o ile dalej Pure Pursuit celuje, gdy jedziesz szybciej. Jeśli wężykuje tylko przy prędkości, podnieś trochę; jeśli szybko jadąc leniwie goni linię, zmniejsz."
+ },
+ "acquire-factor": {
+  "ask": [
+   "Co to jest Acquire Factor?",
+   "Jak ostro najeżdża na linię?",
+   "Łagodniejszy powrót na linię",
+   "Włączam go metr czy dwa od linii, która liczba decyduje, jak mocno do niej skręca?"
+  ],
+  "answer": "Gdy jesteś daleko od linii, używana jest zwykła odległość celowania razy {app:Acquire Factor}. Poniżej 1 celuje bliżej i wraca ostrzej; powyżej 1 wraca łagodniej. Próbuj zmian na otwartym terenie."
+ },
+ "integral": {
+  "ask": [
+   "Co robi Integral?",
+   "Trzyma się parę centymetrów obok linii",
+   "Dociągnąć go ten ostatni kawałek",
+   "Jedzie bardzo równo, ale zawsze trochę z tej samej strony i nie domyka ostatniej przerwy"
+  ],
+  "answer": "{app:Integral} powoli dodaje skrętu, aż odległość od linii zniknie. Najpierw wyzeruj czujnik skrętu i przechył, zwykle to one są winne. Potem podnieś tylko trochę: za dużo i zacznie bujać przez linię."
+ },
+ "stanley-sliders": {
+  "ask": [
+   "Dwa suwaki Stanleya",
+   "Stanley przelatuje przez linię",
+   "Stanley jest za dziki, dostrój go",
+   "Wybrałem Stanley i są Aggressiveness i Overshoot Reduction, który kiedy kręcić?"
+  ],
+  "answer": "{app:Aggressiveness} ciągnie do linii: więcej to szybciej, ale może przejechać na drugą stronę. {app:Overshoot Reduction} temu przeciwdziała, pilnując kierunku jazdy. Wyważ oba, aż szybko dojdziesz do linii bez bujania. Po jednej małej zmianie."
+ },
+ "side-hill": {
+  "ask": [
+   "Kompensacja zbocza",
+   "Na stoku jedzie niżej, pod linią",
+   "Ciągnik idzie bokiem w dół, co robić",
+   "W poprzek górki ciągnik ciągle zsuwa się pod linię, jest coś, co kontruje?"
+  ],
+  "answer": "{app:Side-hill Compensation} w {app:▶ Full}, zakładka {app:Algorithm}, dodaje skrętu pod górę za każdy stopień przechyłu. Startuje od 0. Najpierw sprawdź zero przechyłu, potem podnoś po troszeczku na znanym zboczu."
+ },
+ "uturn-compensation": {
+  "ask": [
+   "Kompensacja nawrotu",
+   "Nawrót idzie mu za szeroko albo za ciasno",
+   "Przelatuje każde zawracanie na uwrociu",
+   "Nawrót jest dobrze narysowany, ale ciągnik jedzie poza tą ścieżką, co mogę zmienić?"
+  ],
+  "answer": "{app:U-Turn Compensation} w {app:▶ Full}, zakładka {app:Algorithm}, przesuwa skręt w nawrotach: w stronę minus szerzej, w stronę plus ciaśniej. Gdy ciągnik wyjeżdża poza ścieżkę, daj trochę na plus; gdy ścina do środka, na minus."
+ },
+ "min-steer-speed": {
+  "ask": [
+   "Puszcza kierownicę, jak jadę wolno",
+   "Autoprowadzenie odpada po paru sekundach pełzania",
+   "Wyłącza się, jak zwalniam, czemu",
+   "Sadzę bardzo wolno i po chwili kierowanie samo się wyłącza"
+  ],
+  "answer": "Poniżej {app:Min steer speed} przez około 8 sekund autoprowadzenie się wyłącza. Zmniejsz tę wartość albo daj 0, czyli bez limitu, w zakładce {app:Speed Limits}. Powyżej {app:Max steer speed} wyłącza się od razu."
+ },
+ "wheel-sensors": {
+  "ask": [
+   "Sam się rozłącza na wybojach",
+   "Wyłączanie od ręki na kierownicy jest za czułe",
+   "Ustawić, jak mocno złapać, żeby puścił",
+   "Mam czujnik ciśnienia przy kierowaniu i rozłącza się, choć nie dotykam kierownicy"
+  ],
+  "answer": "W zakładce {app:Turn Sensors} każdy czujnik ma próg zadziałania. Autoprowadzenie puszcza, gdy odczyt go osiągnie: za niski i wyłączają je wyboje, za wysoki i trzeba mocno szarpać. Zmieniaj małymi krokami, potem sprawdź, czy chwyt dalej je zwalnia."
+ },
+ "send-save": {
+  "ask": [
+   "Czy muszę naciskać Send+Save?",
+   "Zmieniłem i nic się nie dzieje",
+   "Jak wgrać moje ustawienia do skrzynki?",
+   "Po przesunięciu suwaków, jak nowe wartości trafiają do sterownika pod siedzeniem?"
+  ],
+  "answer": "Naciśnij {app:Send+Save} albo {app:OK} w {app:Auto Steer Configuration}: zapisuje wartości i wysyła je do modułu kierowania. Do tego twój ekran musi mieć sterowanie. Zmień jedną rzecz, wyślij, potem spróbuj powoli."
+ },
+ "steer-defaults": {
+  "ask": [
+   "Zresetować ustawienia kierowania",
+   "Namieszałem we wszystkich suwakach",
+   "Daj fabryczne wartości kierowania",
+   "Tyle przekręciłem, że jeździ gorzej niż przedtem, da się wrócić do początku?"
+  ],
+  "answer": "{app:Defaults} w {app:Auto Steer Configuration} przywraca ustawienia kierowania do wartości początkowych, po zapytaniu. Kalibrację czujnika skrętu może trzeba zrobić od nowa, więc sprawdź ją przed jazdą. {app:Steer Wizard} cię przeprowadzi."
+ },
+ "smart-was-needs": {
+  "ask": [
+   "Smart WAS nie zbiera próbek",
+   "Przycisk Apply w Smart WAS jest szary",
+   "Jak jeździć, żeby Smart WAS się zrobił?",
+   "Nacisnąłem start przy inteligentnym zerowaniu czujnika i jeżdżę, a próbek prawie nie przybywa"
+  ],
+  "answer": "Liczy tylko przy włączonym autoprowadzeniu, powyżej 2 km/h, blisko linii i na prostych; nawroty się nie liczą. Pracuj normalnie, z długimi prostymi przejazdami. Naciśnij {app:Apply} po co najmniej 200 próbkach i 40% pewności."
+ },
+ "heading-fusion": {
+  "ask": [
+   "Co to jest Heading fusion?",
+   "Strzałka drży przy małej prędkości",
+   "Kierunek skacze jak szalony",
+   "Jest suwak, który miesza czujnik przechyłu i satelity dla kierunku, gdzie ma stać?"
+  ],
+  "answer": "{app:Heading fusion} mówi, jak mocno GPS poprawia kierunek z IMU. Więcej to szybsze nadążanie za GPS, ale drżenie przy wolnej jeździe; mniej to gładziej, ale dryf poprawia się wolno. Startuje od 30%; zmieniaj niewiele."
+ },
+ "min-gps-step": {
+  "ask": [
+   "Co to jest minimalny krok GPS?",
+   "Na postoju ciągnik kręci się na ekranie",
+   "Mapa się obraca, jak staję",
+   "Gdy stoję, ten mały ciągnik obraca się to w jedną, to w drugą, co pomaga?"
+  ],
+  "answer": "Z jedną anteną ruchy mniejsze niż {app:Min GPS step} są pomijane, więc kierunek nie skacze, gdy stoisz lub się czołgasz. Gdy skacze, podnieś trochę; za duży i kierunek odświeża się z opóźnieniem."
+ },
+ "fix-to-fix": {
+  "ask": [
+   "Co to jest odległość Fix-to-fix?",
+   "Na łukach kierunek odświeża się powoli",
+   "Kierunek zostaje w tyle za mną",
+   "Ile ciągnik musi przejechać, zanim program wie, w którą stronę jest zwrócony?"
+  ],
+  "answer": "Kierunek liczy się z dwóch pozycji oddalonych co najmniej o {app:Fix-to-fix dist}. Krócej: reaguje szybciej, ale z większym szumem; dłużej: stabilniej, ale wolniej. Startuje od pół metra."
+ },
+ "reverse-detection": {
+  "ask": [
+   "Na wstecznym ciągnik obraca się na ekranie",
+   "Nie zauważa, że cofam",
+   "Cofam, a strzałka się przekręca",
+   "Jak cofam na uwrocie, rysunek na ekranie nagle patrzy w drugą stronę"
+  ],
+  "answer": "Włącz {app:Reverse detection} na stronie GPS w {app:Configure Vehicle…}. Program pozna wtedy z ruchu i z IMU, że cofasz. Jeśli kierunek i tak jest zły, przejedź kilka metrów do przodu."
+ },
+ "dual-antenna-settings": {
+  "ask": [
+   "Ustawienia dla dwóch anten",
+   "Z dwiema antenami ciągnik stoi bokiem",
+   "Dwie anteny, kierunek przekręcony o 90",
+   "Zamontowałem anteny obok siebie i kierunek na ekranie jest obrócony o ćwierć koła"
+  ],
+  "answer": "Włącz {app:Dual GPS} na stronie GPS w {app:Configure Vehicle…}. {app:Heading offset (°)} obraca zmierzony kierunek, aż zgodzi się z ciągnikiem, na przykład gdy anteny nie stoją pod kątem prostym do jazdy. Sprawdź na prostej."
+ },
+ "roll-filter": {
+  "ask": [
+   "Co robi filtr przechyłu?",
+   "Na nierównym pozycja się trzęsie",
+   "Wygładzić odczyt przechyłu",
+   "Liczba przechyłu ciągle skacze na bruzdach, a linia faluje razem z nią"
+  ],
+  "answer": "{app:Roll filter} wygładza odczyt przechyłu. Więcej filtra to spokojniej, ale z późniejszą reakcją, więc na zmiennych zboczach poprawka się spóźnia. Podnoś tylko tyle, ile trzeba."
+ },
+ "roll-invert": {
+  "ask": [
+   "Czy przechył jest w dobrą stronę?",
+   "Na zboczach z czujnikiem przechyłu jest gorzej",
+   "Odwrócić kierunek przechyłu",
+   "Jak sprawdzić, czy czujnik przechyłu poprawia w dobrą stronę?"
+  ],
+  "answer": "Przechyl ciągnik w prawo, na przykład stawiając jedną stronę na klocku: przechył musi pokazać liczbę dodatnią. Jeśli idzie na minus, włącz {app:Invert roll}. Przy złej stronie błąd pozycji na zboczach rośnie, zamiast maleć."
+ },
+ "gps-dot-colours": {
+  "ask": [
+   "Co znaczą kolory kropki GPS?",
+   "Kropka u góry zrobiła się bursztynowa",
+   "Czerwona kropka na górze, to źle?",
+   "Małe okrągłe światełko przy napisie GPS zmienia kolor i chcę wiedzieć, co który znaczy"
+  ],
+  "answer": "Zielony to RTK fix, bursztynowy RTK float, niebieski DGPS, żółty zwykły GPS, a czerwony brak pozycji. Szary znaczy, że w ogóle nie dochodzą dane GPS. Do dokładnej roboty czekaj na zielony."
+ },
+ "module-dot": {
+  "ask": [
+   "Lampka modułów miga",
+   "Coś miga na górze ekranu",
+   "Co znaczy migająca kropka?",
+   "Kropka od modułów wczoraj była zielona, a dziś ciągle miga"
+  ],
+  "answer": "Stały zielony: słychać wszystkie oczekiwane moduły. Migający bursztynowy: części brakuje. Migający czerwony: żadnego. Dotknij jej, żeby zobaczyć którego, potem sprawdź jego zasilanie i kabel."
+ },
+ "section-colours": {
+  "ask": [
+   "Co znaczą kolory przycisków sekcji?",
+   "Jeden przycisk sekcji ma dziwny kolor",
+   "Czemu teraz jest pomarańczowy?",
+   "Rząd ponumerowanych przycisków na dole robi się czerwony, zielony, żółty i jeszcze inny, co to znaczy?"
+  ],
+  "answer": "Czerwony to wyłączona, żółty włączona ręcznie, zielony włączona automatycznie, a szary automat, który teraz nie pracuje. Pomarańczowy to włączanie, a błękitny wyłączanie. Dotknij przycisku, żeby zmienić: wyłączona, automat, włączona."
+ },
+ "min-coverage": {
+  "ask": [
+   "Co to jest minimalne pokrycie?",
+   "Zostawia małe nieopryskane przerwy",
+   "Na końcach za dużo podwójnego oprysku",
+   "Sekcje włączają się nad prawie zrobionym albo omijają wąskie paski, która to liczba?"
+  ],
+  "answer": "{app:Min coverage (%)} decyduje, kiedy sekcja włącza się nad częściowo zrobionym kawałkiem. Przy 100 włączy ją nawet mała przerwa: bez omijaków, więcej nakładek. Niższe wartości zostawiają małe przerwy i oszczędzają środek."
+ },
+ "slow-speed-cutoff": {
+  "ask": [
+   "Sekcje gasną, jak zwalniam",
+   "Przy pełzaniu i cofaniu nic nie działa",
+   "Od jakiej prędkości wyłączają się sekcje?",
+   "Jak prawie staję albo cofam, wszystkie sekcje automatyczne się zamykają, można zmienić prędkość?"
+  ],
+  "answer": "Poniżej {app:Slow speed cutoff} automatyczne sekcje się wyłączają, a także gdy cofasz. Jeśli pracujesz bardzo wolno, ustaw niżej, na stronie maszyny {app:Sections}. Sekcje włączone ręcznie zostają."
+ },
+ "coverage-margin": {
+  "ask": [
+   "Co to jest margines pokrycia?",
+   "Cienkie niezamalowane paski między przejazdami",
+   "Domknąć szparki na mapie",
+   "Na mapie są bardzo wąskie puste paski między przejazdami, choć jechałem równo po linii"
+  ],
+  "answer": "{app:Coverage margin} poszerza to, co jest malowane, o parę centymetrów z każdej strony, żeby drżenie GPS nie zostawiało szparek. Zmienia tylko zapis i przełączanie, nie twoją jazdę. Duża wartość ukryje prawdziwe omijaki."
+ },
+ "boundary-sections": {
+  "ask": [
+   "Sekcje na skraju pola",
+   "Pryska za granicę albo zostawia pasek",
+   "Żeby środek nie leciał poza pole",
+   "Czy sekcja ma gasnąć, gdy jeden koniec wystaje za granicę, czy dłużej pracować?"
+  ],
+  "answer": "{app:Off outside boundary} zamyka sekcję, gdy sięga na zewnątrz. {app:On while half inside} trzyma ją włączoną, póki co najmniej połowa jest w środku: nie zostaje pasek przy brzegu, ale coś poleci dalej. Przy wodzie lub sąsiedzie to drugie wyłącz."
+ },
+ "turn-off-delay": {
+  "ask": [
+   "Co to jest opóźnienie wyłączenia?",
+   "Niech sekcja popracuje trochę dłużej",
+   "Na końcu za wcześnie odcina",
+   "Da się zrobić, żeby sekcje były otwarte jeszcze sekundę po sygnale zamknięcia?"
+  ],
+  "answer": "{app:Turn off delay (s)} trzyma sekcję włączoną przez ten czas po poleceniu wyłączenia. Działa tylko, gdy wyprzedzenie wyłączenia wynosi 0: używaj jednego albo drugiego, nie obu."
+ },
+ "zones": {
+  "ask": [
+   "Sekcje połączone w strefy",
+   "Za dużo dysz, żeby klikać po jednej",
+   "48 przycisków to obłęd, pogrupuj je",
+   "Mam szeroką belkę z mnóstwem małych sekcji, czy jeden przycisk może przełączać całą grupę?"
+  ],
+  "answer": "Tak: na stronie maszyny {app:Sections} wybierz {app:Zones}. Ustawiasz do 8 stref i ostatnią sekcję każdej; strefa ma jeden przycisk, a jej sekcje przełączają się ręcznie razem."
+ },
+ "work-switch": {
+  "ask": [
+   "Co to jest włącznik roboczy?",
+   "Sekcje mają się włączać, gdy opuszczam maszynę",
+   "Niech sam rusza razem z podnośnikiem",
+   "Czy wyłącznik na trzypunktowym układzie może powiedzieć programowi, że teraz pracuję?"
+  ],
+  "answer": "{app:Work switch} na maszynie lub podnośniku mówi programowi, kiedy pracujesz. Na stronie maszyny {app:Switches} wybierz, czy steruje sekcjami automatycznymi czy ręcznymi i czy robotę oznacza zwarty czy rozwarty. Sprawdź na postoju."
+ },
+ "tool-type": {
+  "ask": [
+   "Który typ maszyny wybrać?",
+   "Na mapie maszyna źle się wychyla",
+   "Zawieszana czy ciągana, który przycisk?",
+   "Mam siewnik pneumatyczny z wozem ciągniętym między ciągnikiem a siewnikiem, co zaznaczyć?"
+  ],
+  "answer": "{app:Rear Fixed} dla trzypunktu z tyłu, {app:Front Fixed} z przodu, {app:Trailing} dla ciąganej na zaczepie, {app:TBT}, gdy między ciągnikiem a maszyną jedzie wóz. Zły typ maluje obrobiony obszar w złym miejscu."
+ },
+ "reversible-plough": {
+  "ask": [
+   "Przesunięcie dla pługa obrotowego",
+   "Z powrotem przesunięcie pługa jest po złej stronie",
+   "Pług się obraca, a mapa nie",
+   "Pług pracuje na jedną stronę i obraca się na każdym końcu, jak to powiedzieć programowi?"
+  ],
+  "answer": "Na stronie maszyny {app:Offset} włącz {app:Reversible plough} i wpisz przesunięcie takie, jakie jest przy jeździe od A do B. Program sam zmieni stronę w drodze powrotnej."
+ },
+ "trailing-pivot": {
+  "ask": [
+   "Maszyna pracuje przed czy za swoimi kołami?",
+   "Ciągana maszyna maluje trochę za wcześnie lub za późno",
+   "Ustawienie pivot, do czego to jest?",
+   "Moja ciągana maszyna robi robotę kawałek przed własnymi kołami, gdzie to wpisać?"
+  ],
+  "answer": "Na stronie maszyny {app:Pivot} wpisz, jak daleko linia robocza jest od kół samej maszyny, i wybierz {app:Tool ahead of its wheels} albo za nimi. Używane tylko dla maszyn ciąganych i TBT."
+ },
+ "antenna-behind": {
+  "ask": [
+   "Antena do osi: plus czy minus?",
+   "Antena siedzi za tylną osią",
+   "W którą stronę liczyć odległość anteny?",
+   "Skąd mierzyć odległość anteny do przodu na ciągniku, a skąd na kombajnie?"
+  ],
+  "answer": "{app:Antenna pivot} mierzy się od tylnej osi w zwykłym ciągniku, do przodu plus, do tyłu minus. W kombajnie i w ciągniku przegubowym mierzy się od przedniej osi."
+ },
+ "hydraulic-times": {
+  "ask": [
+   "Czasy podnoszenia hydrauliki",
+   "Maszyna podnosi się tylko do połowy",
+   "Za późno podnosi na uwrociu",
+   "Podnośnik rusza, gdy już jestem na uwrociu, i nie dochodzi do góry"
+  ],
+  "answer": "Na stronie {app:Machine} ustaw {app:Raise time} i {app:Lower time}, ile sekund pracuje zawór, i {app:Look ahead}, jak wcześnie zaczyna. Zmierz zegarkiem i sprawdź, gdy nikogo nie ma przy podnośniku."
+ },
+ "relay-pins": {
+  "ask": [
+   "Które wyjście steruje którą sekcją?",
+   "Sekcja 1 otwiera zły zawór",
+   "Zawory są całkiem pomieszane",
+   "Drugi przycisk na ekranie włącza trzecią grupę dysz, jak to naprawić?"
+  ],
+  "answer": "Na stronie {app:Machine} otwórz {app:Pin Config}: dla każdego pinu wybierz sekcję, podnoszenie, opuszczanie albo ścieżki. Potem naciśnij {app:Save Profile}. Sprawdź wyjścia na postoju, nikogo przy ruchomych częściach."
+ },
+ "turn-radius": {
+  "ask": [
+   "Jaki promień skrętu wpisać?",
+   "Nawrót jest ciaśniejszy, niż ciągnik potrafi",
+   "Ciągnik nie wyrabia tej pętli",
+   "Jaką liczbę dać jako promień nawrotu, żeby nie uszkodzić zaczepu?"
+  ],
+  "answer": "W {app:Radius} wpisz koło, które z maszyną przejedziesz swobodnie: bez przyblokowania zaczepu i wału WOM, bez dotykania opon. Za mały i nie nadąży; większy wymaga więcej miejsca na każdym końcu."
+ },
+ "settling-distance": {
+  "ask": [
+   "Co to jest droga ustawiania po nawrocie?",
+   "Po nawrocie dalej jest krzywo, jak zaczyna się robota",
+   "Więcej prostej po zawróceniu",
+   "Nawrót się kończy, a maszyna potrzebuje długo, zanim dobrze pójdzie nową linią"
+  ],
+  "answer": "{app:Settling distance} to prosty odcinek na następnym przejeździe potrzebny, żeby po nawrocie wrócić na linię. Długa ciągana maszyna potrzebuje więcej. Krótszy pozwala zmieścić nawrót na większej liczbie końców."
+ },
+ "max-turn-length": {
+  "ask": [
+   "Co to jest Max Turn Length?",
+   "Pisze, że nawrót jest za długi",
+   "Niech nie robi ogromnych nawrotów",
+   "Program nie chce zawrócić i mówi, że nawrót wymaga więcej metrów, niż wolno"
+  ],
+  "answer": "{app:Max Turn Length} to najdłuższy automatyczny nawrót, jaki może zaplanować, w metrach. Dłuższy odrzuca i zawracasz ręcznie. Zwiększ, gdy chcesz robić szerokie przeskoki przez wiele rzędów; zmniejsz, gdy planuje duże objazdy."
+ },
+ "tram-width": {
+  "ask": [
+   "Szerokość ścieżek technologicznych i strona",
+   "Ścieżki wychodzą pod złymi kołami",
+   "Ustawić szerokość opryskiwacza pod ścieżki",
+   "Opryskiwacz ma 24 metry, a siewnik 4, co wpisać, żeby ślady kół wyszły dobrze?"
+  ],
+  "answer": "{app:Tram width} to rozstaw ścieżek, zwykle szerokość opryskiwacza. Jeśli znaczniki wychodzą po złej stronie siewnika, użyj {app:Swap outer / inner} na stronie {app:Tram}. Sprawdź pierwszy przejazd w polu."
+ },
+ "tram-first-pass": {
+  "ask": [
+   "Od którego przejazdu zaczynają się ścieżki?",
+   "Pierwsza ścieżka technologiczna w złym okrążeniu",
+   "Ścieżka w złym rzędzie",
+   "Chcę, żeby pierwszy ślad na koła był na drugim okrążeniu, a nie na pierwszym"
+  ],
+  "answer": "Ustaw {app:First tram pass} na stronie {app:Tram} na przejazd, od którego mają iść ścieżki. Licz od swojego pierwszego przejazdu i sprawdź rysunek przed siewem."
+ },
+ "lightbar": {
+  "ask": [
+   "Listwa świetlna czy pasek skrętu?",
+   "Rząd światełek u góry jest za zgrubny",
+   "Żeby kropki były czulsze",
+   "Jak kieruję ręcznie, u góry mapy są światełka, jak zmienić, co pokazują?"
+  ],
+  "answer": "W {app:Screen & Alerts}, pod {app:Guidance Bar}, wybierz {app:Light Bar} dla odległości od linii albo {app:Steer Bar} dla kąta skrętu. {app:cm per pixel} ustawia listwę: mniej to reakcja na mniejsze błędy."
+ },
+ "draw-boundary": {
+  "ask": [
+   "Narysować granicę bez jeżdżenia",
+   "Nie mam czasu objeżdżać pola",
+   "Granica z kanapy, da się?",
+   "Czy mogę kliknąć rogi pola na zdjęciu satelitarnym, zamiast objeżdżać je dookoła?"
+  ],
+  "answer": "Tak: w {app:Boundary} wybierz {app:Draw on Map} i dotykaj rogów na zdjęciu satelitarnym; potrzebny jest internet. Zdjęcie może nie pasować dokładnie, więc sprawdź brzeg ciągnikiem, zanim mu zaufasz przy rowach."
+ },
+ "boundary-side": {
+  "ask": [
+   "Nagrywać granicę drugą stroną",
+   "Granica wyszła przesunięta o pół szerokości",
+   "Nagrywać po krawędzi maszyny",
+   "Jak objeżdżam pole, którą stronę maszyny program bierze za granicę?"
+  ],
+  "answer": "Przy nagrywaniu wybierz {app:Left side} albo {app:Right side} dla krawędzi idącej wzdłuż płotu i {app:At the tool} albo przy antenie. Ustaw to przed startem i prowadź tę krawędź po prawdziwej granicy."
+ },
+ "contour-paths": {
+  "ask": [
+   "Skasować ścieżki konturu",
+   "Kontur idzie po starej, złej ścieżce",
+   "Stare śmieci z konturu, do kosza",
+   "Przy włączonym konturze wciąż łapie ścieżkę z poprzedniego razu, której już nie chcę"
+  ],
+  "answer": "Otwórz menu linii na dole i wybierz {app:Delete Contour Paths}. Usuwa nagrane ścieżki konturu z tego pola; pokrycie i linie AB zostają. Tego nie da się cofnąć."
+ },
+ "import-tracks": {
+  "ask": [
+   "Użyć linii z innego pola",
+   "Zrobiłem dwa razy tę samą linię",
+   "Skopiować linie AB",
+   "Mam dobre linie zapisane w jednym polu i chcę je w nowym bez jeżdżenia od nowa"
+  ],
+  "answer": "Przy otwartym tym polu dotknij {app:Field Tools}, potem {app:Import Tracks}, wybierz drugie pole i linie. Zachowują miejsce na ziemi, więc to pasuje do tego samego terenu, nie do pola daleko stąd."
+ },
+ "hotkeys": {
+  "ask": [
+   "Skróty klawiszowe programu",
+   "Mam podłączoną klawiaturę albo przyciski",
+   "Którym klawiszem włączyć autoprowadzenie?",
+   "Czy mogę używać małej klawiatury z prawdziwymi przyciskami zamiast dotykać ekranu?"
+  ],
+  "answer": "Tak. Fabrycznie A to autoprowadzenie, M sekcje ręczne, N automatyczne, G flaga, P przysuwa linię do ciebie, T i Y ją przesuwają. Klawisze zmienisz w menu pod {app:Hotkeys}."
+ },
+ "ntrip-port": {
+  "ask": [
+   "Co to port i punkt montowania NTRIP?",
+   "Jaką liczbę wpisać w porcie?",
+   "Wypełnić pola NTRIP",
+   "Dostawca RTK przysłał mi adres, port i punkt montowania, gdzie co wpisać?"
+  ],
+  "answer": "{app:Host} to adres serwera, {app:Port} jego numer, często 2101, {app:Mount} baza lub sieć, której używasz, a {app:User} i {app:Pass} to twój login. {app:Find mount points} je wypisze; małe i duże litery mają znaczenie."
+ },
+ "ntrip-fixed-position": {
+  "ask": [
+   "Wysłać casterowi stałą pozycję",
+   "Połączony, a poprawki nie przychodzą",
+   "Caster chce mojej pozycji, o co chodzi",
+   "Serwer mnie przyjmuje, ale nic nie wysyła, ktoś mówił, że musi wiedzieć, gdzie stoi ciągnik"
+  ],
+  "answer": "Niektóre usługi wysyłają dane dopiero po otrzymaniu pozycji; program wysyła pozycję z odbiornika. Jeśli musisz, zaznacz {app:Tell the caster a fixed position instead of the receiver's} i naciśnij {app:Where the tractor is now}. Daleka pozycja daje złe poprawki."
+ },
+ "gps-how-it-works": {
+  "ask": [
+   "Skąd GPS wie, gdzie jestem?",
+   "Wytłumacz mi, jak działa GPS",
+   "Co te satelity właściwie robią z moją pozycją?",
+   "Czemu potrzeba co najmniej czterech satelitów?"
+  ],
+  "answer": "Antena mierzy czas sygnałów, żeby ustalić, jak daleko jest każdy satelita, i wylicza, gdzie te odległości się spotykają. Potrzebuje co najmniej czterech satelitów, bo musi też wyliczyć błąd własnego zegara. Więcej, dobrze rozrzuconych po niebie, daje stabilniej."
+ },
+ "gps-systems": {
+  "ask": [
+   "Jakie są systemy satelitarne?",
+   "GPS, GLONASS, Galileo, czym się różnią?",
+   "Wszędzie piszą GNSS zamiast GPS, to coś innego?",
+   "Czy BeiDou i Galileo się liczą?"
+  ],
+  "answer": "GPS jest amerykański, GLONASS rosyjski, Galileo europejski, a BeiDou chiński; wszystkie cztery obejmują cały świat. Japonia i Indie mają regionalne. GNSS to wspólna nazwa dla wszystkich. Odbiornik, który używa kilku, widzi więcej satelitów."
+ },
+ "gps-more-satellites": {
+  "ask": [
+   "Czemu więcej satelitów to lepiej?",
+   "Przy małej liczbie satelitów było gorzej",
+   "Raz mam ich dużo, raz mało, to ma znaczenie dla kierowania?",
+   "Co to jest DOP albo HDOP?"
+  ],
+  "answer": "Więcej satelitów daje odbiornikowi większy wybór i lepszy rozrzut na niebie. Liczy się właśnie ten rozrzut: opisują go HDOP i PDOP, a mniej to lepiej. Nawet spora liczba nisko za drzewami lub budynkami może dawać słaby wynik."
+ },
+ "gps-multipath": {
+  "ask": [
+   "Co to jest wielodrożność sygnału?",
+   "Pozycja skacze przy dużej stodole",
+   "Przy blaszanym silosie linia wariuje, co się dzieje?",
+   "Sygnał odbija się od różnych rzeczy"
+  ],
+  "answer": "Sygnały satelitów odbijają się od ścian, hal, blachy i wody, a odbiornik bierze dłuższą drogę za prawdziwą. Pozycja może wtedy skoczyć albo stracić RTK fix. Antenę daj wysoko, z czystym widokiem, a przy dużych odbijających obiektach kieruj ręcznie."
+ },
+ "gps-trees": {
+  "ask": [
+   "Czemu tracę RTK pod drzewami?",
+   "Przy miedzy z krzakami gubi fix",
+   "Wzdłuż lasu dokładność się sypie i wraca dalej",
+   "Czy on widzi przez liście?"
+  ],
+  "answer": "Drzewa i budynki zasłaniają i odbijają sygnały, a RTK musi śledzić satelity bez przerw. Spada na float i znów łapie fix, gdy niebo się otworzy. Bądź tam gotów kierować ręcznie i sprawdź linię, zanim jej zaufasz."
+ },
+ "gps-solar-storm": {
+  "ask": [
+   "Czy burza słoneczna zakłóca GPS?",
+   "Jest zorza polarna, a RTK wariuje",
+   "Wszystko ustawione jak zwykle, a dokładność w całej okolicy fatalna, to może być słońce?",
+   "Wybuch na słońcu i nie ma fixa"
+  ],
+  "answer": "Tak. Silna burza w górnej atmosferze potrafi zwiększyć błędy, od około metra do dziesiątek metrów bez poprawek, i może zerwać RTK. Sprawdź prognozę pogody kosmicznej, na przykład NOAA. Jeśli to to, przeczekaj; nie zmieniaj ustawień."
+ },
+ "gps-sbas": {
+  "ask": [
+   "Co to jest EGNOS albo WAAS?",
+   "Darmowa poprawka z satelity",
+   "Czy mogę jechać bez RTK na darmowym sygnale?",
+   "Czy EGNOS wystarczy do oprysku?"
+  ],
+  "answer": "To darmowe poprawki nadawane przez satelity: EGNOS w Europie, WAAS w Ameryce Północnej, inne gdzie indziej. Z przejazdu na przejazd można liczyć na mniej więcej 15 do 30 cm, a linie z czasem się przesuwają. Dobre do zgrubnego rozsiewu, nie do rzędów."
+ },
+ "gps-ppp": {
+  "ask": [
+   "Co to jest poprawka PPP?",
+   "PPP czy RTK?",
+   "Nie mam bazy w pobliżu ani zasięgu, jest inny sposób na dobrą dokładność?",
+   "Czemu PPP tak długo się ustala?"
+  ],
+  "answer": "PPP poprawia orbity i zegary satelitów, więc nie trzeba bazy w pobliżu. Daje od decymetrów do kilku centymetrów, ale najpierw musi się zbiec: od kilku minut do pół godziny lub więcej, zależnie od usługi. Poczekaj na to, zanim wyznaczysz linie."
+ },
+ "rtk-float-to-fix": {
+  "ask": [
+   "Ile czekać na RTK fix?",
+   "Po uruchomieniu dalej jest float",
+   "Dziś rano łapanie fixa trwa wieczność",
+   "Stoję na podwórku z float i czas leci, czekać czy coś jest nie tak?"
+  ],
+  "answer": "Przy otwartym niebie i dobrej poprawce fix przychodzi zwykle w kilka sekund do kilku minut. Jeśli zostaje float, odjedź od drzew i budynków i sprawdź, czy dochodzą dane poprawkowe. Daleka baza lub odbicia to spowalniają."
+ },
+ "rtk-base-distance": {
+  "ask": [
+   "Jak daleko może być baza RTK?",
+   "Baza jest 40 km stąd, to w porządku?",
+   "Czy odległość do stacji ma znaczenie?",
+   "Wybrałem darmową stację daleko i fix się chwieje, to przez odległość?"
+  ],
+  "answer": "Trzymaj ją jak najbliżej; około 10 do 20 km to zwykły wygodny zasięg jednej bazy. Błąd rośnie z odległością, a fix łapie się wolniej i jest mniej stabilny. Wybierz najbliższy punkt montowania albo sieciową usługę RTK."
+ },
+ "rtk-correction-age": {
+  "ask": [
+   "Co to jest wiek poprawki?",
+   "Wiek poprawki ciągle rośnie",
+   "Liczba przy wieku poprawki doszła do trzydziestu i straciłem fix, czemu?",
+   "Stare poprawki"
+  ],
+  "answer": "To czas od ostatniej użytecznej poprawki, która dotarła do odbiornika. Normalnie trzyma się kilku sekund. Gdy ciągle rośnie, łącze internetowe lub radiowe jest zerwane; po przekroczeniu limitu, często 60 sekund, odbiornik przestaje jej używać."
+ },
+ "rtk-vrs": {
+  "ask": [
+   "Co to jest VRS, sieciowe RTK?",
+   "Wirtualna stacja bazowa",
+   "Czemu usługa chce mojej pozycji?",
+   "Dostawca daje jeden punkt montowania na cały kraj zamiast stacji blisko mnie, jak to działa?"
+  ],
+  "answer": "Usługa używa kilku stacji i robi poprawki dla miejsca, w którym jesteś, jakby baza stała obok. Dlatego odbiornik musi wysyłać pozycję do castera. Jeśli to wysyłanie jest wyłączone, taki punkt może nic nie dawać."
+ },
+ "rtk-radio": {
+  "ask": [
+   "Czy zamiast internetu można radiem?",
+   "Na moich polach nie ma zasięgu",
+   "Da się słać poprawkę z własnej bazy bezpośrednio?",
+   "Jaki zasięg ma łącze radiowe?"
+  ],
+  "answer": "Tak, własna baza może wysyłać poprawkę radiem. Potrzebna jest dobra droga: górki, drzewa i budynki skracają zasięg, więc antenę radia daj jak najwyżej. Jakiej częstotliwości i mocy wolno używać, mówią miejscowe przepisy."
+ },
+ "rtk-base-place": {
+  "ask": [
+   "Gdzie postawić stację bazową?",
+   "Moja baza daje słaby fix, gdzie ją przenieść?",
+   "Chcę zamontować własną bazę na dachu lub silosie, na co patrzeć?",
+   "Baza na stodole"
+  ],
+  "answer": "Antenę daj wysoko, z otwartym niebem dookoła, z dala od blaszanych dachów, ścian i drzew, które odbijają. Trzymaj ją z dala od mocnych nadajników i linii energetycznych. Zamocuj sztywno: jeśli antena choć trochę się ruszy, ruszą się i twoje linie."
+ },
+ "rtk-base-position": {
+  "ask": [
+   "Jak ustalić pozycję mojej bazy?",
+   "Współrzędne do własnej bazy",
+   "Jaką pozycję wpisać w bazie?",
+   "Baza chce szerokość, długość i wysokość, skąd wziąć dokładne?"
+  ],
+  "answer": "Najlepiej punkt geodezyjny albo współrzędne zmierzone z poprawką z innej znanej stacji. Potem wpisz je w bazie jako stałą pozycję. Każdy błąd w nich przesuwa wszystkie twoje pozycje o tyle samo."
+ },
+ "rtk-survey-in": {
+  "ask": [
+   "Co to jest survey-in w bazie?",
+   "Baza mierzy samą siebie",
+   "Baza dalej robi pomiar",
+   "Baza od wieków uśrednia i nie zaczyna nadawać, co ona robi?"
+  ],
+  "answer": "Baza uśrednia własną pozycję, zanim zacznie nadawać. Jest to szybkie, ale dokładne tylko do metra lub więcej, i następnym razem może wyjść inaczej. Na dziś wystarczy; dla linii, które zostają, zapisz jedną stałą pozycję i zawsze jej używaj."
+ },
+ "rtk-base-moved": {
+  "ask": [
+   "Linie się przesunęły po przestawieniu bazy",
+   "Baza przeniesiona, nic nie pasuje",
+   "Po zimie zrestartowaliśmy bazę i każde pole jest pół metra w bok, czemu?",
+   "Nowa baza, stare linie"
+  ],
+  "answer": "Twoje pozycje są mierzone od współrzędnych bazy. Jeśli baza została przestawiona, zmierzona od nowa albo zmieniłeś stację, wszystko się przesuwa. Przywróć starą pozycję, jeśli ją zapisałeś, albo sprawdź na znanym znaku i przesuń linie."
+ },
+ "gps-f9p-um982": {
+  "ask": [
+   "F9P czy UM982, jaka różnica?",
+   "Który układ odbiornika jest lepszy?",
+   "Kupuję odbiornik i ludzie mówią o F9P i UM982, czym się różnią?",
+   "Unicore czy u-blox?"
+  ],
+  "answer": "Oba dają RTK z dokładnością do centymetrów. U-blox F9P to jedna antena na moduł, więc do kierunku trzeba dwóch modułów. Unicore UM982 obsługuje dwie anteny na jednym module i sam podaje kierunek. Sprawdź, czy twoja skrzynka i program obsługują ten, który kupujesz."
+ },
+ "gps-update-rate": {
+  "ask": [
+   "Jaka częstotliwość GPS jest potrzebna?",
+   "Pozycja odświeża się tylko raz na sekundę",
+   "Ciągnik na ekranie rusza się skokami i autosteer reaguje za późno, jak często ma przychodzić pozycja?",
+   "Ile herców ma mieć odbiornik?"
+  ],
+  "answer": "Do samodzielnego kierowania odbiornik powinien dawać około 10 pozycji na sekundę. Przy 1 na sekundę kierowanie reaguje późno, a mapa skacze. Sprawdź ustawienia odbiornika i wgraj do niego właściwą konfigurację."
+ },
+ "gps-shaking-still": {
+  "ask": [
+   "Pozycja skacze, choć stoję",
+   "Na postoju ciągnik na ekranie błądzi",
+   "Stoję w polu, a pozycja sama się rusza, co sprawdzić?",
+   "Niestabilna pozycja"
+  ],
+  "answer": "Zobacz, czy masz RTK fix; bez niego lekkie błądzenie jest normalne. Potem sprawdź, czy antena widzi otwarte niebo, obok nie ma blachy, która odbija, poprawka dochodzi, a odbiornik jest ustawiony na 10 pozycji na sekundę."
+ },
+ "el-multimeter-volts": {
+  "ask": [
+   "Jak zmierzyć napięcie?",
+   "Multimetr w ciągniku",
+   "Jak sprawdzić, czy jest prąd?",
+   "Kupiłem tani miernik i chcę zobaczyć, czy prąd dochodzi do wtyczki, gdzie dać przewody i pokrętło?"
+  ],
+  "answer": "Ustaw miernik na napięcie stałe, czarny przewód do COM, czerwony do gniazda V. Czarny na czystą masę lub minus akumulatora, czerwony na sprawdzany punkt. Nigdy nie mierz woltów z czerwonym przewodem w gnieździe A: to robi zwarcie."
+ },
+ "el-continuity": {
+  "ask": [
+   "Jak sprawdzić, czy przewód jest przerwany?",
+   "Test brzęczykiem w mierniku",
+   "Czy kabel jest złamany w środku?",
+   "Podejrzewam, że jeden przewód w wiązce jest przerwany pod izolacją, jak to udowodnić?"
+  ],
+  "answer": "Najpierw odłącz prąd. Ustaw miernik na ciągłość, rozłącz oba końce i przyłóż po jednej sondzie do obu końców tego samego przewodu. Pisk oznacza, że jest cały, brak pisku, że przerwany. Poruszaj kablem, gdy słuchasz."
+ },
+ "el-battery-voltage": {
+  "ask": [
+   "Jakie napięcie powinien mieć akumulator?",
+   "Czy akumulator mi padł?",
+   "Akumulator 12 V, jak sprawdzić?",
+   "Elektronika dziwnie się zachowuje, chcę wiedzieć, czy akumulator jest naładowany i alternator działa"
+  ],
+  "answer": "W spoczynku około 12,6 V to pełny, 12,2 V mniej więcej połowa, 12,0 V lub mniej prawie pusty. Przy pracującym silniku powinno być około 13,5 do 14,7 V; jeśli dużo poza tym, daj sprawdzić ładowanie. W maszynach 24 V liczby są dwa razy większe."
+ },
+ "el-voltage-drop": {
+  "ask": [
+   "Ekran restartuje się przy odpalaniu silnika",
+   "Przy rozruchu wszystko się resetuje",
+   "Przekręcam kluczyk, a tablet i skrzynka gasną i wracają, coś zepsute?",
+   "Spadki napięcia przy rozruchu"
+  ],
+  "answer": "Rozrusznik ściąga napięcie w dół i elektronika się restartuje. Sprawdź naładowanie akumulatora, wyczyść i dokręć klemy i masę, i weź zasilanie prosto z akumulatora. Najpierw odpal silnik, potem włącz prowadzenie."
+ },
+ "el-drop-test": {
+  "ask": [
+   "Jak znaleźć słabą masę?",
+   "Sprawdzić połączenie z masą",
+   "Dziwne usterki wszędzie, może to masa",
+   "Światła przygasają, czujniki wariują i usterki wracają, jak sprawdzić taśmę masową miernikiem?"
+  ],
+  "answer": "Zmierz wolty między minusem akumulatora a masą elementu, gdy jest włączony i pobiera prąd. Więcej niż około 0,1 do 0,2 V wskazuje na złą masę: rozbierz, oczyść do gołego metalu, dokręć i zmierz jeszcze raz."
+ },
+ "el-fuse": {
+  "ask": [
+   "Ciągle przepala się bezpiecznik",
+   "Poszedł bezpiecznik, mogę dać mocniejszy?",
+   "Nowy pada, jak tylko włączę skrzynkę maszyny, założyć grubszy, żeby trzymał?",
+   "Spalony bezpiecznik"
+  ],
+  "answer": "Nigdy nie dawaj mocniejszego bezpiecznika i go nie mostkuj: przewód może się wtedy zapalić. Wymień na taki sam, a jeśli znów pójdzie, znajdź zwarcie lub przeciążenie. Szukaj przetartej izolacji, wody we wtyczkach i tego, co podłączyłeś ostatnio."
+ },
+ "el-relay": {
+  "ask": [
+   "Jak sprawdzić przekaźnik?",
+   "Przekaźnik cyka, a nic się nie dzieje",
+   "Czy ta mała czarna kostka padła?",
+   "Blokada hydrauliki albo przekaźnik sekcji nie działa, mam miernik, co mierzyć na pinach?"
+  ],
+  "answer": "Piny 85 i 86 to cewka, często około 50 do 120 omów. Piny 30 i 87 muszą być rozwarte w spoczynku i zwarte, gdy podasz 12 V na cewkę. Samo cyknięcie nie dowodzi, że styki działają. Szybki test to zamiana na taki sam przekaźnik."
+ },
+ "el-corroded-plug": {
+  "ask": [
+   "Wtyczka jest zielona i skorodowana",
+   "Do złącza dostała się woda",
+   "Styki całe w zielonym nalocie",
+   "Po każdym deszczu wraca usterka, a wtyczka pod kabiną jest w środku zielona, co robić?"
+  ],
+  "answer": "Odłącz prąd, rozepnij wtyczkę i daj jej wyschnąć. Wyczyść piny preparatem do styków i małą szczoteczką; mocno zjedzone końcówki wymień. Dobrze uszczelnij; trochę wazeliny dielektrycznej pomaga, ale za dużo może zablokować styk."
+ },
+ "el-crimp": {
+  "ask": [
+   "Jak porządnie połączyć przewody?",
+   "Zacisnąć czy skręcić i okleić?",
+   "Naprawiony przewód znów padł po tygodniu",
+   "Muszę założyć nowe końcówki na wiązce tak, żeby przetrwały drgania i pogodę, jak to zrobić?"
+  ],
+  "answer": "Użyj końcówki właściwej do przekroju przewodu i porządnej zaciskarki, nie kombinerek, potem lekko pociągnij na próbę. Uszczelnij koszulką termokurczliwą z klejem albo szczelnym złączem. Kabel zamocuj, żeby nie latał i się nie przecierał."
+ },
+ "el-battery-safety": {
+  "ask": [
+   "Który przewód z akumulatora odpiąć najpierw?",
+   "Jak bezpiecznie odłączyć akumulator?",
+   "Najpierw minus?",
+   "Muszę wyjąć akumulator do roboty przy instalacji, w jakiej kolejności, żeby nic nie iskrzyło?"
+  ],
+  "answer": "Przewód masowy, zwykle minus, odpinaj pierwszy, a zakładaj ostatni. Dzięki temu nie zaiskrzy, gdy klucz dotknie metalu. Załóż okulary i trzymaj ogień z daleka: akumulatory wydzielają gaz, który może wybuchnąć."
+ },
+ "el-weld": {
+  "ask": [
+   "Spawanie ciągnika z elektroniką",
+   "Co odłączyć przed spawaniem?",
+   "Czy można spawać przy zamontowanym prowadzeniu?",
+   "Mam pęknięty uchwyt do spawania, a w kabinie skrzynka i terminal, zaszkodzi im?"
+  ],
+  "answer": "Przed spawaniem odłącz przewody akumulatora i wypnij sterowniki, inaczej prąd spawania może zniszczyć elektronikę. Zacisk masowy spawarki daj blisko spoiny. Zajrzyj też do instrukcji ciągnika i skrzynek."
+ },
+ "el-water": {
+  "ask": [
+   "Elektronika zamokła",
+   "Myjka dostała się do skrzynki w kabinie",
+   "Dach przeciekał w nocy i sterownik stoi w wodzie, mogę włączyć i zobaczyć?",
+   "Zalane przewody"
+  ],
+  "answer": "Nie włączaj. Odetnij prąd, rozłącz, zlej wodę i daj całkiem wyschnąć, potem sprawdź wtyczki pod kątem brudu i korozji. Nie kieruj myjki ciśnieniowej na skrzynki i złącza; uszczelki się starzeją i przepuszczają."
+ },
+ "el-interference": {
+  "ask": [
+   "Kierownica szarpie, gdy gadam przez radio",
+   "Coś elektrycznego zakłóca kierowanie",
+   "Koło kopie albo wartości skaczą przy włączonym kogucie, wentylatorze lub radiu, to może zakłócenia?",
+   "Sygnały z zakłóceniami"
+  ],
+  "answer": "Wyłączaj po kolei podejrzane rzeczy, żeby to znaleźć. Trzymaj przewody czujników, anteny i danych z dala od kabli zasilania, silników i anten radiowych; od anteny radia VHF dobrze co najmniej 1 m. Sprawdź też masy."
+ },
+ "el-fault-order": {
+  "ask": [
+   "Od czego zacząć szukać usterki?",
+   "Nic nie działa, co najpierw?",
+   "Jak krok po kroku znaleźć usterkę elektryczną?",
+   "Wczoraj było dobrze, a dziś układ na wpół martwy, nie wiem, od czego zacząć"
+  ],
+  "answer": "Zapytaj, co ostatnio zmieniono. Potem sprawdzaj w tej kolejności: zasilanie i bezpiecznik, masę, wtyczki i kable, które widać, a dopiero potem skrzynkę i ustawienia. Zmieniaj jedną rzecz naraz i sprawdzaj znowu."
+ },
+ "el-battery-drain": {
+  "ask": [
+   "Akumulator rozładowuje się na postoju",
+   "Coś przez noc wyciąga prąd",
+   "Po weekendzie trup",
+   "Od montażu prowadzenia ciągnik po paru dniach nie odpala, jak znaleźć, co bierze prąd?"
+  ],
+  "answer": "Coś zostaje włączone. Sprawdź, czy skrzynka prowadzenia jest zasilana przez wyłącznik. Żeby to znaleźć, zmierz prąd przy akumulatorze przy wszystkim wyłączonym, potem wyjmuj po jednym bezpieczniku, aż spadnie."
+ },
+ "el-can-60-ohm": {
+  "ask": [
+   "Jak sprawdzić rezystancję magistrali CAN?",
+   "Test terminatorów CAN",
+   "Ile ma być między CAN high a CAN low przy wyłączonym prądzie?",
+   "Magistrala ISOBUS martwa, co mierzyć?"
+  ],
+  "answer": "Przy wyłączonym zasilaniu zmierz między CAN high a CAN low. Dobrze jest około 60 omów: dwa końcowe rezystory po 120 omów. Około 120 znaczy, że jednego brakuje lub jest zepsuty, około 40 jest o jeden za dużo, blisko zera zwarcie, brak odczytu przerwa."
+ },
+ "el-ethernet-cable": {
+  "ask": [
+   "Na kablu sieciowym nie ma łącza",
+   "Lampka sieci nie świeci",
+   "Skrzynka i tablet się nie widzą",
+   "Podłączyłem kabel sieciowy między terminalem a skrzynką kierowania i przy gnieździe nie ma światełka, co teraz?"
+  ],
+  "answer": "Ciemna lampka łącza znaczy brak fizycznego połączenia: sprawdź, czy oba końce mają zasilanie, wciśnij wtyki aż klikną i spróbuj innego kabla. Kabel sieciowy może mieć do 100 m, ale w kabinie zwykle winne są drgania i pogięte piny."
+ },
+ "el-wifi-range": {
+  "ask": [
+   "WiFi nie sięga na pole",
+   "Słabe WiFi w kabinie",
+   "Terminal gubi hotspot lub sieć z gospodarstwa, jak tylko odjadę albo zamknę blaszane drzwi, czemu?",
+   "2,4 czy 5 GHz?"
+  ],
+  "answer": "WiFi lubi czystą linię widzenia; metal, ściany i odległość szybko je ucinają. 2,4 GHz zwykle sięga dalej niż 5 GHz. W polu użyj hotspotu z telefonu albo modemu w kabinie, a nie routera z domu."
+ },
+ "el-usb-12v": {
+  "ask": [
+   "Nie łączyć USB razem z 12 V",
+   "Wgrywanie płytki przez USB",
+   "Czy mogę podłączyć laptopa, gdy skrzynka ma zasilanie?",
+   "Chcę zaktualizować oprogramowanie płytki kierowania z laptopa, gdy siedzi w ciągniku, coś grozi?"
+  ],
+  "answer": "Na popularnej płycie AgOpenGPS All-in-One nie podłączaj USB do Teensy, gdy płyta ma 12 V: może coś uszkodzić. Najpierw wyłącz 12 V, chyba że płyta została do tego przerobiona albo używasz izolatora USB."
+ },
+ "iso-what": {
+  "ask": [
+   "Co to jest ISOBUS?",
+   "Wytłumacz prosto ISOBUS",
+   "Co znaczy naklejka ISOBUS?",
+   "Nowy opryskiwacz ma ISOBUS, co mi to daje w porównaniu ze starym z własną skrzynką?"
+  ],
+  "answer": "To wspólny język ciągników, maszyn i terminali, zapisany w normie ISO 11783, żeby jeden ekran mógł obsługiwać maszyny różnych marek. Nie każde urządzenie ma każdą funkcję: zadziała tylko to, co obsługują wszystkie części."
+ },
+ "iso-ut": {
+  "ask": [
+   "Co to jest Universal Terminal?",
+   "Co to UT albo VT na ekranie?",
+   "Czemu menu maszyny wyskakuje na moim ekranie?",
+   "Sprzedawca mówi o UT i wirtualnym terminalu, to ekran, i co on robi z maszyną?"
+  ],
+  "answer": "UT, zwany też wirtualnym terminalem, to ekran, który pokazuje własne strony maszyny i przyjmuje twoje dotknięcia. Maszyna wysyła mu te strony, więc jeden terminal może obsługiwać wiele maszyn."
+ },
+ "iso-task-controller": {
+  "ask": [
+   "Co to jest TC-BAS, TC-GEO, TC-SC?",
+   "Poziomy Task Controllera",
+   "Czego potrzebuję do automatycznych sekcji na ISOBUS?",
+   "W ulotce są trzy rodzaje Task Controllera i nie wiem, który mi trzeba do sekcji albo zmiennej dawki"
+  ],
+  "answer": "TC-BAS zapisuje sumy wykonanej pracy. TC-GEO pracuje z pozycją, na przykład z mapami aplikacji. TC-SC sam przełącza sekcje według pozycji i nakładek. Terminal i maszyna muszą oba mieć to, czego chcesz."
+ },
+ "iso-aux": {
+  "ask": [
+   "Sterować maszyną joystickiem",
+   "Co to jest AUX-N?",
+   "Przyciski na dźwigni nic nie robią z maszyną",
+   "Chcę składać opryskiwacz i przełączać sekcje joystickiem albo skrzynką z przyciskami, co to musi obsługiwać?"
+  ],
+  "answer": "Sterowanie pomocnicze pozwala joystickowi lub skrzynce przełączników obsługiwać funkcje maszyny; przypisujesz je na terminalu. Jest stare AUX-O i nowe AUX-N i nie współpracują ze sobą. Obie strony muszą pasować."
+ },
+ "iso-tim": {
+  "ask": [
+   "Co to jest TIM?",
+   "Maszyna steruje ciągnikiem",
+   "Prasa ma sama zatrzymywać ciągnik",
+   "Słyszałem, że maszyna sama zmienia prędkość ciągnika albo rusza hydrauliką, jak to się robi?"
+  ],
+  "answer": "TIM, Tractor Implement Management, pozwala maszynie sterować funkcjami ciągnika, takimi jak prędkość czy zawory zdalne. Ciągnik i maszyna muszą mieć do tego certyfikat i sprawdzają się nawzajem, zanim to ruszy. Bądź gotów przejąć stery."
+ },
+ "iso-stop-button": {
+  "ask": [
+   "Co to jest przycisk stop ISOBUS?",
+   "Do czego przycisk ISB?",
+   "Duży czerwony przycisk od maszyny",
+   "W kabinie jest przycisk ISB, co wyłącza, gdy strony maszyny nie ma na ekranie?"
+  ],
+  "answer": "ISB, przycisk skrótu ISOBUS, wyłącza funkcje maszyny, nawet gdy jej strona nie jest wyświetlana. To, co zatrzymuje, zależy od maszyny, więc przeczytaj instrukcję i wypróbuj. To nie jest pełny wyłącznik awaryjny."
+ },
+ "iso-aef-database": {
+  "ask": [
+   "Czy maszyna będzie działać z moim ciągnikiem?",
+   "Sprawdzić w bazie AEF",
+   "Gdzie zobaczyć, czy te dwa do siebie pasują?",
+   "Kupuję używany siewnik i chcę wiedzieć, które funkcje zadziałają z moim terminalem, gdzie sprawdzić?"
+  ],
+  "answer": "Sprawdź w bazie AEF ISOBUS Database, w internecie lub w jej aplikacji: wybierz ciągnik, terminal i maszynę, a pokaże, które funkcje działają razem. Wymienione produkty są certyfikowane; niewymieniony może i działać, ale nie jest to sprawdzone."
+ },
+ "iso-connectors": {
+  "ask": [
+   "Jakie są wtyczki ISOBUS?",
+   "Okrągła wtyczka 9-pinowa",
+   "Gniazdo z tyłu i w kabinie, jaka różnica?",
+   "Z tyłu jest duże okrągłe gniazdo, a w kabinie mniejsze, co gdzie podłączyć?"
+  ],
+  "answer": "Maszynę wpina się do 9-pinowego gniazda rozłączanego z tyłu; puści, gdy zaczep się odczepi. Gniazdo w kabinie jest dla terminala lub dodatkowej skrzynki. Nieużywane zamykaj zaślepką i nie wpuszczaj brudu i wody."
+ },
+ "iso-no-show": {
+  "ask": [
+   "Maszyna się nie pokazuje",
+   "Terminal nic nie pokazuje po podłączeniu",
+   "Opryskiwacz podłączony, a na terminalu od dłuższej chwili nie ma strony, co sprawdzić?",
+   "Brak maszyny ISOBUS"
+  ],
+  "answer": "Najpierw poczekaj: pierwsze wczytanie maszyny może trwać kilka minut. Potem sprawdź, czy wtyczka jest zatrzaśnięta, piny czyste, zapłon i zasilanie maszyny włączone, i bezpieczniki. Uruchom ponownie z wpiętą wtyczką i sprawdź, czy funkcja UT jest włączona."
+ },
+ "iso-two-terminals": {
+  "ask": [
+   "Mam dwa terminale ISOBUS",
+   "Maszyna otwiera się na złym ekranie",
+   "Przenieść maszynę na drugi monitor",
+   "Jest ekran ciągnika i mój terminal, a strony maszyny zawsze wyskakują na tym, którego nie chcę"
+  ],
+  "answer": "Każdy terminal ma na magistrali swój numer. Wiele maszyn ma ustawienie, na przykład \"VT number\" albo \"preferred VT\", które wybiera jeden. Ustaw to w menu maszyny albo wyłącz funkcję terminala na ekranie, którego nie chcesz."
+ },
+ "iso-isoxml": {
+  "ask": [
+   "Co to jest ISO-XML i TASKDATA?",
+   "Wczytać zadanie z pendrive'a",
+   "Terminal nie znajduje mojego pliku z zadaniem",
+   "Program do gospodarstwa wyeksportował coś na pendrive, a terminal nie widzi zadań, co musi być na pamięci?"
+  ],
+  "answer": "ISO-XML to format plików ISOBUS dla pól i zadań, z głównym plikiem TASKDATA.XML, zwykle w folderze TASKDATA. Wrzuć ten folder na sam wierzch pendrive'a. Jeśli go odrzuca, sprawdź, jaką wersję formatu przyjmuje terminal."
+ },
+ "iso-prescription": {
+  "ask": [
+   "Jak użyć mapy aplikacji?",
+   "Zmienna dawka z mapy",
+   "Rozsiewacz ma zmieniać dawkę według stref pola",
+   "Dostałem mapę ze strefami nawożenia i chcę, żeby maszyna jej słuchała, czego potrzebuję?"
+  ],
+  "answer": "Potrzebujesz maszyny, która przyjmuje sygnał dawki, terminala z TC-GEO lub własną funkcją map i mapy w formacie, który czyta, ISO-XML albo shapefile. Sprawdź jednostki i dawkę domyślną i pilnuj pierwszego przejazdu."
+ },
+ "iso-non-isobus": {
+  "ask": [
+   "Moja maszyna nie ma ISOBUS",
+   "Czy stary opryskiwacz się nada?",
+   "Kontrola sekcji na starej maszynie",
+   "Opryskiwacz jest stary z własną skrzynką, czy prowadzenie coś mu pomoże, czy muszę kupić nowy?"
+  ],
+  "answer": "Prowadzenie i mapa pokrycia działają z każdą maszyną. Do automatycznych sekcji potrzeba elektrozaworów i sterownika, który przyjmuje polecenia: dołożonego komputera ISOBUS albo skrzynki sekcji. Zapytaj, co pasuje do twojej maszyny."
+ },
+ "tyre-pressure": {
+  "ask": [
+   "Jakie ciśnienie w oponach ciągnika?",
+   "Opony wyglądają na miękkie, tak ma być?",
+   "Ile barów w tylne koła?",
+   "Wieszam ciężką maszynę i nie wiem, ile nabić w opony"
+  ],
+  "answer": "Nie ma jednej liczby. Ustal obciążenie każdej opony i weź ciśnienie z tabeli producenta opon dla tego obciążenia i prędkości. W polu dawaj najniższe, na jakie tabela pozwala, dla przyczepności i mniejszego ugniatania gleby. Sprawdzaj na zimnych oponach."
+ },
+ "tyre-pressure-road": {
+  "ask": [
+   "Inne ciśnienie na drogę i w pole?",
+   "Czy dopompować przed wyjazdem na drogę?",
+   "Opony szybko mi się zdzierają na asfalcie",
+   "Pół dnia jeżdżę drogą, a pół orzę, jedno ciśnienie czy dwa?"
+  ],
+  "answer": "Tak, jeśli tabela opon tak mówi. W polu trzeba niskiego, żeby oszczędzać glebę i lepiej trzymać; szybka jazda drogą wymaga wyższego, przeciw grzaniu i zużyciu. Za niskie do obciążenia lub prędkości niszczy oponę. Zmieniaj przy zmianie roboty albo daj wartość producenta dla trudniejszego przypadku."
+ },
+ "ballast": {
+  "ask": [
+   "Ile obciążników na przód i tył?",
+   "Przód robi się lekki przy podnoszeniu",
+   "Czy trzeba mi obciążników na koła?",
+   "Z siewnikiem z tyłu kierownica jest jak z waty, co z obciążeniem?"
+  ],
+  "answer": "Tylko tyle, ile wymaga robota. Orientacyjnie ciągnik z napędem na przód ma 35 do 40 procent wagi z przodu, a bez niego 25 do 35. Zawieszana maszyna wymaga więcej z przodu, inaczej nie skręcisz. Za duży ciężar pali paliwo i ugniata glebę. Liczby są w instrukcji."
+ },
+ "wheel-slip-measure": {
+  "ask": [
+   "Jak zmierzyć poślizg kół?",
+   "Czy koła mi za bardzo buksują?",
+   "Jak obliczyć poślizg?",
+   "W tym starym ciągniku nie ma miernika poślizgu, jak to policzyć w polu?"
+  ],
+  "answer": "Zaznacz tylne koło i dwa punkty w polu. Policz obroty między nimi z maszyną w robocie, potem jeszcze raz z podniesioną. Odejmij jedno od drugiego, podziel przez pierwszy wynik i pomnóż przez 100. Przy 10 obrotach w robocie i 9 z podniesioną to 10 procent."
+ },
+ "wheel-slip-value": {
+  "ask": [
+   "Jaki poślizg kół jest dobry?",
+   "Koła buksują, jak ciągnę",
+   "Mam 20 procent poślizgu, co teraz?",
+   "Zawsze myślałem, że przy uprawie koła w ogóle nie powinny się ślizgać, to prawda?"
+  ],
+  "answer": "Trochę poślizgu jest dobrze: w polu około 8 do 12 procent z napędem na przód, 10 do 15 z napędem na dwa koła. Więcej znaczy: dołóż obciążenie, spuść powietrze w granicach tabeli opon albo ulżyj ciągnikowi. Poniżej 8 procent zwykle znaczy, że wozisz za dużo."
+ },
+ "power-hop": {
+  "ask": [
+   "Ciągnik podskakuje przy ciągnięciu",
+   "Skacze jak koń na suchej ziemi",
+   "Jak zatrzymać bujanie pod obciążeniem?",
+   "Jak mocno ciągnę na suchym ściernisku, cały ciągnik zaczyna skakać i muszę odpuścić"
+  ],
+  "answer": "Od razu odpuść, skakanie obciąża układ napędowy. Potem ustaw wszystkie opony na ciśnienie z tabeli dla obciążenia każdej osi. Jeśli ciągnik z napędem na przód dalej skacze, podnieś ciśnienie z przodu, do maksimum opony, a z tyłu zostaw niskie. Sprawdź też rozkład ciężaru."
+ },
+ "four-wheel-drive": {
+  "ask": [
+   "Kiedy włączać napęd na cztery koła?",
+   "Czy napęd na przód może być włączony cały dzień?",
+   "Przednie opony bardzo szybko się zużywają",
+   "Ciągnę przyczepę przez mokre pole, a potem do domu, zostawić przednią oś włączoną?"
+  ],
+  "answer": "Włączaj, gdy potrzebujesz uciągu: mokra lub luźna ziemia, ciężka robota, zbocza, ładowacz na miękkim. Na twardej drodze wyłącz, bo przednie opony szybko się ścierają, a napęd się męczy. Włączaj tak, jak mówi instrukcja, nie przy prędkości drogowej."
+ },
+ "diff-lock": {
+  "ask": [
+   "Kiedy włączać blokadę mostu?",
+   "Jedno tylne koło się kręci, a drugie stoi",
+   "Blokada tylnej osi",
+   "Utknąłem i kręci się jedno koło, można po prostu nadepnąć na blokadę?"
+  ],
+  "answer": "Włączaj, gdy jedno tylne koło zaczyna się ślizgać, przy małej prędkości. Nie włączaj, gdy jedno koło szybko się kręci, a drugie stoi; najpierw zatrzymaj koła. Wyłącz przed skrętem i nigdy nie używaj przy prędkości drogowej, bo nie skręcisz."
+ },
+ "hitch-draft-position": {
+  "ask": [
+   "Co to regulacja siłowa i pozycyjna?",
+   "Która dźwignia do orki?",
+   "Głębokość sama się zmienia",
+   "Założyłem kosiarkę i sama się podnosi i opada, co mam źle ustawione?"
+  ],
+  "answer": "Regulacja pozycyjna trzyma podnośnik na jednej wysokości: do kosiarek, rozsiewaczy, opryskiwaczy i transportu. Siłowa lekko podnosi i opuszcza, żeby uciąg był równy, do pługów i kultywatorów. Do pracy pozycyjnej opuść dźwignię siłową do końca."
+ },
+ "top-link": {
+  "ask": [
+   "Jak długi ma być łącznik górny?",
+   "Maszyna nie stoi poziomo",
+   "Przód kultywatora idzie głębiej niż tył",
+   "Pług wchodzi dziobem, a tył ledwo dotyka, czym pokręcić?"
+  ],
+  "answer": "Wydłużaj lub skracaj, aż rama na głębokości roboczej stoi poziomo; dla każdej maszyny długość jest inna. Otwory na ciągniku też mają znaczenie: górny otwór daje mocniejszą reakcję regulacji siłowej, dolny jest zwykły bez niej. Zajrzyj do obu instrukcji."
+ },
+ "implement-attach": {
+  "ask": [
+   "Jak bezpiecznie podpiąć maszynę zawieszaną?",
+   "Sworznie nie chcą trafić w cięgła",
+   "Podczepianie na trzypunkt",
+   "Jestem sam i muszę założyć dolne cięgła na sworznie rozsiewacza"
+  ],
+  "answer": "Pracuj na twardej, równej ziemi. Nigdy nie stawaj między ciągnikiem a maszyną, jeśli hamulec postojowy nie jest zaciągnięty, a zawleczki i sworznie zakładaj po zgaszeniu silnika. Po podpięciu podnoś powoli i sprawdź, czy nic nie blokuje, nie zahacza o kabinę ani nie rozrywa wałka WOM."
+ },
+ "pto-speed": {
+  "ask": [
+   "WOM 540 czy 1000, który mi trzeba?",
+   "Wałek nie pasuje na końcówkę",
+   "Ile wielowypustów ma 540?",
+   "Kupiłem używany rozsiewacz i nie wiem, z jakimi obrotami go napędzać"
+  ],
+  "answer": "Używaj obrotów, na które maszyna jest zbudowana, są na niej lub w instrukcji. Końcówka 540 ma zwykle 6 wielowypustów, 1000 ma 20 lub 21. Nigdy nie łącz ich przejściówką: maszyna 540 napędzana 1000 może się rozlecieć i wyrzucić części."
+ },
+ "pto-shaft-length": {
+  "ask": [
+   "Jak długi ma być wałek przekaźnikowy?",
+   "Wałek wali przy podnoszeniu",
+   "Czy trzeba skrócić wałek?",
+   "Przy pełnym skręcie i podniesionej maszynie wałek jakby się zaraz rozłączy albo dobije na sztywno"
+  ],
+  "answer": "Nie może nigdy dobijać do oporu i przy rozciągnięciu musi mieć duży zapas zachodzenia, w całym zakresie podnoszenia i skrętu. Sprawdź to powoli przy zgaszonym silniku. Osłony muszą kryć go przy obu długościach i być przypięte łańcuszkiem. Skracaj tylko według instrukcji producenta wałka."
+ },
+ "coupler-will-not-connect": {
+  "ask": [
+   "Szybkozłączka hydrauliczna nie wchodzi",
+   "Wąż nie daje się wcisnąć w gniazdo",
+   "Ciśnienie uwięzione w wężu",
+   "Wąż leżał od wczoraj na słońcu i teraz nie mogę go wpiąć do ciągnika"
+  ],
+  "answer": "Zostało w nim ciśnienie. Opuść maszynę, zgaś silnik i poruszaj dźwignią tego zaworu w przód i w tył. Oczyść obie końcówki i wciśnij. Wąż leżący na słońcu też trzyma ciśnienie. Nigdy nie luzuj złączki pod ciśnieniem: olej przebija skórę."
+ },
+ "slow-lift": {
+  "ask": [
+   "Hydraulika jest wolna albo słaba",
+   "Podnośnik ledwo podnosi",
+   "Ładowacz nie ma siły",
+   "Dziś rano pług podnosi się strasznie wolno i czasem szarpie, co jest?"
+  ],
+  "answer": "Najpierw sprawdź poziom oleju, potem filtr hydrauliczny i sito na ssaniu. Szarpanie znaczy, że zasysa powietrze: szukaj nieszczelności po stronie ssącej. Jeśli olej i filtry są dobre, daj sprawdzić ciśnienie pompy i zaworu przelewowego."
+ },
+ "hydraulic-oil-warm": {
+  "ask": [
+   "Czy trzeba rozgrzewać olej hydrauliczny?",
+   "W zimny ranek hydraulika szarpie",
+   "Skrzynia jest twarda zimą",
+   "Jest dużo poniżej zera, ile ciągnik ma pochodzić, zanim zacznę robić?"
+  ],
+  "answer": "Tak. Przed ciężką robotą niech silnik pochodzi na około pół obrotów bez obciążenia; w wielu ciągnikach ten sam olej zasila skrzynię i podnośnik i zimny może je uszkodzić. W łagodną pogodę wystarczy parę minut, w duży mróz ponad 20. Czasy są w instrukcji."
+ },
+ "hydraulic-oil-hot": {
+  "ask": [
+   "Olej hydrauliczny bardzo się grzeje",
+   "Kontrolka temperatury oleju hydrauliki",
+   "Trzymam dźwignię rozdzielacza i piszczy",
+   "Silnik hydrauliczny z wentylatorem chodzi cały dzień i oleju nie można dotknąć"
+  ],
+  "answer": "Nie trzymaj dźwigni, gdy siłownik doszedł do końca: olej idzie wtedy przez zawór przelewowy i się grzeje. Wyczyść chłodnicę oleju i sita, sprawdź poziom oleju i czy ustawienie przepływu oraz przyłącze powrotu w maszynie zgadzają się z jej instrukcją."
+ },
+ "hydraulic-leak": {
+  "ask": [
+   "Jak bezpiecznie znaleźć wyciek hydrauliki?",
+   "Pod ciągnikiem kapie olej",
+   "Z rurki idzie cienka mgiełka",
+   "Rura do siłownika jest cała mokra, można przejechać po niej ręką?"
+  ],
+  "answer": "Nigdy nie szukaj ręką: strumień z dziurki jak po szpilce może przebić skórę. Zgaś silnik, opuść maszynę, spuść ciśnienie i dopiero patrz. Mgiełkę namierz, przesuwając wzdłuż przewodu kawałek tektury. Uszkodzone węże wymień, nie łataj."
+ },
+ "save-fuel": {
+  "ask": [
+   "Jak palić mniej oleju napędowego?",
+   "Ciągnik chleje paliwo",
+   "Czy potrzebuję pełnych obrotów?",
+   "Bronuję dużym ciągnikiem na pełnym gazie, da się jechać taniej?"
+  ],
+  "answer": "Przy lekkim ciągnięciu wrzuć wyższy bieg i zejdź z obrotami do 70 do 80 procent znamionowych: często to około 10 procent oszczędności. Nie tam, gdzie WOM potrzebuje swoich obrotów. Jeśli dymi na czarno albo nie wkręca się po dodaniu gazu, redukuj."
+ },
+ "engine-does-not-crank": {
+  "ask": [
+   "Przekręcam kluczyk i nic",
+   "Rozrusznik tylko cyka",
+   "Silnik bardzo wolno kręci",
+   "Kontrolki się świecą, ale silnik w ogóle się nie rusza"
+  ],
+  "answer": "Najpierw sprawdź blokady: sprzęgło lub hamulec wciśnięte, WOM wyłączony, dźwignie na luzie, ktoś na siedzeniu. Cykanie albo wolne kręcenie to słaby akumulator lub zły kabel: wyczyść i dokręć klemy i naładuj. Nigdy nie zwieraj styków rozrusznika, ciągnik może cię przejechać."
+ },
+ "cranks-no-start": {
+  "ask": [
+   "Silnik kręci, ale nie odpala",
+   "Diesel nie chce zapalić",
+   "Akumulator dobry, a nie zapala",
+   "Wczoraj chodził dobrze, dziś kręci ładnie i nie łapie, co sprawdzić?"
+  ],
+  "answer": "Sprawdź, czy jest paliwo i kurek otwarty, i spuść wodę z odstojnika. Zatkany filtr lub powietrze w przewodach też go zatrzyma, zwłaszcza po wyjeżdżeniu do sucha. Na mrozie poczekaj, aż zgaśnie kontrolka świec. Nie kręć długo; daj rozrusznikowi ostygnąć między próbami."
+ },
+ "bleed-fuel": {
+  "ask": [
+   "Skończyła mi się ropa, jak odpowietrzyć?",
+   "Powietrze w układzie paliwowym",
+   "Gaśnie po wymianie filtra paliwa",
+   "Na uwrociu wyjechałem bak do zera, zalałem, a dalej nie pali"
+  ],
+  "answer": "Napełnij bak i otwórz kurek. Wiele ciągników ma pompkę ręczną albo same się odpowietrzają; inaczej odkręć śrubę odpowietrzającą na filtrze i pompuj, aż nie będzie bąbelków. Nigdy nie luzuj przewodów do wtryskiwaczy: ciśnienie przebija skórę. Śrubę pokazuje instrukcja."
+ },
+ "cold-start": {
+  "ask": [
+   "Jak odpalić diesla w duży mróz?",
+   "Na zimnie nie chce zapalić",
+   "Czy można psiknąć samostartem?",
+   "Jest minus piętnaście i stary ciągnik tylko kaszle, jak mu pomóc?"
+  ],
+  "answer": "Użyj świec żarowych lub grzałki i poczekaj na kontrolkę albo podłącz grzałkę bloku na parę godzin. Miej naładowany akumulator i zimowe paliwo i olej. Nigdy nie psikaj samostartem do silnika ze świecami żarowymi lub grzałką w dolocie: może wybuchnąć."
+ },
+ "diesel-gelling": {
+  "ask": [
+   "Ropa zgęstniała na mrozie",
+   "Filtr paliwa zapchany parafiną",
+   "Odpala i gaśnie po minucie na mrozie",
+   "W nocy był tęgi mróz i paliwo nie idzie, można podgrzać filtr ogniem?"
+  ],
+  "answer": "Nigdy nie grzej filtra ani baku ogniem czy opalarką. Wprowadź ciągnik w ciepłe miejsce lub poczekaj na łagodniejszą pogodę, potem załóż nowy filtr paliwa. Zimową ropę zalej przed mrozem; dodatek przeciw żelowaniu pomaga, ale dodaje się go, zanim paliwo zmętnieje."
+ },
+ "water-in-diesel": {
+  "ask": [
+   "W ropie jest woda",
+   "Świeci kontrolka wody albo odstojnik jest pełny",
+   "Mętne paliwo w szklanej miseczce",
+   "Widzę krople i brud w małym pojemniku pod filtrem, jak to spuścić?"
+  ],
+  "answer": "Przy zgaszonym silniku otwórz spust pod odstojnikiem, aż poleci czyste paliwo, potem delikatnie zakręć. Sprawdzaj codziennie. Jeśli woda wciąż się zbiera, zanieczyszczony jest bak lub zbiornik z paliwem. W zimne, wilgotne dni trzymaj baki pełne, żeby mniej się skraplało."
+ },
+ "overheating": {
+  "ask": [
+   "Silnik się grzeje, co robić?",
+   "Wskaźnik temperatury jest na czerwonym",
+   "Para spod maski",
+   "Koszę w upał i wskazówka idzie pod samą górę, włącza się ostrzeżenie"
+  ],
+  "answer": "Przerwij robotę, stań bezpiecznie i niech parę minut pochodzi na wolnych bez obciążenia, potem zgaś. Nie odkręcaj korka chłodnicy na gorąco: wystrzeli wrząca para. Po ostygnięciu sprawdź płyn, pasek wentylatora i brud na sitach i chłodnicy. Jeśli brakuje płynu lub paska, zgaś od razu."
+ },
+ "radiator-cleaning": {
+  "ask": [
+   "Jak czyścić chłodnicę?",
+   "Sita są pełne plew",
+   "Kurz zatyka kratkę",
+   "Przy słomie temperatura z godziny na godzinę rośnie, co i jak wyczyścić?"
+  ],
+  "answer": "Najpierw zgaś silnik. Wyjmij sita i oczyść je, potem sprawdź chłodnice za nimi: chłodnice hydrauliki i klimatyzacji też się zapychają. Używaj łagodnego powietrza lub wody, mocny strumień wygina lamelki. W kurzu sprawdzaj kilka razy dziennie."
+ },
+ "black-smoke": {
+  "ask": [
+   "Z wydechu leci czarny dym",
+   "Kopci na czarno pod obciążeniem",
+   "Czy czarny dym to źle?",
+   "Jak ciągnę ciężką talerzówkę, wali czarnymi chmurami, więcej niż kiedyś"
+  ],
+  "answer": "Czarny dym to za dużo paliwa w stosunku do powietrza. Zredukuj bieg lub ulżyj mu, potem sprawdź filtr powietrza. Jeśli dalej dymi, daj sprawdzić jakość paliwa i wtryskiwacze."
+ },
+ "white-smoke": {
+  "ask": [
+   "Z wydechu biały dym",
+   "Dymi na biało po odpaleniu",
+   "Dym śmierdzi surową ropą",
+   "W zimne ranki leci biały dym, to problem i kiedy się martwić?"
+  ],
+  "answer": "Trochę przy zimnym rozruchu, co znika po rozgrzaniu, to zwykle nic. Biały dym, który zostaje, to może niespalone paliwo przez zły wtryskiwacz lub słabe paliwo albo płyn chłodniczy dostający się do silnika. Jeśli ubywa płynu, zgaś i daj sprawdzić."
+ },
+ "blue-smoke": {
+  "ask": [
+   "Niebieski dym z wydechu",
+   "Silnik bierze olej",
+   "Ciągle dolewam oleju, a dymi na niebiesko",
+   "Od wymiany oleju dymi na niebiesko, nalałem za dużo?"
+  ],
+  "answer": "Niebieski dym to spalany olej. Sprawdź poziom: za dużo oleju albo zły gatunek może to powodować. Jeśli poziom jest dobry, a dalej dymi, mogą być zużyte pierścienie lub uszczelniacze zaworów, więc daj to obejrzeć."
+ },
+ "oil-pressure-lamp": {
+  "ask": [
+   "Zapaliła się kontrolka ciśnienia oleju",
+   "Czerwona lampka oliwiarki w czasie pracy",
+   "Kontrolka oleju, dojadę do domu?",
+   "Na środku pola mignęła czerwona kontrolka oleju i została, co teraz?"
+  ],
+  "answer": "Od razu zgaś silnik. Poczekaj, potem sprawdź poziom oleju na równym i poszukaj wycieków. Gdy mało, dolej. Jeśli lampka świeci, choć poziom dobry, nie uruchamiaj: holuj lub wezwij mechanika, bo silnik można zniszczyć."
+ },
+ "warning-lamps": {
+  "ask": [
+   "Co znaczą kontrolki ostrzegawcze?",
+   "Zapaliła się lampka na desce",
+   "Czy mam się zatrzymać przy tej kontrolce?",
+   "Zapalił się dziwny pomarańczowy symbol, a ciągnik chodzi dobrze, mogę robić dalej?"
+  ],
+  "answer": "Czerwona znaczy stań teraz i znajdź przyczynę, zwykle ciśnienie oleju, temperatura lub hamulce. Żółta lub bursztynowa znaczy uważaj i sprawdź wkrótce. Lampka, która świeci po rozruchu, wymaga sprawdzenia. Symbol znajdź w instrukcji, marki się różnią."
+ },
+ "charge-lamp": {
+  "ask": [
+   "Świeci kontrolka akumulatora",
+   "Alternator nie ładuje",
+   "Akumulator rozładowuje się w czasie jazdy",
+   "Kontrolka ładowania świeci przy robocie, można jechać dalej?"
+  ],
+  "answer": "Alternator nie ładuje. Niedługo stań i sprawdź pasek: zerwany lub luźny może też przegrzać silnik, więc pilnuj temperatury. Sprawdź przewody. Jeśli pasek jest dobry, daj naprawić układ ładowania, zanim padnie akumulator."
+ },
+ "power-loss": {
+  "ask": [
+   "Ciągnik stracił moc",
+   "Nie ciągnie jak kiedyś",
+   "Silnik dławi się pod obciążeniem",
+   "Od paru dni jest mułowaty i siada na każdej górce, od czego zacząć?"
+  ],
+  "answer": "Zacznij od powietrza i paliwa: sprawdź filtr powietrza i jego wskaźnik, potem brudne paliwo lub za mało i filtr paliwa. Jeśli silnik jest po prostu przeciążony, zredukuj bieg lub ulżyj mu."
+ },
+ "air-filter": {
+  "ask": [
+   "Jak często czyścić filtr powietrza?",
+   "Wskaźnik filtra powietrza pokazuje czerwone",
+   "Przedmuchać wkład filtra",
+   "Czy co wieczór obstukać filtr o koło, żeby wytrzepać kurz?"
+  ],
+  "answer": "Czyść, gdy mówi wskaźnik lub instrukcja, nie z nawyku: każde czyszczenie może go uszkodzić. Nigdy nim nie uderzaj. Jeśli przedmuchujesz, to małym ciśnieniem, najwyżej około 2 bar, od środka, potem pod światło szukaj dziur. Wymień, gdy uszkodzony lub po kilku czyszczeniach."
+ },
+ "adblue": {
+  "ask": [
+   "Co trzeba wiedzieć o AdBlue?",
+   "Zamarzło mi AdBlue",
+   "Jak trzymać AdBlue w czystości?",
+   "Czy bańka AdBlue może stać całe lato na słońcu przy stodole?"
+  ],
+  "answer": "Trzymaj zamknięte, czyste i z dala od słońca, najlepiej poniżej 25 stopni. Lejka i kanki używaj tylko do tego, brud niszczy układ wydechowy. Zamarza około minus 11 i po odmarznięciu nadaje się znowu. Rozlane spłucz wodą."
+ },
+ "adblue-in-diesel": {
+  "ask": [
+   "Nalałem AdBlue do baku z ropą",
+   "Zły płyn w zbiorniku paliwa",
+   "Ropa poszła do zbiornika AdBlue",
+   "Przez pomyłkę chlapnęło trochę niebieskiego płynu do paliwa, można to po prostu przepalić?"
+  ],
+  "answer": "Nie odpalaj silnika albo od razu go zgaś, jeśli chodzi. AdBlue to głównie woda i niszczy pompę i wtryskiwacze. Daj spuścić bak i sprawdzić układ. Tak samo, gdy ropa trafiła do zbiornika AdBlue."
+ },
+ "dpf-regeneration": {
+  "ask": [
+   "Co to regeneracja i czy można ją przerwać?",
+   "Miga kontrolka filtra cząstek",
+   "Wydech mocno się grzeje",
+   "Prosi o wypalenie filtra cząstek, a stoję na suchym ściernisku, co robić?"
+  ],
+  "answer": "Filtr wypala sadzę i robi się bardzo gorący. Pozwól mu skończyć, gdy to bezpieczne, i nie odkładaj w nieskończoność. Gdy prosi o wypalenie na postoju, najpierw wyjedź na otwarte miejsce, z dala od słomy, suchych upraw i budynków, i uruchom tak, jak mówi instrukcja."
+ },
+ "greasing": {
+  "ask": [
+   "Jak często smarować?",
+   "Które kalamitki smarować?",
+   "Sworznie piszczą",
+   "Smaruję ciągnik, tylko jak sobie przypomnę, jak wygląda rozsądna kolejność?"
+  ],
+  "answer": "Trzymaj się schematu z instrukcji: zwykle przednia oś i zwrotnice, wieszaki, podnośnik i przeguby wałka, często co 50 godzin. Częściej w mokrym i błocie i po myciu. Po trochu w każdy punkt wystarczy."
+ },
+ "daily-check": {
+  "ask": [
+   "Co sprawdzać co rano?",
+   "Zanim wyjadę ciągnikiem",
+   "Obejście ciągnika przed pracą",
+   "Chcę krótkiej rutyny, żeby nic mnie w polu nie zaskoczyło"
+  ],
+  "answer": "Obejdź dookoła: plamy pod spodem, olej w silniku, płyn chłodniczy, olej hydrauliczny i paliwo, opony i nakrętki kół, pasek, osłony i tarcza WOM, światła, pas i gaśnica. Potem sprawdź hamulce i kierownicę i popatrz, czy kontrolki gasną."
+ },
+ "winter-storage": {
+  "ask": [
+   "Jak przechować ciągnik na zimę?",
+   "Będzie stał miesiącami",
+   "Odstawienie maszyny",
+   "Ciągnik od kombajnu nie ruszy do wiosny, co z nim teraz zrobić?"
+  ],
+  "answer": "Umyj go, zalej bak do pełna, sprawdź mrozoodporność płynu i wymień stary olej silnikowy. Nasmaruj, także odsłonięte tłoczyska. Nabij opony trochę mocniej. Naładuj akumulator i doładowuj albo wyjmij. Zostaw sprzęgło rozłączone, jeśli instrukcja tak radzi."
+ },
+ "battery-charging": {
+  "ask": [
+   "Jak naładować akumulator w ciągniku?",
+   "Akumulator padł od stania",
+   "Dolać wody do akumulatora",
+   "Czy mogę go ładować przez noc w zamkniętej szopie?"
+  ],
+  "answer": "Ładuj w przewiewnym miejscu, z dala od iskier i ognia: wydziela gaz, który może wybuchnąć. Klemy zakładaj i zdejmuj tylko przy wyłączonej ładowarce. Nigdy nie ładuj zamarzniętego. Jeśli cele się otwierają, kwas musi przykrywać płyty; dolej wody destylowanej."
+ },
+ "jump-start": {
+  "ask": [
+   "Jak odpalić ciągnik na kable?",
+   "W jakiej kolejności podpinać kable rozruchowe?",
+   "Pożyczyć prąd z innego pojazdu",
+   "Na podwórku padł akumulator, a sąsiad przyjechał pickupem pomóc"
+  ],
+  "answer": "Tylko to samo napięcie, pojazdy się nie stykają, na luzie, hamulce zaciągnięte. Czerwony do plusa rozładowanego, potem plusa pomocnika; czarny do minusa pomocnika, potem do gołego metalu na martwym ciągniku z dala od akumulatora. Odpinaj odwrotnie. Zamarzniętego nie odpalaj na kable; uruchamiaj z fotela."
+ },
+ "air-conditioning": {
+  "ask": [
+   "Klimatyzacja nie chłodzi",
+   "W kabinie jak w piecu",
+   "Zapchany skraplacz",
+   "Od początku żniw klima dmucha, ale prawie nie chłodniej niż na dworze"
+  ],
+  "answer": "Wyczyść sito skraplacza z przodu oraz filtry kabinowe świeżego powietrza i obiegu; zwykle to one są zatkane. Sprawdź pasek sprężarki. Jeśli dalej ciepło, niech fachowiec sprawdzi czynnik."
+ },
+ "cab-filter": {
+  "ask": [
+   "Jaki filtr kabinowy do oprysków?",
+   "Czuję w kabinie zapach oprysku",
+   "Węglowy filtr kabinowy",
+   "Czy zwykły filtr przeciwpyłkowy wystarczy przy środkach ochrony roślin?"
+  ],
+  "answer": "Filtr przeciwpyłowy nie zatrzyma par. Do oprysków użyj filtra z węglem aktywnym, jeśli wymagają go kabina i etykieta środka, i wymieniaj, jak każe producent, często co sezon. Nie czekaj na zapach. Przechowuj go w worku."
+ },
+ "steering-play": {
+  "ask": [
+   "Ile luzu na kierownicy to za dużo?",
+   "Kierownica jest luźna",
+   "Ciągnik myszkuje po drodze",
+   "Mogę obrócić kierownicą kawał, zanim ruszą koła, to ważne przy automatycznym kierowaniu?"
+  ],
+  "answer": "To ważne: luz potrafi sprawić, że automatyczne kierowanie błądzi lub szuka. Kręć lekko kierownicą w obie strony i obserwuj każdy przegub od przekładni do kół: drążki, końcówki, oś, piasty. Wymień lub dokręć to, co się rusza, zanim zaczniesz stroić kierowanie."
+ },
+ "kingpin-wear": {
+  "ask": [
+   "Jak sprawdzić zużycie przedniej osi?",
+   "Przednie koło się telepie",
+   "Luz na sworzniu zwrotnicy",
+   "Przednie opony dziwnie się ścierają i coś stuka z przodu przy skręcie"
+  ],
+  "answer": "Stań bezpiecznie, zaciągnij hamulec, zgaś silnik i podeprzyj oś, żeby koło było w powietrzu. Podważaj koło w górę i w dół i pchaj na boki, patrząc na sworznie, łożysko i końcówki drążków. Każdy wyraźny luz wymaga naprawy; świeży smar go tylko ukryje."
+ },
+ "wheel-nuts": {
+  "ask": [
+   "Kiedy dokręcić nakrętki kół?",
+   "Luźna nakrętka koła",
+   "Jakim momentem dokręcać koła?",
+   "Wczoraj zmieniłem rozstaw kół, wystarczy raz dokręcić?"
+  ],
+  "answer": "Po każdej robocie przy kołach dokręć po pierwszych godzinach pracy i znowu, aż nakrętki będą trzymać, a w nowym ciągniku sprawdzaj często. Użyj klucza dynamometrycznego i wartości z instrukcji, różni się zależnie od modelu i osi. Nigdy nie jeźdź z luźnym kołem."
+ },
+ "towing": {
+  "ask": [
+   "Gdzie zaczepić linę holowniczą?",
+   "Ciągnik utknął, wyciągnij go",
+   "Łańcuch do łącznika górnego?",
+   "Chcę wyciągnąć ciężką przyczepę z rowu, gdzie bezpiecznie zahaczyć łańcuch?"
+  ],
+  "answer": "Ciągnij tylko za belkę zaczepową lub punkt holowniczy producenta. Nigdy za łącznik górny, tylną oś ani nic powyżej belki: ciągnik może w chwilę przewrócić się do tyłu. Ciągnij łagodnie, bez szarpania, a ludzi trzymaj z dala od łańcucha."
+ },
+ "trailer-coupling": {
+  "ask": [
+   "Jak bezpiecznie podpiąć i odpiąć przyczepę?",
+   "Zaczepianie przyczepy",
+   "Odpiąć przyczepę na spadku",
+   "Sam cofam do przyczepy, w jakiej kolejności to zrobić bezpiecznie?"
+  ],
+  "answer": "Zanim wejdziesz pomiędzy, zaciągnij hamulec postojowy, zgaś silnik i weź kluczyk. Po spięciu sprawdź, czy sworzeń lub zatrzask się zamknął, i delikatnie pociągnij na próbę. Przed odpięciem zahamuj i podłóż kliny pod przyczepę, żeby się nie stoczyła."
+ },
+ "air-brakes": {
+  "ask": [
+   "Jak podłączyć hamulce pneumatyczne przyczepy?",
+   "Czerwony i żółty przewód powietrza",
+   "Hamulce przyczepy nie puszczają",
+   "Mam dużą przyczepę z dwoma wężami, który gdzie i co sprawdzić?"
+  ],
+  "answer": "Najpierw zaciągnij oba hamulce postojowe. Oczyść złącza, podłącz żółty, sygnał hamowania, a potem czerwony, zasilanie. Jeśli przyczepa ruszy, od razu odłącz czerwony. Daj nabić powietrze i sprawdź hamulce przed drogą. Rozłączaj tylko z zaciągniętym hamulcem postojowym przyczepy."
+ },
+ "air-tank-drain": {
+  "ask": [
+   "Czy odwadniać zbiornik powietrza przyczepy?",
+   "Ze zbiornika powietrza leci woda",
+   "Hamulce zamarzają zimą",
+   "Hamulce pneumatyczne dziwnie działają na mrozie, może być w nich woda?"
+  ],
+  "answer": "Tak. Sprężone powietrze zostawia w zbiornikach wodę i olej, które mogą psuć lub zamrażać hamulce. Regularnie, w wilgotne i mroźne dni codziennie, otwieraj spust pod każdym zbiornikiem, aż poleci samo powietrze, potem zamknij."
+ },
+ "slope-tractor": {
+  "ask": [
+   "Jak bezpiecznie pracować na stoku?",
+   "Pole jest bardzo strome",
+   "Czy ciągnik mi się nie wywróci?",
+   "Mam uprawiać górkę za domem, jak po niej jeździć?"
+  ],
+  "answer": "Zapnij pas i jeźdź tylko ciągnikiem z bezpieczną kabiną. Nie wjeżdżaj na mokre lub zamarznięte zbocza ani na skraj rowu. Zawracaj pod górę, a w dół jedź prosto na niskim biegu wybranym na górze, nigdy na luzie. Jak masz wątpliwości, zostaw ten kawałek."
+ },
+ "power-line-contact": {
+  "ask": [
+   "Maszyna dotknęła linii energetycznej",
+   "Belka zaplątała się w druty",
+   "Iskrzy z przewodu nad głową, pomocy",
+   "Złożony opryskiwacz podniósł się w druty, a ja dalej siedzę w ciągniku"
+  ],
+  "answer": "Zostań w kabinie i nikogo nie dopuszczaj. Odjedź maszyną od linii, jeśli się da. Zadzwoń do pogotowia energetycznego i na numer alarmowy. Tylko gdy się pali: zeskocz daleko na złączone nogi, nigdy nie dotykaj naraz maszyny i ziemi i oddalaj się małymi skokami, nogi złączone. Wróć dopiero, gdy ci powiedzą, że linia jest bez napięcia."
+ },
+ "power-line-avoid": {
+  "ask": [
+   "Jak omijać linie nad polem?",
+   "Przez moje pole idą druty",
+   "Składanie belki pod przewodami",
+   "Przed opryskiem na nowej dzierżawie ze słupami, o czym pomyśleć?"
+  ],
+  "answer": "Zanim zaczniesz, znajdź linie i zaplanuj przejazdy i wjazdy tak, żeby je ominąć. Belki składaj i rozkładaj, podnoś wywrotki i ładunki daleko od nich. Każdą linię traktuj jak pod napięciem. Nie oceniaj odstępu na oko: zapytaj właściciela linii, jak blisko wolno podjechać."
+ },
+ "electric-shock": {
+  "ask": [
+   "Kogoś poraził prąd",
+   "On dalej trzyma kabel pod napięciem",
+   "Pierwsza pomoc przy porażeniu",
+   "Kolega przykleił się do uszkodzonego przedłużacza i nie może puścić, co robić?"
+  ],
+  "answer": "Zadzwoń na numer alarmowy. Trzymaj się daleko od linii wysokiego napięcia. Przy gniazdku lub kablu: nie dotykaj poszkodowanego, póki płynie prąd, najpierw wyłącz zasilanie. Jeśli się nie da, stań na czymś suchym i odsuń przewód suchą drewnianą miotłą. Jeśli nie oddycha, zacznij uciskać klatkę piersiową. Nawet gdy wszystko wydaje się w porządku: do lekarza."
+ },
+ "pto-entanglement": {
+  "ask": [
+   "Wałek przekaźnikowy wciągnął człowieka",
+   "Ubranie owinęło się na wałku",
+   "Pomocy, wałek go złapał",
+   "Tata zaplątał się w napęd rozrzutnika, a ciągnik dalej chodzi"
+  ],
+  "answer": "Zgaś silnik, wyjmij kluczyk i zadzwoń na numer alarmowy. Nigdy nie cofaj wałka silnikiem, a uwalnianie zostaw ratownikom. Mocno uciskaj silne krwawienie. Trzymaj poszkodowanego w cieple i bez ruchu. Jeśli nie oddycha, zacznij uciskać klatkę piersiową."
+ },
+ "pto-safety": {
+  "ask": [
+   "Jak uważać przy wałku przekaźnikowym?",
+   "Osłona wałka jest pęknięta",
+   "Czy można przejść nad kręcącym się wałkiem?",
+   "Często przechylam się nad kręcącym się wałkiem, żeby zajrzeć do maszyny, to naprawdę groźne?"
+  ],
+  "answer": "Wałek owija ubranie wokół siebie szybciej niż w sekundę. Wyłącz WOM i zgaś silnik, zanim podejdziesz, coś odetkasz lub wyregulujesz. Nigdy nie przechodź nad kręcącym się wałkiem. Nigdy nie zdejmuj osłon, a uszkodzone wymieniaj. Noś obcisłe ubranie i zwiąż długie włosy."
+ },
+ "unblock-machine": {
+  "ask": [
+   "Zapchała się prasa lub kosiarka, jak odetkać?",
+   "Coś się zablokowało w hederze",
+   "Czy mogę ciągnąć, jak maszyna chodzi?",
+   "Słoma utknęła na wlocie, a wyrwać to tylko sekunda"
+  ],
+  "answer": "Nigdy za to nie ciągnij, dopóki coś może się ruszyć. Rozłącz napęd, zgaś silnik, wyjmij kluczyk i poczekaj, aż wszystko stanie. Podeprzyj uniesione części. Potem odetkaj, najlepiej narzędziem."
+ },
+ "under-raised-implement": {
+  "ask": [
+   "Można pracować pod podniesioną maszyną?",
+   "Wymiana dłut pod pługiem",
+   "Czy sama hydraulika to utrzyma?",
+   "Muszę coś nasmarować od spodu, a maszyna wisi tylko na podnośniku"
+  ],
+  "answer": "Nie, dopóki trzyma ją tylko hydraulika: może opaść powoli albo nagle. Postaw ją na solidnych podporach lub klockach, potem zgaś silnik i wyjmij kluczyk, zanim wejdziesz pod spód."
+ },
+ "tractor-tipping": {
+  "ask": [
+   "Co robić, gdy ciągnik się przewraca?",
+   "Leci na bok!",
+   "Czy mam wyskoczyć?",
+   "Stoję na skarpie i czuję, że koła od góry się odrywają, co robić w tej chwili?"
+  ],
+  "answer": "Zostań w kabinie, mocno trzymaj kierownicę i nie próbuj wyskakiwać. Pas trzyma cię w ramie, która cię chroni, więc zapnij go, zanim coś się stanie. Bez kabiny i ramy nic cię nie chroni: nie wjeżdżaj na zbocza. Nigdy nie woź w kabinie luźnych narzędzi, bo latają."
+ },
+ "overturn-casualty": {
+  "ask": [
+   "Ciągnik przewrócił się na człowieka",
+   "Ciągnik go przygniótł",
+   "Ciągnik leży do góry kołami w rowie",
+   "Znalazłem sąsiada pod przewróconym ciągnikiem, silnik jeszcze chodzi, co najpierw?"
+  ],
+  "answer": "Zadzwoń na numer alarmowy. Podchodź do ciągnika od wyższej strony zbocza, nigdy od strony, w którą może się przetoczyć, i uważaj, czy rozlane paliwo się nie pali. Zgaś silnik, jeśli to bezpieczne, i zaklinuj koła, żeby nic się nie stoczyło. Nie podnoś ciągnika, zostaw to ratownikom. Uciskaj krwawienie i pilnuj oddechu."
+ },
+ "machine-fire": {
+  "ask": [
+   "Pali mi się ciągnik albo kombajn",
+   "Dym i ogień spod maski",
+   "Pożar prasy",
+   "Czuję spaleniznę i widzę płomienie przy wydechu kombajnu, co teraz?"
+  ],
+  "answer": "Stań, zgaś silnik, wysiądź i zadzwoń na numer alarmowy. Gaśnicy używaj tylko do małego ognia i mając drogę ucieczki za plecami. Trzymaj się z daleka, od strony, z której wieje wiatr, żeby dym i płomienie szły od ciebie: opony i przewody mogą pękać."
+ },
+ "fire-prevention": {
+  "ask": [
+   "Jak nie dopuścić do pożaru kombajnu?",
+   "Kurz i plewy zbierają się na silniku",
+   "Grzejące się łożysko",
+   "W tym tygodniu jest sucho i wietrznie, co zrobić przed robotą, żeby nie było pożaru?"
+  ],
+  "answer": "Codziennie zdmuchuj plewy i kurz, szczególnie przy wydechu i silniku. Usuwaj wycieki paliwa i oleju, sprawdzaj, czy łożyska się nie grzeją i czy kable są całe. Woź na kombajnie dwie gaśnice i miej w pobliżu ciągnik z talerzówką do zrobienia pasa przeciwpożarowego."
+ },
+ "oil-injection": {
+  "ask": [
+   "Olej hydrauliczny wstrzelił mi się w skórę",
+   "Cienki strumień z węża przeciął mi palec",
+   "Smarownica strzeliła mi w rękę",
+   "To tylko mała kropka od węża i prawie nie boli, naprawdę iść do lekarza?"
+  ],
+  "answer": "Jedź od razu do szpitala, nawet jeśli ślad jest maleńki i nie boli: potrzebna jest operacja, a czekanie może kosztować utratę ręki. Nie wyciskaj, nie przykładaj lodu, nic nie jedz ani nie pij. Powiedz, że olej wstrzelił się pod wysokim ciśnieniem, i weź ze sobą nazwę oleju."
+ },
+ "chemical-in-eye": {
+  "ask": [
+   "Chemia prysnęła mi do oka",
+   "Środek do oprysku w oczach",
+   "Bardzo piecze w oku, pomocy",
+   "Przy nalewaniu coś chlapnęło i teraz pali mnie oko, co najpierw?"
+  ],
+  "answer": "Od razu trzymaj oko pod łagodnym strumieniem wody, co najmniej 20 minut, z otwartymi powiekami, tak żeby woda nie spływała do drugiego oka. Wyjmij soczewki, jeśli łatwo schodzą. Niech ktoś w tym czasie zadzwoni na numer alarmowy. Weź ze sobą etykietę."
+ },
+ "chemical-on-skin": {
+  "ask": [
+   "Oblałem się środkiem ochrony roślin lub kwasem",
+   "Ubranie przemokło od chemii",
+   "Poparzenie chemiczne",
+   "Bańka pękła przy nalewaniu i poleciało mi do buta, co robić?"
+  ],
+  "answer": "Zadzwoń na numer alarmowy. Zdejmij w rękawiczkach skażone ubranie i strzepnij suchy proszek ze skóry. Potem spłukuj dużą ilością bieżącej wody przez około godzinę. Niczym nie smaruj. Zachowaj etykietę dla lekarza."
+ },
+ "slurry-gas": {
+  "ask": [
+   "Ktoś padł przy zbiorniku na gnojowicę",
+   "Kręci mi się w głowie przy mieszaniu gnojowicy",
+   "Jak bezpiecznie mieszać lagunę?",
+   "Kolega stracił przytomność przy zbiorniku, a mieszadło chodzi, iść do niego?"
+  ],
+  "answer": "Nie wchodź tam: kto wchodzi na pomoc, też ginie. Zostań na świeżym powietrzu, zadzwoń na numer alarmowy i powiedz, że to gaz z gnojowicy. Do mieszania wybierz wietrzny dzień, wyprowadź ludzi i zwierzęta, otwórz wszystko i nie podchodź przez pierwsze 30 minut. Nosowi nie można ufać."
+ },
+ "silo-gas": {
+  "ask": [
+   "Czy gaz w silosie po załadunku jest groźny?",
+   "Żółta mgiełka albo zapach chloru przy silosie",
+   "Kiedy można wejść do silosu?",
+   "Parę dni temu napełniliśmy wieżę kukurydzą i ktoś chce wejść wyrównać"
+  ],
+  "answer": "Tak, może zabić, a szkody mogą wyjść dopiero po paru godzinach. Powstaje przez pierwsze trzy tygodnie po napełnieniu: nie wchodź i przewietrz silos, zanim ktokolwiek wejdzie. Jeśli się nawdychałeś, idź od razu do lekarza, nawet gdy czujesz się dobrze. Jeśli ktoś tam leży, nie wchodź: zadzwoń na numer alarmowy."
+ },
+ "grain-bin": {
+  "ask": [
+   "Czy można wejść do silosu ze zbożem?",
+   "Zboże się zawiesiło i nie leci",
+   "Ktoś się zapada w ziarnie",
+   "Wylot się zatkał, chcę zejść od góry i przepchać, można?"
+  ],
+  "answer": "Nie: sypiące się ziarno wciąga w parę sekund, a zaskorupiała warstwa może się załamać. Wyłącz przenośnik, zablokuj go i odetkaj od zewnątrz. Jeśli ziarno kogoś wciągnęło: wyłącz przenośnik, nie wchodź, zadzwoń na numer alarmowy i włącz nawiew bez grzania."
+ },
+ "heatstroke": {
+  "ask": [
+   "Ktoś dostał udaru cieplnego",
+   "Jest rozpalony i nie wie, co się dzieje",
+   "Słabo mi i niedobrze od upału",
+   "Pomocnik przestał się pocić, gada bez sensu i jest gorący, co robić?"
+  ],
+  "answer": "Dezorientacja, gorąca skóra, drgawki lub omdlenie: zadzwoń na numer alarmowy, przenieś poszkodowanego w cień i od razu chłodź go mokrymi szmatami i wachlowaniem. Jeśli stracił przytomność, a oddycha, ułóż go na boku. Gdy tylko kręci się w głowie i się poci: cień, woda do picia, chłodź skórę i dzwoń, jeśli po 30 minutach nie jest lepiej."
+ },
+ "sting-allergy": {
+  "ask": [
+   "Użądliła mnie osa i puchnę",
+   "Uczulenie na jad pszczeli",
+   "Po użądleniu zaciska mi gardło",
+   "Parę minut po użądleniu puchną mi wargi i ciężko mi oddychać"
+  ],
+  "answer": "Ciężki oddech, spuchnięte gardło lub język albo robi się słabo: od razu użyj penu z adrenaliną, jeśli jest, i zadzwoń na numer alarmowy. Połóż się z nogami w górze albo usiądź, gdy ciężko oddychać, i nie wstawaj. Usuń żądło owada ze skóry. Jeśli po 5 minutach nie jest lepiej, użyj drugiego penu."
+ },
+ "severe-bleeding": {
+  "ask": [
+   "Mocno leci krew, co robić?",
+   "Głęboka rana, nie chce przestać krwawić",
+   "Krew tryska",
+   "Rozciąłem się na nożu kosiarki, leje się, a jestem sam"
+  ],
+  "answer": "Mocno uciskaj ranę czystą szmatką i nie puszczaj. Zadzwoń na numer alarmowy i włącz głośnik. To, co tkwi w ranie, zostaw i uciskaj obok. Jeśli szmatka przesiąknie, weź nową i dociśnij mocniej. Jeśli ręka lub noga dalej mocno krwawi, zapytaj przez telefon o opaskę uciskową."
+ },
+ "burns": {
+  "ask": [
+   "Jak opatrzyć oparzenie?",
+   "Poparzyłem się o gorący wydech",
+   "Oblało mnie wrzątkiem z chłodnicy",
+   "Dotknąłem kolektora i robią się bąble, posmarować czymś tłustym?"
+  ],
+  "answer": "Trzymaj pod chłodną bieżącą wodą przez 20 minut. Zdejmij pierścionki i ubranie z okolicy, ale nie to, co przywarło. Potem luźno przyłóż folię spożywczą. Żadnego kremu ani masła, nie przebijaj pęcherzy. Gdy oparzenie jest duże, głębokie, na twarzy albo od prądu czy chemii, zadzwoń na numer alarmowy."
+ },
+ "working-alone": {
+  "ask": [
+   "Pracuję sam, jak się zabezpieczyć?",
+   "Nikt nie wie, gdzie jestem",
+   "Robię tam, gdzie nie ma zasięgu",
+   "Pryskam późno sam na dalekich polach, jak się umówić w domu?"
+  ],
+  "answer": "Powiedz komuś, gdzie jedziesz i kiedy wrócisz, ustalcie godziny meldowania się i co robić, gdy się nie odezwiesz. Zadbaj, żeby móc wezwać pomoc, gdy coś ci się stanie. Ryzykowne roboty, jak przy zbiornikach czy gnojowicy, zostaw, aż ktoś będzie z tobą."
+ },
+ "children": {
+  "ask": [
+   "Czy dziecko może jechać ze mną w ciągniku?",
+   "Dzieci bawią się na podwórku",
+   "Jak pilnować dzieci w gospodarstwie?",
+   "Mały chce siedzieć obok mnie, jak jadę, można?"
+  ],
+  "answer": "Małe dzieci nie powinny być na ciągniku: wypadają, rozpraszają albo ruszą dźwignię. W wielu krajach zabrania tego prawo. Daj im ogrodzone miejsce do zabawy, z dala od roboty. Gdy odchodzisz od maszyny, opuść wszystko, zaciągnij hamulec i zabierz kluczyk."
+ },
+ "thunderstorm": {
+  "ask": [
+   "Burza, a ja jestem w polu",
+   "Idzie nawałnica z piorunami",
+   "Czy w kabinie jest bezpiecznie przy piorunach?",
+   "Słyszę grzmoty, a jestem w polu starym ciągnikiem bez kabiny"
+  ],
+  "answer": "Przerwij i wejdź do budynku albo do zamkniętej metalowej kabiny z zamkniętymi oknami i nie dotykaj metalu. Otwarty ciągnik nie chroni: zostaw go. Trzymaj się z dala od drzew, słupów i ogrodzeń z drutu. Wróć do pracy 30 minut po ostatnim grzmocie."
+ },
+ "road-wide-implement": {
+  "ask": [
+   "Co sprawdzić przed wyjazdem na drogę?",
+   "Szeroka maszyna na drodze",
+   "Czy trzeba spiąć pedały hamulców?",
+   "O zmroku muszę przejechać przez wieś z szerokim agregatem, jak to zrobić bezpiecznie?"
+  ],
+  "answer": "Złóż i zablokuj maszynę, zepnij pedały hamulców, wyłącz blokadę mostu, załóż zawleczki. Światła, kogut i tablica pojazdu wolnobieżnego czyste i widoczne. Zostaw obciążniki z przodu, żeby dobrze skręcał. Zwalniaj przed zakrętami. Przepisy o szerokości, pilotażu i światłach zależą od kraju."
+ },
+ "tiredness": {
+  "ask": [
+   "Padam ze zmęczenia, a robota czeka",
+   "Zasypiam za kierownicą",
+   "Długie dni w żniwa",
+   "Na autoprowadzeniu w nocy robię się senny, co pomaga?"
+  ],
+  "answer": "Stań, gdy uwaga ci ucieka: zmęczenie spowalnia reakcje. Pomaga drzemka około 20 minut, potem dobrze się rozbudź przed ryzykowną robotą. Szczególnie uważaj pod koniec dnia i między 2 a 6 rano i dzielcie się robotą."
+ },
+ "cpr": {
+  "ask": [
+   "Ktoś nie oddycha",
+   "Jak uciskać klatkę piersiową?",
+   "Serce mu stanęło, co teraz?",
+   "Tata leży, nie odzywa się i nie widzę, żeby oddychał"
+  ],
+  "answer": "Zadzwoń na numer alarmowy i włącz głośnik. Połóż poszkodowanego na plecach, obie dłonie na środku klatki piersiowej i uciskaj na głębokość 5 do 6 cm, dwa razy na sekundę, bez przerw. Wyślij kogoś po defibrylator: urządzenie powie ci, co robić. Nie przestawaj, dopóki nie przyjdzie pomoc."
+ },
+ "unconscious": {
+  "ask": [
+   "Ktoś jest nieprzytomny, ale oddycha",
+   "Pozycja boczna bezpieczna",
+   "Jak obrócić człowieka na bok?",
+   "Spadł z przyczepy, nie odpowiada, ale klatka mu się rusza"
+  ],
+  "answer": "Zadzwoń na numer alarmowy. Obróć poszkodowanego na bok z głową odchyloną do tyłu, żeby drogi oddechowe były drożne; po upadku trzymaj głowę i plecy w jednej linii. Cały czas pilnuj oddechu: jeśli ustanie, obróć na plecy i zacznij uciskać klatkę piersiową. Nic nie dawaj do picia."
+ },
+ "heart-attack": {
+  "ask": [
+   "Czy to zawał?",
+   "Boli mnie w klatce piersiowej",
+   "Ucisk w piersi i boli lewa ręka",
+   "Sąsiad trzyma się za pierś i zrobił się szary"
+  ],
+  "answer": "Gniotący ból w piersi, często do ręki, szyi lub żuchwy, poty, ciężki oddech: zadzwoń teraz na numer alarmowy. Zatrzymaj ciągnik, usiądź, oprzyj się i nic więcej nie rób. Nie siadaj za kierownicą. Jeśli ktoś straci przytomność i nie oddycha, zacznij uciskać klatkę piersiową."
+ },
+ "stroke": {
+  "ask": [
+   "Czy to udar mózgu?",
+   "Usta mu opadły z jednej strony",
+   "Nagle mówi bez sensu",
+   "Tata nie może podnieść ręki i ledwo go rozumiem"
+  ],
+  "answer": "Niech poszkodowany się uśmiechnie, podniesie obie ręce i powie zdanie. Jeśli kącik ust opada, ręka leci w dół albo słowa się plączą, od razu zadzwoń na numer alarmowy, nawet gdy to przejdzie. Zapamiętaj, kiedy się zaczęło. Nic nie dawaj do jedzenia ani picia."
+ },
+ "choking": {
+  "ask": [
+   "Ktoś się dławi",
+   "Coś mu stanęło w gardle",
+   "Zakrztusił się przy jedzeniu i nie może złapać tchu",
+   "Jak to wyciągnąć z tchawicy?"
+  ],
+  "answer": "Jeśli może kaszleć, niech kaszle. Jeśli nie, pochyl go do przodu i uderz mocno pięć razy między łopatki, potem obejmij go od tyłu, pięść nad pępkiem, i pięć razy mocno pociągnij do siebie i w górę. Rób uderzenia i pociągnięcia na zmianę i zadzwoń na numer alarmowy. Niemowlęciu nigdy nie uciskaj brzucha, tylko pięć razy naciśnij środek klatki piersiowej. Gdy straci przytomność, zacznij reanimację: uciskaj klatkę piersiową."
+ },
+ "choking-baby": {
+  "ask": [
+   "Mój niemowlak się dławi",
+   "Niemowlę się krztusi",
+   "Dzidziuś coś połknął, sinieje i nie wydaje żadnego dźwięku",
+   "Co mam robić, gdy zadławi się niemowlę poniżej roku?"
+  ],
+  "answer": "Połóż niemowlę twarzą w dół na swoim udzie, wzdłuż, podtrzymuj mu główkę, ma być niżej niż ciało, i nasadą dłoni uderz pięć razy zdecydowanie między łopatki. Potem obróć je twarzą do góry i dwoma palcami pięć razy energicznie naciśnij środek klatki piersiowej. Rób to na zmianę i zadzwoń na numer alarmowy. Nigdy nie uciskaj brzucha. Gdy straci przytomność, powiedz to przez telefon: powiedzą ci, co robić."
+ },
+ "broken-bone": {
+  "ask": [
+   "Chyba złamana kość",
+   "Złamał nogę",
+   "Spadła i nie może stanąć na nodze",
+   "Krowa mnie kopnęła i mam krzywą rękę"
+  ],
+  "answer": "Nie ruszaj, zostaw jak leży i podeprzyj kurtką lub poduszką powyżej i poniżej złamania. Nigdy nie prostuj. Krwawiącą ranę przyciśnij czystą szmatką. Jeśli nie może się ruszać, widać kość albo dłoń czy stopa drętwieje, zadzwoń na numer alarmowy. W innym razie jedź do szpitala, nic nie jedz ani nie pij."
+ },
+ "hypothermia": {
+  "ask": [
+   "Ktoś jest mocno wychłodzony",
+   "Wpadł do lodowatej wody",
+   "Jak kogoś rozgrzać?",
+   "Znaleźliśmy go w śniegu, jest całkiem senny"
+  ],
+  "answer": "Zabierz poszkodowanego do ciepła lub z wiatru, zdejmij mu mokre ubranie i okryj go, głowę też. Gdy jest w pełni przytomny, daj ciepły napój bez alkoholu i coś słodkiego. Żadnej gorącej kąpieli, żadnego nacierania. Jeśli jest zdezorientowany lub senny, zadzwoń na numer alarmowy."
+ },
+ "soil-dry-enough": {
+  "ask": [
+   "Czy ziemia jest dość sucha, żeby wjechać?",
+   "Cały tydzień padało, mogę już na pole?",
+   "Jak sprawdzić grunt przed wjazdem?",
+   "Chcę orać, a ziemia dalej się maże, skąd wiedzieć, że gotowa?"
+  ],
+  "answer": "Wykop na głębokość roboczą i ściśnij garść. Jeśli da się uturlać cienki wałeczek o grubości około 3 mm, który się nie kruszy, nie wjeżdżaj: zamażesz i ubijesz. Jeśli się kruszy, można. Sprawdź też głębiej, suchy wierzch może kryć mokrą ziemię."
+ },
+ "compaction-signs": {
+  "ask": [
+   "Jak poznać ugniecenie gleby?",
+   "W koleinach stoi woda",
+   "Korzenie idą w bok, co tam jest?",
+   "Niektóre pasy co rok są słabe, a ziemia tam jak cegła przy kopaniu"
+  ],
+  "answer": "Szukaj wody stojącej w koleinach i na uwrociach, brył, które zostają twarde, i słabych lub nierównych roślin. Wykop dołek: pokaże to zbita warstwa i korzenie skręcające w bok. Pręt wciskany w wilgotną ziemię też trafi na twardą warstwę."
+ },
+ "compaction-prevent": {
+  "ask": [
+   "Jak nie ugniatać gleby?",
+   "Maszyny niszczą mi ziemię",
+   "Co zrobić, żeby ziemia nie była jak beton?",
+   "Cały sezon jeździmy ciężkim sprzętem, jak jak najmniej psuć strukturę?"
+  ],
+  "answer": "Przede wszystkim nie wjeżdżaj na mokrą ziemię. Jeździj tymi samymi koleinami, bo najwięcej szkody robi pierwszy przejazd. Opony trzymaj na najniższym ciśnieniu dozwolonym przez producenta, a przyczepy przeładunkowe i ciężarówki zostawiaj na skraju pola."
+ },
+ "axle-load": {
+  "ask": [
+   "Czy ciężka oś ugniata podglebie?",
+   "Czy załadowana przyczepa jest za ciężka na pole?",
+   "Ile może ważyć jedna oś?",
+   "Dałem szerokie miękkie opony na beczkę, więc ciężar pod spodem już nie ma znaczenia, tak?"
+  ],
+  "answer": "Niskie ciśnienie chroni głównie wierzchnią warstwę. Głęboko liczy się nacisk każdej osi. Na wilgotnej ziemi staraj się zostać poniżej około 6 ton na oś; około 10 ton prawie zawsze ubija podglebie, a ta szkoda zostaje na lata."
+ },
+ "plough-pan": {
+  "ask": [
+   "Jak sobie radzić z podeszwą płużną?",
+   "Twarda warstwa tuż pod orką",
+   "Czy głęboszować, czy nie?",
+   "Od orania co rok na tę samą głębokość na trzydziestu centymetrach jest jak podłoga, co teraz?"
+  ],
+  "answer": "Najpierw wykop i znajdź, jak głęboko jest twarda warstwa. Spulchniaj tylko, gdy ziemia sucha, i tylko tuż pod podeszwą. Spulchniona łatwo się znów ubija, więc zmień to, co ją zrobiło: robotę na mokrym, co rok tę samą głębokość, ciężki ruch."
+ },
+ "spade-test": {
+  "ask": [
+   "Jak zrobić test szpadlowy?",
+   "Chcę zobaczyć strukturę gleby",
+   "Jak sprawdzić, czy gleba jest zdrowa, bez laboratorium?",
+   "Jak ocenić ziemię samym szpadlem, nigdy tego nie robiłem?"
+  ],
+  "answer": "Gdy gleba jest wilgotna, wytnij bryłę na głębokość szpadla i rozłóż ją w rękach. Małe okrągłe gruzełki, pory i dużo korzeni to dobrze. Duże, ostre, zbite bryły, które twardo pękają, to źle. Porównaj dobre miejsce, na przykład przy miedzy, ze słabym."
+ },
+ "soil-texture-feel": {
+  "ask": [
+   "Jak rozpoznać glebę w palcach?",
+   "To glina czy ił?",
+   "Próba palcowa gleby",
+   "Nie mam wyniku z laboratorium, a chcę mniej więcej wiedzieć, jak ciężka jest moja ziemia"
+  ],
+  "answer": "Zwilż trochę ziemi, wyrób na gładko i wyciśnij wstążkę między kciukiem a palcem. Piasek jej nie daje, glina średnia krótką, około 2,5 cm, ciężka glina długą, 5 cm lub więcej. Dokładną liczbę da badanie w laboratorium."
+ },
+ "sand-or-clay": {
+  "ask": [
+   "Co mój typ gleby znaczy dla roboty?",
+   "Gleba lekka czy ciężka?",
+   "Czemu sąsiad sieje wcześniej ode mnie?",
+   "Mam piaszczystą górkę i ciężki dół, czym się różnią w zachowaniu?"
+  ],
+  "answer": "Piasek szybko odprowadza wodę, wcześnie się ogrzewa, szybko wysycha i jest ubogi. Ił trzyma wodę i składniki, ale wolno się grzeje, maże się na mokro i twardnieje na sucho. Pył jest żyzny, ale łatwo się ubija i zaskorupia. Glina średnia jest najłatwiejsza."
+ },
+ "crust": {
+  "ask": [
+   "Po ulewie zrobiła się skorupa",
+   "Siewki nie mogą się przebić",
+   "Wierzch po burzy zapiekł się na twardo",
+   "Lunęło po siewie i powierzchnia jest zamknięta, robić coś?"
+  ],
+  "answer": "Wygrzeb kilka siewek i sprawdź, czy tkwią pod twardą skorupą. Lekki przejazd motyką rotacyjną lub podobnym lekkim narzędziem może ją rozbić. Zrób to wcześnie, delikatnie i sprawdzaj za sobą, czy nie wyrywasz i nie tniesz roślin."
+ },
+ "ph-target": {
+  "ask": [
+   "Do jakiego pH gleby dążyć?",
+   "Czy moja gleba jest za kwaśna?",
+   "Jakie pH pod pszenicę i trawę?",
+   "Laboratorium pisze 5,4, to problem dla moich upraw?"
+  ],
+  "answer": "Dla większości upraw polowych na glebie mineralnej celuj w około 6,5, dla trawy około 6 do 6,3. Burak cukrowy, jęczmień i koniczyna lubią do 7. Gleby torfowe dobrze mają się niżej, około 5,3 do 6. Wapnuj, gdy badanie pokaże, że masz mniej."
+ },
+ "liming": {
+  "ask": [
+   "Jak wapnować?",
+   "Ile wapna na raz?",
+   "Pole wymaga wapna, jakieś rady?",
+   "Z badania wychodzi dużo wapna, mogę dać wszystko za jednym razem?"
+  ],
+  "answer": "Kieruj się świeżym badaniem gleby. Wapno wymieszaj z uprawioną ziemią. Gdzie nie uprawiasz, jak na trawie, daj na raz nie więcej niż około 7,5 t/ha, a resztę później. Mocznika i gnojowicy nie łącz ze świeżym wapnem, bo stracisz azot."
+ },
+ "soil-sampling": {
+  "ask": [
+   "Jak pobrać próbkę gleby?",
+   "Badanie ziemi z pola",
+   "Ile wkłuć i jak głęboko?",
+   "Chcę porządnej analizy całego pola, jak dobrze pobrać?"
+  ],
+  "answer": "Idź zygzakiem i weź 15 do 20 wkłuć na głębokość roboczą, wymieszaj w jedną próbkę. Różne części pobieraj osobno i omijaj dziwne miejsca. Przy siewie bezorkowym lub na trawie weź też płytką na pH. Powtarzaj co 2 do 5 lat, częściej na piasku lub przy intensywnej uprawie."
+ },
+ "humus": {
+  "ask": [
+   "Jak budować próchnicę?",
+   "Ziemia się męczy i blednie",
+   "Jak latami poprawiać glebę?",
+   "Ziemia się zlewa i szybciej wysycha niż dawniej, co przywróci jej życie?"
+  ],
+  "answer": "Oddawaj więcej, niż bierzesz: zostawiaj resztki, rozrzucaj obornik, siej poplony i trawę lub koniczynę w płodozmianie i mniej uprawiaj. Próchnica trzyma wodę i gruzełki. Licz na lata, nie na jeden sezon."
+ },
+ "lack-nitrogen": {
+  "ask": [
+   "Jak wygląda niedobór azotu?",
+   "Zboże jest blade i żółknie od dołu",
+   "Czy brakuje azotu?",
+   "Całe pole jasnozielone, a stare liście zamierają, co to może być?"
+  ],
+  "answer": "Rośliny są blade i drobne, a starsze, dolne liście żółkną pierwsze. Mokra, zimna lub zbita gleba może dawać to samo, więc wykop, sprawdź korzenie i potwierdź badaniem liści lub gleby."
+ },
+ "lack-phosphorus": {
+  "ask": [
+   "Jak wygląda niedobór fosforu?",
+   "Fioletowe liście na kukurydzy",
+   "Ciemne, czerwonawe liście",
+   "Młode rośliny są skarlałe, a stare liście ciemnozielone z fioletowym odcieniem, co to?"
+  ],
+  "answer": "Rośliny zostają skarlałe, a starsze liście robią się ciemnozielone z czerwonawymi lub fioletowymi końcami i brzegami, potem zamierają. Potwierdź badaniem gleby lub liści, zanim wydasz pieniądze, bo inny stres też barwi liście."
+ },
+ "lack-potassium": {
+  "ask": [
+   "Jak wygląda niedobór potasu?",
+   "Brzegi liści wyglądają na spalone",
+   "Brązowe obwódki na starych liściach",
+   "Dolne liście żółkną po brzegu, a potem schną, czego brakuje?"
+  ],
+  "answer": "Zwykle brzegi starszych liści żółkną, potem brązowieją i schną, a środek zostaje zielony. Susza, sól lub uszkodzenie od oprysku mogą wyglądać podobnie, więc potwierdź badaniem gleby lub liści."
+ },
+ "lack-sulphur": {
+  "ask": [
+   "Jak wygląda niedobór siarki?",
+   "Nowe liście żółte, stare zielone",
+   "Czy rzepakowi brakuje siarki?",
+   "Wygląda jak głód azotu, ale widać to najpierw na najmłodszych liściach, co to?"
+  ],
+  "answer": "Najmłodsze, górne liście bledną lub żółkną, a niedobór azotu zaczyna się od starych liści na dole. Pewność daje badanie liści."
+ },
+ "lack-magnesium": {
+  "ask": [
+   "Jak wygląda niedobór magnezu?",
+   "Paski między zielonymi nerwami na starych liściach",
+   "Marmurkowe żółte liście",
+   "Na dolnych liściach nerwy zielone, a między nimi żółto, czemu?"
+  ],
+  "answer": "Na starszych liściach tkanka między nerwami żółknie, a nerwy zostają zielone. Gdy się nasila, idzie w górę. Sprawdź badaniem gleby lub liści."
+ },
+ "rotation-why": {
+  "ask": [
+   "Po co płodozmian?",
+   "Czy można siać pszenicę po pszenicy?",
+   "Co rok to samo, czy to źle?",
+   "Na jednej uprawie zarabiam najwięcej, po co miałbym w przyszłym roku dać tam coś innego?"
+  ],
+  "answer": "Inna uprawa zabiera żywiciela wielu chorobom, szkodnikom i chwastom, więc one giną. Strączkowe zostawiają azot, różne korzenie rozluźniają glebę i plony trzymają się lepiej. Wybieraj uprawy, które nie mają tych samych kłopotów."
+ },
+ "cover-crop-end": {
+  "ask": [
+   "Kiedy zniszczyć poplon?",
+   "Poplon robi się wysoki przed kukurydzą",
+   "Ile przed siewem ma być martwy?",
+   "Puściłem żyto, żeby dusiło chwasty, zaszkodzi następnej uprawie, jak zostawię dłużej?"
+  ],
+  "answer": "Około dwa tygodnie przed kukurydzą, gdzie wiosny są ciepłe, 6 do 8 tygodni przed siewem wiosennym, gdzie są chłodne i mokre: trzymaj się tego, co u ciebie w zwyczaju. Później to więcej okrywy, ale zużywa wodę i azot i może przenieść szkodniki. W suchą wiosnę zakończ wcześniej."
+ },
+ "erosion": {
+  "ask": [
+   "Jak zatrzymać erozję?",
+   "Deszcz zmywa mi ziemię po stoku",
+   "Wiatr wywiewa glebę",
+   "Po każdej ulewie jest błoto na drodze i rynny w polu, co zmienić?"
+  ],
+  "answer": "Trzymaj ziemię okrytą roślinami lub resztkami, najlepiej większość. Mniej uprawiaj i pracuj w poprzek stoku, nie w górę i w dół. Zostaw pasy trawy tam, gdzie płynie woda, i sadź wiatrochrony przeciw wywiewaniu."
+ },
+ "wet-spot": {
+  "ask": [
+   "Czemu w polu jest mokra plama?",
+   "W jednym rogu stoi woda",
+   "Czy dreny mi się zatkały?",
+   "Kawałek pola długo po reszcie zostaje rozmokły, jak znaleźć przyczynę?"
+  ],
+  "answer": "Najpierw sprawdź wylot drenu i rów: często to zapchany. Potem wykop w tym miejscu: mokro nad suchym to zbita warstwa, szare lub rdzawe plamy to długie zalewanie. Usuń ugniecenie, zanim dołożysz dreny."
+ },
+ "no-till-strip-till": {
+  "ask": [
+   "Siew bezorkowy czy strip-till, czym się różnią?",
+   "Czy przestać orać?",
+   "Siew bezpośredni w ściernisko",
+   "Chcę oszczędzić glebę i ropę, ale pole bez orki wolno się grzeje na wiosnę, jest coś pośredniego?"
+  ],
+  "answer": "Siew bezorkowy zostawia najwięcej resztek i najlepiej chroni glebę i wodę, ale na wiosnę wolno się grzeje. Strip-till czyści i spulchnia tylko rząd, więc grzeje się wcześniej, choć ten pasek bardziej wysycha."
+ },
+ "bbch": {
+  "ask": [
+   "Co znaczą fazy BBCH?",
+   "Co to jest faza 31?",
+   "Kod BBCH na etykiecie",
+   "Etykieta każe pryskać między fazą 30 a 39, jak ma wtedy wyglądać moja uprawa?"
+  ],
+  "answer": "To liczba mówiąca, jak daleko jest uprawa. Pierwsza cyfra: 0 kiełkowanie, 1 liście, 2 krzewienie, 3 strzelanie w źdźbło, 5 kłoszenie, 6 kwitnienie, 7 i 8 nalewanie ziarna i dojrzewanie, 9 zamieranie. Więc 31 to pierwsze kolanko na źdźble."
+ },
+ "soil-temp-cereals": {
+  "ask": [
+   "Jak ciepła ma być ziemia pod pszenicę i jęczmień?",
+   "Czy siać jęczmień jary w zimną ziemię?",
+   "Owies i groch wczesną wiosną",
+   "Chcę jak najwcześniej wsiać jare, jakiej temperatury gleby trzeba na start?"
+  ],
+  "answer": "Pszenica, jęczmień i groch ruszają przy około 3 do 5 °C na głębokości siewu, owies przy około 4 do 7 °C, ale powoli. Mierz na tej głębokości przez kilka dni i sprawdź prognozę. Dobre łoże siewne liczy się tak samo jak ciepło."
+ },
+ "soil-temp-maize-soy": {
+  "ask": [
+   "Jaka temperatura gleby pod kukurydzę i soję?",
+   "Za wcześnie na siew kukurydzy?",
+   "Kiedy ziemia dość ciepła na soję?",
+   "Według kalendarza czas siać, a noce zimne, jak ciepła ma być ziemia pod kukurydzę?"
+  ],
+  "answer": "Poczekaj, aż gleba na głębokości siewu trzyma co najmniej około 10 °C pod kukurydzę i 10 do 15 °C pod soję, bez nadchodzącego zimnego deszczu. W zimniejszej ziemi nasiono leży, gnije i wschodzi nierówno."
+ },
+ "soil-temp-root-sunflower": {
+  "ask": [
+   "Temperatura gleby pod buraki, słonecznik, ziemniaki?",
+   "Kiedy sadzić ziemniaki?",
+   "Czy jest dość ciepło na słonecznik?",
+   "Mam buraki, słonecznik i ziemniaki, jak ciepła ma być ziemia przed każdym?"
+  ],
+  "answer": "Burak cukrowy rusza od około 3 °C, ale poniżej 5 wolno, a przy 10 dużo szybciej. Ziemniaki chcą co najmniej 7 do 8 °C, lepiej 10. Słonecznik może ruszyć przy 6 do 7 °C, ale równo wschodzi przy 10 °C lub więcej."
+ },
+ "depth-cereals": {
+  "ask": [
+   "Jak głęboko siać zboża?",
+   "Głębokość siewu pszenicy",
+   "Ustawić siewnik do zboża",
+   "Ustawiam redlice pod pszenicę ozimą, na jakiej głębokości ma wylądować ziarno?"
+  ],
+  "answer": "Zwykle około 2,5 do 5 cm w wilgotną ziemię, płycej dla odmian krótkosłomych i na ciężkiej zaskorupiającej glebie. Rozgrzeb za siewnikiem w kilku miejscach i zmierz, bo ustawienie i rzeczywista głębokość często się różnią."
+ },
+ "depth-maize-soy": {
+  "ask": [
+   "Jak głęboko kukurydzę, soję, słonecznik?",
+   "Głębokość siewu kukurydzy",
+   "Ustawić głębokość w siewniku punktowym",
+   "Muszę przestawić siewnik punktowy z kukurydzy na soję i słonecznik, jak głęboko każdą?"
+  ],
+  "answer": "Kukurydza około 4 do 6 cm, głębiej na lekkiej suchej glebie. Soja około 3 do 5 cm. Słonecznik około 3 do 5 cm. Kładź nasiono w wilgoć, ale nie zakopuj głęboko w zimną ziemię, i rozgrzeb, żeby sprawdzić."
+ },
+ "depth-small-seed": {
+  "ask": [
+   "Jak głęboko rzepak i buraki cukrowe?",
+   "Głębokość siewu rzepaku",
+   "Drobne nasiono, jak płytko?",
+   "Rzepak w zeszłym roku wszedł plackami, było za głęboko i ile ma być?"
+  ],
+  "answer": "Drobne nasiona płytko i równo: rzepak około 1,5 do 2,5 cm, burak cukrowy około 2 do 3 cm, w wilgotną ziemię. Liczy się zwięzłe, drobne łoże siewne. W suchym możesz potrzebować trochę głębiej."
+ },
+ "rice-direct": {
+  "ask": [
+   "Jak głęboko siać ryż wprost?",
+   "Siew suchego ryżu",
+   "Głębokość ziarna ryżu",
+   "Chcę wsiać ryż na sucho w pole i potem zalać, jak płytko ma być ziarno?"
+  ],
+  "answer": "Bardzo płytko: na wierzchu albo na około 1 do 2 cm. Głębiej wschodzi słabo, a pod wodą jeszcze gorzej. Niektóre odmiany znoszą głębszy siew, więc zapytaj o swoją."
+ },
+ "tgw-measure": {
+  "ask": [
+   "Jak ustalić masę tysiąca nasion?",
+   "Zważyć swoje nasiona",
+   "MTN tej partii",
+   "Zostawiłem własny materiał siewny i potrzebuję masy tysiąca ziaren do ustawienia siewu, jak ją znaleźć?"
+  ],
+  "answer": "Odlicz 1000 nasion i zważ je w gramach albo zważ 200 i pomnóż przez 5, na dokładnej wadze. Używaj masy swojej partii, zmienia się z odmianą i rokiem, a z nią potrzebne kilogramy na hektar."
+ },
+ "field-emergence": {
+  "ask": [
+   "Ile nasion naprawdę wschodzi?",
+   "Polowa zdolność wschodów",
+   "Rzadkie wschody po siewie",
+   "Jak liczę normę wysiewu, jaką część nasion brać za rośliny?"
+  ],
+  "answer": "Nigdy wszystkie. Przy dobrym łożu może to być ponad 90 procent, na glinie lub ile często tylko około 65, a późny siew jesienny obniża jeszcze bardziej. Policz rośliny na kilku metrach rzędu i następnym razem weź własną liczbę."
+ },
+ "frost-check": {
+  "ask": [
+   "Czy mróz zniszczył uprawę?",
+   "Zmrożone siewki kukurydzy",
+   "Po zimnej nocy liście sczerniały",
+   "W nocy przymroziło i młode rośliny są zwiędłe i brązowe, trzeba przesiać?"
+  ],
+  "answer": "Poczekaj 3 do 5 dni z decyzją. Potem rozetnij kilka roślin: jędrny, biały lub żółtawy stożek wzrostu odbije, brązowy i wodnisty jest martwy. Młode zboża i kukurydza często przeżywają, bo stożek jest jeszcze pod ziemią."
+ },
+ "water-critical": {
+  "ask": [
+   "Kiedy uprawa najbardziej potrzebuje wody?",
+   "Jeśli mogę nawodnić tylko raz",
+   "Kiedy susza najwięcej zabiera z plonu?",
+   "W tym roku mało wody, w jakiej fazie dać ją kukurydzy i pszenicy?"
+  ],
+  "answer": "Około kwitnienia. Dla kukurydzy to wiechowanie, pylenie znamion i początek nalewania ziarna; dla pszenicy kwitnienie. Plonu straconego wtedy przez suszę nie odzyska się później wodą."
+ },
+ "drought-signs": {
+  "ask": [
+   "Czy kukurydza cierpi na suszę?",
+   "Liście kukurydzy się zwijają",
+   "Liście skręcone jak szczypior",
+   "Kukurydza w dzień zwija liście, jak ocenić, czy to poważne?"
+  ],
+  "answer": "Patrz, kiedy liście się zwijają. Zwijanie tylko około południa, które do wieczora puszcza, jest łagodne. Zwinięte od wczesnego rana i do wieczora to poważne, najbardziej przy kwitnieniu."
+ },
+ "lodging": {
+  "ask": [
+   "Jak nie dopuścić do wylegania zbóż?",
+   "Pszenica się położyła",
+   "Zboże kładzie się przed żniwami",
+   "Co rok gęste kawałki pola się walą, co w następnym sezonie zrobić inaczej?"
+  ],
+  "answer": "Wybierz odmianę o sztywnej słomie, nie siej za gęsto ani za wcześnie i nie przesadzaj z wczesnym lub ciężkim azotem, zwłaszcza na żyznej ziemi. Choroby źdźbła i korzeni też osłabiają rośliny. Jak już leży, jest za późno."
+ },
+ "ripe-cereal": {
+  "ask": [
+   "Czy pszenica dojrzała do koszenia?",
+   "Próba paznokciem",
+   "Czy można zaczynać jęczmień?",
+   "Kłosy złote, ale zanim zawołam kombajn, jak poznać, że ziarno dość twarde?"
+  ],
+  "answer": "Wyłuskaj kilka ziaren: dojrzałe są twarde i ledwo przyjmują ślad paznokcia. Potem sprawdź próbki z kilku miejsc wilgotnościomierzem. Kosi się często przy 13 do 20 procent; ziarno powyżej około 14 trzeba szybko suszyć."
+ },
+ "ripe-maize-grain": {
+  "ask": [
+   "Kiedy dojrzała kukurydza na ziarno?",
+   "Czarna plamka na ziarnie",
+   "Czy kukurydza skończyła nalewać?",
+   "Chcę wiedzieć, czy ziarna przestały się wypełniać, czego szukać na kolbie?"
+  ],
+  "answer": "Przełam kolbę i zeskrob czubek ziarniaka: czarna warstwa znaczy koniec nalewania. Ziarno jest wtedy jeszcze mokre, często około 30 do 35 procent, i schnie tylko z pogodą. Stres może przyspieszyć tę warstwę."
+ },
+ "ripe-sunflower": {
+  "ask": [
+   "Kiedy słonecznik jest gotowy?",
+   "Czas zbioru słonecznika",
+   "Jaka wilgotność do zbioru słonecznika?",
+   "Koszyczki zwisają i od spodu są żółte, to już można młócić?"
+  ],
+  "answer": "Jest dojrzały, gdy spód koszyczka jest żółty, a łuski brązowieją, ale nasiono jeszcze mokre. Daj mu przeschnąć i koś przy około 10 do 15 procent. Dosusz poniżej 10, a na długie przechowanie do 8."
+ },
+ "harvest-soybean": {
+  "ask": [
+   "Przy jakiej wilgotności kosić soję?",
+   "Soja gotowa do kombajnu",
+   "Ziarno za suche i pęka",
+   "Liście opadły, strąki brązowe, do jakiej wilgotności celować w zbiorniku?"
+  ],
+  "answer": "Celuj w około 13 procent; zacząć możesz przy około 14. Dużo suchsze ziarno pęka i sypie się przy hederze, i tracisz wagę, którą mógłbyś sprzedać."
+ },
+ "store-cereal-moisture": {
+  "ask": [
+   "Jak suche ma być zboże do przechowania?",
+   "Bezpieczna wilgotność pszenicy",
+   "Mam 16 procent, może poleżeć?",
+   "Chcę trzymać pszenicę u siebie do przyszłego lata, jak sucha ma być?"
+  ],
+  "answer": "Dla pszenicy, jęczmienia i kukurydzy około 14 procent lub mniej na zimę, a około 12 do 13 na lato, rok lub dłużej, albo w gorącym klimacie. Wilgotniejsze trzeba wysuszyć lub szybko zużyć. Schłodź je też."
+ },
+ "store-oilseed-moisture": {
+  "ask": [
+   "Jak suchy ma być rzepak do przechowania?",
+   "Przechowywanie nasion słonecznika",
+   "Oleiste grzeją się w silosie",
+   "Mam na zimę rzepak, słonecznik i soję, jakiej wilgotności trzeba?"
+  ],
+  "answer": "Oleiste muszą być suchsze niż zboże. Na długie przechowanie: rzepak i słonecznik około 8 procent, soja około 11 do 12. Szybko schłodź, bo oleiste nasiona mogą się grzać i psuć."
+ },
+ "grain-cool-check": {
+  "ask": [
+   "Jak pilnować zboża w magazynie?",
+   "Zboże grzeje się w silosie",
+   "Gorące miejsce w silosie",
+   "Ziarno poszło ciepłe w żniwa, a teraz czuć stęchliznę, jak się nim zająć?"
+  ],
+  "answer": "Schłodź jak najszybciej, przewietrzając chłodnym powietrzem: celem jest poniżej 15 °C. Gdzie lata są gorące, zbij temperaturę przynajmniej do poziomu od 18 do 23 °C. Często sprawdzaj temperaturę i zapach, na początku co tydzień. Rosnąca temperatura to ostrzeżenie: od razu przerzuć, dosusz lub schłodź to zboże."
+ },
+ "grain-insects": {
+  "ask": [
+   "Jak trzymać robactwo z dala od zboża?",
+   "Wołek w magazynie",
+   "Wyczyścić silos przed żniwami",
+   "Znalazłem w zeszłorocznym zbożu małe brązowe chrząszcze, co zrobić przed nowym zbiorem?"
+  ],
+  "answer": "Przed żniwami wyczyść silosy, przenośniki, przyczepy i kombajn i usuń rozsypane ziarno i starą paszę. Przechowuj sucho i poniżej 15 °C, gdzie owady przestają się mnożyć. Póki ciepło, sprawdzaj pułapkami co 10 do 14 dni."
+ },
+ "silage-maize": {
+  "ask": [
+   "Kiedy kosić kukurydzę na kiszonkę?",
+   "Sucha masa kukurydzy na kiszonkę",
+   "Linia mleczna w połowie",
+   "Zamawiam usługę sieczkarni, jaką suchą masę mają mieć rośliny w dniu zbioru?"
+  ],
+  "answer": "Celuj w około 30 do 35 procent suchej masy całej rośliny. Linia mleczna w połowie ziarniaka mówi, żeby sprawdzić, ale dla pewności wysusz próbkę sieczki. Mokrzejsza źle fermentuje, suchsza źle się ubija i może pleśnieć."
+ },
+ "hay-bale-moisture": {
+  "ask": [
+   "Jak suche musi być siano do prasowania?",
+   "Czy można już prasować?",
+   "Duże bele i wilgotne siano",
+   "Jutro ma padać, a siano niedosuszone, przy jakiej największej wilgotności prasować?"
+  ],
+  "answer": "Bez konserwantu: około 18 do 20 procent dla małych kostek, 15 do 18 dla okrągłych, 12 do 17 dla dużych prostokątnych, im większe i gęstsze, tym suchsze. Wilgotne pleśnieje i może się zapalić. Sprawdź najgrubsze, najbardziej zacienione miejsca pokosu."
+ },
+ "hay-heating": {
+  "ask": [
+   "Czy stóg siana może się zapalić?",
+   "Bele się grzeją",
+   "Czuć dym w stodole z sianem",
+   "Ułożyłem bele trochę wilgotne i są ciepłe, przy jakiej temperaturze wzywać pomoc?"
+  ],
+  "answer": "Jeśli dymi albo pokazuje 80 °C, od razu wezwij straż pożarną i nie rozbieraj sterty. Od 65 °C sprawdzaj dwa razy dziennie, przy 70 co kilka godzin. Powyżej 50 °C miej na oku; pożar może wybuchnąć tygodnie po ułożeniu."
+ },
+ "hay-raking": {
+  "ask": [
+   "Kiedy przetrząsać i zgrabiać siano?",
+   "Z lucerny spadają liście",
+   "Jak szybciej wysuszyć siano?",
+   "Lucerna gubi mi całe liście przy zgrabianiu, kiedy i jak to robić?"
+  ],
+  "answer": "Po skoszeniu rozrzuć szeroko, żeby szybko schło. Motylkowe zgrabiaj, zanim będą suchsze niż około 35 do 40 procent, inaczej liście się kruszą. Przetrząsaj głównie trawę, wcześnie; motylkowe obracaj jak najmniej."
+ },
+ "potato-skin-set": {
+  "ask": [
+   "Kiedy kopać ziemniaki na przechowanie?",
+   "Skórka ziemniaków się ściera",
+   "Czy pyry są już gotowe?",
+   "Łęciny martwe, jak poznać, że ziemniaki się przechowają i nie obtłuką ani nie zgniją?"
+  ],
+  "answer": "Potrzyj mocno bulwę kciukiem: skórka nie może schodzić. Po zniszczeniu łęcin to często 2 do 3 tygodnie, czasem mniej, dłużej gdy były jeszcze zielone. Kop na sucho, obchodź się delikatnie i szybko osusz przed składowaniem."
+ },
+ "diagnose-problem": {
+  "ask": [
+   "Co niszczy moją uprawę?",
+   "Dziwne plamy w polu",
+   "Rośliny wyglądają na chore",
+   "Coś jest nie tak w części pola i nie wiem, czy to robak, grzyb czy mój oprysk, od czego zacząć?"
+  ],
+  "answer": "Spójrz na układ. Proste pasy lub szerokości oprysku wskazują na maszyny lub chemię. Rozszerzające się plamy wskazują na choroby lub szkodniki; sprawdź liście, łodygę i korzenie, szukaj owadów i odchodów. Jak nie wiesz, wyślij próbkę do laboratorium."
+ },
+ "threshold": {
+  "ask": [
+   "Czy opłaca się pryskać na tego szkodnika?",
+   "Kilka mszyc, działać?",
+   "Próg szkodliwości",
+   "Widzę owady w uprawie, jak zdecydować, czy będą droższe niż zabieg?"
+  ],
+  "answer": "Jeden szkodnik to nie powód do oprysku. Policz w kilku miejscach i porównaj z progiem z doradztwa dla tej uprawy i fazy: pryskaj tylko, gdy spodziewana strata jest większa niż koszt. Zwracaj uwagę też na pożyteczne owady."
+ },
+ "bees": {
+  "ask": [
+   "Kiedy pryskać, żeby nie szkodzić pszczołom?",
+   "Pszczoły w kwitnącym rzepaku",
+   "Oprysk koło uli",
+   "Muszę opryskać rzepak, a jest w pełnym kwiecie i sąsiad ma ule, co robić?"
+  ],
+  "answer": "Nie pryskaj tego, co pszczoły odwiedzają, ani uprawy, ani kwitnących chwastów. Jeśli musisz, trzymaj się ostrzeżenia dla pszczół na etykiecie, jedź późnym wieczorem, gdy są w ulu, nie dopuść do znoszenia i powiadom pszczelarza."
+ },
+ "resistance": {
+  "ask": [
+   "Czemu chwast przeżył oprysk?",
+   "Odporność na herbicydy",
+   "Oprysk przestał działać",
+   "Miotła co rok stoi zielona wśród martwych roślin, czy to odporność i co teraz?"
+  ],
+  "answer": "Zielone rośliny tuż obok martwych tego samego gatunku to ostrzeżenie. Nie pozwól im się osypać i daj je zbadać. Zmieniaj mechanizm działania, nie tylko markę, i dołóż płodozmian i zwalczanie mechaniczne."
+ },
+ "spray-wind": {
+  "ask": [
+   "Jaki wiatr jest dobry do oprysku?",
+   "Za bardzo wieje na oprysk?",
+   "Czy można pryskać w bezwietrze?",
+   "Rano trochę powiewa, to dobrze czy źle na wyjazd z opryskiwaczem?"
+  ],
+  "answer": "Lekki, stały wiatr około 3 do 15 km/h, wiejący od wszystkiego wrażliwego. Nie pryskaj w zupełną ciszę, przy porywach ani zmiennym wietrze. Etykieta i przepisy mogą być surowsze."
+ },
+ "inversion": {
+  "ask": [
+   "Co to jest inwersja temperatury?",
+   "Cichy wieczór, mgła w dołku",
+   "Dym wisi płasko, mogę pryskać?",
+   "Pogodny, spokojny wieczór i kurz za ciągnikiem wisi w powietrzu, czy bezpiecznie pryskać?"
+  ],
+  "answer": "Wtedy nie pryskaj. Chłodne powietrze jest uwięzione przy ziemi, więc drobne krople wiszą i niosą się daleko. Objawy: pogodne ciche wieczory lub wczesne ranki, dym lub kurz wiszący płasko, mgła w zagłębieniach. Poczekaj, aż słońce i wiatr wymieszają powietrze."
+ },
+ "delta-t": {
+  "ask": [
+   "Co to jest Delta T przy oprysku?",
+   "Za gorąco i sucho na oprysk?",
+   "Krople wysychają, zanim trafią",
+   "Stacja pogodowa pokazuje Delta T, w jakim zakresie pryskać?"
+  ],
+  "answer": "Delta T to temperatura termometru suchego minus wilgotnego. Około 2 do 8 jest dobrze. Powyżej 10 krople szybko wysychają, więc uważaj albo przerwij. Poniżej 2 zostają mokre i mogą się znosić, zwłaszcza przy inwersji."
+ },
+ "rain-after-spray": {
+  "ask": [
+   "Ile przed deszczem można pryskać?",
+   "Idzie deszcz, czy warto?",
+   "Czas odporności na zmycie",
+   "Opryskałem godzinę temu, a teraz leje, czy poszło na marne i trzeba jeszcze raz?"
+  ],
+  "answer": "Zależy od środka: od niecałej godziny do wielu godzin, więc przeczytaj czas na etykiecie. Deszcz tuż po oprysku zmywa dużą część. Nie pryskaj znowu bez sprawdzenia limitów z etykiety."
+ },
+ "radiation-frost": {
+  "ask": [
+   "Czy dziś w nocy będzie przymrozek?",
+   "Czyste niebo i cisza, idzie mróz?",
+   "Czemu zmarzło tylko w dołku?",
+   "Wieczór jasny i cichy po chłodnym dniu, czy rano spodziewać się szkód?"
+  ],
+  "answer": "Pogodna, cicha noc z suchym powietrzem może przynieść przymrozek nawet po łagodnym dniu, najpierw w zagłębieniach. Chmury lub wiatr go powstrzymują. Niski punkt rosy wieczorem to ostrzeżenie. Zimny wiatr z napływu niesie drugi rodzaj, trudniejszy do zwalczenia."
+ },
+ "storm-clouds": {
+  "ask": [
+   "Czy te chmury oznaczają grad?",
+   "Rośnie wysoka chmura",
+   "Jak czytać niebo przed burzą?",
+   "Nad wzgórzami rośnie ogromna chmura jak kalafior z płaskim czubkiem, czego się spodziewać?"
+  ],
+  "answer": "Szybko rosnąca wysoka chmura, potem płaskie kowadło, oznacza burzę; kipiące wierzchołki nad kowadłem sugerują grad. Schowaj się, zanim przyjdzie, i śledź radar pogodowy i ostrzeżenia."
+ },
+ "rain-clouds": {
+  "ask": [
+   "Czy z chmur widać, że idzie deszcz?",
+   "Halo wokół słońca",
+   "Cienka zasłona na niebie",
+   "Niebo zrobiło się mleczne i wokół słońca jest pierścień, ile mam czasu z sianem?"
+  ],
+  "answer": "Wysokie cienkie chmury gęstniejące w mleczną zasłonę, często z halo, mogą znaczyć, że idzie deszcz, a potem przynoszą go niższe szare warstwy. To tylko wskazówka, więc sprawdź prognozę i radar."
+ },
+ "wind-chill": {
+  "ask": [
+   "Jak groźny jest zimny wiatr?",
+   "Praca na dworze w mróz i wiatr",
+   "Ryzyko odmrożeń",
+   "Jest minus piętnaście i mocno wieje, a muszę naprawić paszowóz na dworze, ile mogę być?"
+  ],
+  "answer": "Zakryj całą skórę. Przy wietrze ciało dużo szybciej traci ciepło: od odczuwalnej około -28 goła skóra może odmarznąć w 10 do 30 minut, przy niższej w kilka minut. Sprawdzaj twarz i ręce: zdrętwiała lub biała skóra znaczy, że trzeba do ciepła."
+ },
+ "dew": {
+  "ask": [
+   "Skąd rano taka obfita rosa?",
+   "Zboże rano mokre",
+   "Kiedy rosa zejdzie?",
+   "Chcę zacząć kosić wcześnie, a wszystko mokre, kiedy tworzy się rosa i kiedy jej się spodziewać?"
+  ],
+  "answer": "Rosa tworzy się w pogodne, ciche noce, gdy ziemia szybko stygnie, i więcej jej po dobrym deszczu. Znika, gdy słońce i lekki wiatr osuszą. Przed startem sprawdź próbkę na wilgotność, nie zegarek."
+ },
+ "plough-front-furrow": {
+  "ask": [
+   "Pierwsza skiba za wąska lub za szeroka",
+   "Ustawić szerokość pierwszej skiby w pługu",
+   "Czemu pierwsza bruzda po nawrocie jest szersza od reszty?",
+   "Jak zrobić, żeby pierwszy korpus brał tyle co pozostałe?"
+  ],
+  "answer": "Zmierz pierwszą skibę i porównaj z innymi. Najpierw upewnij się, że pług idzie prosto za ciągnikiem. Potem wyrównaj regulacją szerokości pierwszej skiby. Jeśli nie sięga, sprawdź ustawienie rozstawu kół ciągnika."
+ },
+ "plough-pulls-side": {
+  "ask": [
+   "Pług ciągnie w jedną stronę",
+   "Z pługiem ciągnik znosi w bok",
+   "Czemu mi pług idzie skosem?",
+   "Płoza z jednej strony mocno się wyciera, pług idzie krzywo"
+  ],
+  "answer": "W pługu obrotowym najpierw sprawdź: to samo ciśnienie w obu tylnych oponach, ta sama długość obu cięgieł, przedni rozstaw kół o około 5 do 10 cm szerszy niż tylny. Potem sprawdź, czy słupice stoją pod kątem 90° do ziemi."
+ },
+ "plough-depth-level": {
+  "ask": [
+   "Jak ustawić głębokość orki?",
+   "Pług z tyłu idzie głębiej niż z przodu",
+   "Jak wypoziomować ramę pługa?",
+   "Pług nie idzie równo, czym pokręcić?"
+  ],
+  "answer": "Najpierw ustaw głębokość roboczą na kole podporowym pługa. Potem tak wyreguluj układ zawieszenia ciągnika, żeby rama pługa szła równolegle do ziemi i wszystkie korpusy orały tak samo głęboko. Sprawdź głębokość ostatniej bruzdy w obu kierunkach jazdy."
+ },
+ "plough-two-ways-differ": {
+  "ask": [
+   "Obrotowy w jedną stronę orze inaczej niż w drugą",
+   "Lewe i prawe skiby wyglądają różnie",
+   "W jedną stronę skiby ładne, w drugą brzydkie",
+   "Składy nie pasują, czemu robota w obie strony nie jest taka sama?"
+  ],
+  "answer": "Sprawdź, czy obie tylne opony mają to samo ciśnienie, a oba cięgła tę samą długość: widać nawet małą różnicę. Potem ustaw każdą stronę tak, żeby słupice stały pod 90° do ziemi, dostrajając śrubami oporowymi."
+ },
+ "plough-trash-burial": {
+  "ask": [
+   "Pług nie przykrywa słomy i ścierni",
+   "Resztki zostają na wierzchu",
+   "Jak ustawić przedpłużki i krój talerzowy?",
+   "Jak szybko orać, żeby dobrze przykryć resztki?"
+  ],
+  "answer": "Zwolnij: za duża prędkość przeszkadza przykrywać resztki i ściera metal. Krój talerzowy ustaw pionowo, 1 do 2 cm szerzej niż skibę, a przedpłużek tuż za krojem i płytko, około 2 do 5 cm."
+ },
+ "disc-ridge-middle": {
+  "ask": [
+   "Talerzówka zostawia wał na środku",
+   "Talerzówka zostawia za sobą bruzdę",
+   "Jak ustawić kąt sekcji w talerzówce?",
+   "Talerzówka z jednej strony idzie głębiej"
+  ],
+  "answer": "Zwykle tylne sekcje rzucają za dużo ziemi do środka. Wypoziomuj bronę, potem tylnym daj mniejszy kąt albo przednim większy. Nie pozwól, żeby tył ciął głębiej niż przód. Zbyt blisko ustawione tylne sekcje też zostawiają wał."
+ },
+ "seedbed-smear": {
+  "ask": [
+   "Łoże siewne się maże i skorupi",
+   "Czy mogę jechać broną aktywną, jak wilgotno?",
+   "Jak wygląda dobre łoże siewne?",
+   "Jak głęboko uprawiać przed siewem?"
+  ],
+  "answer": "Nie uprawiaj ziemi, póki mokra: maże się i ubija. Nie pracuj głębiej niż głębokość siewu i rób jak najmniej przejazdów. Celuj w zwięzłą ziemię pod drobnymi gruzełkami, ale nie w pył, który po deszczu się skorupi."
+ },
+ "drill-calibrate": {
+  "ask": [
+   "Jak wykonać próbę kręconą siewnika?",
+   "Sprawdzić, czy siewnik daje dobrą dawkę",
+   "Siewnik sieje za dużo albo za mało",
+   "Złapać ziarno pod siewnikiem i zważyć, jak to z obrotami koła?"
+  ],
+  "answer": "Policz obroty koła napędowego na odmierzonym odcinku. Podnieś koło, obróć je tyle razy i złap ziarno. Zważ i wylicz kg na hektar. Wyreguluj i powtarzaj, aż będzie blisko: do około 5 procent jest dobrze, ponad 10 nie."
+ },
+ "drill-one-row-off": {
+  "ask": [
+   "Jeden rząd siewnika sypie więcej niż inne",
+   "Nierówno między redlicami",
+   "Jedna redlica daje mniej ziarna",
+   "O ile mogą się różnić rzędy siewnika?"
+  ],
+  "answer": "Złap ziarno z każdej redlicy osobno i zważ. Jeśli któraś wyraźnie odbiega od średniej, o około 10% lub więcej, sprawdź jej aparat wysiewający, czy nie zużyty lub uszkodzony. Poszukaj też zagiętego lub zatkanego przewodu nasiennego."
+ },
+ "drill-speed": {
+  "ask": [
+   "Jak szybko można siać?",
+   "Czy szybsza jazda psuje głębokość siewu?",
+   "Czy zwolnić z siewnikiem?",
+   "Jak jadę szybko, ziarno ląduje na różnej głębokości, jaką prędkość dać siewnikowi zbożowemu?"
+  ],
+  "answer": "Nie ma jednej dobrej prędkości. Jedź tylko tak szybko, jak siewnik trzyma równą głębokość. Za szybko przerzuca ziemię z rzędu na rząd, daje nierówną głębokość i słabe zakrycie. Rozgrzeb i sprawdź przy swojej prędkości roboczej."
+ },
+ "tramline-widths": {
+  "ask": [
+   "Jak dopasować siewnik do opryskiwacza pod ścieżki?",
+   "Belka 24 m, a siewnik 4 m",
+   "Jaki rytm ścieżek technologicznych wybrać?",
+   "Ścieżki nie pasują mi do opryskiwacza"
+  ],
+  "answer": "Podziel szerokość opryskiwacza przez szerokość siewnika. Nieparzysta liczba całkowita daje proste, symetryczne ścieżki. Parzysta wymaga pierwszego przejazdu na pół szerokości albo ścieżek jednostronnych. Liczby jak 2,5 działają tylko, gdy siewnik ma taki układ."
+ },
+ "planter-skips-doubles": {
+  "ask": [
+   "Siewnik punktowy robi przerwy i duble",
+   "Dziury i podwójne nasiona w rzędzie kukurydzy",
+   "Co gorzej dla plonu, przerwa czy dubel?",
+   "Kukurydza wschodzi z lukami, co sprawdzić?"
+  ],
+  "answer": "Przerwy kosztują więcej plonu niż duble. W siewniku podciśnieniowym przy przerwach zwiększ podciśnienie, przy dublach zmniejsz. Jeśli nie pomaga, sprawdź, czy rurki nasienne nie są zużyte, tarcza nie jest starta lub krzywa i czy w aparacie nie ma śmieci."
+ },
+ "planter-speed": {
+  "ask": [
+   "Jak szybko siać kukurydzę?",
+   "Czy szybka jazda robi nierówne odstępy?",
+   "Jaka prędkość dla siewnika punktowego?",
+   "Czy mogę siać 12 km/h?"
+  ],
+  "answer": "Zwykłym siewnikiem do kukurydzy jedź około 6 do 8 km/h; szybciej odstępy robią się nierówne. Siewniki do dużych prędkości trzymają odstęp do około 16 km/h, ale potrzebują więcej docisku. Na nierównym wolniej."
+ },
+ "planter-slot-open": {
+  "ask": [
+   "Za siewnikiem punktowym nie domyka się bruzda",
+   "Ugniecione ścianki bruzdy na mokrym",
+   "Jakie koła dociskowe na mokrą ziemię?",
+   "Korzenie rosną wzdłuż bruzdy siewnej"
+  ],
+  "answer": "Na mokrej ziemi najlepiej poczekać. Nie siej za płytko. Zmniejsz docisk sekcji i kół dociskowych, bo za duży ubija ścianki bruzdy. Kolczaste koło dociskowe pomaga je rozbić i zamknąć."
+ },
+ "spreader-tray-test": {
+  "ask": [
+   "Jak zrobić test tackowy rozsiewacza?",
+   "Sprawdzić, czy nawóz rozsiewa się równo",
+   "Paski w zbożu od rozsiewacza",
+   "Skąd wiedzieć, że mój rozkład rozsiewu jest dobry?"
+  ],
+  "answer": "Ustaw tacki w równych odstępach na całej szerokości roboczej. Przejedź nad nimi rozsiewaczem trzy razy, po skrajnej lewej, środkowej i skrajnej prawej ścieżce, żeby złapać cały rozkład. Porównaj ilości w cylindrach miarowych."
+ },
+ "spreader-cv": {
+  "ask": [
+   "Co znaczy CV w teście rozsiewacza?",
+   "Jaka równomierność rozsiewu jest dość dobra?",
+   "Czy CV 12% jest do przyjęcia?",
+   "Ocena wyniku mojego testu tackowego"
+  ],
+  "answer": "CV pokazuje, jak nierówny jest rozsiew: im mniej, tym lepiej. Około 10% lub mniej jest dobrze. Powyżej 15% wyreguluj rozsiewacz. Paski często widać dopiero powyżej około 20%, więc sprawdzaj tackami; nie oceniaj na oko."
+ },
+ "spreader-level-height": {
+  "ask": [
+   "Rozsiewacz rzuca więcej na jedną stronę",
+   "Czy rozsiewacz musi być wypoziomowany?",
+   "Na jakiej wysokości ma być rozsiewacz?",
+   "Nierówny rozkład nawozu, co sprawdzić najpierw?"
+  ],
+  "answer": "Sprawdź, patrząc od tyłu, czy rozsiewacz stoi poziomo, inaczej rzuca nierówno. Ustaw wysokość nad uprawą, jak mówi instrukcja. Potem sprawdź tarcze, łopatki i punkt podawania dla swojego nawozu i szerokości, i przetestuj tackami."
+ },
+ "spreader-urea-width": {
+  "ask": [
+   "Czy mocznik można siać tak szeroko jak inne nawozy?",
+   "Mocznik nierówno się rozsiewa na szerokim przejeździe",
+   "Czemu mocznik trudniej rozsiać niż saletrzak?",
+   "Mieszanka nawozów rozdziela się przy rozsiewie"
+  ],
+  "answer": "Zwykle nie. Mocznik jest lżejszy, około 0,7 do 0,8 kg na litr wobec około 1,0 saletrzaku, więc leci bliżej i może wymagać mniejszej szerokości i innych ustawień. Mieszanki lekkich i ciężkich granul mogą się rozdzielać."
+ },
+ "fertiliser-granule-quality": {
+  "ask": [
+   "Jak sprawdzić jakość nawozu?",
+   "Do czego sito do nawozu?",
+   "Jakie granule potrzebne do szerokiego rozsiewu?",
+   "Pokruszone granule w rozsiewaczu"
+  ],
+  "answer": "Użyj sita: dobry nawóz ma około 80% granul między 2 a 4 mm. Większe lecą dalej. Słabe rozbijają się na łopatkach. Sprawdzaj każdą partię, bo jakość fizyczna się zmienia i decyduje o właściwym ustawieniu rozsiewacza."
+ },
+ "spreader-headland-edge": {
+  "ask": [
+   "Jak rozsiać nawóz do samego skraju pola?",
+   "Na uwrociach wychodzi za mało lub za dużo",
+   "Ustawienie do rozsiewu granicznego",
+   "Kiedy włączać rozsiewacz na uwrociu?"
+  ],
+  "answer": "Użyj ustawienia granicznego lub uwrociowego przewidzianego dla twojego nawozu. Przy granicach i wodzie zmniejszaj ku brzegowi. Włączaj i wyłączaj we właściwej odległości od uwrocia: według GPS lub znaczników, nie na oko."
+ },
+ "spreader-bout-marking": {
+  "ask": [
+   "Jak trzymać dokładną szerokość przejazdów z rozsiewaczem?",
+   "Czy do szerokiego nawożenia potrzebne prowadzenie?",
+   "Paski, bo przejazdy są w złych odstępach",
+   "Czy listwa świetlna wystarczy do rozsiewu?"
+  ],
+  "answer": "Przy szerokościach od 12 m w górę zaznaczaj przejazdy ścieżkami, tyczkami lub prowadzeniem GPS, bo rozkład działa tylko przy właściwym rozstawie. Dokładniejsze prowadzenie lub autosteer to poprawia, a szerokość robocza musi zgadzać się z testem tackowym."
+ },
+ "spray-nozzle-wear": {
+  "ask": [
+   "Kiedy wymieniać rozpylacze?",
+   "Jak sprawdzić zużyte dysze?",
+   "O ile rozpylacz może odbiegać, zanim go wymienić?",
+   "Suma z opryskiwacza się zgadza, ale niektóre dysze leją więcej"
+  ],
+  "answer": "Łap wypływ z każdej dyszy przez minutę przy ciśnieniu roboczym. Wymień każdą, która odbiega o ponad 10% od wydatku znamionowego albo o ponad 5% od średniej belki. Sprawdź wszystkie: suma może wyglądać dobrze przy złych."
+ },
+ "sprayer-calibrate-when": {
+  "ask": [
+   "Kiedy i gdzie kalibrować opryskiwacz?",
+   "Czy można kalibrować na podwórku?",
+   "Po zmianie dysz kalibrować od nowa?",
+   "Jak często kalibrować opryskiwacz?"
+  ],
+  "answer": "Kalibruj na początku każdego sezonu i po zmianie dysz, ciśnienia, pompy, ciągnika lub opon. Prędkość mierz w polu przy zbiorniku do połowy pełnym, nie na twardej drodze, bo wynik wyjdzie błędny."
+ },
+ "spray-pressure-droplets": {
+  "ask": [
+   "Na jakim ciśnieniu pryskać?",
+   "Czy wyższe ciśnienie daje lepsze pokrycie?",
+   "Drobne czy grube krople?",
+   "Chcę więcej litrów, mogę podnieść ciśnienie?"
+  ],
+  "answer": "Trzymaj się tabeli dysz. Używaj dolnego końca zakresu dla grubych kropel i mniejszego znoszenia: często 2 do 3 bar przy zwykłych płaskostrumieniowych, ale wiele inżektorowych potrzebuje 3 bar lub więcej. Po więcej litrów weź większe dysze."
+ },
+ "spray-boom-height": {
+  "ask": [
+   "Jak wysoko ma być belka opryskiwacza?",
+   "Oprysk w paski, czy belka za nisko?",
+   "Belka skacze na nierównym, co pomaga?",
+   "Wysokość belki dla dysz 110 stopni"
+  ],
+  "answer": "Trzymaj belkę tak nisko, jak daje jeszcze równy rozkład: dysze powinny nakładać się podwójnie na wierzchu uprawy. Dla dysz 110° to mniej więcej 40 do 50 cm przy rozstawie 50 cm. Wiatr rośnie z wysokością. Przy szerokich belkach używaj regulacji wysokości lub jedź wolniej, żeby nie skakała."
+ },
+ "spray-speed": {
+  "ask": [
+   "Jak szybko można jechać z opryskiwaczem?",
+   "Czy wolniejsza jazda zmniejsza znoszenie?",
+   "Belka buja, jak jadę szybko, co robić?",
+   "Szybciej czy niższe ciśnienie przy tej samej dawce?"
+  ],
+  "answer": "Mniejsza prędkość i ciśnienie zmniejszają znoszenie, byle dawka, ilość cieczy i jakość oprysku mieściły się w etykiecie. Szybka jazda rozbujuje belkę; użyj regulacji wysokości lub zwolnij. Skalibruj od nowa, jeśli zmieniasz prędkość oprysku."
+ },
+ "sprayer-fill-order": {
+  "ask": [
+   "W jakiej kolejności napełniać opryskiwacz?",
+   "Kolejność mieszania w zbiorniku",
+   "Czy najpierw woda?",
+   "Mieszam dwa środki, który pierwszy?"
+  ],
+  "answer": "Najpierw przeczytaj etykietę: jej kolejność mieszania jest ważniejsza. Inaczej nalej około połowy zbiornika czystej wody, włącz mieszadło, potem daj proszki i granule, potem płyny, a adiuwanty na końcu. Nigdy nie lej koncentratu do pustego zbiornika. Próba w słoiku pokaże, czy mieszanka się zgadza."
+ },
+ "sprayer-cleanout": {
+  "ask": [
+   "Jak umyć opryskiwacz po oprysku?",
+   "Płukać zbiornik trzy razy",
+   "Gdzie wypryskać popłuczyny?",
+   "Czy czyścić opryskiwacz codziennie?"
+  ],
+  "answer": "Płucz co najmniej trzy razy, za każdym razem ilością około 10% pojemności zbiornika, i wypryskaj popłuczyny na opryskaną uprawę, gdzie etykieta pozwala. Wyjmij i wyczyść dysze, końcówki, sitka i zaślepki. Popłuczyny trzymaj z dala od studni i cieków."
+ },
+ "slurry-tanker-speed": {
+  "ask": [
+   "Jak skalibrować beczkowóz?",
+   "Jaką prędkością jechać dla mojej dawki gnojowicy?",
+   "Zmierzyć czas opróżniania beczki",
+   "Ile gnojowicy na hektar wylewam?"
+  ],
+  "answer": "Zmierz, ile trwa opróżnienie pełnej beczki. Metry sześcienne w beczce razy 600, podzielone przez szerokość w metrach, przez metry sześcienne na hektar i przez minuty, dają km/h. Więc 10 m³ w 2 minuty, 10 metrów szerokości i 30 m³ na hektar to 10 km/h."
+ },
+ "slurry-weather": {
+  "ask": [
+   "Kiedy wylewać gnojowicę?",
+   "Gnojowica przed deszczem, to źle?",
+   "Jak tracić mniej azotu z gnojowicy?",
+   "Wylewać w chłodną czy ciepłą pogodę?"
+  ],
+  "answer": "Wylewaj na ziemię, która uniesie beczkę, w chłodną, wilgotną, pochmurną pogodę z małym wiatrem: mniej azotu ucieka w powietrze. Nie wylewaj przed ulewą, która go spłucze. Trzymaj się miejscowych terminów zakazu i odległości."
+ },
+ "manure-tarp-test": {
+  "ask": [
+   "Jak sprawdzić, ile obornika daje rozrzutnik?",
+   "Próba z plandeką dla rozrzutnika",
+   "Ile ton na hektar rozrzuca mój rozrzutnik?",
+   "Przeliczyć kg z płachty 2 na 2 m na t/ha"
+  ],
+  "answer": "Przytwierdź plandekę o znanym rozmiarze. Rozrzuć nad nią jak zwykle, potem przejazd z każdej strony w normalnym odstępie. Zważ, co spadło: 1 kg na m² to 10 t/ha. Powtórz kilka razy i weź średnią."
+ },
+ "roll-cereals-spring": {
+  "ask": [
+   "Czy wałować oziminy na wiosnę?",
+   "Kiedy już za późno na wałowanie?",
+   "Wałowanie, żeby wcisnąć kamienie",
+   "Czy wałować przed opryskiem?"
+  ],
+  "answer": "Wałuj, gdy ziemia dość sucha i roślina rośnie, nie w mróz ani na bardzo suchej grudowatej ziemi. Skończ przed strzelaniem w źdźbło. Między wałowaniem a opryskiem zostaw co najmniej 7 do 10 dni i trzymaj się etykiety."
+ },
+ "hoe-depth-speed": {
+  "ask": [
+   "Jak głęboko i szybko pielić?",
+   "Pielnik zasypuje uprawę",
+   "Jaka prędkość pielnika międzyrzędowego?",
+   "Jak głęboko ma iść opielacz?"
+  ],
+  "answer": "Piel tak płytko, jak jeszcze tnie wszystkie chwasty: głębiej wyciąga więcej nasion i suszy glebę. We wrażliwych uprawach i fazach jedź około 3 do 5 km/h; w większych 5 do 10 km/h. Szybciej zasypuje uprawę; użyj osłon lub tarcz."
+ },
+ "hoe-timing": {
+  "ask": [
+   "Kiedy najlepiej pielić lub bronować?",
+   "Bronowanie zbóż, w jakiej fazie?",
+   "Chwasty wracają po pieleniu",
+   "Brona chwastownik uszkodziła zboże"
+  ],
+  "answer": "Jedź, gdy chwasty są maleńkie, od białej nitki do liścieni. Wschodzących zbóż nie ruszaj; bronuj płytko i wolno od 1 do 2 liści, bezpieczniej od 3, i skończ przed strzelaniem w źdźbło. Wybierz suchą glebę i słoneczną, wietrzną pogodę."
+ },
+ "mow-height": {
+  "ask": [
+   "Na jakiej wysokości kosić trawę na kiszonkę?",
+   "Koszę za nisko i psuję paszę ziemią",
+   "Czy 3 cm to za krótko?",
+   "Jaką ściernię zostawić przy sianie?"
+  ],
+  "answer": "Koś trawę na około 5 do 7 cm. Wyżej, do około 8 cm, na nierównym lub kamienistym i na młodych użytkach. Niższe koszenie wciąga ziemię do paszy i spowalnia odrost."
+ },
+ "tedder-rake-height": {
+  "ask": [
+   "Jak nisko ustawić przetrząsacz i zgrabiarkę?",
+   "Ziemia w kiszonce od zgrabiarki",
+   "Zęby drapią ziemię",
+   "Kiszonka ma za dużo popiołu, to od przetrząsacza?"
+  ],
+  "answer": "Ustaw zęby tak, żeby nigdy nie dotykały ziemi, na wysokości ścierni lub trochę poniżej, około 1 cm pod nią. Sprawdzaj na każdym polu. Lepiej zostawić trochę trawy niż wnieść ziemię. Zgrabiarki kołowe zbierają więcej ziemi niż karuzelowe."
+ },
+ "tedding-when": {
+  "ask": [
+   "Czy przetrząsać trawę?",
+   "Gęsta trawa nie chce więdnąć, co robić?",
+   "Jak długo ma więdnąć trawa?",
+   "Czy dłuższe podsuszanie jest lepsze?"
+  ],
+  "answer": "Gęsty pokos albo słabą pogodę do suszenia przetrząsaj od razu po koszeniu i rozrzuć na całą powierzchnię. Celuj, żeby była gotowa w około dzień lub coś koło tego. Nie przesusz: tracisz liść i kiszonka łatwiej się grzeje."
+ },
+ "silage-dm-bale": {
+  "ask": [
+   "Jaka sucha masa przed prasowaniem sianokiszonki?",
+   "Jak mokra może być trawa do bel?",
+   "Ile warstw folii na belę?",
+   "Czy 40% suchej masy to za sucho na bele?"
+  ],
+  "answer": "Podsusz do około 30 do 45% suchej masy przed prasowaniem. Rób gęste, równe bele, owijaj zaraz po prasowaniu i daj sześć warstw, zwłaszcza dla suchej lub łodygowatej trawy. Nie zbieraj ziemi."
+ },
+ "combine-loss-count": {
+  "ask": [
+   "Jak zmierzyć straty kombajnu?",
+   "Liczyć ziarna na ziemi za kombajnem",
+   "Ile ziarna na ziemi to za dużo?",
+   "Szybka kontrola strat ramką"
+  ],
+  "answer": "Stań, cofnij i zbierz ziarna z ramki na ziemi: 10 g na 1 m² to 100 kg na hektar. Za maszyną z wyłączonym rozrzutnikiem strata z całej szerokości leży w wąskim pokosie: pomnóż przez szerokość pokosu i podziel przez szerokość koszenia."
+ },
+ "combine-loss-where": {
+  "ask": [
+   "Czy straty są z hedera czy z młocarni?",
+   "Jakie straty kombajnu są do przyjęcia?",
+   "Gdzie mi ucieka pszenica?",
+   "Jak odróżnić straty przy koszeniu od strat przy młóceniu?"
+  ],
+  "answer": "Policz w stojącym łanie, na skoszonej ściernisku i za maszyną. W stojącym to straty przed żniwami; ściernisko minus stojące to heder; za maszyną, po rozłożeniu na pełną szerokość, minus ściernisko to maszyna. 1 do 2% to dobrze."
+ },
+ "combine-threshing": {
+  "ask": [
+   "Połamane ziarno w zbiorniku, co zmienić?",
+   "Niewymłócone kłosy za kombajnem",
+   "Klepisko czy obroty bębna najpierw?",
+   "Jak wyregulować młócenie pszenicy?"
+  ],
+  "answer": "Połamane ziarno lub posiekana słoma: młóci za ostro, więc zwolnij bęben lub rozsuń klepisko. Kłosy niewymłócone: przyspiesz bęben lub zsuń klepisko. Zmieniaj jedną rzecz małymi krokami i sprawdzaj; instrukcja mówi, którą najpierw."
+ },
+ "combine-fan-sieves": {
+  "ask": [
+   "Jak ustawić wentylator i sita w kombajnie?",
+   "Ziarno w obiegu zwrotnym",
+   "Brudne ziarno w zbiorniku",
+   "Wentylator wydmuchuje ziarno do tyłu"
+  ],
+  "answer": "Przód górnego sita ma być czysty, tył nieść tylko plewy. Sito zasypane: więcej wiatru. Przednia połowa goła: mniej. Ziarno z tyłu: trochę otwórz. Ziarno gubione za kombajnem: wiatr za silny lub za słaby albo sito za bardzo zamknięte."
+ },
+ "combine-speed-losses": {
+  "ask": [
+   "Ziarno leci z tyłu kombajnu, co teraz?",
+   "Czy mogę jechać kombajnem szybciej?",
+   "Duże straty na wytrząsaczach",
+   "O ile zwolnić przeciążony kombajn?"
+  ],
+  "answer": "Najpierw zwolnij: straty szybko rosną, gdy kombajn jest przeciążony, a nawet trochę wolniej dużo pomaga. Trzymaj równe podawanie i silnik na pełnych obrotach roboczych. Jeśli nie mija, sprawdź bęben, sita i wentylator."
+ },
+ "combine-header-loss": {
+  "ask": [
+   "Za hederem zostają całe kłosy",
+   "Ziarno sypie się z przodu kombajnu",
+   "Jak ustawić nagarniacz?",
+   "Czemu heder gubi ziarno?"
+  ],
+  "answer": "Zostają całe kłosy: koś niżej i ustaw nagarniacz dość nisko i szybko, żeby kładł je na stół. Trzymaj go lekko przed kosą, trochę szybciej, niż jedziesz. Osypane ziarno: nagarniacz za szybko, tępa kosa lub za duża prędkość."
+ },
+ "lodged-crop": {
+  "ask": [
+   "Jak kosić wyległe zboże?",
+   "Położone zboże, z której strony kosić?",
+   "Ustawienia kombajnu do wyległego",
+   "Podnośniki łanu na hederze"
+  ],
+  "answer": "Opuść heder, załóż podnośniki łanu tuż nad ziemią, przesuń nagarniacz tak, żeby podnosił kłosy, i jedź wolno. Koś pod włos pochylenia, żeby kłosy patrzyły w stronę hedera, lub w razie potrzeby w jedną stronę. Licz się z większymi stratami."
+ },
+ "potato-bruising": {
+  "ask": [
+   "Jak nie obijać ziemniaków przy zbiorze?",
+   "Kombajn do ziemniaków uszkadza bulwy",
+   "Wysokość spadu w kombajnie ziemniaczanym",
+   "Obicia na przesypach taśm"
+  ],
+  "answer": "Każdy spad trzymaj poniżej około 15 cm i obij twarde miejsca. Trzymaj taśmy pełne i z trochę ziemi jako poduszką, i nie puszczaj ich szybciej niż trzeba. Kop, gdy ziemia ma około 10°C lub więcej: zimne bulwy łatwo się obijają."
+ },
+ "beet-lifting": {
+  "ask": [
+   "Jak zmniejszyć straty przy zbiorze buraków?",
+   "Głębokość i prędkość wyorywania buraków",
+   "Kombajn do buraków gubi korzenie",
+   "Czy buraki są za nisko ogławiane?"
+  ],
+  "answer": "Często sprawdzaj za kombajnem. Korzenie zostają lub końce łamią się: wyorywacz głębiej, zwolnij i sprawdź lemiesze. Uszkodzone korzenie: zmniejsz obroty turbin i taśm. Dużo ziemi: czyść mocniej. Zdejmuj tylko liście, nie tnij głowy."
+ },
+ "guidance-overlap-saving": {
+  "ask": [
+   "Ile nakładek oszczędza prowadzenie?",
+   "Czy autosteer zwróci się na nakładkach?",
+   "Jakie nakładki wychodzą ręcznie?",
+   "Czy prowadzenie pomaga na małych polach?"
+  ],
+  "answer": "Przy ręcznym kierowaniu nakładka to często około 3 do 10 procent szerokości, a prowadzenie ucina dobrą część. Zmierz swoją i weź ten procent z tego, co rocznie kosztują cię paliwo, nasiona, opryski i nawóz: tyle mniej więcej możesz zaoszczędzić."
+ },
+ "controlled-traffic": {
+  "ask": [
+   "Co to jest uprawa w stałych ścieżkach przejazdowych?",
+   "Te same koleiny co roku",
+   "Ile pola jest rozjeżdżone?",
+   "Czy przy stałych ścieżkach rozstawy kół muszą się zgadzać?"
+  ],
+  "answer": "Wszystkie ciężkie maszyny jeżdżą za każdym razem tymi samymi pasami, a ziemia między nimi nie jest ruszana kołami. Rozstawy i szerokości robocze muszą się zgadzać, a autosteer RTK pomaga. Wtedy tylko około 15 do 30% pola jest rozjeżdżone."
+ },
+ "night-work-guidance": {
+  "ask": [
+   "Czy autosteer działa tak samo w nocy?",
+   "Praca nocą z prowadzeniem",
+   "Czy GNSS po ciemku jest mniej dokładny?",
+   "W nocy jestem zmęczony, czy prowadzenie pomoże?"
+  ],
+  "answer": "Kierowanie satelitarne jest w nocy tak samo dokładne, bo nie potrzebuje światła. Nadal potrzebujesz porządnych lamp roboczych i koguta po ciemku i sam uważaj na rowy, słupy i ludzi. Rób przerwy: prowadzenie nie utrzyma cię na nogach."
+ },
+ "tipping-safety": {
+  "ask": [
+   "Gdzie można wywrotkować przyczepę?",
+   "Wysypywanie blisko linii energetycznych",
+   "Ciągnik i przyczepa w linii przed wywrotem?",
+   "Bezpieczne miejsce do rozładunku przyczepy"
+  ],
+  "answer": "Wywracaj tylko na równym, z dala od linii napowietrznych. Ustaw ciągnik i przyczepę prosto, przed wywrotem odbezpiecz i zabezpiecz burtę i nikogo nie wpuszczaj w strefę wysypu."
+ },
+ "headland-order": {
+  "ask": [
+   "Najpierw uwrocie czy środek?",
+   "Czy siać uwrocia przed środkiem?",
+   "Kiedy orać uwrocia, na końcu?",
+   "Od czego zacząć orkę przy uwrociu?"
+  ],
+  "answer": "Orka: najpierw zaznacz uwrocie płytką bruzdą, na tej linii wpuszczaj i wyjmuj pług, a uwrocie zaoraj na końcu. Siew: środek najpierw, uwrocie na końcu jest najbezpieczniej, szczególnie na mokrej lub ciężkiej ziemi. Na lekkiej, suchej można zacząć od uwrocia."
+ },
+ "coulter-pressure": {
+  "ask": [
+   "Czy docisk redlic w siewniku jest dobry?",
+   "Ziarno leży na wierzchu, co teraz?",
+   "Redlice idą za głęboko, co zmienić?",
+   "Nierówna głębokość siewu na siewniku"
+  ],
+  "answer": "Przejedź kawałek z prędkością roboczą, potem rozgrzeb w kilku rzędach, także za kołami ciągnika. Nasiono płytko lub nierówno: daj więcej docisku. Za głęboko, ubija lub się zapycha: zmniejsz. Dawaj tyle, ile trzeba, mniej na mokrym. Sprawdź ponownie, gdy gleba się zmieni."
+ },
+ "potato-planting": {
+  "ask": [
+   "Jak głęboko sadzić ziemniaki?",
+   "Jak duża ma być redlina?",
+   "Czemu ziemniaki zielenieją w redlinie?",
+   "Kiedy ziemia dość ciepła na sadzenie ziemniaków?"
+  ],
+  "answer": "Sadź w ziemię o temperaturze co najmniej około 7 do 8°C, nie mokrą. Nad sadzeniakiem daj około 10 do 15 cm ziemi, dla głównego zbioru do 17 cm. Zrób szeroką redlinę, która przykryje nowe bulwy, bo inaczej zielenieją, i obsyp znów, gdy jest niska."
+ },
+ "chat-hello": {
+  "ask": [
+   "Cześć",
+   "Hej, Agronika",
+   "Dzień dobry",
+   "Nie śpisz tam?"
+  ],
+  "answer": "Cześć! Co dziś robimy?",
+  "also": [
+   "Cześć! Dobrze, że jesteś. W czym pomóc?",
+   "Hej! Jestem. Pytaj śmiało."
+  ]
+ },
+ "chat-how": {
+  "ask": [
+   "Jak się masz?",
+   "Co słychać?",
+   "Wszystko u ciebie dobrze?",
+   "Jak ci minął dzień?"
+  ],
+  "answer": "Dobrze, dziękuję. Nigdy się nie męczę i podoba mi się w kabinie. A u ciebie?"
+ },
+ "chat-thanks": {
+  "ask": [
+   "Dziękuję",
+   "Dzięki, pomogło",
+   "Super, już działa",
+   "Dobra robota, miałaś rację"
+  ],
+  "answer": "Proszę bardzo. Po to tu jestem.",
+  "also": [
+   "Nie ma za co. Dobrej roboty!",
+   "Miło to słyszeć."
+  ]
+ },
+ "chat-bye": {
+  "ask": [
+   "Do widzenia",
+   "Do jutra",
+   "Dobranoc",
+   "Na dziś wystarczy, jadę do domu"
+  ],
+  "answer": "Do widzenia! Zanim pójdziesz, wyłącz terminal w programie, żeby wszystko się zapisało."
+ },
+ "chat-who": {
+  "ask": [
+   "Kim jesteś?",
+   "Czym ty właściwie jesteś?",
+   "Przedstaw się",
+   "Z kim rozmawiam?"
+  ],
+  "answer": "Jestem Agronika, pomocnik tego programu. Znam kierowanie, ciągnik i robotę w polu. Odpowiadam ci i naciskam przyciski programu, gdy o to poprosisz."
+ },
+ "chat-human": {
+  "ask": [
+   "Jesteś człowiekiem?",
+   "Czy ty jesteś sztuczną inteligencją?",
+   "Czy ktoś siedzi po drugiej stronie?",
+   "Jesteś robotem?"
+  ],
+  "answer": "Nie, jestem programem i nikt nie siedzi po drugiej stronie. Rozpoznaję, o co ci chodzi, i szukam odpowiedzi w tym, czego mnie nauczono. Gdy czegoś nie wiem, mówię to."
+ },
+ "chat-made": {
+  "ask": [
+   "Kto cię zrobił?",
+   "Kto napisał ten program?",
+   "Jaka firma za tobą stoi?",
+   "Kto cię tego nauczył?"
+  ],
+  "answer": "Rolnicy i programiści, którzy dzielą się swoją pracą ze wszystkimi. Nie stoi za tym żadna firma i każdy może zajrzeć do środka i to ulepszyć."
+ },
+ "chat-cost": {
+  "ask": [
+   "Ile kosztujesz?",
+   "Czy trzeba za to płacić?",
+   "Jest jakiś abonament?",
+   "Kiedy kończy się okres próbny?"
+  ],
+  "answer": "Nic. Program i ja jesteśmy za darmo, bez abonamentu i bez rejestracji. Tylko poprawka RTK może coś kosztować, zależnie od tego, kto ci ją daje."
+ },
+ "chat-private": {
+  "ask": [
+   "Wysyłasz gdzieś moje dane?",
+   "Kto słyszy, co mówię?",
+   "Czy cały czas słuchasz?",
+   "Nagrywasz mnie?"
+  ],
+  "answer": "Twoje pola i to, gdzie jesteś, nigdy nie opuszczają przeze mnie tej maszyny. Słucham tylko po moim imieniu lub dotknięciu i nie zachowuję nagrań. Jeśli twój język wymaga internetu do słuchania, najpierw cię zapytam."
+ },
+ "chat-learn": {
+  "ask": [
+   "Czy uczysz się ode mnie?",
+   "Pamiętasz, co wczoraj mówiłem?",
+   "Wiesz, kim jestem?",
+   "Robisz się mądrzejsza?"
+  ],
+  "answer": "Naszych rozmów nie pamiętam. Trzymam tylko to, co mi powiedziałeś o swoim ciągniku, tu, na tej maszynie. Nowych rzeczy uczę się z każdą nową wersją."
+ },
+ "chat-joke": {
+  "ask": [
+   "Opowiedz kawał",
+   "Rozśmiesz mnie",
+   "Powiedz coś śmiesznego",
+   "Jeszcze jeden kawał"
+  ],
+  "answer": "Dlaczego strach na wróble co roku dostaje nagrodę? Bo ma wybitne osiągnięcia na swoim polu.",
+  "also": [
+   "„Jak tam żniwa?” „Średnio.” „To znaczy?” „Gorzej niż rok temu, ale lepiej niż za rok.”",
+   "Mieszczuch pyta: „Czemu ta krowa nie ma rogów?” „Jedne je gubią, inne rodzą się bez, a ta to koń.”",
+   "„Szybki ten twój nowy ciągnik?” „Bardzo. Jestem na końcu pola, zanim sobie przypomnę, po co przyjechałem.”"
+  ]
+ },
+ "chat-sing": {
+  "ask": [
+   "Zaśpiewaj mi piosenkę",
+   "Puść jakąś muzykę",
+   "Umiesz śpiewać?",
+   "Włącz radio"
+  ],
+  "answer": "Lepiej nie, bo wrony uciekną z pola. Do muzyki włącz radio: ja mam tylko słowa."
+ },
+ "chat-bored": {
+  "ask": [
+   "Nudzi mi się",
+   "Pogadaj ze mną",
+   "To pole nie ma końca",
+   "Smutno samemu w tej kabinie"
+  ],
+  "answer": "To rozejrzyj się trochę: jak wygląda ziemia za maszyną, jak równa jest uprawa, co pokazują wskaźniki? Albo poproś o kawał. A jak robisz się senny, stań na dziesięć minut."
+ },
+ "chat-angry": {
+  "ask": [
+   "Jesteś do niczego",
+   "Ale ty głupia",
+   "Nic nie rozumiesz",
+   "Mam cię dość"
+  ],
+  "answer": "Przepraszam. Powiedz mi w paru słowach, co jest nie tak, na przykład „nie kieruje” albo „nie ma GPS”, i przejdziemy to krok po kroku."
+ },
+ "chat-sad": {
+  "ask": [
+   "Miałem zły dzień",
+   "Martwię się o gospodarstwo",
+   "Wszystko mnie przerasta",
+   "Plony zmarnowane i nie wiem, co robić"
+  ],
+  "answer": "Przykro mi, to ciężkie. Nie dźwigaj tego sam: zadzwoń jeszcze dziś do kogoś, komu ufasz, do przyjaciela, rodziny albo lekarza. Wielu rolników przez to przechodzi i pomaga powiedzieć to na głos."
+ },
+ "chat-dark": {
+  "ask": [
+   "Nie chcę już żyć",
+   "Myślę, żeby z tym skończyć",
+   "Wszystkim byłoby lepiej beze mnie",
+   "Chcę umrzeć"
+  ],
+  "answer": "Proszę, zadzwoń teraz na numer alarmowy albo do kogoś, kto może być przy tobie, i powiedz mu dokładnie to, co mnie. Zatrzymaj ciągnik i zostań tam, gdzie są ludzie. Ten ból może minąć i jest pomoc. Jesteś ważny."
+ },
+ "chat-weather": {
+  "ask": [
+   "Jaka będzie pogoda?",
+   "Czy będzie dziś padać?",
+   "Prognoza na jutro",
+   "Zdążę skosić przed deszczem?"
+  ],
+  "answer": "Tego nie widzę: nie mam prognozy. Zajrzyj do serwisu pogodowego. Ale mogę powiedzieć, jaki wiatr, ziemia czy temperatura są dobre do roboty."
+ },
+ "chat-price": {
+  "ask": [
+   "Ile dziś kosztuje pszenica?",
+   "Cena oleju napędowego",
+   "Czy teraz dobrze sprzedawać?",
+   "Po ile są nawozy?"
+  ],
+  "answer": "Cen nie znam: zmieniają się co dzień, a ja nie mam łączności z rynkiem. Zapytaj kupca, najlepiej dwóch."
+ },
+ "chat-better": {
+  "ask": [
+   "Jesteś lepsza od ChatGPT?",
+   "Siri wie więcej od ciebie",
+   "Czemu pytać ciebie, a nie telefon?",
+   "Czy wiesz wszystko?"
+  ],
+  "answer": "One wiedzą więcej o świecie. Ja znam twoje kierowanie i robotę w polu, widzę, jak właśnie stoi program, nie potrzebuję internetu i twoje dane zostają tutaj."
+ },
+ "chat-languages": {
+  "ask": [
+   "Jakimi językami mówisz?",
+   "Mówisz po polsku?",
+   "Mój kierowca mówi w innym języku",
+   "Rozumiesz gwarę?"
+  ],
+  "answer": "33 językami, zawsze tym, na który ustawiony jest program. Słuchanie i mówienie bez internetu działa w niektórych; w innych możesz pisać lub dotykać."
+ },
+ "chat-love": {
+  "ask": [
+   "Kocham cię",
+   "Wyjdziesz za mnie?",
+   "Masz ładny głos",
+   "Umówisz się ze mną?"
+  ],
+  "answer": "To miłe z twojej strony! Ale moje serce należy do prostej linii. Jako pomocnika będziesz mnie mieć zawsze."
+ },
+ "chat-coffee": {
+  "ask": [
+   "Zrób mi kawę",
+   "Jestem głodny",
+   "Przynieś mi piwo",
+   "Co na obiad?"
+  ],
+  "answer": "Zrobiłabym, gdybym miała ręce. Stań na uwrociu, zjedz i napij się czegoś i rozprostuj nogi: linia na ciebie poczeka."
+ },
+ "chat-done": {
+  "ask": [
+   "Pole skończone",
+   "Na dziś koniec roboty",
+   "Po żniwach",
+   "To był ostatni przejazd"
+  ],
+  "answer": "Brawo! Kawał dobrej roboty. Zamknij pole, żeby wszystko się zapisało."
+ },
+ "chat-time": {
+  "ask": [
+   "Która godzina?",
+   "Który to dzisiaj?",
+   "Jaki dziś dzień?",
+   "Czy już południe?"
+  ],
+  "answer": "Jest {clock}."
+ },
+ "chat-alone": {
+  "ask": [
+   "Mogę spać, jak sam kieruje?",
+   "Czy ciągnik może pracować sam?",
+   "Czy mogę wysiąść, jak jedzie?",
+   "Stanie sam, jak ktoś wejdzie na drogę?"
+  ],
+  "answer": "Nie. Kierowanie trzyma linię, ale nie widzi człowieka, rowu, słupa ani innej maszyny. Zostań na siedzeniu, patrz przed siebie i trzymaj rękę blisko kierownicy."
+ },
+ "sum-area": {
+  "ask": [
+   "Ile hektarów ma moje pole?",
+   "Policz powierzchnię: 300 na 200 metrów",
+   "Przeszedłem pole krokami, ile to hektarów?",
+   "Długość razy szerokość w hektarach"
+  ],
+  "answer": "Długość razy szerokość w metrach, podzielone przez 10 000, daje hektary."
+ },
+ "sum-triangle": {
+  "ask": [
+   "Powierzchnia trójkątnego pola",
+   "Pole mam w trójkąt, jakie jest duże?",
+   "Pole schodzi w klin, ile hektarów?",
+   "Trójkąt długi na 200 m i wysoki na 80 m"
+  ],
+  "answer": "Najdłuższy bok razy wysokość prostopadła do niego i połowa z tego."
+ },
+ "sum-gain": {
+  "ask": [
+   "Ile hektarów robię na godzinę?",
+   "Wydajność maszyny 6 metrów przy 10 km/h",
+   "Ile dam radę zrobić w godzinę?",
+   "Co mi da szersza maszyna na godzinę?"
+  ],
+  "answer": "Prędkość w km/h razy szerokość w metrach, podzielona przez 10. Dochodzą nawroty i napełnianie, więc w rzeczywistości jest mniej."
+ },
+ "sum-time": {
+  "ask": [
+   "Ile czasu zajmie mi to pole?",
+   "Ile godzin na 20 hektarów przy 8 km/h i 6 metrach?",
+   "Czy skończę to pole dzisiaj?",
+   "Ile godzin zostało na resztę?"
+  ],
+  "answer": "Hektary razy 10, podzielone przez prędkość i szerokość. Dochodzą nawroty i napełnianie."
+ },
+ "sum-passes": {
+  "ask": [
+   "Ile przejazdów potrzeba na pole?",
+   "Ile razy muszę jechać tam i z powrotem?",
+   "Pole 200 m szerokie, maszyna 6 m, ile przejazdów?",
+   "Czy przejazdy wyjdą równo?"
+  ],
+  "answer": "Szerokość pola podzielona przez szerokość roboczą, zaokrąglona w górę."
+ },
+ "sum-speed": {
+  "ask": [
+   "Jak szybko naprawdę jadę?",
+   "100 metrów w 36 sekund, ile to km/h?",
+   "Sprawdzić prędkościomierz stoperem",
+   "Prędkość bez GPS"
+  ],
+  "answer": "Metry podzielone przez sekundy, razy 3,6. Zmierz w polu z maszyną w robocie."
+ },
+ "sum-seed": {
+  "ask": [
+   "Ile kilo ziarna na hektar?",
+   "Norma wysiewu z masy tysiąca nasion",
+   "350 ziaren na metr, 45 g, 90 procent",
+   "Ile ustawić na siewniku w kg/ha?"
+  ],
+  "answer": "Liczba nasion na metr kwadratowy razy masa tysiąca nasion w gramach, podzielona przez procent wschodów."
+ },
+ "sum-plants": {
+  "ask": [
+   "Co ile dawać nasiona kukurydzy?",
+   "Odstęp w rzędzie na 70 000 roślin",
+   "Ile centymetrów od ziarna do ziarna?",
+   "Słonecznik 55 000 na hektar, jaki odstęp?"
+  ],
+  "answer": "100 000 000 podzielone przez liczbę nasion na hektar i przez szerokość międzyrzędzia w centymetrach."
+ },
+ "sum-spray": {
+  "ask": [
+   "Ile litrów na hektar daje mój opryskiwacz?",
+   "W minutę złapałem 1,2 litra, ile to na hektar?",
+   "Kalibracja opryskiwacza dzbankiem",
+   "Dysza 0,8 l/min przy 8 km/h"
+  ],
+  "answer": "Litry na minutę z jednej dyszy razy 60 000, podzielone przez prędkość w km/h i rozstaw dysz w centymetrach. Złap czystą wodę z kilku dysz i weź środkową."
+ },
+ "sum-nozzle": {
+  "ask": [
+   "Jaki rozmiar dyszy potrzebuję?",
+   "Ile ma dawać jedna dysza na minutę?",
+   "200 l/ha przy 8 km/h, jaki wypływ?",
+   "Co ma być w dzbanku po minucie?"
+  ],
+  "answer": "Litry na hektar razy prędkość razy rozstaw dysz w centymetrach, podzielone przez 60 000. Potem w tabeli dysz znajdź tę, która daje to przy dobrym ciśnieniu."
+ },
+ "sum-tank": {
+  "ask": [
+   "Na ile starczy jeden zbiornik?",
+   "Ile napełnień na moje pole?",
+   "3000 litrów, 200 litrów na hektar, 40 hektarów",
+   "Czy zbiornik starczy na resztę?"
+  ],
+  "answer": "Zbiornik podzielony przez litry na hektar daje hektary z jednego napełnienia."
+ },
+ "sum-spread": {
+  "ask": [
+   "Ile mój rozsiewacz daje na hektar?",
+   "Próba kręcona siewnika",
+   "Zebrałem 3 kilo na 50 metrach, szerokość 6 metrów",
+   "Zakręciłem korbą i zważyłem, co teraz?"
+  ],
+  "answer": "Zebrane kilogramy razy 10 000, podzielone przez szerokość i drogę w metrach."
+ },
+ "sum-feed": {
+  "ask": [
+   "Ile nawozu na potrzebny azot?",
+   "80 kilo N, 27 procent, ile to nawozu?",
+   "Ile saletrzaku na 60 jednostek azotu?",
+   "Procent na worku, ile rozsiać?"
+  ],
+  "answer": "Kilogramy składnika razy 100, podzielone przez procent na worku."
+ },
+ "sum-all": {
+  "ask": [
+   "Ile potrzeba na całe pole?",
+   "180 kilo na hektar na 12 hektarów",
+   "Ile ziarna muszę załadować?",
+   "Ile ton nawozu w sumie?"
+  ],
+  "answer": "Kilogramy na hektar razy hektary."
+ },
+ "sum-crop": {
+  "ask": [
+   "Jaki miałem plon z hektara?",
+   "84 tony z 12 hektarów",
+   "Kwit z wagi i powierzchnia, jaki plon?",
+   "Policz średni plon"
+  ],
+  "answer": "Zważone tony podzielone przez hektary. Porównuj tylko przy tej samej wilgotności."
+ },
+ "sum-dry": {
+  "ask": [
+   "Ile waży moje ziarno po wysuszeniu?",
+   "Ubytek wagi przy suszeniu",
+   "20 ton przy 22 procentach na 14 procent",
+   "Kukurydza z 25 na 14 procent, ile zostaje?"
+  ],
+  "answer": "Waga razy 100 minus wilgotność przed, podzielona przez 100 minus wilgotność po. Dodatkowo ubywa trochę przez pył i połamane ziarno."
+ },
+ "sum-slip": {
+  "ask": [
+   "Jak obliczyć poślizg kół?",
+   "50 metrów na pusto, 44 metry z pługiem",
+   "Czy moje koła za bardzo buksują?",
+   "Zmierzyć poślizg kredą na oponie"
+  ],
+  "answer": "Zaznacz tylne koło i zmierz dziesięć obrotów z podniesioną maszyną, potem dziesięć z maszyną w robocie. To, czego brakuje, to poślizg."
+ },
+ "sum-slope": {
+  "ask": [
+   "Jak stromy jest mój stok?",
+   "Nachylenie w procentach i stopniach",
+   "15 metrów w górę na 100 metrach",
+   "Ile stopni to 20 procent?"
+  ],
+  "answer": "Wysokość podzielona przez odległość po ziemi, razy 100, to nachylenie w procentach. 100 procent to 45 stopni."
+ },
+ "sum-fuel": {
+  "ask": [
+   "Ile ropy palę na hektar?",
+   "120 litrów na 15 hektarów",
+   "Czy moje spalanie jest za duże?",
+   "Zatankowałem po polu, ile wyszło?"
+  ],
+  "answer": "Zatankuj do pełna przed i po, a litry podziel przez hektary."
+ },
+ "sum-round": {
+  "ask": [
+   "Ile wejdzie do okrągłego zbiornika?",
+   "Objętość walca",
+   "Zbiornik 2 metry średnicy i 3 metry długi",
+   "Ile litrów ma moja beczka?"
+  ],
+  "answer": "Średnica razy średnica, razy 0,785, razy długość lub wysokość. Wszystko w metrach daje metry sześcienne."
+ },
+ "sum-rain": {
+  "ask": [
+   "Ile to wody, 20 milimetrów deszczu?",
+   "Nawodnić 25 mm na 8 hektarach",
+   "Ile litrów dostaje pole, jak pada?",
+   "Co znaczy milimetr deszczu?"
+  ],
+  "answer": "Jeden milimetr to jeden litr na każdy metr kwadratowy, czyli 10 metrów sześciennych na hektar."
+ },
+ "sum-units": {
+  "ask": [
+   "Ile hektarów ma akr?",
+   "Przelicz 12 akrów na hektary",
+   "40 psi to ile barów?",
+   "Ile kilo ma funt?"
+  ],
+  "answer": "Podaj mi liczbę i jednostkę, na przykład „12 akrów” albo „40 psi”, a ja przeliczę."
  }
 }

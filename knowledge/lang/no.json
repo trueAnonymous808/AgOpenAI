@@ -632,7 +632,6 @@
   "ask": [
    "Hvor mange satellitter er det?",
    "Hvor ser jeg GPS-dataene?",
-   "Alderen på korreksjonen",
    "Vis meg HDOP",
    "Antall satellitter i sikte",
    "Hvor ferske er korreksjonsdataene?",
@@ -1711,15 +1710,15 @@
   "ask": [
    "Hva kan du?",
    "Hva kan jeg spørre deg om?",
-   "Hvem er du?",
-   "Hei",
+   "Hva vet du noe om?",
+   "Hva annet kan du?",
    "Hjelp meg",
-   "Er du en robot eller et menneske?",
+   "Hva bør jeg spørre deg om?",
    "Hva er du god for?",
    "Gi meg et eksempel på et spørsmål",
-   "Kan du kjøre for meg, eller bare prate?"
+   "Kan du gjøre noe også, eller bare prate?"
   ],
-  "answer": "Jeg kjenner denne terminalen: styring, GPS, linjer, skifter, nettverk og innstillinger. Jeg forklarer og viser hvor du skal trykke. Jeg styrer, slår på eller endrer aldri noe."
+  "answer": "Jeg kan dette programmet, traktoren din og arbeidet på jordet. Spør, eller si hva jeg skal gjøre: «slå på styringen», «regn ut arealet», «hvor skal styrevinkelsensoren sitte?». Jeg kan førstehjelp også."
  },
  "tractor-check": {
   "ask": [
@@ -1758,5 +1757,3420 @@
    "Si hva jeg kan forbedre"
   ],
   "answer": "Verdiene ligger i {app:Auto Steer Configuration} til venstre for kartet. Endre én om gangen, i små steg, og kjør sakte i starten."
+ },
+ "fit-plan": {
+  "ask": [
+   "Hjelp meg å montere det på traktoren",
+   "Jeg vil bygge inn styringen i traktoren",
+   "Hvor skal alt sammen være?",
+   "Jeg har en kasse med deler, hva nå?"
+  ],
+  "answer": "Fortell hva du har, så sier jeg hvor hver del skal, og hvorfor."
+ },
+ "fit-sensor": {
+  "ask": [
+   "Hvor skal styrevinkelsensoren sitte?",
+   "Hvor monterer jeg WAS?",
+   "Kingbolt eller styresylinder til sensoren?",
+   "Hvordan fester jeg vinkelsensoren på akselen?"
+  ],
+  "answer": "Den forteller programmet hvor hjulene peker, mange ganger i sekundet. Så den skal der styringen svinger, og må følge med uten slark."
+ },
+ "fit-sensor-kind": {
+  "ask": [
+   "Hvilken styrevinkelsensor bør jeg kjøpe?",
+   "Hvordan kobler jeg ledningene til vinkelsensoren?",
+   "Høydesensor fra Land Rover som styresensor",
+   "Trenger sensoren 5 volt?"
+  ],
+  "answer": "En som går på 5 volt og gir ut 0 til 5 volt. Disse er mest brukt; tallene er pinnene på sensoren og på den store kontakten på boksen."
+ },
+ "fit-box": {
+  "ask": [
+   "Hvor skal styreboksen sitte?",
+   "Hvor i hytta setter jeg boksen?",
+   "Hvilken vei må boksen stå?",
+   "Kan boksen ligge løst under setet?"
+  ],
+  "answer": "I hytta, lavt, for eksempel ved siden av setet. Skrudd godt fast, vannrett, og rett etter traktorens lengderetning."
+ },
+ "fit-inside": {
+  "ask": [
+   "Hva er inni styreboksen?",
+   "Hva gjør Teensyen?",
+   "Hva slags kort og brikker er det i boksen?",
+   "Åpnet boksen, hva ser jeg på?"
+  ],
+  "answer": "All-in-One-kortet, med disse delene på:"
+ },
+ "fit-plug": {
+  "ask": [
+   "Hva går på hvilken pinne i den store kontakten?",
+   "Koblingsskjema for boksen",
+   "Hva er pinne 7 til?",
+   "Kontakten med 23 pinner, hva går hvor?"
+  ],
+  "answer": "Trykk på en pinne, så sier jeg hva den er til."
+ },
+ "fit-antenna": {
+  "ask": [
+   "Hvor på taket skal antennen stå?",
+   "Beste plass for GPS-antennen",
+   "Kan jeg ha antennen på panseret?",
+   "Trenger antennen en metallplate?"
+  ],
+  "answer": "På taket, utvendig, med fri sikt til hele himmelen, midt på traktoren."
+ },
+ "fit-two-antennas": {
+  "ask": [
+   "Trenger jeg en eller to antenner?",
+   "Hva er en ekstra antenne bra for?",
+   "Er det verdt det med dobbel antenne?",
+   "Hvor langt fra hverandre må to antenner stå?"
+  ],
+  "answer": "En holder, sammen med helningssensoren i boksen."
+ },
+ "fit-drive": {
+  "ask": [
+   "Hva skal dreie rattet?",
+   "Elektrisk motor eller hydraulisk ventil?",
+   "Hvilken styremotor skal jeg velge?",
+   "Traktoren er autosteer-klar, hva nå?"
+  ],
+  "answer": "Se først hva traktoren har fra før."
+ },
+ "fit-hydraulic": {
+  "ask": [
+   "Hvordan kobler jeg den hydrauliske styreventilen?",
+   "Fire eller fem slanger ved rattventilen",
+   "Åpent senter eller lastfølende?",
+   "Hvor i hydraulikken skal styreventilen inn?"
+  ],
+  "answer": "Tell slangene på styreenheten under rattet."
+ },
+ "fit-power": {
+  "ask": [
+   "Hvor får styreboksen strømmen fra?",
+   "Hvilken sikring trenger boksen?",
+   "Kan jeg ta strøm fra sigarettenneren?",
+   "Traktoren har 24 volt"
+  ],
+  "answer": "Rett fra batteriet, gjennom en sikring og en bryter du når fra setet."
+ },
+ "fit-override": {
+  "ask": [
+   "Hvordan merker den at jeg tar i rattet?",
+   "Hva om jeg dreier rattet selv mens den styrer?",
+   "Trykksensor eller strømsensor?",
+   "Nødstopp for styringen"
+  ],
+  "answer": "Så fort du tar tak i rattet, må den slippe. Ikke kjør med den før den gjør det."
+ },
+ "fit-switches": {
+  "ask": [
+   "Hvordan kobler jeg styrebryteren?",
+   "Hvor kobler jeg arbeidsbryteren?",
+   "Knapp eller bryter til styringen?",
+   "En bryter som sier når redskapet er nede"
+  ],
+  "answer": "Begge kobler bare pinnen sin til jord, så de trenger ingen spenning."
+ },
+ "fit-first-test": {
+  "ask": [
+   "Alt er montert, hva tester jeg først?",
+   "Første oppstart etter montering",
+   "Hvordan sjekker jeg at jeg har koblet riktig?",
+   "Sjekkliste etter monteringen"
+  ],
+  "answer": "En ting av gangen, sakte, og styringen til slutt:"
+ },
+ "how-steering": {
+  "ask": [
+   "Hvordan styrer den av seg selv?",
+   "Forklar hvordan autostyringen virker",
+   "Hva skjer mellom satellitten og hjulet?",
+   "Hvordan snakker boksen og nettbrettet sammen?"
+  ],
+  "answer": "Mottakeren sier hvor traktoren er, helningssensoren hvordan den heller, og vinkelsensoren hvor hjulene peker. Programmet sammenligner det med linjen din og sier til boksen hvor mye den skal styre. Motoren eller ventilen gjør det, mange ganger i sekundet."
+ },
+ "how-rtk": {
+  "ask": [
+   "Hvordan kan GPS treffe på centimeteren?",
+   "Hvordan virker RTK?",
+   "Hva gjør basestasjonen?",
+   "Hvorfor er GPS-en på mobilen så mye dårligere?"
+  ],
+  "answer": "Alene bommer mottakeren med en meter eller to. En stasjon i nærheten står på et punkt som er kjent nøyaktig, så den ser hvor mye satellittene bommer akkurat nå, og sier det til din mottaker. Igjen står 2 til 3 cm."
+ },
+ "how-tilt": {
+  "ask": [
+   "Hva er helningssensoren til?",
+   "Hva gjør gyroskopet?",
+   "Hva gjør IMU-en i boksen?",
+   "Hvorfor flytter linjen seg i skråninger?"
+  ],
+  "answer": "Antennen sitter omtrent 3 m oppe. Heller traktoren bare 1 grad, er antennen allerede 5 cm ved siden av midten mellom hjulene. Helningssensoren sier hvor mye den heller, og programmet trekker det fra."
+ },
+ "box-data": {
+  "ask": [
+   "Hva sier boksen nå?",
+   "Les av dataene fra boksen",
+   "Lever styreboksen?",
+   "Vis de direkte verdiene fra modulen"
+  ],
+  "answer": "Dette er det boksen forteller programmet:"
+ },
+ "counts-per-degree": {
+  "ask": [
+   "Hva er Counts Per Degree?",
+   "Hjulene svinger mer eller mindre enn skjermen sier",
+   "Hva skal CPD stå på?",
+   "Har montert vinkelsensoren, hva setter jeg i counts per degree?"
+  ],
+  "answer": "Det gjør sensorverdien om til grader. For høyt, og hjulene svinger mer enn bedt om, for lavt, og de svinger mindre. Ikke gjett: {app:Steer Wizard} måler det mens du kjører en jevn sirkel i omtrent 5 km/t med RTK."
+ },
+ "ackermann": {
+  "ask": [
+   "Hva gjør Ackermann?",
+   "Den svinger ulikt til venstre og høyre",
+   "Fikse venstresvingene",
+   "Målt vinkel stemmer ikke med sirkelen til en side"
+  ],
+  "answer": "Indre og ytre forhjul dreier ikke like mye; denne innstillingen jevner det ut. 100 endrer ingenting. {app:Steer Wizard} måler den: du kjører en jevn sirkel mot venstre med omtrent 20° utslag, og den regner ut verdien."
+ },
+ "max-steer-angle": {
+  "ask": [
+   "Hva er Max Steer Angle?",
+   "Den svinger for vidt selv om hjulet kunne gått lenger",
+   "Hjulene smeller i stoppet når den styrer",
+   "Største vinkel autostyringen får bruke"
+  ],
+  "answer": "Det er den største vinkelen AutoSteer ber hjulene om. Sett den rett innenfor det mekaniske stoppet: mindre gir vide svinger, større trykker mot stoppet. {app:Steer Wizard} kan finne den; da dreier hjulene av seg selv, så hold alle unna."
+ },
+ "invert-was": {
+  "ask": [
+   "Sensoren viser feil side",
+   "Den styrer vekk fra linjen til fullt utslag",
+   "Snu retningen på hjulsensoren",
+   "Svinger til høyre og tallet blir negativt, hva nå?"
+  ],
+  "answer": "Sving til høyre skal gi positiv vinkel. Viser den negativ, slå på {app:Invert WAS} i {app:Auto Steer Configuration}, {app:▶ Full}, fanen {app:Hardware Config}. Stå stille og sjekk før du bruker AutoSteer."
+ },
+ "invert-motor": {
+  "ask": [
+   "Motoren går feil vei",
+   "Jeg trykker høyre og hjulene går til venstre",
+   "Snu dreieretningen på motoren",
+   "Styringen går baklengs, hjelp"
+  ],
+  "answer": "Sjekk først at sensoren viser høyre som positiv. Går motoren fortsatt feil vei, bytt {app:Invert motor} i {app:Auto Steer Configuration}, {app:▶ Full}, fanen {app:Hardware Config}. Test i ro med {app:Free Drive}, ingen nær hjulene."
+ },
+ "min-pwm": {
+  "ask": [
+   "Hva er Minimum To Move?",
+   "Små korreksjoner skjer aldri",
+   "Motoren bare summer og gjør ingenting",
+   "Hjulet rører seg først når traktoren er langt utenfor linjen"
+  ],
+  "answer": "{app:Minimum To Move (low PWM)} er den minste kraften som overvinner friksjonen i motoren eller ventilen. Øk litt om gangen til hjulene akkurat svarer på små ordrer. For lavt: de bryr seg ikke. For høyt: rykkete, urolig styring."
+ },
+ "max-pwm": {
+  "ask": [
+   "Hva er Max Limit for motoren?",
+   "Rattet spinner altfor voldsomt",
+   "Få motoren til å gå saktere",
+   "Motoren dreier rattet så hardt at det skremmer meg"
+  ],
+  "answer": "{app:Max Limit (high PWM)} på fanen {app:Gain / PWM} er den største kraften motoren får, så den begrenser hvor fort den dreier rattet. Senk den om rattet går voldsomt; øk den om den ikke klarer å dreie på tung mark."
+ },
+ "fast-gain": {
+  "ask": [
+   "En ekstra forsterkning for høyere fart",
+   "Fin på jordet, men nervøs ved rask kjøring",
+   "Mykere styring når jeg kjører fort",
+   "Sprøyter fort og sår sakte, kan den ha to forsterkninger?"
+  ],
+  "answer": "Ja: {app:Gain above 12 km/h (0: off)} på fanen {app:Gain / PWM}. Opp til 8 km/t styrer den vanlige forsterkningen, fra 12 km/t denne, i mellom en blanding. Med 0 gjelder én forsterkning i all fart."
+ },
+ "deadzone": {
+  "ask": [
+   "Hva er dødsonen?",
+   "Motoren jakter og tikker hele tida",
+   "Stoppe det evige rykket i rattet",
+   "På rett linje hviler motoren aldri, bare nikker fram og tilbake"
+  ],
+  "answer": "Når hjulene er innenfor {app:Deadzone Heading (°)} fra ønsket vinkel i den satte forsinkelsen, slutter styringen å sende nye vinkler og motoren hviler. Litt roer et urolig ratt; for mye gjør den treg og den driver fra linjen."
+ },
+ "steer-response": {
+  "ask": [
+   "Hva gjør Steer Response?",
+   "Den kutter for krapt inn på linjen",
+   "Gjøre styringen roligere",
+   "Rask eller treg, hvilken vei skyver jeg?"
+  ],
+  "answer": "{app:Steer Response} er hvor langt fram på linjen den sikter. Mot rask sikter den nært: kvikk, men den kan vingle. Mot treg sikter den langt: rolig, men sent tilbake på linjen. Endre i små steg."
+ },
+ "speed-factor": {
+  "ask": [
+   "Hva er Speed Factor?",
+   "Vingler i fart, fin når sakte",
+   "Se lenger fram i fart",
+   "Går i sikksakk jo fortere jeg kjører"
+  ],
+  "answer": "{app:Look-ahead Speed Factor} på fanen {app:Deadzone / Timing} sier hvor mye lenger fram Pure Pursuit sikter når du kjører fortere. Vingler den bare i fart, øk den litt; er den treg å følge i fart, senk den."
+ },
+ "acquire-factor": {
+  "ask": [
+   "Hva er Acquire Factor?",
+   "Hvor bratt den kjører inn mot linjen",
+   "Kommer mot linjen som en okse",
+   "Mykere tilbake til linjen"
+  ],
+  "answer": "Når du er godt utenfor linjen, brukes {app:Acquire Factor} ganger den vanlige sikteavstanden. Under 1 sikter den nærmere og kommer krappere tilbake; over 1 kommer den mykere tilbake. Prøv på åpen mark."
+ },
+ "integral": {
+  "ask": [
+   "Hva gjør Integral?",
+   "Den ligger noen centimeter ved siden av linjen",
+   "Trekke den siste biten inn på linjen",
+   "Alltid litt til samme side og lukker aldri gapet"
+  ],
+  "answer": "{app:Integral} legger sakte til styring til avstanden til linjen blir borte. Nullstill først hjulsensoren og helningen, det er oftest årsaken. Øk den så bare litt: for mye får den til å svinge over linjen."
+ },
+ "stanley-sliders": {
+  "ask": [
+   "De to glidebryterne til Stanley",
+   "Stanley skyter forbi linjen",
+   "Stanley er altfor vill",
+   "Aggressiveness eller Overshoot Reduction, hvilken dreier jeg?"
+  ],
+  "answer": "{app:Aggressiveness} drar mot linjen: mer går raskere, men den kan krysse over. {app:Overshoot Reduction} styrer imot det ved å følge kursen din. Balanser dem til du raskt når linjen uten å svinge. En liten endring om gangen."
+ },
+ "side-hill": {
+  "ask": [
+   "Kompensasjon for sidehelling",
+   "I skråning går den under linjen",
+   "Styre oppover i bakker",
+   "Traktoren sklir nedover på tvers av bakken"
+  ],
+  "answer": "{app:Side-hill Compensation} i {app:▶ Full}, fanen {app:Algorithm}, legger til styring oppover for hver grad helling. Den starter på 0. Sjekk helningsnullpunktet først, og øk så i ørsmå steg i en bakke du kjenner."
+ },
+ "uturn-compensation": {
+  "ask": [
+   "U-Turn Compensation",
+   "Vendingen kjøres for vid eller for krapp",
+   "Få den til å følge vendingen bedre",
+   "Vendingen tegnes fint, men traktoren går utenfor banen"
+  ],
+  "answer": "{app:U-Turn Compensation} i {app:▶ Full}, fanen {app:Algorithm}, flytter styringen i svinger: mot minus går den lenger ut, mot pluss tettere inn. Går traktoren utenfor banen, gå litt mot pluss; kutter den innenfor, mot minus."
+ },
+ "min-steer-speed": {
+  "ask": [
+   "Den slipper når jeg kjører sakte",
+   "Autostyringen faller ut etter noen sekunder i krypefart",
+   "Holde styringen i lav fart",
+   "Sår sakte og etter en stund slår styringen seg av"
+  ],
+  "answer": "Under {app:Min steer speed} i omtrent 8 sekunder slår AutoSteer seg av. Senk den verdien eller sett 0 for ingen grense, på fanen {app:Speed Limits}. Over {app:Max steer speed} slår den seg av med en gang."
+ },
+ "wheel-sensors": {
+  "ask": [
+   "Den slipper av seg selv i humper",
+   "Utkoblingen med hånda på rattet er for følsom",
+   "Hvor hardt må jeg ta tak for at den slipper?",
+   "Faller ut ved hver fure selv om jeg ikke rører rattet"
+  ],
+  "answer": "På fanen {app:Turn Sensors} har hver sensor en utløsningsverdi. AutoSteer slipper når avlesningen når den: for lavt og humper slår den av, for høyt og du må dra hardt. Øk eller senk i små steg, og sjekk at et tak fortsatt slipper den."
+ },
+ "send-save": {
+  "ask": [
+   "Må jeg trykke Send+Save?",
+   "Jeg endret det og ingenting skjer",
+   "Få innstillingene inn i boksen",
+   "Hvordan kommer nye verdier til styreboksen under setet?"
+  ],
+  "answer": "Trykk {app:Send+Save} eller {app:OK} i {app:Auto Steer Configuration}: da lagres verdiene og sendes til styremodulen. Det krever kontroll på skjermen din. Endre én ting, send, og prøv så sakte."
+ },
+ "steer-defaults": {
+  "ask": [
+   "Tilbakestill styreinnstillingene",
+   "Har rotet til alle glidebryterne",
+   "Gi meg fabrikkverdiene for styringen",
+   "Kjører verre enn før, kan jeg gå tilbake til start?"
+  ],
+  "answer": "{app:Defaults} i {app:Auto Steer Configuration} setter styreinnstillingene tilbake til startverdiene, etter å ha spurt. Kalibreringen av hjulsensoren kan måtte gjøres på nytt, så sjekk den før du kjører. {app:Steer Wizard} leder deg gjennom."
+ },
+ "smart-was-needs": {
+  "ask": [
+   "Smart WAS samler ingen prøver",
+   "Apply er grå i Smart WAS",
+   "Hvordan kjører jeg for Smart WAS?",
+   "Telleren for prøver står nesten stille"
+  ],
+  "answer": "Den teller bare med AutoSteer på, over 2 km/t, nær linjen og på rette strekk; svinger teller ikke. Jobb vanlig med lange rette drag. Trykk {app:Apply} etter minst 200 prøver og 40 % sikkerhet."
+ },
+ "heading-fusion": {
+  "ask": [
+   "Hva er Heading fusion?",
+   "Pila dirrer i lav fart",
+   "Stole mer på IMU-en",
+   "Kursen hopper rundt som gal"
+  ],
+  "answer": "{app:Heading fusion} sier hvor sterkt GPS retter opp retningen fra IMU-en. Mer følger GPS raskere, men er mer urolig sakte; mindre er jevnere, men retter drift sakte. Den starter på 30 %; endre lite."
+ },
+ "min-gps-step": {
+  "ask": [
+   "Hva er Min GPS step?",
+   "Traktoren snurrer på skjermen når den står",
+   "Overse GPS-vinglingen",
+   "Kartet snur seg når jeg stopper"
+  ],
+  "answer": "Med én antenne overses forflytninger mindre enn {app:Min GPS step}, så retningen ikke hopper når du står eller kryper. Øk den litt om den hopper; for stor, og retningen oppdateres sent."
+ },
+ "fix-to-fix": {
+  "ask": [
+   "Hva er Fix-to-fix dist?",
+   "Retningen oppdateres sent i svinger",
+   "Få kursen til å reagere raskere",
+   "Hvor langt må traktoren flytte seg før den vet retningen?"
+  ],
+  "answer": "Retningen tas mellom to posisjoner med minst {app:Fix-to-fix dist} mellom. Kortere reagerer tidligere, men støyer mer; lengre er stødigere, men tregere. Den starter på en halv meter."
+ },
+ "reverse-detection": {
+  "ask": [
+   "Traktoren snur seg når jeg rygger",
+   "Den merker ikke at jeg rygger",
+   "Kjenne igjen revers",
+   "Rygger og pila snur"
+  ],
+  "answer": "Slå på {app:Reverse detection} på GPS-siden i {app:Configure Vehicle…}. Da ser programmet av bevegelsen og IMU-en at du rygger. Er retningen likevel feil, kjør noen meter framover."
+ },
+ "dual-antenna-settings": {
+  "ask": [
+   "Innstillinger for to antenner",
+   "Traktoren peker sidelengs med to antenner",
+   "Sette opp dobbel antenne",
+   "To antenner ved siden av hverandre og retningen er dreid en kvart"
+  ],
+  "answer": "Slå på {app:Dual GPS} på GPS-siden i {app:Configure Vehicle…}. {app:Heading offset (°)} dreier målt retning til den stemmer med traktoren, for eksempel når antennene ikke står i rett vinkel på kjøreretningen. Sjekk det på en rett strekning."
+ },
+ "roll-filter": {
+  "ask": [
+   "Hva gjør rollfilteret?",
+   "Posisjonen rister på ujevn mark",
+   "Jevne ut helningsmålingen",
+   "Helningstallet flimrer over furene"
+  ],
+  "answer": "{app:Roll filter} jevner ut helningsmålingen. Mer er stødigere, men reagerer senere, så i skiftende bakker kommer korreksjonen sent. Øk bare så mye som trengs."
+ },
+ "roll-invert": {
+  "ask": [
+   "Går rollen riktig vei?",
+   "Verre i skråninger med helningssensoren",
+   "Snu retningen på helningen",
+   "Hvordan tester jeg at sensoren korrigerer til rett side?"
+  ],
+  "answer": "Hell traktoren mot høyre, for eksempel ved å sette en side opp på en kloss: rollen skal vise positivt tall. Går den negativ, slå på {app:Invert roll}. Med feil side blir posisjonsfeilen i skråninger større i stedet for mindre."
+ },
+ "gps-dot-colours": {
+  "ask": [
+   "Hva betyr fargene på GPS-prikken?",
+   "Prikken øverst ble oransje",
+   "Rød prikk oppe, er det ille?",
+   "Fargene på det lille runde lyset ved GPS-teksten"
+  ],
+  "answer": "Grønn er RTK-fix, oransje er RTK-float, blå er DGPS, gul er vanlig GPS og rød er ingen posisjon. Grå betyr at ingen GPS-data kommer inn. Til nøyaktig arbeid, vent på grønn."
+ },
+ "module-dot": {
+  "ask": [
+   "Modullampa blinker",
+   "Et blinkende lys øverst på skjermen",
+   "Hva betyr den blinkende prikken?",
+   "Prikken for modulene var grønn i går og blinker i dag"
+  ],
+  "answer": "Jevn grønn: alle ventede moduler høres. Blinkende oransje: noen mangler. Blinkende rød: ingen. Trykk på den for å se hvilken, og sjekk så strømmen og kabelen."
+ },
+ "section-colours": {
+  "ask": [
+   "Hva betyr fargene på seksjonsknappene?",
+   "En seksjonsknapp har rar farge",
+   "Hvorfor er den oransje nå?",
+   "Knapperaden nederst blir rød, grønn og gul"
+  ],
+  "answer": "Rød er av, gul er på for hånd, grønn er på med automatikk og grå er automatikk som ikke jobber akkurat nå. Oransje slår på og turkis slår av. Trykk på en knapp for å veksle mellom av, automatisk og på."
+ },
+ "min-coverage": {
+  "ask": [
+   "Hva er Min coverage?",
+   "Den etterlater små hull usprøytet",
+   "Få den til å fylle alle hull",
+   "For mye dobbeltsprøyting i endene"
+  ],
+  "answer": "{app:Min coverage (%)} bestemmer når en seksjon slår seg på over delvis arbeidet mark. På 100 slår selv et lite hull den på: ingen bom, mer overlapp. Lavere verdier lar små hull stå og sparer middel."
+ },
+ "slow-speed-cutoff": {
+  "ask": [
+   "Seksjonene slår seg av når jeg sakker ned",
+   "Ingenting virker i krypefart eller rygging",
+   "Farten der seksjonene slår av",
+   "Sprøytingen stopper når jeg nesten står"
+  ],
+  "answer": "Under {app:Slow speed cutoff} slår automatiske seksjoner seg av, og også mens du rygger. Sett den lavere om du kjører veldig sakte, på redskapssiden {app:Sections}. Seksjoner slått på for hånd blir på."
+ },
+ "coverage-margin": {
+  "ask": [
+   "Hva er Coverage margin?",
+   "Tynne striper uten farge mellom dragene",
+   "Tette de hårfine hullene på kartet",
+   "Smale tomme striper selv om jeg fulgte linjen"
+  ],
+  "answer": "{app:Coverage margin} gjør det fargede bredere på hver side med noen få centimeter, så GPS-vingling ikke gir hårfine hull. Den endrer bare registreringen og koblingen, ikke kjøringen din. En stor verdi skjuler ekte bom."
+ },
+ "boundary-sections": {
+  "ask": [
+   "Seksjoner ved kanten av jordet",
+   "Den sprøyter over grensen eller lar en stripe stå",
+   "Holde middelet innenfor skiftet",
+   "Skal seksjonen slå av når enden stikker utenfor?"
+  ],
+  "answer": "{app:Off outside boundary} stenger en seksjon når den rekker utenfor. {app:On while half inside} holder den på så lenge minst halvparten er innenfor: ingen stripe langs kanten, men litt går over. Nær vann eller nabo, ha den andre av."
+ },
+ "turn-off-delay": {
+  "ask": [
+   "Hva er Turn off delay?",
+   "Seksjonen skal gå litt lenger",
+   "Kutter for tidlig i enden",
+   "Holde seksjonen åpen ett sekund etter stengeordren"
+  ],
+  "answer": "{app:Turn off delay (s)} holder en seksjon på så lenge etter at den har fått beskjed om å slå av. Den virker bare når look ahead av er 0: bruk en av dem, ikke begge."
+ },
+ "zones": {
+  "ask": [
+   "Seksjoner gruppert i soner",
+   "For mange dyser å trykke på en for en",
+   "Flere seksjoner på én knapp",
+   "48 knapper er galskap, grupper dem"
+  ],
+  "answer": "Ja: på redskapssiden {app:Sections}, velg {app:Zones}. Du setter opp til 8 soner og siste seksjon i hver; en sone har én knapp, og seksjonene i den kobles sammen for hånd."
+ },
+ "work-switch": {
+  "ask": [
+   "Hva er arbeidsbryteren?",
+   "Seksjonene skal følge at redskapet senkes",
+   "Slå på seksjonene når jeg senker såmaskina",
+   "Kan en bryter på trepunktsliften si at jeg jobber?"
+  ],
+  "answer": "En {app:Work switch} på redskapet eller liften sier til programmet når du jobber. På redskapssiden {app:Switches} velger du om den styrer automatiske eller manuelle seksjoner, og om lukket eller åpen betyr arbeid. Test det i ro."
+ },
+ "tool-type": {
+  "ask": [
+   "Hvilken redskapstype skal jeg velge?",
+   "Redskapet svinger feil på kartet",
+   "Montert eller slept, hvilken knapp?",
+   "Luftsåmaskin med vogn mellom traktor og redskap"
+  ],
+  "answer": "{app:Rear Fixed} for trepunkt bak, {app:Front Fixed} foran, {app:Trailing} for et som dras i draget, {app:TBT} når det går en vogn mellom traktor og redskap. Feil type legger det fargede arealet på feil sted."
+ },
+ "reversible-plough": {
+  "ask": [
+   "Sideforskyvning for vendeplog",
+   "Plogens forskyvning er på feil side på veien tilbake",
+   "Plogen vender, men ikke kartet",
+   "Plogen går til en side og vendes i hver ende"
+  ],
+  "answer": "På redskapssiden {app:Offset}, slå på {app:Reversible plough} og skriv forskyvningen slik den er når du kjører fra A til B. Programmet bytter da side selv på veien tilbake."
+ },
+ "trailing-pivot": {
+  "ask": [
+   "Redskapet foran eller bak sine egne hjul?",
+   "Slept redskap maler litt tidlig eller sent",
+   "Hva er Pivot-innstillingen til?",
+   "Redskapet jobber et stykke foran hjulene, hvor skriver jeg det?"
+  ],
+  "answer": "På redskapssiden {app:Pivot}, skriv hvor langt arbeidslinjen er fra redskapets egne hjul, og velg {app:Tool ahead of its wheels} eller bak. Det brukes bare for slepte og TBT-redskaper."
+ },
+ "antenna-behind": {
+  "ask": [
+   "Antennens Pivot: pluss eller minus?",
+   "Antennen sitter bak bakakselen",
+   "Hvordan regner jeg antenneavstanden?",
+   "Hvor måler jeg antennen fra på traktor og tresker?"
+  ],
+  "answer": "{app:Antenna pivot} måles fra bakakselen på en vanlig traktor, framover er pluss, bakover er minus. På tresker og midjestyrt traktor måles den fra framakselen."
+ },
+ "hydraulic-times": {
+  "ask": [
+   "Tider for hydraulikkløft",
+   "Redskapet går bare halvveis opp",
+   "Hvor lenge skal løftet gå?",
+   "Liften starter for sent på vendeteigen"
+  ],
+  "answer": "På siden {app:Machine}, still inn {app:Raise time} og {app:Lower time}, hvor mange sekunder ventilen går, og {app:Look ahead}, hvor tidlig den starter. Mål med klokke og test uten folk nær liften."
+ },
+ "relay-pins": {
+  "ask": [
+   "Hvilken utgang kobler hvilken seksjon?",
+   "Seksjon 1 åpner feil ventil",
+   "Fordele pinnene på maskinmodulen",
+   "Ventilene er helt blandet om"
+  ],
+  "answer": "På siden {app:Machine}, åpne {app:Pin Config}: for hver pinne velger du seksjon, løft opp eller ned, eller sprøytespor. Trykk så {app:Save Profile}. Test utgangene i ro, uten folk nær bevegelige deler."
+ },
+ "turn-radius": {
+  "ask": [
+   "Hvilken svingradius skal jeg skrive inn?",
+   "Vendingen er krappere enn traktoren klarer",
+   "Stille inn vendesirkelen",
+   "Radius på autovendingen så draget ikke ødelegges"
+  ],
+  "answer": "Skriv i {app:Radius} en sirkel du kjører komfortabelt med redskapet: ingen binding i drag eller kraftoverføringsaksel, ingen dekk som tar i. For liten, og den klarer ikke følge; større krever mer plass i hver ende."
+ },
+ "settling-distance": {
+  "ask": [
+   "Hva er Settling distance?",
+   "Etter vendingen er den fortsatt skjev når arbeidet starter",
+   "Mer rett stykke etter vendingen",
+   "Redskapet trenger lang tid på å følge den nye linjen"
+  ],
+  "answer": "{app:Settling distance} er den rette strekningen du trenger i neste drag for å være tilbake på linjen etter en vending. Et langt slept redskap trenger mer. Kortere gir plass til vending i flere dragender."
+ },
+ "max-turn-length": {
+  "ask": [
+   "Hva er Max Turn Length?",
+   "Den sier vendingen er for lang",
+   "Ikke kjøre kjempestore svinger",
+   "Den nekter å snu fordi det krever for mange meter"
+  ],
+  "answer": "{app:Max Turn Length} er den lengste automatiske vendingen den får planlegge, i meter. En lengre blir avvist og du snur for hånd. Øk den om brede hopp over mange drag er ment; senk den om den planlegger store omveier."
+ },
+ "tram-width": {
+  "ask": [
+   "Sporbredde og hvilken side",
+   "Sprøytesporene kommer ved feil hjul",
+   "Sprøytebredden min for sporene",
+   "Sprøyta er 24 meter og såmaskina 4, hva skriver jeg?"
+  ],
+  "answer": "{app:Tram width} er avstanden mellom sprøytesporene, vanligvis sprøytebredden din. Kommer merkene på feil side av såmaskina, bruk {app:Swap outer / inner} på siden {app:Tram}. Sjekk første drag på jordet."
+ },
+ "tram-first-pass": {
+  "ask": [
+   "På hvilket drag begynner sprøytesporene?",
+   "Første spor kommer i feil runde",
+   "Flytte starten på sprøytesporene",
+   "Vil ha første hjulspor på andre runde"
+  ],
+  "answer": "Sett {app:First tram pass} på siden {app:Tram} til draget der sporene skal begynne. Tell fra ditt første drag og sjekk tegningen før du sår."
+ },
+ "lightbar": {
+  "ask": [
+   "Lysbom eller styrebom?",
+   "Lysraden øverst er for grov",
+   "Gjøre prikkene mer følsomme",
+   "Lysene øverst når jeg styrer for hånd, hvordan endrer jeg dem?"
+  ],
+  "answer": "I {app:Screen & Alerts} under {app:Guidance Bar}, velg {app:Light Bar} for avstanden fra linjen eller {app:Steer Bar} for styrevinkelen. {app:cm per pixel} stiller lysbommen: mindre reagerer på mindre avvik."
+ },
+ "draw-boundary": {
+  "ask": [
+   "Tegne grensen uten å kjøre",
+   "Har ikke tid til å kjøre rundt jordet",
+   "Lage kanten på kartet",
+   "Kan jeg klikke hjørnene på flyfotoet?"
+  ],
+  "answer": "Ja: i {app:Boundary}, velg {app:Draw on Map} og trykk på hjørnene på satellittbildet; det krever internett. Bildet stemmer kanskje ikke helt, så sjekk kanten med traktoren før du stoler på den nær grøfter."
+ },
+ "boundary-side": {
+  "ask": [
+   "Ta opp grensen på den andre siden",
+   "Grensen ble en halv bredde feil",
+   "Ta opp ved redskapskanten",
+   "Hvilken side av redskapet blir grensen når jeg kjører rundt?"
+  ],
+  "answer": "Under opptak velger du {app:Left side} eller {app:Right side} for kanten som går langs gjerdet, og {app:At the tool} eller ved antennen. Still det før du starter, og hold den kanten på den virkelige grensen."
+ },
+ "contour-paths": {
+  "ask": [
+   "Slett konturbanene",
+   "Konturen følger en gammel feil bane",
+   "Glemme konturlinjene",
+   "Den plukker opp en bane fra sist som jeg ikke vil ha"
+  ],
+  "answer": "Åpne linjemenyen nederst og velg {app:Delete Contour Paths}. Den fjerner opptatte konturbaner på dette skiftet; dekning og AB-linjer blir. Det kan ikke angres."
+ },
+ "import-tracks": {
+  "ask": [
+   "Bruke linjer fra et annet skifte",
+   "Jeg har laget samme linje to ganger",
+   "Kopiere AB-linjer over",
+   "Ha gode linjer fra et skifte inn i det nye"
+  ],
+  "answer": "Med dette skiftet åpent, trykk {app:Field Tools}, så {app:Import Tracks}, velg det andre skiftet og linjene. De beholder plassen på jorda, så det passer for samme område, ikke et skifte langt unna."
+ },
+ "hotkeys": {
+  "ask": [
+   "Taster på tastatur til programmet",
+   "Jeg har koblet til tastatur eller knapper",
+   "Hvilken tast slår av og på AutoSteer?",
+   "Kan jeg bruke et lite tastatur med ekte knapper?"
+  ],
+  "answer": "Ja. Fra start er A AutoSteer, M manuelle seksjoner, N automatiske seksjoner, G et flagg, P flytter linjen til deg, T og Y skyver den. Endre taster under {app:Hotkeys} i menyen."
+ },
+ "ntrip-port": {
+  "ask": [
+   "Hva er NTRIP-port og mount?",
+   "Hvilket tall skal i Port?",
+   "Fylle ut NTRIP-feltene",
+   "Leverandøren sendte adresse, port og mountpoint, hvor skal hva?"
+  ],
+  "answer": "{app:Host} er serveradressen, {app:Port} nummeret, ofte 2101, {app:Mount} basen eller nettet du bruker, og {app:User} og {app:Pass} innloggingen din. {app:Find mount points} lister dem opp; store og små bokstaver teller."
+ },
+ "ntrip-fixed-position": {
+  "ask": [
+   "Send en fast posisjon til casteren",
+   "Tilkoblet, men ingen korreksjoner kommer",
+   "Fortell basen hvor jeg er",
+   "Serveren godtar meg, men sender ingenting"
+  ],
+  "answer": "Noen tjenester sender data bare når de får posisjonen din; programmet sender mottakerens. Må du, hak av {app:Tell the caster a fixed position instead of the receiver's} og trykk {app:Where the tractor is now}. En posisjon langt unna gir feil korreksjoner."
+ },
+ "gps-how-it-works": {
+  "ask": [
+   "Hvordan vet GPS hvor jeg er?",
+   "Forklar satellittposisjon",
+   "Hva gjør satellittene egentlig?",
+   "Hvorfor trengs minst fire satellitter?"
+  ],
+  "answer": "Antennen tar tida på signalene og måler avstanden til hver satellitt, og finner ut hvor avstandene møtes. Den trenger minst fire satellitter, fordi feilen i klokka dens også må løses. Flere, godt spredt på himmelen, gjør det stødigere."
+ },
+ "gps-systems": {
+  "ask": [
+   "Hvilke satellittsystemer finnes?",
+   "GPS, GLONASS og Galileo, hva er forskjellen?",
+   "Hvorfor står det GNSS og ikke GPS?",
+   "Teller Beidou og Galileo med?"
+  ],
+  "answer": "GPS er det amerikanske, GLONASS det russiske, Galileo det europeiske og BeiDou det kinesiske; alle fire dekker hele jorda. Japan og India har regionale. GNSS er fellesnavnet. En mottaker som bruker flere, ser flere satellitter."
+ },
+ "gps-more-satellites": {
+  "ask": [
+   "Hvorfor er flere satellitter bedre?",
+   "Det var verre med få satellitter",
+   "Hva betyr HDOP og DOP?",
+   "Har antallet noe å si for styringen?"
+  ],
+  "answer": "Flere satellitter gir mottakeren mer å velge i og bedre spredning på himmelen. Det er spredningen som teller: HDOP og PDOP beskriver den, og lavere er bedre. Mange satellitter lavt bak trær eller bygg kan likevel gi dårlig resultat."
+ },
+ "gps-multipath": {
+  "ask": [
+   "Hva er multipath?",
+   "Posisjonen hopper ved den store låven",
+   "Hvorfor driver den nær blikkskur?",
+   "Signalet spretter i ståltaket ved siloen"
+  ],
+  "answer": "Satellittsignaler spretter av vegger, skur, metall og vann, og mottakeren tar den lengre veien for ekte. Da kan posisjonen hoppe eller miste RTK-fix. Sett antennen høyt med fri sikt, og styr for hånd tett på store flater som reflekterer."
+ },
+ "gps-trees": {
+  "ask": [
+   "Hvorfor mister jeg RTK under trærne?",
+   "Fix faller ut ved hekken",
+   "RTK dør langs skogkanten hver gang",
+   "Ser mottakeren gjennom løvet?"
+  ],
+  "answer": "Trær og bygg stenger og reflekterer signalene, og RTK må følge satellittene uten brudd. Da går den ned til float og får fix igjen når himmelen åpner seg. Vær klar til å styre for hånd der, og sjekk linjen før du stoler på den."
+ },
+ "gps-solar-storm": {
+  "ask": [
+   "Kan en solstorm forstyrre GPS?",
+   "Nordlys og dårlig RTK",
+   "Er det sola som tuller med signalet?",
+   "Elendig nøyaktighet i hele distriktet i dag"
+  ],
+  "answer": "Ja. En kraftig storm i den øvre atmosfæren kan øke feilen, fra omtrent en meter til titalls meter uten korreksjon, og kan slå ut RTK. Sjekk et romværvarsel, for eksempel fra NOAA. Er det derfor, vent; ikke endre innstillingene."
+ },
+ "gps-sbas": {
+  "ask": [
+   "Hva er EGNOS og WAAS?",
+   "Gratis korreksjon fra satellitt",
+   "Kan jeg kjøre uten RTK på gratissignalet?",
+   "Er EGNOS godt nok til sprøyting?"
+  ],
+  "answer": "Det er gratis korreksjoner fra satellitt: EGNOS i Europa, WAAS i Nord-Amerika, andre andre steder. Fra drag til drag kan du regne med omtrent 15 til 30 cm, og linjene flytter seg over tid. Greit til grov spredning, ikke til rader."
+ },
+ "gps-ppp": {
+  "ask": [
+   "Hva er PPP-korreksjon?",
+   "Korreksjon uten basestasjon",
+   "Ingen base i nærheten og intet mobilnett",
+   "Hvorfor bruker PPP så lang tid på å bli stødig?"
+  ],
+  "answer": "PPP retter satellittenes baner og klokker, så du trenger ingen base i nærheten. Den når desimeter til noen få centimeter, men må stabilisere seg først: fra noen minutter til en halvtime eller mer, etter tjenesten. Vent på det før du legger linjer."
+ },
+ "rtk-float-to-fix": {
+  "ask": [
+   "Hvor lenge tar det før jeg får RTK-fix?",
+   "Står på float etter oppstart",
+   "Det tar en evighet å få fix i dag",
+   "Fix kommer og går"
+  ],
+  "answer": "Med fri himmel og god korreksjon kommer fix vanligvis innen sekunder til noen minutter. Blir den stående på float, flytt deg bort fra trær og bygg og se at korreksjonen kommer inn. En fjern base eller refleksjoner gjør det tregere."
+ },
+ "rtk-base-distance": {
+  "ask": [
+   "Hvor langt unna kan RTK-basen stå?",
+   "Basen er 40 km unna, går det?",
+   "Har avstanden til stasjonen noe å si?",
+   "Rekkevidde for RTK"
+  ],
+  "answer": "Ha den så nær du kan; omtrent 10 til 20 km er vanlig og komfortabelt for én base. Feilen øker med avstanden, og fix blir tregere og mindre stødig. Velg nærmeste mountpoint, eller en RTK-nettjeneste."
+ },
+ "rtk-correction-age": {
+  "ask": [
+   "Hva er alderen på korreksjonen?",
+   "Alderen bare øker",
+   "Tallet for gamle korreksjoner gikk til tretti",
+   "Hvorfor mistet jeg fix da tallet steg?"
+  ],
+  "answer": "Det er tida siden siste brukbare korreksjon nådde mottakeren. Normalt holder den seg på noen sekunder. Stiger den jevnt, er internett eller radiolinken brutt; etter en grense, ofte 60 sekunder, slutter mottakeren å bruke den."
+ },
+ "rtk-vrs": {
+  "ask": [
+   "Hva er VRS og nettverks-RTK?",
+   "Virtuell basestasjon",
+   "Hvorfor vil tjenesten ha posisjonen min?",
+   "Ett mountpoint for hele landet, hvordan virker det?"
+  ],
+  "answer": "Tjenesten bruker flere stasjoner og lager korreksjon for der du er, som om det sto en base i nærheten. Da må mottakeren sende posisjonen din til casteren. Er sendingen av, får du kanskje ingenting fra et slikt mountpoint."
+ },
+ "rtk-radio": {
+  "ask": [
+   "Kan jeg bruke radio i stedet for internett?",
+   "Ikke mobildekning på jordene mine",
+   "Sende korreksjon fra egen base direkte",
+   "Rekkevidden på radiolink"
+  ],
+  "answer": "Ja, din egen base kan sende korreksjonen på radio. Den trenger god sikt: bakker, trær og bygg kutter rekkevidden, så sett radioantennen så høyt du kan. Hvilken frekvens og effekt som er lov, bestemmer reglene der du bor."
+ },
+ "rtk-base-place": {
+  "ask": [
+   "Hvor bør jeg sette basestasjonen?",
+   "Beste plass for baseantennen",
+   "Basen min gir dårlig fix, hvor flytter jeg den?",
+   "Egen base på låvetaket eller siloen"
+  ],
+  "answer": "Sett antennen høyt, med fri himmel rundt, unna metalltak, vegger og trær som reflekterer. Hold den unna sterke sendere og strømledninger. Fest den stivt: flytter antennen seg bare litt, flytter linjene seg med den."
+ },
+ "rtk-base-position": {
+  "ask": [
+   "Hvordan finner jeg baseposisjonen?",
+   "Koordinater til egen base",
+   "Hva taster jeg inn som posisjon på basen?",
+   "Måle inn basen min nøyaktig"
+  ],
+  "answer": "Best er et innmålt punkt, eller koordinater målt med korreksjon fra en annen kjent stasjon. Tast dem så inn i basen som fast posisjon. Er de feil, flytter alle posisjonene dine seg like mye."
+ },
+ "rtk-survey-in": {
+  "ask": [
+   "Hva er survey-in på basen?",
+   "Basen måler seg selv inn",
+   "Basen har målt i evigheter og sender ikke",
+   "Automatisk posisjon på basen"
+  ],
+  "answer": "Basen tar gjennomsnittet av sin egen posisjon før den begynner å sende. Det går fort, men er bare godt til en meter eller mer, og kan bli annerledes neste gang. Greit for i dag; skal linjene tas vare på, lagre én fast posisjon og bruk den alltid."
+ },
+ "rtk-base-moved": {
+  "ask": [
+   "Linjene flyttet seg da basen ble flyttet",
+   "Alt stemmer ikke etter at basen ble satt om",
+   "Alle skiftene ligger en halvmeter til sides",
+   "Ny base og gamle linjer"
+  ],
+  "answer": "Posisjonene dine måles fra basens koordinater. Er basen flyttet, målt inn på nytt eller du har byttet stasjon, forskyves alt. Sett tilbake den gamle posisjonen hvis du har lagret den, eller sjekk på et kjent merke og flytt linjene."
+ },
+ "gps-f9p-um982": {
+  "ask": [
+   "F9P eller UM982, hva er forskjellen?",
+   "Hvilken mottakerbrikke er best?",
+   "Unicore mot u-blox",
+   "Skal kjøpe mottaker, hva skiller dem?"
+  ],
+  "answer": "Begge gir RTK på centimeternivå. u-blox F9P har én antenne per modul, så retning krever to moduler. Unicore UM982 tar to antenner på én modul og gir retning selv. Sjekk at boksen og programvaren din støtter den du kjøper."
+ },
+ "gps-update-rate": {
+  "ask": [
+   "Hvor mange GPS-oppdateringer trengs?",
+   "Posisjonen kommer bare én gang i sekundet",
+   "Kartet rykker og styringen er treg",
+   "Traktoren på skjermen går i hakk"
+  ],
+  "answer": "Skal den styre selv, bør mottakeren gi omtrent 10 posisjoner i sekundet. Med 1 i sekundet reagerer styringen sent og kartet hopper. Sjekk innstillingene i mottakeren, og last inn riktig oppsett."
+ },
+ "gps-shaking-still": {
+  "ask": [
+   "Posisjonen hopper mens jeg står stille",
+   "Traktoren vandrer på skjermen når den står parkert",
+   "Prikken danser selv om jeg står",
+   "Ustabil posisjon"
+  ],
+  "answer": "Se om du har RTK-fix; uten det er litt vandring normalt. Sjekk så at antennen ser fri himmel, at ingen metallflater reflekterer i nærheten, at korreksjonen kommer inn og at mottakeren er satt til 10 posisjoner i sekundet."
+ },
+ "el-multimeter-volts": {
+  "ask": [
+   "Hvordan måler jeg spenning?",
+   "Bruke multimeter på traktoren",
+   "Sjekke om det kommer strøm til kontakten",
+   "Hvor skal ledningene og bryteren stå?"
+  ],
+  "answer": "Sett måleren på likespenning, svart ledning i COM, rød i V-uttaket. Svart mot god jord eller batteriets minus, rød mot punktet du tester. Mål aldri volt med rød ledning i A-uttaket: det gir kortslutning."
+ },
+ "el-continuity": {
+  "ask": [
+   "Hvordan tester jeg brudd i en ledning?",
+   "Pipetest med måleren",
+   "Er kabelen brutt inni?",
+   "Ledningsnettet har brudd et sted under isolasjonen"
+  ],
+  "answer": "Slå av strømmen først. Sett måleren på gjennomgang, koble fra begge ender, og sett en målepinne på hver ende av samme ledning. Pip betyr hel, ingen pip betyr brudd. Rist på kabelen mens du lytter."
+ },
+ "el-battery-voltage": {
+  "ask": [
+   "Hvilken spenning skal batteriet ha?",
+   "Er batteriet flatt?",
+   "Elektronikken oppfører seg rart, lader dynamoen?",
+   "Ladespenning"
+  ],
+  "answer": "I ro er omtrent 12,6 V fullt, 12,2 V omtrent halvt, 12,0 V eller mindre nesten flatt. Med motoren i gang venter du omtrent 13,5 til 14,7 V; er det langt utenfor, få ladeanlegget sjekket. For 24 V dobles tallene."
+ },
+ "el-voltage-drop": {
+  "ask": [
+   "Skjermen starter på nytt når jeg starter motoren",
+   "Alt restarter når starteren går",
+   "Nettbrettet og styreboksen blir svarte ved start",
+   "Spenningen dupper under start"
+  ],
+  "answer": "Starteren trekker spenningen ned og elektronikken starter på nytt. Sjekk ladningen, rens og stram batteri- og jordklemmene, og ta strømmen rett fra batteriet. Start motoren først, slå så på styringen."
+ },
+ "el-drop-test": {
+  "ask": [
+   "Hvordan finner jeg dårlig jording?",
+   "Teste en jordforbindelse",
+   "Rare feil overalt, kanskje jorda",
+   "Lysene dimmer og sensorene viser tull"
+  ],
+  "answer": "Mål volt mellom batteriets minus og delens jord mens den er på og trekker strøm. Mer enn omtrent 0,1 til 0,2 V tyder på dårlig jord: skru fra hverandre, puss til blankt metall, stram til og mål på nytt."
+ },
+ "el-fuse": {
+  "ask": [
+   "Sikringen går hele tiden",
+   "Kan jeg sette i en større sikring?",
+   "Ny sikring ryker med en gang jeg slår på",
+   "Sikringen brant igjen"
+  ],
+  "answer": "Sett aldri i en større sikring eller lask over den: ledningen kan brenne. Sett i samme størrelse, og ryker den igjen, finn kortslutningen eller overbelastningen. Se etter gnagd isolasjon, vann i kontakter og det du koblet til sist."
+ },
+ "el-relay": {
+  "ask": [
+   "Hvordan tester jeg et relé?",
+   "Reléet klikker men ingenting skjer",
+   "Er den lille svarte klossen død?",
+   "Hva måler jeg på pinne 30, 85, 86 og 87?"
+  ],
+  "answer": "Pinne 85 og 86 er spolen, ofte omtrent 50 til 120 ohm. Pinne 30 og 87 skal være brutt i ro og lukket når du setter 12 V på spolen. Et klikk alene beviser ikke at kontaktene virker. Å bytte inn et relé av samme type er en rask test."
+ },
+ "el-corroded-plug": {
+  "ask": [
+   "Kontakten er grønn og irret",
+   "Det er kommet vann i en kontakt",
+   "Feilen kommer igjen hver gang det regner",
+   "Rustne pinner i støpselet"
+  ],
+  "answer": "Slå av strømmen, åpne kontakten og la den tørke. Rens pinnene med kontaktrens og en liten børste; skift de som er tært bort. Tett den skikkelig; litt kontaktfett hjelper, men for mye kan hindre kontakt."
+ },
+ "el-crimp": {
+  "ask": [
+   "Hvordan lager jeg en god ledningsskjøt?",
+   "Krympe eller tvinne og teipe?",
+   "Reparasjonen ryker igjen etter en uke",
+   "Sette på nye kabelsko så de tåler risting og vær"
+  ],
+  "answer": "Bruk riktig kabelsko til tverrsnittet og en skikkelig krympetang, ikke nebbtang, og dra forsiktig for å sjekke. Tett med krympestrømpe med lim eller en tett kontakt. Fest kabelen så den ikke slenger eller gnager."
+ },
+ "el-battery-safety": {
+  "ask": [
+   "Hvilken batterikabel tas av først?",
+   "Koble fra batteriet trygt",
+   "Hvilken rekkefølge så det ikke gnistrer?",
+   "Ta ut batteriet før reparasjonen"
+  ],
+  "answer": "Ta av jordkabelen, vanligvis minus, først, og sett den på til slutt. Da gnistrer det ikke om nøkkelen treffer metall. Bruk vernebriller og hold flammer unna: batterier avgir gass som kan eksplodere."
+ },
+ "el-weld": {
+  "ask": [
+   "Sveise på traktoren med elektronikk",
+   "Kan jeg sveise med styringen montert?",
+   "Skal sveise drag, hva kobler jeg fra?",
+   "Skader sveisingen styreboksen i hytta?"
+  ],
+  "answer": "Koble fra batterikablene og trekk ut styreboksene før du sveiser, ellers kan sveisestrømmen ødelegge elektronikken. Sett jordklemmen til sveiseapparatet nær sveisen. Se også i bøkene til traktoren og boksene."
+ },
+ "el-water": {
+  "ask": [
+   "Elektronikken er blitt våt",
+   "Boksen er full av vann",
+   "Høytrykksspyleren kom inn i boksen i hytta",
+   "Taket lekket og styreboksen står i vann"
+  ],
+  "answer": "Ikke slå den på. Kutt strømmen, koble fra, tøm ut vann og la den tørke helt, og se så etter skitt og irr i kontaktene. Ikke pek med høytrykksspyleren på bokser og kontakter; pakninger eldes og lekker."
+ },
+ "el-interference": {
+  "ask": [
+   "Styringen rykker når radioen brukes",
+   "Hopper når jeg sender på komradioen",
+   "Noe elektrisk forstyrrer styringen",
+   "Rattet sparker når viften eller blinklyset står på"
+  ],
+  "answer": "Slå av de mistenkte tingene en om gangen til du finner synderen. Hold sensor-, antenne- og datakabler unna strømkabler, motorer og radioantenner; minst 1 m fra en VHF-antenne er et godt mål. Sjekk jordingen også."
+ },
+ "el-fault-order": {
+  "ask": [
+   "Hvor begynner jeg å lete etter feil?",
+   "Ingenting virker, hva først?",
+   "Systemet var greit i går og halvdødt i dag",
+   "Rekkefølge for feilsøking"
+  ],
+  "answer": "Spør deg hva som ble endret sist. Sjekk så i denne rekkefølgen: strøm og sikring, jording, kontakter og kabler du ser, og først da boksen eller innstillingene. Endre én ting om gangen og test på nytt."
+ },
+ "el-battery-drain": {
+  "ask": [
+   "Batteriet lades ut når traktoren står",
+   "Noe tapper batteriet om natta",
+   "Død etter helga",
+   "Starter ikke etter noen dager siden styringen kom på"
+  ],
+  "answer": "Noe står på. Sjekk at styreboksen får strøm gjennom en bryter. For å finne det, få målt strømmen ved batteriet med alt av, og trekk så ut én sikring om gangen til den faller."
+ },
+ "el-can-60-ohm": {
+  "ask": [
+   "Hvordan sjekker jeg motstanden på CAN-bussen?",
+   "Test av CAN-terminering",
+   "Hva skal jeg måle mellom CAN high og low?",
+   "ISOBUS-bussen er død, hva måler jeg?"
+  ],
+  "answer": "Med strømmen av, mål mellom CAN high og CAN low. Omtrent 60 ohm er riktig: to endemotstander på 120 ohm. Omtrent 120 betyr at en mangler eller er defekt, omtrent 40 en for mye, nær null kortslutning, ingen verdi brudd."
+ },
+ "el-ethernet-cable": {
+  "ask": [
+   "Ingen forbindelse på nettverkskabelen",
+   "Lampa på nettverksporten lyser ikke",
+   "Boksen og nettbrettet ser ikke hverandre",
+   "Plugget i kabelen og ingen lys ved kontakten"
+  ],
+  "answer": "Mørk lampe betyr ingen fysisk forbindelse: sjekk at begge ender har strøm, skyv pluggene inn til de klikker, og prøv en annen kabel. Nettverkskabel kan være opptil 100 m, men i hytta er risting og bøyde pinner det vanlige."
+ },
+ "el-wifi-range": {
+  "ask": [
+   "WiFi rekker ikke ut på jordet",
+   "Svakt WiFi i hytta",
+   "Signalet forsvinner bak låven",
+   "2,4 eller 5 GHz"
+  ],
+  "answer": "WiFi vil ha fri sikt; metall, vegger og avstand kutter det fort. 2,4 GHz når vanligvis lenger enn 5 GHz. På jordet bruker du nettdeling fra telefonen eller et modem i hytta, ikke ruteren på gården."
+ },
+ "el-usb-12v": {
+  "ask": [
+   "Ikke koble USB og 12 V samtidig",
+   "Flashe kortet over USB",
+   "Kan laptopen kobles til når boksen har strøm?",
+   "Oppdatere firmware i styrekortet på traktoren"
+  ],
+  "answer": "På det vanlige AgOpenGPS All-in-One-kortet: ikke koble USB til Teensyen mens kortet har 12 V, det kan ødelegge. Slå av 12 V først, med mindre kortet er bygd om for det eller du bruker en USB-isolator."
+ },
+ "iso-what": {
+  "ask": [
+   "Hva er ISOBUS?",
+   "Forklar ISOBUS enkelt",
+   "Hva betyr ISOBUS-merket på sprøyta?",
+   "Én plugg for alt, hvordan?"
+  ],
+  "answer": "Et felles språk for traktorer, redskaper og terminaler, fastsatt i ISO 11783, så én skjerm kan styre redskaper av ulike merker. Ikke alle enheter har alle funksjoner: bare det alle delene støtter, virker."
+ },
+ "iso-ut": {
+  "ask": [
+   "Hva er en Universal Terminal?",
+   "UT eller VT på skjermen",
+   "Hvorfor dukker redskapsmenyen opp hos meg?",
+   "Virtuell terminal"
+  ],
+  "answer": "UT, også kalt virtuell terminal, er skjermen som viser redskapets egne sider og tar imot trykkene dine. Redskapet sender sidene til den, så én terminal kan kjøre mange redskaper."
+ },
+ "iso-task-controller": {
+  "ask": [
+   "Hva er TC-BAS, TC-GEO og TC-SC?",
+   "Nivåene i Task Controller",
+   "Hva trenger jeg for automatiske seksjoner på ISOBUS?",
+   "Tre slags oppgavestyring, hvilken for variabel mengde?"
+  ],
+  "answer": "TC-BAS registrerer summer for arbeidet som er gjort. TC-GEO jobber med posisjoner, som tildelingskart. TC-SC kobler seksjoner automatisk etter posisjon og overlapp. Både terminal og redskap må ha den du vil ha."
+ },
+ "iso-aux": {
+  "ask": [
+   "Bruke joysticken til redskapet",
+   "Hva er AUX-N?",
+   "Knappene på spaken gjør ingenting på redskapet",
+   "Folde sprøyta og koble seksjoner fra joysticken"
+  ],
+  "answer": "Hjelpestyring lar en joystick eller bryterboks betjene funksjoner på redskapet; du tildeler dem på terminalen. Det finnes en gammel, AUX-O, og en ny, AUX-N, og de virker ikke med hverandre. Begge sider må passe."
+ },
+ "iso-tim": {
+  "ask": [
+   "Hva er TIM?",
+   "Redskapet styrer traktoren",
+   "Kan pressa stoppe traktoren selv?",
+   "Kan redskapet endre farten på egen hånd?"
+  ],
+  "answer": "TIM, Tractor Implement Management, lar et redskap styre traktorfunksjoner som fart eller hydraulikkuttak. Både traktor og redskap må være sertifisert for det, og de sjekker hverandre før det går. Vær klar til å ta over."
+ },
+ "iso-stop-button": {
+  "ask": [
+   "Hva er ISOBUS-stoppknappen?",
+   "ISB-knappen",
+   "Stor rød knapp for redskapet",
+   "Hva slår ISB av når redskapssiden ikke vises?"
+  ],
+  "answer": "ISB, ISOBUS-snarveisknappen, slår av funksjoner på redskapet selv når siden til redskapet ikke vises. Hva den stopper, er ulikt fra redskap til redskap, så les bruksanvisningen og prøv den. Den er ingen full nødstopp."
+ },
+ "iso-aef-database": {
+  "ask": [
+   "Passer redskapet til traktoren min?",
+   "Sjekke i AEF-databasen",
+   "Virker disse to sammen i ISOBUS?",
+   "Skal kjøpe brukt såmaskin, hvilke funksjoner virker?"
+  ],
+  "answer": "Slå opp i AEF ISOBUS Database, på nett eller i appen: velg traktor, terminal og redskap, og den viser hvilke funksjoner som virker sammen. Produkter som står der er sertifisert; et som ikke står der kan virke, men er ikke bevist."
+ },
+ "iso-connectors": {
+  "ask": [
+   "Hvilke ISOBUS-kontakter finnes?",
+   "Den runde 9-pinners kontakten",
+   "Forskjellen på kontakten bak og i hytta",
+   "Stor rund kontakt bak og en liten inne, hva går hvor?"
+  ],
+  "answer": "Redskapet plugges i den 9-pinners kontakten bak; den slipper om draget løsner. Kontakten i hytta er til en terminal eller ekstra boks. Sett på lokket når den ikke brukes, og hold skitt og vann ute."
+ },
+ "iso-no-show": {
+  "ask": [
+   "Redskapet kommer ikke opp",
+   "ISOBUS-redskapet vises ikke",
+   "Plugget i og skjermen er tom",
+   "Sprøyta er tilkoblet men ingen side kommer"
+  ],
+  "answer": "Vent først: første innlasting av et redskap kan ta flere minutter. Sjekk så at pluggen er helt låst, pinnene rene, tenning og strøm til redskapet på, og sikringene. Start på nytt med den plugget i, og se at UT-funksjonen er slått på."
+ },
+ "iso-two-terminals": {
+  "ask": [
+   "Jeg har to ISOBUS-terminaler",
+   "Redskapet åpner på feil skjerm",
+   "Flytte redskapet til den andre skjermen",
+   "Velge terminal for redskapet"
+  ],
+  "answer": "Hver terminal har et nummer på bussen. Mange redskaper har en innstilling som «VT number» eller «preferred VT» som velger en av dem. Sett det i redskapets meny, eller slå av terminalfunksjonen på skjermen du ikke vil bruke."
+ },
+ "iso-isoxml": {
+  "ask": [
+   "Hva er ISO-XML og TASKDATA?",
+   "Laste inn jobb fra minnepinne",
+   "Terminalen finner ikke jobbfila",
+   "Ingen jobber etter eksport fra gårdsprogrammet"
+  ],
+  "answer": "ISO-XML er ISOBUS sitt filformat for skifter og jobber, med hovedfila TASKDATA.XML, vanligvis i en mappe som heter TASKDATA. Legg mappa øverst på pinnen. Blir den avvist, sjekk hvilken formatversjon terminalen tar."
+ },
+ "iso-prescription": {
+  "ask": [
+   "Hvordan bruker jeg et tildelingskart?",
+   "Variabel mengde etter kart",
+   "Sprederen skal endre mengde etter soner",
+   "Fikk gjødselkart, hva trengs for å følge det?"
+  ],
+  "answer": "Du trenger et redskap som tar imot mengdesignal, en terminal med TC-GEO eller egen kartfunksjon, og kartet i et format den leser, ISO-XML eller shapefile. Sjekk enheter og standardmengde, og følg med på første kjøring."
+ },
+ "iso-non-isobus": {
+  "ask": [
+   "Redskapet mitt har ikke ISOBUS",
+   "Gammel sprøyte, kan den brukes?",
+   "Seksjonskontroll på en gammel maskin",
+   "Ettermontere ISOBUS"
+  ],
+  "answer": "Sporføring og dekningskart virker med alle redskaper. Til automatiske seksjoner trengs elektriske ventiler og en styring som tar imot kommandoer: en ettermontert ISOBUS-jobbdatamaskin eller en seksjonsboks. Spør hva som passer maskinen din."
+ },
+ "tyre-pressure": {
+  "ask": [
+   "Hvilket trykk skal det være i traktordekkene?",
+   "Dekkene ser slappe ut",
+   "Hvor mange bar i bakhjulene?",
+   "Tungt redskap bak, hva pumper jeg til?"
+  ],
+  "answer": "Det finnes ikke ett tall. Finn vekta på hvert hjul og ta trykket fra dekkfabrikkens tabell for den lasta og farten. På jordet bruker du det laveste tabellen tillater, for grep og mindre pakking. Sjekk med kalde dekk."
+ },
+ "tyre-pressure-road": {
+  "ask": [
+   "Skal dekktrykket være ulikt på vei og jorde?",
+   "Må jeg pumpe opp før veikjøring?",
+   "Dekkene slites fort på asfalten",
+   "Halve dagen på vei, halve i ploging"
+  ],
+  "answer": "Ja, hvis dekktabellen sier det. Jordet vil ha lavt trykk for å spare jorda og få bedre grep; rask veikjøring trenger mer, mot varme og slitasje. For lavt for last eller fart skader dekket. Juster når du bytter jobb, eller bruk fabrikkens tall for det tyngste."
+ },
+ "ballast": {
+  "ask": [
+   "Hvor mye vekt skal det være foran og bak?",
+   "Fronten blir lett når jeg løfter",
+   "Trenger jeg hjulvekter?",
+   "Med såmaskina bak kjennes styringen som ingenting"
+  ],
+  "answer": "Bare så mye som jobben krever. Som rettesnor har en traktor med forhjulstrekk 35 til 40 prosent av vekta foran, en uten 25 til 35. Et montert redskap trenger mer foran, ellers kan du ikke styre. For mye vekt koster diesel og pakker jorda. Instruksjonsboka har tallene."
+ },
+ "wheel-slip-measure": {
+  "ask": [
+   "Hvordan måler jeg hjulslippet?",
+   "Spinner hjulene for mye?",
+   "Test av sluring",
+   "Gammel traktor uten slippmåler, hvordan regner jeg det ut?"
+  ],
+  "answer": "Merk et bakdekk og to punkter på jordet. Tell omdreiningene mellom dem med redskapet i arbeid, så en gang til med det løftet. Trekk det ene fra det andre, del på det første tallet og gang med 100. Med 10 omdreininger i arbeid og 9 løftet er det 10 prosent."
+ },
+ "wheel-slip-value": {
+  "ask": [
+   "Hvor mye hjulslipp er bra?",
+   "Hjulene spinner når jeg drar",
+   "Jeg har 20 prosent slipp, hva nå?",
+   "Skal hjulene aldri slure i harvinga?"
+  ],
+  "answer": "Litt slipp skal det være: omtrent 8 til 12 prosent med forhjulstrekk, 10 til 15 med tohjulstrekk, på jordet. Mer betyr legg på vekt, senk trykket innenfor dekktabellen, eller lett lasta. Under 8 prosent betyr vanligvis at du har for mye vekt."
+ },
+ "power-hop": {
+  "ask": [
+   "Traktoren hopper og spretter når den drar",
+   "Den galopperer i tørr jord",
+   "Stopp humpingen under tung trekking",
+   "Tørr stubb og hele traktoren begynner å sprette"
+  ],
+  "answer": "Lett av med en gang, hoppingen sliter på drivverket. Sett så alle dekk til tabelltrykket for vekta på hver aksel. Hopper en traktor med forhjulstrekk fortsatt, øk trykket foran, opptil dekkets maksimum, og hold bakhjulene lavt. Sjekk vektfordelingen også."
+ },
+ "four-wheel-drive": {
+  "ask": [
+   "Når bør jeg bruke firehjulstrekk?",
+   "Kan forhjulstrekket stå på hele dagen?",
+   "Framdekkene slites veldig fort",
+   "Våt åker og så hjem på veien, skal det stå på?"
+  ],
+  "answer": "Koble inn når du trenger trekk: våt eller løs jord, tung dragkraft, bakker, lasterarbeid på bløt mark. Koble ut på hardt underlag, der framdekkene slites fort og drivverket belastes. Koble inn slik boka sier, ikke i veifart."
+ },
+ "diff-lock": {
+  "ask": [
+   "Når bruker jeg differensialsperra?",
+   "Ett bakhjul spinner og det andre står",
+   "Låse bakakselen",
+   "Fast med ett hjul rundt, kan jeg bare tråkke inn sperra?"
+  ],
+  "answer": "Bruk den når et bakhjul begynner å slure, i lav fart. Ikke koble den inn mens ett hjul spinner fort og det andre står; stopp hjulene først. Slipp den før du svinger og bruk den aldri i veifart, ellers får du ikke styrt."
+ },
+ "hitch-draft-position": {
+  "ask": [
+   "Hva er trekkraftregulering og posisjonsregulering?",
+   "Hvilken spak bruker jeg til pløying?",
+   "Liften går opp og ned hele tiden",
+   "Slåmaskina hever og senker seg av seg selv"
+  ],
+  "answer": "Posisjonsregulering holder liften i én høyde: bruk den til slåmaskin, spreder, sprøyte og transport. Trekkraftreguleringen løfter og senker litt for å holde jevnt drag, til plog og kultivator. Vil du ha posisjon, sett trekkspaken helt ned."
+ },
+ "top-link": {
+  "ask": [
+   "Hvor langt skal toppstaget være?",
+   "Redskapet ligger ikke vannrett",
+   "Framsida på kultivatoren går dypere enn bakenden",
+   "Hvilket hull til toppstaget?"
+  ],
+  "answer": "Gjør det lengre eller kortere til ramma ligger vannrett i arbeidsdybde; riktig lengde er ulik for hvert redskap. Hullene på traktoren betyr også noe: et øvre hull gjør trekkreguleringen kvikkere, det nedre settet er vanlig uten den. Se begge bøkene."
+ },
+ "implement-attach": {
+  "ask": [
+   "Hvordan kobler jeg til et montert redskap trygt?",
+   "Boltene vil ikke treffe i hullene",
+   "Skal man stå imellom mens man rygger?",
+   "Alene og må få armene på tappene til sprederen"
+  ],
+  "answer": "Jobb på fast, flat grunn. Stå aldri mellom traktor og redskap uten at parkeringsbremsen er på, og stopp motoren før du setter i pinnene. Etter tilkobling, løft sakte og sjekk at ingenting klemmer, tar i hytta eller drar kraftoverføringsakselen fra hverandre."
+ },
+ "pto-speed": {
+  "ask": [
+   "540 eller 1000 på kraftuttaket, hva trenger jeg?",
+   "Akselen passer ikke på tappen",
+   "Hvor mange riller har 540?",
+   "Kjøpt brukt spreder, hvilket turtall?"
+  ],
+  "answer": "Bruk turtallet redskapet er bygd for, det står på det eller i boka. En 540-tapp har vanligvis 6 riller, en 1000-tapp 20 eller 21. Bruk aldri overgang for å koble dem: en 540-maskin kjørt på 1000 kan gå i stykker og slynge deler."
+ },
+ "pto-shaft-length": {
+  "ask": [
+   "Hvor lang skal kraftoverføringsakselen være?",
+   "Akselen smeller når jeg løfter",
+   "Må jeg kappe akselen?",
+   "På fullt ratt og løftet går den nesten fra hverandre"
+  ],
+  "answer": "Den må aldri gå i bunn, og må ha god overlapp når den er strukket, i hele løftet og svingen. Sjekk det sakte med motoren av. Vernet må dekke den i begge lengder og være kjettet. Kapp bare slik akselfabrikken sier."
+ },
+ "coupler-will-not-connect": {
+  "ask": [
+   "Hurtigkoblingen vil ikke inn",
+   "Slangen lar seg ikke skyve inn i uttaket",
+   "Trykk låst i slangen",
+   "Lå i sola siden i går og går ikke i"
+  ],
+  "answer": "Det står trykk låst inne. Senk redskapet, stopp motoren og rør spaken for det uttaket fram og tilbake. Gjør begge ender rene og skyv dem sammen. En slange som har ligget i sola holder også trykk. Løsne aldri en kobling under trykk: olja går gjennom huden."
+ },
+ "slow-lift": {
+  "ask": [
+   "Hydraulikken er treg eller svak",
+   "Liften klarer nesten ikke å løfte",
+   "Lasteren har ingen krefter",
+   "Plogen kommer sakte opp og rykker i dag tidlig"
+  ],
+  "answer": "Sjekk oljenivået først, så hydraulikkfilteret og sugesila. Rykkete bevegelse betyr at det kommer luft inn: se etter lekkasjer på sugesida. Er olje og filter i orden, få pumpa og overtrykksventilen trykktestet."
+ },
+ "hydraulic-oil-warm": {
+  "ask": [
+   "Må jeg varme opp hydraulikkolja?",
+   "Hydraulikken hugger en kald morgen",
+   "Starte og kjøre rett avgårde i frost?",
+   "Girkassa går tungt om vinteren"
+  ],
+  "answer": "Ja. La motoren gå på omtrent halvt turtall uten last før tungt arbeid; i mange traktorer mater samme olje girkasse og lift, og å kjøre den kald kan skade dem. Noen få minutter kan holde i mildvær, over 20 i streng frost. Boka oppgir tidene."
+ },
+ "hydraulic-oil-hot": {
+  "ask": [
+   "Hydraulikkolja blir veldig varm",
+   "Varsel om oljetemperatur",
+   "Spaken holdes og det hyler",
+   "Vifta og oljemotoren går hele dagen og olja er glovarm"
+  ],
+  "answer": "Hold ikke i en spak når sylinderen er i bunnen: olja presses da gjennom overtrykksventilen og blir varm. Rens oljekjøleren og silene, sjekk oljenivået, og se at redskapets mengdeinnstilling og returkobling stemmer med boka."
+ },
+ "hydraulic-leak": {
+  "ask": [
+   "Hvordan finner jeg en hydraulikklekkasje trygt?",
+   "Det drypper olje under traktoren",
+   "En fin sprut fra et rør",
+   "Kan jeg kjenne langs røret med hånda?"
+  ],
+  "answer": "Kjenn aldri etter med hånda: en nålefin stråle kan gå gjennom huden. Stopp motoren, senk redskapet, slipp trykket og se så. For å spore en sprut, før en pappbit langs ledningen. Skift skadde slanger; ikke lapp dem."
+ },
+ "save-fuel": {
+  "ask": [
+   "Hvordan bruker jeg mindre diesel?",
+   "Traktoren drikker diesel",
+   "Høyere gir og lavere turtall",
+   "Harver med stor traktor på full gass, finnes en billigere måte?"
+  ],
+  "answer": "Ved lett trekkarbeid, gir opp og ta gassen tilbake til 70 til 80 prosent av nominelt turtall: det sparer ofte omtrent 10 prosent. Ikke der kraftuttaket trenger sitt turtall. Ryker den svart eller tar den ikke turtall når du gir gass, gir ned."
+ },
+ "engine-does-not-crank": {
+  "ask": [
+   "Ingenting skjer når jeg vrir nøkkelen",
+   "Starteren bare klikker",
+   "Motoren går veldig sakte rundt",
+   "Død traktor i dag tidlig, lys men ikke motor"
+  ],
+  "answer": "Sjekk sperrene først: clutch eller brems inne, kraftuttak av, spaker i fri, sitt i setet. Klikking eller treg omdreining betyr svakt batteri eller dårlig kabel: rens og stram klemmene og lad det. Kortslutt aldri starterpolene, traktoren kan kjøre over deg."
+ },
+ "cranks-no-start": {
+  "ask": [
+   "Motoren går rundt men starter ikke",
+   "Den sveiver og sveiver uten å tenne",
+   "Godt batteri men ingen start",
+   "I går gikk den fint, i dag vil den ikke ta"
+  ],
+  "answer": "Sjekk at det er drivstoff og at krana er åpen, og tapp vann fra vannutskilleren. Tett filter eller luft i ledningene stopper den også, mest etter at tanken har gått tom. I kulda, vent til glødelampa slukker. Ikke start lenge; la starteren kjøle seg mellom forsøkene."
+ },
+ "bleed-fuel": {
+  "ask": [
+   "Tom for diesel, hvordan lufter jeg?",
+   "Luft i drivstoffsystemet",
+   "Den stanser etter nytt dieselfilter",
+   "Kjørte tom på vendeteigen og den går ikke"
+  ],
+  "answer": "Fyll tanken og åpne drivstoffkrana. Mange traktorer har håndpumpe eller lufter seg selv; ellers åpne lufteskruen ved filteret og pump til det ikke kommer bobler. Løsne aldri rørene til dysene: trykket der går gjennom huden. Boka viser skruen."
+ },
+ "cold-start": {
+  "ask": [
+   "Hvordan starter jeg diesel i sprengkulde?",
+   "Den vil ikke starte i kulda",
+   "Kan jeg sprute starthjelp i den?",
+   "Femten minus og den gamle traktoren bare hoster"
+  ],
+  "answer": "Bruk glødeplugger eller varmer og vent på lampa, eller sett i motorvarmeren noen timer. Hold batteriet oppladet og bruk vinterdiesel og vinterolje. Sprut aldri startgass i en motor med glødeplugger eller innsugsvarmer: den kan eksplodere."
+ },
+ "diesel-gelling": {
+  "ask": [
+   "Dieselen har tyknet i kulda",
+   "Dieselfilteret er fullt av voks",
+   "Starter og dør etter et minutt i frost",
+   "Kan jeg varme filteret med flamme?"
+  ],
+  "answer": "Bruk aldri flamme eller varmluftspistol på filter eller tank. Flytt traktoren inn i varmen eller vent på mildvær, og sett så i et nytt dieselfilter. Fyll vinterdiesel før frosten; et antigelmiddel hjelper å hindre det, men må i før dieselen vokser."
+ },
+ "water-in-diesel": {
+  "ask": [
+   "Det er vann i dieselen",
+   "Vannlampa eller glassbollen er full",
+   "Tappe vannutskilleren",
+   "Ser dråper og skitt i den lille koppen under filteret"
+  ],
+  "answer": "Med motoren av, åpne tappeskruen under vannutskilleren til det kommer rent drivstoff, og lukk forsiktig. Sjekk daglig. Kommer det stadig vann, er tanken eller lageret forurenset. Hold tanken full i kaldt, fuktig vær for å begrense kondens."
+ },
+ "overheating": {
+  "ask": [
+   "Motoren koker, hva gjør jeg?",
+   "Temperaturmåleren står på rødt",
+   "Damp fra panseret",
+   "Slår en varm dag og viseren går til topps"
+  ],
+  "answer": "Stopp arbeidet, parker trygt og la den gå på tomgang uten last noen minutter, og slå så av. Ikke åpne radiatorlokket mens det er varmt: skoldende damp spruter ut. Når den er kald, sjekk kjølevæske, viftereim og skitt i siler og radiator. Mangler væske eller reim, stopp straks."
+ },
+ "radiator-cleaning": {
+  "ask": [
+   "Hvordan renser jeg radiatoren?",
+   "Silene er fulle av agner",
+   "Støv tetter grillen",
+   "I halmarbeid kryper temperaturen oppover, hva skal renses?"
+  ],
+  "answer": "Stopp motoren først. Dra ut silene og rens dem, sjekk så kjølerne og radiatoren bak: kjølere for hydraulikk og klima tettes også. Bruk mild luft eller vann, en hard stråle bøyer lamellene. I støv sjekker du mange ganger om dagen."
+ },
+ "black-smoke": {
+  "ask": [
+   "Det kommer svart røyk fra eksosen",
+   "Ryker svart under belastning",
+   "Er svart røyk farlig?",
+   "Svarte skyer når jeg drar den tunge skålharva"
+  ],
+  "answer": "Svart røyk betyr for mye diesel i forhold til lufta. Gir ned eller lett lasta, og sjekk så luftfilteret. Ryker den fortsatt, få dieselkvaliteten og dysene sjekket."
+ },
+ "white-smoke": {
+  "ask": [
+   "Hvit røyk fra eksosen",
+   "Ryker hvitt ved start",
+   "Den hvite skyen forsvinner ikke",
+   "Hvit røyk kalde morgener, når bør jeg bekymre meg?"
+  ],
+  "answer": "Litt ved kaldstart som forsvinner når den blir varm er vanligvis ingenting. Hvit røyk som blir værende kan være uforbrent drivstoff fra en dårlig dyse eller dårlig diesel, eller kjølevæske som kommer inn i motoren. Synker kjølevæsken, stopp og få den sjekket."
+ },
+ "blue-smoke": {
+  "ask": [
+   "Blå røyk fra eksosen",
+   "Motoren brenner olje",
+   "Må stadig etterfylle og den ryker blått",
+   "Blårøyk etter oljeskiftet, fylte jeg for mye?"
+  ],
+  "answer": "Blå røyk er olje som brenner. Sjekk nivået: for mye olje, eller feil type, kan gi det. Er nivået riktig og det fortsetter, kan stempelringer eller ventiltetninger være slitt, så få noen til å se på den."
+ },
+ "oil-pressure-lamp": {
+  "ask": [
+   "Oljetrykklampa lyser",
+   "Rød oljekanne under arbeid",
+   "Lavt oljetrykk, kan jeg kjøre hjem?",
+   "Rødt oljelys blinket og ble stående midt på jordet"
+  ],
+  "answer": "Stopp motoren med en gang. Vent, sjekk så oljenivået på flatt underlag og se etter lekkasjer. Etterfyll om det er lavt. Lyser lampa selv om nivået er riktig, ikke kjør den: tau den eller ring en mekaniker, ellers kan motoren bli ødelagt."
+ },
+ "warning-lamps": {
+  "ask": [
+   "Hva betyr varsellampene?",
+   "Et lys tente seg i dashbordet",
+   "Må jeg stoppe for denne lampa?",
+   "Et rart oransje symbol lyser og den går fint"
+  ],
+  "answer": "Rødt betyr stopp nå og finn årsaken, oftest oljetrykk, temperatur eller bremser. Gult eller oransje betyr pass på og sjekk snart. En lampe som står på etter start må sjekkes. Slå opp symbolet i boka, merkene er ulike."
+ },
+ "charge-lamp": {
+  "ask": [
+   "Batterilampa lyser hele tiden",
+   "Dynamoen lader ikke",
+   "Rødt batterisymbol",
+   "Ladelampa gløder mens jeg jobber, er det trygt?"
+  ],
+  "answer": "Dynamoen lader ikke. Stopp snart og sjekk viftereima: en brukket eller slakk reim kan også gi overoppheting, så følg med på temperaturen. Sjekk kablene. Er reima i orden, få ladeanlegget reparert før batteriet går tomt."
+ },
+ "power-loss": {
+  "ask": [
+   "Traktoren har mistet kraften",
+   "Drar ikke det den gjorde før",
+   "Motoren kveles under belastning",
+   "Treg i flere dager og dør i bakker"
+  ],
+  "answer": "Begynn med luft og drivstoff: sjekk luftfilteret og indikatoren, så skitten eller lite diesel og dieselfilteret. Er motoren bare overbelastet, gir ned eller lett lasta."
+ },
+ "air-filter": {
+  "ask": [
+   "Hvor ofte skal luftfilteret renses?",
+   "Luftfilterindikatoren viser rødt",
+   "Blåse ut filterinnsatsen",
+   "Skal jeg banke filteret mot hjulet hver kveld?"
+  ],
+  "answer": "Ta det når indikatoren eller boka sier, ikke av vane: hver rens kan skade det. Bank det aldri. Blåser du det, bruk lavt trykk, høyst omtrent 2 bar, innenfra, og se så etter hull mot lyset. Bytt om det er skadet eller etter noen få rens."
+ },
+ "adblue": {
+  "ask": [
+   "Hva bør jeg vite om AdBlue?",
+   "AdBlue-en har frosset",
+   "Lagre AdBlue rent",
+   "Kan dunken stå i sola ved låven hele sommeren?"
+  ],
+  "answer": "Hold den lukket, ren og unna sola, helst under 25 grader. Bruk trakt og kanne til ingenting annet, skitt ødelegger eksosanlegget. Den fryser ved omtrent minus 11 og kan brukes igjen når den har tint. Skyll bort søl med vann."
+ },
+ "adblue-in-diesel": {
+  "ask": [
+   "Jeg fylte AdBlue i dieseltanken",
+   "Feil væske i drivstofftanken",
+   "Diesel i AdBlue-tanken",
+   "Det kom en skvett av den blå væsken i dieselen"
+  ],
+  "answer": "Ikke start motoren, eller stopp den straks om den går. AdBlue er mest vann og skader pumpe og dyser. Få tanken tømt og anlegget sjekket. Det samme om diesel havnet i AdBlue-tanken."
+ },
+ "dpf-regeneration": {
+  "ask": [
+   "Hva er regenerering, og kan jeg stoppe den?",
+   "Lampa for partikkelfilteret blinker",
+   "Parkert regenerering",
+   "Den vil rense filteret og jeg står i tørr stubb"
+  ],
+  "answer": "Eksosfilteret brenner av soten og blir veldig varmt. La det gjøre seg ferdig når det er trygt, og ikke utsett det gang på gang. Vil den rense mens du står stille, kjør først ut i åpent lende, unna halm, tørr avling og bygg, og start det som boka sier."
+ },
+ "greasing": {
+  "ask": [
+   "Hvor ofte skal jeg smøre?",
+   "Hvilke smørenipler skal jeg fylle?",
+   "Boltene piper",
+   "Smører bare når jeg husker det, hva er en god rutine?"
+  ],
+  "answer": "Følg smøreskjemaet i boka: forakselens ledd og spindler, løftestagene, liften og kraftuttaksleddene er vanlige punkter, ofte hver 50 timer. Smør oftere i vått og søle, og etter vask. Litt på hvert punkt holder."
+ },
+ "daily-check": {
+  "ask": [
+   "Hva bør jeg sjekke hver morgen?",
+   "Før jeg drar ut med traktoren",
+   "Runde rundt traktoren",
+   "En rask rutine så ingenting overrasker meg"
+  ],
+  "answer": "Gå rundt: dammer under, motorolje, kjølevæske, hydraulikkolje og diesel, dekk og hjulmuttere, viftereim, vern og kraftuttaksdeksel, lys, belte og slokkeapparat. Prøv så bremser og styring, og se at lampene slukker."
+ },
+ "winter-storage": {
+  "ask": [
+   "Hvordan lagrer jeg traktoren over vinteren?",
+   "Den skal stå ubrukt i månedsvis",
+   "Sette bort maskinen",
+   "Treskertraktoren står til våren, hva gjør jeg nå?"
+  ],
+  "answer": "Vask den, fyll dieseltanken, sjekk frostvæsken og bytt gammel motorolje. Smør, og ha fett på blanke stempelstenger. Pump dekkene litt hardere. Lad batteriet og hold det oppladet, eller ta det ut. La clutchen stå utkoblet om boka råder til det."
+ },
+ "battery-charging": {
+  "ask": [
+   "Hvordan lader jeg traktorbatteriet?",
+   "Batteriet er flatt etter lang stans",
+   "Etterfylle vann på batteriet",
+   "Kan jeg lade i lukket skur om natta?"
+  ],
+  "answer": "Lad luftig, unna gnister og flammer: det avgir gass som kan eksplodere. Sett på og ta av klemmene bare med laderen av. Lad aldri et frosset batteri. Har det cellelokk, må syra dekke platene; etterfyll med destillert vann."
+ },
+ "jump-start": {
+  "ask": [
+   "Hvordan hjelpestarter jeg en traktor?",
+   "Starte med startkabler",
+   "Hvilken kabel først?",
+   "Flatt batteri på tunet og naboen har kommet med pickup"
+  ],
+  "answer": "Bare samme spenning, kjøretøyene skal ikke røre hverandre, i fri, med bremsene på. Rød til flatt batteris pluss, så hjelperens pluss; svart til hjelperens minus, så til blankt metall på den døde traktoren unna batteriet. Ta av i motsatt rekkefølge. Start aldri et frosset batteri; start fra setet."
+ },
+ "air-conditioning": {
+  "ask": [
+   "Klimaanlegget kjøler ikke",
+   "Hytta er som en bakerovn",
+   "Kondensatoren er tett",
+   "Kjølingen blåser nesten ikke kaldt siden skuren begynte"
+  ],
+  "answer": "Rens kondensatorsila foran og friskluft- og resirkulasjonsfilteret i hytta; tette filtre er den vanlige årsaken. Sjekk kompressorreima. Er det fortsatt varmt, få en fagperson til å sjekke kjølemiddelet."
+ },
+ "cab-filter": {
+  "ask": [
+   "Hvilket hyttefilter trengs ved sprøyting?",
+   "Det lukter sprøytemiddel i hytta",
+   "Kullfilter til hytta",
+   "Holder det vanlige pollenfilteret når jeg sprøyter?"
+  ],
+  "answer": "Et støvfilter stopper ikke damp. Til sprøyting bruker du et aktivkullfilter om hytta og etiketten krever det, og bytt som fabrikken sier, ofte hver sesong. Ikke vent til det lukter. Lagre det i pose."
+ },
+ "steering-play": {
+  "ask": [
+   "Hvor mye dødgang i styringen er for mye?",
+   "Rattet er slarkete",
+   "Den vandrer på veien",
+   "Kan slark forstyrre autostyringen?"
+  ],
+  "answer": "Det betyr noe: slark kan få autostyringen til å vandre eller jakte. Vri rattet forsiktig fram og tilbake og se på hvert ledd fra styresnekka til hjulene: stag, kuleledd, akselopplagring, nav. Skift eller stram det som beveger seg før du stiller inn styringen."
+ },
+ "kingpin-wear": {
+  "ask": [
+   "Hvordan sjekker jeg slitasje i forakselen?",
+   "Framhjulet slingrer",
+   "Slitte parallellstagender",
+   "Dekkene slites rart og det banker foran i svinger"
+  ],
+  "answer": "Parker trygt, brems på, motor av, og støtt opp akselen så hjulet er fri fra bakken. Vipp hjulet opp og ned og skyv det sidelengs mens du ser på spindelbolter, lager og stagender. Tydelig slark må repareres; ny smøring bare skjuler det."
+ },
+ "wheel-nuts": {
+  "ask": [
+   "Når skal hjulmutterne etterstrammes?",
+   "En hjulmutter er løs",
+   "Moment på hjulmutterne",
+   "Byttet sporvidde i går, holder det å stramme én gang?"
+  ],
+  "answer": "Etter alt arbeid på hjulene, etterstram etter de første timene i arbeid, og igjen til mutterne sitter fast, og sjekk ofte på ny traktor. Bruk momentnøkkel og tallet i boka, det varierer mellom modell og aksel. Kjør aldri med løst hjul."
+ },
+ "towing": {
+  "ask": [
+   "Hvor fester jeg slepetau på traktoren?",
+   "Traktoren sitter fast, dra den løs",
+   "Kjetting i toppstaget?",
+   "Dra en tung henger opp av grøfta, hvor er det trygt?"
+  ],
+  "answer": "Dra bare fra trekkstanga eller fabrikkens slepepunkt. Aldri fra toppstaget, bakakselen eller noe over trekkstanga: traktoren kan gå rundt bakover på et øyeblikk. Dra mykt, uten rykk, og hold folk godt unna kjettingen."
+ },
+ "trailer-coupling": {
+  "ask": [
+   "Hvordan kobler jeg hengeren til og fra trygt?",
+   "Koble på tilhenger",
+   "Koble fra hengeren i bakke",
+   "Rygger til hengeren alene, hva er trygg rekkefølge?"
+  ],
+  "answer": "Før du går imellom, sett på parkeringsbremsen, stopp motoren og ta ut nøkkelen. Etter tilkobling, sjekk at bolten eller låsen er på plass og gjør et forsiktig rykketest. Før du kobler fra, brems og kil fast hengeren så den ikke kan trille."
+ },
+ "air-brakes": {
+  "ask": [
+   "Hvordan kobler jeg til luftbremsene på hengeren?",
+   "Røde og gule luftslanger",
+   "Bremsene på hengeren slipper ikke",
+   "Stor henger med to luftslanger, hva går hvor?"
+  ],
+  "answer": "Sett begge parkeringsbremser først. Rens koblingene, koble gul, bremsesignalet, og så rød, mating. Beveger hengeren seg, ta av rød straks. La trykket bygge seg opp og prøv bremsene før veien. Koble fra bare med hengerens parkeringsbrems på."
+ },
+ "air-tank-drain": {
+  "ask": [
+   "Skal jeg tømme lufttanken på hengeren?",
+   "Det kommer vann av lufttanken",
+   "Bremsene fryser om vinteren",
+   "Kan det være vann i bremsene i frosten?"
+  ],
+  "answer": "Ja. Trykkluft etterlater vann og olje i tankene, som kan ødelegge eller fryse bremsene. Åpne tappekrana under hver tank jevnlig, daglig i fuktig eller frostig vær, til det bare kommer luft, og lukk."
+ },
+ "slope-tractor": {
+  "ask": [
+   "Hvordan kjører jeg trygt i bratt terreng?",
+   "Jordet er veldig bratt",
+   "Velter jeg her?",
+   "Nedoverbakke med full henger"
+  ],
+  "answer": "Bruk beltet, og kjør bare traktor med førerhytte som tåler velt. Hold deg unna våte eller frosne bakker og grøftekanter. Snu oppover, og kjør rett nedover i et lavt gir som du valgte på toppen, aldri i fri. Er du i tvil, la den teigen ligge."
+ },
+ "power-line-contact": {
+  "ask": [
+   "Maskinen har kommet borti en strømledning",
+   "Bommen henger fast i ledningene",
+   "Det gnistrer fra luftledningen, hjelp",
+   "Sprøyta slo opp i linja og jeg sitter i traktoren"
+  ],
+  "answer": "Bli i hytta og hold alle unna. Kjør maskinen løs fra ledningen hvis du kan. Ring nettselskapet og nødnummeret. Bare hvis det brenner: hopp langt ut med samlede bein, ta aldri i maskinen og bakken samtidig, og kom deg bort i små hopp med samlede bein. Ikke gå tilbake før det er meldt at linja er strømløs."
+ },
+ "power-line-avoid": {
+  "ask": [
+   "Hvordan holder jeg meg unna luftledninger?",
+   "Det går en kraftlinje over jordet",
+   "Hvor høy kan maskinen være under linja?",
+   "Folde ut bommen under strømledninger"
+  ],
+  "answer": "Finn ledningene før du begynner, og legg kjøreruta og grindene utenom. Fold bommer ut og inn, tipp og løft lass godt unna dem. Regn hver ledning som strømførende. Ikke bedøm avstanden med øyet: spør netteieren hvor nær du kan komme."
+ },
+ "electric-shock": {
+  "ask": [
+   "Noen har fått strøm i seg",
+   "Han holder fortsatt i den strømførende kabelen",
+   "Førstehjelp ved strømulykke",
+   "Kameraten min sitter fast i en skadet skjøteledning"
+  ],
+  "answer": "Ring nødnummeret. Hold deg langt unna en høyspentlinje. Ved stikkontakt eller kabel: ikke ta i personen mens strømmen står på, slå den av først. Kan du ikke, still deg på noe tørt og skyv kabelen bort med en tørr trekost. Puster personen ikke, start brystkompresjoner. Selv om alt virker bra: til lege."
+ },
+ "pto-entanglement": {
+  "ask": [
+   "Noen sitter fast i kraftoverføringsakselen",
+   "Klærne har snurret seg rundt akselen",
+   "Hjelp, akselen har tatt tak i ham",
+   "Far henger fast i spredertrekket og traktoren går"
+  ],
+  "answer": "Stopp motoren, ta ut nøkkelen og ring nødnummeret. Drei aldri akselen tilbake med motoren, og la redningsmannskapet få personen løs. Trykk hardt på store blødninger. Hold personen varm og i ro. Puster personen ikke, start brystkompresjoner."
+ },
+ "pto-safety": {
+  "ask": [
+   "Hvordan unngår jeg skade ved kraftuttaket?",
+   "Vernet på akselen er ødelagt",
+   "Kan jeg skritte over akselen når den går?",
+   "Løse klær nær drivverket"
+  ],
+  "answer": "Akselen vikler inn klær på under ett sekund. Slå av kraftuttaket og stopp motoren før du går nær, renser eller justerer. Skritt aldri over en aksel som går. Ta aldri av vernet, og skift det hvis det er ødelagt. Bruk tettsittende klær og sett opp langt hår."
+ },
+ "unblock-machine": {
+  "ask": [
+   "Pressa eller slåmaskinen har gått tett, hvordan rensker jeg?",
+   "Noe sitter fast i skjærebordet",
+   "Kan jeg la den gå og dra det ut?",
+   "Dra ut hyssing som har snurret seg"
+  ],
+  "answer": "Dra aldri i det mens noe kan bevege seg. Koble ut drivverket, stopp motoren, ta ut nøkkelen og vent til alt står helt stille. Støtt opp det som er løftet. Så renser du, helst med et verktøy."
+ },
+ "under-raised-implement": {
+  "ask": [
+   "Kan jeg jobbe under et løftet redskap?",
+   "Bytte spisser under plogen",
+   "Holder hydraulikken det oppe godt nok?",
+   "Jeg må smøre noe under mens det bare henger i liften"
+  ],
+  "answer": "Ikke når bare hydraulikken holder det: det kan sige eller falle brått. Sett det på solide bukker eller klosser, stopp så motoren og ta ut nøkkelen før du går under."
+ },
+ "tractor-tipping": {
+  "ask": [
+   "Hva gjør jeg hvis traktoren begynner å velte?",
+   "Nå går den over",
+   "Skal jeg hoppe av?",
+   "Hjulene på oversida letter i skråningen"
+  ],
+  "answer": "Bli i hytta, hold hardt i rattet og ikke prøv å hoppe ut. Beltet holder deg inne i ramma som verner deg, så ta det på før noe skjer. Uten hytte eller veltebøyle er det ingenting som verner deg: hold deg unna skråninger. Ha aldri løst verktøy i hytta: det flyr rundt."
+ },
+ "overturn-casualty": {
+  "ask": [
+   "En traktor har veltet over noen",
+   "Han ligger klemt under traktoren",
+   "Traktoren ligger opp ned i grøfta",
+   "Fant naboen under veltet traktor og motoren går"
+  ],
+  "answer": "Ring nødnummeret. Gå bort til traktoren fra oversida av bakken, aldri fra den siden den kan rulle mot, og se opp for brann i drivstoff som renner ut. Stopp motoren hvis du når den trygt, og kil fast hjulene så ingenting ruller videre. Ikke løft traktoren, overlat det til redningsmannskapet. Trykk på blødninger og følg med på pusten."
+ },
+ "machine-fire": {
+  "ask": [
+   "Traktoren eller treskeren brenner",
+   "Røyk og flammer fra motorrommet",
+   "Det tok fyr i rundballepressa",
+   "Det lukter svidd, og jeg ser flammer ved eksosrøret på treskeren"
+  ],
+  "answer": "Stopp, slå av motoren, kom deg ut og ring nødnummeret. Bruk slokkeapparat bare på en liten brann, og med rømningsveien bak deg. Hold god avstand, på den sida vinden kommer fra, så røyk og flammer går bort fra deg: dekk og slanger kan sprekke."
+ },
+ "fire-prevention": {
+  "ask": [
+   "Hvordan hindrer jeg at treskeren tar fyr?",
+   "Støv og agner samler seg på motoren",
+   "Hvilke slokkeapparater bør jeg ha med?",
+   "Det er tørt og vind denne uka, hva gjør jeg mot brannfare?"
+  ],
+  "answer": "Blås vekk agner og støv hver dag, mest ved eksos og motor. Tett lekkasjer av drivstoff og olje, og se etter varme lagre og skadde ledninger. Ha to slokkeapparater på treskeren, og ha en traktor med skålharv i nærheten til å lage branngate."
+ },
+ "oil-injection": {
+  "ask": [
+   "Hydraulikkolje har sprutet inn i huden",
+   "En nålehull-lekkasje stakk meg i fingeren",
+   "Fettpressa skjøt inn i hånda",
+   "Bare en liten prikk fra slangen, må jeg til lege?"
+  ],
+  "answer": "Dra på sykehus med en gang, selv om det ser lite ut og ikke gjør vondt: det må opereres, og venter du, kan du miste hånda. Ikke klem på det, ingen is, ikke spis eller drikk. Si at olje er skutt inn med høyt trykk, og ta med navnet på olja."
+ },
+ "chemical-in-eye": {
+  "ask": [
+   "Jeg fikk kjemikalier i øyet",
+   "Sprøytemiddel i øynene",
+   "Gjødselløsning sprutet i øyet, det svir",
+   "Det skvatt opp under fylling og ett øye brenner"
+  ],
+  "answer": "Hold øyet under rolig rennende vann med en gang, i minst 20 minutter, med øyelokkene åpne, så det renner bort fra det andre øyet. Ta ut kontaktlinser hvis det går lett. Få noen til å ringe nødnummeret imens. Ta med etiketten."
+ },
+ "chemical-on-skin": {
+  "ask": [
+   "Jeg sølte plantevernmiddel eller syre på huden",
+   "Klærne er gjennomvåte av kjemikalier",
+   "Etseskade på armen",
+   "Kanna sprakk og det rant ned i støvelen"
+  ],
+  "answer": "Ring nødnummeret. Ta på hansker, ta av klær med kjemikalier på, og børst tørt pulver av huden. Skyll så med rikelig rennende vann i omtrent en time. Ikke smør eller legg noe annet på. Ta vare på etiketten til legen."
+ },
+ "slurry-gas": {
+  "ask": [
+   "Noen har falt om ved gjødselkummen",
+   "Jeg blir svimmel mens jeg rører gylle",
+   "Det lukter råtne egg i fjøset",
+   "Kameraten ligger bevisstløs ved tanken mens røreren går"
+  ],
+  "answer": "Ikke gå inn: de som går inn for å hjelpe, dør også. Bli i frisk luft, ring nødnummeret og si at det er gjødselgass. Før du rører, velg en dag med vind, få ut folk og dyr, åpne alt og hold deg unna de første 30 minuttene. Du kan ikke stole på nesa."
+ },
+ "silo-gas": {
+  "ask": [
+   "Er silogass farlig etter innlegging?",
+   "Gulaktig dis eller klorlukt ved siloen",
+   "Når kan jeg klatre inn i tårnsiloen?",
+   "Vi la inn mais for noen dager siden og noen vil jevne den"
+  ],
+  "answer": "Ja, den kan drepe, og skaden kan vise seg først timer etterpå. Den dannes de tre første ukene etter innlegging: hold deg ute, og luft siloen før noen går inn. Har du pustet den inn, dra til lege straks, selv om du føler deg frisk. Ligger det noen der inne, ikke gå inn: ring nødnummeret."
+ },
+ "grain-bin": {
+  "ask": [
+   "Kan jeg gå ned i kornsiloen?",
+   "Kornet har lagt seg i bro og renner ikke",
+   "Noen synker ned i kornet",
+   "Utløpet er tett og jeg vil klatre ned og stake"
+  ],
+  "answer": "Nei: korn i bevegelse drar deg under på sekunder, og ei skorpe kan briste. Slå av skruen, lås den, og fjern tettingen utenfra. Sitter noen fast: skruen av, ikke klatre inn, ring nødnummeret, og la luftevifta gå uten varme."
+ },
+ "heatstroke": {
+  "ask": [
+   "Noen har fått heteslag",
+   "Han er forvirret og glovarm",
+   "Jeg blir uvel og svimmel i varmen",
+   "Medhjelperen svetter ikke lenger og snakker tull"
+  ],
+  "answer": "Forvirret, varm hud, kramper eller bevisstløs: ring nødnummeret, få personen inn i skyggen og kjøl ned straks med våte kluter og vifting. Er personen bevisstløs men puster, legg i stabilt sideleie. Bare svimmel og svett: skygge, vann å drikke, kjøl huden, og ring hvis det ikke er bedre etter 30 minutter."
+ },
+ "sting-allergy": {
+  "ask": [
+   "Stukket av veps og hovner opp",
+   "Allergisk mot bistikk",
+   "Halsen snører seg etter et stikk",
+   "Leppene hovner og det er tungt å puste"
+  ],
+  "answer": "Tung pust, hoven hals eller tunge, eller følelse av å skulle besvime: sett adrenalinpennen straks hvis det finnes en, og ring nødnummeret. Ligg ned med beina høyt, eller sitt hvis det er tungt å puste, og ikke reis deg. Fjern insektets brodd fra huden. Er det ikke bedre etter 5 minutter, bruk en ny penn."
+ },
+ "severe-bleeding": {
+  "ask": [
+   "Kraftig blødning, hva gjør jeg?",
+   "Et dypt kutt som ikke stopper",
+   "Blodet spruter ut",
+   "Skar meg på slåmaskinkniven og er alene"
+  ],
+  "answer": "Trykk hardt på såret med en ren klut og ikke slipp. Ring nødnummeret, telefonen på høyttaler. La det som står fast i såret være, og trykk ved siden av. Blir kluten gjennombløt, ta en ny og trykk hardere. Blør en arm eller et bein fortsatt mye, spør på telefonen om turniké."
+ },
+ "burns": {
+  "ask": [
+   "Hvordan behandler jeg en brannskade?",
+   "Brant meg på det varme eksosrøret",
+   "Kokende kjølevæske over armen",
+   "Tok på manifolden og huden får blemmer, skal jeg smøre på fett?"
+  ],
+  "answer": "Hold det under kjølig rennende vann i 20 minutter. Ta av ringer og klær nær det, men ikke noe som sitter fast. Legg så plastfolie løst over. Ingen krem, ikke noe smør, ikke stikk hull på blemmer. Er det stort, dypt, i ansiktet, eller fra strøm eller kjemikalier, ring nødnummeret."
+ },
+ "working-alone": {
+  "ask": [
+   "Jeg jobber alene, hvordan er jeg trygg?",
+   "Ingen vet hvor jeg er",
+   "Alenearbeid utenfor mobildekning",
+   "Jeg sprøyter sent langt unna, hva bør jeg avtale hjemme?"
+  ],
+  "answer": "Si til noen hvor du skal og når du er tilbake, og avtal når du melder deg og hva de gjør om du ikke gjør det. Sørg for at du kan ringe etter hjelp hvis du skader deg. Spar risikojobber som tank- eller gyllearbeid til noen er sammen med deg."
+ },
+ "children": {
+  "ask": [
+   "Kan ungen sitte på i traktoren?",
+   "Barna leker på tunet",
+   "Sikkerhet for barn på gården",
+   "Poden vil sitte ved siden av meg når jeg kjører"
+  ],
+  "answer": "Små barn hører ikke hjemme på traktoren: de faller ut, forstyrrer deg eller tar i en spak. I mange land er det forbudt ved lov. Gi dem en inngjerdet lekeplass, unna arbeidet. Når du går fra en maskin, senk alt ned, sett på bremsen og ta ut nøkkelen."
+ },
+ "thunderstorm": {
+  "ask": [
+   "Det lyner mens jeg er ute på jordet",
+   "Det trekker opp til uvær",
+   "Er traktorhytta trygg i tordenvær?",
+   "Jeg hører torden og står ute med en gammel traktor uten hytte"
+  ],
+  "answer": "Stopp og gå inn i et hus eller ei lukket førerhytte av metall, med vinduene igjen, og ikke ta i metall. En åpen traktor verner deg ikke: gå fra den. Hold deg unna trær, stolper og ståltrådgjerder. Fortsett først når det har gått 30 minutter siden siste tordenskrall."
+ },
+ "road-wide-implement": {
+  "ask": [
+   "Hva må jeg sjekke før jeg kjører på veien?",
+   "Bredt redskap på offentlig vei",
+   "Må bremsepedalene låses sammen?",
+   "Skal gjennom bygda med brei harv i skumringa"
+  ],
+  "answer": "Fold sammen og lås redskapet, lås bremsepedalene sammen, difflåsen av, sikringspinnene i. Lys, varsellampe og saktegående-skilt skal være rene og synlige. Behold nok vekt foran til å styre. Sakk farten i svingene. Regler for bredde, følgebil og lys avhenger av landet."
+ },
+ "tiredness": {
+  "ask": [
+   "Jeg er trøtt men jobben må gjøres",
+   "Holder på å sovne bak rattet",
+   "Lange skurdager",
+   "Autostyring gjør meg døsig om natta, hva hjelper?"
+  ],
+  "answer": "Stopp når tankene begynner å drive: trøtthet gjør deg treg. En lur på omtrent 20 minutter hjelper, men våkn helt opp før du gjør noe risikabelt. Vær ekstra forsiktig mot slutten av dagen og mellom 2 og 6 om morgenen, og del på jobben."
+ },
+ "cpr": {
+  "ask": [
+   "Noen puster ikke",
+   "Hvordan gjør jeg hjerte-lungeredning?",
+   "Hjertet har stoppet, hva nå?",
+   "Far ligger der, svarer ikke og puster ikke"
+  ],
+  "answer": "Ring nødnummeret, telefonen på høyttaler. Legg personen på ryggen, sett begge hender midt på brystet og trykk 5 til 6 cm ned, to ganger i sekundet, uten pause. Send noen etter en hjertestarter: apparatet sier hva du skal gjøre. Fortsett til hjelpen kommer."
+ },
+ "unconscious": {
+  "ask": [
+   "Noen er bevisstløs men puster",
+   "Hvordan legger jeg noen i stabilt sideleie?",
+   "Hun har besvimt og våkner ikke",
+   "Han falt av hengeren og svarer ikke, men brystet går"
+  ],
+  "answer": "Ring nødnummeret. Legg personen på siden med hodet bøyd bakover, så luftveien holdes åpen; etter et fall, hold hode og rygg i en rett linje. Følg med på pusten hele tiden: stopper den, snu personen på ryggen og start brystkompresjoner. Ikke gi noe å drikke."
+ },
+ "heart-attack": {
+  "ask": [
+   "Er dette hjerteinfarkt?",
+   "Jeg har vondt i brystet",
+   "Trykk i brystet, vondt i venstre arm og svetter",
+   "Naboen holder seg til brystet og er grå i ansiktet"
+  ],
+  "answer": "Trykkende smerte i brystet, ofte ut i arm, hals eller kjeve, svette, tung pust: ring nødnummeret nå. Stopp traktoren, sett deg ned og len deg bakover, og ikke gjør noe mer. Ikke kjør selv. Blir noen bevisstløs og puster ikke, start brystkompresjoner."
+ },
+ "stroke": {
+  "ask": [
+   "Er det hjerneslag?",
+   "Munnen henger på den ene siden",
+   "Den ene armen er blitt svak",
+   "Far får ikke løftet armen og snakker utydelig"
+  ],
+  "answer": "Be personen smile, løfte begge armer og si en setning. Henger munnen på en side, synker en arm eller ordene blir rotete, ring nødnummeret straks, selv om det går over. Husk når det begynte. Ikke gi noe å spise eller drikke."
+ },
+ "choking": {
+  "ask": [
+   "Noen holder på å kveles",
+   "Det sitter noe fast i halsen",
+   "Satte maten i halsen, hjelp",
+   "Hun får ikke puste etter at hun svelget vrangt"
+  ],
+  "answer": "Kan personen hoste, la personen hoste. Hvis ikke, bøy personen framover og gi fem harde slag mellom skulderbladene. Still deg så bak med armene rundt personen og knyttneven over navlen, og gi fem harde støt inn og opp. Fortsett vekselvis med slag og støt, og ring nødnummeret. Et spedbarn skal aldri ha støtene i magen, men fem trykk midt på brystet. Blir personen bevisstløs, start brystkompresjoner."
+ },
+ "choking-baby": {
+  "ask": [
+   "Babyen min holder på å kveles",
+   "Baby kveles, fort",
+   "Babyen har svelget noe, blir blå og lager ikke en lyd",
+   "Hva gjør jeg når en baby under ett år får noe i halsen?"
+  ],
+  "answer": "Legg babyen med ansiktet ned langs låret ditt, støtt hodet og hold det lavt, og gi fem kraftige slag mellom skulderbladene med håndroten. Snu så babyen med ansiktet opp og trykk fem ganger kort og kraftig med to fingre midt på brystet. Fortsett vekselvis med slag og trykk, og ring nødnummeret. Trykk aldri på magen. Blir babyen bevisstløs, si det i telefonen: de forteller deg hva du skal gjøre."
+ },
+ "broken-bone": {
+  "ask": [
+   "Jeg tror beinet er brukket",
+   "Han har brukket leggen",
+   "Hun falt og klarer ikke å stå på foten",
+   "Kua sparket meg og armen står skjevt"
+  ],
+  "answer": "Hold det i ro slik det ligger, og støtt med en jakke eller pute over og under bruddet. Rett det aldri ut. Trykk en ren klut på et blødende sår. Kan personen ikke bevege seg, synes knokkelen, eller er hånd eller fot nummen, ring nødnummeret. Ellers dra til sykehus, og ikke spis eller drikk."
+ },
+ "hypothermia": {
+  "ask": [
+   "Noen er gjennomfrossen",
+   "Han falt i iskaldt vann",
+   "Hvordan varmer jeg opp en som er nedkjølt?",
+   "Vi fant ham i snøen, han er ganske døsig"
+  ],
+  "answer": "Få personen inn i varmen eller i le, ta av våte klær og pakk personen inn, hodet også. Er personen helt våken, gi varm drikke uten alkohol og noe søtt. Ikke varmt bad, ikke gnikking. Er personen forvirret eller døsig, ring nødnummeret."
+ },
+ "soil-dry-enough": {
+  "ask": [
+   "Er jorda tørr nok til å kjøre på?",
+   "Kan jeg ut på jordet etter en regnuke?",
+   "For vått til å jobbe?",
+   "Jorda ser fet ut, hvordan vet jeg at den er lagelig?"
+  ],
+  "answer": "Grav til arbeidsdybde og klem en neve. Kan du rulle den til en tynn pølse på omtrent 3 mm uten at den smuldrer, hold deg unna: du ville smurt og pakket den. Smuldrer den, er den lagelig. Sjekk under overflaten også, tørt på toppen kan skjule våt jord."
+ },
+ "compaction-signs": {
+  "ask": [
+   "Hvordan ser jeg at jorda er pakket?",
+   "Vann står i hjulsporene",
+   "Røttene går sidelengs, hva er galt?",
+   "Noen striper er svake hvert år og jorda er hard som tegl"
+  ],
+  "answer": "Se etter vann i spor og på vendeteigen, klumper som er harde og svake eller ujevne planter. Grav et hull: et tett lag og røtter som bøyer sidelengs viser det. En pinne skjøvet ned i fuktig jord møter også det harde laget."
+ },
+ "compaction-prevent": {
+  "ask": [
+   "Hvordan unngår jeg å pakke jorda?",
+   "Maskinene ødelegger jorda mi",
+   "Mindre jordpakking",
+   "Tung redskap hele sesongen, hvordan skader vi strukturen minst?"
+  ],
+  "answer": "Hold deg fremfor alt unna våt jord. Kjør i de samme sporene, for det meste av skaden skjer ved første overkjøring. Kjør dekkene på lavest trykk fabrikken tillater, og la kornvogner og lastebiler stå på kanten av jordet."
+ },
+ "axle-load": {
+  "ask": [
+   "Pakker tung aksel undergrunnen?",
+   "Er den lastede hengeren for tung for jordet?",
+   "Hvor tung kan en aksel være?",
+   "Brede myke dekk på gjødselvogna, da teller vel ikke vekta?"
+  ],
+  "answer": "Lavt dekktrykk verner mest det øverste laget. Nede i dybden er det vekta på hver aksel som teller. På fuktig jord, prøv å holde deg under omtrent 6 tonn per aksel; rundt 10 tonn pakker nesten alltid undergrunnen, og den skaden varer i årevis."
+ },
+ "plough-pan": {
+  "ask": [
+   "Hva gjør jeg med plogsåle?",
+   "Hardt lag rett under pløyedybden",
+   "Skal jeg dypløsne eller ikke?",
+   "Det er en hard bunn på tretti centimeter etter samme dybde hvert år"
+  ],
+  "answer": "Grav først og finn hvor dypt det harde laget ligger. Løsne bare når jorda er tørr, og bare litt under sålen. Løsnet jord pakkes lett igjen, så endre det som forårsaket det: arbeid på våt jord, samme dybde hvert år, tung trafikk."
+ },
+ "spade-test": {
+  "ask": [
+   "Hvordan gjør jeg en spadetest?",
+   "Jeg vil se på jordstrukturen",
+   "Grave og sjekke jorda",
+   "Vurdere jorda med bare en spade uten laboratorium"
+  ],
+  "answer": "Når jorda er fuktig, grav ut en spadedyp klump og bryt den opp med hendene. Små avrundede gryn, porer og mange røtter er bra. Store, skarpe, tette klumper som brekker hardt er dårlig. Sammenlign et godt sted, som en jordekant, med et dårlig."
+ },
+ "soil-texture-feel": {
+  "ask": [
+   "Hvordan kjenner jeg jordarten med fingrene?",
+   "Er det leire eller lettleire?",
+   "Fingerprøven for jord",
+   "Ingen prøvesvar, vil vite hvor tung jorda er"
+  ],
+  "answer": "Fukt litt jord, kna den glatt og press ut en strimmel mellom tommel og pekefinger. Sand gir ingen, lettleire en kort på omtrent 2,5 cm, leire en lang på 5 cm eller mer. En laboratorieprøve gir nøyaktig svar."
+ },
+ "sand-or-clay": {
+  "ask": [
+   "Hva betyr jordarten for arbeidet?",
+   "Forskjell på sandjord og leirjord",
+   "Hvorfor sår naboen før meg?",
+   "Sandbakke og tung bunn, hvordan oppfører de seg ulikt?"
+  ],
+  "answer": "Sand drenerer fort, varmes tidlig og blir tørr og næringsfattig. Leire holder på vann og næring, men varmes sakte, smøres når den er våt og er hard når den er tørr. Silt er fruktbar, men pakkes og skorper lett. Lettleire er enklest."
+ },
+ "crust": {
+  "ask": [
+   "Det ble skorpe etter styrtregn",
+   "Spirene kommer ikke gjennom",
+   "Bryte skorpa før avlingen kommer opp",
+   "Overflaten er tett etter såing, bør jeg gjøre noe?"
+  ],
+  "answer": "Grav opp noen spirer for å se om de står fast under den harde huden. En lett overkjøring med rotorhakke eller liknende lett redskap kan bryte skorpa. Gjør det tidlig, forsiktig, og se bak deg at du ikke drar opp eller kutter planter."
+ },
+ "ph-target": {
+  "ask": [
+   "Hvilken pH bør jorda ha?",
+   "Er jorda mi for sur?",
+   "pH for hvete og gras",
+   "Laben sier 5,4, er det et problem?"
+  ],
+  "answer": "For de fleste åkervekster på mineraljord, sikt mot omtrent 6,5, for gras omtrent 6 til 6,3. Sukkerbete, bygg og kløver liker opptil 7. Myrjord går godt lavere, omtrent 5,3 til 6. Kalk når en jordprøve viser at du ligger under."
+ },
+ "liming": {
+  "ask": [
+   "Hvordan skal jeg kalke?",
+   "Hvor mye kalk på en gang?",
+   "Spre kalk på sur jord",
+   "Må kalke mye etter jordprøven, kan alt på i ett?"
+  ],
+  "answer": "Gå etter en fersk jordprøve. Arbeid kalken ned i bearbeidet jord. Der du ikke arbeider jorda, som i eng, legg på høyst omtrent 7,5 tonn per hektar på en gang og resten senere. Hold urea og gylle unna fersk kalk, ellers går nitrogen tapt."
+ },
+ "soil-sampling": {
+  "ask": [
+   "Hvordan tar jeg jordprøve?",
+   "Prøve av jordet til laben",
+   "Hvor mange stikk og hvor dypt?",
+   "Skikkelig jordanalyse av hele skiftet, riktig framgangsmåte?"
+  ],
+  "answer": "Gå i sikksakk og ta 15 til 20 stikk ned til arbeidsdybde og bland dem til én prøve. Ta ulike deler hver for seg og hopp over rare flekker. Ved direktesåing eller eng, ta også en grunn prøve for pH. Gjenta hvert 2 til 5 år, oftere på sand eller med store avlinger."
+ },
+ "humus": {
+  "ask": [
+   "Hvordan bygger jeg opp humus?",
+   "Jorda blir sliten og blek",
+   "Mer organisk materiale",
+   "Jorda slemmer og tørker fortere enn før, hva gir liv?"
+  ],
+  "answer": "Gi tilbake mer enn du tar: la rester ligge, spre husdyrgjødsel, dyrk fangvekster og gras eller kløver i vekstskiftet, og jordarbeid mindre. Humus holder på vann og holder gryn sammen. Regn med år, ikke én sesong."
+ },
+ "lack-nitrogen": {
+  "ask": [
+   "Hvordan ser nitrogenmangel ut?",
+   "Plantene er bleke og gule nedenfra",
+   "Nederste bladene gulner",
+   "Hele skiftet er lysegrønt og gamle blad dør"
+  ],
+  "answer": "Plantene er bleke og små, og de eldre, nedre bladene gulner først. Våt, kald eller pakket jord kan se lik ut, så grav og sjekk røttene, og bekreft med blad- eller jordprøve."
+ },
+ "lack-phosphorus": {
+  "ask": [
+   "Hvordan ser fosformangel ut?",
+   "Lilla blader på maisen",
+   "Mørke rødlige blad",
+   "Unge planter vokser ikke og har lilla skjær"
+  ],
+  "answer": "Plantene blir små, og eldre blad blir mørkegrønne med rødlige eller lilla spisser og kanter, og dør etter hvert. Bekreft med jord- eller bladprøve før du bruker penger, for annet stress kan også farge bladene."
+ },
+ "lack-potassium": {
+  "ask": [
+   "Hvordan ser kaliummangel ut?",
+   "Bladkantene ser svidd ut",
+   "Brune render på gamle blad",
+   "Nedre blad gulner i kanten og tørker inn"
+  ],
+  "answer": "Vanligvis blir kantene på de eldre bladene gule, så brune og tørre, mens midten holder seg grønn. Tørke, salt eller sprøyteskade kan se lik ut, så bekreft med jord- eller bladprøve."
+ },
+ "lack-sulphur": {
+  "ask": [
+   "Hvordan ser svovelmangel ut?",
+   "Nye blad gule, gamle grønne",
+   "Toppen på planten blekner",
+   "Likner nitrogenmangel, men kommer på de yngste bladene"
+  ],
+  "answer": "De yngste, øverste bladene blir bleke eller gule, mens nitrogenmangel begynner på de gamle bladene nederst. En bladprøve gir sikkert svar."
+ },
+ "lack-magnesium": {
+  "ask": [
+   "Hvordan ser magnesiummangel ut?",
+   "Gule striper mellom grønne nerver",
+   "Marmorerte gule blad",
+   "Nervene er grønne men bladet mellom gulner, hvorfor?"
+  ],
+  "answer": "På de eldre bladene blir vevet mellom nervene gult, mens nervene holder seg grønne. Det sprer seg oppover om det blir verre. Sjekk med jord- eller bladprøve."
+ },
+ "rotation-why": {
+  "ask": [
+   "Hvorfor bør jeg ha vekstskifte?",
+   "Kan jeg så hvete etter hvete?",
+   "Samme vekst hvert år, er det ille?",
+   "Tjener mest på én vekst, hvorfor bytte neste år?"
+  ],
+  "answer": "En annen vekst tar bort verten for mange sykdommer, skadedyr og ugras, så de går tilbake. Belgvekster etterlater nitrogen, ulike røtter åpner jorda, og avlingene holder seg bedre. Velg vekster som ikke har de samme plagene."
+ },
+ "cover-crop-end": {
+  "ask": [
+   "Når bør fangveksten avsluttes?",
+   "Fangveksten blir høy før maisen",
+   "Hvor lenge før såing må den være død?",
+   "Rugen står for å kvele ugras, skader det neste vekst?"
+  ],
+  "answer": "Omtrent to uker før mais der våren er varm, 6 til 8 uker før vårsåing der den er kjølig og fuktig: følg det som er vanlig hos deg. Senere gir mer dekke, men bruker vann og nitrogen og kan føre skadedyr videre. I tørr vår avslutter du tidligere."
+ },
+ "erosion": {
+  "ask": [
+   "Hvordan stopper jeg erosjon?",
+   "Regnet skyller jorda ned bakken",
+   "Jorda blåser bort",
+   "Gjørme på veien og render i åkeren etter styrtregn"
+  ],
+  "answer": "Hold bakken dekket med vekst eller rester, helst det meste av den. Jordarbeid mindre og på tvers av fallet, ikke opp og ned. La det stå grasstriper der vannet renner, og plant le mot flygejord."
+ },
+ "wet-spot": {
+  "ask": [
+   "Hvorfor er det en våt flekk i åkeren?",
+   "Vannet står i ett hjørne",
+   "Er dreneringen tett?",
+   "Et søkk tørker aldri, hvordan finner jeg årsaken?"
+  ],
+  "answer": "Sjekk utløpet på dreneringen og grøfta først: en tett er ofte årsaken. Grav så i flekken: våt jord over tørr betyr et pakket lag, grå eller rustne flekker betyr lang tid med vannmetning. Rett opp pakkingen før du legger nye dren."
+ },
+ "no-till-strip-till": {
+  "ask": [
+   "Direktesåing eller stripebearbeiding, hva er forskjellen?",
+   "Bør jeg slutte å pløye?",
+   "Forklar strip-till",
+   "Direktesådd åker blir sent varm, finnes en mellomting?"
+  ],
+  "answer": "Direktesåing beholder mest rester og verner jord og vann best, men varmes sakte opp om våren. Stripebearbeiding rydder og løsner bare raden, så den varmes fortere, men stripa tørker mer."
+ },
+ "bbch": {
+  "ask": [
+   "Hva betyr BBCH-stadiene?",
+   "Hva er stadium 31?",
+   "Forklar koden på sprøytemiddeletiketten",
+   "Etiketten sier stadium 30 til 39, hvordan ser plantene ut da?"
+  ],
+  "answer": "Det er et tall for hvor langt veksten er kommet. Første siffer: 0 spiring, 1 blad, 2 busking, 3 strekning, 5 skyting, 6 blomstring, 7 og 8 kornfylling og modning, 9 visning. Så 31 er første knute på strået."
+ },
+ "soil-temp-cereals": {
+  "ask": [
+   "Hvor varm må jorda være for hvete og bygg?",
+   "Kan jeg så vårbygg i kald jord?",
+   "Erter og havre tidlig på våren",
+   "Vil så vårkorn så tidlig som mulig, hvilken jordtemperatur?"
+  ],
+  "answer": "Hvete, bygg og erter starter ved omtrent 3 til 5 grader i sådybden, havre ved omtrent 4 til 7 grader, men sakte. Mål på den dybden flere dager, og sjekk værvarselet. Et lagelig såbed betyr like mye som varme."
+ },
+ "soil-temp-maize-soy": {
+  "ask": [
+   "Hvilken jordtemperatur trenger mais og soya?",
+   "For tidlig å så mais?",
+   "Når er det varmt nok for soyabønner?",
+   "Kalenderen sier sådd men nettene er kalde"
+  ],
+  "answer": "Vent til jorda i sådybden holder minst omtrent 10 grader for mais, og 10 til 15 grader for soya, uten kaldt regn i vente. I kaldere jord ligger frøet, råtner og kommer ujevnt opp."
+ },
+ "soil-temp-root-sunflower": {
+  "ask": [
+   "Jordtemperatur for bete, solsikke og potet?",
+   "Når kan jeg sette potet?",
+   "Er det varmt nok til solsikke?",
+   "Hvor varm må jorda være før bete, solsikke og potet?"
+  ],
+  "answer": "Sukkerbete starter fra omtrent 3 grader, men går sakte under 5 og mye fortere nær 10. Potet vil ha minst 7 til 8 grader, helst 10. Solsikke kan starte ved 6 til 7 grader, men kommer jevnt opp ved 10 grader eller varmere."
+ },
+ "depth-cereals": {
+  "ask": [
+   "Hvor dypt skal korn sås?",
+   "Sådybde for hvete",
+   "Stille inn såmaskina til korn",
+   "Justerer labbene til høsthvete, hvor dypt?"
+  ],
+  "answer": "Vanligvis omtrent 2,5 til 5 cm i fuktig jord, grunnere for kortstråede sorter og tung jord som skorper. Grav bak såmaskina flere steder og mål, for innstillingen og virkelig dybde er ofte ulike."
+ },
+ "depth-maize-soy": {
+  "ask": [
+   "Hvor dypt sås mais, soya og solsikke?",
+   "Sådybde for mais",
+   "Stille inn presisjonssåmaskina",
+   "Bytter fra mais til soya og solsikke, hvor dypt?"
+  ],
+  "answer": "Mais omtrent 4 til 6 cm, dypere på lett tørr jord. Soya omtrent 3 til 5 cm. Solsikke omtrent 3 til 5 cm. Legg frøet i fuktighet, men ikke dypt i kald jord, og grav for å sjekke."
+ },
+ "depth-small-seed": {
+  "ask": [
+   "Hvor dypt sås raps og sukkerbete?",
+   "Sådybde for oljevekster",
+   "Småfrø, hvor grunt?",
+   "Rapsen kom ujevnt i fjor, var det for dypt?"
+  ],
+  "answer": "Hold småfrø grunt og jevnt: raps omtrent 1,5 til 2,5 cm, sukkerbete omtrent 2 til 3 cm, i fuktig jord. Et fast, fint såbed betyr mye. I tørt såbed må du kanskje litt dypere."
+ },
+ "rice-direct": {
+  "ask": [
+   "Hvor dypt direktesås ris?",
+   "Tørrsådd ris, sådybde",
+   "Så ris uten utplanting",
+   "Vil tørrså ris og sette vann på senere, hvor grunt?"
+  ],
+  "answer": "Veldig grunt: på overflaten eller sådd omtrent 1 til 2 cm. Dypere frø kommer dårlig opp, særlig under vann. Noen sorter tåler dypere såing, så spør om din."
+ },
+ "tgw-measure": {
+  "ask": [
+   "Hvordan finner jeg tusenkornvekta?",
+   "Veie såkornet",
+   "Sekken oppgir ikke frøvekta",
+   "Eget såkorn, hvordan får jeg tusenfrøvekt for å stille såmaskina?"
+  ],
+  "answer": "Tell 1000 frø og vei dem i gram, eller vei 200 og gang med 5, på en fin vekt. Bruk vekta av ditt eget parti, den skifter med sort og år, og dermed kiloene per hektar du trenger."
+ },
+ "field-emergence": {
+  "ask": [
+   "Hvor mange av frøene spirer egentlig?",
+   "Spireprosent i felt",
+   "Tynn bestand etter såing",
+   "Hva skal jeg regne med blir planter når jeg finner såmengden?"
+  ],
+  "answer": "Aldri alle. I et godt såbed kan det bli over 90 prosent, på lettleire eller leire ofte bare omtrent 65, og sen høstsåing senker det mer. Tell planter langs noen meter av raden og bruk ditt eget tall neste gang."
+ },
+ "frost-check": {
+  "ask": [
+   "Har frosten drept avlingen?",
+   "Frosne maisplanter",
+   "Bladene ble svarte etter kuldenatt",
+   "Planter visne og brune etter nattfrost, må jeg så om?"
+  ],
+  "answer": "Vent 3 til 5 dager før du bestemmer deg. Kløyv så noen planter: et fast, hvitt til gulaktig vekstpunkt vil skyte igjen, et brunt vassent er dødt. Ungt korn og mais klarer seg ofte fordi punktet ennå ligger under bakken."
+ },
+ "water-critical": {
+  "ask": [
+   "Når trenger veksten mest vann?",
+   "Hvis jeg bare kan vanne en gang",
+   "Når koster tørken mest avling?",
+   "Lite vann i år, når må mais og hvete få det?"
+  ],
+  "answer": "Rundt blomstringen. For mais er det hannblomstring, silking og tidlig kornfylling; for hvete blomstringen. Avling tapt til tørke da kommer ikke tilbake med vann senere."
+ },
+ "drought-signs": {
+  "ask": [
+   "Lider maisen av tørke?",
+   "Maisbladene ruller seg",
+   "Tegn på vannstress",
+   "Maisen ruller bladene om dagen, er det alvorlig?"
+  ],
+  "answer": "Følg med på når bladene ruller seg. Ruller de bare midt på dagen og åpner seg om kvelden, er det mildt. Rullet fra tidlig morgen til kvelden er alvorlig, mest nær blomstring."
+ },
+ "lodging": {
+  "ask": [
+   "Hvordan hindrer jeg legde i korn?",
+   "Hveten har lagt seg",
+   "Holde bygget stående",
+   "Frodige partier legger seg hvert år, hva gjør jeg annerledes?"
+  ],
+  "answer": "Velg en stråstiv sort, så ikke for tett eller for tidlig, og ikke gi tidlig eller mye nitrogen, særlig på frodig jord. Strå- og rotsykdommer svekker også plantene. Når det ligger flatt, er det for sent."
+ },
+ "ripe-cereal": {
+  "ask": [
+   "Er hveten moden til tresking?",
+   "Negleprøven",
+   "Kan jeg begynne å treske bygget?",
+   "Aksene er gylne, hvordan vet jeg at kornet er hardt nok?"
+  ],
+  "answer": "Gni ut noen korn: modne er harde og får knapt merke av tommelneglen. Sjekk så prøver fra flere steder med fuktmåler. Tresking gjøres ofte ved 13 til 20 prosent; korn over omtrent 14 må tørkes snart."
+ },
+ "ripe-maize-grain": {
+  "ask": [
+   "Når er kornmaisen moden?",
+   "Svart lag i maiskornet",
+   "Når høster man mais til korn?",
+   "Vil vite om kornene er ferdig fylt, hva ser jeg etter?"
+  ],
+  "answer": "Brekk en kolbe og skrap spissen på et korn: et svart lag betyr at fyllingen er over. Kornet er da fortsatt vått, ofte omtrent 30 til 35 prosent, og tørker bare med været. Stress kan gi laget tidlig."
+ },
+ "ripe-sunflower": {
+  "ask": [
+   "Når er solsikkene klare?",
+   "Høstetid for solsikke",
+   "Fuktighet ved høsting av solsikke",
+   "Hodene henger og er gule bak, kan de treskes?"
+  ],
+  "answer": "De er modne når baksida av hodet er gul og dekkbladene blir brune, men frøet er fortsatt vått. La det tørke og tresk ved omtrent 10 til 15 prosent. Tørk til under 10, eller 8 for lang lagring."
+ },
+ "harvest-soybean": {
+  "ask": [
+   "Ved hvilken fuktighet høster jeg soya?",
+   "Soyaen klar til tresking",
+   "Bønnene er for tørre og sprekker",
+   "Bladene er falt og belgene brune, hva sikter jeg mot?"
+  ],
+  "answer": "Sikt mot omtrent 13 prosent; du kan begynne rundt 14. Mye tørrere bønner sprekker og drysser ved skjærebordet, og du mister vekt du kunne solgt."
+ },
+ "store-cereal-moisture": {
+  "ask": [
+   "Hvor tørt må kornet være til lagring?",
+   "Trygg fuktighet for hvete",
+   "Kornet holder 16 prosent, kan det ligge?",
+   "Lagre hvete til neste sommer, hvor tørt?"
+  ],
+  "answer": "For hvete, bygg og mais omtrent 14 prosent eller lavere over vinteren, og omtrent 12 til 13 for lagring inn i sommeren, ett år eller mer, eller i varmt klima. Fuktigere korn må tørkes eller brukes snart. Kjøl det også."
+ },
+ "store-oilseed-moisture": {
+  "ask": [
+   "Hvor tørr må rapsen være til lagring?",
+   "Lagre solsikkefrø",
+   "Oljefrø som går varmt i siloen",
+   "Raps, solsikke og soya over vinteren, hvilken fuktighet?"
+  ],
+  "answer": "Oljefrø må være tørrere enn korn. For lang lagring: raps og solsikke omtrent 8 prosent, soya omtrent 11 til 12. Kjøl dem raskt, for oljerikt frø kan gå varmt og bli ødelagt."
+ },
+ "grain-cool-check": {
+  "ask": [
+   "Hvordan holder jeg lagret korn friskt?",
+   "Kornet blir varmt i siloen",
+   "Varmt punkt i kornlageret",
+   "Kornet gikk inn varmt og nå lukter det muggent"
+  ],
+  "answer": "Kjøl det ned så fort du kan ved å lufte med kjølig luft: under 15 grader er målet, i varme somre minst 18 til 23 grader. Sjekk temperatur og lukt ofte, ukentlig i starten. Stigende temperatur er et varsel: flytt, tørk eller kjøl det kornet straks."
+ },
+ "grain-insects": {
+  "ask": [
+   "Hvordan holder jeg insekter unna kornet?",
+   "Snutebiller i lageret",
+   "Rengjøre siloen før skuren",
+   "Fant små brune biller i fjorårets korn, hva nå?"
+  ],
+  "answer": "Før skuren, rengjør binger, skruer, hengere og treskeren, og fjern spillkorn og gammelt fôr. Lagre tørt og under 15 grader, der insektene slutter å formere seg. Sjekk med feller hver 10 til 14 dager mens det er varmt."
+ },
+ "silage-maize": {
+  "ask": [
+   "Når skal silomaisen hakkes?",
+   "Tørrstoff i silomais",
+   "Melkelinjen midt på kornet",
+   "Bestiller entreprenøren, hvilket tørrstoff bør plantene ha?"
+  ],
+  "answer": "Sikt mot omtrent 30 til 35 prosent tørrstoff i hele planten. Melkelinje halvveis ned i kornet sier at du bør sjekke, men tørk en hakket prøve for å være sikker. Våtere gjærer dårlig; tørrere pakkes dårlig og kan mugne."
+ },
+ "hay-bale-moisture": {
+  "ask": [
+   "Hvor tørt må høyet være til pressing?",
+   "Fuktighet ved ballepressing",
+   "Kan jeg presse nå?",
+   "Regn i morgen og høyet ikke helt tørt, hva er grensen?"
+  ],
+  "answer": "Uten konserveringsmiddel: omtrent 18 til 20 prosent for småballer, 15 til 18 for rundballer, 12 til 17 for store firkantballer, jo større og tettere, jo tørrere. Fuktig høy mugner og kan ta fyr. Sjekk de tykkeste, skyggefulle delene av strengen."
+ },
+ "hay-heating": {
+  "ask": [
+   "Kan høystabelen ta fyr?",
+   "Ballene blir varme",
+   "Det damper av høyet",
+   "Stablet litt fuktige baller, ved hvilken temperatur trenger jeg hjelp?"
+  ],
+  "answer": "Ryker det eller viser 80 grader, ring brannvesenet nå og ikke riv stabelen fra hverandre. Fra 65 grader sjekk to ganger daglig, ved 70 med få timers mellomrom. Over 50 grader, hold øye med det; brann kan starte uker etter stabling."
+ },
+ "hay-raking": {
+  "ask": [
+   "Når skal høyet vendes eller rakes?",
+   "Lusernen mister bladene",
+   "Få høyet til å tørke fortere",
+   "Alfalfahøyet mister alle bladene når jeg raker, hva gjør jeg?"
+  ],
+  "answer": "Spre det bredt etter slått så det tørker fort. Rak belgvekster før de er tørrere enn omtrent 35 til 40 prosent, ellers knuses bladene. Vend mest gras, tidlig; snu belgvekster så lite du kan."
+ },
+ "potato-skin-set": {
+  "ask": [
+   "Når kan potetene tas opp til lagring?",
+   "Skallet gnir seg av",
+   "Skallfasthet",
+   "Riset er dødt, hvordan vet jeg at potetene holder seg?"
+  ],
+  "answer": "Gni hardt på en knoll med tommelen: skallet skal ikke slippe. Etter at riset er drept tar det ofte 2 til 3 uker, noen ganger mindre, lenger for avling drept mens den var grønn. Ta opp i tørt vær, håndter skånsomt, og tørk raskt før lagring."
+ },
+ "diagnose-problem": {
+  "ask": [
+   "Hva skader avlingen min?",
+   "Rare flekker i åkeren",
+   "Hvordan finner jeg årsaken til gule flekker?",
+   "Noe er galt på en del av skiftet, sopp, dyr eller egen sprøyting?"
+  ],
+  "answer": "Se på mønsteret. Rette striper eller sprøytebredder peker mot maskin eller kjemikalier. Flekker som sprer seg peker mot sykdom eller skadedyr; sjekk blad, strå og røtter, se etter insekter og ekskrementer. Er du usikker, send en prøve til lab."
+ },
+ "threshold": {
+  "ask": [
+   "Lønner det seg å sprøyte mot dette skadedyret?",
+   "Noen få bladlus, skal jeg handle?",
+   "Skadeterskel",
+   "Ser noen insekter, koster de mer enn behandlingen?"
+  ],
+  "answer": "Ett skadedyr er ingen grunn til å sprøyte. Tell flere steder og sammenlign med veiledningstjenestens terskel for den veksten og det stadiet: behandle bare når ventet tap er større enn kostnaden. Se også etter nytteinsekter."
+ },
+ "bees": {
+  "ask": [
+   "Når kan jeg sprøyte uten å skade biene?",
+   "Bier i blomstrende raps",
+   "Verne pollinerende insekter",
+   "Rapsen blomstrer og naboen har kuber, hva gjør jeg?"
+  ],
+  "answer": "Ikke sprøyt det biene besøker, verken veksten eller blomstrende ugras. Må du behandle, følg biadvarselen på etiketten, kjør sent på kvelden når de er hjemme, stopp avdrift og si ifra til birøkteren."
+ },
+ "resistance": {
+  "ask": [
+   "Hvorfor overlevde ugraset sprøytingen?",
+   "Resistens mot ugrasmiddel",
+   "Samme flekk med grasugras igjen",
+   "Grasugraset står grønt blant døde år etter år, er det resistent?"
+  ],
+  "answer": "Grønne planter rett ved døde av samme slag er et varsel. Ikke la dem frø seg, og få dem testet. Bytt virkemåte, ikke bare merke, og legg til vekstskifte og mekanisk bekjempelse."
+ },
+ "spray-wind": {
+  "ask": [
+   "Hvor mye vind går det å sprøyte i?",
+   "For mye vind til å sprøyte?",
+   "Vindstille, kan jeg kjøre?",
+   "Litt bris i dag tidlig, er det bra eller dårlig?"
+  ],
+  "answer": "En lett, jevn bris på omtrent 3 til 15 km/t, som blåser bort fra alt sårbart. Ikke sprøyt i vindstille, kast eller skiftende vind. Etiketten og lokale regler kan være strengere."
+ },
+ "inversion": {
+  "ask": [
+   "Hva er temperaturinversjon?",
+   "Stille kveld med tåke i søkket",
+   "Røyken ligger flatt, kan jeg sprøyte?",
+   "Klar stille kveld og støvet henger i lufta, er det trygt?"
+  ],
+  "answer": "Ikke sprøyt da. Kald luft er fanget nær bakken, så fine dråper henger og driver langt. Tegn: klare stille kvelder eller tidlige morgener, røyk eller støv som ligger flatt, tåke i lave partier. Vent til sol og bris blander lufta."
+ },
+ "delta-t": {
+  "ask": [
+   "Hva er Delta T ved sprøyting?",
+   "For varmt og tørt til å sprøyte?",
+   "Dråpene tørker før de treffer",
+   "Værstasjonen viser Delta T, hvilket område er bra?"
+  ],
+  "answer": "Delta T er tørr temperatur minus våt. Omtrent 2 til 8 er bra. Over 10 tørker dråpene fort, så vær forsiktig eller stopp. Under 2 holder de seg våte og kan drive, særlig ved inversjon."
+ },
+ "rain-after-spray": {
+  "ask": [
+   "Hvor lenge før regn kan jeg sprøyte?",
+   "Regnet kommer, er det verdt det?",
+   "Regnfasthet",
+   "Sprøytet for en time siden og nå pøser det, må jeg om igjen?"
+  ],
+  "answer": "Det kommer an på middelet: fra under en time til mange timer, så les regnfasttiden på etiketten. Regn like etter sprøyting vasker mye av. Ikke sprøyt igjen uten å sjekke grensene på etiketten."
+ },
+ "radiation-frost": {
+  "ask": [
+   "Blir det frost i natt?",
+   "Klart og vindstille, kommer frosten?",
+   "Hvorfor frøs bare søkket?",
+   "Kvelden er klar og stille etter en kjølig dag, må jeg vente skade?"
+  ],
+  "answer": "En klar, stille natt med tørr luft kan gi frost selv etter en mild dag, først i søkk. Skyer eller vind holder den unna. Lavt doggpunkt om kvelden er et varsel. Kald vind som blåser inn gir den andre typen, som er vanskeligere å stå imot."
+ },
+ "storm-clouds": {
+  "ask": [
+   "Betyr disse skyene hagl?",
+   "En høy sky bygger seg opp",
+   "Tegn på hagl",
+   "Stor blomkålsky med flat topp over åsen, hva venter?"
+  ],
+  "answer": "En raskt voksende høy sky, så en flat amboltopp, betyr tordenvær; kokende topper over ambolten tyder på hagl. Kom deg i dekning før den når fram, og følg værradaren og varslene."
+ },
+ "rain-clouds": {
+  "ask": [
+   "Kan skyene si om det blir regn?",
+   "Ring rundt sola",
+   "Tynt slør over himmelen",
+   "Melkehvit himmel og ring rundt sola, hvor lang tid har jeg med høyet?"
+  ],
+  "answer": "Høye tynne skyer som tykner til et melkeaktig slør, ofte med ring, kan bety at regn er på vei, så kommer lavere grå lag med det. Det er bare et hint, så sjekk værvarsel og radar."
+ },
+ "wind-chill": {
+  "ask": [
+   "Hvor farlig er den kalde vinden?",
+   "Jobbe ute i frost og vind",
+   "Fare for forfrysning",
+   "Femten minus og sterk vind, hvor lenge kan jeg stå ute og reparere?"
+  ],
+  "answer": "Dekk all hud. Vind får kroppen til å tape varme mye fortere: fra en effektiv temperatur på omtrent -28 kan bar hud fryse på 10 til 30 minutter, enda lavere på minutter. Sjekk ansikt og hender: nummen eller hvit hud betyr søk ly."
+ },
+ "dew": {
+  "ask": [
+   "Hvorfor er det tung dogg noen morgener?",
+   "Våt avling om morgenen",
+   "Når går doggen av?",
+   "Vil treske tidlig men alt er vått, når kommer dogg?"
+  ],
+  "answer": "Dogg dannes i klare, stille netter når bakken kjøles raskt, og mer etter godt regn. Den går når sol og litt vind tørker opp. Test en prøve for fuktighet før du begynner, ikke gå etter klokka."
+ },
+ "plough-front-furrow": {
+  "ask": [
+   "Første fåra blir for smal eller for bred",
+   "Frontfåra stemmer ikke med de andre",
+   "Stille inn bredden på første skjær",
+   "Hvorfor er åpningsfåra bredere enn resten etter vending?"
+  ],
+  "answer": "Mål første fåra og sammenlign med de andre. Sjekk først at plogen går rett bak traktoren. Still så inn med breddejusteringen for første skjær. Får du det ikke til, sjekk sporvidden på traktoren."
+ },
+ "plough-pulls-side": {
+  "ask": [
+   "Plogen drar til en side",
+   "Traktoren driver sidelengs med plogen",
+   "Plogen vil ikke gå rett bak traktoren",
+   "Den vandrer i fåra, hva sjekker jeg?"
+  ],
+  "answer": "På en vendeplog, sjekk først: likt trykk i begge bakdekk, like lange løftearmer, sporvidden foran omtrent 5 til 10 cm bredere enn bak. Sjekk så at plogåsene står 90 grader mot bakken."
+ },
+ "plough-depth-level": {
+  "ask": [
+   "Hvordan stiller jeg pløyedybden?",
+   "Plogen går dypere bak enn foran",
+   "Hvordan får jeg plogåsen vannrett?",
+   "Dybden på plogholdet eller hydraulikken?"
+  ],
+  "answer": "Sett arbeidsdybden på landhjulet til plogen først. Juster så liften til traktoren så plogåsen står parallelt med bakken, så alle skjær går like dypt. Sjekk dybden på bakerste fåre i begge kjøreretninger."
+ },
+ "plough-two-ways-differ": {
+  "ask": [
+   "Vendeplogen går ulikt hver vei",
+   "Venstre og høyre fåre ser forskjellige ut",
+   "Fint den ene veien og dårlig den andre",
+   "Sammenføyningsfårene passer ikke"
+  ],
+  "answer": "Sjekk at begge bakdekk har samme trykk og begge løftearmer samme lengde: selv en liten forskjell syns. Still så hver side slik at plogåsene står 90 grader mot bakken, og finjuster med vendestoppene."
+ },
+ "plough-trash-burial": {
+  "ask": [
+   "Halm og stubb blir ikke pløyd ned",
+   "Plogen etterlater rester på toppen",
+   "Hvordan stiller jeg skumskjær og rulleskjær?",
+   "Plogen tetter seg i halm"
+  ],
+  "answer": "Senk farten: for høy fart gjør at rester ikke dekkes og sliter delene. Sett rulleskjæret rett, 1 til 2 cm bredere enn fåra, og skumskjæret tett bak det og grunt, omtrent 2 til 5 cm."
+ },
+ "disc-ridge-middle": {
+  "ask": [
+   "Skålharva etterlater en rygg i midten",
+   "Harva lager en renne etter seg",
+   "Stille inn vinkelen på skålaksene",
+   "Skålharva går dypere på en side"
+  ],
+  "answer": "Vanligvis kaster de bakre skålaksene for mye jord innover. Rett opp harva, gi så bakre mindre vinkel eller fremre mer. Ikke la bakre gå dypere enn fremre. Bakre aksler satt for tett etterlater også en rygg."
+ },
+ "seedbed-smear": {
+  "ask": [
+   "Såbedet blir smurt og skorper",
+   "Kan jeg rotorharve når det er fuktig?",
+   "Hvor dypt skal såbedet arbeides?",
+   "Klumpete eller smurt såbed, hva gikk galt?"
+  ],
+  "answer": "Ikke arbeid jorda når den er våt: den smøres og pakkes. Arbeid ikke dypere enn sådybden og kjør så få ganger du kan. Sikt mot fast jord under små gryn, men ikke støv, som skorper etter regn."
+ },
+ "drill-calibrate": {
+  "ask": [
+   "Hvordan vreitester jeg såmaskina?",
+   "Sjekke at såmaskina gir riktig mengde",
+   "Ta opp såkornet under maskina og veie det",
+   "Såmaskina sår for mye eller for lite"
+  ],
+  "answer": "Tell omdreiningene på drivhjulet over en oppmerket strekning. Løft hjulet, snu det så mange ganger og fang opp frøet. Vei det og regn ut kg per hektar. Juster og gjenta til det stemmer: innen omtrent 5 prosent er bra, over 10 er ikke."
+ },
+ "drill-one-row-off": {
+  "ask": [
+   "Én rad sår mer enn de andre",
+   "Ujevnt mellom radene på såmaskina",
+   "Ett sålabb gir mindre frø",
+   "Noen rader er tynne i åkeren"
+  ],
+  "answer": "Fang frøet fra hvert labb for seg og vei hvert. Skiller ett seg klart fra snittet, omtrent 10 % eller mer, sjekk utmatingen for slitasje eller skade. Se også etter knekk eller tett såslange."
+ },
+ "drill-speed": {
+  "ask": [
+   "Hvor fort kan jeg så?",
+   "Påvirker farten sådybden?",
+   "Skal jeg sakke ned i våt jord?",
+   "Frødybden varierer når jeg kjører fort"
+  ],
+  "answer": "Det finnes ikke én riktig fart. Kjør bare så fort at såmaskina holder jevn dybde. For fort kaster jord fra én rad på neste, gir ujevn dybde og dårlig lukking. Grav og sjekk ved arbeidsfarten."
+ },
+ "tramline-widths": {
+  "ask": [
+   "Hvordan passer jeg såbredden til sprøytebredden for sprøytespor?",
+   "Hvilken sporrytme skal jeg bruke?",
+   "Bom på 24 m og såmaskin på 4 m",
+   "Sprøytesporene passer ikke til sprøyta"
+  ],
+  "answer": "Del sprøytebredden på såbredden. Et odde helt tall gir enkle, symmetriske spor. Et partall krever halv bredde i første drag eller ensidige spor. Tall som 2,5 går bare om såmaskina har det mønsteret."
+ },
+ "planter-skips-doubles": {
+  "ask": [
+   "Presisjonssåmaskina gir hull og dobbeltfrø",
+   "Glipper og doble planter i maisraden",
+   "Hvordan fikser jeg hull på vakuumsåmaskin?",
+   "Ujevn frøavstand"
+  ],
+  "answer": "Hull koster mer avling enn dobbeltfrø. På vakuumsåmaskin øker du vakuumet ved hull og senker ved dobbelt. Hjelper det ikke, sjekk slitte frørør, slitt eller vridd frøskive og rusk i mateverket."
+ },
+ "planter-speed": {
+  "ask": [
+   "Hvor fort skal jeg så mais?",
+   "Fart og frøavstand på presisjonssåmaskin",
+   "Kan jeg så i 12 km/t?",
+   "Såfart på ujevn mark"
+  ],
+  "answer": "Med vanlig maissåmaskin kjører du omtrent 6 til 8 km/t; raskere gir ujevn avstand. Maskiner bygd for høy fart holder avstanden opp til omtrent 16 km/t, men trenger mer labbtrykk. Ujevn mark betyr saktere."
+ },
+ "planter-slot-open": {
+  "ask": [
+   "Såfåra lukker seg ikke bak såmaskina",
+   "Pakkede fåresider i våt jord",
+   "Hvilke lukkehjul til våt jord?",
+   "Røttene vokser sidelengs langs såfåra"
+  ],
+  "answer": "I våt jord er det best å vente. Så ikke for grunt. Lett på trykket på såenheten og lukkehjulene, for for mye pakker fåresidene. Et pigghjul som lukkehjul hjelper å bryte og lukke dem."
+ },
+ "spreader-tray-test": {
+  "ask": [
+   "Hvordan gjør jeg spredetest med brett?",
+   "Sjekke at gjødselsprederen sprer jevnt",
+   "Striper i åkeren fra sprederen",
+   "Test for ujevn spredning"
+  ],
+  "answer": "Sett brett med lik avstand over hele arbeidsbredden. Kjør sprederen over dem tre ganger, i sporet lengst til venstre, midten og lengst til høyre, så hele mønsteret fanges. Sammenlign mengdene i måleglass."
+ },
+ "spreader-cv": {
+  "ask": [
+   "Hva betyr CV i en spredetest?",
+   "Variasjonskoeffisient for gjødselspredning",
+   "Er 12 % CV godt nok?",
+   "Hvor jevnt må gjødsla spres?"
+  ],
+  "answer": "CV viser hvor ujevn spredningen er: jo lavere jo bedre. Omtrent 10 % eller mindre er bra. Over 15 % justerer du sprederen. Striper vises ofte først over omtrent 20 %, så test med brett; ikke bedøm med øyet."
+ },
+ "spreader-level-height": {
+  "ask": [
+   "Sprederen kaster mer til en side",
+   "Må gjødselsprederen stå vannrett?",
+   "Hvilken høyde over avlingen?",
+   "Skjevt spredemønster"
+  ],
+  "answer": "Sjekk at sprederen står vannrett sett bakfra, ellers kaster den ujevnt. Still høyden over avlingen slik boka sier. Sjekk så skiver, skovler og slippunkt for gjødsla og bredden din, og test med brett."
+ },
+ "spreader-urea-width": {
+  "ask": [
+   "Kan jeg spre urea like bredt som annen gjødsel?",
+   "Hvorfor blir urea ujevn på brede drag?",
+   "Egen innstilling for urea",
+   "Blandingsgjødsel skiller seg i spredningen"
+  ],
+  "answer": "Vanligvis ikke. Urea er lettere, omtrent 0,7 til 0,8 kg per liter mot omtrent 1,0 for kalksalpeter, så den flyr kortere og kan trenge smalere bredde og andre innstillinger. Blandinger av lette og tunge korn kan skille seg."
+ },
+ "fertiliser-granule-quality": {
+  "ask": [
+   "Hvordan sjekker jeg gjødselkvaliteten?",
+   "Hva er en siktekasse for gjødsel?",
+   "Kornstørrelse til bred spredning",
+   "Knuste gjødselkorn i sprederen"
+  ],
+  "answer": "Bruk en siktekasse: god gjødsel har omtrent 80 % av kornene mellom 2 og 4 mm. Større korn flyr lenger. Svake korn knuses på skovlene. Sjekk hvert parti, for kvaliteten varierer og avgjør riktig innstilling."
+ },
+ "spreader-headland-edge": {
+  "ask": [
+   "Hvordan sprer jeg helt ut til kanten?",
+   "Vendeteigen får for lite eller for mye",
+   "Kantspredning på sprederen",
+   "Når slår jeg på sprederen ved vendeteigen?"
+  ],
+  "answer": "Bruk innstillingen for kant eller vendeteig laget for gjødsla di. Mot grenser og vann reduserer du mot kanten. Slå av og på i riktig avstand fra vendeteigen: bruk GPS-styring eller merker, ikke øyemål."
+ },
+ "spreader-bout-marking": {
+  "ask": [
+   "Hvordan holder jeg nøyaktig kjørebredde med sprederen?",
+   "Trenger jeg sporføring til bred spredning?",
+   "Striper fordi dragene står feil fra hverandre",
+   "Holder lysbom til spredning?"
+  ],
+  "answer": "For bredder på 12 m og mer, merk opp bredden med sprøytespor, midlertidige merker eller GPS-sporføring, for mønsteret virker bare med riktig avstand. Mer nøyaktig sporføring eller autostyring bedrer det, og arbeidsbredden må stemme med bretttesten."
+ },
+ "spray-nozzle-wear": {
+  "ask": [
+   "Når skal dysene byttes?",
+   "Hvordan finner jeg slitte dyser?",
+   "Fange opp væske fra hver dyse",
+   "Hvor mye kan en dyse avvike?"
+  ],
+  "answer": "Fang fra hver dyse i ett minutt ved arbeidstrykk. Bytt alle som er mer enn 10 % fra oppgitt mengde, eller mer enn 5 % fra snittet på bommen. Sjekk alle: totalen kan se riktig ut med dårlige dyser."
+ },
+ "sprayer-calibrate-when": {
+  "ask": [
+   "Når og hvor kalibrerer jeg sprøyta?",
+   "Kan jeg kalibrere på tunet?",
+   "Hvor ofte må sprøyta kalibreres?",
+   "Kalibrering etter dysebytte"
+  ],
+  "answer": "Kalibrer ved starten av hver sesong og etter bytte av dyser, trykk, pumpe, traktor eller dekk. Mål farten på jordet med halvfull tank, ikke på hardt underlag, der resultatet blir feil."
+ },
+ "spray-pressure-droplets": {
+  "ask": [
+   "Hvilket trykk skal jeg sprøyte med?",
+   "Gir høyere trykk bedre dekning?",
+   "Fine eller grove dråper?",
+   "Vil ha flere liter, kan jeg øke trykket?"
+  ],
+  "answer": "Følg dysetabellen. Bruk nedre del av området for grove dråper og mindre avdrift: ofte 2 til 3 bar med vanlige flatdyser, men mange luftinjeksjonsdyser trenger 3 bar eller mer. Skal du ha flere liter, bruk større dyser."
+ },
+ "spray-boom-height": {
+  "ask": [
+   "Hvor høyt skal sprøytebommen være?",
+   "Bomhøyde og avdrift",
+   "Stripete dekning, står bommen for lavt?",
+   "Bommen spretter på ujevn mark"
+  ],
+  "answer": "Hold bommen så lavt som gir jevnt mønster: dysene skal overlappe dobbelt i toppen av avlingen. For 110 graders dyser er det omtrent 40 til 50 cm med 50 cm dyseavstand. Vinden øker med høyden. På brede bommer, bruk høydestyring eller kjør saktere mot sprett."
+ },
+ "spray-speed": {
+  "ask": [
+   "Hvor fort kan jeg kjøre sprøyta?",
+   "Mindre avdrift om jeg kjører saktere?",
+   "Bommen svinger når jeg kjører fort",
+   "Saktere nær kanten av jordet?"
+  ],
+  "answer": "Lavere fart og trykk gir mindre avdrift, så lenge dose, væskemengde og dråpekvalitet holder seg innen etiketten. Rask kjøring får bommen til å sprette; bruk høydestyring eller sakk ned. Kalibrer på nytt om du endrer sprøytefarten."
+ },
+ "sprayer-fill-order": {
+  "ask": [
+   "I hvilken rekkefølge fyller jeg sprøyta?",
+   "Rekkefølge i tankblanding",
+   "Hvorfor halvfull tank før middel tilsettes?",
+   "Krukketest før blanding"
+  ],
+  "answer": "Les etiketten først: dens rekkefølge gjelder. Ellers fyll tanken omtrent halvt med rent vann, start omrøringen, så pulver og granulater, deretter væsker, og klebemidler til slutt. Hell aldri konsentrat i tom tank. En krukketest viser om blandingen går."
+ },
+ "sprayer-cleanout": {
+  "ask": [
+   "Hvordan vasker jeg sprøyta etter bruk?",
+   "Skylle tanken tre ganger",
+   "Hvor gjør jeg av skyllevannet?",
+   "Rense dyser og filtre"
+  ],
+  "answer": "Skyll minst tre ganger, hver med omtrent 10 % av tankvolumet, og sprøyt skyllevannet ut på den behandlede veksten der etiketten tillater. Ta av og rens dyser, siler og endelokk. Hold skyllevann unna brønner og bekker."
+ },
+ "slurry-tanker-speed": {
+  "ask": [
+   "Hvordan kalibrerer jeg gyllevogna?",
+   "Hvilken fart gir riktig gyllemengde?",
+   "Tiden det tar å tømme tanken",
+   "Hvor mye gylle per hektar legger jeg ut?"
+  ],
+  "answer": "Ta tid på hvor lenge et fullt lass tar å tømme. Kubikkmeter i tanken gange 600, delt på bredden i meter, på kubikkmeter per hektar og på minuttene, gir km/t. Altså gir 10 kubikk på 2 minutter, 10 meter bredde og 30 kubikk per hektar, 10 km/t."
+ },
+ "slurry-weather": {
+  "ask": [
+   "Når er det rett å spre gylle?",
+   "Gylle før regn, er det dumt?",
+   "Beste været til gyllespredning",
+   "Hvordan miste mindre nitrogen fra gylla?"
+  ],
+  "answer": "Spre på mark som bærer vogna, i kjølig, fuktig og grått vær med lite vind: da tapes mindre nitrogen til lufta. Ikke spre før kraftig regn, som vasker den bort. Hold lokale frister og avstander."
+ },
+ "manure-tarp-test": {
+  "ask": [
+   "Hvordan sjekker jeg hvor mye gjødselsprederen legger ut?",
+   "Pressenningtest for møkksprederen",
+   "Veie gjødsel på duk for tonn per hektar",
+   "Gjøre om kg på 2 ganger 2 m duk til tonn per hektar"
+  ],
+  "answer": "Fest en presenning med kjent størrelse. Spre over den som vanlig, så draget på hver side med vanlig avstand. Vei det som landet: 1 kg per kvadratmeter er 10 tonn per hektar. Gjenta noen ganger og bruk snittet."
+ },
+ "roll-cereals-spring": {
+  "ask": [
+   "Bør jeg tromle høstkornet om våren?",
+   "Når er det for sent å tromle?",
+   "Tromle ned steiner",
+   "Glattrull eller ringrull?"
+  ],
+  "answer": "Tromle når jorda er tørr nok og veksten er i gang, ikke i frost eller på tørr klumpete jord. Stopp før strekningen. La det gå minst 7 til 10 dager mellom tromling og sprøyting, og følg etiketten."
+ },
+ "hoe-depth-speed": {
+  "ask": [
+   "Hvor dypt og fort skal jeg radrense?",
+   "Fart ved hakking i korn",
+   "Hakka kaster jord på planter",
+   "Grunn ugrasharving, hvilken fart?"
+  ],
+  "answer": "Hakk så grunt at alt ugras fortsatt kuttes: dypere henter opp flere frø og tørker ut jorda. I ømfintlige vekster eller stadier kjører du omtrent 3 til 5 km/t; i større vekster 5 til 10 km/t. Raskere kaster jord på planter; bruk skjermer eller skiver."
+ },
+ "hoe-timing": {
+  "ask": [
+   "Når er beste tid for å hakke eller harve ugras?",
+   "Ugrasharving i korn, hvilket stadium?",
+   "Ugraset kommer tilbake etter hakking",
+   "Skadd av ugrasharva"
+  ],
+  "answer": "Gå ut når ugraset er bittelite, fra hvit tråd til frøblad. La spirende korn være i fred; harv grunt og sakte fra 1 til 2 blad, tryggere fra 3, og avslutt før strekningen. Velg tørr jord og sol og vind."
+ },
+ "mow-height": {
+  "ask": [
+   "Hvor høyt skal jeg slå graset til surfôr?",
+   "Slåttehøyde og jord i fôret",
+   "Er 3 cm stubb for kort?",
+   "Stubbhøyde i ny eng"
+  ],
+  "answer": "Slå graset på omtrent 5 til 7 cm. Gå høyere, opptil omtrent 8 cm, på ujevn eller steinete mark og i ung eng. Lavere slått drar jord inn i fôret og gir tregere gjenvekst."
+ },
+ "tedder-rake-height": {
+  "ask": [
+   "Hvor lavt kan vender og rive stå?",
+   "Jord i surfôret fra riva",
+   "Tindene skraper i bakken",
+   "Stille høyden på høyvenderen"
+  ],
+  "answer": "Still tindene så de aldri tar i jorda, ved stubbhøyde eller litt under, omtrent 1 cm under. Sjekk på hvert jorde. Heller la litt gras ligge enn å dra inn jord. Hjulriver tar opp mer jord enn rotorriver."
+ },
+ "tedding-when": {
+  "ask": [
+   "Bør jeg spre graset?",
+   "Når vender jeg surfôrgraset?",
+   "Tykk eng vil ikke fortørke",
+   "Hvor lenge skal graset ligge?"
+  ],
+  "answer": "Vend en tykk avling, eller i dårlig tørkevær, rett etter slått og spre den utover hele bakken. Sikt mot å være klar på omtrent et døgn. Ikke tørk for langt: da mister du blad og surfôret går lettere varmt."
+ },
+ "silage-dm-bale": {
+  "ask": [
+   "Hvilken tørrstoff før rundballepressing?",
+   "Hvor vått kan graset være til ensilasjeballer?",
+   "Hvor mange lag plast på ballen?",
+   "Er 40 % tørrstoff for tørt?"
+  ],
+  "answer": "Fortørk til omtrent 30 til 45 % tørrstoff før pressing. Lag tette, jevne baller, pakk dem raskt etter pressing og bruk seks lag, fremfor alt på tørt eller grovt gras. Unngå å få med jord."
+ },
+ "combine-loss-count": {
+  "ask": [
+   "Hvordan måler jeg tresketapet?",
+   "Telle korn på bakken bak treskeren",
+   "Hvor mye korn på bakken er for mye?",
+   "Rask tapskontroll med en ramme"
+  ],
+  "answer": "Stopp, rygg og samle kornet innenfor en ramme på bakken: 10 g på 1 kvadratmeter er 100 kg per hektar. Bak maskinen med sprederen av ligger tapet fra hele skurbredden i den smale strengen: gang med strengbredden og del på skurbredden."
+ },
+ "combine-loss-where": {
+  "ask": [
+   "Er tapet fra bordet eller maskina?",
+   "Hvor mye tresketap er greit?",
+   "Bordtap eller utskillingstap?",
+   "Hvor blir det av hveten min?"
+  ],
+  "answer": "Tell i stående avling, i stubben og bak maskinen. Stående er tap før skuren; stubb minus stående er bordet; bak, fordelt over full bredde, minus stubb er maskinen. 1 til 2 % er bra."
+ },
+ "combine-threshing": {
+  "ask": [
+   "Knust korn i tanken, hva endrer jeg?",
+   "Uutreskede aks bak treskeren",
+   "Trommelfart eller broavstand?",
+   "Stille inn treskingen for hvete"
+  ],
+  "answer": "Knust korn eller opphakket halm: treskingen er for hard, så senk trommelen eller åpne broen. Aks ikke tresket: øk trommelfarten eller lukk broen. Endre én ting i små steg og sjekk; boka sier hva først."
+ },
+ "combine-fan-sieves": {
+  "ask": [
+   "Hvordan stiller jeg vifta og såldene?",
+   "Korn i returen",
+   "Skitten prøve i tanken",
+   "Kornet blåses ut bak av vifta"
+  ],
+  "answer": "Fremre del av oversåldet skal være ren, bakre bare bære rusk. Sålda dekket: mer vifte. Fremre halvdel bar: mindre. Korn bakerst: åpne litt. Korn tapt bak: vifta for sterk eller svak, eller såldet for lukket."
+ },
+ "combine-speed-losses": {
+  "ask": [
+   "Korn ut bak treskeren, hva nå?",
+   "Kan jeg kjøre fortere med treskeren?",
+   "Høyt tap fra halmristene",
+   "Overlastet tresker, hvor mye skal jeg sakke?"
+  ],
+  "answer": "Sakk ned først: tapene øker fort når treskeren overlastes, og selv litt saktere hjelper mye. Hold jevn inntaking og motoren på fullt arbeidsturtall. Fortsetter det, sjekk trommel, såld og vifte."
+ },
+ "combine-header-loss": {
+  "ask": [
+   "Hele aks blir liggende bak bordet",
+   "Spillkorn foran på treskeren",
+   "Hvordan stiller jeg haspelen?",
+   "Kniven etterlater aks på jordet"
+  ],
+  "answer": "Hele aks igjen: skjær lavere, og sett haspelen lavt nok og rask nok til å legge dem på bordet. Hold haspelen litt foran kniven, litt raskere enn du kjører. Drysset korn: haspelen for rask, sløv kniv eller for høy fart."
+ },
+ "lodged-crop": {
+  "ask": [
+   "Hvordan treskes legde?",
+   "Flatt korn, hvilken vei skjærer jeg?",
+   "Aksløftere på skurbordet",
+   "Sakke ned i lagt åker?"
+  ],
+  "answer": "Senk bordet, monter aksløftere satt rett over bakken, flytt haspelen så den løfter aksene, og kjør sakte. Skjær mot hellingen, så aksene peker mot bordet, eller alt i én retning om nødvendig. Regn med større tap."
+ },
+ "potato-bruising": {
+  "ask": [
+   "Hvordan unngår jeg støtskader på potetene?",
+   "Potetopptakeren skader knollene",
+   "Fallhøyde på opptakeren",
+   "Skader i overgangene på siktebåndene"
+  ],
+  "answer": "Hold hvert fall under omtrent 15 cm og polstre harde steder. Hold båndene fulle og med litt jord på som pute, og kjør dem ikke fortere enn nødvendig. Ta opp når jorda er omtrent 10 grader eller varmere: kalde knoller får lett støtskade."
+ },
+ "beet-lifting": {
+  "ask": [
+   "Hvordan reduserer jeg tapet av sukkerbete?",
+   "Dybde og fart ved betehøsting",
+   "Beteopptakeren mister røtter",
+   "Skånsom opptaking av bete"
+  ],
+  "answer": "Sjekk ofte bak opptakeren. Røtter igjen eller spisser brukket: ta dypere, sakk ned og sjekk labbene. Skadde røtter: senk farten på turbiner og bånd. Mye jord: rens hardere. Ta bare av bladene, ikke kutt nakken."
+ },
+ "guidance-overlap-saving": {
+  "ask": [
+   "Hvor mye overlapp sparer sporføring?",
+   "Tjener autostyring seg inn på overlapp?",
+   "Hvor stor overlapp ved håndstyring?",
+   "Hjelper sporføring på små skifter?"
+  ],
+  "answer": "Ved håndstyring er overlappen ofte omtrent 3 til 10 prosent av bredden, og sporføring kutter en god del av den. Mål din egen og ta den prosenten av det diesel, såkorn, sprøytemiddel og gjødsel koster deg i året: omtrent så mye kan du spare."
+ },
+ "controlled-traffic": {
+  "ask": [
+   "Hva er kontrollert trafikk i åkeren?",
+   "Samme hjulspor hvert år",
+   "Blir det mindre kjøreareal med autostyring?",
+   "Faste kjørespor for alle maskiner?"
+  ],
+  "answer": "Alle tunge maskiner kjører i de samme sporene hver gang, og jorda mellom kjøres aldri på. Sporvidde og arbeidsbredder må passe, og RTK-autostyring hjelper. Da blir bare omtrent 15 til 30 % av skiftet kjørt på."
+ },
+ "night-work-guidance": {
+  "ask": [
+   "Virker autostyringen like godt om natta?",
+   "Nattarbeid med sporføring",
+   "Hvilke lys trengs til nattkjøring?",
+   "Er satellittene mindre nøyaktige i mørket?"
+  ],
+  "answer": "Satellittstyring er like nøyaktig om natta, for den trenger ikke lys. Du trenger fortsatt skikkelig arbeidslys og varsellys i mørket, og må selv passe på grøfter, stolper og folk. Ta pauser: sporføringen holder deg ikke våken."
+ },
+ "tipping-safety": {
+  "ask": [
+   "Hvor kan jeg tippe hengeren?",
+   "Tipping nær strømledninger",
+   "Må traktor og henger stå rett før tipping?",
+   "Tipping i skråning"
+  ],
+  "answer": "Tipp bare på flatt underlag, godt unna luftledninger. Still traktor og henger rett etter hverandre, løsne og sikre baklemmen før du tipper, og hold alle ute av tippesonen."
+ },
+ "headland-order": {
+  "ask": [
+   "Vendeteigen først eller sist?",
+   "Skal jeg så vendeteigen før midten?",
+   "Pløyer jeg endene til slutt?",
+   "I hvilken rekkefølge sår jeg endene?"
+  ],
+  "answer": "Pløying: merk først vendeteigen med en grunn fåre, løft opp og sett ned på den linjen, og pløy vendeteigen til slutt. Såing: midten først og vendeteigen sist er tryggest, fremfor alt på våt eller tung jord. På lett, tørr jord kan vendeteigen først gå."
+ },
+ "coulter-pressure": {
+  "ask": [
+   "Er labbtrykket på såmaskina riktig?",
+   "Hvor mye trykk på sålabbene?",
+   "Frøet ligger oppå, hva nå?",
+   "Labbene går for dypt"
+  ],
+  "answer": "Kjør et kort stykke i arbeidsfart, og grav så i flere rader, også bak traktorhjulene. Frø grunt eller ujevnt: øk trykket. For dypt, pakket eller tett: lett på det. Bruk ikke mer enn nødvendig, mindre i våt jord. Sjekk på nytt når jorda skifter."
+ },
+ "potato-planting": {
+  "ask": [
+   "Hvor dypt setter jeg potet?",
+   "Hvor stor skal potetdrillen være?",
+   "Hvor mye jord over settepoteten?",
+   "Potetene blir grønne i drillen, hvorfor?"
+  ],
+  "answer": "Sett i jord på minst omtrent 7 til 8 grader, ikke våt. Ha omtrent 10 til 15 cm jord over settepoteten, opptil 17 cm for hovedavlingen. Bygg en bred drill som holder nye knoller dekket, ellers blir de grønne, og hypp på nytt om den er lav."
+ },
+ "chat-hello": {
+  "ask": [
+   "Hei",
+   "Hallo, Agronika",
+   "God morgen",
+   "Er du våken?"
+  ],
+  "answer": "Hei! Hva skal vi gjøre i dag?",
+  "also": [
+   "Hallo! Fint at du er her. Hva kan jeg hjelpe med?",
+   "Hei! Jeg er her. Bare spør."
+  ]
+ },
+ "chat-how": {
+  "ask": [
+   "Hvordan går det?",
+   "Står til med deg?",
+   "Har du det bra?",
+   "Hva nytt?"
+  ],
+  "answer": "Bare bra, takk. Jeg blir aldri trøtt, og jeg trives i hytta. Og du?"
+ },
+ "chat-thanks": {
+  "ask": [
+   "Takk",
+   "Tusen takk, det hjalp",
+   "Flott, nå virker det",
+   "Du er til god hjelp"
+  ],
+  "answer": "Bare hyggelig. Det er det jeg er her for.",
+  "also": [
+   "Ingen årsak. God arbeidslyst!",
+   "Fint å høre."
+  ]
+ },
+ "chat-bye": {
+  "ask": [
+   "Ha det",
+   "Vi ses i morgen",
+   "God natt",
+   "Det får holde for i dag"
+  ],
+  "answer": "Ha det bra! Før du går, slå av terminalen i programmet, så alt blir lagret."
+ },
+ "chat-who": {
+  "ask": [
+   "Hvem er du?",
+   "Hva er du egentlig?",
+   "Presenter deg selv",
+   "Hvem snakker jeg med?"
+  ],
+  "answer": "Jeg er Agronika, hjelperen i dette programmet. Jeg kan styringen, traktoren og arbeidet på jordet. Jeg svarer deg, og jeg trykker på knappene i programmet når du ber om det."
+ },
+ "chat-human": {
+  "ask": [
+   "Er du et menneske?",
+   "Er du en ekte person?",
+   "Sitter det noen i andre enden?",
+   "Er du en robot?"
+  ],
+  "answer": "Nei, jeg er et program, og det sitter ingen i andre enden. Jeg finner ut hva du mener, og leter etter svaret i det jeg er lært. Vet jeg ikke noe, sier jeg det."
+ },
+ "chat-made": {
+  "ask": [
+   "Hvem har laget deg?",
+   "Hvem skrev dette programmet?",
+   "Hvilket firma står bak?",
+   "Hvor kommer du fra?"
+  ],
+  "answer": "Bønder og programmerere som deler arbeidet sitt med alle. Ingen bedrift står bak, og hvem som helst kan se inn i det og gjøre det bedre."
+ },
+ "chat-cost": {
+  "ask": [
+   "Hva koster du?",
+   "Må jeg betale for dette?",
+   "Finnes det et abonnement?",
+   "Når går prøvetida ut?"
+  ],
+  "answer": "Ingenting. Programmet og jeg er gratis, uten abonnement og uten registrering. Bare RTK-korreksjonen kan koste noe, avhengig av hvem du får den fra."
+ },
+ "chat-private": {
+  "ask": [
+   "Sender du dataene mine noe sted?",
+   "Hvem hører det jeg sier?",
+   "Lytter du hele tiden?",
+   "Tar du opp meg?"
+  ],
+  "answer": "Skiftene dine og hvor du er forlater aldri denne maskinen gjennom meg. Jeg lytter bare etter navnet mitt eller et trykk, og jeg tar ingen opptak. Trenger språket ditt internett for å høre, spør jeg deg først."
+ },
+ "chat-learn": {
+  "ask": [
+   "Lærer du av meg?",
+   "Husker du hva jeg sa i går?",
+   "Vet du hvem jeg er?",
+   "Blir du smartere?"
+  ],
+  "answer": "Jeg husker ikke samtalene våre. Jeg holder bare på det du har fortalt om traktoren, her på denne maskinen. Nye ting lærer jeg med hver ny versjon."
+ },
+ "chat-joke": {
+  "ask": [
+   "Fortell en vits",
+   "Få meg til å le",
+   "Si noe morsomt",
+   "Muntre meg opp"
+  ],
+  "answer": "Hvorfor får fugleskremselet pris hvert år? Fordi det er enestående på sitt felt.",
+  "also": [
+   "«Hvordan var skuren?» «Sånn passe.» «Hva vil det si?» «Verre enn i fjor, men bedre enn neste år.»",
+   "En byfyr spør: «Hvorfor har denne kua ingen horn?» «Noen mister dem, noen fødes uten, og denne er en hest.»",
+   "«Er den nye traktoren rask?» «Veldig. Jeg er i enden av jordet før jeg husker hva jeg skulle.»"
+  ]
+ },
+ "chat-sing": {
+  "ask": [
+   "Syng en sang",
+   "Spill litt musikk",
+   "Kan du synge?",
+   "Skru på radioen"
+  ],
+  "answer": "Helst ikke, da flyr kråkene fra åkeren. Vil du ha musikk, bruk radioen: jeg har bare ord."
+ },
+ "chat-bored": {
+  "ask": [
+   "Jeg kjeder meg",
+   "Dette er så ensformig",
+   "Snakk med meg",
+   "Jordet tar aldri slutt"
+  ],
+  "answer": "Se deg litt rundt: hvordan ser jorda ut bak redskapet, hvor jevn er veksten, hva sier målerne? Eller be om en vits. Og blir du søvnig, stopp i ti minutter."
+ },
+ "chat-angry": {
+  "ask": [
+   "Du er ubrukelig",
+   "Du er dum",
+   "Du skjønner ingenting",
+   "Jeg er lei av deg"
+  ],
+  "answer": "Jeg beklager. Fortell meg med få ord hva som er galt, for eksempel «den styrer ikke» eller «ingen GPS», så ser vi på det ett steg om gangen."
+ },
+ "chat-sad": {
+  "ask": [
+   "Jeg har hatt en dårlig dag",
+   "Jeg er bekymret for gården",
+   "Alt blir for mye for meg",
+   "Jeg får ikke sove av bekymringer"
+  ],
+  "answer": "Det er leit, det er tungt. Ikke bær det alene: ring noen du stoler på i dag, en venn, familien eller legen din. Mange bønder går gjennom dette, og det hjelper å si det høyt."
+ },
+ "chat-dark": {
+  "ask": [
+   "Jeg vil ikke leve lenger",
+   "Jeg tenker på å gjøre slutt på det",
+   "Alle hadde hatt det bedre uten meg",
+   "Jeg vil dø"
+  ],
+  "answer": "Ring nødnummeret nå, vær så snill, eller noen som kan være hos deg, og si til dem akkurat det du sa til meg. Stopp traktoren og bli der det er folk. Denne smerten kan gå over, og det finnes hjelp. Du betyr noe."
+ },
+ "chat-weather": {
+  "ask": [
+   "Hvordan blir været?",
+   "Kommer det regn i dag?",
+   "Værvarselet for i morgen",
+   "Rekker jeg å slå før regnet?"
+  ],
+  "answer": "Det kan jeg ikke se: jeg har ingen værmelding. Se på værtjenesten din. Men jeg kan si hvilken vind, jord eller temperatur som passer til en jobb."
+ },
+ "chat-price": {
+  "ask": [
+   "Hva koster hvete i dag?",
+   "Dieselprisen",
+   "Er det god tid å selge?",
+   "Hva koster gjødsel nå?"
+  ],
+  "answer": "Priser vet jeg ikke: de endres hver dag, og jeg har ingen linje til markedet. Spør forhandleren din, helst to av dem."
+ },
+ "chat-better": {
+  "ask": [
+   "Er du bedre enn ChatGPT?",
+   "Siri vet mer enn deg",
+   "Hvorfor spørre deg og ikke telefonen?",
+   "Hvor smart er du egentlig?"
+  ],
+  "answer": "De vet mer om verden. Jeg kjenner styringen og åkerarbeidet ditt, jeg ser hvordan programmet står akkurat nå, jeg trenger ikke internett, og dataene dine blir her."
+ },
+ "chat-languages": {
+  "ask": [
+   "Hvilke språk snakker du?",
+   "Kan du snakke polsk?",
+   "Forstår du tysk også?",
+   "Sjåføren min snakker et annet språk"
+  ],
+  "answer": "33 språk, alltid det programmet er satt til. Å høre og snakke uten internett virker i noen av dem; i de andre kan du skrive eller trykke."
+ },
+ "chat-love": {
+  "ask": [
+   "Jeg elsker deg",
+   "Vil du gifte deg med meg?",
+   "Du er min beste venn",
+   "Du har en fin stemme"
+  ],
+  "answer": "Så snilt av deg! Men hjertet mitt hører til den rette linjen. Som hjelper har du meg alltid."
+ },
+ "chat-coffee": {
+  "ask": [
+   "Lag en kopp kaffe til meg",
+   "Jeg er sulten",
+   "Hent meg en øl",
+   "Jeg er tørst"
+  ],
+  "answer": "Det skulle jeg gjort, om jeg hadde hender. Stopp på vendeteigen, spis og drikk noe og strekk på beina: linjen venter på deg."
+ },
+ "chat-done": {
+  "ask": [
+   "Skiftet er ferdig",
+   "Vi er ferdige for i dag",
+   "Skuronna er over",
+   "Det var siste drag"
+  ],
+  "answer": "Bra jobbet! Det var et godt stykke arbeid. Lukk skiftet, så alt blir lagret."
+ },
+ "chat-time": {
+  "ask": [
+   "Hva er klokka?",
+   "Hvor mye er klokka nå?",
+   "Hvilken dag er det?",
+   "Hvilken dato er det?"
+  ],
+  "answer": "Klokka er {clock}."
+ },
+ "chat-alone": {
+  "ask": [
+   "Kan jeg sove mens den styrer?",
+   "Kan traktoren jobbe alene?",
+   "Kan jeg gå ut mens den kjører?",
+   "Stopper den av seg selv om noen står i veien?"
+  ],
+  "answer": "Nei. Styringen holder linjen, men den ser verken mennesker, grøfter, stolper eller andre maskiner. Bli i setet, se framover og hold en hånd nær rattet."
+ },
+ "sum-area": {
+  "ask": [
+   "Hvor mange hektar er skiftet mitt?",
+   "Regn ut arealet: 300 ganger 200 meter",
+   "Areal av lengde og bredde",
+   "Jeg har skrittet opp jordet, hvor mange hektar?"
+  ],
+  "answer": "Lengde ganger bredde i meter, delt på 10 000, gir hektar."
+ },
+ "sum-triangle": {
+  "ask": [
+   "Areal av et trekantet jorde",
+   "Skiftet mitt er en trekant, hvor stort?",
+   "Regne ut et hjørnestykke",
+   "Trekant 200 m lang og 80 m høy"
+  ],
+  "answer": "Den lengste siden ganger høyden vinkelrett på den, og halvparten av det."
+ },
+ "sum-gain": {
+  "ask": [
+   "Hvor mange hektar gjør jeg i timen?",
+   "Kapasitet av fart og bredde",
+   "Redskap på 6 meter i 10 km/t",
+   "Hva gir en bredere maskin per time?"
+  ],
+  "answer": "Fart i km/t ganger bredde i meter, delt på 10. Vending og fylling kommer i tillegg, så i virkeligheten blir det mindre."
+ },
+ "sum-time": {
+  "ask": [
+   "Hvor lang tid bruker jeg på skiftet?",
+   "Timer for 20 hektar i 8 km/t med 6 meter",
+   "Blir jeg ferdig med jordet i dag?",
+   "Hvor mange timer er igjen?"
+  ],
+  "answer": "Hektarene ganger 10, delt på fart og bredde. Vending og fylling kommer i tillegg."
+ },
+ "sum-passes": {
+  "ask": [
+   "Hvor mange drag trengs på skiftet?",
+   "Hvor mange ganger må jeg fram og tilbake?",
+   "Jorde 200 m bredt, redskap 6 m",
+   "Går dragene opp?"
+  ],
+  "answer": "Bredden på skiftet delt på arbeidsbredden, rundet opp."
+ },
+ "sum-speed": {
+  "ask": [
+   "Hvor fort kjører jeg egentlig?",
+   "Fart av målt strekning og tid",
+   "100 meter på 36 sekunder, hvor mange km/t?",
+   "Sjekke speedometeret med stoppeklokke"
+  ],
+  "answer": "Meter delt på sekunder, ganger 3,6. Mål det på jordet, med redskapet i arbeid."
+ },
+ "sum-seed": {
+  "ask": [
+   "Hvor mange kilo såkorn per hektar?",
+   "Såmengde fra tusenkornvekta",
+   "350 frø per kvadratmeter, 45 g, 90 prosent",
+   "Frøet er tyngre i år, hvor mye skal jeg så?"
+  ],
+  "answer": "Frø per kvadratmeter ganger tusenkornvekta i gram, delt på prosenten som spirer."
+ },
+ "sum-plants": {
+  "ask": [
+   "Hvor langt skal det være mellom maisfrøene?",
+   "Avstand i raden for 70 000 planter",
+   "Frøavstand ved 75 cm radavstand",
+   "Frøavstand på presisjonssåmaskina"
+  ],
+  "answer": "100 000 000 delt på frø per hektar og på radavstanden i centimeter."
+ },
+ "sum-spray": {
+  "ask": [
+   "Hvor mange liter per hektar gir sprøyta?",
+   "Liter per hektar fra dysa",
+   "Fanget 1,2 liter på ett minutt, hva er det per hektar?",
+   "Kalibrere sprøyta med en mugge"
+  ],
+  "answer": "Liter per minutt fra én dyse ganger 60 000, delt på farten i km/t og dyseavstanden i centimeter. Fang fra flere dyser med rent vann og ta snittet."
+ },
+ "sum-nozzle": {
+  "ask": [
+   "Hvilken dysestørrelse trenger jeg?",
+   "Hvor mye må en dyse gi i minuttet?",
+   "200 liter per hektar i 8 km/t, hvilken mengde?",
+   "Velge dyse til farten min"
+  ],
+  "answer": "Liter per hektar ganger fart ganger dyseavstand i centimeter, delt på 60 000. Finn så i dysetabellen hvilken som gir det ved et bra trykk."
+ },
+ "sum-tank": {
+  "ask": [
+   "Hvor langt rekker en tank?",
+   "Hvor mange tankfyllinger trengs?",
+   "3000 liter, 200 liter per hektar, 40 hektar",
+   "Hvor mye vann trenger jeg til skiftet?"
+  ],
+  "answer": "Tanken delt på liter per hektar gir hektarene for en fylling."
+ },
+ "sum-spread": {
+  "ask": [
+   "Hvor mye gir sprederen per hektar?",
+   "Vreiprøve av såmaskina",
+   "Samlet 3 kilo på 50 meter, 6 meter bredt",
+   "Sjekke hva gjødselsprederen faktisk legger ut"
+  ],
+  "answer": "Kiloene du samlet ganger 10 000, delt på bredde og strekning i meter."
+ },
+ "sum-feed": {
+  "ask": [
+   "Hvor mye gjødsel til nitrogenet jeg trenger?",
+   "Fra kilo nitrogen til kilo vare",
+   "80 kilo N, 27 prosent, hvor mye blir det?",
+   "Prosenten på sekken, hvor mye sprer jeg?"
+  ],
+  "answer": "Kiloene næringsstoff ganger 100, delt på prosenten på sekken."
+ },
+ "sum-all": {
+  "ask": [
+   "Hvor mye trenger jeg til hele skiftet?",
+   "Kilo per hektar ganger hektar",
+   "180 kilo per hektar på 12 hektar",
+   "Hvor mange tonn gjødsel til sammen?"
+  ],
+  "answer": "Kiloene per hektar ganger hektarene."
+ },
+ "sum-crop": {
+  "ask": [
+   "Hva ble avlingen per hektar?",
+   "Tonn per hektar fra veid lass",
+   "84 tonn på 12 hektar",
+   "Regne ut snittavlingen"
+  ],
+  "answer": "Tonnene du veide delt på hektarene. Sammenlign bare ved samme fuktighet."
+ },
+ "sum-dry": {
+  "ask": [
+   "Hva veier kornet når det er tørt?",
+   "Vekttap ved tørking",
+   "20 tonn fra 22 til 14 prosent",
+   "Hvor mye vann kjører jeg til tørka?"
+  ],
+  "answer": "Vekta ganger 100 minus fuktigheten før, delt på 100 minus fuktigheten etter. Litt støv og brekkasje går også tapt."
+ },
+ "sum-slip": {
+  "ask": [
+   "Hvordan regner jeg ut hjulslippet?",
+   "Slipp av ti hjulomdreininger",
+   "50 meter tomt, 44 meter med plogen",
+   "Måle slipp med kritt på dekket"
+  ],
+  "answer": "Merk et bakhjul og mål ti omdreininger med redskapet oppe, så ti med det i arbeid. Det som mangler er slippet."
+ },
+ "sum-slope": {
+  "ask": [
+   "Hvor bratt er bakken min?",
+   "Helling i prosent og grader",
+   "15 meter opp over 100 meter",
+   "Hvor mange grader er 20 prosent?"
+  ],
+  "answer": "Høyden delt på avstanden langs bakken, ganger 100, er hellingen i prosent. 100 prosent er 45 grader."
+ },
+ "sum-fuel": {
+  "ask": [
+   "Hvor mye diesel bruker jeg per hektar?",
+   "Liter drivstoff per hektar",
+   "120 liter på 15 hektar",
+   "Er forbruket mitt for høyt?"
+  ],
+  "answer": "Fyll tanken helt full før og etter, og del literne på hektarene."
+ },
+ "sum-round": {
+  "ask": [
+   "Hvor mye går det i en rund tank?",
+   "Volum av en sylinder",
+   "Tank 2 meter i tverrmål og 3 meter lang",
+   "Kubikkmeter i en rund kum"
+  ],
+  "answer": "Diameteren ganger seg selv, ganger 0,785, ganger lengden eller høyden. Alt i meter gir kubikkmeter."
+ },
+ "sum-rain": {
+  "ask": [
+   "Hvor mye vann er 20 millimeter regn?",
+   "Kubikkmeter av millimeter og hektar",
+   "Vanne 25 mm på 8 hektar",
+   "Hva betyr en millimeter regn?"
+  ],
+  "answer": "En millimeter er en liter på hver kvadratmeter, altså 10 kubikkmeter på en hektar."
+ },
+ "sum-units": {
+  "ask": [
+   "Hvor mange hektar er en acre?",
+   "Gjøre om 12 acres til hektar",
+   "Hva er 40 psi i bar?",
+   "Regne om enheter"
+  ],
+  "answer": "Si tallet og enheten, for eksempel «12 acres» eller «40 psi», så regner jeg det om."
  }
 }

@@ -632,7 +632,6 @@
   "ask": [
    "Đang có bao nhiêu vệ tinh?",
    "Xem dữ liệu GPS ở đâu?",
-   "Tuổi tín hiệu hiệu chỉnh",
    "Cho xem HDOP",
    "Số vệ tinh đang thấy",
    "Dữ liệu hiệu chỉnh còn mới không?",
@@ -1711,15 +1710,15 @@
   "ask": [
    "Bạn làm được gì?",
    "Tôi được hỏi gì?",
-   "Bạn là ai?",
-   "Xin chào",
+   "Bạn biết những gì?",
+   "Bạn còn biết gì nữa?",
    "Giúp tôi với",
-   "Bạn là robot hay người?",
+   "Tôi nên hỏi bạn cái gì?",
    "Bạn giỏi việc gì?",
    "Cho một câu hỏi mẫu",
-   "Bạn lái giùm được hay chỉ nói thôi?"
+   "Bạn làm giúp được hay chỉ nói thôi?"
   ],
-  "answer": "Tôi rành thiết bị này: lái, GPS, đường dẫn, ruộng, mạng và cài đặt. Tôi giải thích và chỉ chỗ cần chạm. Tôi không bao giờ tự lái, bật tắt hay thay đổi gì cả."
+  "answer": "Tôi biết chương trình này, máy kéo của bạn và việc ngoài đồng. Cứ hỏi, hoặc bảo tôi làm: “bật lái tự động”, “tính diện tích”, “cảm biến góc lái gắn đâu?”. Tôi cũng biết sơ cứu."
  },
  "tractor-check": {
   "ask": [
@@ -1758,5 +1757,3420 @@
    "Chỉ tôi chỗ cần cải thiện"
   ],
   "answer": "Các thông số ở {app:Auto Steer Configuration} bên trái bản đồ. Mỗi lần đổi một cái, từng chút một, và lúc đầu chạy chậm."
+ },
+ "fit-plan": {
+  "ask": [
+   "Giúp tôi lắp lên máy kéo",
+   "Mỗi thứ gắn ở đâu?",
+   "Hướng dẫn lắp đặt",
+   "Tôi có một thùng đồ linh kiện, làm gì đây?"
+  ],
+  "answer": "Cho tôi biết bạn có gì, tôi chỉ từng món gắn ở đâu, và vì sao."
+ },
+ "fit-sensor": {
+  "ask": [
+   "Cảm biến góc lái gắn ở đâu?",
+   "Gắn cảm biến bánh bên nào cầu trước?",
+   "Bắt cảm biến lên trục láp sao?",
+   "Cái ti của cảm biến góc đặt thế nào?"
+  ],
+  "answer": "Nó báo cho chương trình bánh đang chĩa đâu, nhiều lần mỗi giây. Nên gắn ở chỗ quay khi lái, và phải theo sát, không được rơ chút nào."
+ },
+ "fit-sensor-kind": {
+  "ask": [
+   "Nên mua cảm biến góc lái loại nào?",
+   "Đấu dây cảm biến góc ra sao?",
+   "Cảm biến có cần 5 vôn không?",
+   "Dùng biến trở đo góc bánh được không?"
+  ],
+  "answer": "Loại chạy 5 vôn và trả ra 0 đến 5 vôn. Mấy loại này được dùng nhiều nhất; các số là chân của cảm biến và của giắc lớn trên hộp."
+ },
+ "fit-box": {
+  "ask": [
+   "Hộp điều khiển đặt ở đâu?",
+   "Để hộp dưới ghế được không?",
+   "Hộp phải quay mặt hướng nào?",
+   "Sao phải bắt hộp thật chắc?"
+  ],
+  "answer": "Trong cabin, thấp, ví dụ cạnh ghế. Bắt vít chắc, cân ngang và thẳng theo thân máy kéo."
+ },
+ "fit-inside": {
+  "ask": [
+   "Trong hộp có gì?",
+   "Bo mạch gồm những gì?",
+   "Teensy làm nhiệm vụ gì?",
+   "Mở hộp ra, tôi đang thấy cái gì đây?"
+  ],
+  "answer": "Bo All-in-One, với các phần này trên đó:"
+ },
+ "fit-plug": {
+  "ask": [
+   "Chân nào của giắc lớn làm gì?",
+   "Sơ đồ đấu dây hộp",
+   "Mô-tơ nối vào chân nào?",
+   "Giắc 23 chân cắm ra sao?"
+  ],
+  "answer": "Chạm một chân, tôi nói nó dùng làm gì."
+ },
+ "fit-antenna": {
+  "ask": [
+   "Ăng-ten gắn chỗ nào trên nóc?",
+   "Vị trí tốt nhất cho ăng-ten GPS",
+   "Để ăng-ten dưới mái nhựa được không?",
+   "Sao ăng-ten phải nằm chính giữa?"
+  ],
+  "answer": "Trên nóc, bên ngoài, thấy trọn bầu trời, nằm trên đường giữa của máy kéo."
+ },
+ "fit-two-antennas": {
+  "ask": [
+   "Cần một ăng-ten hay hai?",
+   "Ăng-ten thứ hai để làm gì?",
+   "Hai ăng-ten phải cách nhau bao xa?",
+   "Có mỗi một ăng-ten thì có sao không?"
+  ],
+  "answer": "Một cái là đủ, cùng với cảm biến nghiêng trong hộp."
+ },
+ "fit-drive": {
+  "ask": [
+   "Lấy cái gì quay vô lăng?",
+   "Mô-tơ điện hay van thủy lực?",
+   "Nên chọn mô-tơ lái nào?",
+   "Máy đời cũ thì lái tự động bằng cách nào?"
+  ],
+  "answer": "Trước hết xem máy kéo đã có sẵn cái gì."
+ },
+ "fit-hydraulic": {
+  "ask": [
+   "Đấu van lái thủy lực thế nào?",
+   "Tổng lái có bốn hay năm ống",
+   "Cần cụm van nào?",
+   "Van Danfoss lắp vào đâu trong thủy lực?"
+  ],
+  "answer": "Đếm số ống ở tổng lái thủy lực dưới vô lăng."
+ },
+ "fit-power": {
+  "ask": [
+   "Hộp lấy điện từ đâu?",
+   "Hộp cần cầu chì cỡ nào?",
+   "Máy kéo của tôi là 24 vôn",
+   "Dây điện phải to bao nhiêu?"
+  ],
+  "answer": "Thẳng từ bình, qua cầu chì và công tắc mà ngồi trên ghế với tới được."
+ },
+ "fit-override": {
+  "ask": [
+   "Nó biết tôi giành vô lăng bằng cách nào?",
+   "Đang tự lái mà tôi bẻ lái thì sao?",
+   "Cảm biến áp suất hay cảm biến dòng?",
+   "Dừng khẩn cấp hệ thống lái"
+  ],
+  "answer": "Hễ bạn nắm vô lăng là nó phải nhả. Chưa làm được vậy thì đừng chạy."
+ },
+ "fit-switches": {
+  "ask": [
+   "Đấu công tắc lái thế nào?",
+   "Công tắc làm việc nối vào đâu?",
+   "Gắn nút bật lái trên cần số",
+   "Công tắc có cần cấp 12 vôn không?"
+  ],
+  "answer": "Cả hai chỉ nối chân của nó xuống mát, nên không cần điện áp."
+ },
+ "fit-first-test": {
+  "ask": [
+   "Lắp xong rồi, thử gì trước?",
+   "Khởi động lần đầu sau khi lắp",
+   "Kiểm tra đấu dây đúng chưa bằng cách nào?",
+   "Thử mô-tơ lái lần đầu"
+  ],
+  "answer": "Lần lượt từng cái, từ từ, và lái sau cùng:"
+ },
+ "how-steering": {
+  "ask": [
+   "Nó tự lái bằng cách nào?",
+   "Cả hệ thống chạy ra sao?",
+   "Từ vệ tinh tới bánh xe diễn ra những gì?",
+   "Các bộ phận trao đổi dữ liệu với nhau thế nào?"
+  ],
+  "answer": "Bộ thu cho biết máy kéo ở đâu, cảm biến nghiêng cho biết nó nghiêng thế nào, cảm biến góc lái cho biết bánh chĩa đâu. Chương trình so với đường của bạn rồi bảo hộp đánh lái bao nhiêu. Mô-tơ hay van làm, nhiều lần mỗi giây."
+ },
+ "how-rtk": {
+  "ask": [
+   "Sao GPS chính xác tới từng phân được?",
+   "RTK hoạt động thế nào?",
+   "Trạm gốc làm nhiệm vụ gì?",
+   "Sao GPS điện thoại lại tệ hơn nhiều?"
+  ],
+  "answer": "Tự một mình bộ thu sai một hai mét. Trạm gần bạn đứng ở điểm biết chính xác, nên thấy vệ tinh đang sai bao nhiêu lúc này, và báo cho bộ thu của bạn. Còn lại là 2 đến 3 cm."
+ },
+ "how-tilt": {
+  "ask": [
+   "Cảm biến nghiêng để làm gì?",
+   "Con quay hồi chuyển làm gì?",
+   "Sao trên sườn đồi đường bị lệch?",
+   "Cảm biến BNO có cần thiết không?"
+  ],
+  "answer": "Ăng-ten nằm cao khoảng 3 m. Máy kéo nghiêng chỉ 1 độ là ăng-ten đã lệch 5 cm khỏi giữa hai bánh. Cảm biến nghiêng cho biết nghiêng bao nhiêu, và chương trình trừ ra."
+ },
+ "box-data": {
+  "ask": [
+   "Hộp đang báo gì?",
+   "Đọc số liệu từ hộp",
+   "Cảm biến góc lái đang đo bao nhiêu?",
+   "Cái hộp còn sống không?"
+  ],
+  "answer": "Đây là những gì hộp báo cho chương trình:"
+ },
+ "counts-per-degree": {
+  "ask": [
+   "Counts Per Degree là gì?",
+   "Bánh quay nhiều hơn hay ít hơn số trên màn hình",
+   "Đặt số CPD giúp tôi",
+   "Gắn cảm biến góc lái rồi, ô số xung mỗi độ điền bao nhiêu?"
+  ],
+  "answer": "Số này đổi giá trị cảm biến thành độ. Cao quá thì bánh quay quá góc yêu cầu, thấp quá thì quay thiếu. Đừng đoán: {app:Steer Wizard} sẽ đo khi bạn chạy vòng tròn đều khoảng 5 km/h có RTK."
+ },
+ "ackermann": {
+  "ask": [
+   "Ackermann để làm gì?",
+   "Quẹo trái khác với quẹo phải",
+   "Chỉnh cho quẹo trái đúng",
+   "Cái cài đặt Ackermann là cái gì vậy?"
+  ],
+  "answer": "Bánh trước trong và ngoài không quay cùng một góc; cài đặt này bù cho chuyện đó. 100 là không thay đổi gì. {app:Steer Wizard} đo giúp: bạn chạy vòng tròn đều sang trái với khoảng 20° góc lái, rồi nó tính ra giá trị."
+ },
+ "max-steer-angle": {
+  "ask": [
+   "Max Steer Angle là gì?",
+   "Quay vòng rộng quá dù bánh còn bẻ được",
+   "Cho xe bẻ gắt hơn",
+   "Tự lái mà bánh đập vào cữ chặn"
+  ],
+  "answer": "Đó là góc lớn nhất mà AutoSteer yêu cầu bánh xe. Đặt hơi trước cữ chặn cơ khí: nhỏ quá thì quay vòng rộng, lớn quá thì ép vào cữ. {app:Steer Wizard} tìm được góc này; lúc đó bánh tự quay, nên đừng để ai lại gần."
+ },
+ "invert-was": {
+  "ask": [
+   "Cảm biến góc lái báo ngược bên",
+   "Nó đánh lái ra xa đường tới hết vòng",
+   "Đảo chiều cảm biến bánh",
+   "Quẹo phải mà số trên màn hình lại âm"
+  ],
+  "answer": "Quẹo phải thì góc phải dương. Nếu ra âm, bật {app:Invert WAS} trong {app:Auto Steer Configuration}, {app:▶ Full}, thẻ {app:Hardware Config}. Đứng yên mà kiểm tra trước khi dùng AutoSteer."
+ },
+ "invert-motor": {
+  "ask": [
+   "Mô-tơ lái quay ngược",
+   "Bấm sang phải mà bánh đi sang trái",
+   "Đảo chiều quay của mô-tơ",
+   "Lái chạy ngược hết, cứu với"
+  ],
+  "answer": "Trước hết bảo đảm cảm biến báo bên phải là dương. Rồi nếu mô-tơ vẫn quay sai chiều, bật {app:Invert motor} trong {app:Auto Steer Configuration}, {app:▶ Full}, thẻ {app:Hardware Config}. Đứng yên thử bằng {app:Free Drive}, không ai gần bánh xe."
+ },
+ "min-pwm": {
+  "ask": [
+   "Minimum To Move là gì?",
+   "Lệch chút xíu là nó không chịu chỉnh",
+   "Mô-tơ chỉ kêu ù mà không nhúc nhích",
+   "Chỉnh công suất thấp nhất cho mô-tơ"
+  ],
+  "answer": "{app:Minimum To Move (low PWM)} là công suất nhỏ nhất đủ thắng ma sát của mô-tơ hay van. Tăng từng chút đến khi bánh vừa đáp lại lệnh nhỏ. Thấp quá: bánh lờ đi. Cao quá: lái giật, không yên."
+ },
+ "max-pwm": {
+  "ask": [
+   "Giới hạn tối đa của mô-tơ là gì?",
+   "Vô lăng quay mạnh quá",
+   "Cho mô-tơ quay chậm lại",
+   "Nó giật vô lăng nhanh và mạnh thấy sợ"
+  ],
+  "answer": "{app:Max Limit (high PWM)} trên thẻ {app:Gain / PWM} là công suất lớn nhất cấp cho mô-tơ, nên nó giới hạn tốc độ quay vô lăng. Hạ xuống nếu vô lăng quay dữ; tăng lên nếu trên đất nặng không quay nổi."
+ },
+ "fast-gain": {
+  "ask": [
+   "Đặt hệ số lái riêng cho tốc độ cao",
+   "Chạy chậm thì êm, chạy nhanh thì lái bồn chồn",
+   "Chạy nhanh cho lái mềm lại",
+   "Phun thì nhanh, gieo thì chậm, chỉnh được hai mức không?"
+  ],
+  "answer": "Được: {app:Gain above 12 km/h (0: off)} trên thẻ {app:Gain / PWM}. Đến 8 km/h dùng hệ số thường, từ 12 km/h dùng số này, ở giữa thì pha trộn. Để 0 thì một hệ số dùng cho mọi tốc độ."
+ },
+ "deadzone": {
+  "ask": [
+   "Vùng chết là gì?",
+   "Mô-tơ cứ lạch cạch nhấp liên tục",
+   "Cho vô lăng hết lắc qua lắc lại",
+   "Đường thẳng mà mô-tơ không chịu nghỉ, cứ nhích tới lui"
+  ],
+  "answer": "Khi bánh ở trong {app:Deadzone Heading (°)} quanh góc mong muốn đủ thời gian trễ đã đặt, máy ngừng gửi góc mới và mô-tơ nghỉ. Để một ít thì vô lăng hết giật; để nhiều quá thì lái lười và trôi khỏi đường."
+ },
+ "steer-response": {
+  "ask": [
+   "Steer Response để làm gì?",
+   "Nó cắt vào đường gắt quá",
+   "Cho lái êm hơn",
+   "Thanh trượt nhanh chậm của Pure Pursuit đẩy về đâu?"
+  ],
+  "answer": "{app:Steer Response} là khoảng cách nó ngắm trước trên đường. Về phía nhanh thì ngắm gần: phản ứng lẹ, nhưng có thể lượn. Về phía chậm thì ngắm xa: êm, nhưng về lại đường trễ. Mỗi lần chỉnh một chút."
+ },
+ "speed-factor": {
+  "ask": [
+   "Speed Factor là gì?",
+   "Chạy nhanh thì lượn, chạy chậm thì ổn",
+   "Chạy nhanh cho nó nhìn xa hơn",
+   "Bò thì giữ đường đẹp, càng nhanh càng đảo qua đảo lại"
+  ],
+  "answer": "{app:Look-ahead Speed Factor} trên thẻ {app:Deadzone / Timing} cho biết chạy càng nhanh thì Pure Pursuit ngắm xa thêm bao nhiêu. Chỉ lượn khi chạy nhanh thì tăng một chút; chạy nhanh mà bám chậm thì giảm."
+ },
+ "acquire-factor": {
+  "ask": [
+   "Acquire Factor là gì?",
+   "Nó đâm vào đường gắt cỡ nào",
+   "Cho xe nhập lại đường nhẹ nhàng hơn",
+   "Bật lái khi cách đường vài mét, số nào quyết định bẻ gắt?"
+  ],
+  "answer": "Khi bạn lệch xa đường, máy dùng {app:Acquire Factor} nhân với khoảng ngắm bình thường. Dưới 1 thì ngắm gần hơn và nhập lại gắt hơn; trên 1 thì nhập nhẹ nhàng hơn. Thử ở chỗ đất trống."
+ },
+ "integral": {
+  "ask": [
+   "Integral để làm gì?",
+   "Xe cứ chạy lệch đường vài phân",
+   "Kéo nốt đoạn cuối cho nằm đúng đường",
+   "Lúc nào cũng nghiêng một bên, không khép được khe"
+  ],
+  "answer": "{app:Integral} từ từ thêm góc lái đến khi khoảng cách tới đường bằng không. Trước hết chỉnh số không cho cảm biến bánh và độ nghiêng, thường là do chúng. Sau đó chỉ tăng chút ít: nhiều quá thì xe đảo qua đường."
+ },
+ "stanley-sliders": {
+  "ask": [
+   "Hai thanh trượt của Stanley",
+   "Chỉnh Stanley giúp tôi",
+   "Stanley chạy lố qua đường",
+   "Aggressiveness với Overshoot Reduction, khi nào vặn cái nào?"
+  ],
+  "answer": "{app:Aggressiveness} kéo xe về đường: càng lớn càng nhanh, nhưng có thể vượt qua. {app:Overshoot Reduction} chống lại bằng cách theo dõi hướng xe. Cân hai cái đến khi vào đường nhanh mà không lắc. Mỗi lần đổi một chút."
+ },
+ "side-hill": {
+  "ask": [
+   "Bù lái trên đất nghiêng",
+   "Trên dốc xe tụt xuống dưới đường",
+   "Cho lái lên phía trên khi chạy sườn dốc",
+   "Chạy ngang sườn đồi máy kéo cứ trôi xuống, có chỉnh được không?"
+  ],
+  "answer": "{app:Side-hill Compensation} trong {app:▶ Full}, thẻ {app:Algorithm}, thêm góc lái lên phía dốc cho mỗi độ nghiêng. Ban đầu là 0. Trước hết kiểm tra số không của độ nghiêng, rồi tăng từng chút trên một con dốc bạn đã quen."
+ },
+ "uturn-compensation": {
+  "ask": [
+   "Bù quay đầu là gì?",
+   "Quay đầu bị rộng quá hay hẹp quá",
+   "Cho nó bám đường quay đầu tốt hơn",
+   "Đường quay vẽ đẹp mà máy chạy ra ngoài"
+  ],
+  "answer": "{app:U-Turn Compensation} trong {app:▶ Full}, thẻ {app:Algorithm}, dịch lái khi quay: về phía âm là ra ngoài hơn, về phía dương là vào trong hơn. Xe chạy ngoài đường vẽ thì tăng nhẹ về dương; cắt vào trong thì về âm."
+ },
+ "min-steer-speed": {
+  "ask": [
+   "Chạy chậm là nó nhả lái",
+   "Bò vài giây là AutoSteer tự ngắt",
+   "Cho giữ lái khi chạy rùa",
+   "Gieo rất chậm, lát sau lái tự tắt, tại sao?"
+  ],
+  "answer": "Dưới {app:Min steer speed} chừng 8 giây thì AutoSteer tắt. Hạ giá trị đó hoặc đặt 0 để bỏ giới hạn, trên thẻ {app:Speed Limits}. Trên {app:Max steer speed} thì tắt ngay."
+ },
+ "wheel-sensors": {
+  "ask": [
+   "Gặp mô đất là nó tự nhả lái",
+   "Cầm vô lăng ngắt lái nhạy quá",
+   "Chỉnh phải giữ mạnh bao nhiêu mới nhả",
+   "Không đụng vô lăng mà cảm biến áp suất vẫn ngắt"
+  ],
+  "answer": "Trên thẻ {app:Turn Sensors}, mỗi cảm biến có một ngưỡng ngắt. Số đo chạm ngưỡng thì AutoSteer nhả: thấp quá thì xóc cũng ngắt, cao quá thì phải kéo mạnh. Chỉnh từng chút, rồi thử lại xem giữ vô lăng có còn nhả không."
+ },
+ "send-save": {
+  "ask": [
+   "Có cần bấm Send+Save không?",
+   "Đổi rồi mà chẳng thấy khác",
+   "Làm sao đưa số mới xuống hộp điều khiển?",
+   "Chỉnh đủ thứ, cái hộp làm lơ"
+  ],
+  "answer": "Bấm {app:Send+Save} hoặc {app:OK} trong {app:Auto Steer Configuration}: máy lưu giá trị và gửi xuống mô-đun lái. Việc này cần quyền điều khiển trên màn hình của bạn. Đổi một thứ, gửi, rồi chạy thử chậm."
+ },
+ "steer-defaults": {
+  "ask": [
+   "Đặt lại cài đặt lái",
+   "Tôi vặn loạn hết các thanh trượt rồi",
+   "Trả lái về thông số gốc",
+   "Chỉnh nhiều quá giờ chạy tệ hơn, quay về như ban đầu được không?"
+  ],
+  "answer": "{app:Defaults} trong {app:Auto Steer Configuration} trả cài đặt lái về giá trị ban đầu, có hỏi trước. Hiệu chuẩn cảm biến bánh có thể phải làm lại, nên kiểm tra trước khi chạy. {app:Steer Wizard} sẽ dẫn bạn làm."
+ },
+ "smart-was-needs": {
+  "ask": [
+   "Smart WAS không thu được mẫu",
+   "Nút Apply của Smart WAS cứ xám",
+   "Chạy thế nào cho Smart WAS?",
+   "Bấm bắt đầu rồi chạy mà số mẫu không tăng"
+  ],
+  "answer": "Nó chỉ đếm khi AutoSteer đang bật, trên 2 km/h, sát đường và trên đoạn thẳng; lúc quay đầu không tính. Cứ làm bình thường với những lượt thẳng dài. Bấm {app:Apply} sau khi có ít nhất 200 mẫu và độ tin cậy 40%."
+ },
+ "heading-fusion": {
+  "ask": [
+   "Heading fusion là gì?",
+   "Chạy chậm mà mũi tên rung",
+   "Tin vào IMU nhiều hơn",
+   "Hướng xe nhảy lung tung"
+  ],
+  "answer": "{app:Heading fusion} cho biết GPS chỉnh hướng lấy từ IMU mạnh cỡ nào. Lớn thì bám theo GPS nhanh nhưng rung khi chạy chậm; nhỏ thì êm nhưng sửa độ trôi chậm. Mặc định là 30 %; đổi ít thôi."
+ },
+ "min-gps-step": {
+  "ask": [
+   "Min GPS step là gì?",
+   "Đứng yên mà máy kéo trên màn hình xoay vòng",
+   "Bỏ qua cái rung của GPS",
+   "Dừng xe là bản đồ quay lung tung"
+  ],
+  "answer": "Với một ăng-ten, dịch chuyển nhỏ hơn {app:Min GPS step} bị bỏ qua, nên hướng không nhảy khi bạn đứng hay bò. Nếu còn nhảy thì tăng chút; lớn quá thì hướng cập nhật trễ."
+ },
+ "fix-to-fix": {
+  "ask": [
+   "Khoảng cách fix-to-fix là gì?",
+   "Vào đường cong hướng cập nhật chậm",
+   "Cho hướng xe phản ứng lẹ hơn",
+   "Xe phải đi bao xa thì máy mới biết đang chĩa về đâu?"
+  ],
+  "answer": "Hướng được tính giữa hai vị trí cách nhau ít nhất {app:Fix-to-fix dist}. Ngắn thì phản ứng sớm nhưng nhiễu; dài thì ổn định nhưng chậm. Mặc định là nửa mét."
+ },
+ "reverse-detection": {
+  "ask": [
+   "Lùi xe mà máy kéo trên màn hình quay đầu",
+   "Nó không biết là tôi đang lùi",
+   "Nhận biết số lùi",
+   "Lùi vào đầu bờ là hình vẽ quay ngược hết"
+  ],
+  "answer": "Bật {app:Reverse detection} ở trang GPS của {app:Configure Vehicle…}. Khi đó chương trình nhìn chuyển động và IMU mà biết bạn đang lùi. Nếu hướng vẫn sai, chạy tới vài mét."
+ },
+ "dual-antenna-settings": {
+  "ask": [
+   "Cài đặt cho hai ăng-ten",
+   "Hai ăng-ten mà máy kéo chĩa ngang",
+   "Lắp hai ăng-ten, hướng lệch 90 độ",
+   "Độ lệch hướng của GPS kép chỉnh sao?"
+  ],
+  "answer": "Bật {app:Dual GPS} ở trang GPS của {app:Configure Vehicle…}. {app:Heading offset (°)} xoay hướng đo được cho khớp với máy kéo, ví dụ khi hai ăng-ten không nằm vuông góc với hướng chạy. Chạy thẳng một đoạn để kiểm tra."
+ },
+ "roll-filter": {
+  "ask": [
+   "Bộ lọc roll làm gì?",
+   "Đất xấu là vị trí rung",
+   "Làm mượt số đo nghiêng",
+   "Số độ nghiêng nhảy liên tục trên luống cày"
+  ],
+  "answer": "{app:Roll filter} làm mượt số đo độ nghiêng. Lọc nhiều thì ổn định hơn nhưng phản ứng trễ, nên trên dốc thay đổi việc bù sẽ đến muộn. Chỉ tăng vừa đủ dùng."
+ },
+ "roll-invert": {
+  "ask": [
+   "Độ nghiêng có đúng chiều không?",
+   "Lên dốc có cảm biến nghiêng lại càng sai",
+   "Đảo chiều cảm biến nghiêng",
+   "Thử xem cảm biến bù đúng bên chưa bằng cách nào?"
+  ],
+  "answer": "Cho máy kéo nghiêng sang phải, ví dụ kê một bên lên khối gỗ: độ nghiêng phải ra số dương. Nếu ra âm, bật {app:Invert roll}. Sai chiều thì sai số vị trí trên dốc lớn thêm thay vì nhỏ đi."
+ },
+ "gps-dot-colours": {
+  "ask": [
+   "Màu chấm GPS nghĩa là gì?",
+   "Chấm trên cùng chuyển màu cam",
+   "Chấm đỏ trên đầu có sao không?",
+   "Cái đèn tròn cạnh chữ GPS đổi màu, mỗi màu là gì?"
+  ],
+  "answer": "Xanh lá là RTK fix, màu hổ phách là RTK float, xanh dương là DGPS, vàng là GPS thường, đỏ là không có vị trí. Xám nghĩa là không có dữ liệu GPS nào tới. Làm việc cần chính xác thì đợi xanh lá."
+ },
+ "module-dot": {
+  "ask": [
+   "Đèn mô-đun nhấp nháy",
+   "Chấm đèn trên đầu màn hình chớp chớp",
+   "Chấm trạng thái mô-đun nghĩa là gì?",
+   "Hôm qua chấm xanh, nay cứ chớp hoài"
+  ],
+  "answer": "Xanh đứng yên: nghe được mọi mô-đun cần có. Chớp màu hổ phách: thiếu vài cái. Chớp đỏ: không có cái nào. Chạm vào để xem cái nào, rồi kiểm tra nguồn và dây của nó."
+ },
+ "section-colours": {
+  "ask": [
+   "Màu nút phân đoạn nghĩa là gì?",
+   "Một nút đoạn có màu lạ",
+   "Sao giờ nó màu cam?",
+   "Hàng nút số ở dưới đỏ xanh vàng, mỗi màu là gì?"
+  ],
+  "answer": "Đỏ là tắt, vàng là bật bằng tay, xanh lá là bật tự động, xám là tự động nhưng lúc này chưa chạy. Cam là đang bật lên, xanh lơ là đang tắt. Bấm nút để đổi giữa tắt, tự động và bật."
+ },
+ "min-coverage": {
+  "ask": [
+   "Min coverage là gì?",
+   "Phun sót mấy khe nhỏ",
+   "Cho nó lấp kín mọi khe hở",
+   "Đoạn cứ mở lại trên chỗ gần làm xong, chỉnh số nào?"
+  ],
+  "answer": "{app:Min coverage (%)} quyết định khi nào đoạn bật trên đất đã làm một phần. Để 100 thì khe nhỏ cũng bật: không sót, nhưng chồng nhiều hơn. Số thấp thì chừa khe nhỏ và đỡ tốn thuốc."
+ },
+ "slow-speed-cutoff": {
+  "ask": [
+   "Chạy chậm là phân đoạn tắt",
+   "Bò hay lùi là chẳng cái nào chạy",
+   "Tốc độ tắt phân đoạn chỉnh ở đâu?",
+   "Gần dừng là đoạn tự động đóng hết"
+  ],
+  "answer": "Dưới {app:Slow speed cutoff} các đoạn tự động sẽ tắt, lúc lùi cũng vậy. Nếu bạn làm rất chậm thì đặt thấp hơn, ở trang nông cụ {app:Sections}. Đoạn bật bằng tay vẫn mở."
+ },
+ "coverage-margin": {
+  "ask": [
+   "Coverage margin là gì?",
+   "Giữa các lượt còn sọc mảnh chưa tô",
+   "Khép mấy khe như sợi tóc trên bản đồ",
+   "Chạy đúng đường mà bản đồ vẫn chừa vạch trắng"
+  ],
+  "answer": "{app:Coverage margin} nới phần tô màu mỗi bên thêm vài phân, để GPS rung không để lại khe li ti. Nó chỉ đổi phần ghi lại và việc đóng mở, không đổi cách bạn chạy. Số lớn sẽ che mất chỗ sót thật."
+ },
+ "boundary-sections": {
+  "ask": [
+   "Phân đoạn ở mép ruộng",
+   "Phun ra ngoài ranh, hoặc chừa một dải",
+   "Giữ thuốc nằm trong ruộng",
+   "Một đầu vừa lòi qua ranh thì đoạn nên tắt hay mở tiếp?"
+  ],
+  "answer": "{app:Off outside boundary} đóng đoạn khi nó vươn ra ngoài. {app:On while half inside} giữ mở khi còn ít nhất một nửa nằm trong: không chừa dải ở mép, nhưng có phun lố. Gần nguồn nước hay ruộng hàng xóm thì để cái thứ hai tắt."
+ },
+ "turn-off-delay": {
+  "ask": [
+   "Turn off delay là gì?",
+   "Muốn đoạn chạy thêm chút nữa",
+   "Cuối luống nó cắt sớm quá",
+   "Có cách nào cho đoạn mở thêm một giây sau lệnh đóng?"
+  ],
+  "answer": "{app:Turn off delay (s)} giữ đoạn mở thêm chừng đó sau khi có lệnh tắt. Chỉ tác dụng khi thời gian đón trước để tắt bằng 0: dùng một trong hai, đừng dùng cả hai."
+ },
+ "zones": {
+  "ask": [
+   "Gộp phân đoạn thành vùng",
+   "Nhiều béc quá không bấm từng cái được",
+   "Một nút điều khiển nhiều đoạn",
+   "48 cái nút thì điên, gom lại được không?"
+  ],
+  "answer": "Được: ở trang nông cụ {app:Sections} chọn {app:Zones}. Bạn đặt tối đa 8 vùng và đoạn cuối của mỗi vùng; mỗi vùng có một nút và các đoạn trong đó đóng mở cùng nhau bằng tay."
+ },
+ "work-switch": {
+  "ask": [
+   "Công tắc làm việc là gì?",
+   "Hạ dàn xuống thì đoạn tự mở",
+   "Gắn công tắc ở ba điểm treo",
+   "Hạ máy gieo là nó tự bắt đầu được không?"
+  ],
+  "answer": "{app:Work switch} gắn ở nông cụ hay ba điểm treo báo cho chương trình biết khi bạn đang làm. Ở trang nông cụ {app:Switches} chọn nó lái đoạn tự động hay đoạn tay, và đóng hay mở mới là đang làm. Đứng yên mà thử."
+ },
+ "tool-type": {
+  "ask": [
+   "Chọn kiểu nông cụ nào?",
+   "Trên bản đồ nông cụ văng sai",
+   "Treo hay kéo, bấm nút nào?",
+   "Máy gieo khí động có xe thùng kéo ở giữa thì chọn gì?"
+  ],
+  "answer": "{app:Rear Fixed} cho treo ba điểm phía sau, {app:Front Fixed} cho phía trước, {app:Trailing} cho loại kéo ở thanh kéo, {app:TBT} khi có xe thùng nằm giữa máy kéo và nông cụ. Chọn sai thì vùng tô nằm sai chỗ."
+ },
+ "reversible-plough": {
+  "ask": [
+   "Độ lệch cho cày lật",
+   "Lượt về độ lệch cày nằm sai bên",
+   "Đầu bờ nào cũng đổi bên độ lệch",
+   "Cày của tôi lật mà bản đồ không biết"
+  ],
+  "answer": "Ở trang nông cụ {app:Offset} bật {app:Reversible plough} và nhập độ lệch đúng như khi chạy từ A đến B. Lượt về chương trình tự đổi bên."
+ },
+ "trailing-pivot": {
+  "ask": [
+   "Nông cụ làm trước hay sau bánh của nó?",
+   "Dàn kéo tô màu sớm hay trễ một chút",
+   "Khoảng cách từ trục nông cụ tới chỗ làm",
+   "Cái số pivot đó để làm gì?"
+  ],
+  "answer": "Ở trang nông cụ {app:Pivot} nhập khoảng cách từ đường làm việc tới bánh của chính nông cụ, rồi chọn {app:Tool ahead of its wheels} hoặc phía sau. Chỉ dùng cho nông cụ kéo và TBT."
+ },
+ "antenna-behind": {
+  "ask": [
+   "Khoảng cách ăng-ten: dương hay âm?",
+   "Ăng-ten nằm sau cầu sau",
+   "Đo khoảng cách ăng-ten từ đâu?",
+   "Máy gặt đập thì tính ăng-ten tới trước từ cầu nào?"
+  ],
+  "answer": "{app:Antenna pivot} đo từ cầu sau trên máy kéo thường, phía trước là dương, phía sau là âm. Trên máy gặt đập và máy kéo gập thân thì đo từ cầu trước."
+ },
+ "hydraulic-times": {
+  "ask": [
+   "Thời gian nâng hạ thủy lực",
+   "Dàn chỉ lên được nửa chừng",
+   "Tới đầu bờ nâng trễ quá",
+   "Chỉnh ben chạy bao lâu"
+  ],
+  "answer": "Ở trang {app:Machine} đặt {app:Raise time} và {app:Lower time}, là số giây van chạy, và {app:Look ahead}, là bắt đầu sớm bao lâu. Dùng đồng hồ mà đo, và thử khi không ai gần ba điểm treo."
+ },
+ "relay-pins": {
+  "ask": [
+   "Ngõ ra nào đóng mở đoạn nào?",
+   "Đoạn 1 mà lại mở sai van",
+   "Gán chân cho mô-đun máy",
+   "Van lộn xộn hết rồi"
+  ],
+  "answer": "Ở trang {app:Machine} mở {app:Pin Config}: chọn cho mỗi chân đoạn của nó, nâng hay hạ, hoặc tram. Rồi bấm {app:Save Profile}. Đứng yên mà thử ngõ ra, không ai gần bộ phận chuyển động."
+ },
+ "turn-radius": {
+  "ask": [
+   "Nên nhập bán kính quay bao nhiêu?",
+   "Vòng quay gắt hơn máy kéo làm được",
+   "Đặt vòng quay đầu",
+   "Để bán kính mấy cho khỏi hư thanh kéo?"
+  ],
+  "answer": "Nhập vào {app:Radius} vòng tròn mà bạn chạy thoải mái với nông cụ: thanh kéo hay trục PTO không bị bó, lốp không chạm. Nhỏ quá thì máy không theo được; lớn hơn thì cần thêm chỗ ở mỗi đầu bờ."
+ },
+ "settling-distance": {
+  "ask": [
+   "Settling distance là gì?",
+   "Quay xong vào hàng còn xiên",
+   "Cho đoạn thẳng dài hơn sau khi quay",
+   "Dàn kéo phải đi xa mới nằm đúng đường mới"
+  ],
+  "answer": "{app:Settling distance} là đoạn thẳng cần có ở lượt mới để về đúng đường sau khi quay. Nông cụ kéo dài cần nhiều hơn. Ngắn thì vòng quay lọt được ở nhiều đầu lượt hơn."
+ },
+ "max-turn-length": {
+  "ask": [
+   "Max Turn Length là gì?",
+   "Máy báo đường quay dài quá",
+   "Đừng chạy vòng quay khổng lồ",
+   "Nó không chịu quay vì cần nhiều mét hơn cho phép"
+  ],
+  "answer": "{app:Max Turn Length} là đường quay tự động dài nhất máy được phép tính, theo mét. Dài hơn thì bị từ chối và bạn quay tay. Tăng lên nếu muốn nhảy xa qua nhiều hàng; giảm nếu nó vẽ đường vòng lớn."
+ },
+ "tram-width": {
+  "ask": [
+   "Bề rộng tramline và bên bánh",
+   "Vệt tramline ra sai bánh",
+   "Đặt bề rộng giàn phun để làm tramline",
+   "Phun 24 mét, gieo 4 mét, nhập số gì?"
+  ],
+  "answer": "{app:Tram width} là khoảng cách giữa các tramline, thường bằng bề rộng giàn phun. Nếu dấu nằm sai bên của máy gieo, dùng {app:Swap outer / inner} ở trang {app:Tram}. Lượt đầu ra ruộng kiểm tra lại."
+ },
+ "tram-first-pass": {
+  "ask": [
+   "Tramline bắt đầu từ lượt nào?",
+   "Vệt đầu tiên nằm sai vòng",
+   "Dời chỗ bắt đầu tramline",
+   "Muốn vệt bánh đầu ở vòng hai chứ không phải vòng một"
+  ],
+  "answer": "Đặt {app:First tram pass} ở trang {app:Tram} bằng lượt mà tramline bắt đầu. Đếm từ lượt đầu tiên của bạn và xem hình vẽ trước khi gieo."
+ },
+ "lightbar": {
+  "ask": [
+   "Thanh đèn hay thanh lái?",
+   "Hàng đèn trên đầu hiển thị thô quá",
+   "Cho tôi thấy đang lệch bao xa",
+   "Lái tay thì mấy đèn trên bản đồ chỉnh sao?"
+  ],
+  "answer": "Ở {app:Screen & Alerts}, mục {app:Guidance Bar}, chọn {app:Light Bar} để xem lệch đường bao xa hoặc {app:Steer Bar} để xem góc lái. {app:cm per pixel} chỉnh thanh đèn: số nhỏ thì lệch ít cũng báo."
+ },
+ "draw-boundary": {
+  "ask": [
+   "Vẽ ranh giới mà không cần chạy",
+   "Không rảnh chạy vòng quanh ruộng",
+   "Vẽ ranh trên ảnh vệ tinh",
+   "Ngồi nhà bấm các góc ruộng được không?"
+  ],
+  "answer": "Được: trong {app:Boundary} chọn {app:Draw on Map} rồi chạm các góc trên ảnh vệ tinh; cần có internet. Ảnh có thể không khớp hẳn, nên cho máy kéo kiểm tra mép trước khi tin nó ở gần mương."
+ },
+ "boundary-side": {
+  "ask": [
+   "Ghi ranh ở phía bên kia",
+   "Ranh ghi ra lệch nửa bề rộng",
+   "Ghi theo mép nông cụ",
+   "Chạy quanh ruộng thì máy lấy bên nào làm ranh?"
+  ],
+  "answer": "Khi đang ghi, chọn {app:Left side} hoặc {app:Right side} là mép chạy dọc bờ rào, và {app:At the tool} hoặc tại ăng-ten. Đặt trước khi chạy, và giữ mép đó đúng trên ranh thật."
+ },
+ "contour-paths": {
+  "ask": [
+   "Xóa các đường contour",
+   "Contour cứ bám đường cũ sai",
+   "Bỏ mấy đường đồng mức đã ghi",
+   "Bật contour là nó bắt lại đường lần trước"
+  ],
+  "answer": "Mở menu đường ở dưới và chọn {app:Delete Contour Paths}. Nó xóa các đường contour đã ghi của ruộng này; phần đã làm và đường AB vẫn còn. Xóa rồi không lấy lại được."
+ },
+ "import-tracks": {
+  "ask": [
+   "Dùng đường của ruộng khác",
+   "Lỡ tạo một đường hai lần",
+   "Chép đường AB sang",
+   "Mượn đường dẫn của thửa bên cạnh"
+  ],
+  "answer": "Đang mở ruộng này, chạm {app:Field Tools}, rồi {app:Import Tracks}, chọn ruộng kia và các đường. Chúng giữ nguyên vị trí trên mặt đất, nên hợp với cùng khu đất, không hợp ruộng ở xa."
+ },
+ "hotkeys": {
+  "ask": [
+   "Phím tắt trên bàn phím",
+   "Phím nào bật AutoSteer?",
+   "Cắm thêm nút bấm ngoài được không?",
+   "Dùng bàn phím nhỏ thay vì chạm màn hình"
+  ],
+  "answer": "Được. Mặc định A là AutoSteer, M phân đoạn tay, N phân đoạn tự động, G cắm cờ, P kéo đường về chỗ bạn, T và Y nhích đường. Đổi phím ở {app:Hotkeys} trong menu."
+ },
+ "ntrip-port": {
+  "ask": [
+   "Port và mount của NTRIP là gì?",
+   "Ô port điền số mấy?",
+   "Điền các ô NTRIP sao đây?",
+   "Nhà cung cấp RTK gửi địa chỉ, cổng, điểm mount, điền vào đâu?"
+  ],
+  "answer": "{app:Host} là địa chỉ máy chủ, {app:Port} là số cổng, thường là 2101, {app:Mount} là trạm gốc hay mạng bạn dùng, còn {app:User} và {app:Pass} là tài khoản. {app:Find mount points} liệt kê chúng; chữ hoa chữ thường có phân biệt."
+ },
+ "ntrip-fixed-position": {
+  "ask": [
+   "Gửi vị trí cố định cho caster",
+   "Kết nối được mà không có hiệu chỉnh về",
+   "Caster đòi biết vị trí của tôi",
+   "Máy chủ nhận rồi mà chẳng gửi gì"
+  ],
+  "answer": "Vài dịch vụ chỉ gửi dữ liệu khi nhận được vị trí của bạn; chương trình gửi vị trí từ bộ thu. Nếu buộc phải, đánh dấu {app:Tell the caster a fixed position instead of the receiver's} và bấm {app:Where the tractor is now}. Vị trí xa quá thì hiệu chỉnh sẽ sai."
+ },
+ "gps-how-it-works": {
+  "ask": [
+   "GPS làm sao biết tôi đang ở đâu?",
+   "Giải thích định vị vệ tinh cho tôi",
+   "Mấy vệ tinh trên trời làm gì cho vị trí của tôi?",
+   "Sao phải cần ít nhất bốn vệ tinh?"
+  ],
+  "answer": "Ăng-ten đo thời gian tín hiệu tới để biết mỗi vệ tinh cách bao xa, rồi tính chỗ các khoảng cách đó gặp nhau. Cần ít nhất bốn vệ tinh, vì phải giải cả sai số đồng hồ của chính nó. Nhiều hơn, rải đều trên trời, thì vị trí vững hơn."
+ },
+ "gps-systems": {
+  "ask": [
+   "Có những hệ thống vệ tinh nào?",
+   "GPS, GLONASS, Galileo khác nhau ra sao?",
+   "GNSS với GPS có phải một không?",
+   "Beidou với Galileo có được tính không?"
+  ],
+  "answer": "GPS là của Mỹ, GLONASS của Nga, Galileo của châu Âu và BeiDou của Trung Quốc; cả bốn đều phủ toàn cầu. Nhật và Ấn Độ có hệ khu vực. GNSS là tên chung cho tất cả. Bộ thu dùng nhiều hệ thì thấy được nhiều vệ tinh hơn."
+ },
+ "gps-more-satellites": {
+  "ask": [
+   "Sao nhiều vệ tinh thì tốt hơn?",
+   "Ít vệ tinh nên chạy tệ",
+   "Số vệ tinh lúc nhiều lúc ít có ảnh hưởng lái không?",
+   "DOP hay HDOP là gì?"
+  ],
+  "answer": "Nhiều vệ tinh cho bộ thu nhiều lựa chọn hơn và trải đều trên trời hơn. Cái quan trọng là độ trải đó: HDOP và PDOP mô tả nó, càng nhỏ càng tốt. Đếm được nhiều mà nằm thấp sau cây, nhà thì vẫn kém."
+ },
+ "gps-multipath": {
+  "ask": [
+   "Đa đường là gì?",
+   "Gần kho lớn là vị trí nhảy",
+   "Tín hiệu dội vào vật làm sai",
+   "Làm cạnh silo mái tôn thì đường chạy loạn, sao vậy?"
+  ],
+  "answer": "Tín hiệu vệ tinh dội vào tường, nhà kho, kim loại và nước, mà bộ thu tưởng đường dài đó là thật. Khi đó vị trí có thể nhảy hoặc mất RTK fix. Gắn ăng-ten cao, thoáng, và gần vật phản xạ lớn thì lái tay."
+ },
+ "gps-trees": {
+  "ask": [
+   "Sao dưới tán cây lại mất RTK?",
+   "Tới hàng rào cây là rớt fix",
+   "Dọc bìa rừng là chết RTK",
+   "Sóng có xuyên qua lá được không?"
+  ],
+  "answer": "Cây và nhà cửa chắn và dội tín hiệu, mà RTK cần theo vệ tinh liên tục không đứt. Nó rớt xuống float rồi lên fix lại khi trời mở. Sẵn sàng lái tay ở đó, và kiểm tra đường trước khi tin nó."
+ },
+ "gps-solar-storm": {
+  "ask": [
+   "Bão mặt trời có làm nhiễu GPS không?",
+   "Hôm nay RTK tệ, chắc do mặt trời?",
+   "Thời tiết vũ trụ ảnh hưởng GPS",
+   "Cài đặt y như cũ mà cả vùng sai lệch khủng khiếp"
+  ],
+  "answer": "Có. Bão mạnh ở tầng khí quyển cao có thể đẩy sai số lên, từ khoảng một mét tới hàng chục mét khi không có hiệu chỉnh, và làm mất RTK. Xem bản tin thời tiết vũ trụ, như của NOAA. Nếu đúng vậy thì đợi; đừng đổi cài đặt."
+ },
+ "gps-sbas": {
+  "ask": [
+   "EGNOS hay WAAS là gì?",
+   "Hiệu chỉnh miễn phí từ vệ tinh",
+   "Không có RTK, dùng tín hiệu miễn phí chạy được không?",
+   "SBAS hay DGPS hiện trên màn hình chính xác cỡ nào?"
+  ],
+  "answer": "Đó là hiệu chỉnh miễn phí phát qua vệ tinh: EGNOS ở châu Âu, WAAS ở Bắc Mỹ, nơi khác có hệ khác. Giữa các lượt sai cỡ 15 đến 30 cm, và đường dịch dần theo thời gian. Đủ cho việc rải thô, không đủ cho gieo hàng."
+ },
+ "gps-ppp": {
+  "ask": [
+   "Hiệu chỉnh PPP là gì?",
+   "PPP với RTK khác gì?",
+   "Không có trạm gốc, không có sóng di động, còn cách nào chính xác?",
+   "Sao PPP mất lâu mới ổn?"
+  ],
+  "answer": "PPP hiệu chỉnh quỹ đạo và đồng hồ vệ tinh, nên không cần trạm gốc gần đó. Độ chính xác từ vài tấc đến vài phân, nhưng phải đợi hội tụ: từ vài phút đến nửa tiếng hay hơn, tùy dịch vụ. Đợi xong rồi hãy đặt đường."
+ },
+ "rtk-float-to-fix": {
+  "ask": [
+   "Bao lâu thì có RTK fix?",
+   "Khởi động xong cứ còn float",
+   "Sáng nay chờ mãi không lên fix",
+   "Fix lúc có lúc mất"
+  ],
+  "answer": "Trời thoáng và hiệu chỉnh tốt thì thường vài giây đến vài phút là fix. Nếu cứ float, ra xa cây và nhà cửa, và xem dữ liệu hiệu chỉnh có về không. Trạm gốc xa hay tín hiệu dội thì chậm hơn."
+ },
+ "rtk-base-distance": {
+  "ask": [
+   "Trạm gốc RTK đặt xa được bao nhiêu?",
+   "Base cách 40 km dùng được không?",
+   "Khoảng cách tới trạm có quan trọng không?",
+   "Chọn trạm miễn phí ở xa mà fix chập chờn, tại xa à?"
+  ],
+  "answer": "Càng gần càng tốt; một trạm gốc thường thoải mái trong khoảng 10 đến 20 km. Càng xa sai số càng lớn, fix lên chậm và kém ổn định. Chọn mountpoint gần nhất, hoặc dùng dịch vụ RTK mạng."
+ },
+ "rtk-correction-age": {
+  "ask": [
+   "Tuổi hiệu chỉnh là gì?",
+   "Số age cứ tăng hoài",
+   "Con số tuổi hiệu chỉnh lên ba mươi rồi mất fix",
+   "Hiệu chỉnh cũ quá"
+  ],
+  "answer": "Đó là thời gian từ lần cuối bộ thu nhận được hiệu chỉnh dùng được. Bình thường chỉ vài giây. Nếu cứ tăng thì đường internet hay radio bị đứt; quá một mức, thường là 60 giây, bộ thu thôi không dùng nữa."
+ },
+ "rtk-vrs": {
+  "ask": [
+   "VRS hay RTK mạng là gì?",
+   "Trạm gốc ảo",
+   "Sao dịch vụ lại đòi vị trí của tôi?",
+   "Nhà cung cấp chỉ có một mountpoint cho cả nước thì chạy kiểu gì?"
+  ],
+  "answer": "Dịch vụ dùng nhiều trạm và tạo hiệu chỉnh cho đúng chỗ bạn đứng, như có trạm gốc ngay bên cạnh. Vì vậy bộ thu phải gửi vị trí lên caster. Nếu việc gửi đó tắt, mountpoint kiểu này có thể không cho gì."
+ },
+ "rtk-radio": {
+  "ask": [
+   "Dùng radio thay internet được không?",
+   "Ruộng tôi không có sóng di động",
+   "Lập trạm gốc không cần internet",
+   "Gửi hiệu chỉnh thẳng từ trạm nhà qua sóng radio"
+  ],
+  "answer": "Được, trạm gốc của bạn có thể phát hiệu chỉnh qua radio. Cần đường truyền thoáng: đồi, cây và nhà làm giảm tầm, nên gắn ăng-ten radio càng cao càng tốt. Tần số và công suất được phép thì theo quy định ở địa phương."
+ },
+ "rtk-base-place": {
+  "ask": [
+   "Nên đặt trạm gốc ở đâu?",
+   "Chỗ tốt nhất cho ăng-ten base",
+   "Base cho fix kém, dời đi đâu?",
+   "Muốn gắn trạm gốc trên mái nhà hay silo, cần để ý gì?"
+  ],
+  "answer": "Đặt ăng-ten cao, trời thoáng khắp phía, xa mái tôn, tường và cây dội sóng. Tránh xa máy phát mạnh và đường dây điện. Bắt thật chắc: ăng-ten chỉ nhúc nhích chút là đường của bạn dịch theo."
+ },
+ "rtk-base-position": {
+  "ask": [
+   "Tìm tọa độ trạm gốc của tôi sao?",
+   "Nhập vị trí gì vào base?",
+   "Base đòi vĩ độ, kinh độ, độ cao, lấy ở đâu cho chuẩn?",
+   "Đo đạc điểm đặt trạm gốc"
+  ],
+  "answer": "Tốt nhất là điểm đã đo đạc, hoặc tọa độ đo bằng hiệu chỉnh từ một trạm đã biết khác. Rồi nhập vào base làm vị trí cố định. Sai số ở đó sẽ dịch toàn bộ vị trí của bạn đúng từng ấy."
+ },
+ "rtk-survey-in": {
+  "ask": [
+   "Survey-in ở trạm gốc là gì?",
+   "Base tự đo vị trí",
+   "Trạm gốc cứ survey-in hoài",
+   "Base lấy trung bình mãi mà không chịu phát"
+  ],
+  "answer": "Trạm gốc tự lấy trung bình vị trí của nó trước khi bắt đầu phát. Nhanh, nhưng chỉ đúng cỡ một mét trở lên, lần sau có thể ra khác. Dùng trong ngày thì được; đường muốn giữ lâu thì lưu một vị trí cố định và dùng mãi."
+ },
+ "rtk-base-moved": {
+  "ask": [
+   "Dời trạm gốc xong đường bị lệch",
+   "Từ khi dời base lượt nào cũng sai",
+   "Bật lại trạm sau mùa đông, ruộng nào cũng lệch nửa mét",
+   "Trạm mới, đường cũ không khớp"
+  ],
+  "answer": "Vị trí của bạn được đo từ tọa độ trạm gốc. Nếu base bị dời, survey-in lại hay bạn đổi trạm thì mọi thứ dịch theo. Nhập lại vị trí cũ nếu có lưu, hoặc kiểm tra ở một mốc đã biết rồi dời các đường."
+ },
+ "gps-f9p-um982": {
+  "ask": [
+   "F9P với UM982 khác nhau thế nào?",
+   "Chip bộ thu nào tốt hơn?",
+   "So sánh hai bo này giúp tôi",
+   "Unicore hay u-blox?"
+  ],
+  "answer": "Cả hai đều cho RTK cỡ phân. u-blox F9P mỗi mô-đun một ăng-ten, nên muốn có hướng phải cần hai mô-đun. Unicore UM982 nhận hai ăng-ten trên một mô-đun và tự cho hướng. Xem hộp và phần mềm của bạn có hỗ trợ loại định mua không."
+ },
+ "gps-update-rate": {
+  "ask": [
+   "Cần GPS tần số bao nhiêu?",
+   "Vị trí mỗi giây mới cập nhật một lần",
+   "Bản đồ giật, lái thì lờ đờ",
+   "Máy kéo trên màn hình nhảy từng bậc"
+  ],
+  "answer": "Để tự lái, bộ thu nên cho khoảng 10 vị trí mỗi giây. Mỗi giây 1 lần thì lái phản ứng trễ và bản đồ nhảy. Kiểm tra cài đặt bộ thu, và nạp đúng cấu hình vào."
+ },
+ "gps-shaking-still": {
+  "ask": [
+   "Đứng yên mà vị trí nhảy",
+   "Đỗ xe mà máy kéo trên màn hình đi lang thang",
+   "GPS rung lắc",
+   "Dừng giữa ruộng mà vị trí cứ tự chạy quanh"
+  ],
+  "answer": "Xem có RTK fix không; không có thì trôi chút là bình thường. Rồi kiểm tra ăng-ten thấy trời thoáng, gần đó không có kim loại dội sóng, hiệu chỉnh đang về và bộ thu đặt 10 vị trí mỗi giây."
+ },
+ "el-multimeter-volts": {
+  "ask": [
+   "Đo điện áp thế nào?",
+   "Dùng đồng hồ vạn năng trên máy kéo",
+   "Kiểm tra xem điện có tới giắc cắm không",
+   "Que đỏ que đen cắm đâu, vặn núm chỗ nào?"
+  ],
+  "answer": "Đặt đồng hồ ở thang vôn một chiều, que đen cắm COM, que đỏ cắm lỗ V. Que đen vào mát sạch hay cọc âm bình, que đỏ vào điểm cần đo. Đừng bao giờ đo vôn khi que đỏ cắm lỗ A: sẽ chập mạch."
+ },
+ "el-continuity": {
+  "ask": [
+   "Thử dây đứt ngầm thế nào?",
+   "Đo thông mạch bằng tiếng bíp",
+   "Dây này có đứt bên trong không?",
+   "Nghi một sợi trong bó dây bị đứt dưới lớp vỏ"
+  ],
+  "answer": "Ngắt điện trước. Đặt đồng hồ ở thang đo thông mạch, rút cả hai đầu, chạm mỗi que vào một đầu của cùng sợi dây. Kêu bíp là dây liền, không kêu là đứt. Vừa nghe vừa lắc dây."
+ },
+ "el-battery-voltage": {
+  "ask": [
+   "Bình điện phải bao nhiêu vôn?",
+   "Bình của tôi hết điện chưa?",
+   "Kiểm tra máy phát có sạc không",
+   "Điện tử chập chờn, coi bình 12 V"
+  ],
+  "answer": "Để nghỉ, khoảng 12,6 V là đầy, 12,2 V là chừng nửa, 12,0 V trở xuống là gần cạn. Máy nổ thì nên được khoảng 13,5 đến 14,7 V; lệch xa mức đó thì đem kiểm tra hệ thống sạc. Máy 24 V thì các số nhân đôi."
+ },
+ "el-voltage-drop": {
+  "ask": [
+   "Đề máy là màn hình khởi động lại",
+   "Đề nổ là mọi thứ tắt ngúm",
+   "Sụt áp lúc đề",
+   "Vặn chìa là máy tính bảng và hộp lái tối đen rồi mới lên"
+  ],
+  "answer": "Đề kéo điện áp xuống làm điện tử khởi động lại. Kiểm tra bình còn đầy, lau sạch và siết chặt cọc bình và mát, lấy điện thẳng từ bình. Nổ máy trước rồi mới bật dẫn đường."
+ },
+ "el-drop-test": {
+  "ask": [
+   "Tìm mát tiếp xúc kém thế nào?",
+   "Kiểm tra dây mát",
+   "Lỗi vặt khắp nơi, chắc tại mát",
+   "Đèn mờ, cảm biến báo bậy, lỗi lúc có lúc không"
+  ],
+  "answer": "Đo vôn giữa cọc âm bình và mát của bộ phận trong lúc nó đang bật và ăn dòng. Hơn khoảng 0,1 đến 0,2 V là mát kém: tháo ra, cạo sạch tới kim loại, siết lại và đo lần nữa."
+ },
+ "el-fuse": {
+  "ask": [
+   "Cầu chì cứ đứt hoài",
+   "Cầu chì cháy, thay cái lớn hơn được không?",
+   "Vừa bật hộp nông cụ là đứt cầu chì mới",
+   "Nổ cầu chì nữa rồi"
+  ],
+  "answer": "Đừng bao giờ lắp cầu chì lớn hơn hay câu tắt: dây có thể cháy. Thay đúng cỡ, nếu đứt nữa thì tìm chỗ chập hay quá tải. Xem chỗ vỏ dây cọ mòn, nước trong giắc và thứ bạn đấu vào sau cùng."
+ },
+ "el-relay": {
+  "ask": [
+   "Thử rơ le thế nào?",
+   "Rơ le kêu tạch mà không chạy",
+   "Đo chân 30, 85, 86, 87",
+   "Cục đen nhỏ này chết chưa?"
+  ],
+  "answer": "Chân 85 và 86 là cuộn hút, thường khoảng 50 đến 120 ôm. Chân 30 và 87 phải hở khi nghỉ và đóng khi cấp 12 V vào cuộn hút. Chỉ nghe tạch chưa chắc tiếp điểm tốt. Đổi thử rơ le cùng loại là cách nhanh."
+ },
+ "el-corroded-plug": {
+  "ask": [
+   "Giắc cắm bị xanh rỉ",
+   "Nước vào đầu nối",
+   "Chân giắc đóng ten xanh lè",
+   "Trời mưa là lỗi lại, giắc dưới cabin mốc xanh"
+  ],
+  "answer": "Ngắt điện, mở giắc và để khô. Lau chân bằng dung dịch vệ sinh tiếp điểm và bàn chải nhỏ; đầu cos ăn mòn nặng thì thay. Bịt kín cho đàng hoàng; một chút mỡ cách điện thì tốt, nhưng nhiều quá có thể cản tiếp xúc."
+ },
+ "el-crimp": {
+  "ask": [
+   "Nối dây sao cho bền?",
+   "Bấm cos hay xoắn rồi quấn băng keo?",
+   "Nối xong một tuần lại hư",
+   "Làm đầu cos mới cho bó dây chịu rung mưa nắng"
+  ],
+  "answer": "Dùng đúng cỡ cos cho dây và kìm bấm cos, đừng dùng kìm thường, rồi kéo nhẹ thử. Bọc bằng ống co nhiệt có keo hoặc đầu nối kín. Cố định dây cho khỏi đung đưa hay cọ xát."
+ },
+ "el-battery-safety": {
+  "ask": [
+   "Tháo cọc bình nào trước?",
+   "Ngắt bình điện cho an toàn",
+   "Gỡ bình ra sửa dây thì làm theo thứ tự nào?",
+   "Cọc âm tháo trước đúng không?"
+  ],
+  "answer": "Tháo dây mát, thường là cọc âm, trước tiên và lắp lại sau cùng. Vậy cờ lê có chạm kim loại cũng không tóe lửa. Đeo kính bảo hộ và tránh lửa: bình điện thoát khí có thể nổ."
+ },
+ "el-weld": {
+  "ask": [
+   "Hàn trên máy kéo có lắp điện tử được không?",
+   "Trước khi hàn phải rút gì?",
+   "Hàn thanh kéo, sợ hư hộp lái",
+   "Hàn điện sao cho an toàn mạch"
+  ],
+  "answer": "Tháo cọc bình và rút các hộp điều khiển trước khi hàn, không thì dòng hàn có thể phá điện tử. Kẹp mát của máy hàn sát chỗ hàn. Xem cả sách hướng dẫn của máy kéo và của hộp."
+ },
+ "el-water": {
+  "ask": [
+   "Điện tử bị ướt",
+   "Hộp điều khiển đầy nước",
+   "Vòi xịt áp lực xịt vào hộp trong cabin",
+   "Mái dột cả đêm, bật thử xem được không?"
+  ],
+  "answer": "Đừng bật lên. Cắt điện, rút giắc, đổ nước ra và để khô hẳn, rồi xem giắc có bẩn và rỉ không. Đừng chĩa vòi áp lực vào hộp và đầu nối; gioăng cũ dần sẽ rò."
+ },
+ "el-interference": {
+  "ask": [
+   "Dùng bộ đàm là vô lăng giật",
+   "Nhiễu điện làm lái loạn",
+   "Bật đèn xoay hay quạt là số nhảy",
+   "Bấm nói bộ đàm thì bánh giật"
+  ],
+  "answer": "Tắt từng thứ nghi ngờ để tìm ra thủ phạm. Để dây cảm biến, ăng-ten và dữ liệu xa dây nguồn, mô-tơ và ăng-ten radio; cách cần bộ đàm VHF ít nhất 1 m là tốt. Kiểm tra cả mát."
+ },
+ "el-fault-order": {
+  "ask": [
+   "Tìm lỗi bắt đầu từ đâu?",
+   "Không cái gì chạy, làm gì trước?",
+   "Các bước dò lỗi điện",
+   "Hôm qua còn tốt, nay chết nửa, chẳng biết từ đâu"
+  ],
+  "answer": "Hỏi xem gần nhất đã đổi cái gì. Rồi kiểm tra theo thứ tự: nguồn và cầu chì, mát, giắc và dây nhìn thấy được, sau cùng mới tới hộp hay cài đặt. Mỗi lần đổi một thứ rồi thử lại."
+ },
+ "el-battery-drain": {
+  "ask": [
+   "Để xe không mà hết bình",
+   "Qua đêm là có thứ gì rút cạn điện",
+   "Nghỉ cuối tuần là đề không nổi",
+   "Từ khi gắn dẫn đường, để vài ngày máy không đề được"
+  ],
+  "answer": "Có thứ gì vẫn đang bật. Kiểm tra hộp dẫn đường có lấy điện qua công tắc không. Muốn tìm thì nhờ đo dòng ở bình khi mọi thứ đã tắt, rồi rút từng cầu chì đến khi dòng tụt."
+ },
+ "el-can-60-ohm": {
+  "ask": [
+   "Đo điện trở đường CAN thế nào?",
+   "Thử điện trở cuối đường CAN",
+   "60 ôm giữa CAN H và CAN L",
+   "ISOBUS chết, đo gì?"
+  ],
+  "answer": "Ngắt điện, đo giữa CAN high và CAN low. Khoảng 60 ôm là đúng: hai điện trở cuối 120 ôm. Khoảng 120 là thiếu hoặc đứt một cái, khoảng 40 là dư một cái, gần không là chập, không ra số là hở dây."
+ },
+ "el-ethernet-cable": {
+  "ask": [
+   "Cáp mạng không có liên kết",
+   "Đèn cổng mạng cứ tối",
+   "Hộp lái với máy tính bảng không thấy nhau",
+   "Cắm dây mạng rồi mà ổ không sáng đèn"
+  ],
+  "answer": "Đèn liên kết tối là chưa nối được vật lý: kiểm tra hai đầu có điện, cắm đến khi nghe cách, và thử dây khác. Cáp mạng dài được tới 100 m, nhưng trong cabin thường hư vì rung và cong chân."
+ },
+ "el-wifi-range": {
+  "ask": [
+   "WiFi không tới được ruộng",
+   "Trong cabin WiFi yếu",
+   "Ra sau nhà kho là rớt sóng",
+   "Nên dùng 2,4 hay 5 GHz?"
+  ],
+  "answer": "WiFi cần đường thẳng thông thoáng; kim loại, tường và khoảng cách làm yếu rất nhanh. 2,4 GHz thường đi xa hơn 5 GHz. Ngoài ruộng thì dùng điểm phát điện thoại hoặc modem trong cabin, đừng trông vào router ở trại."
+ },
+ "el-usb-12v": {
+  "ask": [
+   "Đừng cắm USB cùng lúc với 12 V",
+   "Nạp bo mạch qua USB",
+   "Đang cấp điện cắm laptop vào được không?",
+   "Cập nhật firmware bo lái ngay trên máy kéo, có nguy hiểm không?"
+  ],
+  "answer": "Trên bo AgOpenGPS All-in-One thông dụng, đừng cắm USB vào Teensy khi bo đang có 12 V: có thể hư đồ. Tắt 12 V trước, trừ khi bo đã được sửa cho việc này hoặc bạn dùng bộ cách ly USB."
+ },
+ "iso-what": {
+  "ask": [
+   "ISOBUS là gì?",
+   "Giải thích ISOBUS cho dễ hiểu",
+   "Nhãn ISOBUS trên máy nghĩa là gì?",
+   "Chuẩn ISO 11783 để làm gì?"
+  ],
+  "answer": "Đó là ngôn ngữ chung cho máy kéo, nông cụ và màn hình, quy định trong ISO 11783, để một màn hình chạy được nông cụ nhiều hãng. Không phải thiết bị nào cũng đủ mọi chức năng: chỉ cái gì mọi bên đều hỗ trợ mới chạy."
+ },
+ "iso-ut": {
+  "ask": [
+   "Universal Terminal là gì?",
+   "UT hay VT trên màn hình",
+   "Sao menu nông cụ hiện trên màn của tôi?",
+   "Đại lý nói màn hình ảo, nó làm gì với nông cụ?"
+  ],
+  "answer": "UT, còn gọi là virtual terminal, là màn hình hiện các trang riêng của nông cụ và nhận thao tác chạm của bạn. Nông cụ gửi trang tới nó, nên một màn hình chạy được nhiều nông cụ."
+ },
+ "iso-task-controller": {
+  "ask": [
+   "TC-BAS, TC-GEO, TC-SC là gì?",
+   "Các cấp Task Controller",
+   "Muốn tự đóng mở đoạn trên ISOBUS cần gì?",
+   "Catalô ghi ba loại, tôi cần loại nào?"
+  ],
+  "answer": "TC-BAS ghi tổng số công việc đã làm. TC-GEO làm việc với vị trí, như bản đồ bón. TC-SC tự đóng mở đoạn theo vị trí và chỗ chồng. Cả màn hình lẫn nông cụ đều phải có cái bạn muốn."
+ },
+ "iso-aux": {
+  "ask": [
+   "Dùng cần joystick điều khiển nông cụ",
+   "AUX-N là gì?",
+   "Nút trên tay cần không làm nông cụ chạy",
+   "Gấp giàn phun bằng joystick thì cần hỗ trợ gì?"
+  ],
+  "answer": "Điều khiển phụ cho joystick hay hộp công tắc vận hành chức năng nông cụ; bạn gán chúng trên màn hình. Có chuẩn cũ AUX-O và chuẩn mới AUX-N, hai cái không chạy chung được. Hai bên phải cùng loại."
+ },
+ "iso-tim": {
+  "ask": [
+   "TIM là gì?",
+   "Nông cụ điều khiển máy kéo",
+   "Máy cuốn rơm tự cho máy kéo dừng",
+   "Nông cụ tự đổi tốc độ hay chạy thủy lực là sao?"
+  ],
+  "answer": "TIM, Tractor Implement Management, cho nông cụ điều khiển chức năng máy kéo như tốc độ hay van thủy lực phụ. Cả máy kéo và nông cụ phải được chứng nhận, và chúng kiểm tra nhau trước khi chạy. Luôn sẵn sàng giành lại quyền lái."
+ },
+ "iso-stop-button": {
+  "ask": [
+   "Nút dừng ISOBUS là gì?",
+   "Nút ISB",
+   "Nút đỏ lớn cho nông cụ",
+   "Không mở trang nông cụ thì bấm ISB tắt cái gì?"
+  ],
+  "answer": "ISB, nút tắt nhanh ISOBUS, tắt chức năng nông cụ kể cả khi trang của nông cụ đó không hiện. Nó dừng cái gì thì mỗi nông cụ mỗi khác, nên đọc sách và thử. Đây không phải nút dừng khẩn cấp toàn bộ."
+ },
+ "iso-aef-database": {
+  "ask": [
+   "Nông cụ có chạy với máy kéo của tôi không?",
+   "Tra cơ sở dữ liệu AEF",
+   "Hai cái này có tương thích không?",
+   "Mua máy gieo cũ, tra trước chức năng nào chạy ở đâu?"
+  ],
+  "answer": "Tra trong AEF ISOBUS Database, trên mạng hoặc ứng dụng của nó: chọn máy kéo, màn hình và nông cụ, nó cho thấy chức năng nào chạy chung. Sản phẩm có trong danh sách là đã chứng nhận; không có thì có thể vẫn chạy nhưng chưa được kiểm chứng."
+ },
+ "iso-connectors": {
+  "ask": [
+   "ISOBUS có những giắc nào?",
+   "Giắc tròn 9 chân",
+   "Ổ sau đuôi với ổ trong cabin khác gì?",
+   "Đầu nối tự tuột khi đứt móc"
+  ],
+  "answer": "Nông cụ cắm vào ổ 9 chân phía sau, loại tự tuột khi móc kéo bung ra. Ổ trong cabin dành cho màn hình hay hộp thêm. Không dùng thì đậy nắp, giữ cho đất và nước khỏi lọt vào."
+ },
+ "iso-no-show": {
+  "ask": [
+   "Nông cụ không hiện lên",
+   "Cắm vào mà màn hình trống trơn",
+   "Bình phun nối rồi mà chờ mãi không có trang",
+   "Màn hình không nhận nông cụ ISOBUS"
+  ],
+  "answer": "Trước hết đợi: lần đầu tải nông cụ có thể mất vài phút. Rồi kiểm tra giắc khóa hết, chân sạch, khóa điện và nguồn nông cụ đã bật, và cầu chì. Cắm sẵn rồi khởi động lại, và xem chức năng UT đã bật chưa."
+ },
+ "iso-two-terminals": {
+  "ask": [
+   "Tôi có hai màn hình ISOBUS",
+   "Nông cụ mở nhầm màn hình",
+   "Chuyển nông cụ sang màn kia",
+   "Trang nông cụ cứ hiện trên màn máy kéo mà tôi không muốn"
+  ],
+  "answer": "Mỗi màn hình có một số trên bus. Nhiều nông cụ có cài đặt như \"VT number\" hay \"preferred VT\" để chọn. Đặt trong menu nông cụ, hoặc tắt chức năng terminal trên màn hình bạn không muốn."
+ },
+ "iso-isoxml": {
+  "ask": [
+   "ISO-XML và TASKDATA là gì?",
+   "Nạp công việc từ USB",
+   "Màn hình không tìm thấy tệp công việc",
+   "Phần mềm trang trại xuất ra USB mà không hiện việc nào"
+  ],
+  "answer": "ISO-XML là định dạng tệp ISOBUS cho ruộng và công việc, tệp chính là TASKDATA.XML, thường nằm trong thư mục TASKDATA. Để thư mục đó ngay ngoài cùng của USB. Nếu bị từ chối, xem màn hình nhận phiên bản định dạng nào."
+ },
+ "iso-prescription": {
+  "ask": [
+   "Dùng bản đồ bón phân thế nào?",
+   "Lượng thay đổi theo bản đồ",
+   "Máy rải tự đổi lượng theo từng vùng ruộng",
+   "Có bản đồ chia vùng phân, cần thêm gì?"
+  ],
+  "answer": "Cần nông cụ nhận được tín hiệu lượng, màn hình có TC-GEO hoặc có chức năng bản đồ riêng, và bản đồ đúng định dạng nó đọc được, ISO-XML hoặc shapefile. Kiểm tra đơn vị và lượng mặc định, và theo dõi lượt chạy đầu."
+ },
+ "iso-non-isobus": {
+  "ask": [
+   "Nông cụ của tôi không có ISOBUS",
+   "Bình phun cũ dùng được không?",
+   "Làm tự đóng mở đoạn cho máy đời cũ",
+   "Máy cũ có hộp công tắc riêng, phải mua mới sao?"
+  ],
+  "answer": "Dẫn đường và bản đồ phần đã làm vẫn dùng được với mọi nông cụ. Muốn tự đóng mở đoạn thì cần van điện và bộ điều khiển nhận lệnh: một máy tính ISOBUS gắn thêm, hoặc hộp điều khiển đoạn. Hỏi xem loại nào hợp máy bạn."
+ },
+ "tyre-pressure": {
+  "ask": [
+   "Lốp máy kéo nên bơm bao nhiêu?",
+   "Lốp nhìn mềm, vậy có đúng không?",
+   "Bánh sau mấy bar?",
+   "Treo dàn nặng thì bơm lốp bao nhiêu cho đúng?"
+  ],
+  "answer": "Không có một con số chung. Tìm tải trên mỗi lốp rồi tra áp suất trong bảng của hãng lốp theo tải và tốc độ đó. Ra ruộng thì dùng mức thấp nhất bảng cho phép, để bám tốt và đỡ nén đất. Đo khi lốp nguội."
+ },
+ "tyre-pressure-road": {
+  "ask": [
+   "Lốp đi đường và lốp ra ruộng bơm khác nhau không?",
+   "Ra đường có phải bơm thêm không?",
+   "Chạy trên nhựa lốp mòn nhanh quá",
+   "Nửa ngày chạy đường, nửa ngày cày, bơm một mức hay hai?"
+  ],
+  "answer": "Có, nếu bảng lốp ghi vậy. Ruộng cần áp suất thấp để giữ đất và bám tốt; chạy đường nhanh cần cao hơn, cho đỡ nóng và đỡ mòn. Quá thấp so với tải hay tốc độ thì hư lốp. Đổi việc thì chỉnh lại, hoặc dùng số của hãng cho trường hợp nặng hơn."
+ },
+ "ballast": {
+  "ask": [
+   "Gắn tạ trước và sau bao nhiêu?",
+   "Nâng dàn lên là đầu xe nhẹ hẫng",
+   "Đối trọng gắn ở đâu?",
+   "Treo máy gieo phía sau, lái nhẹ tênh, làm sao?"
+  ],
+  "answer": "Chỉ nặng vừa đủ cho việc. Đại khái máy kéo hai cầu mang 35 đến 40 phần trăm trọng lượng ở trước, máy một cầu 25 đến 35. Treo nông cụ thì cần nặng thêm phía trước, không thì không lái được. Tạ nhiều quá tốn dầu và nén đất. Sách máy có số liệu."
+ },
+ "wheel-slip-measure": {
+  "ask": [
+   "Đo độ trượt bánh thế nào?",
+   "Bánh tôi có trượt quá không?",
+   "Tính phần trăm trượt giúp",
+   "Máy đời cũ không có đồng hồ trượt, ra ruộng tính sao?"
+  ],
+  "answer": "Đánh dấu trên lốp sau và cắm hai mốc ngoài ruộng. Đếm số vòng bánh giữa hai mốc khi nông cụ đang làm, rồi đếm lại khi nâng lên. Lấy số này trừ số kia, chia cho số đếm lần đầu, nhân 100. Làm việc 10 vòng, nâng lên 9 vòng là 10 phần trăm."
+ },
+ "wheel-slip-value": {
+  "ask": [
+   "Bánh trượt bao nhiêu là tốt?",
+   "Kéo nặng là bánh quay trơn",
+   "Trượt 20 phần trăm thì sao?",
+   "Cày mà bánh không trượt chút nào mới tốt phải không?"
+  ],
+  "answer": "Trượt một ít là đúng: khoảng 8 đến 12 phần trăm với máy hai cầu, 10 đến 15 với máy một cầu, khi ở ruộng. Hơn thế thì thêm tạ, hạ áp suất trong phạm vi bảng lốp, hoặc giảm tải. Dưới 8 phần trăm thường là chở nặng quá."
+ },
+ "power-hop": {
+  "ask": [
+   "Máy kéo nhảy chồm khi kéo nặng",
+   "Đất khô là xe phi như ngựa",
+   "Cho hết nảy khi có tải",
+   "Kéo trên gốc rạ khô là cả xe giật tưng tưng"
+  ],
+  "answer": "Giảm tải ngay, nhảy chồm làm mỏi hệ truyền động. Rồi bơm mọi lốp đúng áp suất bảng theo tải trên từng cầu. Máy hai cầu vẫn còn nhảy thì tăng áp lốp trước, tới mức tối đa của lốp, và giữ lốp sau thấp. Xem cả phân bố trọng lượng."
+ },
+ "four-wheel-drive": {
+  "ask": [
+   "Khi nào nên gài cầu trước?",
+   "Gài hai cầu cả ngày được không?",
+   "Chạy đường mà gài cầu có hại không?",
+   "Bánh trước mòn nhanh quá"
+  ],
+  "answer": "Gài khi cần lực kéo: đất ướt hay xốp, kéo nặng, lên dốc, xúc trên đất mềm. Ra đường cứng thì nhả, không thì bánh trước mòn nhanh và hệ truyền động bị căng. Gài theo đúng sách hướng dẫn, đừng gài khi đang chạy tốc độ đường."
+ },
+ "diff-lock": {
+  "ask": [
+   "Khi nào dùng khóa vi sai?",
+   "Một bánh sau quay tít, bánh kia đứng",
+   "Khóa cầu sau",
+   "Bị lún một bánh, đạp khóa vi sai liền được không?"
+  ],
+  "answer": "Dùng khi một bánh sau bắt đầu trượt, lúc chạy chậm. Đừng gài khi một bánh đang quay nhanh còn bánh kia đứng yên; cho bánh ngừng đã. Nhả ra trước khi quay đầu và không bao giờ dùng khi chạy đường, không thì không lái được."
+ },
+ "hitch-draft-position": {
+  "ask": [
+   "Điều khiển lực kéo với điều khiển vị trí là gì?",
+   "Cày thì dùng cần nào?",
+   "Ba điểm cứ lên xuống hoài",
+   "Treo máy cắt mà nó tự nhấp nhô, sai cần nào?"
+  ],
+  "answer": "Điều khiển vị trí giữ ba điểm ở một độ cao: dùng cho máy cắt, máy rải, bình phun và khi di chuyển. Điều khiển lực kéo nâng hạ chút ít để giữ lực đều, dùng cho cày và xới. Làm theo vị trí thì đẩy cần lực kéo xuống hết."
+ },
+ "top-link": {
+  "ask": [
+   "Tay treo trên nên dài bao nhiêu?",
+   "Nông cụ không nằm ngang",
+   "Đầu giàn xới ăn sâu hơn đuôi",
+   "Cày cắm mũi mà đuôi không chạm đất, vặn cái gì?"
+  ],
+  "answer": "Vặn dài hay ngắn đến khi khung nằm ngang ở độ sâu làm việc; mỗi nông cụ một chiều dài khác. Lỗ bắt trên máy kéo cũng quan trọng: lỗ trên làm điều khiển lực kéo phản ứng mạnh hơn, không dùng thì thường bắt lỗ dưới. Xem sách của cả hai."
+ },
+ "implement-attach": {
+  "ask": [
+   "Móc nông cụ treo sao cho an toàn?",
+   "Chốt không trùng lỗ",
+   "Gắn dàn vào ba điểm",
+   "Một mình, làm sao đưa tay treo dưới vào chốt máy rải?"
+  ],
+  "answer": "Làm trên nền cứng bằng phẳng. Không bao giờ đứng giữa máy kéo và nông cụ khi chưa kéo phanh đỗ, và tắt máy trước khi lắp chốt. Móc xong, nâng từ từ và xem có gì bị bó, chạm cabin hay kéo tuột trục PTO không."
+ },
+ "pto-speed": {
+  "ask": [
+   "PTO 540 hay 1000, dùng cái nào?",
+   "Trục không vừa đầu PTO",
+   "540 mấy rãnh then?",
+   "Mua máy rải cũ, không biết cho quay tốc độ nào"
+  ],
+  "answer": "Dùng đúng tốc độ nông cụ được thiết kế, ghi trên máy hoặc trong sách. Đầu 540 thường có 6 rãnh, đầu 1000 có 20 hoặc 21. Đừng bao giờ dùng khớp chuyển để nối: cho máy 540 quay 1000 có thể làm vỡ và văng mảnh."
+ },
+ "pto-shaft-length": {
+  "ask": [
+   "Trục PTO phải dài bao nhiêu?",
+   "Nâng dàn lên là trục kêu cộp",
+   "Có cần cắt trục không?",
+   "Bẻ lái hết cỡ mà trục như sắp tuột hoặc đụng đáy"
+  ],
+  "answer": "Trục không bao giờ được thụt kịch và khi kéo giãn vẫn phải lồng vào nhau nhiều, suốt tầm nâng và tầm quay. Tắt máy, kiểm tra từ từ. Vỏ che phải phủ kín ở cả hai chiều dài và được xích lại. Chỉ cắt ngắn đúng theo hướng dẫn của hãng trục."
+ },
+ "coupler-will-not-connect": {
+  "ask": [
+   "Khớp nối thủy lực cắm không vô",
+   "Ống dầu đẩy không vào ổ",
+   "Ống phơi nắng từ hôm qua, giờ cắm không được",
+   "Đầu đực cứng ngắc vì còn áp"
+  ],
+  "answer": "Áp đang bị giữ lại. Hạ nông cụ, tắt máy và gạt cần van đó tới lui. Lau sạch hai đầu rồi đẩy vào nhau. Ống phơi nắng cũng giữ áp. Đừng bao giờ nới khớp khi còn áp: dầu sẽ xuyên qua da."
+ },
+ "slow-lift": {
+  "ask": [
+   "Thủy lực chạy chậm hoặc yếu",
+   "Ba điểm nâng không nổi",
+   "Máy nguội nâng tốt, nóng thì không",
+   "Sáng nay cày lên chậm rì, thỉnh thoảng giật"
+  ],
+  "answer": "Kiểm tra mức dầu trước, rồi lọc thủy lực và lưới hút. Chuyển động giật là có khí lọt vào: tìm chỗ rò ở phía hút. Dầu và lọc tốt cả thì cho đo áp bơm và van an toàn."
+ },
+ "hydraulic-oil-warm": {
+  "ask": [
+   "Có cần làm nóng dầu thủy lực không?",
+   "Sáng lạnh thủy lực giật cục",
+   "Trời rét nổ máy chạy liền được không?",
+   "Mùa đông hộp số nặng, để máy nổ bao lâu rồi mới làm?"
+  ],
+  "answer": "Có. Cho máy chạy khoảng nửa ga không tải trước khi làm nặng; nhiều máy kéo dùng chung dầu cho hộp số và nâng hạ, làm lúc dầu nguội có thể hư. Trời ấm vài phút là được, rét đậm thì hơn 20 phút. Sách máy ghi thời gian."
+ },
+ "hydraulic-oil-hot": {
+  "ask": [
+   "Dầu thủy lực nóng quá",
+   "Đèn báo nhiệt độ dầu sáng",
+   "Giữ cần van là nghe rít",
+   "Chạy mô-tơ quạt cả ngày, dầu nóng không sờ nổi"
+  ],
+  "answer": "Đừng giữ cần khi xi lanh đã hết hành trình: dầu bị ép qua van an toàn và nóng lên. Rửa két làm mát dầu và lưới, xem mức dầu, và bảo đảm lưu lượng cài đặt và đường hồi của nông cụ đúng theo sách."
+ },
+ "hydraulic-leak": {
+  "ask": [
+   "Tìm chỗ rò thủy lực cho an toàn",
+   "Dưới máy kéo có dầu nhỏ giọt",
+   "Ống dầu xịt sương mịn",
+   "Ống tới ben ướt hết, sờ tay dò được không?"
+  ],
+  "answer": "Đừng bao giờ lấy tay dò: tia dầu li ti có thể xuyên da. Tắt máy, hạ nông cụ, xả áp rồi mới xem. Muốn lần tia phun thì đưa miếng bìa cứng dọc theo ống. Ống hư thì thay; đừng vá."
+ },
+ "save-fuel": {
+  "ask": [
+   "Làm sao bớt tốn dầu?",
+   "Máy kéo uống dầu quá",
+   "Việc nhẹ thì tiết kiệm nhiên liệu sao?",
+   "Bừa bằng máy lớn mà đạp hết ga, có cách rẻ hơn không?"
+  ],
+  "answer": "Việc kéo nhẹ thì lên một số và bớt ga về 70 đến 80 phần trăm vòng tua định mức: thường tiết kiệm khoảng 10 phần trăm. Trừ khi PTO cần đúng tốc độ. Nếu khói đen hay đạp ga không bốc thì về số."
+ },
+ "engine-does-not-crank": {
+  "ask": [
+   "Vặn chìa mà chẳng có gì",
+   "Đề chỉ kêu tạch tạch",
+   "Đề quay yếu xìu",
+   "Đèn sáng mà máy im re, không quay"
+  ],
+  "answer": "Kiểm tra khóa an toàn trước: đạp côn hay phanh, tắt PTO, cần về mo, ngồi trên ghế. Kêu tạch hay quay chậm là bình yếu hoặc dây kém: lau và siết cọc, sạc bình. Đừng bao giờ câu tắt chân đề, máy kéo có thể cán qua người."
+ },
+ "cranks-no-start": {
+  "ask": [
+   "Đề quay mà không nổ",
+   "Đề mãi không chịu nổ",
+   "Bình còn tốt mà máy không nổ",
+   "Hôm qua chạy ngon, nay quay khỏe mà không bắt"
+  ],
+  "answer": "Xem còn dầu và khóa dầu đã mở, xả nước ở bầu tách. Lọc nghẹt hay gió lọt vào ống cũng làm máy không nổ, nhất là sau khi cạn dầu. Trời lạnh thì đợi đèn xông tắt. Đừng đề lâu; cho đề nguội giữa các lần."
+ },
+ "bleed-fuel": {
+  "ask": [
+   "Hết dầu rồi, xả gió sao?",
+   "Đường dầu bị lọt gió",
+   "Thay lọc dầu xong máy chết",
+   "Đổ đầy rồi mà máy vẫn không nổ vì chạy cạn thùng"
+  ],
+  "answer": "Đổ đầy thùng và mở khóa dầu. Nhiều máy có bơm tay hoặc tự xả gió; không thì mở vít xả ở lọc và bơm đến khi hết bọt. Đừng bao giờ nới ống tới kim phun: áp ở đó xuyên qua da. Sách máy chỉ vị trí vít."
+ },
+ "cold-start": {
+  "ask": [
+   "Trời rét đậm đề máy dầu thế nào?",
+   "Lạnh quá máy không chịu nổ",
+   "Xịt dung dịch mồi nổ được không?",
+   "Ngoài trời âm mười lăm, máy cũ chỉ ho, giúp sao?"
+  ],
+  "answer": "Dùng bugi xông hoặc bộ sấy và đợi đèn tắt, hoặc cắm bộ sưởi thân máy vài tiếng. Giữ bình đầy điện, dùng dầu và nhớt mùa đông. Đừng bao giờ xịt chất mồi nổ vào máy có bugi xông hay sấy gió nạp: có thể nổ."
+ },
+ "diesel-gelling": {
+  "ask": [
+   "Dầu diesel đặc lại vì lạnh",
+   "Lọc dầu bị sáp bít",
+   "Trời băng giá, máy nổ một phút rồi chết",
+   "Đêm qua rét, dầu không qua được, hơ lửa lọc được không?"
+  ],
+  "answer": "Đừng bao giờ dùng lửa hay đèn khò vào lọc hay thùng dầu. Đưa máy vào chỗ ấm hoặc đợi trời ấm hơn, rồi thay lọc dầu mới. Đổ dầu mùa đông trước khi rét; phụ gia chống đặc giúp ngừa nhưng phải pha trước khi dầu kết sáp."
+ },
+ "water-in-diesel": {
+  "ask": [
+   "Trong dầu có nước",
+   "Đèn báo nước sáng, cốc tách đầy",
+   "Xả bầu lọc dầu",
+   "Cốc thủy tinh dưới lọc có giọt nước và cặn, lấy ra sao?"
+  ],
+  "answer": "Tắt máy, mở ốc xả dưới bầu tách nước đến khi ra dầu sạch, rồi đóng nhẹ tay. Kiểm tra mỗi ngày. Nếu nước cứ ra hoài thì thùng máy hoặc kho dầu đã nhiễm bẩn. Trời lạnh ẩm thì giữ thùng đầy để bớt đọng nước."
+ },
+ "overheating": {
+  "ask": [
+   "Máy quá nhiệt thì làm gì?",
+   "Kim nhiệt lên vạch đỏ",
+   "Két nước sôi, hơi bốc dưới nắp ca pô",
+   "Trời nắng cắt cỏ, kim leo kịch và đèn báo sáng"
+  ],
+  "answer": "Ngừng làm, đỗ chỗ an toàn, để máy chạy không tải vài phút rồi tắt. Đừng mở nắp két khi còn nóng: hơi nước sôi sẽ phụt ra. Nguội rồi thì kiểm tra nước làm mát, dây curoa quạt, bụi bẩn ở lưới và két. Hết nước hay đứt curoa thì tắt ngay."
+ },
+ "radiator-cleaning": {
+  "ask": [
+   "Vệ sinh két nước thế nào?",
+   "Lưới bám đầy trấu",
+   "Thổi két làm mát",
+   "Làm rơm mà nhiệt cứ leo lên từng giờ, rửa gì?"
+  ],
+  "answer": "Tắt máy trước. Kéo lưới ra làm sạch, rồi xem két nước và các két phía sau: két dầu thủy lực và giàn lạnh cũng nghẹt. Dùng khí hay nước nhẹ, tia mạnh làm cong lá tản nhiệt. Trời bụi thì xem nhiều lần trong ngày."
+ },
+ "black-smoke": {
+  "ask": [
+   "Ống xả ra khói đen",
+   "Kéo nặng là xả khói đen",
+   "Khói đen nhiều có sao không?",
+   "Kéo dàn đĩa nặng mà khói cuồn cuộn hơn trước"
+  ],
+  "answer": "Khói đen là dư nhiên liệu so với không khí. Về số hoặc giảm tải, rồi kiểm tra lọc gió. Nếu vẫn khói thì cho kiểm tra chất lượng dầu và kim phun."
+ },
+ "white-smoke": {
+  "ask": [
+   "Ống xả ra khói trắng",
+   "Đề máy lên là phà trắng",
+   "Khói trắng có mùi dầu sống",
+   "Sáng lạnh có khói trắng, khi nào mới đáng lo?"
+  ],
+  "answer": "Đề nguội ra chút khói, nóng máy hết thì thường không sao. Khói trắng kéo dài có thể là dầu không cháy do kim phun hư hay dầu xấu, hoặc nước làm mát lọt vào máy. Nếu mức nước làm mát tụt, dừng lại và cho kiểm tra."
+ },
+ "blue-smoke": {
+  "ask": [
+   "Ống xả ra khói xanh",
+   "Máy ăn nhớt",
+   "Cứ phải châm nhớt mà còn ra khói xanh",
+   "Thay nhớt xong là khói xanh, chắc tôi đổ nhiều?"
+  ],
+  "answer": "Khói xanh là đang đốt nhớt. Xem mức: nhớt nhiều quá hoặc sai loại có thể gây ra. Mức đúng mà vẫn khói thì có thể mòn bạc xéc măng hay phớt xú páp, nên cho thợ xem."
+ },
+ "oil-pressure-lamp": {
+  "ask": [
+   "Đèn áp suất nhớt sáng",
+   "Đang làm mà đèn bình nhớt đỏ",
+   "Áp nhớt tụt, chạy về được không?",
+   "Đèn đỏ chớp rồi sáng luôn giữa ruộng"
+  ],
+  "answer": "Tắt máy ngay. Đợi một chút, rồi xem mức nhớt trên nền phẳng và tìm chỗ rò. Thiếu thì châm thêm. Nếu mức đúng mà đèn vẫn sáng thì đừng nổ máy: kéo về hoặc gọi thợ, không thì hỏng máy."
+ },
+ "warning-lamps": {
+  "ask": [
+   "Các đèn báo nghĩa là gì?",
+   "Có đèn trên táp lô sáng",
+   "Đèn đỏ với đèn vàng",
+   "Hình lạ màu cam hiện lên mà máy vẫn chạy tốt"
+  ],
+  "answer": "Đỏ là dừng ngay và tìm nguyên nhân, thường là áp nhớt, nhiệt độ hoặc phanh. Vàng hay cam là cẩn thận và kiểm tra sớm. Đèn vẫn sáng sau khi nổ máy thì cần xem. Tra hình đó trong sách máy, mỗi hãng mỗi khác."
+ },
+ "charge-lamp": {
+  "ask": [
+   "Đèn bình điện sáng hoài",
+   "Máy phát không sạc",
+   "Hình bình điện màu đỏ",
+   "Đèn sạc đỏ lúc đang làm, chạy tiếp được không?"
+  ],
+  "answer": "Máy phát không sạc. Sớm dừng lại và kiểm tra dây curoa quạt: curoa đứt hay chùng cũng làm máy quá nhiệt, nên để ý kim nhiệt. Kiểm tra dây điện. Curoa tốt thì cho sửa hệ thống sạc trước khi bình cạn."
+ },
+ "power-loss": {
+  "ask": [
+   "Máy kéo bị mất công suất",
+   "Kéo không nổi như trước",
+   "Máy yếu, có tải là lịm",
+   "Mấy hôm nay ì ạch, gặp dốc là tụt ga, xem từ đâu?"
+  ],
+  "answer": "Bắt đầu từ gió và dầu: xem lọc gió và đèn báo của nó, rồi dầu bẩn hay sắp cạn và lọc dầu. Nếu chỉ là máy quá tải thì về số hoặc giảm tải."
+ },
+ "air-filter": {
+  "ask": [
+   "Bao lâu vệ sinh lọc gió một lần?",
+   "Báo lọc gió hiện đỏ",
+   "Thổi lõi lọc gió",
+   "Mỗi tối gõ lọc vào bánh xe cho ra bụi được không?"
+  ],
+  "answer": "Làm khi đèn báo hoặc sách máy yêu cầu, đừng làm theo thói quen: lần nào vệ sinh cũng có thể làm hư lọc. Không bao giờ gõ. Nếu thổi thì dùng áp thấp, tối đa khoảng 2 bar, từ phía trong, rồi soi đèn tìm lỗ thủng. Hư hoặc đã vệ sinh vài lần thì thay."
+ },
+ "adblue": {
+  "ask": [
+   "AdBlue cần biết những gì?",
+   "AdBlue bị đông",
+   "Bảo quản dung dịch xử lý khí thải",
+   "Can AdBlue để ngoài nắng cạnh nhà kho cả mùa hè được không?"
+  ],
+  "answer": "Đậy kín, giữ sạch, tránh nắng, tốt nhất dưới 25 độ. Phễu và can chỉ dùng cho nó, bẩn sẽ hư hệ thống xả. Nó đông ở khoảng âm 11 độ và tan ra vẫn dùng được. Đổ tràn thì rửa bằng nước."
+ },
+ "adblue-in-diesel": {
+  "ask": [
+   "Lỡ đổ AdBlue vào thùng dầu",
+   "Đổ nhầm dung dịch vào bình nhiên liệu",
+   "Dầu diesel lọt vào thùng AdBlue",
+   "Sơ ý văng một ít nước xanh vào dầu, cứ chạy được không?"
+  ],
+  "answer": "Đừng đề máy, nếu đang chạy thì tắt ngay. AdBlue phần lớn là nước, làm hư bơm và kim phun. Cho xả thùng và kiểm tra hệ thống. Dầu diesel lọt vào thùng AdBlue cũng làm y vậy."
+ },
+ "dpf-regeneration": {
+  "ask": [
+   "Tái sinh lọc là gì, dừng được không?",
+   "Đèn lọc khí thải nhấp nháy",
+   "Tái sinh DPF khi đỗ",
+   "Máy đòi đốt lọc muội mà tôi đang ở ruộng rạ khô"
+  ],
+  "answer": "Lọc khí thải đang đốt muội và rất nóng. Khi an toàn thì để nó đốt xong, đừng hoãn hoài. Nếu đòi đốt khi đứng yên, trước hết chạy ra chỗ trống, xa rơm, cây khô và nhà cửa, rồi khởi động theo sách."
+ },
+ "greasing": {
+  "ask": [
+   "Bao lâu bơm mỡ một lần?",
+   "Bơm mỡ những vú nào?",
+   "Chốt kêu cót két",
+   "Chừng nào nhớ mới bơm mỡ, lịch hợp lý là sao?"
+  ],
+  "answer": "Theo sơ đồ trong sách: chốt cầu trước và khớp lái, ti nâng, ba điểm và khớp PTO là chỗ thường gặp, hay là mỗi 50 giờ. Trời ướt, bùn thì và sau khi rửa thì bơm dày hơn. Mỗi chỗ một ít là đủ."
+ },
+ "daily-check": {
+  "ask": [
+   "Sáng nào cũng nên kiểm tra gì?",
+   "Trước khi nổ máy đi làm",
+   "Đi một vòng quanh máy kéo",
+   "Cho tôi trình tự nhanh để ra ruộng khỏi bất ngờ"
+  ],
+  "answer": "Đi một vòng: vũng rò dưới gầm, nhớt máy, nước làm mát, dầu thủy lực và nhiên liệu, lốp và ốc bánh, curoa quạt, vỏ che và tấm chắn PTO, đèn, dây an toàn và bình chữa cháy. Rồi thử phanh, lái và xem các đèn báo tắt."
+ },
+ "winter-storage": {
+  "ask": [
+   "Cất máy kéo qua đông thế nào?",
+   "Máy sẽ nằm mấy tháng không dùng",
+   "Đắp mền cho máy nghỉ",
+   "Đến xuân mới chạy lại, giờ làm gì cho nó?"
+  ],
+  "answer": "Rửa sạch, đổ đầy thùng dầu, kiểm tra độ chống đông và thay nhớt cũ. Bơm mỡ, bôi cả ty ben lộ ra. Bơm lốp căng hơn chút. Sạc bình và giữ cho đầy, hoặc tháo ra. Nhả côn nếu sách máy khuyên vậy."
+ },
+ "battery-charging": {
+  "ask": [
+   "Sạc bình máy kéo thế nào?",
+   "Để lâu bình cạn",
+   "Giữ bình sống qua mùa đông",
+   "Sạc qua đêm trong nhà kho đóng kín được không?"
+  ],
+  "answer": "Sạc ở chỗ thoáng, xa tia lửa và ngọn lửa: bình thoát khí có thể nổ. Kẹp và tháo kẹp chỉ khi máy sạc đã tắt. Không bao giờ sạc bình bị đông đá. Nếu mở được nắp ngăn, axit phải ngập bản cực; châm thêm nước cất."
+ },
+ "jump-start": {
+  "ask": [
+   "Câu bình máy kéo thế nào?",
+   "Nổ máy bằng dây câu",
+   "Kẹp dây nào trước?",
+   "Bình chết ngoài sân, hàng xóm lái bán tải qua giúp"
+  ],
+  "answer": "Chỉ cùng điện áp, hai xe không chạm nhau, để số mo, kéo phanh. Dây đỏ vào cọc dương bình hết, rồi cọc dương xe giúp; dây đen vào cọc âm xe giúp, rồi vào kim loại trần trên máy hết điện, xa bình của nó. Tháo theo thứ tự ngược. Không câu bình bị đông; ngồi trên ghế mà đề."
+ },
+ "air-conditioning": {
+  "ask": [
+   "Máy lạnh cabin không mát",
+   "Cabin nóng như lò",
+   "Giàn nóng bị nghẹt",
+   "Từ đầu vụ gặt quạt thổi mà chẳng mát hơn ngoài trời"
+  ],
+  "answer": "Rửa lưới giàn nóng phía trước và lọc gió tươi, gió tuần hoàn của cabin; nghẹt là nguyên nhân thường gặp. Kiểm tra curoa máy nén. Vẫn ấm thì nhờ người có tay nghề kiểm tra gas lạnh."
+ },
+ "cab-filter": {
+  "ask": [
+   "Phun thuốc cần lọc cabin loại nào?",
+   "Trong cabin ngửi thấy mùi thuốc",
+   "Lọc than hoạt tính",
+   "Lọc phấn hoa thường có đủ khi phun thuốc bảo vệ thực vật không?"
+  ],
+  "answer": "Lọc bụi không giữ được hơi. Khi phun, dùng lọc than hoạt tính nếu cabin và nhãn thuốc yêu cầu, và thay theo hãng, thường là mỗi vụ. Đừng đợi ngửi thấy mùi. Cất trong túi kín."
+ },
+ "steering-play": {
+  "ask": [
+   "Độ rơ vô lăng bao nhiêu là quá?",
+   "Vô lăng lỏng lẻo",
+   "Ra đường xe cứ đảo",
+   "Quay vô lăng một đoạn bánh mới nhúc nhích, tự lái có bị ảnh hưởng không?"
+  ],
+  "answer": "Có ảnh hưởng: độ rơ làm tự lái lượn hay giật qua lại. Xoay nhẹ vô lăng tới lui và xem từng khớp từ hộp lái tới bánh: thanh kéo, rô tuyn, chốt cầu, moay ơ. Thay hoặc siết cái nào rơ trước khi chỉnh lái."
+ },
+ "kingpin-wear": {
+  "ask": [
+   "Kiểm tra cầu trước mòn thế nào?",
+   "Bánh trước lắc",
+   "Ắc phi nhê bị rơ",
+   "Quẹo là phía trước kêu cộp, lốp mòn lạ"
+  ],
+  "answer": "Đỗ chỗ an toàn, kéo phanh, tắt máy, kê cầu cho bánh hổng đất. Xà beng nâng bánh lên xuống và lắc ngang, nhìn ắc, bạc đạn và đầu rô tuyn. Rơ rõ là phải sửa; bơm mỡ mới chỉ che đi thôi."
+ },
+ "wheel-nuts": {
+  "ask": [
+   "Khi nào phải siết lại ốc bánh?",
+   "Ốc bánh bị lỏng",
+   "Lực siết ốc bánh",
+   "Hôm qua đổi khoảng cách bánh, siết một lần đủ không?"
+  ],
+  "answer": "Sau mỗi lần làm bánh xe, siết lại sau vài giờ làm đầu tiên và lặp lại đến khi ốc giữ chặt, máy mới thì kiểm thường xuyên. Dùng cờ lê lực và số trong sách, mỗi đời máy và cầu mỗi khác. Không bao giờ chạy khi bánh lỏng."
+ },
+ "towing": {
+  "ask": [
+   "Buộc dây kéo vào đâu trên máy kéo?",
+   "Máy tôi bị lún, kéo ra",
+   "Kéo máy kéo chết máy",
+   "Muốn lôi rơ moóc nặng khỏi mương, móc xích chỗ nào an toàn?"
+  ],
+  "answer": "Chỉ kéo bằng thanh kéo hoặc điểm kéo của hãng. Không bao giờ kéo ở tay treo trên, cầu sau hay chỗ cao hơn thanh kéo: máy có thể lật ngửa trong chớp mắt. Kéo từ từ, không giật, và đuổi người đứng xa dây xích."
+ },
+ "trailer-coupling": {
+  "ask": [
+   "Móc và tháo rơ moóc sao cho an toàn?",
+   "Gắn thùng kéo vào máy",
+   "Tháo rơ moóc trên dốc",
+   "Một mình lùi vào rơ moóc thì làm theo thứ tự nào?"
+  ],
+  "answer": "Trước khi vào giữa, kéo phanh đỗ, tắt máy và rút chìa. Móc xong, kiểm tra chốt đã khóa và kéo nhẹ thử. Trước khi tháo, phanh và chèn rơ moóc cho khỏi lăn."
+ },
+ "air-brakes": {
+  "ask": [
+   "Nối phanh hơi rơ moóc thế nào?",
+   "Ống hơi đỏ và vàng",
+   "Phanh rơ moóc không chịu nhả",
+   "Rơ moóc lớn hai ống hơi, cái nào cắm đâu?"
+  ],
+  "answer": "Trước hết kéo phanh đỗ cả hai. Lau đầu nối, cắm ống vàng là tín hiệu phanh, rồi ống đỏ là nguồn hơi. Nếu rơ moóc nhúc nhích, tháo ống đỏ ngay. Để hơi nạp đầy và thử phanh trước khi ra đường. Chỉ tháo khi đã kéo phanh đỗ rơ moóc."
+ },
+ "air-tank-drain": {
+  "ask": [
+   "Có nên xả bình hơi rơ moóc không?",
+   "Bình hơi chảy ra nước",
+   "Trời lạnh phanh bị đóng băng",
+   "Phanh hơi giở chứng lúc rét, có phải có nước?"
+  ],
+  "answer": "Có. Khí nén để lại nước và dầu trong bình, có thể làm hư hay đông cứng phanh. Mở van xả dưới mỗi bình thường xuyên, trời ẩm hay rét thì mỗi ngày, đến khi chỉ còn khí ra, rồi đóng lại."
+ },
+ "slope-tractor": {
+  "ask": [
+   "Làm việc trên dốc sao cho an toàn?",
+   "Ruộng dốc đứng quá",
+   "Chạy xe trên sườn đồi có bị lật không?",
+   "Kéo rơ moóc xuống dốc"
+  ],
+  "answer": "Thắt dây an toàn và chỉ chạy máy kéo có cabin chống lật. Tránh dốc ướt, dốc đóng băng và mép mương. Quay đầu hướng lên dốc, xuống dốc thì đi thẳng, cài sẵn số thấp từ trên đỉnh dốc, không bao giờ để số mo. Nếu còn ngờ thì đừng làm khoảnh đó."
+ },
+ "power-line-contact": {
+  "ask": [
+   "Máy của tôi chạm dây điện",
+   "Cần phun vướng vào đường dây",
+   "Đụng trúng đường điện, tóe lửa",
+   "Giàn máy quệt dây điện mà tôi còn ngồi trên xe"
+  ],
+  "answer": "Ngồi yên trong cabin và đuổi mọi người ra xa. Nếu được thì lái máy ra xa dây điện. Gọi điện lực và gọi số cấp cứu. Chỉ khi xe cháy mới nhảy: nhảy thật xa, hai chân chụm lại, không bao giờ chạm máy và đất cùng lúc, rồi vẫn chụm hai chân, nhảy từng quãng ngắn ra xa. Chỉ quay lại khi được báo là đường dây đã hết điện."
+ },
+ "power-line-avoid": {
+  "ask": [
+   "Làm sao tránh đường dây điện trên cao?",
+   "Có đường điện băng ngang ruộng",
+   "Gấp giàn phun dưới dây điện",
+   "Máy cao bao nhiêu thì đụng dây?"
+  ],
+  "answer": "Tìm các đường dây trước khi làm, rồi tính đường đi và lối vào ruộng để tránh. Gấp hay mở giàn, nâng thùng ben và nâng tải ở chỗ thật xa dây. Coi dây nào cũng đang có điện. Đừng ước khoảng cách bằng mắt: hỏi đơn vị quản lý đường dây xem được đến gần bao nhiêu."
+ },
+ "electric-shock": {
+  "ask": [
+   "Có người bị điện giật",
+   "Anh ấy còn dính vào dây điện đang có điện",
+   "Sơ cứu người bị giật điện",
+   "Bị máy hàn giật"
+  ],
+  "answer": "Gọi số cấp cứu. Gặp đường dây cao thế thì đứng thật xa. Với ổ cắm hay dây điện: không chạm vào nạn nhân khi còn điện, phải ngắt điện trước. Nếu không ngắt được, đứng lên vật khô và dùng chổi cán gỗ khô đẩy dây ra. Nếu nạn nhân không thở, bắt đầu ép tim ngoài lồng ngực. Dù thấy không sao cũng phải đi bác sĩ."
+ },
+ "pto-entanglement": {
+  "ask": [
+   "Có người bị trục PTO cuốn",
+   "Quần áo quấn vào trục quay",
+   "Tai nạn trục trích công suất",
+   "Trời ơi, trục máy cuốn mất tay rồi"
+  ],
+  "answer": "Tắt máy, rút chìa khóa và gọi số cấp cứu. Đừng bao giờ dùng động cơ quay ngược trục, việc gỡ người ra để đội cứu hộ làm. Chỗ chảy máu nhiều thì ép thật mạnh. Giữ ấm và giữ nạn nhân nằm yên. Nếu không thở, bắt đầu ép tim ngoài lồng ngực."
+ },
+ "pto-safety": {
+  "ask": [
+   "Làm gì để an toàn quanh trục PTO?",
+   "Vỏ che trục bị vỡ",
+   "Bước qua trục đang quay được không?",
+   "Mặc đồ rộng gần trục truyền động"
+  ],
+  "answer": "Trục quay cuốn lấy quần áo chỉ trong chưa đầy một giây. Ngắt PTO và tắt máy trước khi lại gần, gỡ kẹt hay chỉnh sửa. Không bao giờ bước qua trục đang quay. Không bao giờ tháo vỏ che ra, cái nào hỏng thì thay. Mặc đồ gọn, tóc dài thì buộc lại."
+ },
+ "unblock-machine": {
+  "ask": [
+   "Máy cuốn rơm hay máy cắt bị kẹt thì gỡ sao?",
+   "Đầu gặt bị nghẹn",
+   "Dây buộc quấn vào máy, kéo ra",
+   "Để máy chạy mà rút ra được không?"
+  ],
+  "answer": "Đừng bao giờ giằng kéo khi bộ phận còn có thể chuyển động. Ngắt truyền động, tắt máy, rút chìa khóa và đợi mọi thứ ngừng hẳn. Chống đỡ các phần đang nâng. Sau đó mới gỡ, dùng dụng cụ nếu được."
+ },
+ "under-raised-implement": {
+  "ask": [
+   "Chui dưới dàn máy đang nâng làm được không?",
+   "Thay lưỡi cày khi đang nâng cày",
+   "Ba điểm thủy lực giữ nổi không?",
+   "Chui gầm đầu gặt để bơm mỡ"
+  ],
+  "answer": "Không được, nếu chỉ có thủy lực giữ: nó có thể tụt từ từ hoặc rơi bất ngờ. Kê lên chân chống hay khối kê chắc chắn, rồi tắt máy và rút chìa khóa trước khi chui vào."
+ },
+ "tractor-tipping": {
+  "ask": [
+   "Máy kéo sắp lật thì làm gì?",
+   "Xe đang đổ nghiêng",
+   "Có nên nhảy ra không?",
+   "Đang trên bờ mà bánh trên nhấc lên"
+  ],
+  "answer": "Ở yên trong cabin, giữ chặt vô lăng và đừng cố nhảy ra. Dây an toàn giữ bạn bên trong khung bảo vệ, vì vậy hãy thắt sẵn trước khi có chuyện. Máy không có cabin hay khung chống lật thì chẳng có gì che chở: đừng lên dốc. Đừng bao giờ để đồ nghề rời trong cabin: chúng văng tứ tung."
+ },
+ "overturn-casualty": {
+  "ask": [
+   "Máy kéo lật đè lên người",
+   "Có người bị kẹt dưới máy",
+   "Xe lộn xuống mương, người ở dưới",
+   "Hàng xóm nằm dưới máy kéo, máy còn nổ"
+  ],
+  "answer": "Gọi số cấp cứu. Lại gần máy kéo từ phía trên dốc, không bao giờ từ phía nó có thể lăn tới, và coi chừng nhiên liệu đổ gây cháy. Tắt máy nếu với tới an toàn, chèn bánh để không gì lăn thêm. Đừng nâng máy kéo, để đội cứu hộ làm. Ép chỗ chảy máu và theo dõi hơi thở."
+ },
+ "machine-fire": {
+  "ask": [
+   "Máy kéo hay máy gặt đập bị cháy",
+   "Khói lửa bốc ra từ khoang máy",
+   "Ruộng bén lửa từ máy",
+   "Ngửi mùi khét, thấy lửa gần ống xả"
+  ],
+  "answer": "Dừng lại, tắt máy, ra ngoài và gọi số cứu hỏa. Chỉ dùng bình chữa cháy khi lửa còn nhỏ và sau lưng có lối thoát. Đứng thật xa, ở phía đầu gió, gió thổi từ sau lưng bạn, để khói lửa tạt ra xa bạn: lốp và ống dầu có thể nổ."
+ },
+ "fire-prevention": {
+  "ask": [
+   "Làm sao để máy gặt đập khỏi bốc cháy?",
+   "Bụi trấu bám đầy động cơ",
+   "Nên mang bình chữa cháy loại nào theo?",
+   "Trời khô gió, phòng cháy khi thu hoạch"
+  ],
+  "answer": "Thổi sạch trấu và bụi mỗi ngày, nhất là quanh ống xả và động cơ. Sửa chỗ rò dầu, rò nhiên liệu, kiểm tra xem bạc đạn có nóng, dây điện có hỏng không. Máy gặt đập mang hai bình chữa cháy, và có sẵn máy kéo với dàn chảo ở gần để xới đường ngăn lửa."
+ },
+ "oil-injection": {
+  "ask": [
+   "Dầu thủy lực phụt vào da",
+   "Lỗ rò bé xíu xịt dầu vào ngón tay",
+   "Súng bơm mỡ bắn vào bàn tay",
+   "Chỉ là chấm nhỏ không đau, có cần đi bác sĩ?"
+  ],
+  "answer": "Đến bệnh viện ngay, dù vết nhỏ xíu và không đau: cần phải mổ, chậm trễ có thể mất bàn tay. Đừng nặn, đừng chườm đá, không ăn uống gì. Nói rõ là dầu bắn vào trong da dưới áp suất cao, và mang theo tên loại dầu."
+ },
+ "chemical-in-eye": {
+  "ask": [
+   "Hóa chất bắn vào mắt",
+   "Thuốc sâu đậm đặc văng vô mắt",
+   "Nước phân bón dính vào mắt",
+   "Pha thuốc bị bắn, một mắt đang rát"
+  ],
+  "answer": "Rửa mắt ngay dưới vòi nước chảy nhẹ, ít nhất 20 phút, mở to mí, đừng để nước chảy sang mắt kia. Tháo kính áp tròng nếu dễ tháo. Trong lúc đó nhờ người gọi số cấp cứu. Mang theo nhãn thuốc."
+ },
+ "chemical-on-skin": {
+  "ask": [
+   "Thuốc trừ sâu hay axit đổ lên da",
+   "Quần áo thấm đẫm hóa chất",
+   "Bỏng hóa chất",
+   "Can thuốc bể, chảy xuống ủng"
+  ],
+  "answer": "Gọi số cấp cứu. Đeo găng, cởi bỏ quần áo dính hóa chất, phủi bột khô khỏi da. Rồi xả rửa bằng thật nhiều nước chảy trong khoảng một giờ. Đừng bôi thêm gì. Giữ nhãn thuốc cho bác sĩ."
+ },
+ "slurry-gas": {
+  "ask": [
+   "Có người ngã gục cạnh hầm phân lỏng",
+   "Khuấy phân lỏng mà thấy chóng mặt",
+   "Khí độc hầm phân, mùi trứng thối",
+   "Bạn tôi bất tỉnh cạnh bể khi máy khuấy chạy"
+  ],
+  "answer": "Đừng vào: người vào cứu cũng chết theo. Đứng chỗ thoáng khí, gọi số cấp cứu và báo là bị khí độc từ phân lỏng. Trước khi khuấy, chọn ngày có gió, đưa người và gia súc ra, mở hết cửa, và tránh xa trong 30 phút khuấy đầu tiên. Đừng tin vào mũi mình."
+ },
+ "silo-gas": {
+  "ask": [
+   "Khí trong silo ủ chua sau khi nạp có nguy hiểm không?",
+   "Silo có khói vàng hay mùi thuốc tẩy",
+   "Khí nitơ đioxit",
+   "Khi nào được vào silo?"
+  ],
+  "answer": "Có, nó có thể giết người, và tác hại có thể vài giờ sau mới lộ ra. Khí sinh ra trong ba tuần đầu sau khi nạp: đừng vào, và thông gió silo trước khi cho ai vào. Nếu đã hít phải, đi bác sĩ ngay, dù thấy khỏe. Nếu có người nằm trong đó, đừng vào: gọi số cấp cứu."
+ },
+ "grain-bin": {
+  "ask": [
+   "Vào bồn chứa lúa được không?",
+   "Lúa đóng vòm không chịu chảy",
+   "Có người đang lún trong đống hạt",
+   "Cửa xả nghẹt, leo lên trên chọc được không?"
+  ],
+  "answer": "Không: hạt đang chảy kéo người chìm xuống trong vài giây, và lớp vỏ cứng có thể sụp. Tắt vít tải, khóa lại, rồi thông chỗ nghẹt từ bên ngoài. Nếu có người bị kẹt trong hạt: tắt vít tải, đừng leo vào, gọi số cấp cứu, và cho quạt thông gió chạy, không sấy nóng."
+ },
+ "heatstroke": {
+  "ask": [
+   "Có người bị sốc nhiệt",
+   "Anh ấy lú lẫn và người nóng ran",
+   "Say nắng khi làm cỏ khô",
+   "Nóng quá tôi thấy chóng mặt buồn nôn"
+  ],
+  "answer": "Lú lẫn, da nóng, co giật hoặc ngất: gọi số cấp cứu, đưa vào bóng râm và làm mát ngay bằng khăn ướt và quạt gió. Nếu ngất mà còn thở, cho nằm nghiêng. Nếu chỉ chóng mặt và ra mồ hôi: vào bóng râm, uống nước, làm mát da, và gọi cấp cứu nếu sau 30 phút không đỡ."
+ },
+ "sting-allergy": {
+  "ask": [
+   "Bị ong vò vẽ đốt rồi sưng phù",
+   "Dị ứng nọc ong",
+   "Sốc phản vệ, đốt xong nghẹn họng",
+   "Trong cabin có tổ ong"
+  ],
+  "answer": "Khó thở, sưng họng hay sưng lưỡi, hoặc thấy choáng như sắp ngất: dùng ngay bút tiêm adrenaline nếu có, và gọi số cấp cứu. Nằm xuống gác chân cao, nếu khó thở thì ngồi, và đừng đứng dậy. Lấy ngòi ong ra khỏi da. Nếu sau 5 phút không đỡ, dùng bút thứ hai."
+ },
+ "severe-bleeding": {
+  "ask": [
+   "Chảy máu nhiều thì làm gì?",
+   "Vết cắt sâu không cầm được máu",
+   "Máu phun ra từ chân",
+   "Đứt tay vì dao máy cắt, có một mình"
+  ],
+  "answer": "Ép thật mạnh lên vết thương bằng vải sạch và đừng buông. Gọi số cấp cứu, mở loa ngoài. Vật gì cắm trong vết thương thì để nguyên, ép hai bên. Vải ướt đẫm thì lấy tấm mới và ép mạnh hơn. Nếu tay hay chân vẫn chảy nhiều, hỏi người trực điện thoại về cách garô."
+ },
+ "burns": {
+  "ask": [
+   "Sơ cứu vết bỏng thế nào?",
+   "Bỏng vì chạm ống xả nóng",
+   "Nước két sôi tạt vào tay",
+   "Da phồng rộp, bôi mỡ được không?"
+  ],
+  "answer": "Để vết bỏng dưới vòi nước mát chảy 20 phút. Tháo nhẫn, cởi quần áo quanh đó, nhưng cái gì dính vào da thì để yên. Rồi phủ lỏng bằng màng bọc thực phẩm. Không bôi kem, không bôi bơ, không chọc bọng nước. Nếu bỏng rộng, sâu, ở mặt, hoặc do điện hay hóa chất, gọi số cấp cứu."
+ },
+ "working-alone": {
+  "ask": [
+   "Làm việc một mình sao cho an toàn?",
+   "Chẳng ai biết tôi đang ở đâu",
+   "Ruộng xa không có sóng điện thoại",
+   "Đi phun thuốc khuya một mình, nên dặn gì ở nhà?"
+  ],
+  "answer": "Báo cho người nhà biết bạn đi đâu và khi nào về, hẹn giờ liên lạc và phải làm gì nếu bạn không gọi. Bảo đảm bị thương vẫn kêu cứu được. Việc nguy hiểm như bồn bể hay phân lỏng thì đợi có người cùng làm."
+ },
+ "children": {
+  "ask": [
+   "Cho con ngồi theo trên máy kéo được không?",
+   "Bọn trẻ chơi ngoài sân",
+   "Giữ an toàn cho trẻ ở trang trại",
+   "Thằng nhỏ đòi ngồi cạnh khi tôi lái"
+  ],
+  "answer": "Trẻ nhỏ không nên ở trên máy kéo: dễ ngã ra, làm bạn phân tâm hoặc đụng cần gạt. Nhiều nước còn cấm bằng luật. Dành cho các cháu chỗ chơi có rào, xa nơi làm việc. Khi rời máy, hạ hết dàn xuống, kéo phanh và rút chìa khóa."
+ },
+ "thunderstorm": {
+  "ask": [
+   "Đang ngoài ruộng mà có sét",
+   "Sắp có giông",
+   "Ngồi cabin máy kéo có tránh sét được không?",
+   "Sấm nổ, tôi ngoài đồng với máy không mui"
+  ],
+  "answer": "Dừng làm và vào nhà hoặc cabin kim loại kín, đóng cửa sổ, không chạm vào kim loại. Máy kéo không cabin không che được bạn: rời khỏi nó. Tránh xa cây, cột và hàng rào dây thép. Sau tiếng sấm cuối 30 phút mới làm tiếp."
+ },
+ "road-wide-implement": {
+  "ask": [
+   "Ra đường cần kiểm tra những gì?",
+   "Kéo dàn máy rộng trên đường lộ",
+   "Có cần khóa hai bàn đạp phanh lại với nhau không?",
+   "Đèn và biển cảnh báo xe chạy chậm"
+  ],
+  "answer": "Gấp và khóa dàn máy, khóa hai bàn đạp phanh lại với nhau, nhả khóa vi sai, cài đủ chốt. Đèn, đèn xoay và biển xe chạy chậm phải sạch và dễ thấy. Giữ đủ tải cầu trước để lái được. Vào cua thì giảm tốc. Quy định về bề rộng, xe dẫn đường và đèn tùy từng nước."
+ },
+ "tiredness": {
+  "ask": [
+   "Mệt rã rời mà việc vẫn phải xong",
+   "Buồn ngủ gật trên vô lăng",
+   "Mùa gặt làm ngày dài quá",
+   "Lái tự động ban đêm cứ díp mắt"
+  ],
+  "answer": "Hễ đầu óc lơ đãng thì dừng lại: mệt làm phản ứng chậm đi. Chợp mắt khoảng 20 phút là đỡ, rồi tỉnh hẳn mới làm việc nguy hiểm. Cẩn thận nhất vào cuối ngày và từ 2 đến 6 giờ sáng, và chia việc cho người khác."
+ },
+ "cpr": {
+  "ask": [
+   "Có người không thở",
+   "Ép tim ngoài lồng ngực làm sao?",
+   "Cấp cứu ngừng tim, nhanh lên",
+   "Ba tôi nằm đó, gọi không thưa, không thấy thở"
+  ],
+  "answer": "Gọi số cấp cứu, mở loa ngoài. Đặt nạn nhân nằm ngửa, chồng hai tay lên giữa ngực và ép sâu 5 đến 6 cm, mỗi giây hai lần, không ngừng. Nhờ người đi lấy máy khử rung tim: máy sẽ nói cho bạn biết phải làm gì. Làm liên tục đến khi người cứu tới."
+ },
+ "unconscious": {
+  "ask": [
+   "Người bất tỉnh nhưng còn thở",
+   "Tư thế nằm nghiêng an toàn",
+   "Cô ấy xỉu rồi không tỉnh",
+   "Té từ rơ moóc, gọi không thưa mà ngực còn phập phồng"
+  ],
+  "answer": "Gọi số cấp cứu. Cho nạn nhân nằm nghiêng, đầu ngửa ra sau để đường thở thông; nếu bị ngã thì giữ đầu và lưng thẳng một hàng. Theo dõi hơi thở liên tục: nếu ngừng thở, lật nằm ngửa và bắt đầu ép tim ngoài lồng ngực. Không cho uống gì."
+ },
+ "heart-attack": {
+  "ask": [
+   "Có phải nhồi máu cơ tim không?",
+   "Tôi đau ngực quá",
+   "Đau thắt ngực lan ra tay trái, vã mồ hôi",
+   "Ông hàng xóm ôm ngực, mặt xám ngắt"
+  ],
+  "answer": "Đau như bị đè ở ngực, thường lan ra tay, cổ hoặc hàm, vã mồ hôi, khó thở: gọi số cấp cứu ngay. Dừng máy kéo, ngồi xuống ngả lưng, và không làm gì thêm. Đừng tự lái xe đi. Nếu nạn nhân ngất và không thở, bắt đầu ép tim ngoài lồng ngực."
+ },
+ "stroke": {
+  "ask": [
+   "Có phải bị đột quỵ không?",
+   "Miệng méo xệ một bên",
+   "Tự nhiên nói năng lộn xộn",
+   "Một cánh tay yếu hẳn đi"
+  ],
+  "answer": "Bảo người đó cười, giơ hai tay và nói một câu. Nếu miệng xệ một bên, một tay rũ xuống hoặc nói ríu lộn, gọi số cấp cứu ngay, kể cả khi đã hết. Nhớ giờ bắt đầu bị. Không cho ăn uống gì."
+ },
+ "choking": {
+  "ask": [
+   "Có người bị hóc nghẹn",
+   "Đang ăn thì không thở được",
+   "Lấy dị vật khỏi đường thở làm sao?",
+   "Nuốt sặc, không hít được hơi"
+  ],
+  "answer": "Nếu còn ho được thì cứ để ho. Nếu không, cho cúi người ra trước và vỗ mạnh năm cái giữa hai bả vai, rồi đứng phía sau, vòng tay ôm, đặt nắm tay phía trên rốn, giật mạnh năm cái vào trong và lên trên. Cứ tiếp tục vỗ lưng và giật bụng luân phiên, và gọi số cấp cứu. Với em bé thì không bao giờ giật bụng, mà ấn năm cái vào giữa ngực. Nếu người bị hóc ngất đi, bắt đầu ép tim ngoài lồng ngực."
+ },
+ "choking-baby": {
+  "ask": [
+   "Em bé nhà tôi bị hóc",
+   "Em bé bị sặc, nhanh lên",
+   "Em bé nuốt phải gì đó, tím tái, không kêu được",
+   "Trẻ dưới một tuổi bị hóc thì phải làm sao?"
+  ],
+  "answer": "Đặt bé nằm sấp dọc theo đùi bạn, đỡ đầu bé và để đầu thấp, rồi dùng gót bàn tay vỗ mạnh năm cái giữa hai bả vai. Sau đó lật bé nằm ngửa, dùng hai ngón tay ấn nhanh và mạnh năm cái vào giữa ngực. Cứ tiếp tục luân phiên và gọi số cấp cứu. Không bao giờ ấn bụng. Nếu bé ngất, hãy nói ngay qua điện thoại: họ sẽ chỉ bạn phải làm gì."
+ },
+ "broken-bone": {
+  "ask": [
+   "Hình như bị gãy xương",
+   "Gãy tay thì làm sao?",
+   "Té xong không đứng nổi trên bàn chân",
+   "Bò đá, cánh tay cong vẹo"
+  ],
+  "answer": "Giữ yên đúng tư thế đang có, chèn áo hay gối phía trên và phía dưới chỗ gãy. Đừng bao giờ nắn thẳng. Vết thương chảy máu thì ép bằng vải sạch. Nếu không cử động được, thấy lòi xương, hoặc bàn tay bàn chân tê, gọi số cấp cứu. Nếu không thì đi bệnh viện, và không ăn uống gì."
+ },
+ "hypothermia": {
+  "ask": [
+   "Có người lạnh cóng",
+   "Bị hạ thân nhiệt thì sưởi ấm sao?",
+   "Ngã xuống nước lạnh buốt",
+   "Ở ngoài rét mấy tiếng, run cầm cập"
+  ],
+  "answer": "Đưa vào chỗ ấm hoặc khuất gió, cởi đồ ướt và quấn ấm cả người lẫn đầu. Nếu còn tỉnh táo hẳn, cho uống đồ ấm không có rượu và ăn chút đồ ngọt. Không tắm nước nóng, không chà xát. Nếu lú lẫn hay lơ mơ, gọi số cấp cứu."
+ },
+ "soil-dry-enough": {
+  "ask": [
+   "Đất đã đủ khô để chạy máy chưa?",
+   "Mưa cả tuần, ra ruộng được chưa?",
+   "Ướt quá có làm được không?",
+   "Đất còn bóng nhẫy, sao biết là cày được?"
+  ],
+  "answer": "Đào tới độ sâu làm đất và nắm một nắm. Nếu vê được thành sợi nhỏ cỡ 3 mm mà không gãy vụn thì đừng xuống: bạn sẽ làm bết và nén đất. Nếu nó vụn ra là làm được. Xem cả bên dưới, lớp mặt khô có thể che đất ướt."
+ },
+ "compaction-signs": {
+  "ask": [
+   "Nhận biết đất bị nén thế nào?",
+   "Nước đọng trong vệt bánh xe",
+   "Đất cứng như đá, rễ đâm ngang",
+   "Mấy dải cây năm nào cũng yếu, đào lên cứng như gạch"
+  ],
+  "answer": "Tìm chỗ nước đọng ở vệt bánh và đầu bờ, cục đất cứng hoài và cây yếu hay không đều. Đào một hố: lớp đất chặt và rễ quẹo ngang là thấy. Cắm cây sắt vào đất ẩm cũng đụng lớp cứng."
+ },
+ "compaction-prevent": {
+  "ask": [
+   "Làm sao khỏi nén đất?",
+   "Máy móc đang làm hư ruộng tôi",
+   "Cho đất đừng chai cứng như bê tông",
+   "Cả vụ chạy máy nặng, làm sao đỡ hại đất nhất?"
+  ],
+  "answer": "Trên hết, đừng xuống đất ướt. Chạy đúng một vệt bánh, vì phần lớn thiệt hại do lần đi đầu. Bơm lốp ở áp thấp nhất hãng cho phép, và để xe chở lúa, xe tải ở mép ruộng."
+ },
+ "axle-load": {
+  "ask": [
+   "Cầu nặng có nén tầng đất sâu không?",
+   "Rơ moóc chở đầy có quá nặng cho ruộng?",
+   "Lốp non có cứu được tầng sâu không?",
+   "Một cầu chịu bao nhiêu tấn thì được?"
+  ],
+  "answer": "Lốp áp thấp chủ yếu bảo vệ lớp mặt. Dưới sâu thì tải trên mỗi cầu mới quyết định. Đất ẩm thì cố giữ dưới khoảng 6 tấn mỗi cầu; khoảng 10 tấn gần như chắc nén tầng dưới, và hư hại đó kéo dài nhiều năm."
+ },
+ "plough-pan": {
+  "ask": [
+   "Xử lý đế cày thế nào?",
+   "Lớp đất cứng ngay dưới đường cày",
+   "Có nên xới sâu phá đáy không?",
+   "Cày một độ sâu mãi, ở 30 phân thành cái nền nhà, giờ sao?"
+  ],
+  "answer": "Trước hết đào xem lớp cứng sâu bao nhiêu. Chỉ xới phá khi đất khô, và chỉ ngay dưới lớp đó. Đất đã xới rất dễ bị nén lại, nên phải đổi cái gây ra nó: làm đất ướt, năm nào cũng một độ sâu, xe nặng qua lại."
+ },
+ "spade-test": {
+  "ask": [
+   "Thử đất bằng xẻng thế nào?",
+   "Muốn xem cấu trúc đất",
+   "Đào xem đất khỏe không",
+   "Không có phòng thí nghiệm, chỉ cái xẻng thì đánh giá sao?"
+  ],
+  "answer": "Khi đất ẩm, đào một khối sâu bằng lưỡi xẻng rồi lấy tay tách ra. Viên nhỏ tròn, nhiều lỗ rỗng và nhiều rễ là tốt. Cục to, sắc cạnh, chặt, khó bể là xấu. So chỗ tốt, như mép ruộng, với chỗ xấu."
+ },
+ "soil-texture-feel": {
+  "ask": [
+   "Sờ tay biết loại đất được không?",
+   "Đất sét hay đất thịt?",
+   "Vê đất bằng ngón tay",
+   "Đất cát, bụi hay sét, coi sao cho biết nặng cỡ nào?"
+  ],
+  "answer": "Làm ẩm một ít đất, nhào cho mịn rồi ép thành dải giữa ngón cái và ngón trỏ. Cát không ra dải, đất thịt ra dải ngắn khoảng 2,5 cm, sét ra dải dài 5 cm trở lên. Muốn số chính xác thì xét nghiệm."
+ },
+ "sand-or-clay": {
+  "ask": [
+   "Loại đất ảnh hưởng gì tới việc đồng áng?",
+   "Đất cát với đất sét khác gì?",
+   "Ruộng đất nặng với đất nhẹ",
+   "Gò cát nhẹ với trũng sét nặng cư xử khác nhau ra sao?"
+  ],
+  "answer": "Cát thoát nước nhanh, mau ấm, dễ khô và nghèo dinh dưỡng. Sét giữ nước và phân nhưng ấm chậm, ướt thì bết, khô thì cứng. Đất bụi màu mỡ nhưng dễ nén và đóng váng. Đất thịt là dễ làm nhất."
+ },
+ "crust": {
+  "ask": [
+   "Mưa to xong mặt đất đóng váng",
+   "Mầm không đội lên được",
+   "Phá váng trước khi cây mọc",
+   "Gieo xong thì mưa như trút, mặt đất bít kín, có làm gì không?"
+  ],
+  "answer": "Bới vài cây mầm xem có bị kẹt dưới lớp cứng không. Chạy nhẹ bừa răng xoay hay dụng cụ nhẹ tương tự có thể phá váng. Làm sớm, nhẹ tay, và ngó phía sau để khỏi nhổ hay đứt cây."
+ },
+ "ph-target": {
+  "ask": [
+   "Đất nên có pH bao nhiêu?",
+   "Đất tôi chua quá không?",
+   "pH cho lúa mì và cỏ",
+   "Phòng xét nghiệm báo 5,4, cây có sao không?"
+  ],
+  "answer": "Đa số cây trồng trên đất khoáng nhắm khoảng 6,5, cỏ khoảng 6 đến 6,3. Củ cải đường, lúa mạch và cỏ ba lá ưa tới 7. Đất than bùn thấp hơn vẫn tốt, khoảng 5,3 đến 6. Xét nghiệm thấy thấp hơn thì bón vôi."
+ },
+ "liming": {
+  "ask": [
+   "Bón vôi thế nào?",
+   "Một lần bón bao nhiêu vôi?",
+   "Rải vôi cho ruộng chua",
+   "Xét nghiệm bảo bón nhiều vôi, đổ hết một lần được không?"
+  ],
+  "answer": "Theo kết quả xét nghiệm đất mới. Vùi vôi vào đất đã làm. Chỗ không xới, như đồng cỏ, mỗi lần không quá khoảng 7,5 t/ha, phần còn lại để sau. Đừng để urê hay phân lỏng gặp vôi mới bón, kẻo mất đạm."
+ },
+ "soil-sampling": {
+  "ask": [
+   "Lấy mẫu đất thế nào?",
+   "Lấy đất ruộng gửi xét nghiệm",
+   "Khoan bao nhiêu lỗ, sâu cỡ nào?",
+   "Muốn phân tích đất cả ruộng cho đúng thì gom sao?"
+  ],
+  "answer": "Đi zíc zắc và lấy 15 đến 20 lõi đất tới độ sâu làm đất, trộn thành một mẫu. Chỗ đất khác nhau thì lấy riêng, bỏ qua chỗ bất thường. Ruộng không cày hay đồng cỏ lấy thêm mẫu nông để đo pH. Lặp lại mỗi 2 đến 5 năm, đất cát hay trồng dày thì dày hơn."
+ },
+ "humus": {
+  "ask": [
+   "Làm sao tăng mùn cho đất?",
+   "Đất mệt rồi, bạc màu",
+   "Cải thiện đất qua nhiều năm",
+   "Đất xẹp và khô nhanh hơn trước, làm gì cho nó sống lại?"
+  ],
+  "answer": "Trả lại nhiều hơn lấy đi: để lại tàn dư, bón phân chuồng, trồng cây phủ đất, luân canh cỏ hay cỏ ba lá, và làm đất ít lại. Mùn giữ nước và giữ đất tơi viên. Tính bằng năm, không phải một vụ."
+ },
+ "lack-nitrogen": {
+  "ask": [
+   "Thiếu đạm trông ra sao?",
+   "Cây vàng nhạt từ dưới gốc lên",
+   "Lá dưới úa vàng",
+   "Cả ruộng xanh lợt, lá già chết dần, là gì?"
+  ],
+  "answer": "Cây nhạt màu và nhỏ, lá già phía dưới vàng trước. Đất ướt, lạnh hay bị nén cũng có vẻ y vậy, nên đào xem rễ, rồi xác nhận bằng xét nghiệm lá hoặc đất."
+ },
+ "lack-phosphorus": {
+  "ask": [
+   "Thiếu lân biểu hiện gì?",
+   "Lá bắp bị tím",
+   "Lá xanh sậm ngả đỏ",
+   "Cây non còi, lá già xanh đậm viền tím, là sao?"
+  ],
+  "answer": "Cây còi mãi, lá già chuyển xanh đậm, ngọn và mép đỏ hay tím, sau đó chết. Xét nghiệm đất hay lá trước khi tốn tiền, vì stress khác cũng làm lá đổi màu."
+ },
+ "lack-potassium": {
+  "ask": [
+   "Thiếu kali nhìn ra sao?",
+   "Mép lá như bị cháy",
+   "Lá già viền nâu",
+   "Lá dưới vàng quanh mép rồi khô, là thiếu chất gì?"
+  ],
+  "answer": "Thường mép lá già vàng, rồi nâu và khô, giữa lá vẫn xanh. Hạn, mặn hay thuốc làm cháy cũng giống, nên xác nhận bằng xét nghiệm đất hoặc lá."
+ },
+ "lack-sulphur": {
+  "ask": [
+   "Thiếu lưu huỳnh trông thế nào?",
+   "Lá non vàng, lá già vẫn xanh",
+   "Ngọn cây bạc màu dần",
+   "Giống thiếu đạm mà lá non nhất bị trước, là gì?"
+  ],
+  "answer": "Lá non nhất phía trên nhạt hay vàng, còn thiếu đạm thì bắt đầu ở lá già phía dưới. Xét nghiệm lá thì biết chắc."
+ },
+ "lack-magnesium": {
+  "ask": [
+   "Thiếu magiê biểu hiện ra sao?",
+   "Lá già sọc vàng giữa các gân xanh",
+   "Lá loang lổ vàng",
+   "Gân vẫn xanh mà thịt lá dưới gốc vàng, tại sao?"
+  ],
+  "answer": "Trên lá già, phần giữa các gân vàng đi còn gân vẫn xanh. Nặng hơn thì lan lên trên. Kiểm tra bằng xét nghiệm đất hoặc lá."
+ },
+ "rotation-why": {
+  "ask": [
+   "Sao phải luân canh?",
+   "Trồng lúa mì nối lúa mì được không?",
+   "Năm nào cũng một loại cây, có hại không?",
+   "Cây này lời nhất, sao năm sau phải trồng thứ khác?"
+  ],
+  "answer": "Đổi cây là lấy mất ký chủ của nhiều bệnh, sâu và cỏ, nên chúng tàn đi. Cây họ đậu để lại đạm, rễ khác nhau làm đất thông thoáng, và năng suất giữ tốt hơn. Chọn cây không chung mối bệnh."
+ },
+ "cover-crop-end": {
+  "ask": [
+   "Khi nào diệt cây phủ đất?",
+   "Cây che phủ cao quá trước vụ bắp",
+   "Trước khi gieo bao lâu thì phải chết hẳn?",
+   "Để lúa mạch đen mọc ép cỏ, để lâu có hại vụ sau không?"
+  ],
+  "answer": "Khoảng hai tuần trước bắp ở nơi xuân ấm, 6 đến 8 tuần trước gieo xuân ở nơi xuân mát ẩm: theo tập quán vùng bạn. Diệt muộn thì phủ nhiều hơn, nhưng tốn nước, tốn đạm và có thể mang sâu bệnh qua. Xuân khô thì diệt sớm."
+ },
+ "erosion": {
+  "ask": [
+   "Chống xói mòn thế nào?",
+   "Mưa cuốn đất trôi xuống dốc",
+   "Ruộng bị xẻ rãnh, gió thổi bay đất",
+   "Mưa lớn xong là đường đầy bùn, ruộng có rạch, đổi gì?"
+  ],
+  "answer": "Giữ đất được che bằng cây hay tàn dư, tốt nhất phần lớn mặt ruộng. Làm đất ít lại và làm ngang dốc, đừng lên xuống. Chừa dải cỏ chỗ nước chảy, và trồng hàng cây chắn gió chống cát bay."
+ },
+ "wet-spot": {
+  "ask": [
+   "Sao ruộng có một vũng ướt?",
+   "Một góc ruộng đọng nước",
+   "Chỗ sình lầy không bao giờ khô",
+   "Có phần ruộng ướt lâu hơn hẳn, tìm nguyên nhân sao?"
+  ],
+  "answer": "Xem miệng cống và mương trước: thường do tắc. Rồi đào tại chỗ: đất ướt nằm trên đất khô là có lớp nén, đất loang xám hay màu gỉ là ngập lâu. Sửa lớp nén trước khi đặt thêm ống tiêu."
+ },
+ "no-till-strip-till": {
+  "ask": [
+   "Không làm đất với làm đất theo dải khác gì?",
+   "Có nên bỏ cày không?",
+   "Gieo thẳng trên rạ",
+   "Đất không cày mùa xuân ấm chậm quá, có cách nào lưng chừng?"
+  ],
+  "answer": "Không làm đất giữ được nhiều tàn dư nhất, bảo vệ đất và nước tốt nhất, nhưng mùa xuân ấm chậm. Làm đất theo dải chỉ dọn và xới đúng hàng gieo, nên ấm sớm hơn, dù dải đó khô nhiều hơn."
+ },
+ "bbch": {
+  "ask": [
+   "Giai đoạn sinh trưởng BBCH là gì?",
+   "Giai đoạn 31 là sao?",
+   "Số giai đoạn trên nhãn thuốc",
+   "Nhãn bảo phun từ 30 đến 39, cây phải trông thế nào?"
+  ],
+  "answer": "Đó là con số cho biết cây đã tới đâu. Chữ số đầu: 0 nảy mầm, 1 ra lá, 2 đẻ nhánh, 3 vươn lóng, 5 trỗ, 6 nở hoa, 7 và 8 vào chắc và chín, 9 tàn. Vậy 31 là đốt đầu tiên trên thân."
+ },
+ "soil-temp-cereals": {
+  "ask": [
+   "Đất ấm bao nhiêu thì gieo lúa mì, lúa mạch?",
+   "Đất còn lạnh gieo ngũ cốc được không?",
+   "Nhiệt độ gieo đậu Hà Lan, yến mạch",
+   "Muốn gieo vụ xuân sớm nhất, đất cần bao nhiêu độ?"
+  ],
+  "answer": "Lúa mì, lúa mạch và đậu Hà Lan bắt đầu từ khoảng 3 đến 5 °C ở độ sâu gieo, yến mạch khoảng 4 đến 7 °C, nhưng mọc chậm. Đo ở độ sâu đó nhiều ngày, và xem dự báo. Đất chuẩn bị tốt quan trọng ngang độ ấm."
+ },
+ "soil-temp-maize-soy": {
+  "ask": [
+   "Gieo bắp và đậu nành đất cần bao nhiêu độ?",
+   "Trồng bắp giờ có sớm quá không?",
+   "Khi nào đất đủ ấm cho đậu tương?",
+   "Lịch tới ngày gieo mà đêm còn lạnh, đất bao ấm thì gieo bắp?"
+  ],
+  "answer": "Đợi đất ở độ sâu gieo giữ ít nhất khoảng 10 °C cho bắp, 10 đến 15 °C cho đậu nành, và không có mưa lạnh sắp tới. Đất lạnh hơn thì hạt nằm im, thối và mọc không đều."
+ },
+ "soil-temp-root-sunflower": {
+  "ask": [
+   "Nhiệt độ đất cho củ cải, hướng dương, khoai tây?",
+   "Khi nào trồng khoai tây?",
+   "Đủ ấm gieo hướng dương chưa?",
+   "Trồng cả ba thứ đó, mỗi loại đợi đất ấm cỡ nào?"
+  ],
+  "answer": "Củ cải đường bắt đầu từ khoảng 3 °C nhưng chậm khi dưới 5 và nhanh hơn nhiều khi gần 10. Khoai tây cần ít nhất 7 đến 8 °C, tốt hơn là 10. Hướng dương bắt đầu được ở 6 đến 7 °C, nhưng mọc đều từ 10 °C trở lên."
+ },
+ "depth-cereals": {
+  "ask": [
+   "Gieo ngũ cốc sâu bao nhiêu?",
+   "Độ sâu gieo lúa mì",
+   "Chỉnh máy gieo cho hạt ngũ cốc",
+   "Đang chỉnh lưỡi rạch cho mì đông, hạt nên nằm sâu cỡ nào?"
+  ],
+  "answer": "Thường khoảng 2,5 đến 5 cm vào đất ẩm, nông hơn với giống thân rơm ngắn và đất nặng dễ đóng váng. Bới sau máy gieo vài chỗ mà đo, vì số chỉnh và độ sâu thật hay lệch nhau."
+ },
+ "depth-maize-soy": {
+  "ask": [
+   "Bắp, đậu nành, hướng dương gieo sâu bao nhiêu?",
+   "Độ sâu trồng bắp",
+   "Đặt độ sâu máy gieo chính xác",
+   "Đổi máy từ bắp sang đậu tương với hướng dương, mỗi thứ sâu mấy?"
+  ],
+  "answer": "Bắp khoảng 4 đến 6 cm, đất nhẹ khô thì sâu hơn. Đậu nành khoảng 3 đến 5 cm. Hướng dương khoảng 3 đến 5 cm. Đặt hạt vào chỗ ẩm, nhưng đừng chôn sâu trong đất lạnh, và bới lên kiểm tra."
+ },
+ "depth-small-seed": {
+  "ask": [
+   "Cải dầu và củ cải đường gieo sâu mấy?",
+   "Hạt li ti gieo nông cỡ nào?",
+   "Chỉnh máy gieo cải dầu",
+   "Năm ngoái cải mọc lỗ chỗ, do sâu quá không?"
+  ],
+  "answer": "Hạt nhỏ gieo nông và đều: cải dầu khoảng 1,5 đến 2,5 cm, củ cải đường khoảng 2 đến 3 cm, vào đất ẩm. Đất mặt mịn và chắc rất quan trọng. Đất khô thì có thể phải sâu hơn chút."
+ },
+ "rice-direct": {
+  "ask": [
+   "Sạ thẳng lúa sâu bao nhiêu?",
+   "Gieo lúa khô bằng máy",
+   "Gieo lúa không cấy",
+   "Muốn gieo lúa khô rồi cho nước vào sau, hạt phải nông cỡ nào?"
+  ],
+  "answer": "Rất nông: rải trên mặt hoặc gieo sâu khoảng 1 đến 2 cm. Gieo sâu hơn thì mọc kém, càng tệ khi ngập nước. Một số giống chịu gieo sâu hơn, nên hỏi về giống của bạn."
+ },
+ "tgw-measure": {
+  "ask": [
+   "Tính trọng lượng ngàn hạt thế nào?",
+   "Cân hạt giống",
+   "P1000 của lô này là bao nhiêu?",
+   "Để giống nhà, cần trọng lượng 1000 hạt để chỉnh máy, làm sao?"
+  ],
+  "answer": "Đếm 1000 hạt và cân theo gam, hoặc cân 200 hạt rồi nhân 5, dùng cân chính xác. Dùng số của đúng lô hạt của bạn, nó đổi theo giống và năm, và kéo theo số kg mỗi hecta cần gieo."
+ },
+ "field-emergence": {
+  "ask": [
+   "Thực tế hạt mọc được bao nhiêu?",
+   "Tỷ lệ mọc ngoài đồng",
+   "Gieo xong cây thưa quá",
+   "Tính lượng giống thì nên trừ hao mấy phần hạt không lên?"
+  ],
+  "answer": "Không bao giờ mọc hết. Đất chuẩn bị tốt có thể trên 90 phần trăm, đất thịt hay sét thường chỉ khoảng 65, gieo cuối thu còn thấp hơn. Đếm cây trên vài mét hàng và lần sau dùng số của chính bạn."
+ },
+ "frost-check": {
+  "ask": [
+   "Sương giá có giết cây chưa?",
+   "Bắp non bị cóng",
+   "Đêm lạnh xong lá đen thui",
+   "Đêm qua đóng băng, cây non héo nâu, có phải gieo lại không?"
+  ],
+  "answer": "Đợi 3 đến 5 ngày rồi hãy quyết định. Sau đó chẻ vài cây: điểm sinh trưởng cứng, trắng hay vàng nhạt thì sẽ mọc lại, nâu nhũn là chết. Ngũ cốc non và bắp thường sống vì điểm đó còn nằm dưới đất."
+ },
+ "water-critical": {
+  "ask": [
+   "Cây cần nước nhất lúc nào?",
+   "Chỉ tưới được một lần thì tưới khi nào?",
+   "Giai đoạn nào hạn là mất mùa nhiều nhất?",
+   "Năm nay thiếu nước, bắp với lúa mì phải lo tưới lúc nào?"
+  ],
+  "answer": "Quanh lúc ra hoa. Với bắp là trỗ cờ, phun râu và đầu kỳ vào hạt; với lúa mì là nở hoa. Năng suất mất do khô lúc đó thì sau có nước cũng không lấy lại được."
+ },
+ "drought-signs": {
+  "ask": [
+   "Bắp của tôi có bị hạn không?",
+   "Lá bắp cuốn lại",
+   "Dấu hiệu cây thiếu nước",
+   "Ban ngày bắp cuốn lá, xét xem nặng hay nhẹ sao?"
+  ],
+  "answer": "Xem lá cuốn lúc nào. Chỉ cuốn quanh trưa rồi chiều mở ra là nhẹ. Cuốn từ sáng sớm, kéo tới tối là nặng, nhất là gần lúc ra hoa."
+ },
+ "lodging": {
+  "ask": [
+   "Chống đổ ngã cho ngũ cốc thế nào?",
+   "Lúa mì nằm rạp hết",
+   "Giữ lúa mạch đứng tới ngày gặt",
+   "Năm nào chỗ dày cũng đổ, vụ tới làm khác đi sao?"
+  ],
+  "answer": "Chọn giống cứng cây, đừng gieo dày hay sớm quá, và đừng bón đạm sớm hay nhiều, nhất là đất tốt. Bệnh thân và rễ cũng làm cây yếu. Đã đổ rồi thì trễ."
+ },
+ "ripe-cereal": {
+  "ask": [
+   "Lúa mì chín gặt được chưa?",
+   "Bấm móng tay thử hạt",
+   "Cắt lúa mạch được chưa?",
+   "Bông vàng óng, trước khi gọi máy gặt sao biết hạt đủ cứng?"
+  ],
+  "answer": "Vò vài bông: hạt chín thì cứng, móng tay bấm hầu như không lún. Rồi lấy mẫu vài chỗ đo bằng máy đo ẩm. Thường gặt ở 13 đến 20 phần trăm; hạt trên khoảng 14 phải sấy sớm."
+ },
+ "ripe-maize-grain": {
+  "ask": [
+   "Bắp lấy hạt khi nào chín?",
+   "Lớp đen ở chân hạt",
+   "Bắp đã vào chắc xong chưa?",
+   "Muốn biết hạt ngừng tích chưa, nhìn gì trên trái?"
+  ],
+  "answer": "Bẻ một trái và cạo đầu chân hạt: thấy lớp đen là đã vào chắc xong. Lúc đó hạt còn ướt, thường khoảng 30 đến 35 phần trăm, và chỉ khô theo thời tiết. Stress có thể làm lớp đen hiện sớm."
+ },
+ "ripe-sunflower": {
+  "ask": [
+   "Khi nào hướng dương chín?",
+   "Mùa thu hoạch hướng dương",
+   "Độ ẩm để gặt hướng dương",
+   "Đĩa hoa rũ xuống, lưng vàng, đập được chưa?"
+  ],
+  "answer": "Chín khi lưng đĩa vàng và lá bắc chuyển nâu, nhưng hạt còn ướt. Để khô rồi gặt ở khoảng 10 đến 15 phần trăm. Phơi sấy xuống dưới 10, hoặc 8 nếu trữ lâu."
+ },
+ "harvest-soybean": {
+  "ask": [
+   "Đậu nành gặt ở độ ẩm bao nhiêu?",
+   "Đậu tương cắt được chưa?",
+   "Đậu khô quá bị nứt tách",
+   "Lá rụng hết, quả nâu rồi, nên nhắm độ ẩm mấy?"
+  ],
+  "answer": "Nhắm khoảng 13 phần trăm; có thể bắt đầu từ khoảng 14. Đậu khô quá thì vỡ và tách ở đầu gặt, mất trọng lượng đáng ra bán được."
+ },
+ "store-cereal-moisture": {
+  "ask": [
+   "Ngũ cốc trữ phải khô cỡ nào?",
+   "Độ ẩm an toàn cho lúa mì",
+   "Hạt 16 phần trăm để được không?",
+   "Muốn giữ lúa mì trong kho tới hè sau, khô bao nhiêu?"
+  ],
+  "answer": "Lúa mì, lúa mạch và bắp khoảng 14 phần trăm trở xuống để qua đông, khoảng 12 đến 13 để trữ sang hè, một năm trở lên, hay ở xứ nóng. Hạt ướt hơn phải sấy hoặc dùng sớm. Cũng phải làm nguội."
+ },
+ "store-oilseed-moisture": {
+  "ask": [
+   "Cải dầu trữ phải khô bao nhiêu?",
+   "Độ ẩm trữ hạt hướng dương",
+   "Hạt có dầu bị nóng trong bồn",
+   "Có cải dầu, hướng dương, đậu nành cần trữ qua đông, độ ẩm mấy?"
+  ],
+  "answer": "Hạt có dầu phải khô hơn ngũ cốc. Trữ lâu: cải dầu và hướng dương khoảng 8 phần trăm, đậu nành khoảng 11 đến 12. Làm nguội nhanh, vì hạt nhiều dầu dễ phát nóng và hỏng."
+ },
+ "grain-cool-check": {
+  "ask": [
+   "Giữ hạt trong kho khỏi hư thế nào?",
+   "Lúa trong bồn đang nóng lên",
+   "Có điểm nóng trong silo",
+   "Gặt vô còn ấm, giờ nghe mùi mốc, chăm sao?"
+  ],
+  "answer": "Làm nguội càng sớm càng tốt bằng cách thổi khí mát: nhắm dưới 15 °C. Nơi hè nóng thì ít nhất xuống 18 đến 23 °C. Kiểm tra nhiệt độ và mùi thường xuyên, đầu tiên mỗi tuần. Nhiệt tăng là báo động: đảo, sấy hay làm nguội hạt đó ngay."
+ },
+ "grain-insects": {
+  "ask": [
+   "Ngừa mọt trong kho lúa thế nào?",
+   "Mọt trong kho",
+   "Dọn silo trước mùa gặt",
+   "Thấy bọ nâu li ti trong lúa năm ngoái, trước vụ mới làm gì?"
+  ],
+  "answer": "Trước mùa gặt, dọn sạch bồn, vít tải, rơ moóc và máy gặt, bỏ hạt rơi và thức ăn cũ. Trữ khô và dưới 15 °C, côn trùng ngừng sinh sản. Lúc trời ấm, kiểm tra bằng bẫy mỗi 10 đến 14 ngày."
+ },
+ "silage-maize": {
+  "ask": [
+   "Khi nào băm bắp ủ chua?",
+   "Chất khô của bắp ủ",
+   "Vạch sữa xuống nửa hạt",
+   "Đặt thợ băm bắp ủ, hôm đó cây nên đạt chất khô bao nhiêu?"
+  ],
+  "answer": "Nhắm khoảng 30 đến 35 phần trăm chất khô toàn cây. Vạch sữa xuống nửa hạt là lúc nên kiểm tra, nhưng sấy một mẫu băm cho chắc. Ướt hơn thì lên men kém; khô hơn thì khó nén và dễ mốc."
+ },
+ "hay-bale-moisture": {
+  "ask": [
+   "Cỏ khô đóng kiện ở độ ẩm bao nhiêu?",
+   "Cuốn kiện được chưa?",
+   "Kiện lớn mà cỏ còn ẩm",
+   "Mai có mưa, cỏ chưa khô hẳn, tối đa ẩm mấy thì đóng được?"
+  ],
+  "answer": "Không dùng chất bảo quản: khoảng 18 đến 20 phần trăm cho kiện nhỏ, 15 đến 18 cho kiện tròn, 12 đến 17 cho kiện vuông lớn, càng to càng chặt thì càng phải khô. Cỏ ẩm hơn sẽ mốc và có thể bốc cháy. Kiểm tra chỗ dày và râm nhất của luống."
+ },
+ "hay-heating": {
+  "ask": [
+   "Đống cỏ khô tự cháy được không?",
+   "Kiện cỏ nóng lên",
+   "Đống rơm cỏ bốc hơi",
+   "Chất kiện hơi ẩm, giờ sờ ấm, bao nhiêu độ thì phải gọi giúp?"
+  ],
+  "answer": "Nếu bốc khói hoặc đo được 80 °C, gọi cứu hỏa ngay và đừng dỡ đống ra. Từ 65 °C kiểm tra ngày hai lần, tới 70 thì vài giờ một lần. Trên 50 °C tiếp tục theo dõi; lửa có thể bùng sau khi chất đống nhiều tuần."
+ },
+ "hay-raking": {
+  "ask": [
+   "Khi nào nên đảo và cào cỏ khô?",
+   "Cỏ linh lăng rụng hết lá",
+   "Cho cỏ mau khô",
+   "Cào cỏ alfalfa là rụng lá sạch, làm lúc nào, cách nào?"
+  ],
+  "answer": "Cắt xong rải rộng cho mau khô. Cỏ họ đậu cào trước khi khô dưới khoảng 35 đến 40 phần trăm, không thì lá vỡ rụng. Đảo tung chủ yếu cho cỏ hòa thảo, làm sớm; cỏ họ đậu lật càng ít càng tốt."
+ },
+ "potato-skin-set": {
+  "ask": [
+   "Khi nào đào khoai tây để trữ?",
+   "Vỏ khoai bị tróc",
+   "Thu khoai sau khi diệt thân lá",
+   "Thân lá chết rồi, sao biết khoai để được, không dập thối?"
+  ],
+  "answer": "Lấy ngón cái chà mạnh củ: vỏ không được trượt. Sau khi diệt thân lá thường mất 2 đến 3 tuần, có khi ít hơn, lâu hơn nếu diệt lúc còn xanh. Đào lúc khô ráo, nhẹ tay, và làm khô nhanh trước khi trữ."
+ },
+ "diagnose-problem": {
+  "ask": [
+   "Cái gì đang phá cây của tôi?",
+   "Ruộng có đám lạ",
+   "Cây bệnh, sâu hay do thứ khác?",
+   "Một phần ruộng bị sao đó, không biết do bọ, nấm hay tôi phun, bắt đầu từ đâu?"
+  ],
+  "answer": "Nhìn hình dạng. Sọc thẳng hay đúng bề rộng giàn phun là do máy hay hóa chất. Đám loang dần là bệnh hay sâu; xem lá, thân, rễ, tìm côn trùng và phân của chúng. Không chắc thì gửi mẫu đi xét nghiệm."
+ },
+ "threshold": {
+  "ask": [
+   "Sâu này có đáng phun không?",
+   "Lác đác vài con rệp, có phun không?",
+   "Ngưỡng gây hại",
+   "Thấy côn trùng trên cây, làm sao biết thiệt hại hơn tiền thuốc?"
+  ],
+  "answer": "Một con sâu chưa phải lý do để phun. Đếm ở nhiều chỗ và so với ngưỡng của khuyến nông cho cây và giai đoạn đó: chỉ trị khi thiệt hại dự tính lớn hơn chi phí. Để ý cả côn trùng có ích."
+ },
+ "bees": {
+  "ask": [
+   "Phun lúc nào để không hại ong?",
+   "Cải dầu đang nở mà ong bu",
+   "Bảo vệ côn trùng thụ phấn",
+   "Phải trị cải dầu đang hoa rộ mà hàng xóm nuôi ong, làm sao?"
+  ],
+  "answer": "Đừng phun lên chỗ ong đang tới, cả cây trồng lẫn cỏ đang hoa. Nếu buộc phải trị, theo cảnh báo về ong trên nhãn, phun chiều muộn khi ong đã về tổ, ngăn thuốc bay, và báo cho người nuôi ong."
+ },
+ "resistance": {
+  "ask": [
+   "Sao phun rồi mà cỏ vẫn sống?",
+   "Cỏ kháng thuốc diệt cỏ",
+   "Thuốc hết ăn rồi",
+   "Cỏ hòa bản đứng xanh giữa đám chết, năm này qua năm khác, kháng thuốc chưa?"
+  ],
+  "answer": "Cây còn xanh ngay cạnh cây cùng loại đã chết là dấu hiệu cảnh báo. Đừng để nó ra hạt, và đem đi thử. Đổi cơ chế tác động, không chỉ đổi tên thuốc, thêm luân canh và làm cỏ cơ giới."
+ },
+ "spray-wind": {
+  "ask": [
+   "Gió bao nhiêu thì phun được?",
+   "Gió lớn quá có phun không?",
+   "Trời đứng gió phun được chứ?",
+   "Sáng nay hiu hiu gió, đi phun là tốt hay dở?"
+  ],
+  "answer": "Gió nhẹ, đều, khoảng 3 đến 15 km/h, thổi ra xa nơi nhạy cảm. Đừng phun khi đứng gió, gió giật hay đổi hướng. Nhãn thuốc và quy định địa phương có thể chặt hơn."
+ },
+ "inversion": {
+  "ask": [
+   "Nghịch nhiệt là gì?",
+   "Chiều lặng gió, sương đọng chỗ trũng",
+   "Khói bay là là, phun được không?",
+   "Trời quang lặng, bụi máy kéo cứ lơ lửng, phun có an toàn không?"
+  ],
+  "answer": "Đừng phun lúc đó. Không khí lạnh bị giữ sát mặt đất, giọt mịn lơ lửng và bay xa. Dấu hiệu: chiều tối hay sáng sớm trời quang lặng, khói bụi treo ngang, sương ở chỗ thấp. Đợi nắng và gió trộn không khí lên."
+ },
+ "delta-t": {
+  "ask": [
+   "Delta T khi phun là gì?",
+   "Nóng khô quá có phun không?",
+   "Giọt thuốc khô trước khi bám",
+   "Trạm thời tiết hiện số Delta T, phun trong khoảng nào?"
+  ],
+  "answer": "Delta T là nhiệt độ bầu khô trừ bầu ướt. Khoảng 2 đến 8 là tốt. Trên 10 giọt khô rất nhanh, nên cẩn thận hoặc ngừng. Dưới 2 giọt còn ướt lâu và có thể trôi dạt, nhất là khi nghịch nhiệt."
+ },
+ "rain-after-spray": {
+  "ask": [
+   "Phun trước mưa bao lâu thì được?",
+   "Sắp mưa, phun có đáng không?",
+   "Vừa phun xong thì mưa",
+   "Phun được một tiếng giờ mưa xối xả, mất công không, phun lại chứ?"
+  ],
+  "answer": "Tùy thuốc: từ dưới một giờ đến nhiều giờ, nên đọc thời gian bám chống mưa trên nhãn. Mưa sớm sau phun rửa trôi nhiều. Đừng phun lại khi chưa xem giới hạn trên nhãn."
+ },
+ "radiation-frost": {
+  "ask": [
+   "Đêm nay có sương muối không?",
+   "Trời quang không gió, có đóng giá không?",
+   "Sao chỉ chỗ trũng bị cóng?",
+   "Chiều trong và lặng sau ngày mát, sáng ra có lo hư cây không?"
+  ],
+  "answer": "Đêm quang, lặng, không khí khô có thể sinh sương giá dù ngày ấm, chỗ trũng bị trước. Có mây hay gió thì đỡ. Điểm sương thấp lúc chiều là lời cảnh báo. Gió lạnh thổi tới mang loại rét khác, khó chống hơn."
+ },
+ "storm-clouds": {
+  "ask": [
+   "Mây này có mưa đá không?",
+   "Mây cao đang dựng lên",
+   "Dấu hiệu sắp mưa đá",
+   "Đám mây như bông cải khổng lồ trên đồi, đỉnh bằng, rồi sao?"
+  ],
+  "answer": "Mây cao lớn nhanh, rồi đỉnh bè phẳng hình đe, là giông; đỉnh sôi cuồn cuộn trên đe gợi ý có mưa đá. Vào chỗ trú trước khi nó tới, theo dõi radar thời tiết và cảnh báo."
+ },
+ "rain-clouds": {
+  "ask": [
+   "Nhìn mây biết sắp mưa không?",
+   "Quầng quanh mặt trời",
+   "Trời phủ màn mây mỏng",
+   "Trời trắng đục, mặt trời có vòng, còn bao lâu cho đám cỏ khô?"
+  ],
+  "answer": "Mây cao mỏng dày dần thành màn trắng đục, hay có quầng, có thể là mưa đang tới, rồi mây xám thấp đem mưa đến. Đó chỉ là gợi ý, nên xem dự báo và radar."
+ },
+ "wind-chill": {
+  "ask": [
+   "Gió lạnh nguy hiểm cỡ nào?",
+   "Làm ngoài trời rét gió",
+   "Nguy cơ tê cóng",
+   "Âm mười lăm gió mạnh, phải sửa máy ngoài trời, ở được bao lâu?"
+  ],
+  "answer": "Che kín da. Gió làm cơ thể mất nhiệt nhanh hơn nhiều: từ mức lạnh do gió khoảng âm 28, da hở có thể cóng trong 10 đến 30 phút, thấp hơn nữa thì vài phút. Xem mặt và tay: da tê hay trắng bệch là phải vào chỗ trú."
+ },
+ "dew": {
+  "ask": [
+   "Sao có sáng sương xuống dày?",
+   "Cây ướt đẫm buổi sáng",
+   "Khi nào sương tan để gặt?",
+   "Muốn gặt sớm mà cái gì cũng ướt, sương đến khi nào, hết khi nào?"
+  ],
+  "answer": "Sương đọng vào đêm quang lặng, đất nguội nhanh, nhiều hơn sau trận mưa lớn. Nó tan khi có nắng và chút gió. Thử ẩm một mẫu trước khi làm, đừng nhìn đồng hồ."
+ },
+ "plough-front-furrow": {
+  "ask": [
+   "Đường cày đầu tiên quá hẹp hoặc quá rộng",
+   "Luống mở không bằng mấy luống kia",
+   "Chỉnh bề rộng đường cày đầu",
+   "Quay đầu xong sao đường đầu rộng hơn?"
+  ],
+  "answer": "Đo đường cày đầu và so với các đường khác. Trước hết bảo đảm cày chạy thẳng sau máy kéo. Rồi chỉnh cho khớp bằng núm chỉnh bề rộng đường đầu. Nếu chỉnh không tới thì xem khoảng cách bánh máy kéo."
+ },
+ "plough-pulls-side": {
+  "ask": [
+   "Cày kéo lệch một bên",
+   "Máy kéo trôi ngang khi cày",
+   "Cày không chịu chạy thẳng sau máy",
+   "Mòn đế cày nặng một bên, cày đi xiên"
+  ],
+  "answer": "Với cày lật, kiểm tra trước: hai lốp sau cùng áp suất, hai tay nâng cùng chiều dài, khoảng cách bánh trước rộng hơn bánh sau khoảng 5 đến 10 cm. Rồi xem thân cày đứng vuông 90° với mặt đất."
+ },
+ "plough-depth-level": {
+  "ask": [
+   "Chỉnh độ sâu cày thế nào?",
+   "Cày sâu phía sau hơn phía trước",
+   "Cân khung cày cho ngang",
+   "Độ sâu chỉnh ở bánh cày hay thủy lực?"
+  ],
+  "answer": "Đặt độ sâu làm việc ở bánh tựa của cày trước. Rồi chỉnh ba điểm của máy kéo cho khung cày song song mặt đất, để các thân cày sâu đều. Kiểm tra độ sâu đường sau ở cả hai chiều chạy."
+ },
+ "plough-two-ways-differ": {
+  "ask": [
+   "Cày lật đi và về làm khác nhau",
+   "Đường cày trái phải nhìn không giống",
+   "Lượt đi đẹp, lượt về xấu",
+   "Đường ghép không khớp nhau"
+  ],
+  "answer": "Kiểm tra hai lốp sau cùng áp suất và hai tay nâng cùng chiều dài: lệch chút là thấy ngay. Rồi chỉnh mỗi bên cho thân cày đứng 90° với mặt đất, tinh chỉnh bằng cữ chặn."
+ },
+ "plough-trash-burial": {
+  "ask": [
+   "Cày không vùi được rơm rạ",
+   "Rác trồi lên giữa các đường cày",
+   "Chỉnh dao đĩa và lưỡi gạt rác sao?",
+   "Cày nghẹt rơm hoài"
+  ],
+  "answer": "Chạy chậm lại: nhanh quá thì rác không vùi và mòn sắt. Đặt dao đĩa đứng thẳng, rộng hơn đường cày 1 đến 2 cm, lưỡi gạt sát sau đĩa và nông, khoảng 2 đến 5 cm."
+ },
+ "disc-ridge-middle": {
+  "ask": [
+   "Bừa đĩa để lại sống đất ở giữa",
+   "Sau bừa đĩa còn rãnh trũng",
+   "Chỉnh góc giàn đĩa thế nào?",
+   "Bừa đĩa ăn sâu một bên"
+  ],
+  "answer": "Thường là giàn sau hất quá nhiều đất vào trong. Cân bừa cho ngang, rồi giảm góc giàn sau hoặc tăng góc giàn trước. Đừng để giàn sau cắt sâu hơn giàn trước. Giàn sau đặt sát quá cũng để lại sống."
+ },
+ "seedbed-smear": {
+  "ask": [
+   "Luống gieo bị bết và đóng váng",
+   "Đất ẩm phay được không?",
+   "Làm đất gieo sâu bao nhiêu?",
+   "Đất gieo lổn nhổn hay bết, sai chỗ nào?"
+  ],
+  "answer": "Đừng làm đất khi còn ướt: nó bết và nén. Làm không sâu hơn độ sâu gieo và chạy ít lượt nhất có thể. Nhắm đất chắc dưới lớp viên nhỏ, nhưng đừng thành bụi, mưa xong sẽ đóng váng."
+ },
+ "drill-calibrate": {
+  "ask": [
+   "Hiệu chuẩn máy gieo thế nào?",
+   "Thử xem máy ra đúng lượng giống không",
+   "Quay bánh rồi hứng hạt đem cân",
+   "Máy gieo ra nhiều hay ít quá"
+  ],
+  "answer": "Đếm số vòng bánh dẫn động trên một quãng đã đánh dấu. Kê bánh lên, quay đúng số vòng đó và hứng hạt. Cân rồi tính ra kg mỗi hecta. Chỉnh và làm lại đến khi gần đúng: lệch trong khoảng 5 phần trăm là tốt, trên 10 là chưa được."
+ },
+ "drill-one-row-off": {
+  "ask": [
+   "Một hàng ra giống nhiều hơn các hàng kia",
+   "Hạt giữa các hàng không đều",
+   "Một lưỡi gieo ra ít hạt",
+   "Ruộng có vài hàng thưa"
+  ],
+  "answer": "Hứng hạt riêng từng lưỡi gieo và cân từng cái. Cái nào lệch rõ so với trung bình, cỡ 10% trở lên, thì xem bộ định lượng của nó có mòn hay hư không. Tìm cả ống dẫn hạt bị gập hay nghẹt."
+ },
+ "drill-speed": {
+  "ask": [
+   "Gieo chạy nhanh được bao nhiêu?",
+   "Chạy nhanh có ảnh hưởng độ sâu gieo không?",
+   "Đất ướt thì máy gieo chạy tốc độ nào?",
+   "Chạy lẹ là hạt nông sâu lung tung"
+  ],
+  "answer": "Không có một tốc độ đúng. Chỉ chạy nhanh đến mức máy còn giữ đều độ sâu. Nhanh quá thì đất hàng này văng sang hàng kia, sâu không đều và lấp kém. Bới đất kiểm tra ở đúng tốc độ làm việc."
+ },
+ "tramline-widths": {
+  "ask": [
+   "Ghép bề rộng máy gieo với giàn phun cho tramline",
+   "Giàn phun 24 m, máy gieo 4 m",
+   "Nên chọn nhịp tramline nào?",
+   "Sao bề rộng giàn phun phải là bội số của máy gieo?"
+  ],
+  "answer": "Lấy bề rộng giàn phun chia cho bề rộng máy gieo. Ra số nguyên lẻ thì tramline đối xứng đơn giản. Số chẵn thì cần lượt đầu nửa bề rộng hoặc tramline một bên. Số như 2,5 chỉ được khi máy gieo có kiểu đó."
+ },
+ "planter-skips-doubles": {
+  "ask": [
+   "Máy gieo chính xác bị sót và gieo đôi",
+   "Hàng bắp có khoảng trống và hạt đôi",
+   "Máy hút chân không gieo sót, chữa sao?",
+   "Bắp mọc lỗ chỗ, kiểm tra gì?"
+  ],
+  "answer": "Sót hạt làm mất năng suất nhiều hơn gieo đôi. Máy hút chân không: sót thì tăng lực hút, gieo đôi thì giảm. Nếu vẫn vậy, xem ống hạt mòn, đĩa định lượng mòn hay vênh, và rác trong bộ định lượng."
+ },
+ "planter-speed": {
+  "ask": [
+   "Gieo bắp nên chạy bao nhanh?",
+   "Chạy nhanh khoảng cách hạt có lệch không?",
+   "Máy gieo từng hạt chạy tốc độ mấy?",
+   "Gieo 12 km/h được không?"
+  ],
+  "answer": "Máy gieo bắp thường thì chạy khoảng 6 đến 8 km/h; nhanh hơn thì khoảng cách không đều. Máy chế cho tốc độ cao giữ đều đến khoảng 16 km/h nhưng cần lực đè lớn hơn. Đất gồ ghề thì chạy chậm."
+ },
+ "planter-slot-open": {
+  "ask": [
+   "Rãnh gieo không khép sau máy",
+   "Đất ướt bị nén thành vách rãnh",
+   "Bánh lấp để hở rãnh",
+   "Rễ mọc ngang dọc theo rãnh hạt"
+  ],
+  "answer": "Đất ướt thì tốt nhất là đợi. Đừng gieo quá nông. Giảm lực đè của cụm hàng và bánh lấp, vì đè nhiều làm nén vách rãnh. Bánh lấp có gai giúp phá vách và khép rãnh."
+ },
+ "spreader-tray-test": {
+  "ask": [
+   "Thử máy rải phân bằng khay thế nào?",
+   "Kiểm tra phân rải có đều không",
+   "Đặt khay ngoài ruộng thử máy rải",
+   "Cây bị sọc do máy rải, thử sao?"
+  ],
+  "answer": "Đặt khay cách đều trên cả bề rộng làm việc. Chạy máy rải qua khay ba lượt, ở tramline bên trái, giữa và bên phải, để hứng đủ hình rải. So lượng bằng ống đong."
+ },
+ "spreader-cv": {
+  "ask": [
+   "CV trong kết quả thử máy rải là gì?",
+   "Hệ số biến thiên rải phân",
+   "Rải đều cỡ nào là đạt?",
+   "CV 12% có chấp nhận được không?"
+  ],
+  "answer": "CV cho biết rải không đều tới đâu: càng thấp càng tốt. Khoảng 10% trở xuống là tốt. Trên 15% thì chỉnh máy. Sọc thường chỉ thấy khi trên khoảng 20%, nên thử bằng khay; đừng ước bằng mắt."
+ },
+ "spreader-level-height": {
+  "ask": [
+   "Máy rải quăng lệch một bên",
+   "Máy rải phân có cần cân ngang không?",
+   "Đặt máy rải cao bao nhiêu trên ngọn cây?",
+   "Hình rải méo, kiểm tra gì trước?"
+  ],
+  "answer": "Nhìn từ sau xem máy rải có ngang không, không thì rải lệch. Đặt độ cao trên cây theo sách. Rồi kiểm tra đĩa, cánh gạt và điểm rơi cho loại phân và bề rộng của bạn, và thử bằng khay."
+ },
+ "spreader-urea-width": {
+  "ask": [
+   "Urê rải rộng bằng phân khác được không?",
+   "Sao rải urê bề rộng lớn bị không đều?",
+   "Chỉnh máy riêng cho urê",
+   "Phân trộn bị tách hạt khi rải"
+  ],
+  "answer": "Thường là không. Urê nhẹ hơn, khoảng 0,7 đến 0,8 kg mỗi lít so với khoảng 1,0 của CAN, nên bay gần hơn và có thể cần bề rộng hẹp hơn và cài đặt khác. Phân trộn hạt nặng nhẹ có thể tách lớp."
+ },
+ "fertiliser-granule-quality": {
+  "ask": [
+   "Kiểm tra chất lượng phân bón thế nào?",
+   "Hộp sàng phân để làm gì?",
+   "Hạt phân cỡ nào mới rải rộng được?",
+   "Hạt phân bị vỡ vụn trong máy rải"
+  ],
+  "answer": "Dùng hộp sàng: phân tốt có khoảng 80% hạt từ 2 đến 4 mm. Hạt to bay xa hơn. Hạt yếu bị cánh gạt đập vỡ. Kiểm tra từng lô, vì chất lượng hạt thay đổi và quyết định cài đặt máy đúng."
+ },
+ "spreader-headland-edge": {
+  "ask": [
+   "Rải phân sát mép ruộng thế nào?",
+   "Đầu bờ rải thiếu hoặc dư",
+   "Cài chế độ rải biên cho máy",
+   "Phân văng qua ranh ruộng"
+  ],
+  "answer": "Dùng cài đặt rải biên hay đầu bờ đúng cho loại phân. Ở ranh và gần nước thì giảm về phía mép. Bật tắt đúng khoảng cách tính từ đầu bờ: dùng điều khiển GPS hoặc cắm mốc, đừng ước bằng mắt."
+ },
+ "spreader-bout-marking": {
+  "ask": [
+   "Giữ đúng bề rộng lượt rải sao đây?",
+   "Rải phân rộng có cần dẫn đường không?",
+   "Tramline hay GPS cho máy rải",
+   "Cây sọc vì các lượt cách nhau sai"
+  ],
+  "answer": "Với bề rộng 12 m trở lên, đánh dấu bằng tramline, cọc tạm hoặc dẫn đường GPS, vì hình rải chỉ đúng khi khoảng cách đúng. Dẫn đường chính xác cao hay tự lái thì càng tốt, và bề rộng làm việc phải khớp với lần thử khay."
+ },
+ "spray-nozzle-wear": {
+  "ask": [
+   "Khi nào thay béc phun?",
+   "Kiểm tra béc mòn thế nào?",
+   "Béc dọc giàn ra không đều",
+   "Béc lệch bao nhiêu thì phải thay?"
+  ],
+  "answer": "Hứng mỗi béc một phút ở áp làm việc. Béc nào lệch hơn 10% so với lưu lượng định mức, hoặc hơn 5% so với trung bình cả giàn, thì thay. Kiểm hết mọi béc: tổng nhìn đúng mà vẫn có béc hư."
+ },
+ "sprayer-calibrate-when": {
+  "ask": [
+   "Hiệu chuẩn bình phun khi nào, ở đâu?",
+   "Đo ngoài sân được không?",
+   "Thay béc xong có phải hiệu chuẩn lại?",
+   "Sao đo trên nền bê tông lại sai?"
+  ],
+  "answer": "Hiệu chuẩn đầu mỗi vụ và sau khi đổi béc, áp suất, bơm, máy kéo hay lốp. Đo tốc độ ngoài ruộng với bình đầy một nửa, đừng đo trên đường cứng, kết quả sẽ sai."
+ },
+ "spray-pressure-droplets": {
+  "ask": [
+   "Nên phun ở áp suất bao nhiêu?",
+   "Áp cao thì phủ tốt hơn không?",
+   "Giọt mịn hay giọt thô?",
+   "Muốn thêm lít, tăng áp được không?"
+  ],
+  "answer": "Theo bảng của béc. Dùng phần thấp của dải áp để giọt thô và ít bay: béc quạt phẳng thường hay 2 đến 3 bar, nhưng nhiều béc hút khí cần 3 bar trở lên. Muốn nhiều lít hơn thì dùng béc lớn hơn."
+ },
+ "spray-boom-height": {
+  "ask": [
+   "Giàn phun nên cao bao nhiêu?",
+   "Độ cao giàn và thuốc bay",
+   "Vệt phun sọc, giàn thấp quá?",
+   "Giàn nhún trên đất gồ ghề, làm sao?"
+  ],
+  "answer": "Giữ giàn thấp nhất mà phun vẫn đều: các béc phải chồng hai lần ở ngọn cây. Béc 110° đặt cách 50 cm thì khoảng 40 đến 50 cm. Càng cao gió càng mạnh. Giàn rộng thì dùng điều khiển độ cao hoặc chạy chậm để đỡ nhún."
+ },
+ "spray-speed": {
+  "ask": [
+   "Chạy bình phun nhanh được cỡ nào?",
+   "Chạy chậm thuốc có đỡ bay không?",
+   "Chạy nhanh giàn lắc, làm gì?",
+   "Cùng liều, tăng tốc hay giảm áp?"
+  ],
+  "answer": "Chạy chậm và áp thấp thì đỡ bay, miễn liều, lượng nước và cỡ giọt còn đúng nhãn. Chạy nhanh làm giàn nhún; dùng điều khiển độ cao hoặc chậm lại. Đổi tốc độ phun thì hiệu chuẩn lại."
+ },
+ "sprayer-fill-order": {
+  "ask": [
+   "Pha bình phun theo thứ tự nào?",
+   "Đổ nước trước hay thuốc trước?",
+   "Sao phải có nửa bình nước rồi mới cho thuốc?",
+   "Pha hai loại, loại nào vô trước?"
+  ],
+  "answer": "Đọc nhãn trước: thứ tự pha trên nhãn là trên hết. Nếu không thì đổ khoảng nửa bình nước sạch, bật khuấy, cho bột và cốm, rồi thuốc nước, chất bám dính sau cùng. Đừng rót thuốc đậm đặc vào bình rỗng. Thử trong lọ sẽ biết pha chung được không."
+ },
+ "sprayer-cleanout": {
+  "ask": [
+   "Rửa bình phun sau khi phun thế nào?",
+   "Súc bình ba lần",
+   "Nước súc đổ đi đâu?",
+   "Phun xong mỗi ngày có phải rửa béc, lọc?"
+  ],
+  "answer": "Súc ít nhất ba lần, mỗi lần khoảng 10% dung tích bình, và phun nước súc lên cây đã xử lý nếu nhãn cho phép. Tháo rửa béc, đầu phun, lưới lọc và nắp đầu ống. Giữ nước súc xa giếng và suối."
+ },
+ "slurry-tanker-speed": {
+  "ask": [
+   "Hiệu chuẩn xe bồn phân lỏng thế nào?",
+   "Chạy tốc độ nào cho đúng lượng phân lỏng?",
+   "Bấm giờ xem bồn xả hết bao lâu",
+   "Mỗi hecta tôi đang bón bao nhiêu phân lỏng?"
+  ],
+  "answer": "Bấm giờ một bồn đầy xả hết bao lâu. Số mét khối trong bồn nhân 600, chia cho bề rộng tính bằng mét, chia cho số mét khối mỗi hecta và chia cho số phút, ra km/h. Vậy 10 m³ trong 2 phút, rộng 10 mét, 30 m³ mỗi hecta, là 10 km/h."
+ },
+ "slurry-weather": {
+  "ask": [
+   "Lúc nào nên bón phân lỏng?",
+   "Bón phân lỏng trước mưa có hại không?",
+   "Thời tiết nào bón đỡ mất đạm?",
+   "Đất ướt có nên tưới phân lỏng?"
+  ],
+  "answer": "Bón trên đất chịu được xe bồn, lúc trời mát, ẩm, âm u, ít gió: ít đạm bay mất hơn. Đừng bón trước mưa lớn, mưa sẽ cuốn trôi. Giữ đúng ngày cấm và khoảng cách ở địa phương."
+ },
+ "manure-tarp-test": {
+  "ask": [
+   "Đo máy rải phân chuồng ra bao nhiêu",
+   "Trải bạt thử máy rải phân",
+   "Cân phân trên tấm bạt để tính tấn mỗi hecta",
+   "Bạt 2 x 2 m hứng được mấy kg thì ra t/ha?"
+  ],
+  "answer": "Ghim tấm bạt biết kích thước xuống đất. Rải qua như thường, rồi chạy thêm lượt mỗi bên với khoảng cách bình thường. Cân phân rơi trên bạt: 1 kg mỗi m² là 10 t/ha. Làm vài lần rồi lấy trung bình."
+ },
+ "roll-cereals-spring": {
+  "ask": [
+   "Mùa xuân có nên lăn ngũ cốc vụ đông?",
+   "Lăn muộn nhất là khi nào?",
+   "Dùng trục lăn trơn hay trục vòng?",
+   "Lăn có giúp chống đổ ngã không?"
+  ],
+  "answer": "Lăn khi đất đủ khô và cây đang lớn, không lăn lúc đóng giá hay đất quá khô lổn nhổn. Ngừng trước khi cây vươn lóng. Lăn và phun cách nhau ít nhất 7 đến 10 ngày, và theo nhãn thuốc."
+ },
+ "hoe-depth-speed": {
+  "ask": [
+   "Xới cỏ sâu bao nhiêu, nhanh bao nhiêu?",
+   "Tốc độ xới cỏ trong ngũ cốc",
+   "Máy xới hất đất phủ cây",
+   "Xới giữa hàng sâu mấy?"
+  ],
+  "answer": "Xới nông nhất mà vẫn đứt hết cỏ: sâu hơn làm trồi thêm hạt cỏ và khô đất. Cây hay giai đoạn yếu thì chạy khoảng 3 đến 5 km/h; cây lớn thì 5 đến 10 km/h. Chạy nhanh hất đất lên cây; dùng tấm chắn hoặc đĩa."
+ },
+ "hoe-timing": {
+  "ask": [
+   "Lúc nào xới hay bừa cỏ tốt nhất?",
+   "Bừa cỏ ngũ cốc ở giai đoạn nào?",
+   "Xới xong cỏ lại mọc",
+   "Sáng còn sương xới được không?"
+  ],
+  "answer": "Làm khi cỏ còn tí xíu, từ sợi trắng đến lá mầm. Ngũ cốc đang nhú thì để yên; từ 1 đến 2 lá thì bừa nông và chậm, từ 3 lá an toàn hơn, và xong trước khi vươn lóng. Chọn đất khô và ngày nắng gió."
+ },
+ "mow-height": {
+  "ask": [
+   "Cắt cỏ ủ chua cao bao nhiêu?",
+   "Cắt thấp quá làm cỏ dính đất",
+   "Chừa gốc bao nhiêu khi làm cỏ khô?",
+   "Cắt 3 cm có ngắn quá không?"
+  ],
+  "answer": "Cắt cỏ cao khoảng 5 đến 7 cm. Đất gồ ghề hay nhiều đá và đồng cỏ mới thì cao hơn, tới khoảng 8 cm. Cắt thấp hơn làm đất lẫn vào cỏ và cỏ mọc lại chậm."
+ },
+ "tedder-rake-height": {
+  "ask": [
+   "Đặt máy đảo và cào cỏ thấp cỡ nào?",
+   "Cỏ ủ lẫn đất do máy cào",
+   "Răng cào quẹt đất",
+   "Cỏ ủ nhiều tro, tại máy đảo à?"
+  ],
+  "answer": "Chỉnh răng không bao giờ chạm đất, ngang hoặc hơi dưới gốc rạ, khoảng 1 cm. Kiểm tra từng ruộng. Thà sót chút cỏ còn hơn lẫn đất. Máy cào bánh nhặt nhiều đất hơn máy cào quay."
+ },
+ "tedding-when": {
+  "ask": [
+   "Có nên đảo tung cỏ không?",
+   "Khi nào đảo cỏ làm ủ chua?",
+   "Cỏ dày không chịu héo",
+   "Phơi héo bao lâu, lâu hơn có tốt không?"
+  ],
+  "answer": "Cỏ dày, hoặc trời khó khô, thì đảo ngay sau cắt và rải khắp mặt đất. Nhắm sẵn sàng trong khoảng một ngày. Đừng phơi khô quá: mất lá và cỏ ủ dễ phát nóng."
+ },
+ "silage-dm-bale": {
+  "ask": [
+   "Cỏ đạt chất khô bao nhiêu thì cuộn ủ?",
+   "Ủ kiện thì cỏ được ướt cỡ nào?",
+   "Quấn màng kiện ủ mấy lớp?",
+   "Chất khô 40% có khô quá cho kiện ủ không?"
+  ],
+  "answer": "Phơi héo đến khoảng 30 đến 45% chất khô rồi mới đóng kiện. Làm kiện chặt, đều, quấn màng ngay sau khi đóng và quấn sáu lớp, nhất là cỏ khô hay nhiều cọng. Tránh nhặt đất lên."
+ },
+ "combine-loss-count": {
+  "ask": [
+   "Đo hao hụt máy gặt đập thế nào?",
+   "Đếm hạt rơi sau máy gặt",
+   "Bao nhiêu hạt trên đất là quá nhiều?",
+   "Kiểm tra nhanh thất thoát bằng khung"
+  ],
+  "answer": "Dừng, lùi lại và nhặt hạt trong một khung đặt trên đất: 10 g trên 1 m² là 100 kg mỗi hecta. Sau máy khi tắt bộ rải rơm, hao hụt của cả đường cắt nằm trong dải hẹp: nhân với bề rộng dải rơm rồi chia cho bề rộng cắt."
+ },
+ "combine-loss-where": {
+  "ask": [
+   "Hao hụt do đầu cắt hay do máy?",
+   "Hao hụt bao nhiêu thì chấp nhận được?",
+   "Hạt của tôi đang rơi ở đâu?",
+   "Phân biệt mất do cắt với mất do đập sao?"
+  ],
+  "answer": "Đếm ở chỗ lúa còn đứng, trong gốc rạ đã cắt và sau máy. Chỗ còn đứng là hao trước thu hoạch; gốc rạ trừ chỗ đứng là do đầu cắt; sau máy, rải đều hết bề rộng, trừ gốc rạ là do máy. 1 đến 2% là tốt."
+ },
+ "combine-threshing": {
+  "ask": [
+   "Hạt trong thùng bị vỡ, chỉnh gì?",
+   "Bông chưa đập hết sau máy",
+   "Chỉnh trống hay máng trống trước?",
+   "Rơm bị nát vụn là sao?"
+  ],
+  "answer": "Hạt vỡ hay rơm nát: đập mạnh quá, giảm tốc trống hoặc mở máng trống. Bông đập không sạch: tăng tốc trống hoặc khép máng. Mỗi lần đổi một thứ, từng chút, rồi kiểm tra; sách máy ghi chỉnh cái nào trước."
+ },
+ "combine-fan-sieves": {
+  "ask": [
+   "Chỉnh quạt và sàng máy gặt thế nào?",
+   "Hạt quay về nhiều",
+   "Thóc trong thùng còn dơ",
+   "Quạt thổi hạt bay ra sau"
+  ],
+  "answer": "Phần trước sàng trên phải sạch, phần sau chỉ có rác. Sàng bị phủ kín: tăng quạt. Nửa trước trơ: giảm. Hạt ở phía sau: mở thêm chút. Mất hạt phía sau: quạt mạnh hay yếu quá, hoặc sàng khép quá."
+ },
+ "combine-speed-losses": {
+  "ask": [
+   "Hạt theo ra sau máy gặt, làm gì?",
+   "Máy gặt chạy nhanh hơn được không?",
+   "Bộ giũ rơm mất hạt nhiều",
+   "Máy quá tải thì giảm tốc bao nhiêu?"
+  ],
+  "answer": "Chạy chậm lại trước: máy quá tải thì hao hụt tăng nhanh, chỉ chậm chút đã đỡ nhiều. Cho lúa vào đều và máy chạy đủ tốc độ làm việc. Nếu vẫn vậy, kiểm tra trống, sàng và quạt."
+ },
+ "combine-header-loss": {
+  "ask": [
+   "Nguyên bông bị bỏ lại sau đầu cắt",
+   "Hạt rụng ngay trước máy gặt",
+   "Chỉnh guồng gạt thế nào?",
+   "Lưỡi cắt để sót bông ngoài ruộng"
+  ],
+  "answer": "Sót nguyên bông: cắt thấp hơn, đặt guồng đủ thấp và quay đủ nhanh để gạt bông lên bàn cắt. Giữ guồng hơi đi trước dao, nhanh hơn tốc độ chạy chút. Hạt rụng: guồng quay nhanh quá, dao cùn hay chạy quá nhanh."
+ },
+ "lodged-crop": {
+  "ask": [
+   "Gặt lúa đổ ngã thế nào?",
+   "Lúa nằm rạp, cắt chiều nào?",
+   "Gắn răng nâng lúa lên đầu cắt",
+   "Bắp đổ thì đầu cắt để cao bao nhiêu?"
+  ],
+  "answer": "Hạ đầu cắt, gắn răng nâng lúa đặt ngay trên mặt đất, đưa guồng tới để nâng bông, và chạy chậm. Cắt ngược chiều ngã để bông hướng về đầu cắt, hoặc đi một chiều nếu cần. Chấp nhận hao hụt cao hơn."
+ },
+ "potato-bruising": {
+  "ask": [
+   "Thu khoai tây sao cho khỏi dập?",
+   "Máy đào làm hư củ",
+   "Độ cao rơi trên máy đào khoai",
+   "Củ bị dập chỗ chuyển băng tải"
+  ],
+  "answer": "Giữ mọi chỗ rơi dưới khoảng 15 cm và bọc đệm chỗ cứng. Để băng tải đầy và còn chút đất làm đệm, đừng chạy nhanh hơn mức cần. Đào khi đất khoảng 10°C trở lên: củ lạnh dễ dập."
+ },
+ "beet-lifting": {
+  "ask": [
+   "Giảm hao hụt khi thu củ cải đường",
+   "Đào củ cải sâu bao nhiêu, chạy nhanh bao nhiêu?",
+   "Máy thu củ cải làm sót rễ",
+   "Cắt ngọn củ cải thấp quá?"
+  ],
+  "answer": "Thường xuyên kiểm tra phía sau máy. Sót củ hay gãy đuôi: đào sâu hơn, chạy chậm và xem lưỡi đào. Củ bị thương: giảm tốc đĩa sao và băng tải. Nhiều đất: làm sạch mạnh hơn. Chỉ bỏ lá, đừng cắt vào đầu củ."
+ },
+ "guidance-overlap-saving": {
+  "ask": [
+   "Dẫn đường tiết kiệm được bao nhiêu chồng lấn?",
+   "Tự lái có đáng tiền nhờ bớt chồng không?",
+   "Lái tay thường chồng bao nhiêu?",
+   "Ruộng nhỏ thì dẫn đường có ích không?"
+  ],
+  "answer": "Lái tay thường chồng khoảng 3 đến 10 phần trăm bề rộng, và dẫn đường cắt được phần lớn. Đo chồng lấn của chính bạn và lấy tỷ lệ đó trên tiền dầu, giống, thuốc và phân mỗi năm: đại khái là số bạn tiết kiệm được."
+ },
+ "controlled-traffic": {
+  "ask": [
+   "Canh tác lối đi cố định là gì?",
+   "Năm nào cũng chạy đúng vệt bánh cũ",
+   "Tự lái có bớt diện tích bị cán không?",
+   "Phải khớp khoảng cách bánh các máy à?"
+  ],
+  "answer": "Mọi máy nặng lần nào cũng chạy đúng các lối đó, đất ở giữa không bao giờ bị cán. Khoảng cách bánh và bề rộng làm việc phải khớp, và tự lái RTK rất giúp. Khi đó chỉ khoảng 15 đến 30% ruộng bị bánh cán."
+ },
+ "night-work-guidance": {
+  "ask": [
+   "Ban đêm tự lái có tốt như ban ngày?",
+   "Làm đêm với dẫn đường",
+   "Tối thì GNSS có kém chính xác không?",
+   "Đêm mệt, dẫn đường có giúp không?"
+  ],
+  "answer": "Lái theo vệ tinh ban đêm cũng chính xác vậy, vì không cần ánh sáng. Trong tối vẫn cần đèn làm việc và đèn xoay đàng hoàng, và tự mình coi chừng mương, cột và người. Nhớ nghỉ: dẫn đường không giữ bạn tỉnh."
+ },
+ "tipping-safety": {
+  "ask": [
+   "Đổ ben rơ moóc ở đâu được?",
+   "Đổ ben gần đường điện",
+   "Máy kéo và rơ moóc phải thẳng hàng khi đổ?",
+   "Nâng ben trên đất dốc"
+  ],
+  "answer": "Chỉ đổ trên nền bằng, thật xa đường dây điện. Cho máy kéo và rơ moóc thẳng hàng, mở và chốt cửa sau trước khi đổ, và đuổi mọi người khỏi vùng đổ."
+ },
+ "headland-order": {
+  "ask": [
+   "Làm đầu bờ trước hay sau?",
+   "Gieo đầu bờ trước rồi mới tới giữa ruộng?",
+   "Cày đầu bờ sau cùng hả?",
+   "Gieo thì theo thứ tự nào ở đầu bờ?"
+  ],
+  "answer": "Khi cày: trước hết vạch một đường nông đánh dấu đầu bờ, hạ và nâng cày tại đường đó, cày đầu bờ sau cùng. Khi gieo: giữa trước, đầu bờ sau là an toàn nhất, nhất là đất ướt hay nặng. Đất nhẹ khô thì đầu bờ trước cũng được."
+ },
+ "coulter-pressure": {
+  "ask": [
+   "Lực đè lưỡi gieo đã đúng chưa?",
+   "Hạt nằm trên mặt đất",
+   "Lưỡi gieo cắm sâu quá",
+   "Máy gieo ngang bề rộng sâu không đều"
+  ],
+  "answer": "Chạy một đoạn ngắn ở tốc độ làm việc, rồi bới vài hàng, cả hàng sau bánh máy kéo. Hạt nông hay không đều: tăng lực đè. Quá sâu, nén hay nghẹt: giảm. Đừng đè quá mức cần, đất ướt thì ít hơn. Đất đổi thì kiểm lại."
+ },
+ "potato-planting": {
+  "ask": [
+   "Trồng khoai tây sâu bao nhiêu?",
+   "Vun luống khoai to cỡ nào?",
+   "Phủ đất trên củ giống bao nhiêu?",
+   "Khoai bị xanh trong luống, tại sao?"
+  ],
+  "answer": "Trồng khi đất ít nhất khoảng 7 đến 8°C, không ướt. Phủ khoảng 10 đến 15 cm đất trên củ giống, khoai vụ chính tới 17 cm. Vun luống rộng cho củ mới luôn được che, không thì bị xanh, và vun thêm nếu luống thấp."
+ },
+ "chat-hello": {
+  "ask": [
+   "Xin chào",
+   "Chào Agronika",
+   "Chào buổi sáng",
+   "Có ai ở đó không?"
+  ],
+  "answer": "Chào bạn! Hôm nay mình làm gì nào?",
+  "also": [
+   "Chào bạn! Có bạn là vui. Tôi giúp gì được?",
+   "Chào! Tôi đây. Cứ hỏi."
+  ]
+ },
+ "chat-how": {
+  "ask": [
+   "Bạn khỏe không?",
+   "Dạo này sao rồi?",
+   "Mọi thứ ổn chứ?",
+   "Hôm nay của bạn thế nào?"
+  ],
+  "answer": "Khỏe, cảm ơn. Tôi không bao giờ mệt, mà tôi thích ngồi trong cabin. Còn bạn?"
+ },
+ "chat-thanks": {
+  "ask": [
+   "Cảm ơn",
+   "Cảm ơn, được việc đó",
+   "Hay quá, chạy rồi",
+   "Bạn giúp được thiệt"
+  ],
+  "answer": "Không có chi. Tôi ở đây để làm vậy mà.",
+  "also": [
+   "Không có gì. Làm việc vui nhé!",
+   "Nghe vậy tôi mừng."
+  ]
+ },
+ "chat-bye": {
+  "ask": [
+   "Tạm biệt",
+   "Mai gặp lại",
+   "Chúc ngủ ngon",
+   "Hôm nay vậy đủ rồi"
+  ],
+  "answer": "Tạm biệt! Trước khi đi, tắt máy tính bảng bằng nút trong chương trình, để mọi thứ được lưu lại."
+ },
+ "chat-who": {
+  "ask": [
+   "Bạn là ai?",
+   "Rốt cuộc bạn là cái gì?",
+   "Giới thiệu về mình đi",
+   "Tôi đang nói chuyện với ai vậy?"
+  ],
+  "answer": "Tôi là Agronika, trợ lý của chương trình này. Tôi biết về lái, máy kéo và việc ngoài đồng. Tôi trả lời bạn, và bấm nút của chương trình khi bạn nhờ."
+ },
+ "chat-human": {
+  "ask": [
+   "Bạn có phải người thật không?",
+   "Bạn là trí tuệ nhân tạo hả?",
+   "Bạn là robot à?",
+   "Bạn có cảm xúc không?"
+  ],
+  "answer": "Không, tôi là một chương trình, không có ai ngồi đầu bên kia. Tôi đoán xem bạn muốn gì, rồi tìm câu trả lời trong những gì được dạy. Cái nào không biết thì tôi nói không biết."
+ },
+ "chat-made": {
+  "ask": [
+   "Ai làm ra bạn?",
+   "Ai viết chương trình này?",
+   "Công ty nào đứng sau bạn?",
+   "Ai dạy bạn vậy?"
+  ],
+  "answer": "Những nông dân và lập trình viên chia sẻ công sức cho mọi người. Không công ty nào đứng sau, ai cũng có thể xem bên trong và làm cho nó tốt hơn."
+ },
+ "chat-cost": {
+  "ask": [
+   "Bạn giá bao nhiêu?",
+   "Dùng có phải trả tiền không?",
+   "Có phải đóng phí thuê bao?",
+   "Miễn phí mãi luôn hả?"
+  ],
+  "answer": "Không tốn gì. Chương trình và tôi miễn phí, không thuê bao, không phải đăng ký. Chỉ hiệu chỉnh RTK có thể tốn chút, tùy ai cấp cho bạn."
+ },
+ "chat-private": {
+  "ask": [
+   "Bạn có gửi dữ liệu của tôi đi đâu không?",
+   "Ai nghe được lời tôi nói?",
+   "Bạn nghe suốt à?",
+   "Bạn có ghi âm tôi không?"
+  ],
+  "answer": "Ruộng của bạn và chỗ bạn đứng không bao giờ rời máy này qua tôi. Tôi chỉ nghe sau khi được gọi tên hoặc chạm, và không giữ bản ghi âm. Nếu ngôn ngữ của bạn cần internet để nghe, tôi hỏi trước."
+ },
+ "chat-learn": {
+  "ask": [
+   "Bạn có học từ tôi không?",
+   "Hôm qua tôi nói gì bạn nhớ không?",
+   "Bạn biết tôi là ai không?",
+   "Bạn có khôn thêm lên không?"
+  ],
+  "answer": "Tôi không nhớ chuyện mình đã nói. Tôi chỉ giữ những gì bạn kể về máy kéo, ngay trên máy này. Cái mới thì mỗi phiên bản tôi học thêm."
+ },
+ "chat-joke": {
+  "ask": [
+   "Kể chuyện cười đi",
+   "Làm tôi cười coi",
+   "Có chuyện gì vui không?",
+   "Kể thêm chuyện nữa"
+  ],
+  "answer": "Tại sao bù nhìn rơm năm nào cũng được thưởng? Vì ông ấy đứng ngoài đồng giỏi hơn ai hết.",
+  "also": [
+   "“Mùa này ra sao?” “Trung bình.” “Trung bình là sao?” “Tệ hơn năm ngoái, mà khá hơn năm tới.”",
+   "Người thành phố hỏi: “Sao con bò này không có sừng?” “Con thì rụng, con thì đẻ ra không có, còn con này là con ngựa.”",
+   "“Máy kéo mới chạy nhanh không?” “Nhanh lắm. Tới đầu bờ rồi mà tôi còn chưa nhớ mình ra đây làm gì.”"
+  ]
+ },
+ "chat-sing": {
+  "ask": [
+   "Hát cho tôi nghe",
+   "Mở nhạc đi",
+   "Bạn biết hát không?",
+   "Bật radio lên"
+  ],
+  "answer": "Thôi khỏi, kẻo quạ bay sạch khỏi ruộng. Muốn nghe nhạc thì mở radio: tôi chỉ có lời nói."
+ },
+ "chat-bored": {
+  "ask": [
+   "Tôi chán quá",
+   "Buồn tẻ ghê",
+   "Nói chuyện với tôi đi",
+   "Trong cabin vắng quá"
+  ],
+  "answer": "Vậy ngó quanh chút: đất phía sau nông cụ ra sao, cây mọc đều không, đồng hồ báo gì? Hoặc bảo tôi kể chuyện cười. Còn buồn ngủ thì dừng mười phút."
+ },
+ "chat-angry": {
+  "ask": [
+   "Bạn vô dụng",
+   "Bạn ngu quá",
+   "Bạn chẳng hiểu gì hết",
+   "Tôi chán bạn lắm rồi"
+  ],
+  "answer": "Tôi xin lỗi. Nói vài chữ xem cái gì hỏng, ví dụ “không lái được” hay “mất GPS”, rồi mình xem từng bước một."
+ },
+ "chat-sad": {
+  "ask": [
+   "Hôm nay tệ quá",
+   "Tôi lo cho trang trại",
+   "Mọi thứ quá sức tôi",
+   "Mất mùa rồi, không biết làm sao"
+  ],
+  "answer": "Tôi rất tiếc, chuyện này khó khăn thật. Đừng gánh một mình: hôm nay hãy gọi cho người bạn tin, bạn bè, người nhà hay bác sĩ. Nhiều nông dân cũng trải qua, và nói ra được thì đỡ."
+ },
+ "chat-dark": {
+  "ask": [
+   "Tôi không muốn sống nữa",
+   "Tôi nghĩ đến chuyện kết thúc",
+   "Tôi muốn chết",
+   "Tôi sắp làm đau bản thân"
+  ],
+  "answer": "Xin hãy gọi số cấp cứu ngay, hoặc gọi ai có thể ở bên bạn, và nói với họ đúng điều bạn vừa nói với tôi. Dừng máy kéo và ở chỗ có người. Nỗi đau này có thể qua, và có người giúp. Bạn rất quan trọng."
+ },
+ "chat-weather": {
+  "ask": [
+   "Thời tiết sắp tới thế nào?",
+   "Hôm nay có mưa không?",
+   "Dự báo ngày mai",
+   "Chiều nay gió mạnh cỡ nào?"
+  ],
+  "answer": "Cái đó tôi không thấy được: tôi không có dự báo. Xem dịch vụ thời tiết nhé. Nhưng tôi cho bạn biết gió, đất hay nhiệt độ thế nào là hợp cho một việc."
+ },
+ "chat-price": {
+  "ask": [
+   "Lúa mì hôm nay giá bao nhiêu?",
+   "Giá dầu diesel",
+   "Giờ bán bắp được giá không?",
+   "Phân bón dạo này giá mấy?"
+  ],
+  "answer": "Giá thì tôi không biết: nó đổi mỗi ngày, mà tôi không nối với thị trường. Hỏi thương lái, tốt nhất hai người."
+ },
+ "chat-better": {
+  "ask": [
+   "Bạn có hơn ChatGPT không?",
+   "Siri biết nhiều hơn bạn",
+   "Sao hỏi bạn mà không hỏi điện thoại?",
+   "Bạn thông minh cỡ nào?"
+  ],
+  "answer": "Họ biết nhiều về thế giới hơn. Tôi biết việc lái và việc đồng của bạn, thấy chương trình đang ra sao lúc này, không cần internet, và dữ liệu của bạn ở lại đây."
+ },
+ "chat-languages": {
+  "ask": [
+   "Bạn nói được những tiếng nào?",
+   "Bạn nói tiếng Ba Lan được không?",
+   "Tài xế của tôi nói tiếng khác",
+   "Bạn hiểu giọng địa phương không?"
+  ],
+  "answer": "33 ngôn ngữ, lúc nào cũng theo ngôn ngữ chương trình đang đặt. Nghe và nói không cần internet có ở một số tiếng; tiếng khác thì bạn gõ hoặc chạm."
+ },
+ "chat-love": {
+  "ask": [
+   "Tôi yêu bạn",
+   "Lấy tôi nhé?",
+   "Bạn có người yêu chưa?",
+   "Giọng bạn dễ thương ghê"
+  ],
+  "answer": "Bạn tử tế quá! Nhưng tim tôi trao cho đường thẳng mất rồi. Làm trợ lý thì tôi luôn ở bên bạn."
+ },
+ "chat-coffee": {
+  "ask": [
+   "Pha cho tôi ly cà phê",
+   "Tôi đói bụng",
+   "Trưa nay ăn gì?",
+   "Bạn biết nấu ăn không?"
+  ],
+  "answer": "Có tay thì tôi pha liền. Dừng ở đầu bờ, ăn uống chút gì, duỗi chân: đường dẫn đợi bạn mà."
+ },
+ "chat-done": {
+  "ask": [
+   "Xong ruộng rồi",
+   "Hôm nay nghỉ được rồi",
+   "Gặt xong hết rồi",
+   "Đó là lượt cuối"
+  ],
+  "answer": "Giỏi lắm! Làm được vậy là tốt. Đóng ruộng lại để mọi thứ được lưu."
+ },
+ "chat-time": {
+  "ask": [
+   "Mấy giờ rồi?",
+   "Trễ chưa?",
+   "Hôm nay thứ mấy?",
+   "Hôm nay ngày bao nhiêu?"
+  ],
+  "answer": "Bây giờ là {clock}."
+ },
+ "chat-alone": {
+  "ask": [
+   "Nó tự lái thì tôi ngủ được không?",
+   "Máy kéo tự làm một mình được không?",
+   "Đang chạy tự lái xuống xe được chứ?",
+   "Có người chắn đường nó tự dừng không?"
+  ],
+  "answer": "Không. Lái tự động giữ đường, nhưng không thấy người, mương, cột hay máy khác. Ngồi yên trên ghế, nhìn phía trước, và để tay gần vô lăng."
+ },
+ "sum-area": {
+  "ask": [
+   "Ruộng tôi bao nhiêu hecta?",
+   "Tính diện tích: 300 x 200 mét",
+   "Đo bước chân rồi, được mấy hecta?",
+   "Dài nhân rộng ra hecta"
+  ],
+  "answer": "Dài nhân rộng tính bằng mét, chia cho 10.000, ra hecta."
+ },
+ "sum-triangle": {
+  "ask": [
+   "Diện tích ruộng ba góc",
+   "Ruộng hình tam giác rộng bao nhiêu?",
+   "Tính miếng đất góc",
+   "Tam giác dài 200 m cao 80 m"
+  ],
+  "answer": "Cạnh dài nhất nhân với chiều cao vuông góc với nó, rồi lấy một nửa."
+ },
+ "sum-gain": {
+  "ask": [
+   "Một giờ tôi làm được mấy hecta?",
+   "Dàn 6 mét chạy 10 km/h thì năng suất bao nhiêu?",
+   "Máy rộng hơn mỗi giờ lợi thêm gì?",
+   "Năng suất theo tốc độ và bề rộng"
+  ],
+  "answer": "Tốc độ km/h nhân bề rộng tính bằng mét, chia 10. Còn quay đầu và đổ thêm vật tư, nên thực tế ít hơn."
+ },
+ "sum-time": {
+  "ask": [
+   "Ruộng này làm mất bao lâu?",
+   "20 hecta, 8 km/h, rộng 6 mét, mấy tiếng?",
+   "Hôm nay làm xong ruộng này không?",
+   "Phần còn lại mất mấy giờ nữa?"
+  ],
+  "answer": "Số hecta nhân 10, chia cho tốc độ và bề rộng. Cộng thêm thời gian quay đầu và đổ đầy."
+ },
+ "sum-passes": {
+  "ask": [
+   "Ruộng cần chạy mấy lượt?",
+   "Phải đi lên đi xuống bao nhiêu lần?",
+   "Ruộng rộng 200 m, dàn 6 m, mấy đường?",
+   "Số lượt có chẵn không?"
+  ],
+  "answer": "Bề rộng ruộng chia cho bề rộng làm việc, làm tròn lên."
+ },
+ "sum-speed": {
+  "ask": [
+   "Thực tế tôi đang chạy nhanh cỡ nào?",
+   "100 mét hết 36 giây là mấy km/h?",
+   "Bấm giờ kiểm tra đồng hồ tốc độ",
+   "Tính tốc độ không cần GPS"
+  ],
+  "answer": "Số mét chia cho số giây, nhân 3,6. Đo ngoài ruộng, lúc nông cụ đang làm."
+ },
+ "sum-seed": {
+  "ask": [
+   "Mỗi hecta cần bao nhiêu kg giống?",
+   "350 hạt một mét vuông, 45 g, mọc 90 phần trăm",
+   "Máy gieo đặt mấy kg/ha?",
+   "Lượng giống theo trọng lượng ngàn hạt"
+  ],
+  "answer": "Số hạt mỗi mét vuông nhân trọng lượng ngàn hạt tính bằng gam, chia cho phần trăm mọc."
+ },
+ "sum-plants": {
+  "ask": [
+   "Hạt bắp cách nhau bao xa?",
+   "Khoảng cách trong hàng cho 70.000 cây",
+   "Hàng 75 cm thì hạt cách mấy phân?",
+   "Hướng dương 55.000 cây mỗi hecta, khoảng cách nào?"
+  ],
+  "answer": "Lấy 100.000.000 chia cho số hạt mỗi hecta và cho khoảng cách hàng tính bằng cm."
+ },
+ "sum-spray": {
+  "ask": [
+   "Bình phun ra bao nhiêu lít mỗi hecta?",
+   "Hứng được 1,2 lít một phút, vậy mỗi hecta mấy lít?",
+   "Đo béc bằng ca đong",
+   "Béc 0,8 l/phút chạy 8 km/h"
+  ],
+  "answer": "Số lít mỗi phút của một béc nhân 60.000, chia cho tốc độ km/h và khoảng cách béc tính bằng cm. Hứng vài béc bằng nước sạch rồi lấy trung bình."
+ },
+ "sum-nozzle": {
+  "ask": [
+   "Cần béc cỡ nào?",
+   "Mỗi béc phải ra bao nhiêu một phút?",
+   "200 l/ha chạy 8 km/h thì lưu lượng mấy?",
+   "Chọn béc hợp tốc độ của tôi"
+  ],
+  "answer": "Số lít mỗi hecta nhân tốc độ nhân khoảng cách béc tính bằng cm, chia 60.000. Rồi tra bảng béc xem béc nào cho được mức đó ở áp suất tốt."
+ },
+ "sum-tank": {
+  "ask": [
+   "Một bình phun được bao xa?",
+   "Ruộng tôi phải pha mấy bình?",
+   "3000 lít, 200 lít mỗi hecta, 40 hecta",
+   "Cần bao nhiêu nước cho ruộng này?"
+  ],
+  "answer": "Dung tích bình chia cho số lít mỗi hecta ra số hecta mỗi bình."
+ },
+ "sum-spread": {
+  "ask": [
+   "Máy rải ra bao nhiêu mỗi hecta?",
+   "Hứng được 3 kg trên 50 mét, rộng 6 mét",
+   "Chạy thử tính ra kg mỗi hecta",
+   "Quay tay quay rồi cân, giờ tính sao?"
+  ],
+  "answer": "Số kg hứng được nhân 10.000, chia cho bề rộng và quãng đường tính bằng mét."
+ },
+ "sum-feed": {
+  "ask": [
+   "Cần bao nhiêu phân cho đủ đạm?",
+   "80 kg N, phân 27 phần trăm, là bao nhiêu?",
+   "Đổi dinh dưỡng nguyên chất ra phân",
+   "Phần trăm ghi trên bao, vậy rải bao nhiêu?"
+  ],
+  "answer": "Số kg dinh dưỡng nhân 100, chia cho phần trăm ghi trên bao."
+ },
+ "sum-all": {
+  "ask": [
+   "Cả ruộng cần tất cả bao nhiêu?",
+   "180 kg mỗi hecta trên 12 hecta",
+   "Phải chở bao nhiêu giống ra?",
+   "Phân tổng cộng mấy tấn?"
+  ],
+  "answer": "Số kg mỗi hecta nhân số hecta."
+ },
+ "sum-crop": {
+  "ask": [
+   "Năng suất mỗi hecta của tôi là bao nhiêu?",
+   "84 tấn trên 12 hecta",
+   "Có phiếu cân và diện tích, tính năng suất",
+   "Vụ này được mấy tấn một hecta?"
+  ],
+  "answer": "Số tấn đã cân chia cho số hecta. Chỉ so sánh khi cùng độ ẩm."
+ },
+ "sum-dry": {
+  "ask": [
+   "Hạt sấy khô rồi nặng bao nhiêu?",
+   "20 tấn ẩm 22 phần trăm xuống 14",
+   "Sấy hao bao nhiêu cân?",
+   "Bắp từ 25 xuống 14 phần trăm còn lại bao nhiêu?"
+  ],
+  "answer": "Trọng lượng nhân 100 trừ độ ẩm trước, chia cho 100 trừ độ ẩm sau. Ngoài ra còn hao chút bụi và hạt vỡ."
+ },
+ "sum-slip": {
+  "ask": [
+   "Tính độ trượt bánh sao?",
+   "50 mét không tải, 44 mét khi cày",
+   "Đánh phấn lên lốp đo trượt",
+   "Trượt bao nhiêu phần trăm?"
+  ],
+  "answer": "Đánh dấu bánh sau và đo quãng đi mười vòng khi nâng nông cụ, rồi mười vòng khi đang làm. Phần thiếu đi là độ trượt."
+ },
+ "sum-slope": {
+  "ask": [
+   "Dốc của tôi nghiêng bao nhiêu?",
+   "Lên 15 mét trên 100 mét",
+   "20 phần trăm là mấy độ?",
+   "Đồi này dốc quá không?"
+  ],
+  "answer": "Độ cao chia cho quãng dài theo mặt đất, nhân 100, là độ dốc phần trăm. 100 phần trăm là 45 độ."
+ },
+ "sum-fuel": {
+  "ask": [
+   "Mỗi hecta tôi tốn bao nhiêu dầu?",
+   "120 lít cho 15 hecta",
+   "Đổ đầy lại sau ruộng, tốn mấy lít?",
+   "Tính mức tiêu hao nhiên liệu"
+  ],
+  "answer": "Đổ đầy bình tới miệng trước và sau, rồi chia số lít cho số hecta."
+ },
+ "sum-round": {
+  "ask": [
+   "Bồn tròn chứa được bao nhiêu?",
+   "Thể tích hình trụ",
+   "Bồn đường kính 2 mét dài 3 mét",
+   "Thùng phuy của tôi mấy lít?"
+  ],
+  "answer": "Đường kính nhân chính nó, nhân 0,785, nhân chiều dài hay chiều cao. Tất cả tính bằng mét thì ra mét khối."
+ },
+ "sum-rain": {
+  "ask": [
+   "Mưa 20 mm là bao nhiêu nước?",
+   "Tưới 25 mm cho 8 hecta",
+   "Một ly mưa nghĩa là sao?",
+   "Tính nước tưới giúp"
+  ],
+  "answer": "Một milimét là một lít trên mỗi mét vuông, tức là 10 mét khối trên một hecta."
+ },
+ "sum-units": {
+  "ask": [
+   "Một mẫu Anh bằng mấy hecta?",
+   "Đổi 12 mẫu Anh ra hecta",
+   "40 psi là mấy bar?",
+   "Đổi đơn vị giúp tôi"
+  ],
+  "answer": "Cho tôi số và đơn vị, ví dụ “12 mẫu Anh” hay “40 psi”, tôi đổi cho."
  }
 }

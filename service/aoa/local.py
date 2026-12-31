@@ -15,6 +15,8 @@ from .cloud import Away
 MOST = 44 + 16 * 32000      # a WAV of 16 kHz, 16 bit, mono: 16 seconds
 SPARE = 700 * 1024          # KB of memory that must be free
 WAIT = 25
+DOUBT, DIM = 0.85, 0.7       # a word is in doubt when the recogniser gives less than this to one of its pieces; all of it was heard badly when the words have no more than this on average
+PIECE = re.compile(r' p=([\d.]+) .* word_start=(true|false) "(.*)"\s*$')          # [ 4] id= 555 frame= 13 ... p=0.5713 plog=-0.5598 t0= 104 t1= 112 word_start=true "▁be"
 
 
 def free(spare, memory="/proc/meminfo"):
@@ -111,12 +113,30 @@ def pour(model, at, new, to):
         shutil.copyfileobj(f, out, 1 << 20)
 
 
+def sureness(told):
+    """[[word, how sure the program is of its least sure piece], ...], from what it tells of each piece (-ps); [] when it tells nothing."""
+    words = []
+    for line in told.decode("utf-8", "replace").splitlines():
+        if m := PIECE.search(line):
+            piece, p = m[3].replace("\u2581", ""), float(m[1])
+            if m[2] == "true" or not words:
+                words.append(["", 1])
+            if any(c.isalnum() for c in piece):         # not the full stop
+                words[-1] = [words[-1][0] + piece, min(words[-1][1], p)]
+    return [w for w in words if w[0]]
+
+
+def dim(words):
+    """It was heard badly: 83 of 100 sentences with two words in five wrong, and 5 of 100 that are right."""
+    return bool(words) and sum(p for _, p in words) <= DIM * len(words)
+
+
 def written(command, model, sound, wait, new=None):
-    """What the program wrote."""
+    """What the program wrote, and what it told besides."""
     if new and os.path.isdir("/dev/fd"):            # the file itself stays as it is, and no second one is needed
         out, into = os.pipe()
         try:
-            run = subprocess.Popen([*command, f"/dev/fd/{out}", sound], pass_fds=(out,), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+            run = subprocess.Popen([*command, f"/dev/fd/{out}", sound], pass_fds=(out,), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         except OSError:
             os.close(into)
             raise
@@ -125,7 +145,7 @@ def written(command, model, sound, wait, new=None):
         with run:
             threading.Thread(target=pour, args=(model, *new, into), daemon=True).start()
             try:
-                text = run.communicate(timeout=wait)[0]
+                text = run.communicate(timeout=wait)
             except subprocess.TimeoutExpired:
                 run.kill()
                 raise
@@ -139,14 +159,15 @@ def written(command, model, sound, wait, new=None):
             f.seek(new[0])
             f.write(new[1])
         model = copy
-    return subprocess.run([*command, model, sound], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=wait, check=True).stdout
+    run = subprocess.run([*command, model, sound], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=wait, check=True)
+    return run.stdout, run.stderr
 
 
 def hear(program, model, sound, wait=WAIT, tie=None):
-    """What was said, "" when there were no words. tie: a file of what the language that is set does not write (hear/tie.py)."""
+    """What was said, "" when there were no words, and how sure it is of each of them. tie: a file of what the language that is set does not write (hear/tie.py)."""
     # At most half of the processor's cores, and two: the steering goes on beside it.
     threads = max(1, min(2, (os.cpu_count() or 2) // 2))
-    command, until = [program, "-np", "-ng", "-t", str(threads), "-m"], time.monotonic() + wait
+    command, until = [program, "-np", "-ps", "-ng", "-t", str(threads), "-m"], time.monotonic() + wait
     new = leaning(model, tie) if tie else None
     # In memory where that is possible: the recording is never written on the disk.
     with tempfile.TemporaryDirectory(dir="/dev/shm" if os.access("/dev/shm", os.W_OK) else None) as folder:
@@ -155,12 +176,12 @@ def hear(program, model, sound, wait=WAIT, tie=None):
             f.write(sound)
         try:
             try:
-                done = written(command, model, path, wait, new)
+                done, told = written(command, model, path, wait, new)
             except subprocess.CalledProcessError:
                 if not new:
                     raise
-                done = written(command, model, path, max(0.1, until - time.monotonic()))        # it does not take the file so
+                done, told = written(command, model, path, max(0.1, until - time.monotonic()))        # it does not take the file so
         except (OSError, subprocess.SubprocessError):
             raise Away("failed") from None
     # It writes a number without the space before it: "right10 cm". "F9P" and "UM982" are names.
-    return re.sub(r"(?<=[^\W\d_]{3})(?=\d)", " ", " ".join(done.decode("utf-8", "replace").split()))
+    return re.sub(r"(?<=[^\W\d_]{3})(?=\d)", " ", " ".join(done.decode("utf-8", "replace").split())), sureness(told)

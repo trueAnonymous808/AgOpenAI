@@ -61,6 +61,7 @@ const AgOpenAI = (() => {
   const LENS = 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 21 21';
   const SOUND = 'M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11', QUIET = 'M7 7h10v10H7z';
   const MIC = 'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4M9 21h6';
+  const ROWS = [8, 7, 8], PINS = 'aoa-fit';     // the big plug of the box as one sees it; where it stays what the driver has on the tractor
   const STALE = 2 * 3600e3;                      // ms: older numbers of a tape are not this field's any more
   const LEANS = 3;                               // degrees: from there on anybody can say which side is lower (service/aoa/helper.py)
   const RATE = 16000, LONGEST = 15 * RATE, DONE = 28, UNSURE = 95, PATIENT = 190, SPOKE = 5, PLAIN = 3, LATER = 12;     // numbers of 32 ms: silent after the question, after what may have been the cab's noise, before it; a word, and how plain it has to be; how sure it is of the name still grows
@@ -138,7 +139,7 @@ const AgOpenAI = (() => {
       const mine = ++turn;
       silent();
       let answer = null;
-      try { answer = await call({ ...request, ...(['find', 'answer', 'tape'].includes(request.do) ? sums() : {}), ...(act && request.do === 'open' ? { act: true } : {}), lang: lang(), state: asItIs() }); if (!answer || answer.error) throw answer; }
+      try { answer = await call({ ...request, ...(['find', 'answer', 'tape'].includes(request.do) ? sums() : {}), ...(act && request.do === 'open' ? { act: true } : {}), ...kit(), lang: lang(), state: asItIs() }); if (!answer || answer.error) throw answer; }
       catch { if (mine === turn) body.replaceChildren(h('p', null, text.failed || 'The helper does not answer now.'), first ? back() : ''); arrange(); return; }
       if (mine === turn) { show(answer); body.scrollTop = 0; }
     }
@@ -165,6 +166,7 @@ const AgOpenAI = (() => {
     });
     // A question in the driver's own words.
     async function wants(say, show) {
+      if (card === reckons && await adding(say, true)) return;
       const mine = ++turn, asked = able(waiting()), sure = await means(say);
       if (mine === turn) get({ do: 'find', text: say, ...asked, ...(sure ? { sure } : {}), ...(last ? { after: last.id, shown: last.shown } : {}) }, show);
     }
@@ -209,7 +211,9 @@ const AgOpenAI = (() => {
     function sayer() { move(); live(); const b = body.querySelector('.aoa-say'); if (b) { b.classList.toggle('on', !!reading); b.firstChild.replaceWith(drawn(reading ? QUIET : SOUND)); } }
     // What there is to be read of an answer, a line for each piece.
     const sided = s => String(s).replace(/^◄ (.*)|^(.*) ►$/, (_, left, right) => `${left || right}, ${text[left ? 'tape-left' : 'tape-right'].toLocaleLowerCase(lang())}`);
-    const spelt = a => [...(a.lead?.length ? [a.lead.map(p => p[0]).join(''), ...a.list.map(l => l[1])] : []), ...(a.set ? [a.set.say, ...a.set.all.map(([, name, , is, , shown]) => `${name}: ${shown ? sided(shown) : is}`)] : []), a.parts.map(p => p[0]).join('')].filter(Boolean).join('\n');
+    const spelt = a => [...(a.sum?.say ? [a.sum.say] : a.lead?.length ? [clocked(a.lead).map(p => p[0]).join(''), ...a.list.map(l => l[1])] : []), ...(a.set ? [a.set.say, ...a.set.all.map(([, name, , is, , shown]) => `${name}: ${shown ? sided(shown) : is}`)] : []), a.parts.map(p => p[0]).join('')].filter(Boolean).join('\n');
+    // The time and the day, as they are said here.
+    const clocked = parts => parts.map(([t, n]) => [t.replace('{clock}', () => new Intl.DateTimeFormat(lang(), { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date())), n]);
     const offered = a => [a.hits.length ? text.meant : text.none, ...(a.hits.length ? a.hits : []).map(q => q.ask)].join('\n');
     const tell = (code, ...more) => { turn++; silent(); body.replaceChildren(h('p', { role: 'status' }, text[code]), ...more, back()); body.scrollTop = 0; };
 
@@ -349,7 +353,7 @@ const AgOpenAI = (() => {
     async function named(mine) {
       asking = mine; mine.more = [];             // what is said meanwhile is not lost
       let a = null;
-      try { a = await call({ do: 'hear', called: true, sure: mine.sure, sound: await coded(wav(mine.parts)), ...able(mine.asked), lang: lang(), state: asItIs() }); if (a?.need && !await known(a)) a = null; } catch { a = null; /* not sure, so nothing */ }
+      try { a = await call({ do: 'hear', called: true, sure: mine.sure, sound: await coded(wav(mine.parts)), ...able(mine.asked), ...kit(), lang: lang(), state: asItIs() }); if (a?.need && !await known(a)) a = null; } catch { a = null; /* not sure, so nothing */ }
       asking = null;
       if (talk) return;                          // the button was touched in between
       if (mine.asked && a?.deed && waiting() !== mine.asked) a.deed.sure = false;        // it was a yes to a question that is closed by now
@@ -386,6 +390,10 @@ const AgOpenAI = (() => {
       // Without the internet the ready questions are still there.
       if (a.sorry) { const code = text[a.sorry] ? a.sorry : 'failed'; tell(code, ...(['offline', 'used-up'].includes(a.sorry) ? first.now.map(question) : [])); return read(text[code]); }
       // What was measured may be said, too: it goes to its place on the card. Anything else is a question.
+      if (card === reckons && !a.asked && !a.deed && !a.no) {
+        const mine = turn;
+        return void adding(a.heard).then(done => { if (!done && mine === turn) heard({ ...a, asked: true }); });
+      }
       if (filling && !a.asked) {
         const mine = turn, on = b => { if (mine === turn) b?.joints ? into(b.joints, b.place) : heard({ ...a, asked: true }); };
         return void call({ do: 'tape', said: a.heard, lang: lang(), state: asItIs() }).then(on, () => on(null));
@@ -394,7 +402,9 @@ const AgOpenAI = (() => {
       if (warm) ready();
       if (a.no) return start();
       if (a.deed) return order(a.deed, a.heard, true);
-      const mine = turn, put = b => { found(b); body.prepend(said(a.heard)); read(b.answer ? spelt(b.answer) : offered(b)); };
+      if (a.fit) { told(a); return read(a.say); }
+      // Heard badly: that comes first, and what was only half understood is not read out.
+      const mine = turn, put = b => { found(b); if (b.fit) return read(b.say); body.prepend(said(a.heard), ...(a.dim ? [h('p.aoa-dim', { role: 'status' }, text.dim)] : [])); read(a.dim ? [text.dim, ...(b.answer ? [spelt(b.answer)] : [])].join('\n') : b.answer ? spelt(b.answer) : offered(b)); };
       if (!mind) return put(a);
       // The words are there: now what they mean. If that fails, what the service found by the words stays.
       (a.sure ? Promise.resolve(a.sure) : means(a.heard)).then(sure => { if (mine === turn) sure ? get({ do: 'find', text: a.heard, ...able(null), sure, ...(last ? { after: last.id, shown: last.shown } : {}) }, put) : put(a); });
@@ -585,6 +595,90 @@ const AgOpenAI = (() => {
       if (!little) return;
       little.style.visibility = ok ? 'hidden' : ''; body.querySelectorAll('.aoa-low').forEach(b => { b.disabled = !ok; });
     }
+    /* What is on the tractor: touched here, or told in words. It stays on this machine, and from then on every answer about fitting is for this tractor. */
+    let have = (() => { try { return JSON.parse(localStorage.getItem(PINS)) || {}; } catch { return {}; } })(), asks = null, awake = null;
+    const has = more => { have = { ...have, ...more }; for (const k in have) if (have[k] === null) delete have[k]; try { localStorage.setItem(PINS, JSON.stringify(have)); } catch { /* known until the page is loaded again */ } };
+    const kit = () => ({ ...(Object.keys(have).length ? { fit: have } : {}), ...(card === talks && !panel.hidden ? { talk: true } : {}) });
+    const either = (k, all, name, then) => h('div.aoa-choice', { role: 'group' }, all.map(v => h('button.aoa-way', { 'aria-pressed': String(have[k] === v), onclick: () => { has({ [k]: have[k] === v ? null : v }); then(); } }, name(v))));
+    function talks(a) {
+      if (a) asks = a;
+      const [all, t] = asks.talk, at = body.scrollTop, again = card === talks;
+      turn++; silent(); card = talks; filling = false;
+      body.replaceChildren(h('b.aoa-card', null, asks.ask), h('p', null, words(asks.lead)), h('p.aoa-where', null, t.how),
+        ...Object.keys(all).flatMap(k => [h('h2', null, t[k]), either(k, all[k], v => t[v], () => talks())]),
+        h('button.aoa-main.aoa-go', { onclick: plan }, t.go), back(start));
+      body.scrollTop = again ? at : 0;
+    }
+    const plan = () => get({ do: 'fit' }, b => answer(b.answer, b.hits));
+    // Told while the card stands there: it is marked, and read back.
+    function told(b) { has(b.fit); talks(); body.prepend(h('p.aoa-told', { role: 'status', dir: 'auto' }, b.say)); body.scrollTop = 0; }
+    /* The plug of the box, as one sees it. A pin that is touched tells what it is for; the wrong one burns the electronics, so nothing is said of a board that is not known. */
+    function plug(a, others) {
+      const p = a.plug, t = p.text; let on = p.pin || null;
+      const draw = () => {
+        const board = p.pins[have.board] ? have.board : null, name = n => t.pin.replace('{n}', n), pins = board && p.pins[board], keep = body.scrollTop;
+        const pin = n => h('button.aoa-pin', { 'aria-pressed': String(on === n), 'aria-label': name(n), 'data-for': pins[n - 1][0], onclick: () => { on = n; draw(); if (reading) silent(); } }, String(n));
+        const rows = !pins ? [] : ROWS.map((n, i) => { const from = ROWS.slice(0, i).reduce((x, y) => x + y, 1); return h('div', null, Array.from({ length: n }, (_, k) => pin(from + k))); });
+        // The same words side by side are one line: "4, 21".
+        const groups = pins ? [...pins.reduce((m, [g, what], i) => m.set(what, [...(m.get(what) || [g]), i + 1]), new Map())] : [];
+        const which = [h('p', null, t.which), either('board', [...Object.keys(p.pins), 'else'], b => p.names[b], draw)];
+        body.replaceChildren(h('b.aoa-card', null, a.ask), ...(pins ? [] : which),
+          ...(pins ? [h('div.aoa-plug', { dir: 'ltr' }, rows), h('div.aoa-a', { role: 'status' }, ...(on ? [h('b', null, name(on)), h('p', null, pins[on - 1][1])] : [h('p', null, words(a.lead))]))]
+            : have.board === 'else' ? [h('div.aoa-a', null, h('ul', null, h('li.aoa-look', null, t.unknown)))] : on ? [h('div.aoa-a', { role: 'status' }, h('p', null, words(a.lead)))] : []),
+          ...(have.board === 'else' ? [] : [h('div.aoa-a', null, h('ul', null, h('li.aoa-look', null, t.sure)))]), ...(pins ? [h('p.aoa-where', null, t.side), ...which] : []),
+          ...(pins ? [h('div.aoa-pins', null, groups.map(([what, [g, ...all]]) => h('button.aoa-q', { 'data-for': g, onclick: () => { on = all[0]; draw(); body.scrollTop = 0; } }, h('i', { dir: 'ltr' }, all.join(', ')), what)))] : []),
+          ...(others.length ? [h('h2', null, text.other), ...others.map(question)] : []), back(start));
+        body.scrollTop = keep;
+      };
+      last = { id: a.id, ask: a.ask, shown: [a.id] }; card = null; filling = false; draw(); body.scrollTop = 0;
+    }
+    /* A sum: what was said stands in the fields, and the driver sees every number that it was worked out with. */
+    let adds = null;
+    function reckons(a, others) {
+      turn++; silent(); card = reckons; filling = false; adds = a;
+      last = { id: a.id, ask: a.ask, shown: [a.id] };
+      const s = a.sum, values = Object.fromEntries(s.fields.map(f => [f.key, [f.value, f.unit]])), out = h('b.aoa-out', { role: 'status' }), odd = h('p.aoa-odd', { hidden: '' }, s.odd);
+      const show = b => { out.replaceChildren(b.out || ''); out.hidden = !b.out; odd.hidden = !(b.wrong || b.fields.some(f => f.wrong)); s.out = b.out; s.say = b.say; rows.forEach((r, i) => r.classList.toggle('aoa-missing', !!b.fields[i].wrong)); };
+      let asked = 0;
+      const count = async () => { const n = ++asked; try { const b = await call({ do: 'sum', id: a.id, values, lang: lang(), state: asItIs() }); if (n === asked && out.isConnected && b?.sum) show(b.sum); } catch { /* the numbers stay */ } };
+      const rows = s.fields.map(f => {
+        const v = values[f.key], far = h('input', { type: 'text', inputmode: 'decimal', maxlength: 9, autocomplete: 'off', 'aria-label': f.name });
+        const unit = h('button.aoa-way.aoa-unit', { dir: 'ltr', ...(f.units.length < 2 ? { disabled: '' } : {}), onclick: () => { v[1] = f.units[(f.units.indexOf(v[1]) + 1) % f.units.length]; unit.textContent = v[1]; count(); } }, f.unit);
+        far.value = v[0] === null ? '' : comma(v[0]);
+        far.addEventListener('input', () => { far.value = far.value.replace(/[^\d.,]/g, ''); const n = parseFloat(far.value.replace(',', '.')); v[0] = Number.isFinite(n) ? n : null; count(); });
+        far.addEventListener('focus', () => { typing = far; board(true); far.scrollIntoView({ block: 'nearest' }); });
+        far.addEventListener('blur', unboard);
+        far.addEventListener('keydown', e => { if (e.key === 'Enter') far.blur(); });
+        return h('div.aoa-joint-row.aoa-add', null, h('span', null, f.name), h('div', null, far, ...(f.unit ? [unit] : [])));
+      });
+      adds.values = values;
+      body.replaceChildren(h('b.aoa-card', null, a.ask), out, odd, ...rows, h('p.aoa-where', null, s.how), h('p', null, words(a.lead)),
+        ...(Object.values(values).some(v => v[0] !== null) ? [h('button.aoa-main.aoa-no', { onclick: () => get({ do: 'answer', id: a.id }, b => reckons(b.answer, others)) }, s.anew)] : []),
+        ...(others.length ? [h('h2', null, text.other), ...others.map(question)] : []), back(start));
+      show(s); body.scrollTop = 0;
+    }
+    const comma = n => ['en', 'ja', 'zh-Hans', 'ta', 'gu', 'ur'].includes(lang()) ? String(n) : String(n).replace('.', ',');
+    // Another number, said while the card stands there. When none of it fits, it was a question.
+    async function adding(heard, typed = false) {
+      const mine = turn;
+      let b = null; try { b = await call({ do: 'sum', id: adds.id, values: adds.values, said: heard, lang: lang(), state: asItIs() }); } catch { /* asked as a question */ }
+      if (mine !== turn) return true;
+      if (!b?.sum) return false;
+      reckons({ ...adds, sum: { ...adds.sum, ...b.sum, out: b.sum.out, say: b.sum.say, wrong: b.sum.wrong } }, []);
+      if (!typed) read(b.sum.say || adds.sum.how);
+      return true;
+    }
+    // What the box says now, for as long as it stands there: the driver turns the wheel and looks.
+    function lives(a, list) {
+      clearInterval(awake);
+      awake = setInterval(async () => {
+        if (!list.isConnected || panel.hidden) return clearInterval(awake);
+        let b = null; try { b = await call({ do: 'answer', id: a.id, lang: lang(), state: asItIs() }); } catch { /* it is asked again */ }
+        if (list.isConnected && b?.answer?.code === a.code) list.replaceChildren(...lines(b.answer.list));
+      }, 1000);
+    }
+    const lines = all => all.map(([mark, line]) => h('li' + (mark ? '.aoa-' + mark : ''), { dir: 'auto' }, line));
+
     const measures = a => [...(tool && text.tape && a.id === 'pass-gap' && a.code !== 'tape' ? [h('button.aoa-q', { onclick: () => tape() }, text.tape)] : []),
       ...(tool && text.lean && roll !== null && ['pass-gap', 'beside-line', 'roll-zero'].includes(a.id) && !/^lean/.test(a.code) ? [h('button.aoa-q', { onclick: lean }, text.lean)] : [])];
 
@@ -602,19 +696,23 @@ const AgOpenAI = (() => {
       tiles();
     }
     function answer(a, others, more) {
+      if (a.talk) { last = { id: a.id, ask: a.ask, shown: [a.id] }; return talks(a); }
+      if (a.plug) return plug(a, others);
+      if (a.sum) return reckons(a, others);
       if (!/^(tape|lean)/.test(a.code)) card = null;
       filling = false;
       last = { id: a.id, ask: a.ask, shown: more && last ? [...last.shown, a.id] : [a.id] };
-      const lead = a.lead?.length ? [h('p', null, words(a.lead)), h('ul', null, a.list.map(([mark, line]) => h('li' + (mark ? '.aoa-' + mark : ''), { dir: 'auto' }, line)))] : [];
+      const lead = a.lead?.length ? [h('p', null, words(clocked(a.lead))), ...(a.list.length ? [h('ul', null, lines(a.list))] : [])] : [];
+      if (a.live) lives(a, lead[1]);
       const arrow = ([, name, was, is, from = was, to = is]) => h('li', null, name + ': ', h('bdi', { dir: 'ltr' }, `${sided(from)} → ${sided(to)}`));
       const old = a.code === 'tape' ? again() : changed;
       const set = a.set ? [h('p', null, a.set.say), h('ul', null, a.set.all.map(arrow)), ...(apply ? [h('button.aoa-main', { onclick: () => put(a.set) }, text.set)] : [])] : [];
       const where = a.parts.length ? h('p' + (lead.length ? '.aoa-where' : ''), way(a), words(a.parts)) : null;       // with the tape: what has to be right first
       const undone = a.back && old && apply ? undo(old) : null;
       body.replaceChildren(h('div.aoa-a', { role: 'status' }, h('b', way(a), card ? text[card === tape ? 'tape' : 'lean'] : a.ask), lead,
-        ...(card === tape ? [where, set, undone] : [set, undone, where]), ...(a.parts.length || !card ? [h('button.aoa-main' + (set.length ? '.aoa-no' : ''), { onclick: () => follow(a) }, text.show)] : []),
+        ...(card === tape ? [where, set, undone] : [set, undone, where]), ...(a.parts.length || !card && !(a.code && [a.id, 'plan', 'sum'].includes(a.code)) ? [h('button.aoa-main' + (set.length ? '.aoa-no' : ''), { onclick: () => follow(a) }, text.show)] : []),
         ...(aloud ? [h('button.aoa-main.aoa-no.aoa-say', { onclick: () => reading ? silent() : read(spelt(a)) }, drawn(SOUND), text.read)] : [])), ...measures(a),
-        ...(others.length ? [h('h2', null, text.other), ...others.map(question)] : []), back());
+        ...(others.length ? [h('h2', null, a.code === 'plan' ? asks?.talk[1].more || text.other : text.other), ...others.map(question)] : []), back(a.code === 'plan' && asks ? () => talks() : undefined));
     }
     const steers = () => !!(state() || {}).steer;
     // The driver touched it: now, and only now, something is set.
@@ -644,6 +742,7 @@ const AgOpenAI = (() => {
     function found(a) {
       if (a.no) return start();
       if (a.deed) return order(a.deed);
+      if (a.fit) return told(a);
       if (a.answer) return answer(a.answer, a.hits, a.more);
       card = null; filling = false;
       const near = a.hits.length ? a.hits : a.near || [];

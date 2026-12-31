@@ -632,7 +632,6 @@
   "ask": [
    "Câți sateliți sunt?",
    "Unde văd datele GPS?",
-   "Vechimea corecției",
    "Arată-mi HDOP-ul",
    "Numărul de sateliți prinși",
    "Cât de proaspătă e corecția?",
@@ -1709,17 +1708,14 @@
  },
  "what-can-you": {
   "ask": [
-   "Ce știi să faci?",
+   "Ce poți face?",
    "Ce pot să te întreb?",
-   "Cine ești?",
-   "Salut",
+   "Ce altceva mai știi?",
    "Ajută-mă",
-   "Ești robot sau om?",
    "La ce ești bun?",
-   "Dă-mi un exemplu de întrebare",
-   "Poți conduce tu sau doar vorbești?"
+   "Dă-mi un exemplu de întrebare"
   ],
-  "answer": "Cunosc terminalul ăsta: direcție, GPS, linii, câmpuri, rețele și setări. Explic și arăt unde să atingeți. Nu virez, nu comut și nu schimb niciodată nimic."
+  "answer": "Cunosc programul, tractorul și lucrul la câmp. Întrebați sau spuneți ce să fac: pornește direcția, calculează suprafața, unde vine senzorul de unghi? Știu și prim ajutor."
  },
  "tractor-check": {
   "ask": [
@@ -1757,5 +1753,3420 @@
    "Spune-mi ce să îmbunătățesc"
   ],
   "answer": "Valorile sunt în {app:Auto Steer Configuration}, în stânga hărții. Schimbați câte una, cu pași mici, și mergeți încet la început."
+ },
+ "fit-plan": {
+  "ask": [
+   "Ajută-mă să-l montez pe tractor",
+   "Vreau să pun direcția automată pe tractor",
+   "Ce se montează și unde?",
+   "Am o cutie plină de piese, ce fac?"
+  ],
+  "answer": "Spuneți-mi ce aveți și vă spun unde merge fiecare piesă și de ce."
+ },
+ "fit-sensor": {
+  "ask": [
+   "Unde pun senzorul de unghi?",
+   "Unde montez senzorul de roată?",
+   "Senzorul la pivot sau la cilindrul de direcție?",
+   "Cum prind tija senzorului de unghi?"
+  ],
+  "answer": "El spune programului încotro sunt roțile, de multe ori pe secundă. Deci merge acolo unde se rotește direcția și trebuie să o urmeze fără niciun joc."
+ },
+ "fit-sensor-kind": {
+  "ask": [
+   "Ce senzor de unghi cumpăr?",
+   "Cum leg firele senzorului de roată?",
+   "Senzorul are nevoie de 5 volți?",
+   "Merge un potențiometru pentru unghiul roții?"
+  ],
+  "answer": "Unul care merge la 5 volți și dă înapoi 0 până la 5 volți. Acestea sunt cele mai folosite; numerele sunt pinii senzorului și ai mufei mari de pe cutie."
+ },
+ "fit-box": {
+  "ask": [
+   "Unde pun cutia de comandă?",
+   "Pot monta cutia cu capul în jos?",
+   "Poate sta cutia liberă sub scaun?",
+   "Unde în cabină fixez electronica?"
+  ],
+  "answer": "În cabină, jos, de exemplu lângă scaun. Înșurubată bine, la nivel și drept, în lungul tractorului."
+ },
+ "fit-inside": {
+  "ask": [
+   "Ce e în cutia de comandă?",
+   "La ce e Teensy și la ce e Cytron?",
+   "Am deschis cutia, ce văd acolo?",
+   "Ce e pe placa All-in-One?"
+  ],
+  "answer": "Placa All-in-One, cu piesele astea pe ea:"
+ },
+ "fit-plug": {
+  "ask": [
+   "Ce e pe fiecare pin al mufei mari?",
+   "Schema de cablare a cutiei",
+   "Pe ce pin vine motorul?",
+   "Arată-mi mufa cu 23 de pini"
+  ],
+  "answer": "Atingeți un pin și vă spun la ce e."
+ },
+ "fit-antenna": {
+  "ask": [
+   "Unde pe acoperiș vine antena?",
+   "Cel mai bun loc pentru antena GPS",
+   "Antena pe capotă e bine?",
+   "Sub antenă trebuie tablă?"
+  ],
+  "answer": "Pe acoperiș, afară, cu vedere liberă la tot cerul, pe linia de mijloc a tractorului."
+ },
+ "fit-two-antennas": {
+  "ask": [
+   "Îmi trebuie o antenă sau două?",
+   "La ce folosește a doua antenă?",
+   "Cât de departe una de alta pun două antene?",
+   "Am doar o antenă, e o problemă?"
+  ],
+  "answer": "Una ajunge, împreună cu senzorul de înclinare din cutie."
+ },
+ "fit-drive": {
+  "ask": [
+   "Ce să învârtă volanul?",
+   "Motor electric sau ventil hidraulic?",
+   "Ce motor de direcție aleg?",
+   "Tractorul e autosteer ready, ce fac?"
+  ],
+  "answer": "Întâi uitați-vă ce are deja tractorul."
+ },
+ "fit-hydraulic": {
+  "ask": [
+   "Cum leg ventilul hidraulic de direcție?",
+   "Am patru sau cinci furtunuri la orbitrol",
+   "Ce bloc de ventile îmi trebuie?",
+   "Ventil Danfoss pentru direcție"
+  ],
+  "answer": "Numărați furtunurile la servodirecția de sub volan."
+ },
+ "fit-power": {
+  "ask": [
+   "De unde ia cutia curent?",
+   "Ce siguranță pun la cutie?",
+   "Pot s-o bag la bricheta tractorului?",
+   "Tractorul meu are 24 de volți"
+  ],
+  "answer": "Direct de la baterie, prin siguranță și un întrerupător la care ajungeți de pe scaun."
+ },
+ "fit-override": {
+  "ask": [
+   "Cum își dă seama că apuc volanul?",
+   "Dacă întorc eu volanul cât virează singur?",
+   "Oprire de urgență a direcției",
+   "Senzor de presiune sau de curent?"
+  ],
+  "answer": "Cum apucați volanul, trebuie să dea drumul. Nu mergeți cu el până nu face asta."
+ },
+ "fit-switches": {
+  "ask": [
+   "Cum leg întrerupătorul de direcție?",
+   "Unde leg comutatorul de lucru?",
+   "Buton sau întrerupător la direcție?",
+   "Comutator care anunță că utilajul e jos"
+  ],
+  "answer": "Amândouă doar leagă pinul lor la masă, deci nu au nevoie de tensiune."
+ },
+ "fit-first-test": {
+  "ask": [
+   "E montat tot, ce testez întâi?",
+   "Prima pornire după montaj",
+   "Cum verific că am legat bine?",
+   "Pot să-i dau curent acum?"
+  ],
+  "answer": "Pe rând, încet, și direcția la urmă:"
+ },
+ "how-steering": {
+  "ask": [
+   "Cum virează singur?",
+   "Explică-mi cum merge direcția automată",
+   "De unde știe tractorul pe unde să meargă?",
+   "Ce se întâmplă între satelit și roată?"
+  ],
+  "answer": "Receptorul spune unde e tractorul, senzorul de înclinare cum stă, iar senzorul de unghi încotro sunt roțile. Programul compară cu linia voastră și spune cutiei cât să vireze. O face motorul sau ventilul, de multe ori pe secundă."
+ },
+ "how-rtk": {
+  "ask": [
+   "Cum poate GPS-ul fi precis la un centimetru?",
+   "Cum funcționează RTK?",
+   "De ce am nevoie de date de corecție?",
+   "De ce e GPS-ul din telefon mult mai slab?"
+  ],
+  "answer": "Singur, receptorul greșește cu un metru sau doi. O stație aproape stă pe un punct cunoscut exact, vede cât greșesc sateliții chiar acum și îi spune receptorului. Rămân 2 până la 3 cm."
+ },
+ "how-tilt": {
+  "ask": [
+   "La ce e senzorul de înclinare?",
+   "De ce trebuie să știe că tractorul stă înclinat?",
+   "Ce face IMU din cutie?",
+   "Cum merge pe coastă?"
+  ],
+  "answer": "Antena stă cam la 3 m sus. Când tractorul se înclină doar cu 1 grad, antena e deja la 5 cm de mijlocul roților. Senzorul spune cât se înclină, iar programul scade asta."
+ },
+ "box-data": {
+  "ask": [
+   "Ce spune cutia acum?",
+   "Citește datele din cutie",
+   "Câte grade arată roțile?",
+   "Trăiește cutia de comandă?"
+  ],
+  "answer": "Asta îi spune cutia programului:"
+ },
+ "counts-per-degree": {
+  "ask": [
+   "Ce înseamnă Counts Per Degree?",
+   "Roțile întorc mai mult sau mai puțin decât zice ecranul",
+   "Senzorul de unghi cere impulsuri pe grad, ce pun?",
+   "CPD ce număr să fie?"
+  ],
+  "answer": "Transformă citirea senzorului în grade. Prea mare și roțile întorc mai mult decât li se cere, prea mic și întorc mai puțin. Nu-l ghiciți: {app:Steer Wizard} îl măsoară cât mergeți în cerc constant, cu vreo 5 km/h și cu RTK."
+ },
+ "ackermann": {
+  "ask": [
+   "La ce folosește Ackermann?",
+   "La stânga virează altfel decât la dreapta",
+   "Ce e chestia aia cu Ackermann?",
+   "Unghiul măsurat într-o parte nu se potrivește cu cercul"
+  ],
+  "answer": "Roata din interior și cea din exterior nu se întorc cu același unghi; reglajul ăsta compensează. 100 nu schimbă nimic. {app:Steer Wizard} îl măsoară: mergeți în cerc constant spre stânga, cu vreo 20° de volan, și el calculează valoarea."
+ },
+ "max-steer-angle": {
+  "ask": [
+   "Ce e Max Steer Angle?",
+   "Întoarce larg deși roata poate mai mult",
+   "Roțile se izbesc de opritor când virează singur",
+   "Ce unghi maxim pun la direcția automată?"
+  ],
+  "answer": "E cel mai mare unghi pe care direcția automată îl cere roților. Puneți-l puțin sub opritorul mecanic: mai mic dă viraje largi, mai mare forțează în opritor. {app:Steer Wizard} îl poate găsi; atunci roțile se învârt singure, deci țineți lumea departe."
+ },
+ "invert-was": {
+  "ask": [
+   "Senzorul arată invers",
+   "Fuge de pe linie până la capăt de volan",
+   "Virez la dreapta și numărul iese cu minus",
+   "Inversez senzorul de unghi al roților"
+  ],
+  "answer": "Virajul la dreapta trebuie să arate un unghi pozitiv. Dacă arată negativ, porniți {app:Invert WAS} în {app:Auto Steer Configuration}, {app:▶ Full}, fila {app:Hardware Config}. Stați pe loc și verificați înainte să folosiți direcția automată."
+ },
+ "invert-motor": {
+  "ask": [
+   "Motorul se învârte invers",
+   "Apăs dreapta și roțile merg la stânga",
+   "Întorc sensul motorului de direcție",
+   "Senzorul e bun, dar volanul fuge în partea cealaltă"
+  ],
+  "answer": "Întâi vedeți ca senzorul să arate dreapta cu plus. Apoi, dacă motorul tot se învârte invers, comutați {app:Invert motor} în {app:Auto Steer Configuration}, {app:▶ Full}, fila {app:Hardware Config}. Probați pe loc cu {app:Free Drive}, fără nimeni lângă roți."
+ },
+ "min-pwm": {
+  "ask": [
+   "Ce e puterea minimă de pornire a motorului?",
+   "Corecțiile mici nu se fac deloc",
+   "Motorul doar bâzâie și nu mișcă",
+   "Reacționează abia când sunt mult pe lângă linie"
+  ],
+  "answer": "{app:Minimum To Move (low PWM)} e cea mai mică putere care învinge frecarea motorului sau a distribuitorului. Creșteți-o câte puțin până când roțile răspund la comenzi mici. Prea mică: nu le iau în seamă. Prea mare: direcție smucită și neliniștită."
+ },
+ "max-pwm": {
+  "ask": [
+   "Ce e limita maximă a motorului?",
+   "Volanul se învârte prea violent",
+   "Cum fac motorul să învârtă mai încet?",
+   "Trage atât de tare de volan că mă sperie"
+  ],
+  "answer": "{app:Max Limit (high PWM)} din fila {app:Gain / PWM} e cea mai mare putere dată motorului, deci limitează cât de repede învârte volanul. Micșorați-o dacă volanul se mișcă violent; măriți-o dacă nu-l poate învârti pe teren greu."
+ },
+ "fast-gain": {
+  "ask": [
+   "Alt câștig la viteză mare",
+   "În câmp e bun, la viteză e nervos",
+   "Șerpuiește doar când merg repede",
+   "Pot vira mai blând când merg tare?"
+  ],
+  "answer": "Da: {app:Gain above 12 km/h (0: off)} din fila {app:Gain / PWM}. Până la 8 km/h virează câștigul obișnuit, de la 12 km/h acesta, între ele un amestec. Cu 0 un singur câștig ține la orice viteză."
+ },
+ "deadzone": {
+  "ask": [
+   "Ce e zona moartă?",
+   "Motorul ticăie și caută tot timpul",
+   "Volanul tremură ca nebunul",
+   "Pe linie dreaptă motorul nu stă deloc"
+  ],
+  "answer": "Când roțile sunt în {app:Deadzone Heading (°)} față de unghiul dorit, pe durata întârzierii setate, direcția nu mai trimite unghiuri noi și motorul se odihnește. Puțin liniștește o roată care tremură; prea mult o face leneșă și fuge de pe linie."
+ },
+ "steer-response": {
+  "ask": [
+   "Ce face Steer Response?",
+   "Intră prea brusc pe linie",
+   "Fac direcția mai liniștită",
+   "Cursorul între repede și încet ce schimbă?"
+  ],
+  "answer": "{app:Steer Response} hotărăște cât de departe pe linie țintește. Spre repede țintește aproape: iute, dar poate șerpui. Spre încet țintește departe: calm, dar revine târziu pe linie. Schimbați cu pași mici."
+ },
+ "speed-factor": {
+  "ask": [
+   "Ce e factorul de viteză?",
+   "Șerpuiește la viteză, la încet merge bine",
+   "Cu cât merg mai repede, cu atât se leagănă",
+   "Să privească mai departe la viteză"
+  ],
+  "answer": "{app:Look-ahead Speed Factor} din fila {app:Deadzone / Timing} spune cât de mult mai departe țintește Pure Pursuit când mergeți mai repede. Dacă șerpuiește doar la viteză, creșteți-l puțin; dacă urmează greu când e repede, micșorați-l."
+ },
+ "acquire-factor": {
+  "ask": [
+   "Ce e Acquire Factor?",
+   "Vine pe linie ca un taur",
+   "Cât de abrupt intră pe linie?",
+   "Să revină pe linie mai blând"
+  ],
+  "answer": "Când sunteți mult pe lângă linie, se folosește {app:Acquire Factor} înmulțit cu distanța obișnuită de privire înainte. Sub 1 țintește mai aproape și revine mai brusc; peste 1 revine mai blând. Probați pe teren liber."
+ },
+ "integral": {
+  "ask": [
+   "Ce face Integral?",
+   "Stă la câțiva centimetri lângă linie",
+   "Mereu puțin într-o parte",
+   "Merge lin, dar nu închide ultima distanță"
+  ],
+  "answer": "{app:Integral} adaugă încet virare până dispare distanța până la linie. Întâi aduceți la zero senzorul de roți și ruliul, ele sunt de obicei cauza. Apoi creșteți-l doar puțin: prea mult îl face să treacă dincolo de linie."
+ },
+ "stanley-sliders": {
+  "ask": [
+   "Cele două cursoare de la Stanley",
+   "Stanley trece dincolo de linie",
+   "Stanley e prea sălbatic",
+   "Când mișc agresivitatea și când reducerea depășirii?"
+  ],
+  "answer": "{app:Aggressiveness} trage spre linie: mai mult înseamnă mai repede, dar poate trece dincolo. {app:Overshoot Reduction} se opune uitându-se la direcția voastră. Echilibrați-le până ajungeți repede pe linie fără legănare. Câte o schimbare mică."
+ },
+ "side-hill": {
+  "ask": [
+   "Compensare pe coastă",
+   "Pe pantă merge mereu sub linie",
+   "Tractorul alunecă în vale, ce fac?",
+   "Să vireze spre deal pe pante"
+  ],
+  "answer": "{app:Side-hill Compensation} din {app:▶ Full}, fila {app:Algorithm}, adaugă virare spre deal pentru fiecare grad de înclinare. Pornește de la 0. Întâi verificați zeroul la ruliu, apoi creșteți cu pași foarte mici pe o pantă cunoscută."
+ },
+ "uturn-compensation": {
+  "ask": [
+   "Compensare la întoarcerea în U",
+   "La întoarcere merge prea larg sau prea strâns",
+   "Depășește bucla la fiecare capăt de câmp",
+   "Tractorul iese în afara drumului desenat"
+  ],
+  "answer": "{app:U-Turn Compensation} din {app:▶ Full}, fila {app:Algorithm}, mută direcția în viraje: spre minus iese mai în afară, spre plus strânge mai mult. Dacă tractorul iese în afara buclei, mergeți puțin spre plus; dacă taie pe dinăuntru, spre minus."
+ },
+ "min-steer-speed": {
+  "ask": [
+   "Dă drumul când merg încet",
+   "Autopilotul cade după câteva secunde la târâș",
+   "Când semăn foarte încet se oprește singur",
+   "Viteza minimă pentru direcție"
+  ],
+  "answer": "Sub {app:Min steer speed} timp de vreo 8 secunde direcția automată se oprește. Micșorați valoarea sau puneți 0 pentru fără limită, în fila {app:Speed Limits}. Peste {app:Max steer speed} se oprește imediat."
+ },
+ "wheel-sensors": {
+  "ask": [
+   "Dă drumul singur la hopuri",
+   "Decuplarea la mâna pe volan e prea sensibilă",
+   "Se oprește la fiecare hârtop",
+   "Cât de tare trebuie să trag ca să decupleze?"
+  ],
+  "answer": "În fila {app:Turn Sensors} fiecare senzor are un prag. Direcția automată dă drumul când citirea îl atinge: prea jos și o opresc hopurile, prea sus și trebuie să trageți tare. Reglați cu pași mici, apoi verificați că apucarea volanului încă o oprește."
+ },
+ "send-save": {
+  "ask": [
+   "Trebuie să apăs Send+Save?",
+   "Am schimbat ceva și nu se întâmplă nimic",
+   "Cum ajung reglajele în cutia de direcție?",
+   "Cutia ignoră ce am schimbat"
+  ],
+  "answer": "Apăsați {app:Send+Save} sau {app:OK} în {app:Auto Steer Configuration}: salvează valorile și le trimite la modulul de direcție. Pentru asta ecranul vostru trebuie să aibă comanda. Schimbați un lucru, trimiteți, apoi probați încet."
+ },
+ "steer-defaults": {
+  "ask": [
+   "Resetez reglajele de direcție",
+   "Am stricat toate cursoarele",
+   "Vreau valorile din fabrică la direcție",
+   "Merge mai rău ca înainte, pot reveni?"
+  ],
+  "answer": "{app:Defaults} din {app:Auto Steer Configuration} pune la loc reglajele de pornire ale direcției, după ce vă întreabă. S-ar putea să trebuiască calibrat iar senzorul de roți, deci verificați-l înainte să mergeți. {app:Steer Wizard} vă conduce."
+ },
+ "smart-was-needs": {
+  "ask": [
+   "Smart WAS nu adună probe",
+   "Butonul Apply rămâne gri la Smart WAS",
+   "Cum conduc pentru Smart WAS?",
+   "Numărul de probe aproape nu crește"
+  ],
+  "answer": "Numără doar cu direcția automată pornită, peste 2 km/h, aproape de linie și pe porțiuni drepte; virajele nu se pun. Lucrați normal, cu treceri lungi și drepte. Apăsați {app:Apply} după cel puțin 200 de probe și 40% încredere."
+ },
+ "heading-fusion": {
+  "ask": [
+   "Ce e Heading fusion?",
+   "Săgeata tremură la viteză mică",
+   "Direcția sare ca nebuna",
+   "Cât să mă bazez pe IMU și cât pe GPS?"
+  ],
+  "answer": "{app:Heading fusion} spune cât de puternic corectează GPS-ul direcția dată de IMU. Mai mult urmează GPS-ul mai repede, dar tremură la mers încet; mai puțin e mai lin, dar corectează deriva încet. Pornește de la 30 %; schimbați puțin."
+ },
+ "min-gps-step": {
+  "ask": [
+   "Ce e Min GPS step?",
+   "Tractorul se învârte pe ecran când stau",
+   "Harta se întoarce când opresc",
+   "Nu lua în seamă tremurul GPS-ului"
+  ],
+  "answer": "Cu o singură antenă, mișcările mai mici decât {app:Min GPS step} sunt ignorate, ca direcția să nu sară când stați sau vă târâți. Creșteți-l puțin dacă sare; prea mare și direcția se actualizează târziu."
+ },
+ "fix-to-fix": {
+  "ask": [
+   "Ce e distanța Fix-to-fix?",
+   "Direcția se actualizează greu în curbe",
+   "Direcția rămâne în urma mea",
+   "Cât merg până știe încotro sunt îndreptat?"
+  ],
+  "answer": "Direcția se ia între două poziții aflate la cel puțin {app:Fix-to-fix dist} una de alta. Mai scurt reacționează mai repede, dar e mai agitat; mai lung e mai liniștit, dar mai lent. Pornește de la jumătate de metru."
+ },
+ "reverse-detection": {
+  "ask": [
+   "Tractorul se întoarce pe ecran când dau înapoi",
+   "Nu își dă seama că merg în marșarier",
+   "Cum recunoaște mersul înapoi?",
+   "Când dau cu spatele săgeata se răstoarnă"
+  ],
+  "answer": "Porniți {app:Reverse detection} pe pagina GPS din {app:Configure Vehicle…}. Programul vede atunci din mișcare și din IMU că dați înapoi. Dacă direcția tot e greșită, mergeți înainte câțiva metri."
+ },
+ "dual-antenna-settings": {
+  "ask": [
+   "Reglaje pentru două antene",
+   "Cu două antene tractorul stă de-a curmezișul",
+   "Configurez antena dublă",
+   "Am pus antenele alăturat și direcția e rotită cu un sfert"
+  ],
+  "answer": "Porniți {app:Dual GPS} pe pagina GPS din {app:Configure Vehicle…}. {app:Heading offset (°)} rotește direcția măsurată până se potrivește cu tractorul, de exemplu când antenele nu sunt în unghi drept cu mersul. Verificați pe un drum drept."
+ },
+ "roll-filter": {
+  "ask": [
+   "Ce face filtrul de ruliu?",
+   "Poziția tremură pe teren denivelat",
+   "Valoarea înclinării sare la fiecare hop",
+   "Netezesc citirea senzorului de înclinare"
+  ],
+  "answer": "{app:Roll filter} netezește citirea înclinării. Mai mult e mai liniștit, dar reacționează mai târziu, deci pe pante care se schimbă corecția vine târziu. Creșteți doar cât e nevoie."
+ },
+ "roll-invert": {
+  "ask": [
+   "Ruliul e în partea bună?",
+   "Pe pantă e mai rău cu senzorul de înclinare",
+   "Inversez sensul înclinării",
+   "Cum verific dacă corectează în partea corectă?"
+  ],
+  "answer": "Înclinați tractorul spre dreapta, de exemplu cu o parte urcată pe un butuc: ruliul trebuie să arate un număr pozitiv. Dacă iese negativ, porniți {app:Invert roll}. Cu sensul greșit, eroarea de poziție pe pantă crește în loc să scadă."
+ },
+ "gps-dot-colours": {
+  "ask": [
+   "Ce înseamnă culorile punctului GPS?",
+   "Punctul de sus s-a făcut portocaliu",
+   "Punct roșu sus, e de rău?",
+   "Beculețul de lângă GPS își schimbă culoarea"
+  ],
+  "answer": "Verde e RTK fix, portocaliu e RTK float, albastru e DGPS, galben e GPS simplu și roșu înseamnă fără poziție. Gri înseamnă că nu vin deloc date GPS. Pentru lucru exact așteptați verdele."
+ },
+ "module-dot": {
+  "ask": [
+   "Clipește lumina de la module",
+   "Pâlpâie ceva sus pe ecran",
+   "Ce înseamnă punctul care clipește?",
+   "Punctul modulelor era verde ieri, azi clipește"
+  ],
+  "answer": "Verde fix: se aud toate modulele așteptate. Portocaliu clipind: lipsesc unele. Roșu clipind: niciunul. Atingeți-l să vedeți care, apoi verificați-i curentul și cablul."
+ },
+ "section-colours": {
+  "ask": [
+   "Ce înseamnă culorile butoanelor de secțiuni?",
+   "Un buton de secțiune are o culoare ciudată",
+   "De ce e portocaliu acum?",
+   "Butoanele de jos sunt roșii, verzi, galbene, ce-s?"
+  ],
+  "answer": "Roșu e închis, galben e pornit manual, verde e pornit automat și gri e automat, dar acum nu lucrează. Portocaliu e în curs de pornire și turcoaz în curs de oprire. Atingeți un buton ca să treceți între oprit, automat și pornit."
+ },
+ "min-coverage": {
+  "ask": [
+   "Ce e acoperirea minimă?",
+   "Rămân goluri mici nestropite",
+   "Stropește prea mult dublu la capete",
+   "Secțiunile pornesc iar pe teren aproape gata"
+  ],
+  "answer": "{app:Min coverage (%)} hotărăște când pornește o secțiune peste teren lucrat pe jumătate. La 100 și un gol mic o pornește: nimic nu scapă, dar se suprapune mai mult. Valori mai mici lasă goluri mici și economisesc produs."
+ },
+ "slow-speed-cutoff": {
+  "ask": [
+   "Secțiunile se închid când încetinesc",
+   "La târâș sau marșarier nu mai lucrează nimic",
+   "Viteza sub care se opresc secțiunile",
+   "De ce se oprește stropitul la mers încet?"
+  ],
+  "answer": "Sub {app:Slow speed cutoff} secțiunile automate se opresc, și cât dați înapoi. Puneți-l mai jos dacă lucrați foarte încet, pe pagina utilajului, la {app:Sections}. Secțiunile pornite manual rămân pornite."
+ },
+ "coverage-margin": {
+  "ask": [
+   "Ce e marginea de acoperire?",
+   "Fâșii subțiri nevopsite între treceri",
+   "Închid golurile cât un fir de păr pe hartă",
+   "Rămân dungi albe deși am mers pe linie"
+  ],
+  "answer": "{app:Coverage margin} lățește zona vopsită cu câțiva centimetri în fiecare parte, ca tremurul GPS să nu lase goluri subțiri. Schimbă doar evidența și comutarea, nu mersul vostru. O valoare mare ascunde golurile adevărate."
+ },
+ "boundary-sections": {
+  "ask": [
+   "Secțiunile la marginea câmpului",
+   "Stropește peste limită sau lasă o fâșie",
+   "Să rămână produsul în câmp",
+   "Când iese un capăt peste limită, se închide?"
+  ],
+  "answer": "{app:Off outside boundary} închide o secțiune când iese în afară. {app:On while half inside} o ține pornită cât e cel puțin jumătate înăuntru: nu rămâne fâșie pe margine, dar puțin trece peste. Lângă apă sau vecin țineți-o pe a doua oprită."
+ },
+ "turn-off-delay": {
+  "ask": [
+   "Ce e întârzierea la oprire?",
+   "Vreau ca secțiunea să mai meargă puțin",
+   "Se închide prea devreme la capăt",
+   "Să mai stropească o clipă după comanda de oprire"
+  ],
+  "answer": "{app:Turn off delay (s)} ține secțiunea pornită atât după comanda de oprire. Merge doar când anticiparea la oprire e 0: folosiți una din două, nu pe amândouă."
+ },
+ "zones": {
+  "ask": [
+   "Secțiuni grupate în zone",
+   "Am prea multe duze să le ating una câte una",
+   "Un singur buton pentru mai multe secțiuni",
+   "Rampă lată cu multe secțiuni, le pot grupa?"
+  ],
+  "answer": "Da: pe pagina utilajului, la {app:Sections}, alegeți {app:Zones}. Faceți până la 8 zone și puneți ultima secțiune a fiecăreia; o zonă are un buton și secțiunile ei comută împreună manual."
+ },
+ "work-switch": {
+  "ask": [
+   "Ce e întrerupătorul de lucru?",
+   "Secțiunile să pornească când las utilajul jos",
+   "Comutator pe tiranți care anunță că lucrez",
+   "Să pornească singur cu ridicătorul"
+  ],
+  "answer": "Un {app:Work switch} pe utilaj sau tiranți spune programului când lucrați. Pe pagina utilajului, la {app:Switches}, alegeți dacă comandă secțiunile automate sau manuale și dacă închis sau deschis înseamnă lucru. Probați stând pe loc."
+ },
+ "tool-type": {
+  "ask": [
+   "Ce tip de utilaj aleg?",
+   "Utilajul se rotește greșit pe hartă",
+   "Purtat sau tractat, care buton?",
+   "Am semănătoare cu buncăr tras între tractor și ea"
+  ],
+  "answer": "{app:Rear Fixed} pentru trei puncte în spate, {app:Front Fixed} în față, {app:Trailing} pentru unul tras de bară, {app:TBT} când un cărucior merge între tractor și utilaj. Tipul greșit pune zona vopsită în alt loc."
+ },
+ "reversible-plough": {
+  "ask": [
+   "Decalaj pentru plug reversibil",
+   "La întors decalajul plugului e în partea greșită",
+   "Plugul se întoarce, harta nu",
+   "Plugul lucrează într-o parte și se răstoarnă la capăt"
+  ],
+  "answer": "Pe pagina utilajului, la {app:Offset}, porniți {app:Reversible plough} și puneți decalajul cum e când mergeți de la A la B. La întoarcere programul schimbă singur partea."
+ },
+ "trailing-pivot": {
+  "ask": [
+   "Utilajul lucrează în fața sau în spatele roților?",
+   "Utilajul tractat vopsește puțin devreme sau târziu",
+   "La ce distanță de axul lui lucrează?",
+   "La ce e reglajul de pivot?"
+  ],
+  "answer": "Pe pagina utilajului, la {app:Pivot}, puneți cât e linia de lucru față de roțile utilajului și alegeți {app:Tool ahead of its wheels} sau în spate. Se folosește numai la tractate și TBT."
+ },
+ "antenna-behind": {
+  "ask": [
+   "Pivotul antenei: plus sau minus?",
+   "Antena stă în spatele punții spate",
+   "De unde măsor distanța antenei?",
+   "Cum socotesc antena la combină?"
+  ],
+  "answer": "{app:Antenna pivot} se măsoară de la puntea spate la un tractor obișnuit, în față e plus, în spate e minus. La combină și la tractorul articulat se măsoară de la puntea față."
+ },
+ "hydraulic-times": {
+  "ask": [
+   "Timpii de ridicare hidraulică",
+   "Utilajul urcă doar pe jumătate",
+   "Cât să meargă ridicătorul?",
+   "La capăt de câmp ridică prea târziu"
+  ],
+  "answer": "Pe pagina {app:Machine} setați {app:Raise time} și {app:Lower time}, câte secunde merge distribuitorul, și {app:Look ahead}, cât de devreme începe. Măsurați cu ceasul și probați fără nimeni lângă ridicător."
+ },
+ "relay-pins": {
+  "ask": [
+   "Ce ieșire comandă care secțiune?",
+   "Secțiunea 1 deschide alt ventil",
+   "Ventilele sunt amestecate",
+   "Al doilea buton pornește al treilea grup de duze"
+  ],
+  "answer": "Pe pagina {app:Machine} deschideți {app:Pin Config}: pentru fiecare pin alegeți secțiunea, ridicare sus sau jos, ori cărare. Apoi apăsați {app:Save Profile}. Probați ieșirile stând pe loc, fără nimeni lângă piese care se mișcă."
+ },
+ "turn-radius": {
+  "ask": [
+   "Ce rază de întoarcere pun?",
+   "Întoarcerea e mai strânsă decât poate tractorul",
+   "Tractorul nu poate face bucla",
+   "Ce rază să nu rup bara de tracțiune?"
+  ],
+  "answer": "Puneți la {app:Radius} un cerc pe care îl faceți lejer cu utilajul: fără să se blocheze bara sau cardanul, fără să se atingă cauciucurile. Prea mic și nu-l poate urma; mai mare cere mai mult loc la fiecare capăt."
+ },
+ "settling-distance": {
+  "ask": [
+   "Ce e distanța de așezare?",
+   "După întoarcere e încă strâmb când începe lucrul",
+   "Îi dau mai mult drum drept după buclă",
+   "Utilajul prinde greu linia după întoarcere"
+  ],
+  "answer": "{app:Settling distance} e porțiunea dreaptă de care aveți nevoie la trecerea următoare ca să fiți iar pe linie după întoarcere. Un utilaj tractat lung cere mai mult. Mai scurt face întoarcerile să încapă la mai multe capete."
+ },
+ "max-turn-length": {
+  "ask": [
+   "Ce e Max Turn Length?",
+   "Zice că întoarcerea e prea lungă",
+   "Să nu facă ocoluri uriașe",
+   "Refuză să întoarcă fiindcă trec prea mulți metri"
+  ],
+  "answer": "{app:Max Turn Length} e cea mai lungă întoarcere automată pe care o poate plănui, în metri. Una mai lungă e refuzată și întoarceți manual. Creșteți-o dacă vreți salturi peste multe rânduri; micșorați-o dacă plănuiește ocoluri mari."
+ },
+ "tram-width": {
+  "ask": [
+   "Lățimea cărărilor și partea",
+   "Cărările ies sub roțile greșite",
+   "Ce pun la lățimea erbicidatorului pentru cărări?",
+   "Cărările sunt pe partea greșită"
+  ],
+  "answer": "{app:Tram width} e distanța dintre cărări, de obicei lățimea erbicidatorului. Dacă urmele ies pe partea greșită a semănătorii, folosiți {app:Swap outer / inner} pe pagina {app:Tram}. Verificați prima trecere în câmp."
+ },
+ "tram-first-pass": {
+  "ask": [
+   "De la care trecere încep cărările?",
+   "Prima cărare e în altă tură",
+   "Vreau prima urmă la a doua trecere",
+   "Mut începutul cărărilor tehnologice"
+  ],
+  "answer": "Puneți {app:First tram pass} pe pagina {app:Tram} la trecerea unde încep cărările. Numărați de la prima trecere și verificați desenul înainte să semănați."
+ },
+ "lightbar": {
+  "ask": [
+   "Bară de lumini sau bară de direcție?",
+   "Luminile de sus sunt prea grosolane",
+   "Cum văd cât sunt pe lângă?",
+   "Fac punctele mai sensibile"
+  ],
+  "answer": "În {app:Screen & Alerts}, la {app:Guidance Bar}, alegeți {app:Light Bar} pentru distanța de la linie sau {app:Steer Bar} pentru unghiul de virare. {app:cm per pixel} reglează bara de lumini: mai mic reacționează la erori mai mici."
+ },
+ "draw-boundary": {
+  "ask": [
+   "Desenez limita fără să conduc",
+   "N-am timp să dau tură câmpului",
+   "Pot pune colțurile pe poza din satelit?",
+   "Fac marginea direct pe hartă"
+  ],
+  "answer": "Da: la {app:Boundary} alegeți {app:Draw on Map} și atingeți colțurile pe imaginea din satelit; trebuie internet. Imaginea poate să nu se potrivească exact, deci verificați marginea cu tractorul înainte să vă bazați pe ea lângă șanțuri."
+ },
+ "boundary-side": {
+  "ask": [
+   "Înregistrez limita pe partea cealaltă",
+   "Limita a ieșit decalată cu jumătate de lățime",
+   "Înregistrez după marginea utilajului",
+   "Care parte a utilajului ia drept hotar?"
+  ],
+  "answer": "Cât înregistrați, alegeți {app:Left side} sau {app:Right side} pentru marginea care merge pe lângă gard și {app:At the tool} sau la antenă. Puneți-le înainte să porniți și țineți marginea aceea pe hotarul adevărat."
+ },
+ "contour-paths": {
+  "ask": [
+   "Șterg traseele de contur",
+   "Conturul urmează un drum vechi greșit",
+   "Uită liniile de contur de data trecută",
+   "Scap de gunoiul de contur vechi"
+  ],
+  "answer": "Deschideți meniul de linii de jos și alegeți {app:Delete Contour Paths}. Șterge traseele de contur înregistrate ale acestui câmp; zona vopsită și liniile AB rămân. Nu se poate reface."
+ },
+ "import-tracks": {
+  "ask": [
+   "Folosesc linii din alt câmp",
+   "Iau liniile AB din alt câmp",
+   "Am linii bune într-un câmp, le vreau aici",
+   "Împrumut liniile de la parcela vecină"
+  ],
+  "answer": "Cu câmpul ăsta deschis, atingeți {app:Field Tools}, apoi {app:Import Tracks}, alegeți celălalt câmp și liniile. Își păstrează locul pe pământ, deci merge pe același teren, nu pe un câmp îndepărtat."
+ },
+ "hotkeys": {
+  "ask": [
+   "Taste de la tastatură pentru program",
+   "Am butoane sau tastatură legată",
+   "Ce tastă pornește direcția automată?",
+   "Pot folosi o tastatură mică în loc de ecran?"
+  ],
+  "answer": "Da. Din fabrică, A e direcția automată, M secțiunile manuale, N cele automate, G un steag, P mută linia la voi, T și Y o deplasează puțin. Schimbați tastele la {app:Hotkeys} în meniu."
+ },
+ "ntrip-port": {
+  "ask": [
+   "Ce sunt portul și punctul de montare NTRIP?",
+   "Ce număr pun la port?",
+   "Am adresă, port și mount de la furnizor",
+   "Completez câmpurile NTRIP"
+  ],
+  "answer": "{app:Host} e adresa serverului, {app:Port} numărul lui, adesea 2101, {app:Mount} baza sau rețeaua folosită, iar {app:User} și {app:Pass} datele de autentificare. {app:Find mount points} le listează; literele mici și mari contează."
+ },
+ "ntrip-fixed-position": {
+  "ask": [
+   "Trimit caster-ului o poziție fixă",
+   "Sunt conectat, dar nu vin corecții",
+   "Serverul vrea să știe unde e tractorul",
+   "Cum îi spun bazei unde sunt?"
+  ],
+  "answer": "Unele servicii trimit date numai când primesc poziția; programul o trimite pe a receptorului. Dacă trebuie, bifați {app:Tell the caster a fixed position instead of the receiver's} și apăsați {app:Where the tractor is now}. O poziție depărtată dă corecții greșite."
+ },
+ "gps-how-it-works": {
+  "ask": [
+   "De unde știe GPS-ul unde sunt?",
+   "Cum găsește aparatul tractorul?",
+   "Ce fac sateliții pentru poziția mea?",
+   "De ce trebuie cel puțin patru sateliți?"
+  ],
+  "answer": "Antena cronometrează semnalele ca să măsoare cât de departe e fiecare satelit și află unde se întâlnesc distanțele. Trebuie cel puțin patru sateliți, fiindcă trebuie aflată și eroarea propriului ceas. Mai mulți, bine împrăștiați pe cer, o fac mai stabilă."
+ },
+ "gps-systems": {
+  "ask": [
+   "Ce sisteme de sateliți există?",
+   "GPS, GLONASS, Galileo, care e diferența?",
+   "Văd scris GNSS peste tot, e altceva?",
+   "Beidou și Galileo se pun?"
+  ],
+  "answer": "GPS e cel american, GLONASS e rusesc, Galileo european și BeiDou chinezesc; toate patru acoperă lumea. Japonia și India au sisteme regionale. GNSS e numele comun pentru toate. Un receptor care folosește mai multe vede mai mulți sateliți."
+ },
+ "gps-more-satellites": {
+  "ask": [
+   "De ce e mai bine cu mai mulți sateliți?",
+   "Mergea mai prost cu puțini sateliți",
+   "Ce e HDOP?",
+   "Contează că numărul sateliților se schimbă în timpul zilei?"
+  ],
+  "answer": "Mai mulți sateliți dau receptorului de unde alege și o împrăștiere mai bună pe cer. Contează împrăștierea: o descriu HDOP și PDOP, și mai mic e mai bine. Un număr mare, dar jos, după copaci sau clădiri, tot poate fi slab."
+ },
+ "gps-multipath": {
+  "ask": [
+   "Ce e multipath?",
+   "Poziția sare lângă hala mare",
+   "Semnalul ricoșează din lucruri",
+   "Lângă silozul cu acoperiș de tablă linia o ia razna"
+  ],
+  "answer": "Semnalele de la sateliți ricoșează din ziduri, hale, metal și apă, iar receptorul ia drumul mai lung drept adevărat. Poziția poate sări sau pierde RTK fix. Montați antena sus, cu vedere liberă, și conduceți manual aproape de obiectele mari care reflectă."
+ },
+ "gps-trees": {
+  "ask": [
+   "De ce pierd RTK sub copaci?",
+   "Cade fixul la marginea pădurii",
+   "Lângă perdeaua de copaci precizia se duce",
+   "Vede prin frunze?"
+  ],
+  "answer": "Copacii și clădirile blochează și reflectă semnalele, iar RTK trebuie să urmărească sateliții fără întreruperi. Trece în float și prinde iar fix când cerul se deschide. Fiți gata să conduceți manual acolo și verificați linia înainte să aveți încredere în ea."
+ },
+ "gps-solar-storm": {
+  "ask": [
+   "O furtună solară poate deranja GPS-ul?",
+   "Aurora boreală și RTK merge prost",
+   "Soarele strică semnalul azi?",
+   "Totul e setat ca de obicei, dar precizia e proastă în toată zona"
+  ],
+  "answer": "Da. O furtună puternică în atmosfera de sus poate crește erorile de la vreun metru la zeci de metri fără corecție și poate rupe RTK-ul. Verificați un buletin de vreme spațială, de exemplu de la NOAA. Dacă asta e, așteptați; nu schimbați reglajele."
+ },
+ "gps-sbas": {
+  "ask": [
+   "Ce sunt EGNOS și WAAS?",
+   "Corecție gratuită din satelit",
+   "Ajunge EGNOS la stropit?",
+   "Văd DGPS pe ecran, ce fel de corecție e?"
+  ],
+  "answer": "Sunt corecții gratuite trimise prin satelit: EGNOS în Europa, WAAS în America de Nord, altele în alte părți. De la o trecere la alta vă puteți aștepta la vreo 15 până la 30 cm, iar liniile se mută în timp. Bune la împrăștiat grosier, nu la rânduri."
+ },
+ "gps-ppp": {
+  "ask": [
+   "Ce e corecția PPP?",
+   "Corecție fără stație de bază",
+   "De ce se așază PPP așa greu?",
+   "Nu am bază aproape și nici semnal de telefon, ce fac?"
+  ],
+  "answer": "PPP corectează orbitele și ceasurile sateliților, deci nu trebuie bază în apropiere. Ajunge la decimetri până la câțiva centimetri, dar întâi trebuie să conveargă: de la câteva minute la o jumătate de oră sau mai mult, după serviciu. Așteptați asta înainte să faceți linii."
+ },
+ "rtk-float-to-fix": {
+  "ask": [
+   "Cât durează până prinde RTK fix?",
+   "După pornire stă tot pe float",
+   "Fixul vine și pleacă",
+   "Stau în curte pe float, aștept sau e ceva stricat?"
+  ],
+  "answer": "Cu cer liber și corecție bună, fixul vine de obicei în câteva secunde până la câteva minute. Dacă rămâne float, depărtați-vă de copaci și clădiri și vedeți că vin datele de corecție. O bază departe sau reflexiile îl încetinesc."
+ },
+ "rtk-base-distance": {
+  "ask": [
+   "Cât de departe poate fi baza RTK?",
+   "Baza e la 40 km, e bine?",
+   "Contează distanța până la stație?",
+   "Am ales o stație departe și fixul e nesigur"
+  ],
+  "answer": "Țineți-o cât mai aproape; vreo 10 până la 20 km e distanța comodă obișnuită pentru o bază. Eroarea crește cu distanța, iar fixul vine mai greu și e mai nesigur. Alegeți punctul de montare cel mai apropiat sau un serviciu RTK de rețea."
+ },
+ "rtk-correction-age": {
+  "ask": [
+   "Ce e vechimea corecției?",
+   "Vechimea tot crește",
+   "Numărul urcă și apoi se pierde RTK",
+   "Corecția a ajuns la treizeci de secunde și am pierdut fixul"
+  ],
+  "answer": "E timpul de când a ajuns la receptor ultima corecție bună. Normal stă la câteva secunde. Dacă tot crește, legătura prin internet sau radio e ruptă; după o limită, adesea 60 de secunde, receptorul nu o mai folosește."
+ },
+ "rtk-vrs": {
+  "ask": [
+   "Ce e VRS sau RTK de rețea?",
+   "Stație de bază virtuală",
+   "De ce îmi cere serviciul poziția?",
+   "Un singur punct de montare pentru toată țara, cum merge?"
+  ],
+  "answer": "Serviciul folosește mai multe stații și face corecții pentru locul unde sunteți, ca și cum ar fi o bază aproape. De aceea receptorul trebuie să trimită poziția la caster. Dacă trimiterea e oprită, un astfel de punct de montare poate să nu dea nimic."
+ },
+ "rtk-radio": {
+  "ask": [
+   "Pot folosi radio în loc de internet?",
+   "N-am semnal de telefon pe câmpuri",
+   "RTK prin radio de la baza mea",
+   "Cât ține legătura radio?"
+  ],
+  "answer": "Da, baza voastră poate trimite corecția prin radio. Are nevoie de drum bun: dealurile, copacii și clădirile taie raza, deci puneți antena radio cât mai sus. Ce frecvență și putere sunt voie, hotărăsc regulile de la voi."
+ },
+ "rtk-base-place": {
+  "ask": [
+   "Unde pun stația de bază?",
+   "Cel mai bun loc pentru antena bazei",
+   "Baza mea dă fix slab, unde o mut?",
+   "Vreau baza pe acoperișul fermei, la ce mă uit?"
+  ],
+  "answer": "Puneți-i antena sus, cu cer liber de jur împrejur, departe de acoperișuri de tablă, ziduri și copaci care reflectă. Țineți-o departe de emițătoare puternice și linii electrice. Prindeți-o țeapăn: dacă antena se mișcă și puțin, se mișcă și liniile voastre."
+ },
+ "rtk-base-position": {
+  "ask": [
+   "Cum aflu poziția bazei mele?",
+   "Coordonate pentru baza proprie",
+   "Ce latitudine și longitudine scriu în bază?",
+   "Măsor punctul unde stă baza"
+  ],
+  "answer": "Cel mai bine e un punct ridicat topografic sau coordonate măsurate cu corecție de la altă stație cunoscută. Apoi scrieți-le în bază ca poziție fixă. Orice eroare acolo mută toate pozițiile voastre cu atât."
+ },
+ "rtk-survey-in": {
+  "ask": [
+   "Ce e survey-in la bază?",
+   "Baza se măsoară singură",
+   "Baza tot face media și nu pornește",
+   "Cât durează survey in?"
+  ],
+  "answer": "Baza își face media propriei poziții înainte să trimită. E rapid, dar bun doar la un metru sau mai mult și poate ieși altfel data viitoare. Bun pentru azi; pentru linii pe care le păstrați, salvați o poziție fixă și folosiți-o mereu."
+ },
+ "rtk-base-moved": {
+  "ask": [
+   "S-au mutat liniile după ce am mutat baza",
+   "Am pus baza în alt loc și nimic nu se mai potrivește",
+   "Bază nouă, linii vechi",
+   "După iarnă toate câmpurile sunt cu jumătate de metru alături"
+  ],
+  "answer": "Pozițiile voastre se măsoară de la coordonatele bazei. Dacă baza s-a mutat, a fost măsurată din nou sau ați schimbat stația, totul se mută. Puneți la loc poziția veche dacă ați salvat-o, sau verificați pe un reper cunoscut și mutați liniile."
+ },
+ "gps-f9p-um982": {
+  "ask": [
+   "F9P sau UM982, care e diferența?",
+   "Ce cip de receptor e mai bun?",
+   "Unicore sau u-blox?",
+   "Cumpăr un receptor, ce deosebește cele două plăci?"
+  ],
+  "answer": "Ambele dau RTK la centimetru. u-blox F9P are o antenă pe modul, deci pentru direcție trebuie două module. Unicore UM982 ia două antene pe un modul și dă singur direcția. Verificați că aparatul și programul vostru îl acceptă pe cel cumpărat."
+ },
+ "gps-update-rate": {
+  "ask": [
+   "Ce frecvență GPS îmi trebuie?",
+   "Poziția vine doar o dată pe secundă",
+   "Tractorul pe ecran sare din loc în loc",
+   "Câți Hz la receptor?"
+  ],
+  "answer": "Pentru virat singur receptorul trebuie să dea cam 10 poziții pe secundă. La 1 pe secundă direcția reacționează târziu și harta sare. Verificați reglajele receptorului și încărcați în el configurația potrivită."
+ },
+ "gps-shaking-still": {
+  "ask": [
+   "Poziția sare când stau pe loc",
+   "Tractorul parcat se plimbă pe ecran",
+   "Stau, dar punctul joacă",
+   "Poziție nestabilă, ce verific?"
+  ],
+  "answer": "Vedeți dacă aveți RTK fix; fără el puțină plimbare e normală. Apoi verificați că antena vede cerul liber, nu reflectă nimic metalic aproape, vine corecția și receptorul e setat la 10 poziții pe secundă."
+ },
+ "el-multimeter-volts": {
+  "ask": [
+   "Cum măsor tensiunea?",
+   "Folosesc multimetrul pe tractor",
+   "Cum văd dacă ajunge curent la priză?",
+   "Unde pun firele și butonul la aparatul de măsură?"
+  ],
+  "answer": "Puneți aparatul pe volți curent continuu, firul negru în COM, roșu în borna V. Negrul la o masă curată sau la minusul bateriei, roșul pe punctul testat. Nu măsurați niciodată volți cu firul roșu în borna A: face scurtcircuit."
+ },
+ "el-continuity": {
+  "ask": [
+   "Cum testez un fir rupt?",
+   "Test cu bip la multimetru",
+   "E cablul ăsta rupt pe dinăuntru?",
+   "Un fir din mănunchi e rupt sub izolație, cum dovedesc?"
+  ],
+  "answer": "Întâi opriți curentul. Puneți aparatul pe continuitate, scoateți ambele capete din priză și atingeți câte un vârf la fiecare capăt al aceluiași fir. Bip înseamnă întreg, fără bip înseamnă rupt. Mișcați cablul cât ascultați."
+ },
+ "el-battery-voltage": {
+  "ask": [
+   "Ce tensiune trebuie să aibă bateria?",
+   "E descărcată bateria?",
+   "Încarcă alternatorul?",
+   "Electronica face figuri, verific bateria"
+  ],
+  "answer": "În repaus, cam 12,6 V e plină, 12,2 V cam la jumătate, 12,0 V sau mai puțin e aproape goală. Cu motorul pornit așteptați cam 13,5 până la 14,7 V; mult în afara lor, verificați încărcarea. La mașini de 24 V cifrele se dublează."
+ },
+ "el-voltage-drop": {
+  "ask": [
+   "Ecranul repornește când dau la cheie",
+   "La pornirea motorului totul se resetează",
+   "Tableta se stinge când învârte demarorul",
+   "Cade tensiunea la pornire"
+  ],
+  "answer": "Demarorul trage tensiunea în jos și electronica repornește. Verificați încărcarea bateriei, curățați și strângeți bornele de baterie și de masă și luați alimentarea direct de la baterie. Porniți întâi motorul, apoi ghidarea."
+ },
+ "el-drop-test": {
+  "ask": [
+   "Cum găsesc o masă proastă?",
+   "Testez o legătură la masă",
+   "Lumini slabe și senzori care dau prostii",
+   "Verific tresa de masă cu multimetrul"
+  ],
+  "answer": "Măsurați volții între minusul bateriei și masa piesei cât e pornită și consumă curent. Peste vreo 0,1 până la 0,2 V arată o masă proastă: desfaceți, curățați până la metal, strângeți și măsurați iar."
+ },
+ "el-fuse": {
+  "ask": [
+   "Tot arde o siguranță",
+   "Pot pune o siguranță mai mare?",
+   "Iar a sărit siguranța",
+   "Arde imediat ce pornesc cutia utilajului"
+  ],
+  "answer": "Nu puneți niciodată una mai mare și nu o șuntați: atunci poate arde firul. Schimbați-o cu una de aceeași valoare, iar dacă sare iar, găsiți scurtul sau suprasarcina. Căutați izolație roasă, apă în mufe și ce ați legat ultima dată."
+ },
+ "el-relay": {
+  "ask": [
+   "Cum testez un releu?",
+   "Releul face clic, dar nu se întâmplă nimic",
+   "E mort cubulețul ăsta negru?",
+   "Ce măsor la pinii 30 85 86 87?"
+  ],
+  "answer": "Pinii 85 și 86 sunt bobina, adesea cam 50 până la 120 de ohmi. Pinii 30 și 87 trebuie să fie deschiși în repaus și închiși când puneți 12 V pe bobină. Un clic singur nu dovedește contactele. Schimbarea cu un releu la fel e o probă rapidă."
+ },
+ "el-corroded-plug": {
+  "ask": [
+   "Mufa e verde și oxidată",
+   "A intrat apă într-un conector",
+   "Pini ruginiți, cum curăț?",
+   "Când plouă apare iar defectul, o mufă e verde înăuntru"
+  ],
+  "answer": "Opriți curentul, desfaceți mufa și lăsați-o să se usuce. Curățați pinii cu spray de contacte și o perie mică; schimbați bornele foarte mâncate. Etanșați bine; puțină vaselină dielectrică ajută, dar prea multă poate bloca contactul."
+ },
+ "el-crimp": {
+  "ask": [
+   "Cum leg bine două fire?",
+   "Sertizez sau răsucesc și izolez?",
+   "Firul reparat cedează iar după o săptămână",
+   "Pun terminale noi să țină la vibrații"
+  ],
+  "answer": "Folosiți terminalul potrivit grosimii firului și clește de sertizat, nu patent, apoi trageți ușor să verificați. Etanșați cu tub termocontractabil cu adeziv sau conector etanș. Prindeți cablul să nu se bălăngăne sau roadă."
+ },
+ "el-battery-safety": {
+  "ask": [
+   "Ce cablu scot întâi de la baterie?",
+   "Deconectez bateria în siguranță",
+   "Minusul întâi?",
+   "Scot bateria fără să sară scântei"
+  ],
+  "answer": "Scoateți întâi cablul de masă, de obicei minus, și puneți-l la loc ultimul. Așa nu sare scânteie dacă cheia atinge metalul. Purtați ochelari de protecție și țineți flacăra departe: bateriile dau gaz care poate exploda."
+ },
+ "el-weld": {
+  "ask": [
+   "Sudez pe tractorul cu electronică",
+   "Pot suda cu ghidarea montată?",
+   "Trebuie să sudez bara, ce scot din priză?",
+   "Strică sudura cutia de direcție?"
+  ],
+  "answer": "Scoateți cablurile bateriei și deconectați cutiile de comandă înainte să sudați, altfel curentul de sudură poate distruge electronica. Puneți cleștele de masă aproape de sudură. Citiți și manualele tractorului și ale cutiilor."
+ },
+ "el-water": {
+  "ask": [
+   "S-a udat electronica",
+   "Cutia e plină de apă",
+   "Am băgat apă cu pompa de spălat în cutie",
+   "A plouat prin acoperiș, pot s-o pornesc?"
+  ],
+  "answer": "Nu o porniți. Tăiați curentul, scoateți din priză, scurgeți și lăsați să se usuce complet, apoi verificați mufele de mizerie și oxid. Nu îndreptați pompa de spălat cu presiune spre cutii și conectori; garniturile îmbătrânesc și lasă apă."
+ },
+ "el-interference": {
+  "ask": [
+   "Direcția tresare când vorbesc la stație",
+   "Interferențe electrice",
+   "Volanul smucește când pornesc girofarul",
+   "Semnale cu zgomot"
+  ],
+  "answer": "Opriți pe rând lucrurile bănuite ca să-l găsiți. Țineți cablurile de senzor, antenă și date departe de cablurile de forță, motoare și antene radio; cel puțin 1 m față de o antenă de stație VHF e o țintă bună. Verificați și masele."
+ },
+ "el-fault-order": {
+  "ask": [
+   "De unde încep să caut un defect?",
+   "Nu merge nimic, ce fac întâi?",
+   "Ieri mergea, azi e pe jumătate mort",
+   "Pașii pentru o pană electrică"
+  ],
+  "answer": "Întrebați-vă ce s-a schimbat ultima dată. Apoi verificați în ordinea asta: curent și siguranță, masă, mufele și cablurile care se văd, și abia apoi cutia sau reglajele. Schimbați câte un lucru și probați iar."
+ },
+ "el-battery-drain": {
+  "ask": [
+   "Bateria se descarcă stând",
+   "Ceva consumă bateria peste noapte",
+   "După weekend nu mai pornește tractorul",
+   "Cum găsesc ce trage curent?"
+  ],
+  "answer": "Ceva rămâne pornit. Verificați că aparatul de ghidare e alimentat printr-un întrerupător. Ca să-l găsiți, puneți să se măsoare curentul la baterie cu totul oprit, apoi scoateți câte o siguranță până scade."
+ },
+ "el-can-60-ohm": {
+  "ask": [
+   "Cum verific rezistența pe magistrala CAN?",
+   "Ce număr trebuie între CAN high și CAN low?",
+   "Testez terminatoarele CAN",
+   "Magistrala ISOBUS e moartă, ce măsor?"
+  ],
+  "answer": "Cu curentul oprit, măsurați între CAN high și CAN low. Cam 60 de ohmi e bine: două rezistențe de capăt de 120 ohmi. Cam 120 înseamnă că una lipsește sau e ruptă, cam 40 una în plus, aproape zero un scurt, fără citire o linie întreruptă."
+ },
+ "el-ethernet-cable": {
+  "ask": [
+   "Nu e legătură pe cablul de rețea",
+   "Ledul de rețea stă stins",
+   "Cutia și tableta nu se văd",
+   "Cablu LAN stricat"
+  ],
+  "answer": "Un led stins înseamnă că nu e legătură fizică: vedeți că ambele capete au curent, împingeți mufele până fac clic și încercați alt cablu. Cablul de rețea poate avea până la 100 m, dar în cabină de vină sunt de obicei vibrațiile și pinii îndoiți."
+ },
+ "el-wifi-range": {
+  "ask": [
+   "WiFi-ul nu ajunge pe câmp",
+   "WiFi slab în cabină",
+   "Pierde rețeaua când închid ușile de metal",
+   "2,4 sau 5 GHz?"
+  ],
+  "answer": "WiFi vrea vedere directă; metalul, zidurile și distanța îl taie repede. 2,4 GHz ajunge de obicei mai departe decât 5 GHz. Pe câmp folosiți hotspotul unui telefon sau un modem în cabină, nu routerul de la fermă."
+ },
+ "el-usb-12v": {
+  "ask": [
+   "Nu legați deodată USB și 12 V",
+   "Scriu firmware pe placă prin USB",
+   "Pot băga laptopul cât cutia are curent?",
+   "Actualizez placa de direcție de pe tractor, e periculos?"
+  ],
+  "answer": "La placa obișnuită AgOpenGPS All-in-One, nu legați USB la Teensy cât placa are 12 V: poate strica lucruri. Opriți întâi cei 12 V, dacă placa nu a fost modificată pentru asta sau dacă nu folosiți un izolator USB."
+ },
+ "iso-what": {
+  "ask": [
+   "Ce e ISOBUS?",
+   "Explică-mi pe scurt ISOBUS",
+   "Ce înseamnă abțibildul ISOBUS?",
+   "La ce ajută erbicidatorul cu ISOBUS față de cel cu cutia lui?"
+  ],
+  "answer": "O limbă comună pentru tractoare, utilaje și terminale, stabilită în ISO 11783, ca un singur ecran să poată comanda utilaje de mărci diferite. Nu orice aparat are toate funcțiile: merge doar ce suportă toate piesele."
+ },
+ "iso-ut": {
+  "ask": [
+   "Ce e un Universal Terminal?",
+   "Ce înseamnă UT sau VT pe ecran?",
+   "De ce apare meniul utilajului pe ecranul meu?",
+   "Terminal virtual"
+  ],
+  "answer": "UT, numit și terminal virtual, e ecranul care arată paginile utilajului și primește atingerile voastre. Utilajul îi trimite paginile, așa că un terminal poate comanda multe utilaje."
+ },
+ "iso-task-controller": {
+  "ask": [
+   "Ce sunt TC-BAS, TC-GEO și TC-SC?",
+   "Nivelurile de Task Controller",
+   "Ce-mi trebuie pentru secțiuni automate pe ISOBUS?",
+   "Din cele trei, care e pentru doză variabilă?"
+  ],
+  "answer": "TC-BAS notează totalurile lucrului făcut. TC-GEO lucrează cu poziții, de exemplu hărți de aplicare. TC-SC comută secțiunile automat după poziție și suprapunere. Terminalul și utilajul trebuie să-l aibă amândouă pe cel dorit."
+ },
+ "iso-aux": {
+  "ask": [
+   "Comand utilajul din joystick",
+   "Ce e AUX-N?",
+   "Butoanele de pe manetă nu fac nimic la utilaj",
+   "Vreau să pliez rampa din joystickul tractorului"
+  ],
+  "answer": "Comanda auxiliară lasă un joystick sau o cutie de întrerupătoare să miște funcții ale utilajului; le alocați pe terminal. E una veche, AUX-O, și una nouă, AUX-N, și nu merg una cu alta. Ambele părți trebuie să se potrivească."
+ },
+ "iso-tim": {
+  "ask": [
+   "Ce e TIM?",
+   "Utilajul comandă tractorul",
+   "Presa să oprească singură tractorul",
+   "Cum poate un utilaj să schimbe viteza sau hidraulica?"
+  ],
+  "answer": "TIM, adică Tractor Implement Management, lasă utilajul să comande funcții ale tractorului, cum sunt viteza sau distribuitoarele. Tractorul și utilajul trebuie certificate pentru asta și se verifică între ele înainte să meargă. Fiți gata să preluați."
+ },
+ "iso-stop-button": {
+  "ask": [
+   "Ce e butonul de oprire ISOBUS?",
+   "La ce e butonul ISB din cabină?",
+   "Butonul mare roșu pentru utilaj",
+   "Oprire de urgență la utilaj"
+  ],
+  "answer": "ISB, butonul de scurtătură ISOBUS, oprește funcțiile utilajului chiar când pagina lui nu e pe ecran. Ce oprește diferă de la utilaj la utilaj, deci citiți-i manualul și probați. Nu e o oprire de urgență completă."
+ },
+ "iso-aef-database": {
+  "ask": [
+   "Merge utilajul meu cu tractorul meu?",
+   "Unde verific în baza de date AEF?",
+   "Compatibilitate ISOBUS",
+   "Vreau să știu înainte să cumpăr semănătoarea ce funcții merg"
+  ],
+  "answer": "Căutați în baza de date AEF ISOBUS, pe internet sau în aplicația ei: alegeți tractorul, terminalul și utilajul și arată ce funcții merg împreună. Produsele din listă sunt certificate; unul care lipsește poate merge, dar nu e dovedit."
+ },
+ "iso-connectors": {
+  "ask": [
+   "Ce mufe ISOBUS există?",
+   "Mufa rotundă cu 9 pini",
+   "Priza din spate și cea din cabină, diferența",
+   "Priză ISOBUS"
+  ],
+  "answer": "Utilajul se bagă în priza cu 9 pini cu desprindere din spate; se eliberează dacă se desface cupla. Priza din cabină e pentru un terminal sau o cutie în plus. Puneți capacul când nu o folosiți și țineți departe mizeria și apa."
+ },
+ "iso-no-show": {
+  "ask": [
+   "Utilajul nu apare pe ecran",
+   "L-am băgat în priză și ecranul e gol",
+   "Erbicidatorul e legat, dar nu vine nicio pagină",
+   "Nu găsesc utilajul ISOBUS"
+  ],
+  "answer": "Întâi așteptați: prima încărcare a unui utilaj poate dura câteva minute. Apoi verificați că mufa e blocată bine, pinii curați, contactul și curentul utilajului pornite, și siguranțele. Reporniți cu el în priză și vedeți că funcția UT e activată."
+ },
+ "iso-two-terminals": {
+  "ask": [
+   "Am două terminale ISOBUS",
+   "Utilajul se deschide pe ecranul greșit",
+   "Mut utilajul pe celălalt monitor",
+   "Aleg pe care ecran apare"
+  ],
+  "answer": "Fiecare terminal are un număr pe magistrală. Multe utilaje au un reglaj ca număr VT sau VT preferat, care alege unul. Setați-l în meniul utilajului sau opriți funcția de terminal pe ecranul nedorit."
+ },
+ "iso-isoxml": {
+  "ask": [
+   "Ce sunt ISO-XML și TASKDATA?",
+   "Încarc o sarcină de pe stick",
+   "Terminalul nu găsește fișierul cu lucrarea",
+   "Ce trebuie să fie pe stickul USB?"
+  ],
+  "answer": "ISO-XML e formatul ISOBUS pentru câmpuri și lucrări, cu fișierul principal TASKDATA.XML, de obicei într-un dosar numit TASKDATA. Puneți dosarul la începutul stickului. Dacă e refuzat, verificați ce versiune de format acceptă terminalul."
+ },
+ "iso-prescription": {
+  "ask": [
+   "Cum folosesc o hartă de aplicare?",
+   "Doză variabilă după hartă",
+   "Împrăștietorul să schimbe doza pe zone",
+   "Am harta cu zone de îngrășământ, ce-mi trebuie?"
+  ],
+  "answer": "Trebuie un utilaj care primește semnalul de doză, un terminal cu TC-GEO sau funcție proprie de hartă și harta într-un format pe care îl citește, ISO-XML sau shapefile. Verificați unitățile și doza implicită și urmăriți prima trecere."
+ },
+ "iso-non-isobus": {
+  "ask": [
+   "Utilajul meu nu are ISOBUS",
+   "Pot folosi un erbicidator vechi?",
+   "Control de secțiuni pe o mașină veche",
+   "Trec utilajul pe ISOBUS sau cumpăr altul?"
+  ],
+  "answer": "Ghidarea și harta de acoperire merg cu orice utilaj. Pentru secțiuni automate trebuie ventile electrice și un controler care primește comenzi: un calculator ISOBUS adăugat sau o cutie de secțiuni. Întrebați ce se potrivește la mașina voastră."
+ },
+ "tyre-pressure": {
+  "ask": [
+   "Ce presiune trebuie în cauciucurile tractorului?",
+   "Cauciucurile par moi, e bine?",
+   "Câți bari în roțile din spate?",
+   "Pun un utilaj greu, la cât umflu?"
+  ],
+  "answer": "Nu există o singură cifră. Aflați greutatea pe fiecare roată și luați presiunea din tabelul producătorului de anvelope pentru sarcina și viteza aceea. Pe câmp folosiți cea mai mică permisă de tabel, pentru aderență și mai puțină tasare. Verificați cu cauciucurile reci."
+ },
+ "tyre-pressure-road": {
+  "ask": [
+   "Presiune diferită la drum și pe câmp?",
+   "Umflu înainte să ies pe șosea?",
+   "Jumătate de zi pe drum, jumătate la arat, ce presiune?",
+   "Cauciucurile se tocesc repede pe asfalt"
+  ],
+  "answer": "Da, dacă așa zice tabelul anvelopei. Câmpul vrea presiune mică, să cruțe pământul și să prindă mai bine; drumul la viteză vrea mai mult, contra încingerii și uzurii. Prea puțin pentru sarcină sau viteză strică anvelopa. Reglați când schimbați lucrarea sau folosiți cifra pentru cazul mai greu."
+ },
+ "ballast": {
+  "ask": [
+   "Câtă greutate pun în față și în spate?",
+   "Fața se face ușoară când ridic",
+   "Îmi trebuie greutăți pe roți?",
+   "Cu semănătoarea în spate volanul nu mai are nimic"
+  ],
+  "answer": "Numai cât cere lucrarea. Orientativ, un tractor cu tracțiune și în față duce 35 până la 40 la sută din greutate în față, unul fără 25 până la 35. Un utilaj purtat cere mai mult în față, altfel nu puteți vira. Prea multă greutate arde motorină și tasează pământul. Cifrele sunt în manual."
+ },
+ "wheel-slip-measure": {
+  "ask": [
+   "Cum măsor patinarea roților?",
+   "Patinează prea mult roțile?",
+   "Cum socotesc alunecarea pe câmp?",
+   "Tractor vechi fără aparat de patinare"
+  ],
+  "answer": "Faceți un semn pe o roată din spate și puneți două repere pe câmp. Numărați rotațiile între ele cu utilajul în lucru, apoi cu el ridicat. Scădeți una din alta, împărțiți la prima și înmulțiți cu 100. Cu 10 rotații în lucru și 9 cu el ridicat iese 10 la sută."
+ },
+ "wheel-slip-value": {
+  "ask": [
+   "Cât patinaj e bine?",
+   "Roțile îmi patinează când trag",
+   "Patinare 20 la sută, ce fac?",
+   "Zero patinare e bine?"
+  ],
+  "answer": "Puțină patinare e bună: cam 8 până la 12 la sută cu tracțiune față, 10 până la 15 cu tracțiune spate, pe câmp. Mai mult înseamnă să puneți greutate, să scădeți presiunea în limitele tabelului sau să ușurați sarcina. Sub 8 la sută de obicei cărați prea multă greutate."
+ },
+ "power-hop": {
+  "ask": [
+   "Tractorul sare când trage",
+   "Galopează pe pământ uscat",
+   "Cum opresc săltatul sub sarcină?",
+   "Pe miriște uscată începe să țopăie tot tractorul"
+  ],
+  "answer": "Lăsați-l imediat mai moale, săltatul obosește transmisia. Apoi puneți toate cauciucurile la presiunea din tabel pentru greutatea pe fiecare punte. Dacă un tractor cu tracțiune față tot sare, măriți presiunea în față până la maximul anvelopei și țineți spatele jos. Verificați și împărțirea greutății."
+ },
+ "four-wheel-drive": {
+  "ask": [
+   "Când folosesc tracțiunea 4x4?",
+   "Pot lăsa dubla cuplată toată ziua?",
+   "Roțile din față se tocesc foarte repede",
+   "Trec cu remorca prin ud și apoi pe drum, las dubla?"
+  ],
+  "answer": "Cuplați când aveți nevoie de tracțiune: pământ ud sau afânat, tracțiune grea, pante, încărcător pe moale. Decuplați pe drum tare, unde roțile din față se tocesc repede și transmisia suferă. Cuplați cum zice manualul, nu la viteză de drum."
+ },
+ "diff-lock": {
+  "ask": [
+   "Când folosesc blocarea diferențialului?",
+   "O roată din spate se învârte și cealaltă stă",
+   "Blocajul de diferențial",
+   "Sunt împotmolit, calc direct pe blocare?"
+  ],
+  "answer": "Folosiți-o când o roată din spate începe să patineze, la viteză mică. Nu o cuplați cât o roată se învârte repede și cealaltă stă; întâi opriți roțile. Eliberați-o înainte să virați și nu o folosiți niciodată la viteză de drum, altfel nu puteți vira."
+ },
+ "hitch-draft-position": {
+  "ask": [
+   "Ce sunt controlul de efort și cel de poziție?",
+   "Ce manetă folosesc la arat?",
+   "Ridicătorul urcă și coboară tot timpul",
+   "Cositoarea se ridică și coboară singură"
+  ],
+  "answer": "Controlul de poziție ține ridicătorul la o înălțime: la cositori, împrăștietoare, erbicidatoare și transport. Controlul de efort ridică și coboară puțin ca tracțiunea să fie egală, la pluguri și cultivatoare. La poziție puneți maneta de efort jos de tot."
+ },
+ "top-link": {
+  "ask": [
+   "Cât de lung trebuie tirantul central?",
+   "Utilajul nu stă drept",
+   "Fața cultivatorului intră mai adânc decât spatele",
+   "În care gaură pun tirantul central?"
+  ],
+  "answer": "Lungiți-l sau scurtați-l până cadrul stă drept la adâncimea de lucru; lungimea bună diferă la fiecare utilaj. Contează și găurile de pe tractor: o gaură sus face controlul de efort mai sensibil, cea de jos e obișnuită fără el. Vedeți ambele manuale."
+ },
+ "implement-attach": {
+  "ask": [
+   "Cum cuplez în siguranță un utilaj purtat?",
+   "Bolțurile tiranților nu se potrivesc",
+   "Sunt singur și trebuie să prind împrăștietorul",
+   "Stau între ele cât dau cu spatele?"
+  ],
+  "answer": "Lucrați pe teren drept și tare. Nu stați niciodată între tractor și utilaj decât cu frâna de parcare trasă și opriți motorul înainte să puneți bolțurile. După cuplare ridicați încet și vedeți să nu se blocheze nimic, să nu atingă cabina ori să desfacă cardanul."
+ },
+ "pto-speed": {
+  "ask": [
+   "Priza de putere 540 sau 1000?",
+   "Cardanul nu intră pe butuc",
+   "Câte caneluri are cea de 540?",
+   "Pot folosi un adaptor la priza de putere?"
+  ],
+  "answer": "Folosiți turația pentru care e făcut utilajul, scrisă pe el sau în manual. Butucul de 540 are de obicei 6 caneluri, cel de 1000 are 20 sau 21. Nu puneți niciodată adaptor ca să le legați: o mașină de 540 mersă la 1000 se poate rupe și arunca piese."
+ },
+ "pto-shaft-length": {
+  "ask": [
+   "Cât de lung trebuie cardanul?",
+   "Cardanul bate când ridic",
+   "Trebuie să tai cardanul?",
+   "La viraj strâns aproape se desface"
+  ],
+  "answer": "Nu trebuie să ajungă niciodată la capăt și trebuie să rămână suprapus destul când e întins, pe toată cursa de ridicare și de viraj. Verificați încet, cu motorul oprit. Apărătorile să-l acopere la ambele lungimi și să rămână legate cu lanț. Scurtați numai după instrucțiunile producătorului cardanului."
+ },
+ "coupler-will-not-connect": {
+  "ask": [
+   "Cupla hidraulică nu intră",
+   "Furtunul nu vrea în priză",
+   "E presiune blocată în furtun",
+   "Furtunul a stat în soare și nu mai intră"
+  ],
+  "answer": "E presiune blocată. Coborâți utilajul, opriți motorul și mișcați maneta acelui distribuitor înainte și înapoi. Curățați ambele capete și împingeți-le. Și un furtun stat în soare ține presiune. Nu slăbiți niciodată o îmbinare sub presiune: uleiul intră prin piele."
+ },
+ "slow-lift": {
+  "ask": [
+   "Hidraulica e lentă sau slabă",
+   "Abia se ridică ridicătorul",
+   "La rece ridică, la cald nu",
+   "Încărcătorul nu mai are putere"
+  ],
+  "answer": "Verificați întâi nivelul de ulei, apoi filtrul hidraulic și sorbul. Mișcarea smucită înseamnă că trage aer: căutați scăpări pe partea de aspirație. Dacă uleiul și filtrele sunt bune, puneți să se testeze presiunea pompei și supapa de siguranță."
+ },
+ "hydraulic-oil-warm": {
+  "ask": [
+   "Trebuie să încălzesc uleiul hidraulic?",
+   "Hidraulica smucește dimineața la frig",
+   "Pornesc și plec direct pe ger?",
+   "Cât las tractorul să meargă la ger?"
+  ],
+  "answer": "Da. Lăsați motorul cam la jumătate de turație, fără sarcină, înainte de lucrul greu; la multe tractoare același ulei merge la cutie și ridicător, iar lucrul cu el rece le poate strica. La vreme blândă ajung câteva minute, la ger tare peste 20. Timpii sunt în manual."
+ },
+ "hydraulic-oil-hot": {
+  "ask": [
+   "Uleiul hidraulic se încinge tare",
+   "Avertisment de temperatură la hidraulică",
+   "Fierbe uleiul la încărcător",
+   "Ventilator hidraulic toată ziua, uleiul frige"
+  ],
+  "answer": "Nu țineți maneta după ce cilindrul a ajuns la capăt: uleiul trece forțat prin supapa de siguranță și se încinge. Curățați radiatorul de ulei și sitele, verificați nivelul și vedeți ca debitul și returul utilajului să fie ca în manualul lui."
+ },
+ "hydraulic-leak": {
+  "ask": [
+   "Cum găsesc în siguranță o scurgere hidraulică?",
+   "Picură ulei sub tractor",
+   "Iese un jet fin dintr-o conductă",
+   "Pot pipăi conducta cu mâna?"
+  ],
+  "answer": "Nu o căutați niciodată cu mâna: un jet cât un ac poate străpunge pielea. Opriți motorul, coborâți utilajul, descărcați presiunea, apoi uitați-vă. Pentru un jet plimbați o bucată de carton de-a lungul conductei. Schimbați furtunurile stricate, nu le cârpiți."
+ },
+ "save-fuel": {
+  "ask": [
+   "Cum consum mai puțină motorină?",
+   "Tractorul bea multă motorină",
+   "Merg în treaptă mare cu gaz puțin?",
+   "Grăpez cu tractor mare în plin, se poate mai ieftin?"
+  ],
+  "answer": "La tracțiune ușoară treceți într-o treaptă mai mare și lăsați gazul la 70 până la 80 la sută din turația nominală: adesea economisiți cam 10 la sută. Nu unde priza de putere cere turația ei. Dacă fumegă negru sau nu prinde la gaz, coborâți o treaptă."
+ },
+ "engine-does-not-crank": {
+  "ask": [
+   "Dau la cheie și nu se întâmplă nimic",
+   "Demarorul doar face clic",
+   "Motorul se învârte foarte greu",
+   "Tractor mort dimineața, se aprind becurile, dar nu pornește"
+  ],
+  "answer": "Verificați întâi siguranțele de pornire: ambreiaj sau frână apăsate, priza de putere oprită, manete în neutru, șoferul pe scaun. Clic sau învârtire lentă înseamnă baterie slabă ori cablu prost: curățați și strângeți bornele și încărcați. Nu scurtcircuitați niciodată bornele demarorului, tractorul vă poate călca."
+ },
+ "cranks-no-start": {
+  "ask": [
+   "Motorul se învârte, dar nu pornește",
+   "Dă la demaror și nu prinde",
+   "Bateria e bună și tot nu pornește",
+   "Ieri mergea, azi învârte și nu aprinde"
+  ],
+  "answer": "Verificați că are motorină și robinetul e deschis și scurgeți apa din decantor. Un filtru înfundat sau aer în conducte îl opresc și ele, mai ales după pană de motorină. La frig așteptați să se stingă becul de bujii. Nu dați mult la demaror; lăsați-l să se răcească între încercări."
+ },
+ "bleed-fuel": {
+  "ask": [
+   "Am rămas fără motorină, cum o aerisesc?",
+   "Aer în instalația de alimentare",
+   "Se oprește după ce am schimbat filtrul",
+   "Am umplut rezervorul gol și tot nu merge"
+  ],
+  "answer": "Umpleți rezervorul și deschideți robinetul. Multe tractoare au pompă de mână sau se aerisesc singure; altfel deschideți șurubul de aerisire de la filtru și pompați până nu mai ies bule. Nu slăbiți niciodată conductele de la injectoare: presiunea de acolo intră prin piele. Manualul arată șurubul."
+ },
+ "cold-start": {
+  "ask": [
+   "Cum pornesc un diesel pe ger?",
+   "Nu pornește la frig",
+   "Pot da cu spray de pornire?",
+   "Minus cincisprezece și tractorul vechi doar tușește"
+  ],
+  "answer": "Folosiți bujiile incandescente sau încălzitorul și așteptați becul, ori băgați în priză un încălzitor de bloc câteva ore. Țineți bateria încărcată și folosiți motorină și ulei de iarnă. Nu dați niciodată spray de pornire la un motor cu bujii incandescente sau încălzitor de aspirație: poate exploda."
+ },
+ "diesel-gelling": {
+  "ask": [
+   "Motorina s-a îngroșat de frig",
+   "Filtrul de motorină s-a parafinat",
+   "Pornește și moare după un minut pe ger",
+   "Pot încălzi filtrul cu flacără?"
+  ],
+  "answer": "Nu folosiți niciodată flacără sau lampă la filtru ori rezervor. Duceți tractorul la cald sau așteptați vreme mai blândă, apoi puneți un filtru nou. Umpleți cu motorină de iarnă înainte de ger; aditivul antigel ajută, dar se pune înainte să se parafineze."
+ },
+ "water-in-diesel": {
+  "ask": [
+   "E apă în motorină",
+   "Paharul decantorului e plin",
+   "Motorină tulbure în paharul de sticlă",
+   "Cum scot murdăria de sub filtru?"
+  ],
+  "answer": "Cu motorul oprit, deschideți dopul de sub decantor până curge motorină curată, apoi închideți ușor. Verificați zilnic. Dacă tot vine apă, rezervorul sau depozitul e contaminat. Țineți rezervoarele pline pe vreme rece și umedă, contra condensului."
+ },
+ "overheating": {
+  "ask": [
+   "Motorul se supraîncălzește, ce fac?",
+   "Acul de temperatură e în roșu",
+   "Ies aburi de sub capotă",
+   "La cosit pe căldură acul urcă sus de tot"
+  ],
+  "answer": "Opriți lucrul, parcați în siguranță și lăsați-l câteva minute la ralanti fără sarcină, apoi opriți-l. Nu deschideți bușonul radiatorului cât e cald: țâșnesc aburi care opăresc. După răcire verificați lichidul, cureaua ventilatorului și mizeria de pe site și radiator. Dacă lipsește lichidul sau cureaua, opriți imediat."
+ },
+ "radiator-cleaning": {
+  "ask": [
+   "Cum curăț radiatorul?",
+   "Sitele sunt pline de pleavă",
+   "La paie temperatura urcă în fiecare oră",
+   "Cum suflu praful din grilă?"
+  ],
+  "answer": "Întâi opriți motorul. Scoateți sitele și curățați-le, apoi vedeți radiatoarele din spate: se înfundă și cele de hidraulică și aer condiționat. Folosiți aer sau apă blând, un jet tare îndoaie lamelele. La praf verificați de mai multe ori pe zi."
+ },
+ "black-smoke": {
+  "ask": [
+   "Iese fum negru din eșapament",
+   "Fumegă negru sub sarcină",
+   "E grav fumul negru?",
+   "Scoate nori negri când trag discul greu"
+  ],
+  "answer": "Fumul negru înseamnă prea multă motorină pentru aerul tras. Coborâți o treaptă sau ușurați sarcina, apoi verificați filtrul de aer. Dacă tot fumegă, puneți să se verifice motorina și injectoarele."
+ },
+ "white-smoke": {
+  "ask": [
+   "Fum alb din eșapament",
+   "Scoate alb la pornire",
+   "Fumul miroase a motorină nearsă",
+   "Dimineața la frig iese alb, când mă îngrijorez?"
+  ],
+  "answer": "Puțin la pornire la rece, care trece la cald, de obicei nu e nimic. Fumul alb care rămâne poate fi motorină nearsă de la un injector stricat ori motorină proastă, sau antigel care intră în motor. Dacă scade nivelul antigelului, opriți și duceți-l la verificat."
+ },
+ "blue-smoke": {
+  "ask": [
+   "Fum albastru din eșapament",
+   "Motorul consumă ulei",
+   "Fumegă albăstrui și tot completez ulei",
+   "După schimbul de ulei scoate albastru, am pus prea mult?"
+  ],
+  "answer": "Fumul albastru e ulei ars. Verificați nivelul: prea mult ulei sau unul nepotrivit îl poate produce. Dacă nivelul e bun și continuă, segmenții sau simeringurile de supape pot fi uzate, deci puneți să fie verificat."
+ },
+ "oil-pressure-lamp": {
+  "ask": [
+   "S-a aprins becul de presiune la ulei",
+   "Canistra roșie de ulei aprinsă în lucru",
+   "A scăzut presiunea de ulei, pot ajunge acasă?",
+   "Lumina roșie de ulei a pâlpâit și a rămas aprinsă"
+  ],
+  "answer": "Opriți motorul imediat. Așteptați, apoi verificați nivelul de ulei pe teren drept și căutați scurgeri. Completați dacă e puțin. Dacă becul rămâne deși nivelul e bun, nu-l porniți: tractați-l sau chemați un mecanic, altfel motorul se poate distruge."
+ },
+ "warning-lamps": {
+  "ask": [
+   "Ce înseamnă becurile de avertizare?",
+   "S-a aprins un martor în bord",
+   "Trebuie să opresc pentru becul ăsta?",
+   "Un simbol portocaliu ciudat, dar merge bine"
+  ],
+  "answer": "Roșu înseamnă opriți acum și găsiți cauza, mai ales presiune de ulei, temperatură sau frâne. Galben sau portocaliu înseamnă atenție și verificat curând. Un bec rămas aprins după pornire trebuie verificat. Căutați simbolul în manual, mărcile diferă."
+ },
+ "charge-lamp": {
+  "ask": [
+   "Becul de baterie rămâne aprins",
+   "Alternatorul nu încarcă",
+   "Simbol roșu de baterie",
+   "Arde lumina de încărcare în lucru, pot continua?"
+  ],
+  "answer": "Alternatorul nu încarcă. Opriți curând și verificați cureaua ventilatorului: o curea ruptă sau slabă poate încinge și motorul, deci urmăriți temperatura. Verificați cablurile. Dacă cureaua e bună, reparați încărcarea înainte să se descarce bateria."
+ },
+ "power-loss": {
+  "ask": [
+   "Tractorul a pierdut din putere",
+   "Nu mai trage ca înainte",
+   "Motorul se îneacă sub sarcină",
+   "De câteva zile e moale și cedează la orice pantă"
+  ],
+  "answer": "Începeți cu aerul și motorina: verificați filtrul de aer și indicatorul lui, apoi motorina murdară sau puțină și filtrul de motorină. Dacă motorul e doar supraîncărcat, coborâți o treaptă sau ușurați sarcina."
+ },
+ "air-filter": {
+  "ask": [
+   "Cât de des curăț filtrul de aer?",
+   "Indicatorul filtrului de aer e roșu",
+   "Bat filtrul de roată în fiecare seară?",
+   "Suflu elementul filtrant cu aer"
+  ],
+  "answer": "Umblați la el când zice indicatorul sau manualul, nu din obișnuință: fiecare curățare îl poate strica. Nu-l bateți niciodată. Dacă îl suflați, presiune mică, cel mult vreo 2 bari, dinspre interior, apoi căutați găuri în lumină. Schimbați-l dacă e stricat sau după câteva curățări."
+ },
+ "adblue": {
+  "ask": [
+   "Ce trebuie să știu despre AdBlue?",
+   "A înghețat AdBlue-ul",
+   "Cum țin AdBlue-ul curat?",
+   "Poate sta bidonul în soare toată vara?"
+  ],
+  "answer": "Țineți-l închis, curat și ferit de soare, cel mai bine sub 25 de grade. Folosiți pâlnie și canistră numai pentru el, mizeria strică sistemul de evacuare. Îngheață pe la minus 11 și se poate folosi iar după dezgheț. Clătiți cu apă ce se varsă."
+ },
+ "adblue-in-diesel": {
+  "ask": [
+   "Am pus AdBlue în rezervorul de motorină",
+   "Lichid greșit în rezervor",
+   "Motorină în rezervorul de AdBlue",
+   "Din greșeală a intrat puțin lichid albastru, pot să-l ard?"
+  ],
+  "answer": "Nu porniți motorul sau opriți-l imediat dacă merge. AdBlue e mai mult apă și strică pompa și injectoarele. Puneți să se golească rezervorul și să se verifice sistemul. La fel dacă a ajuns motorină în rezervorul de AdBlue."
+ },
+ "dpf-regeneration": {
+  "ask": [
+   "Ce e regenerarea și pot s-o opresc?",
+   "Becul filtrului de particule clipește",
+   "Regenerare pe loc",
+   "Cere curățarea filtrului și sunt în miriște uscată"
+  ],
+  "answer": "Filtrul de evacuare își arde funinginea și se încinge foarte tare. Lăsați-l să termine când e sigur și nu tot amânați. Dacă cere curățare pe loc, întâi ieșiți în teren liber, departe de paie, culturi uscate și clădiri, și porniți-o cum zice manualul."
+ },
+ "greasing": {
+  "ask": [
+   "Cât de des trebuie să ung?",
+   "Care gresoare le ung?",
+   "Bolțurile scârțâie",
+   "Cum arată o rutină de gresat cu cap?"
+  ],
+  "answer": "Urmați schema din manual: pivoții punții față și fuzetele, tijele de ridicare, tiranții și crucile de cardan sunt puncte obișnuite, adesea la 50 de ore. Gresați mai des pe ud și noroi și după spălat. Puțin la fiecare ajunge."
+ },
+ "daily-check": {
+  "ask": [
+   "Ce verific în fiecare dimineață?",
+   "Înainte să plec cu tractorul",
+   "Verificarea de dinaintea pornirii",
+   "O rutină scurtă să n-am surprize pe câmp"
+  ],
+  "answer": "Dați ocol: bălți dedesubt, ulei de motor, antigel, ulei hidraulic și motorină, cauciucuri și piulițe de roți, curea, apărători și scutul prizei de putere, lumini, centură și stingător. Apoi probați frânele și direcția și urmăriți cum se sting becurile."
+ },
+ "winter-storage": {
+  "ask": [
+   "Cum depozitez tractorul peste iarnă?",
+   "O să stea nefolosit luni de zile",
+   "Cum pun mașina la iernat?",
+   "Tractorul nu se mișcă până la primăvară, ce-i fac?"
+  ],
+  "answer": "Curățați-l, umpleți rezervorul, verificați tăria antigelului și schimbați uleiul de motor vechi. Gresați și ungeți tijele goale ale cilindrilor. Umflați cauciucurile puțin mai tare. Încărcați bateria și țineți-o încărcată sau scoateți-o. Lăsați ambreiajul decuplat dacă manualul recomandă."
+ },
+ "battery-charging": {
+  "ask": [
+   "Cum încarc bateria tractorului?",
+   "S-a descărcat bateria de stat",
+   "Completez apa în baterie",
+   "O pot încărca în șopron închis peste noapte?"
+  ],
+  "answer": "Încărcați într-un loc aerisit, departe de scântei și flăcări: dă un gaz care poate exploda. Puneți și scoateți cleștii numai cu redresorul oprit. Nu încărcați niciodată o baterie înghețată. Dacă are elemente care se deschid, acidul să acopere plăcile; completați cu apă distilată."
+ },
+ "jump-start": {
+  "ask": [
+   "Cum pornesc tractorul cu cabluri?",
+   "Care cablu se pune întâi?",
+   "Ordinea cablurilor de pornire",
+   "Bateria e moartă și vecinul a venit cu o camionetă"
+  ],
+  "answer": "Numai la aceeași tensiune, mașinile să nu se atingă, în neutru, cu frâna trasă. Roșu la plusul descărcat, apoi la plusul ajutorului; negru la minusul ajutorului, apoi la metal gol pe tractorul mort, departe de bateria lui. Scoateți în ordine inversă. Nu porniți o baterie înghețată; porniți de pe scaun."
+ },
+ "air-conditioning": {
+  "ask": [
+   "Aerul condiționat nu răcește",
+   "În cabină e ca în cuptor",
+   "Condensator înfundat",
+   "De la recoltat suflă, dar abia mai rece ca afară"
+  ],
+  "answer": "Curățați sita condensatorului din față și filtrele de aer proaspăt și recirculare din cabină; înfundarea lor e cauza obișnuită. Verificați cureaua compresorului. Dacă tot e cald, puneți un om calificat să verifice freonul."
+ },
+ "cab-filter": {
+  "ask": [
+   "Ce filtru de cabină îmi trebuie la stropit?",
+   "Miroase a soluție în cabină",
+   "Filtru de cabină cu carbon",
+   "Ajunge filtrul de polen la tratamente?"
+  ],
+  "answer": "Un filtru de praf nu oprește vaporii. La stropit puneți filtru cu carbon activ, dacă îl cer cabina și eticheta produsului, și schimbați-l cum zice producătorul, adesea în fiecare sezon. Nu așteptați să miroasă. Păstrați-l în pungă."
+ },
+ "steering-play": {
+  "ask": [
+   "Cât joc la direcție e prea mult?",
+   "Volanul are joc",
+   "Direcția automată șerpuiește și volanul e moale",
+   "Învârt mult până se mișcă roțile, contează?"
+  ],
+  "answer": "Contează: jocul poate face direcția automată să rătăcească sau să caute. Mișcați volanul încet încolo și încoace și urmăriți fiecare îmbinare de la casetă la roți: tije, capete de bară, pivotul punții, butuci. Schimbați sau strângeți ce se mișcă înainte să reglați direcția."
+ },
+ "kingpin-wear": {
+  "ask": [
+   "Cum verific uzura punții față?",
+   "Roata din față joacă",
+   "Joc la pivoți",
+   "Cauciucurile față se tocesc ciudat și se aude o bătaie la viraj"
+  ],
+  "answer": "Parcați în siguranță, frâna trasă, motorul oprit, și sprijiniți puntea ca roata să stea în aer. Cu o rangă mișcați roata sus-jos și în lateral, urmărind pivoții, rulmentul și capetele de bară. Orice joc clar cere reparație; o gresare doar îl ascunde."
+ },
+ "wheel-nuts": {
+  "ask": [
+   "Când restrâng piulițele de roată?",
+   "O piuliță de roată e slăbită",
+   "La ce cuplu strâng roțile?",
+   "Am schimbat ecartamentul ieri, ajunge o strângere?"
+  ],
+  "answer": "După orice lucru la roți, restrângeți după primele ore de lucru și iar până rămân strânse, și verificați des la un tractor nou. Folosiți cheie dinamometrică și cifra din manual, diferă după model și punte. Nu mergeți niciodată cu o roată slăbită."
+ },
+ "towing": {
+  "ask": [
+   "Unde leg cablul de tractare?",
+   "Tractorul e împotmolit, îl trag afară",
+   "Pot lega lanțul de tirantul central?",
+   "Scot o remorcă grea din șanț, unde prind lanțul?"
+  ],
+  "answer": "Trageți numai de la bara de tracțiune sau de la punctul de tractare al producătorului. Niciodată de la tirantul central, puntea spate sau ceva mai sus de bară: tractorul se poate da peste cap într-o clipă. Trageți ușor, fără smucituri, și țineți lumea departe de lanț."
+ },
+ "trailer-coupling": {
+  "ask": [
+   "Cum cuplez și decuplez remorca în siguranță?",
+   "Prind remorca la tractor",
+   "Desprind remorca pe pantă",
+   "Dau singur cu spatele la remorcă, în ce ordine?"
+  ],
+  "answer": "Înainte să intrați între ele, trageți frâna de parcare, opriți motorul și luați cheia. După cuplare verificați că bolțul sau clichetul e blocat și trageți ușor de probă. Înainte de decuplare frânați și puneți cale la remorcă, să nu pornească."
+ },
+ "air-brakes": {
+  "ask": [
+   "Cum leg frânele pneumatice la remorcă?",
+   "Furtunul roșu și cel galben de aer",
+   "Frânele remorcii nu se deblochează",
+   "Remorcă mare cu două furtunuri, care unde?"
+  ],
+  "answer": "Întâi trageți ambele frâne de parcare. Curățați cuplele, legați galbenul, semnalul de frână, și apoi roșul, alimentarea. Dacă remorca se mișcă, scoateți imediat roșul. Lăsați să se facă aer și probați frânele înainte de drum. Decuplați doar cu frâna de parcare a remorcii trasă."
+ },
+ "air-tank-drain": {
+  "ask": [
+   "Trebuie să golesc rezervorul de aer?",
+   "Iese apă din butelia de aer",
+   "Îngheață frânele iarna",
+   "Frânele fac figuri pe ger, o fi apă?"
+  ],
+  "answer": "Da. Aerul comprimat lasă apă și ulei în rezervoare, care pot strica sau îngheța frânele. Deschideți regulat dopul de sub fiecare rezervor, zilnic pe umezeală sau ger, până iese doar aer, apoi închideți."
+ },
+ "slope-tractor": {
+  "ask": [
+   "Cum lucrez în siguranță pe pantă?",
+   "E un câmp tare abrupt",
+   "Mă răstorn pe coastă?",
+   "La vale cu remorca"
+  ],
+  "answer": "Puneți centura și mergeți numai cu un tractor cu cabină de siguranță. Ocoliți pantele ude sau înghețate și marginile de șanț. Întoarceți spre deal și coborâți drept, într-o treaptă mică aleasă sus, niciodată în punctul mort. Dacă aveți dubii, lăsați acel teren."
+ },
+ "power-line-contact": {
+  "ask": [
+   "Utilajul a atins linia electrică",
+   "Rampa s-a agățat în fire",
+   "Sar scântei din cablul de sus, ajutor",
+   "Am lovit firele de curent și stau în tractor"
+  ],
+  "answer": "Rămâneți în cabină și țineți pe toată lumea departe. Îndepărtați-vă de fire cu utilajul, dacă se poate. Sunați la compania de electricitate și la numărul de urgență. Numai dacă arde: săriți departe, cu picioarele lipite, nu atingeți niciodată utilajul și pământul în același timp și plecați în sărituri mici, cu picioarele lipite. Întoarceți-vă numai când vi se spune că linia e fără curent."
+ },
+ "power-line-avoid": {
+  "ask": [
+   "Cum mă feresc de liniile electrice aeriene?",
+   "Trece o linie peste câmpul meu",
+   "Stâlpi și fire pe deasupra",
+   "Cât de înalt poate fi utilajul sub cabluri?"
+  ],
+  "answer": "Găsiți liniile înainte să începeți și gândiți drumul și intrările în funcție de ele. Desfaceți sau strângeți rampele, basculați remorca și ridicați sarcinile departe de ele. Socotiți orice linie sub tensiune. Nu apreciați distanța din ochi: întrebați proprietarul liniei cât de aproape aveți voie."
+ },
+ "electric-shock": {
+  "ask": [
+   "Cineva s-a electrocutat",
+   "Încă ține cablul sub curent",
+   "Prim ajutor la electrocutare",
+   "Colegul e lipit de un prelungitor și nu-i dă drumul"
+  ],
+  "answer": "Sunați la numărul de urgență. Stați la mare distanță de o linie de înaltă tensiune. La priză sau cablu: nu atingeți omul cât e curent, întâi opriți curentul. Dacă nu puteți, stați pe ceva uscat și împingeți cablul la o parte cu o mătură de lemn uscată. Dacă nu respiră, începeți compresiile toracice. Chiar dacă totul pare bine: la medic."
+ },
+ "pto-entanglement": {
+  "ask": [
+   "Cineva e prins în cardan",
+   "Hainele s-au înfășurat pe ax",
+   "Ajutor, l-a tras priza de putere",
+   "Tata e prins la cardanul împrăștietorului"
+  ],
+  "answer": "Opriți motorul, scoateți cheia și sunați la numărul de urgență. Nu învârtiți niciodată axul înapoi cu motorul și lăsați descarcerarea pe seama salvatorilor. Apăsați tare pe sângerările puternice. Țineți omul cald și nemișcat. Dacă nu respiră, începeți compresiile toracice."
+ },
+ "pto-safety": {
+  "ask": [
+   "Cum mă feresc de priza de putere?",
+   "Apărătoarea de la cardan e ruptă",
+   "Pot să pășesc peste axul care se învârte?",
+   "Haine largi lângă cardan"
+  ],
+  "answer": "Axul înfășoară hainele în mai puțin de o secundă. Decuplați priza de putere și opriți motorul înainte să vă apropiați, să desfundați sau să reglați. Nu pășiți niciodată peste un ax care se învârte. Nu scoateți niciodată apărătorile și schimbați-le pe cele stricate. Purtați haine strânse și legați părul lung."
+ },
+ "unblock-machine": {
+  "ask": [
+   "S-a înfundat presa sau cositoarea, cum o desfund?",
+   "S-a blocat ceva în heder",
+   "Cum scot sfoara înfășurată?",
+   "Pot s-o las pornită și să trag?"
+  ],
+  "answer": "Nu trageți niciodată cât timp ceva se mai poate mișca. Decuplați transmisia, opriți motorul, luați cheia și așteptați să stea toate piesele. Sprijiniți părțile ridicate. Apoi desfundați, cu o unealtă unde se poate."
+ },
+ "under-raised-implement": {
+  "ask": [
+   "Pot să lucrez sub un utilaj ridicat?",
+   "Schimb brăzdarele la plug",
+   "Ajunge ridicătorul hidraulic să-l țină?",
+   "Mă bag sub heder"
+  ],
+  "answer": "Nu, cât timp îl ține doar hidraulica: poate coborî încet sau cădea brusc. Puneți-l pe capre sau butuci zdraveni, apoi opriți motorul și luați cheia înainte să intrați dedesubt."
+ },
+ "tractor-tipping": {
+  "ask": [
+   "Ce fac dacă tractorul începe să se răstoarne?",
+   "Se dă peste cap",
+   "Să sar din tractor?",
+   "Se ridică roțile din partea de sus"
+  ],
+  "answer": "Rămâneți în cabină, țineți strâns volanul și nu încercați să săriți. Centura vă ține în cadrul care vă apără, deci puneți-o înainte să se întâmple ceva. Fără cabină sau cadru de protecție nu vă apără nimic: nu mergeți pe pante. Nu luați niciodată scule nefixate în cabină: zboară peste tot."
+ },
+ "overturn-casualty": {
+  "ask": [
+   "Tractorul s-a răsturnat peste un om",
+   "E prins sub tractor",
+   "Tractor cu roțile în sus în șanț",
+   "Am găsit vecinul sub tractor, motorul merge"
+  ],
+  "answer": "Sunați la numărul de urgență. Apropiați-vă de tractor din partea de sus a pantei, niciodată din partea spre care se poate rostogoli, și feriți-vă de foc de la combustibilul vărsat. Opriți motorul dacă se poate fără pericol și blocați roțile ca să nu se rostogolească nimic. Nu ridicați tractorul, lăsați asta salvatorilor. Apăsați pe sângerări și urmăriți respirația."
+ },
+ "machine-fire": {
+  "ask": [
+   "Mi-a luat foc tractorul sau combina",
+   "Iese fum și flăcări din motor",
+   "Arde presa în câmp",
+   "Miroase a ars și văd foc la eșapament"
+  ],
+  "answer": "Opriți, stingeți motorul, coborâți și sunați la numărul de urgență. Folosiți stingătorul numai la un foc mic și cu drumul de ieșire în spate. Stați departe, în partea din care bate vântul, ca fumul și flăcările să se ducă de la voi: cauciucurile și conductele pot plesni."
+ },
+ "fire-prevention": {
+  "ask": [
+   "Cum feresc combina de foc?",
+   "Praf și pleavă adunate pe motor",
+   "Ce stingătoare să am la mine?",
+   "Rulment încins la recoltat"
+  ],
+  "answer": "Suflați zilnic pleava și praful, mai ales lângă eșapament și motor. Reparați scurgerile de motorină și ulei și căutați rulmenți încinși și fire stricate. Țineți două stingătoare pe combină și aveți aproape un tractor cu disc, să tăiați o fâșie care să oprească focul."
+ },
+ "oil-injection": {
+  "ask": [
+   "Mi-a intrat ulei hidraulic sub piele",
+   "O înțepătură de furtun cu presiune",
+   "Pistolul de gresat mi-a injectat mâna",
+   "E doar un punct mic și nu doare, trebuie doctor?"
+  ],
+  "answer": "Mergeți imediat la spital, chiar dacă pare mic și nu doare: trebuie operație, iar așteptarea vă poate costa mâna. Nu strângeți locul, nu puneți gheață, nu mâncați și nu beți nimic. Spuneți că a intrat ulei sub presiune mare și luați cu voi numele uleiului."
+ },
+ "chemical-in-eye": {
+  "ask": [
+   "Mi-a sărit substanță în ochi",
+   "Soluție de stropit în ochi",
+   "Mă arde rău ochiul, ajutor",
+   "Mi-a intrat îngrășământ lichid în ochi"
+  ],
+  "answer": "Țineți imediat ochiul sub apă care curge ușor, cel puțin 20 de minute, cu pleoapele deschise, așa încât apa să se scurgă departe de celălalt ochi. Scoateți lentilele de contact dacă ies ușor. Puneți pe cineva să sune între timp la numărul de urgență. Luați eticheta cu voi."
+ },
+ "chemical-on-skin": {
+  "ask": [
+   "Mi-am vărsat pesticid sau acid pe piele",
+   "Am hainele îmbibate de substanță",
+   "Arsură chimică",
+   "Mi-a curs soluția în cizmă"
+  ],
+  "answer": "Sunați la numărul de urgență. Dați jos cu mănuși hainele atinse și periați praful uscat de pe piele. Apoi clătiți cu multă apă curgătoare cam o oră. Nu puneți nimic altceva. Păstrați eticheta pentru doctor."
+ },
+ "slurry-gas": {
+  "ask": [
+   "Cineva a leșinat lângă bazinul de dejecții",
+   "Mă ia amețeala când amestec gunoiul lichid",
+   "Miroase a ouă stricate",
+   "Cum amestec laguna în siguranță?"
+  ],
+  "answer": "Nu intrați: cei care intră să ajute mor și ei. Stați la aer curat, sunați la numărul de urgență și spuneți că e gaz de la dejecții. Înainte de amestecat alegeți o zi cu vânt, scoateți oamenii și animalele, deschideți tot și stați departe primele 30 de minute. Nu vă puteți bizui pe nas."
+ },
+ "silo-gas": {
+  "ask": [
+   "E periculos gazul din siloz după umplere?",
+   "Ceață galbenă sau miros de clor la siloz",
+   "Când pot urca în siloz?",
+   "Vrem să nivelăm porumbul din silozul turn"
+  ],
+  "answer": "Da, poate omorî, iar răul se poate arăta abia după câteva ore. Gazul se face în primele trei săptămâni de la umplere: stați afară și aerisiți silozul înainte să intre cineva. Dacă l-ați inspirat, mergeți imediat la doctor, chiar dacă vă simțiți bine. Dacă zace cineva acolo, nu intrați: sunați la numărul de urgență."
+ },
+ "grain-bin": {
+  "ask": [
+   "Pot intra în buncărul cu cereale?",
+   "Boabele au făcut pod și nu curg",
+   "Cineva se scufundă în grâu",
+   "Gura de golire e înfundată, cobor să împung?"
+  ],
+  "answer": "Nu: cerealele care curg vă trag dedesubt în câteva secunde, iar o crustă se poate rupe. Opriți melcul, blocați-l și desfundați din afară. Dacă cineva e prins în cereale: melcul oprit, nu intrați, sunați la numărul de urgență și lăsați ventilatorul de aerare să meargă fără căldură."
+ },
+ "heatstroke": {
+  "ask": [
+   "Cineva a făcut insolație",
+   "E buimac și foarte fierbinte",
+   "Mă simt amețit și rău de la căldură",
+   "Nu mai transpiră și vorbește aiurea"
+  ],
+  "answer": "Buimac, piele fierbinte, convulsii sau leșin: sunați la numărul de urgență, duceți-l la umbră și răciți-l imediat cu cârpe ude și făcându-i vânt. Dacă leșină, dar respiră, întoarceți-l pe o parte. Dacă doar amețește și transpiră: umbră, apă de băut, răcoriți pielea și sunați dacă nu e mai bine după 30 de minute."
+ },
+ "sting-allergy": {
+  "ask": [
+   "M-a înțepat o viespe și mă umflu",
+   "Alergie la înțepătură de albină",
+   "Mi se închide gâtul după înțepătură",
+   "Mi se umflă buzele și respir greu"
+  ],
+  "answer": "Respirație grea, gât sau limbă umflată sau senzație de leșin: folosiți imediat stiloul injector cu adrenalină, dacă există, și sunați la numărul de urgență. Culcați-vă cu picioarele sus, sau stați în șezut dacă respirați greu, și nu vă ridicați. Scoateți din piele acul insectei. Dacă nu e mai bine după 5 minute, folosiți al doilea stilou."
+ },
+ "severe-bleeding": {
+  "ask": [
+   "Sângerare puternică, ce fac?",
+   "M-am tăiat adânc și nu se oprește",
+   "Țâșnește sângele",
+   "M-am tăiat în cuțitul cositorii și sunt singur"
+  ],
+  "answer": "Apăsați tare pe rană cu o cârpă curată și nu dați drumul. Sunați la numărul de urgență, cu telefonul pe difuzor. Lăsați în rană ce e înfipt și apăsați pe lângă. Dacă se îmbibă cârpa, luați alta și apăsați mai tare. Dacă un braț sau un picior tot sângerează rău, întrebați la telefon de garou."
+ },
+ "burns": {
+  "ask": [
+   "Cum tratez o arsură?",
+   "M-am ars în eșapamentul încins",
+   "M-am opărit cu apa din radiator",
+   "Am atins galeria și se face bășică, dau cu unsoare?"
+  ],
+  "answer": "Țineți locul 20 de minute sub apă rece care curge. Scoateți inelele și hainele de acolo, dar nu ce s-a lipit. Apoi puneți lejer folie alimentară. Fără cremă, fără unt, nu spargeți bășicile. Dacă e mare, adâncă, pe față sau de la curent ori chimicale, sunați la numărul de urgență."
+ },
+ "working-alone": {
+  "ask": [
+   "Lucrez singur, cum fiu în siguranță?",
+   "Nu știe nimeni unde sunt",
+   "N-am semnal la telefon pe câmp",
+   "Stropesc târziu și departe, ce stabilesc acasă?"
+  ],
+  "answer": "Spuneți cuiva unde mergeți și când vă întoarceți și stabiliți ore la care dați de veste și ce se face dacă n-ați dat. Să aveți cu ce chema ajutor dacă vă răniți. Lăsați treburile riscante, cum sunt cele la bazine sau dejecții, pentru când e cineva cu voi."
+ },
+ "children": {
+  "ask": [
+   "Pot lua copilul cu mine în tractor?",
+   "Copiii se joacă prin curte",
+   "Pasager în cabină",
+   "Băiețelul vrea să stea lângă mine când conduc"
+  ],
+  "answer": "Copiii mici nu au ce căuta pe tractor: cad, vă distrag sau ating o manetă. În multe țări legea interzice. Dați-le un loc îngrădit de joacă, departe de lucru. Când plecați de lângă un utilaj, coborâți totul, trageți frâna și luați cheia."
+ },
+ "thunderstorm": {
+  "ask": [
+   "Fulgeră și eu sunt în câmp",
+   "Vine furtuna",
+   "E sigură cabina la trăsnet?",
+   "Tună și am tractor vechi fără cabină"
+  ],
+  "answer": "Opriți-vă și intrați într-o clădire sau într-o cabină metalică închisă, cu geamurile închise, și nu atingeți metalul. Un tractor deschis nu vă apără: plecați de lângă el. Țineți-vă departe de copaci, stâlpi și garduri de sârmă. Reluați la 30 de minute după ultimul tunet."
+ },
+ "road-wide-implement": {
+  "ask": [
+   "Ce verific înainte să ies pe drum?",
+   "Utilaj lat pe șosea",
+   "Trebuie să blochez pedalele de frână?",
+   "Duc cultivatorul lat prin sat pe înserat"
+  ],
+  "answer": "Strângeți și blocați utilajul, legați pedalele de frână între ele, scoateți blocarea diferențialului, puneți bolțurile. Lumini, girofar și placa de vehicul lent curate și la vedere. Țineți greutate în față, pentru direcție. Încetiniți înainte de curbe. Regulile de lățime, însoțire și iluminare țin de țara voastră."
+ },
+ "tiredness": {
+  "ask": [
+   "Sunt frânt, dar lucrul trebuie făcut",
+   "Mi se închid ochii la volan",
+   "Zile lungi la recoltat",
+   "Cu direcția automată mă ia somnul noaptea"
+  ],
+  "answer": "Opriți-vă când vă fuge atenția: oboseala vă încetinește reacțiile. Un pui de somn de vreo 20 de minute ajută, apoi treziți-vă bine înainte de o treabă riscantă. Mare grijă la sfârșitul zilei și între 2 și 6 dimineața și împărțiți munca."
+ },
+ "cpr": {
+  "ask": [
+   "Cineva nu mai respiră",
+   "Cum fac compresiile toracice?",
+   "I s-a oprit inima, ce fac?",
+   "Tata zace, nu răspunde și nu respiră"
+  ],
+  "answer": "Sunați la numărul de urgență, cu telefonul pe difuzor. Așezați omul pe spate, puneți ambele mâini pe mijlocul pieptului și apăsați 5 până la 6 cm adânc, de două ori pe secundă, fără pauză. Trimiteți pe cineva după un defibrilator: aparatul vă spune ce să faceți. Continuați până vine ajutorul."
+ },
+ "unconscious": {
+  "ask": [
+   "Cineva e inconștient, dar respiră",
+   "Poziția laterală de siguranță",
+   "A leșinat și nu se trezește",
+   "A căzut din remorcă și nu răspunde, dar respiră"
+  ],
+  "answer": "Sunați la numărul de urgență. Întoarceți omul pe o parte, cu capul dat pe spate, ca să rămână căile respiratorii libere; după o cădere țineți capul și spatele pe aceeași linie. Urmăriți respirația tot timpul: dacă se oprește, întoarceți-l pe spate și începeți compresiile toracice. Nu-i dați nimic de băut."
+ },
+ "heart-attack": {
+  "ask": [
+   "O fi infarct?",
+   "Mă doare în piept",
+   "Apăsare în piept, mă doare brațul și transpir",
+   "Vecinul se ține de piept și s-a făcut cenușiu"
+  ],
+  "answer": "Durere apăsătoare în piept, adesea spre braț, gât sau falcă, transpirație, respirație grea: sunați acum la numărul de urgență. Opriți tractorul, așezați-vă, rezemați-vă și nu mai faceți nimic. Nu vă urcați la volan. Dacă omul leșină și nu respiră, începeți compresiile toracice."
+ },
+ "stroke": {
+  "ask": [
+   "O fi accident vascular cerebral?",
+   "Îi cade gura într-o parte",
+   "Deodată vorbește fără noimă",
+   "Tata nu poate ridica un braț și abia îl înțeleg"
+  ],
+  "answer": "Puneți omul să zâmbească, să ridice ambele brațe și să spună o propoziție. Dacă îi cade gura într-o parte, îi scapă un braț în jos sau vorbele sunt încâlcite, sunați imediat la numărul de urgență, chiar dacă trece. Țineți minte când a început. Nu-i dați nimic de mâncat sau de băut."
+ },
+ "choking": {
+  "ask": [
+   "Cineva se îneacă cu mâncare",
+   "I-a rămas ceva în gât",
+   "Mânca și acum nu poate respira",
+   "A înghițit greșit și nu trage aer"
+  ],
+  "answer": "Dacă poate tuși, lăsați-l să tușească. Dacă nu, aplecați-l în față și dați cinci lovituri zdravene între omoplați, apoi cuprindeți-l din spate, cu pumnul deasupra buricului, și dați cinci smucituri tari spre interior și în sus. Alternați loviturile și smuciturile și sunați la numărul de urgență. La bebeluș, niciodată smucituri de burtă, ci cinci apăsări pe mijlocul pieptului. Dacă leșină, începeți compresiile toracice."
+ },
+ "choking-baby": {
+  "ask": [
+   "Mi se îneacă bebelușul",
+   "Se sufocă bebelușul",
+   "Bebelușul a înghițit ceva, se învinețește și nu scoate niciun sunet",
+   "Ce fac dacă se îneacă un bebeluș sub un an?"
+  ],
+  "answer": "Așezați bebelușul cu fața în jos pe coapsa dumneavoastră, pe lungime, țineți-i capul, mai jos decât corpul, și dați cinci lovituri scurte și ferme între omoplați cu podul palmei. Apoi întoarceți-l cu fața în sus și, cu două degete, apăsați de cinci ori, scurt și ferm, pe mijlocul pieptului. Continuați alternativ și sunați la numărul de urgență. Nu apăsați niciodată pe burtă. Dacă leșină, spuneți asta la telefon: vi se va spune ce să faceți."
+ },
+ "broken-bone": {
+  "ask": [
+   "Cred că e rupt osul",
+   "Și-a rupt piciorul",
+   "M-a lovit vaca și brațul stă strâmb",
+   "A căzut și nu poate călca"
+  ],
+  "answer": "Țineți locul nemișcat, cum stă, și sprijiniți-l cu o haină sau o pernă mai sus și mai jos de fractură. Nu-l îndreptați niciodată. Apăsați o cârpă curată pe rana care sângerează. Dacă nu se poate mișca, dacă se vede osul sau dacă mâna ori laba piciorului e amorțită, sunați la numărul de urgență. Altfel mergeți la spital și nu mâncați și nu beți nimic."
+ },
+ "hypothermia": {
+  "ask": [
+   "Cineva e înghețat de frig",
+   "A căzut în apă rece ca gheața",
+   "Tremură de nu se mai oprește, cum îl încălzesc?",
+   "L-am găsit în zăpadă și e somnoros"
+  ],
+  "answer": "Duceți omul la cald sau la adăpost de vânt, scoateți hainele ude și înveliți-l, și pe cap. Dacă e treaz de tot, dați-i o băutură caldă fără alcool și ceva dulce. Fără baie fierbinte, fără frecat. Dacă e buimac sau somnoros, sunați la numărul de urgență."
+ },
+ "soil-dry-enough": {
+  "ask": [
+   "E destul de uscat pământul să intru?",
+   "A plouat toată săptămâna, pot intra pe câmp?",
+   "E prea ud de lucrat?",
+   "Cum știu că e bun de arat?"
+  ],
+  "answer": "Săpați până la adâncimea de lucru și strângeți un pumn. Dacă îl puteți rula într-un fir subțire cam de 3 mm fără să se sfărâme, stați afară: l-ați mânji și tasa. Dacă se sfărâmă, e bun. Verificați și sub suprafață, o coajă uscată poate ascunde pământ ud."
+ },
+ "compaction-signs": {
+  "ask": [
+   "Cum văd tasarea solului?",
+   "Stă apa pe urmele de roți",
+   "Pământ tare ca piatra, rădăcinile merg lateral",
+   "Fâșii slabe în fiecare an, pământ ca o cărămidă"
+  ],
+  "answer": "Căutați apă stând pe urme și la capete, bulgări care rămân tari și plante slabe sau neuniforme. Săpați o groapă: un strat îndesat și rădăcini care o iau în lateral o arată. O vergea împinsă în pământ umed simte și ea stratul tare."
+ },
+ "compaction-prevent": {
+  "ask": [
+   "Cum evit tasarea pământului?",
+   "Utilajele îmi strică pământul",
+   "Cum să nu se facă beton?",
+   "Mașini grele tot sezonul, cum stricăm cât mai puțin?"
+  ],
+  "answer": "Mai ales nu intrați pe pământ ud. Mergeți pe aceleași urme, fiindcă cel mai mult rău îl face prima trecere. Țineți cauciucurile la cea mai mică presiune permisă de producător și lăsați remorcile de cereale și camioanele la marginea câmpului."
+ },
+ "axle-load": {
+  "ask": [
+   "Osia grea tasează subsolul?",
+   "E prea grea remorca încărcată pentru câmp?",
+   "Cât de grea poate fi o punte?",
+   "Cu cauciucuri late nu mai contează greutatea dedesubt?"
+  ],
+  "answer": "Presiunea mică în cauciucuri apără mai ales stratul de sus. În adânc contează greutatea pe fiecare punte. Pe sol umed încercați să stați sub vreo 6 tone pe punte; pe la 10 tone tasează aproape sigur subsolul, iar paguba rămâne ani de zile."
+ },
+ "plough-pan": {
+  "ask": [
+   "Ce fac cu talpa plugului?",
+   "Strat tare chiar sub adâncimea de arat",
+   "Să scarific sau nu?",
+   "La treizeci de centimetri e ca o podea"
+  ],
+  "answer": "Întâi săpați și aflați cât de adânc e stratul tare. Afânați doar când pământul e uscat și numai puțin sub talpă. Pământul afânat se tasează iar ușor, deci schimbați cauza: lucrat pe ud, aceeași adâncime în fiecare an, trafic greu."
+ },
+ "spade-test": {
+  "ask": [
+   "Cum fac testul cu cazmaua?",
+   "Vreau să văd structura pământului",
+   "Cum văd dacă solul e sănătos fără laborator?",
+   "Judec pământul doar cu o lopată"
+  ],
+  "answer": "Când pământul e umed, scoateți un calup cât o cazma și desfaceți-l cu mâna. Bulgărași mici și rotunzi, pori și multe rădăcini sunt de bine. Bulgări mari, colțuroși, îndesați, care se rup greu, sunt de rău. Comparați un loc bun, ca marginea de câmp, cu unul slab."
+ },
+ "soil-texture-feel": {
+  "ask": [
+   "Cum aflu tipul de sol cu mâna?",
+   "E argilă sau lut?",
+   "Test cu degetele pentru pământ",
+   "Cât de greu e pământul meu, fără analize?"
+  ],
+  "answer": "Udați puțin pământ, frământați-l neted și scoateți o panglică între degetul mare și arătător. Nisipul nu face nimic, lutul una scurtă de vreo 2,5 cm, argila una lungă de 5 cm sau mai mult. Analiza de laborator dă cifra exactă."
+ },
+ "sand-or-clay": {
+  "ask": [
+   "Ce înseamnă tipul meu de sol pentru lucru?",
+   "Diferența între pământ nisipos și argilos",
+   "Pământ greu sau ușor",
+   "De ce vecinul seamănă mai devreme?"
+  ],
+  "answer": "Nisipul se scurge repede, se încălzește devreme și e uscat și sărac. Argila ține apa și hrana, dar se încălzește încet, se mânjește când e udă și e tare când e uscată. Praful e roditor, dar se tasează și face ușor coajă. Lutul e cel mai ușor de lucrat."
+ },
+ "crust": {
+  "ask": [
+   "S-a făcut coajă după ploaie mare",
+   "Plantulele nu răsar prin crustă",
+   "S-a copt pământul după furtună",
+   "A turnat după semănat, fac ceva?"
+  ],
+  "answer": "Dezgropați câteva plantule să vedeți dacă sunt blocate sub coaja tare. O trecere ușoară cu sapa rotativă sau o unealtă la fel de ușoară poate sparge crusta. Faceți-o devreme, blând, și verificați în urmă să nu trageți sau să tăiați plante."
+ },
+ "ph-target": {
+  "ask": [
+   "Ce pH trebuie să aibă solul?",
+   "E prea acid pământul meu?",
+   "pH pentru grâu și iarbă",
+   "La analiză am 5,4, e problemă?"
+  ],
+  "answer": "Pentru cele mai multe culturi pe sol mineral țintiți cam 6,5, pentru pajiște cam 6 până la 6,3. Sfecla de zahăr, orzul și trifoiul vor până la 7. Pe turbă merge mai jos, cam 5,3 până la 6. Dați var dacă analiza arată că sunteți sub."
+ },
+ "liming": {
+  "ask": [
+   "Cum aplic amendamentul cu var?",
+   "Cât var dintr-o dată?",
+   "Am mult de văruit, pun tot o dată?",
+   "Împrăștii var pe câmpul acid"
+  ],
+  "answer": "Luați-vă după o analiză recentă. Încorporați varul în pământul lucrat. Unde nu lucrați, ca la pajiște, nu dați mai mult de vreo 7,5 t/ha odată, restul mai târziu. Țineți ureea și gunoiul lichid departe de varul proaspăt, altfel se pierde azot."
+ },
+ "soil-sampling": {
+  "ask": [
+   "Cum iau o probă de sol?",
+   "Probă de pământ pentru laborator",
+   "Câte înțepături și cât de adânc?",
+   "Vreau analiza întregului câmp, cum adun proba?"
+  ],
+  "answer": "Mergeți în zigzag, luați 15 până la 20 de carote la adâncimea de lucru și amestecați-le într-o probă. Prelevați separat porțiunile diferite și ocoliți locurile ciudate. La no-till sau pajiște luați și una de suprafață pentru pH. Repetați la 2 până la 5 ani, mai des pe nisip sau la recolte mari."
+ },
+ "humus": {
+  "ask": [
+   "Cum cresc humusul?",
+   "Pământul obosește și se albește",
+   "Materie organică în sol",
+   "Se lasă și se usucă mai repede, ce-l învie?"
+  ],
+  "answer": "Dați înapoi mai mult decât luați: lăsați resturile, împrăștiați gunoi, semănați culturi de acoperire, iarbă sau trifoi în asolament și lucrați mai puțin. Ține apa și bulgărașii legați. Durează ani, nu un sezon."
+ },
+ "lack-nitrogen": {
+  "ask": [
+   "Cum arată lipsa de azot?",
+   "Cultura e palidă și se îngălbenește de jos",
+   "Frunzele de jos se fac galbene",
+   "Tot câmpul e verde deschis și frunzele bătrâne pier"
+  ],
+  "answer": "Plantele sunt palide și mici, iar frunzele bătrâne, de jos, se îngălbenesc întâi. Pământul ud, rece sau tasat poate arăta la fel, deci săpați și vedeți rădăcinile și confirmați cu analiză de frunză sau sol."
+ },
+ "lack-phosphorus": {
+  "ask": [
+   "Cum arată lipsa de fosfor?",
+   "Frunze violet la porumb",
+   "Frunze închise și roșiatice",
+   "Cultura tânără e pipernicită, cu nuanță mov"
+  ],
+  "answer": "Plantele rămân pipernicite, iar frunzele bătrâne se fac verde închis, cu vârfuri și margini roșiatice sau violet, apoi pier. Confirmați cu analiză de sol sau frunză înainte să cheltuiți, fiindcă și alt stres poate colora frunzele."
+ },
+ "lack-potassium": {
+  "ask": [
+   "Cum arată lipsa de potasiu?",
+   "Marginea frunzelor pare arsă",
+   "Frunzele bătrâne au bordură maro",
+   "Jos sunt galbene pe margine și apoi se usucă"
+  ],
+  "answer": "De obicei marginile frunzelor bătrâne se îngălbenesc, apoi devin maro și uscate, iar mijlocul rămâne verde. Seceta, sarea sau arsurile de la stropit pot arăta la fel, deci confirmați cu analiză de sol sau frunză."
+ },
+ "lack-sulphur": {
+  "ask": [
+   "Cum arată lipsa de sulf?",
+   "Frunzele noi sunt galbene, cele vechi verzi",
+   "Duce rapița lipsă de sulf?",
+   "Seamănă cu lipsa de azot, dar la frunzele tinere"
+  ],
+  "answer": "Frunzele cele mai tinere, de sus, devin palide sau galbene, pe când lipsa de azot începe la frunzele bătrâne de jos. O analiză de frunză spune sigur."
+ },
+ "lack-magnesium": {
+  "ask": [
+   "Cum arată lipsa de magneziu?",
+   "Dungi galbene între nervurile verzi",
+   "Frunze marmorate galbene",
+   "Nervurile rămân verzi și între ele se îngălbenește"
+  ],
+  "answer": "La frunzele bătrâne țesutul dintre nervuri se îngălbenește, iar nervurile rămân verzi. Urcă în sus dacă se agravează. Verificați cu analiză de sol sau frunză."
+ },
+ "rotation-why": {
+  "ask": [
+   "De ce să rotesc culturile?",
+   "Pot pune grâu după grâu?",
+   "Aceeași cultură în fiecare an, e rău?",
+   "Câștig cel mai mult dintr-una, de ce să schimb?"
+  ],
+  "answer": "Altă cultură ia gazda multor boli, dăunători și buruieni, așa că se răresc. Leguminoasele lasă azot, rădăcinile diferite deschid pământul și producția se ține mai bine. Alegeți culturi care nu au aceleași necazuri."
+ },
+ "cover-crop-end": {
+  "ask": [
+   "Când distrug cultura de acoperire?",
+   "Cultura de acoperire e înaltă înainte de porumb",
+   "Cu cât înainte de semănat să fie moartă?",
+   "Las secara contra buruienilor, strică dacă o las mult?"
+  ],
+  "answer": "Cam cu două săptămâni înaintea porumbului unde primăvara e caldă, 6 până la 8 săptămâni înainte de semănatul de primăvară unde e răcoare și umed: luați-vă după ce se face la voi. Mai târziu acoperă mai bine, dar consumă apă și azot și poate duce dăunători mai departe. În primăvară secetoasă terminați-o mai devreme."
+ },
+ "erosion": {
+  "ask": [
+   "Cum opresc eroziunea?",
+   "Ploaia îmi spală pământul la vale",
+   "Vântul îmi duce solul",
+   "Se fac șanțuri și noroi pe drum după ploaie"
+  ],
+  "answer": "Țineți pământul acoperit cu cultură sau resturi, ideal cea mai mare parte. Lucrați mai puțin și de-a curmezișul pantei, nu pe deal în jos. Lăsați fâșii înierbate pe unde curge apa și plantați perdele contra vântului."
+ },
+ "wet-spot": {
+  "ask": [
+   "De ce am o baltă în câmp?",
+   "Stă apa într-un colț",
+   "Loc mlăștinos care nu se usucă",
+   "Sunt înfundate drenurile?"
+  ],
+  "answer": "Verificați întâi gura de drenaj și șanțul: una înfundată e adesea cauza. Apoi săpați în loc: pământ ud peste uscat înseamnă strat tasat, pete gri sau ruginii înseamnă băltire îndelungată. Rezolvați tasarea înainte să puneți drenuri."
+ },
+ "no-till-strip-till": {
+  "ask": [
+   "No-till sau strip-till, ce diferă?",
+   "Să renunț la arat?",
+   "Semănat direct în miriște",
+   "No-till se încălzește greu, există cale de mijloc?"
+  ],
+  "answer": "No-till păstrează cele mai multe resturi și apără cel mai bine solul și apa, dar primăvara se încălzește încet. Strip-till curăță și afânează doar rândul, deci se încălzește mai devreme, deși fâșia aceea se usucă mai tare."
+ },
+ "bbch": {
+  "ask": [
+   "Ce înseamnă stadiile BBCH?",
+   "Ce e stadiul 31?",
+   "Cifrele de pe etichetă la fenofază",
+   "Pe etichetă scrie între 30 și 39, cum arată cultura?"
+  ],
+  "answer": "E un număr care arată cât de departe e cultura. Prima cifră: 0 germinare, 1 frunze, 2 înfrățire, 3 alungirea paiului, 5 înspicare, 6 înflorit, 7 și 8 umplerea și coacerea bobului, 9 uscare. Deci 31 e primul nod pe pai."
+ },
+ "soil-temp-cereals": {
+  "ask": [
+   "Cât de cald trebuie solul pentru grâu și orz?",
+   "Semăn orz de primăvară în pământ rece?",
+   "E prea frig să semăn?",
+   "La ce temperatură pornesc cerealele de primăvară?"
+  ],
+  "answer": "Grâul, orzul și mazărea pornesc pe la 3 până la 5 °C la adâncimea de semănat, ovăzul pe la 4 până la 7 °C, dar încet. Măsurați la adâncimea aceea câteva zile și vedeți prognoza. Un pat germinativ bun contează cât căldura."
+ },
+ "soil-temp-maize-soy": {
+  "ask": [
+   "Ce temperatură de sol pentru porumb și soia?",
+   "E prea devreme să pun porumbul?",
+   "Când e pământul destul de cald pentru soia?",
+   "Nopțile sunt reci, cât de cald pentru porumb?"
+  ],
+  "answer": "Așteptați până pământul la adâncimea de semănat ține cel puțin vreo 10 °C la porumb și 10 până la 15 °C la soia, fără ploaie rece în prognoză. În pământ mai rece sămânța zace, putrezește și răsare neuniform."
+ },
+ "soil-temp-root-sunflower": {
+  "ask": [
+   "Temperatura solului pentru sfeclă, floarea-soarelui, cartofi?",
+   "Când plantez cartofii?",
+   "E destul de cald pentru floarea-soarelui?",
+   "Cât de cald pentru fiecare înainte să intre în pământ?"
+  ],
+  "answer": "Sfecla de zahăr pornește de pe la 3 °C, dar e lentă sub 5 și mult mai iute pe la 10. Cartofii vor cel puțin 7 până la 8 °C, mai bine 10. Floarea-soarelui poate porni la 6 până la 7 °C, dar răsare uniform la 10 °C sau mai cald."
+ },
+ "depth-cereals": {
+  "ask": [
+   "La ce adâncime semăn cerealele?",
+   "Adâncimea de semănat la grâu",
+   "Reglez semănătoarea pentru păioase",
+   "Brăzdare la grâu de toamnă, unde ajunge sămânța?"
+  ],
+  "answer": "De obicei cam 2,5 până la 5 cm în pământ umed, mai sus la soiuri cu pai scurt și pe sol greu care face crustă. Scormoniți în urma semănătorii în mai multe locuri și măsurați, fiindcă reglajul și adâncimea reală diferă adesea."
+ },
+ "depth-maize-soy": {
+  "ask": [
+   "Cât de adânc porumb, soia, floarea-soarelui?",
+   "Adâncimea de semănat la porumb",
+   "La ce adâncime pun soia?",
+   "Trec semănătoarea de precizie de la porumb la soia"
+  ],
+  "answer": "Porumb cam 4 până la 6 cm, mai adânc pe sol ușor și uscat. Soia cam 3 până la 5 cm. Floarea-soarelui cam 3 până la 5 cm. Puneți sămânța în umezeală, dar nu o îngropați adânc în pământ rece, și săpați să verificați."
+ },
+ "depth-small-seed": {
+  "ask": [
+   "Cât de adânc rapița și sfecla?",
+   "Adâncimea de semănat la rapiță",
+   "Semințe mărunte, cât de sus?",
+   "Rapița a răsărit pe petice, era prea adâncă?"
+  ],
+  "answer": "Sămânța măruntă se pune sus și uniform: rapița cam 1,5 până la 2,5 cm, sfecla cam 2 până la 3 cm, în pământ umed. Contează un pat germinativ fin și așezat. Pe pat uscat poate trebui puțin mai adânc."
+ },
+ "rice-direct": {
+  "ask": [
+   "Cât de adânc semăn orezul direct?",
+   "Semănat orez în uscat",
+   "Adâncimea seminței de orez",
+   "Semăn orezul uscat și inund după, cât de sus?"
+  ],
+  "answer": "Foarte la suprafață: pe pământ sau semănat cam 1 până la 2 cm. Sămânța mai adâncă răsare slab, și mai slab sub apă. Unele soiuri rabdă semănat mai adânc, deci întrebați de al vostru."
+ },
+ "tgw-measure": {
+  "ask": [
+   "Cum aflu masa a o mie de boabe?",
+   "Cântăresc sămânța",
+   "MMB pentru lotul ăsta",
+   "Am sămânță proprie, cum aflu masa pentru normă?"
+  ],
+  "answer": "Numărați 1000 de boabe și cântăriți-le în grame, sau cântăriți 200 și înmulțiți cu 5, pe un cântar fin. Folosiți masa lotului vostru, se schimbă cu soiul și anul, și odată cu ea kilogramele la hectar de care aveți nevoie."
+ },
+ "field-emergence": {
+  "ask": [
+   "Câte semințe răsar de fapt?",
+   "Procentul de răsărire în câmp",
+   "Răsărit rar după semănat",
+   "La norma de semănat, ce parte devine plantă?"
+  ],
+  "answer": "Niciodată toate. Într-un pat germinativ bun poate fi peste 90 la sută, pe lut sau argilă adesea doar pe la 65, iar semănatul târziu toamna îl scade și mai mult. Numărați plantele pe câțiva metri de rând și folosiți cifra voastră data viitoare."
+ },
+ "frost-check": {
+  "ask": [
+   "Mi-a omorât gerul cultura?",
+   "Porumb degerat la răsărire",
+   "Frunze negre după o noapte rece",
+   "Trebuie să resemăn după îngheț?"
+  ],
+  "answer": "Așteptați 3 până la 5 zile înainte să hotărâți. Apoi despicați câteva plante: un vârf de creștere tare, alb spre gălbui, crește iar, unul maro și apos e mort. Cerealele tinere și porumbul scapă adesea, fiindcă punctul acela e încă sub pământ."
+ },
+ "water-critical": {
+  "ask": [
+   "Când are cultura cea mai mare nevoie de apă?",
+   "Dacă pot uda o singură dată",
+   "În ce fază costă seceta cel mai mult?",
+   "Apa e puțină, când să ajung sigur la porumb și grâu?"
+  ],
+  "answer": "În jurul înfloritului. La porumb la apariția paniculului, la mătase și la începutul umplerii boabelor; la grâu la înflorit. Producția pierdută de secetă atunci nu se mai întoarce cu apă mai târziu."
+ },
+ "drought-signs": {
+  "ask": [
+   "Suferă porumbul de secetă?",
+   "Frunzele de porumb se răsucesc",
+   "Frunze strânse ca foaia de ceapă",
+   "Cât de gravă e seceta?"
+  ],
+  "answer": "Uitați-vă când se răsucesc frunzele. Dacă se răsucesc doar la amiază și se desfac seara, e ușor. Dacă sunt răsucite de dimineață și până seara, e grav, mai ales aproape de înflorit."
+ },
+ "lodging": {
+  "ask": [
+   "Cum opresc căderea cerealelor?",
+   "Mi-a căzut grâul la pământ",
+   "Se culcă lanul înainte de recoltat",
+   "Porțiunile dese cad în fiecare an, ce schimb?"
+  ],
+  "answer": "Alegeți un soi cu pai tare, nu semănați prea des sau prea devreme și nu forțați cu azot devreme sau mult, mai ales pe pământ bogat. Și bolile de pai și rădăcină slăbesc plantele. Odată căzut, e prea târziu."
+ },
+ "ripe-cereal": {
+  "ask": [
+   "E copt grâul de combinat?",
+   "Proba cu unghia",
+   "Pot începe să recoltez orzul?",
+   "Spicele sunt galbene, cum știu că bobul e tare?"
+  ],
+  "answer": "Frecați câteva boabe: cele coapte sunt tari și abia se lasă însemnate cu unghia. Apoi măsurați probe din mai multe locuri cu umidometrul. Se treieră adesea la 13 până la 20 la sută; peste vreo 14 boabele trebuie uscate curând."
+ },
+ "ripe-maize-grain": {
+  "ask": [
+   "Când e copt porumbul boabe?",
+   "Stratul negru la porumb",
+   "S-a umplut bobul?",
+   "Ce caut pe știulete ca să văd că boabele s-au oprit?"
+  ],
+  "answer": "Rupeți un știulete și radeți vârful unui bob: un strat negru înseamnă că umplerea s-a terminat. Bobul e atunci încă umed, adesea cam 30 până la 35 la sută, și se usucă doar cu vremea. Stresul poate aduce stratul devreme."
+ },
+ "ripe-sunflower": {
+  "ask": [
+   "Când e gata floarea-soarelui?",
+   "Recoltarea florii-soarelui",
+   "Capitulele atârnă galbene pe spate, pot treiera?",
+   "La ce umiditate recoltez floarea-soarelui?"
+  ],
+  "answer": "E coaptă când spatele capitulului e galben și bracteele se fac maro, dar sămânța e încă umedă. Lăsați-o să se usuce și recoltați pe la 10 până la 15 la sută. Uscați sub 10, sau la 8 pentru depozitare lungă."
+ },
+ "harvest-soybean": {
+  "ask": [
+   "La ce umiditate recoltez soia?",
+   "E gata soia de combinat?",
+   "Boabele de soia sunt prea uscate și crapă",
+   "Frunzele au căzut și păstăile sunt maro, ce umiditate țintesc?"
+  ],
+  "answer": "Țintiți cam 13 la sută; puteți începe pe la 14. Boabele mult mai uscate se despică și se scutură la heder, și pierdeți greutate pe care o puteați vinde."
+ },
+ "store-cereal-moisture": {
+  "ask": [
+   "Cât de uscate să fie cerealele la depozit?",
+   "Umiditate sigură la grâu",
+   "Boabe la 16 la sută, pot sta?",
+   "Țin grâul până la vara viitoare, cât de uscat?"
+  ],
+  "answer": "La grâu, orz și porumb cam 14 la sută sau mai puțin peste iarnă și cam 12 până la 13 ca să țină până în vară, un an sau mai mult, sau în climă caldă. Boabele mai umede se usucă sau se folosesc repede. Răciți-le și."
+ },
+ "store-oilseed-moisture": {
+  "ask": [
+   "Cât de uscată rapița la depozit?",
+   "Umiditatea la floarea-soarelui în siloz",
+   "Semințe oleaginoase care se încing",
+   "Rapiță, floarea-soarelui și soia peste iarnă, ce umiditate?"
+  ],
+  "answer": "Oleaginoasele trebuie mai uscate decât cerealele. Pentru depozitare lungă: rapiță și floarea-soarelui cam 8 la sută, soia cam 11 până la 12. Răciți-le repede, fiindcă sămânța uleioasă se poate încinge și strica."
+ },
+ "grain-cool-check": {
+  "ask": [
+   "Cum păstrez bine cerealele depozitate?",
+   "Se încălzesc boabele în siloz",
+   "Miroase a mucegai în depozit",
+   "Au intrat calde la recoltat, cum am grijă de ele?"
+  ],
+  "answer": "Răciți-le cât de repede puteți, aerându-le cu aer rece: ținta e sub 15 °C. Unde verile sunt fierbinți, coborâți temperatura măcar la 18 până la 23 °C. Verificați des temperatura și mirosul, săptămânal la început. Temperatura care crește e un semnal: mutați, uscați sau răciți imediat acele boabe."
+ },
+ "grain-insects": {
+  "ask": [
+   "Cum țin insectele departe de cereale?",
+   "Gărgărițe în depozit",
+   "Gândaci în siloz",
+   "Am găsit gândăcei în grâul vechi, ce fac înainte de recoltă?"
+  ],
+  "answer": "Înainte de recoltat curățați buncărele, melcii, remorcile și combina și scoateți boabele căzute și furajul vechi. Depozitați uscat și sub 15 °C, unde insectele nu se mai înmulțesc. Verificați cu capcane la 10 până la 14 zile cât e cald."
+ },
+ "silage-maize": {
+  "ask": [
+   "Când toc porumbul de siloz?",
+   "Substanța uscată la porumbul de siloz",
+   "Linia de lapte la jumătate",
+   "Ce umiditate să aibă plantele când vine prestatorul?"
+  ],
+  "answer": "Țintiți cam 30 până la 35 la sută substanță uscată în planta întreagă. Linia de lapte la jumătatea bobului spune să verificați, dar uscați o probă tocată ca să fiți siguri. Mai umed fermentează prost; mai uscat se tasează greu și poate mucegăi."
+ },
+ "hay-bale-moisture": {
+  "ask": [
+   "Cât de uscat fânul la balotat?",
+   "Umiditatea la balotat",
+   "Pot balota acum, că vine ploaia?",
+   "Baloți mari și fân umed"
+  ],
+  "answer": "Fără conservant: cam 18 până la 20 la sută la baloți mici, 15 până la 18 la rotunzi, 12 până la 17 la paralelipipedici mari, cu cât sunt mai mari și denși, cu atât mai uscat. Fânul umed mucegăiește și se poate aprinde. Verificați părțile cele mai groase și umbrite ale brazdei."
+ },
+ "hay-heating": {
+  "ask": [
+   "Se poate aprinde șira de fân?",
+   "Se încing baloții",
+   "Miroase a fum în șopronul cu fân",
+   "Am stivuit baloți cam umezi și sunt calzi"
+  ],
+  "answer": "Dacă fumegă sau arată 80 °C, sunați acum la pompieri și nu desfaceți stiva. De la 65 °C verificați de două ori pe zi, la 70 la câteva ore. Peste 50 °C țineți sub observație; focul poate izbucni și la săptămâni după stivuire."
+ },
+ "hay-raking": {
+  "ask": [
+   "Când întorc sau strâng fânul?",
+   "Cad frunzele de la lucernă",
+   "Cum usuc fânul mai repede?",
+   "La grebla lucernei se scutură toate frunzele"
+  ],
+  "answer": "Răsfirați-l lat după cosit ca să se usuce repede. Strângeți leguminoasele înainte să fie mai uscate de vreo 35 până la 40 la sută, altfel se scutură frunzele. Întoarceți mai ales iarba, devreme; leguminoasele cât mai puțin."
+ },
+ "potato-skin-set": {
+  "ask": [
+   "Când scot cartofii pentru depozit?",
+   "Se jupoaie coaja cartofilor",
+   "Vrejul e mort, sunt gata cartofii?",
+   "Cum știu că țin și nu putrezesc?"
+  ],
+  "answer": "Frecați tare un tubercul cu degetul mare: coaja nu trebuie să alunece. După distrugerea vrejului durează adesea 2 până la 3 săptămâni, uneori mai puțin, mai mult dacă era încă verde. Scoateți pe uscat, umblați blând și zvântați-i repede înainte de depozit."
+ },
+ "diagnose-problem": {
+  "ask": [
+   "Ce îmi strică cultura?",
+   "Pete ciudate în câmp",
+   "Boală, dăunător sau altceva?",
+   "Plantele arată bolnave, de unde încep?"
+  ],
+  "answer": "Uitați-vă la desen. Dungi drepte sau cât lățimea de stropit arată spre mașini sau chimicale. Pete care se întind arată spre boli sau dăunători; verificați frunze, tulpină și rădăcini, căutați insecte și excremente. Dacă nu sunteți sigur, trimiteți o probă la laborator."
+ },
+ "threshold": {
+  "ask": [
+   "Merită să stropesc contra dăunătorului?",
+   "Câteva păduchi, mă apuc?",
+   "Pragul economic de dăunare",
+   "Văd niște insecte, cum hotărăsc?"
+  ],
+  "answer": "Un singur dăunător nu e motiv de stropit. Numărați în mai multe locuri și comparați cu pragul serviciului de consultanță pentru cultura și faza aceea: tratați doar când paguba așteptată e mai mare decât costul. Uitați-vă și la insectele folositoare."
+ },
+ "bees": {
+  "ask": [
+   "Când pot stropi fără să fac rău albinelor?",
+   "Am albine în rapița înflorită",
+   "Cum apăr polenizatorii?",
+   "Rapiță în floare și vecin cu stupi, ce fac?"
+  ],
+  "answer": "Nu stropiți pe ce vizitează albinele, nici cultura, nici buruienile înflorite. Dacă trebuie tratat, respectați avertismentul pentru albine de pe etichetă, mergeți seara târziu când sunt acasă, opriți deriva și anunțați apicultorul."
+ },
+ "resistance": {
+  "ask": [
+   "De ce a scăpat buruiana de stropit?",
+   "Rezistență la erbicide",
+   "Erbicidul nu mai prinde",
+   "Coada vulpii rămâne verde printre plante moarte în fiecare an"
+  ],
+  "answer": "Plantele verzi chiar lângă altele moarte din același fel sunt un semnal. Nu le lăsați să facă sămânță și puneți să fie testate. Schimbați modul de acțiune, nu doar marca, și adăugați asolament și combatere mecanică."
+ },
+ "spray-wind": {
+  "ask": [
+   "Cât vânt e bun la stropit?",
+   "E prea mult vânt de stropit?",
+   "Liniște deplină, pot stropi?",
+   "Deriva ajunge la vecin"
+  ],
+  "answer": "O adiere ușoară și constantă de vreo 3 până la 15 km/h, care bate dinspre orice lucru sensibil. Nu stropiți pe liniște deplină, rafale sau vânt schimbător. Eticheta și regulile locale pot fi mai stricte."
+ },
+ "inversion": {
+  "ask": [
+   "Ce e inversiunea termică?",
+   "Seară liniștită, ceață în văi",
+   "Praful atârnă în aer, pot stropi?",
+   "Risc la stropit noaptea"
+  ],
+  "answer": "Atunci nu stropiți. Aerul rece rămâne prins la pământ, iar picăturile fine plutesc și ajung departe. Semne: seri sau dimineți senine și liniștite, fum ori praf care stă întins, ceață în locurile joase. Așteptați până soarele și vântul amestecă aerul."
+ },
+ "delta-t": {
+  "ask": [
+   "Ce e Delta T la stropit?",
+   "E prea cald și uscat de stropit?",
+   "Picăturile se usucă înainte să ajungă",
+   "Stația meteo arată Delta T, ce interval e bun?"
+  ],
+  "answer": "Delta T e temperatura termometrului uscat minus a celui umed. Cam 2 până la 8 e bine. Peste 10 picăturile se usucă repede, deci atenție sau opriți. Sub 2 rămân ude și pot fi purtate, mai ales la inversiune."
+ },
+ "rain-after-spray": {
+  "ask": [
+   "Cu cât înainte de ploaie pot stropi?",
+   "Vine ploaia, mai merită?",
+   "A plouat imediat după stropit",
+   "Am stropit acum o oră și toarnă, repet?"
+  ],
+  "answer": "Depinde de produs: de la sub o oră la multe ore, deci citiți pe etichetă timpul de rezistență la ploaie. Ploaia imediat după stropit spală mult din el. Nu stropiți iar fără să verificați limitele de pe etichetă."
+ },
+ "radiation-frost": {
+  "ask": [
+   "O să fie îngheț la noapte?",
+   "Cer senin fără vânt, vine bruma?",
+   "De ce a înghețat doar în vale?",
+   "Seară senină și liniștită după zi rece, fie pagubă?"
+  ],
+  "answer": "O noapte senină și liniștită cu aer uscat poate aduce îngheț chiar după o zi blândă, întâi în văi. Norii sau vântul îl țin departe. Un punct de rouă scăzut seara e un semnal. Vântul rece venit de afară aduce celălalt fel, mai greu de combătut."
+ },
+ "storm-clouds": {
+  "ask": [
+   "Norii ăștia aduc grindină?",
+   "Se ridică un nor înalt",
+   "Semne de grindină",
+   "Nor ca o conopidă uriașă cu vârf plat"
+  ],
+  "answer": "Un nor înalt care crește repede, apoi vârf plat ca o nicovală, înseamnă furtună cu tunete; vârfuri care fierb deasupra nicovalei arată grindină. Adăpostiți-vă înainte să ajungă și urmăriți radarul meteo și avertizările."
+ },
+ "rain-clouds": {
+  "ask": [
+   "Pot vedea din nori dacă vine ploaia?",
+   "Halou în jurul soarelui",
+   "Văl subțire pe tot cerul",
+   "Cer lăptos și inel la soare, cât timp am cu fânul?"
+  ],
+  "answer": "Norii subțiri și înalți care se îngroașă într-un văl lăptos, adesea cu halou, pot însemna că vine ploaia, apoi straturi cenușii mai joase o aduc. E doar un indiciu, deci verificați prognoza și radarul."
+ },
+ "wind-chill": {
+  "ask": [
+   "Cât de periculos e vântul rece?",
+   "Lucrez afară pe ger și vânt",
+   "Risc de degerături",
+   "Minus cincisprezece și vânt tare, cât pot sta afară?"
+  ],
+  "answer": "Acoperiți toată pielea. Vântul face corpul să piardă căldura mult mai repede: de la o temperatură resimțită de vreo -28, pielea goală poate degera în 10 până la 30 de minute, mai jos în câteva minute. Verificați fața și mâinile: piele amorțită sau albă înseamnă mergeți la adăpost."
+ },
+ "dew": {
+  "ask": [
+   "De ce e rouă multă unele dimineți?",
+   "Cultura udă dimineața",
+   "Roua și combinatul",
+   "Când se ridică roua?"
+  ],
+  "answer": "Roua se face în nopți senine și liniștite, când pământul se răcește repede, și mai mult după o ploaie bună. Pleacă când soarele și puțin vânt usucă. Măsurați umiditatea unei probe înainte să începeți, nu vă luați după ceas."
+ },
+ "plough-front-furrow": {
+  "ask": [
+   "Prima brazdă iese prea îngustă sau lată",
+   "Brazda din față nu e ca celelalte",
+   "Cum reglez lățimea primei brazde la plug?",
+   "După întors, prima brazdă e mai lată"
+  ],
+  "answer": "Măsurați prima brazdă și comparați-o cu celelalte. Întâi vedeți ca plugul să meargă drept în spatele tractorului. Apoi potriviți-o cu reglajul lățimii primei brazde. Dacă nu ajunge, verificați ecartamentul roților tractorului."
+ },
+ "plough-pulls-side": {
+  "ask": [
+   "Plugul trage într-o parte",
+   "Tractorul fuge lateral cu plugul",
+   "De ce merge plugul de-a curmezișul?",
+   "Plugul nu stă drept după tractor"
+  ],
+  "answer": "La plugul reversibil verificați întâi: aceeași presiune în ambele cauciucuri din spate, ambele brațe de ridicare la fel de lungi, ecartamentul din față cu vreo 5 până la 10 cm mai lat decât cel din spate. Apoi vedeți ca picioarele plugului să stea la 90° față de pământ."
+ },
+ "plough-depth-level": {
+  "ask": [
+   "Cum reglez adâncimea de arat?",
+   "Plugul ară mai adânc în spate decât în față",
+   "Cum pun grinda plugului la nivel?",
+   "Adâncimea de la roată sau din hidraulică?"
+  ],
+  "answer": "Întâi reglați adâncimea de lucru de la roata de sprijin a plugului. Apoi reglați ridicătorul ca grinda plugului să fie paralelă cu pământul, ca toate trupițele să lucreze la fel de adânc. Verificați adâncimea ultimei brazde în ambele sensuri."
+ },
+ "plough-two-ways-differ": {
+  "ask": [
+   "Plugul reversibil lucrează altfel într-un sens",
+   "Brazdele de stânga și de dreapta arată diferit",
+   "Arătura iese bine într-un sens și prost în altul",
+   "Brazdele de îmbinare nu se potrivesc"
+  ],
+  "answer": "Verificați ca ambele cauciucuri din spate să aibă aceeași presiune și ambele brațe aceeași lungime: și o diferență mică se vede. Apoi reglați fiecare parte ca picioarele plugului să stea la 90° față de pământ, fin din șuruburile de oprire."
+ },
+ "plough-trash-burial": {
+  "ask": [
+   "Plugul nu îngroapă paiele și miriștea",
+   "Rămân resturi deasupra",
+   "Plugul se înfundă cu paie",
+   "Cum reglez antetrupița și cuțitul disc?"
+  ],
+  "answer": "Încetiniți: viteza prea mare nu lasă resturile să se îngroape și uzează piesele. Puneți cuțitul disc drept, cu 1 până la 2 cm mai lat decât brazda, și antetrupița imediat după disc, sus, cam 2 până la 5 cm."
+ },
+ "disc-ridge-middle": {
+  "ask": [
+   "Grapa cu discuri lasă un val pe mijloc",
+   "Rămâne un șanț după discuri",
+   "Cum reglez unghiul bateriilor de discuri?",
+   "Grapa cu discuri intră mai adânc într-o parte"
+  ],
+  "answer": "De obicei bateriile din spate aruncă prea mult pământ spre interior. Puneți grapa la nivel, apoi dați spatelui unghi mai mic sau feței mai mare. Nu lăsați spatele să taie mai adânc decât fața. Și bateriile din spate prea apropiate lasă val."
+ },
+ "seedbed-smear": {
+  "ask": [
+   "Patul germinativ se mânjește și face crustă",
+   "Pot lucra cu grapa rotativă pe umed?",
+   "Cât de adânc pregătesc patul germinativ?",
+   "Pat bulgăros sau mânjit, ce a mers prost?"
+  ],
+  "answer": "Nu lucrați pământul cât e ud: se mânjește și se tasează. Lucrați nu mai adânc decât semănatul și faceți cât mai puține treceri. Țintiți pământ așezat sub bulgărași mici, dar nu praf, care face crustă după ploaie."
+ },
+ "drill-calibrate": {
+  "ask": [
+   "Cum calibrez semănătoarea?",
+   "Proba semănătorii pe roată",
+   "Semănătoarea dă prea mult sau prea puțin",
+   "Prind sămânța sub brăzdare și o cântăresc"
+  ],
+  "answer": "Numărați rotațiile roții de antrenare pe o distanță marcată. Ridicați roata pe cric, învârtiți-o de atâtea ori și prindeți sămânța. Cântăriți și calculați kg la hectar. Reglați și repetați până e aproape: sub vreo 5 la sută e bine, peste 10 nu."
+ },
+ "drill-one-row-off": {
+  "ask": [
+   "Un rând seamănă mai mult decât celelalte",
+   "Sămânță neuniformă între rânduri",
+   "Un brăzdar dă mai puțină sămânță",
+   "Unele rânduri sunt rare în cultură"
+  ],
+  "answer": "Prindeți sămânța de la fiecare brăzdar separat și cântăriți. Dacă unul diferă clar de medie, cu vreo 10% sau mai mult, verificați distribuitorul lui de uzură sau stricăciuni. Căutați și un tub de sămânță îndoit sau înfundat."
+ },
+ "drill-speed": {
+  "ask": [
+   "Cât de repede pot semăna?",
+   "Viteza strică adâncimea de semănat?",
+   "Viteza semănătorii de cereale",
+   "La viteză adâncimea seminței variază"
+  ],
+  "answer": "Nu există o singură viteză bună. Mergeți doar atât de repede cât semănătoarea ține adâncimea egală. Prea repede aruncă pământ de pe un rând pe altul, dă adâncime neuniformă și închidere slabă. Scormoniți și verificați la viteza de lucru."
+ },
+ "tramline-widths": {
+  "ask": [
+   "Potrivesc lățimea semănătorii cu cea a erbicidatorului",
+   "Ce ritm de cărări folosesc?",
+   "Rampa de 24 m și semănătoare de 4 m",
+   "Cărările nu se potrivesc cu erbicidatorul"
+  ],
+  "answer": "Împărțiți lățimea erbicidatorului la cea a semănătorii. Un număr întreg impar dă cărări simple, simetrice. Unul par cere o primă trecere pe jumătate de lățime sau cărări pe o singură parte. Numere ca 2,5 merg doar dacă semănătoarea are modelul."
+ },
+ "planter-skips-doubles": {
+  "ask": [
+   "Semănătoarea de precizie lasă goluri și dublează",
+   "Goluri și semințe duble pe rândul de porumb",
+   "Porumb cu lipsuri, ce verific?",
+   "Ce costă mai mult, golul sau dublul?"
+  ],
+  "answer": "Golurile costă mai multă producție decât dublurile. La semănătoarea cu vacuum creșteți vacuumul la goluri și scădeți-l la dubluri. Dacă nu ajută, căutați tuburi de sămânță uzate, disc distribuitor uzat sau strâmb și mizerie în distribuitor."
+ },
+ "planter-speed": {
+  "ask": [
+   "Cât de repede seamăn porumbul?",
+   "Viteza și distanța dintre boabe",
+   "Pot semăna cu 12 km/h?",
+   "Viteza la semănătoarea de precizie"
+  ],
+  "answer": "Cu o semănătoare obișnuită de porumb mergeți cam 6 până la 8 km/h; mai repede strică distanța. Cele făcute pentru viteză mare țin distanța până pe la 16 km/h, dar cer mai multă apăsare. Pe teren denivelat, mai încet."
+ },
+ "planter-slot-open": {
+  "ask": [
+   "Șanțul seminței nu se închide în urma semănătorii",
+   "Pereții brazdei tasați pe ud",
+   "Roțile de închidere lasă brazda deschisă",
+   "Ce roți de închidere pentru pământ ud?"
+  ],
+  "answer": "Pe pământ ud cel mai bine e să așteptați. Nu semănați prea sus. Slăbiți apăsarea pe secție și pe roțile de închidere, fiindcă prea mult tasează pereții brazdei. O roată de închidere cu țepi ajută să-i spargă și să închidă."
+ },
+ "spreader-tray-test": {
+  "ask": [
+   "Cum fac testul cu tăvi la distribuitor?",
+   "Îngrășământul se împrăștie uniform?",
+   "Dungi în cultură de la împrăștiat",
+   "Testul cu tăvi pe câmp"
+  ],
+  "answer": "Puneți tăvi la distanțe egale pe toată lățimea dintre treceri. Treceți cu distribuitorul de trei ori, pe cărarea din stânga de tot, din mijloc și din dreapta de tot, ca să prindeți tot desenul. Comparați cantitățile în cilindri gradați."
+ },
+ "spreader-cv": {
+  "ask": [
+   "Ce înseamnă CV la testul distribuitorului?",
+   "Coeficient de variație la împrăștiat",
+   "Un CV de 12% e acceptabil?",
+   "Cât de uniform trebuie împrăștiat îngrășământul?"
+  ],
+  "answer": "CV arată cât de neuniform e împrăștiatul: cu cât mai mic, cu atât mai bine. Vreo 10% sau mai puțin e bine. Peste 15% reglați distribuitorul. Dungile se văd adesea abia peste 20%, deci testați cu tăvi; nu judecați din ochi."
+ },
+ "spreader-level-height": {
+  "ask": [
+   "Distribuitorul aruncă mai mult într-o parte",
+   "Trebuie să stea drept distribuitorul?",
+   "La ce înălțime pun distribuitorul?",
+   "Împrăștiere strâmbă, ce verific întâi?"
+  ],
+  "answer": "Vedeți din spate ca distribuitorul să fie drept, altfel aruncă neuniform. Puneți înălțimea peste cultură cum zice manualul. Apoi verificați discurile, paletele și punctul de cădere pentru îngrășământul și lățimea voastră și testați cu tăvi."
+ },
+ "spreader-urea-width": {
+  "ask": [
+   "Pot împrăștia ureea la aceeași lățime?",
+   "De ce iese ureea neuniform pe lățimi mari?",
+   "Amestecul de îngrășăminte se separă",
+   "Reglaj diferit la distribuitor pentru uree"
+  ],
+  "answer": "De obicei nu. Ureea e mai ușoară, cam 0,7 până la 0,8 kg pe litru față de vreo 1,0 la azotatul de calciu și amoniu, deci zboară mai puțin și poate cere lățime mai mică și alte reglaje. Amestecurile de granule ușoare și grele se pot separa."
+ },
+ "fertiliser-granule-quality": {
+  "ask": [
+   "Cum verific calitatea îngrășământului?",
+   "La ce e cutia cu site pentru granule?",
+   "Granule sfărâmate în distribuitor",
+   "Ce mărime de granule la lățimi mari?"
+  ],
+  "answer": "Folosiți cutia cu site: un îngrășământ bun are cam 80% granule între 2 și 4 mm. Granulele mai mari zboară mai departe. Cele slabe se sfărâmă în palete. Verificați fiecare lot, calitatea variază și hotărăște reglajul distribuitorului."
+ },
+ "spreader-headland-edge": {
+  "ask": [
+   "Cum dau îngrășământ până la marginea câmpului?",
+   "La capete iese prea puțin sau prea mult",
+   "Reglajul de margine la distribuitor",
+   "Când pornesc distribuitorul la capăt?"
+  ],
+  "answer": "Folosiți reglajul de margine sau de capăt făcut pentru îngrășământul vostru. La hotare și ape reduceți spre margine. Porniți și opriți la distanța potrivită de capăt: cu control GPS sau repere, nu din ochi."
+ },
+ "spreader-bout-marking": {
+  "ask": [
+   "Cum țin exact distanța dintre treceri la distribuitor?",
+   "Îmi trebuie ghidare la împrăștiat lat?",
+   "Dungi fiindcă trecerile nu sunt la distanța bună",
+   "Ajunge bara de lumini la împrăștiat?"
+  ],
+  "answer": "La lățimi de 12 m și peste, marcați cu cărări tehnologice, marcaje provizorii sau ghidare GPS, fiindcă desenul iese doar la distanța corectă. Ghidarea precisă sau direcția automată ajută, iar lățimea de lucru trebuie să fie cea din testul cu tăvi."
+ },
+ "spray-nozzle-wear": {
+  "ask": [
+   "Când schimb duzele?",
+   "Cum verific duzele uzate?",
+   "Debitul diferă de la duză la duză",
+   "Totalul e bun, dar unele duze dau mai mult"
+  ],
+  "answer": "Prindeți fiecare duză un minut la presiunea de lucru. Schimbați-o pe cea cu peste 10% față de debitul nominal sau peste 5% față de media rampei. Verificați-le pe toate: totalul poate arăta bine cu duze rele."
+ },
+ "sprayer-calibrate-when": {
+  "ask": [
+   "Când și unde calibrez erbicidatorul?",
+   "Pot calibra în curte?",
+   "Cât de des se calibrează?",
+   "Calibrez iar după ce schimb duzele?"
+  ],
+  "answer": "Calibrați la începutul fiecărui sezon și după ce schimbați duze, presiune, pompă, tractor sau cauciucuri. Măsurați viteza pe câmp, cu rezervorul pe jumătate, nu pe drum tare, unde rezultatul iese greșit."
+ },
+ "spray-pressure-droplets": {
+  "ask": [
+   "La ce presiune stropesc?",
+   "Presiune mai mare acoperă mai bine?",
+   "Picături fine sau mari?",
+   "Vreau mai mulți litri, pot urca presiunea?"
+  ],
+  "answer": "Urmați tabelul duzei. Folosiți partea de jos a intervalului pentru picături mari și mai puțină derivă: adesea 2 până la 3 bari la duzele plate simple, dar multe cu inducție de aer cer 3 bari sau mai mult. Pentru mai mulți litri puneți duze mai mari."
+ },
+ "spray-boom-height": {
+  "ask": [
+   "La ce înălțime țin rampa?",
+   "Înălțimea rampei și deriva",
+   "Rampa sare pe teren denivelat",
+   "Stropire în dungi, e rampa prea jos?"
+  ],
+  "answer": "Țineți rampa cât mai jos cu jet încă uniform: jeturile să se suprapună dublu la vârful culturii. La duze de 110° cu 50 cm între ele înseamnă cam 40 până la 50 cm. Vântul crește cu înălțimea. La rampe late folosiți reglaj automat de înălțime sau mergeți mai încet."
+ },
+ "spray-speed": {
+  "ask": [
+   "Cât de repede pot merge cu erbicidatorul?",
+   "Mersul încet reduce deriva?",
+   "Rampa se leagănă la viteză",
+   "Viteza de înaintare la stropit"
+  ],
+  "answer": "Viteza și presiunea mai mici reduc deriva, cât doza, volumul și calitatea stropirii rămân ca pe etichetă. La viteză rampa sare; folosiți reglajul de înălțime sau încetiniți. Recalibrați dacă schimbați viteza de stropit."
+ },
+ "sprayer-fill-order": {
+  "ask": [
+   "În ce ordine umplu rezervorul erbicidatorului?",
+   "Ordinea la amestecul din rezervor",
+   "Pun întâi apă?",
+   "Testul în borcan înainte de amestecat"
+  ],
+  "answer": "Întâi citiți eticheta: ordinea de acolo are întâietate. Altfel umpleți rezervorul pe jumătate cu apă curată, porniți agitarea, puneți pulberi și granule, apoi lichide, și la urmă surfactanții. Nu turnați concentrat în rezervor gol. Testul în borcan arată dacă se pot amesteca."
+ },
+ "sprayer-cleanout": {
+  "ask": [
+   "Cum spăl erbicidatorul după stropit?",
+   "Unde dau apa de clătire?",
+   "Curăț duzele și filtrele după lucru",
+   "Procedura de spălare a erbicidatorului"
+  ],
+  "answer": "Clătiți de cel puțin trei ori, fiecare cu vreo 10% din volumul rezervorului, și stropiți apa pe cultura tratată unde permite eticheta. Scoateți și curățați duzele, sitele și capacele de capăt. Țineți apa de clătire departe de fântâni și pâraie."
+ },
+ "slurry-tanker-speed": {
+  "ask": [
+   "Cum calibrez cisterna de dejecții?",
+   "Ce viteză pentru doza de gunoi lichid?",
+   "Cât gunoi lichid dau la hectar?",
+   "Cronometrez golirea cisternei"
+  ],
+  "answer": "Cronometrați cât durează golirea unei încărcături pline. Metrii cubi din cisternă ori 600, împărțiți la lățimea în metri, la metrii cubi pe hectar și la minute, dau km/h. Deci 10 m³ în 2 minute, pe 10 metri lățime și 30 m³ la hectar, înseamnă 10 km/h."
+ },
+ "slurry-weather": {
+  "ask": [
+   "Când e bine să dau dejecții?",
+   "Gunoi lichid înainte de ploaie, e rău?",
+   "Cea mai bună vreme de împrăștiat",
+   "Cum pierd mai puțin azot din dejecții?"
+  ],
+  "answer": "Dați pe pământ care ține cisterna, pe vreme răcoroasă, umedă, închisă, cu vânt puțin: se pierde mai puțin azot în aer. Nu dați înainte de ploaie mare, care îl spală. Respectați perioadele interzise și distanțele locale."
+ },
+ "manure-tarp-test": {
+  "ask": [
+   "Cum aflu cât gunoi dă împrăștietorul?",
+   "Testul cu prelata",
+   "Cântăresc gunoiul de pe folie",
+   "Câte tone la hectar dau?"
+  ],
+  "answer": "Fixați o prelată de mărime cunoscută. Treceți peste ea ca de obicei, apoi trecerile de pe fiecare parte la distanța normală. Cântăriți ce a căzut: 1 kg pe m² înseamnă 10 t/ha. Repetați de câteva ori și folosiți media."
+ },
+ "roll-cereals-spring": {
+  "ask": [
+   "Tăvălugesc cerealele de toamnă primăvara?",
+   "Când e prea târziu de tăvălugit?",
+   "Tăvălug neted sau inelar?",
+   "Tăvălugitul ajută contra căderii?"
+  ],
+  "answer": "Tăvălugiți când pământul e destul de uscat și cultura crește, nu pe îngheț sau pe sol foarte uscat și bulgăros. Opriți înainte de alungirea paiului. Lăsați cel puțin 7 până la 10 zile între tăvălugit și stropit și urmați eticheta."
+ },
+ "hoe-depth-speed": {
+  "ask": [
+   "Cât de adânc și cât de repede prășesc?",
+   "Viteza la prășit cereale",
+   "Prășitoarea aruncă pământ pe plante",
+   "Cât de adânc merge prășitoarea între rânduri?"
+  ],
+  "answer": "Prășiți cât mai la suprafață, dar să tăiați toate buruienile: mai adânc scoate alte semințe și usucă pământul. La culturi sensibile sau în faze sensibile mergeți cam 3 până la 5 km/h; la culturi mai mari 5 până la 10 km/h. Mai repede aruncă pământ pe plante; folosiți apărători sau discuri."
+ },
+ "hoe-timing": {
+  "ask": [
+   "Când e cel mai bine de prășit sau grăpat?",
+   "Grăpat cereale, la ce fază?",
+   "Buruienile revin după prășit",
+   "Vreme pentru combatere mecanică"
+  ],
+  "answer": "Intrați când buruienile sunt mărunte, de la fir alb la frunze cotiledonale. Lăsați cerealele în răsărire; grăpați sus și încet de la 1 până la 2 frunze, mai sigur de la 3, și terminați înainte de alungirea paiului. Alegeți pământ uscat și vreme cu soare și vânt."
+ },
+ "mow-height": {
+  "ask": [
+   "La ce înălțime cosesc iarba pentru siloz?",
+   "Cosit prea jos strică furajul",
+   "Ce miriște las la fân?",
+   "E prea puțin să cosesc la 3 cm?"
+  ],
+  "answer": "Cosiți iarba la vreo 5 până la 7 cm. Mai sus, până pe la 8 cm, pe teren denivelat sau pietros și la pajiști tinere. Mai jos aduce pământ în furaj și întârzie refacerea."
+ },
+ "tedder-rake-height": {
+  "ask": [
+   "Cât de jos pun furajera de întors și grebla?",
+   "Pământ în siloz de la greblă",
+   "Dinții zgârie pământul",
+   "Silozul are prea multă cenușă"
+  ],
+  "answer": "Reglați dinții să nu atingă niciodată pământul, la înălțimea miriștii sau puțin sub, cu vreo 1 cm. Verificați în fiecare câmp. Mai bine rămâne puțină iarbă decât să aduceți pământ. Grebla cu roți ridică mai mult pământ decât cea rotativă."
+ },
+ "tedding-when": {
+  "ask": [
+   "Trebuie să întorc iarba?",
+   "Când întorc iarba pentru siloz?",
+   "Iarba groasă nu se veștejește",
+   "Cât să stea iarba la pălit?"
+  ],
+  "answer": "Întoarceți recolta bogată, sau pe vreme slabă de uscat, imediat după cosit și răsfirați-o pe tot terenul. Țintiți să fie gata în vreo zi. Nu o uscați prea tare: pierdeți frunze și silozul se încinge mai ușor."
+ },
+ "silage-dm-bale": {
+  "ask": [
+   "Ce substanță uscată pentru baloți de siloz?",
+   "Cât de udă poate fi iarba la balotat în folie?",
+   "Câte straturi de folie pe balot?",
+   "40% substanță uscată e prea uscat?"
+  ],
+  "answer": "Păliți până la vreo 30 până la 45% substanță uscată înainte de balotat. Faceți baloți deși și egali, înfoliați-i curând după balotat și puneți șase straturi, mai ales la iarbă uscată sau cu tulpini. Nu luați pământ."
+ },
+ "combine-loss-count": {
+  "ask": [
+   "Cum măsor pierderile la combină?",
+   "Număr boabele căzute în urma combinei",
+   "Cât grâu pe jos e prea mult?",
+   "Verificare rapidă a pierderilor cu o ramă"
+  ],
+  "answer": "Opriți, dați înapoi și adunați boabele dintr-o ramă pusă pe jos: 10 g pe 1 m² înseamnă 100 kg la hectar. În urma mașinii cu tocătorul-împrăștietor oprit, pierderea de pe toată lățimea tăiată stă în brazda îngustă: înmulțiți cu lățimea brazdei și împărțiți la lățimea de tăiere."
+ },
+ "combine-loss-where": {
+  "ask": [
+   "Pierderea e de la heder sau de la mașină?",
+   "Câtă pierdere la combină e acceptabilă?",
+   "Pierdere de tăiere sau de treier?",
+   "Unde se duce grâul meu?"
+  ],
+  "answer": "Numărați în lanul în picioare, în miriștea tăiată și în urma mașinii. În picioare e pierderea dinainte de recoltă; miriște minus lan e hederul; în urmă, împrăștiată pe toată lățimea, minus miriște e mașina. 1 până la 2% e bine."
+ },
+ "combine-threshing": {
+  "ask": [
+   "Boabe sparte în buncăr, ce schimb?",
+   "Spice netreierate în urmă",
+   "Turația bătătorului sau distanța contrabătătorului?",
+   "Paiele ies mărunțite"
+  ],
+  "answer": "Boabe sparte sau paie tocate: treierul e prea dur, deci încetiniți bătătorul sau deschideți contrabătătorul. Spice netreierate: măriți turația sau apropiați contrabătătorul. Schimbați un lucru cu pași mici și verificați; manualul spune care întâi."
+ },
+ "combine-fan-sieves": {
+  "ask": [
+   "Cum reglez ventilatorul și sitele la combină?",
+   "Boabe la retur",
+   "Probă murdară în buncăr",
+   "Ventilatorul suflă boabele în spate"
+  ],
+  "answer": "Fața sitei de sus trebuie curată, spatele să ducă doar resturi. Sita acoperită: mai mult vânt. Jumătatea din față goală: mai puțin. Boabe în spate: deschideți puțin. Boabe pierdute în urmă: vânt prea tare sau slab, ori sită prea închisă."
+ },
+ "combine-speed-losses": {
+  "ask": [
+   "Ies boabe pe spatele combinei, ce fac?",
+   "Pot merge mai repede cu combina?",
+   "Pierderi mari la scuturători",
+   "Combina e înecată, cât încetinesc?"
+  ],
+  "answer": "Întâi încetiniți: pierderile cresc repede când combina e supraîncărcată, și puțin mai încet ajută mult. Țineți alimentarea egală și motorul la turația plină de lucru. Dacă nu trece, verificați bătătorul, sitele și ventilatorul."
+ },
+ "combine-header-loss": {
+  "ask": [
+   "Rămân spice întregi în urma hederului",
+   "Boabe scuturate în fața combinei",
+   "Cum reglez rabatorul?",
+   "De ce pierde hederul boabe?"
+  ],
+  "answer": "Spice rămase: tăiați mai jos și puneți rabatorul destul de jos și de repede să le culce pe masă. Țineți-l puțin în fața cuțitului, ceva mai repede decât mergeți. Boabe scuturate: rabator prea repede, cuțit tocit sau viteză prea mare."
+ },
+ "lodged-crop": {
+  "ask": [
+   "Cum recoltez o cultură căzută?",
+   "Grâu culcat, din ce parte tai?",
+   "Ridicătoare de spice pe heder",
+   "Lan culcat, încetinesc?"
+  ],
+  "answer": "Coborâți hederul, puneți ridicătoare de spice chiar deasupra pământului, mutați rabatorul să ridice spicele și mergeți încet. Tăiați contra înclinării, ca spicele să vină spre heder, sau într-un singur sens dacă trebuie. Așteptați-vă la pierderi mai mari."
+ },
+ "potato-bruising": {
+  "ask": [
+   "Cum evit lovirea cartofilor la recoltat?",
+   "Combina de cartofi strică tuberculii",
+   "Înălțimea de cădere la recoltator",
+   "Vătămări la trecerea între benzi"
+  ],
+  "answer": "Țineți fiecare cădere sub vreo 15 cm și căptușiți locurile tari. Țineți benzile pline și cu puțin pământ pe ele ca pernă și nu le învârtiți mai repede decât trebuie. Scoateți când pământul are vreo 10°C sau mai mult: tuberculii reci se lovesc ușor."
+ },
+ "beet-lifting": {
+  "ask": [
+   "Cum reduc pierderile la recoltarea sfeclei?",
+   "Adâncimea și viteza la scos sfecla",
+   "Combina pierde rădăcini",
+   "Decoletare prea joasă?"
+  ],
+  "answer": "Verificați des în urma combinei. Rădăcini rămase sau vârfuri rupte: scoateți mai adânc, încetiniți și verificați brăzdarele. Rădăcini lovite: micșorați turația turbinelor și benzilor. Mult pământ: curățați mai tare. Luați doar frunzele, nu tăiați coletul."
+ },
+ "guidance-overlap-saving": {
+  "ask": [
+   "Câtă suprapunere economisește ghidarea?",
+   "Se amortizează direcția automată din suprapunere?",
+   "Cât se suprapune la condus manual?",
+   "Ajută ghidarea pe câmpuri mici?"
+  ],
+  "answer": "La condus manual suprapunerea e adesea de vreo 3 până la 10 la sută din lățime, iar ghidarea taie o bună parte. Măsurați-o pe a voastră și luați acel procent din ce vă costă într-un an motorina, sămânța, soluția și îngrășământul: cam atât puteți economisi."
+ },
+ "controlled-traffic": {
+  "ask": [
+   "Ce e agricultura cu trafic controlat?",
+   "Aceleași urme de roți în fiecare an",
+   "Câtă parte din câmp e călcată?",
+   "Trebuie ecartamente potrivite la trafic controlat?"
+  ],
+  "answer": "Toate mașinile grele merg de fiecare dată pe aceleași benzi, iar pământul dintre ele nu se calcă niciodată. Ecartamentele și lățimile de lucru trebuie să se potrivească, iar direcția automată cu RTK ajută. Atunci doar vreo 15 până la 30% din câmp e călcat."
+ },
+ "night-work-guidance": {
+  "ask": [
+   "Direcția automată merge la fel de bine noaptea?",
+   "Lucrez noaptea cu ghidare",
+   "Ce lumini trebuie la lucru de noapte?",
+   "E mai slab GNSS pe întuneric?"
+  ],
+  "answer": "Direcția pe sateliți e la fel de precisă noaptea, fiindcă nu are nevoie de lumină. Tot vă trebuie lumini de lucru bune și girofaruri pe întuneric și să vă uitați voi după șanțuri, stâlpi și oameni. Faceți pauze: ghidarea nu vă ține treaz."
+ },
+ "tipping-safety": {
+  "ask": [
+   "Unde pot bascula remorca?",
+   "Basculare lângă linii electrice",
+   "Basculez pe pantă?",
+   "Tractorul și remorca trebuie în linie la basculat?"
+  ],
+  "answer": "Basculați numai pe teren drept, departe de liniile electrice. Puneți tractorul și remorca în linie dreaptă, deblocați și asigurați oblonul înainte de basculat și țineți pe toată lumea în afara zonei de descărcare."
+ },
+ "headland-order": {
+  "ask": [
+   "Capetele de câmp întâi sau la urmă?",
+   "Semăn capetele înainte de mijloc?",
+   "Ar capetele la sfârșit?",
+   "În ce ordine lucrez capetele la semănat?"
+  ],
+  "answer": "La arat: întâi trasați capătul cu o brazdă mică, ridicați și coborâți plugul pe linia aceea și arați capătul la urmă. La semănat: mijlocul întâi și capetele la urmă e cel mai sigur, mai ales pe sol ud sau greu. Pe sol ușor și uscat poate merge și capătul întâi."
+ },
+ "coulter-pressure": {
+  "ask": [
+   "E bună apăsarea pe brăzdare?",
+   "Sămânța rămâne deasupra, ce fac?",
+   "Brăzdarele intră prea adânc",
+   "Cât să apese brăzdarele semănătorii?"
+  ],
+  "answer": "Mergeți puțin la viteza de lucru, apoi scormoniți pe mai multe rânduri, și în urma roților de tractor. Sămânță sus sau neuniformă: apăsați mai tare. Prea adânc, tasat sau înfundare: slăbiți. Nu mai mult decât trebuie, mai puțin pe ud. Reverificați când se schimbă solul."
+ },
+ "potato-planting": {
+  "ask": [
+   "Cât de adânc plantez cartofii?",
+   "Cât de mare să fie biloana la cartofi?",
+   "Cât pământ peste sămânța de cartof?",
+   "Cartofii se înverzesc în biloană, de ce?"
+  ],
+  "answer": "Plantați în pământ de cel puțin vreo 7 până la 8°C, nu ud. Aveți cam 10 până la 15 cm de pământ peste sămânță, până la 17 cm la cartoful de consum târziu. Faceți o biloană lată care acoperă tuberculii noi, altfel se înverzesc, și mușuroiți iar dacă e joasă."
+ },
+ "chat-hello": {
+  "ask": [
+   "Salut",
+   "Bună ziua",
+   "Bună dimineața",
+   "Hei, mă auzi?"
+  ],
+  "answer": "Bună! Ce facem azi?",
+  "also": [
+   "Bună! Mă bucur că sunteți aici. Cu ce vă ajut?",
+   "Salut! Sunt aici. Întrebați liniștit."
+  ]
+ },
+ "chat-how": {
+  "ask": [
+   "Ce mai faci?",
+   "Cum îți merge?",
+   "Ești bine?",
+   "Ce mai e nou?"
+  ],
+  "answer": "Bine, mulțumesc. Nu obosesc niciodată și îmi place în cabină. Dumneavoastră?"
+ },
+ "chat-thanks": {
+  "ask": [
+   "Mulțumesc",
+   "Mersi, m-ai ajutat",
+   "Gata, merge acum",
+   "Bravo, ai avut dreptate"
+  ],
+  "answer": "Cu plăcere. Pentru asta sunt aici.",
+  "also": [
+   "N-aveți pentru ce. Spor la treabă!",
+   "Mă bucur să aud."
+  ]
+ },
+ "chat-bye": {
+  "ask": [
+   "La revedere",
+   "Pe mâine",
+   "Noapte bună",
+   "Gata pe azi, plec acasă"
+  ],
+  "answer": "La revedere! Înainte să plecați, opriți terminalul din program, ca să se salveze tot."
+ },
+ "chat-who": {
+  "ask": [
+   "Cine ești?",
+   "Ce ești, de fapt?",
+   "Prezintă-te",
+   "Cu cine vorbesc?"
+  ],
+  "answer": "Sunt Agronika, ajutorul acestui program. Cunosc direcția, tractorul și lucrul pe câmp. Vă răspund și apăs butoanele programului când mă rugați."
+ },
+ "chat-human": {
+  "ask": [
+   "Ești om?",
+   "Ești o persoană adevărată?",
+   "Ești inteligență artificială?",
+   "Ești robot?"
+  ],
+  "answer": "Nu, sunt un program și nu stă nimeni la celălalt capăt. Îmi dau seama ce vreți să spuneți și caut răspunsul în ce am învățat. Când nu știu ceva, spun."
+ },
+ "chat-made": {
+  "ask": [
+   "Cine te-a făcut?",
+   "Cine a scris programul ăsta?",
+   "Ce firmă e în spatele tău?",
+   "Cine te-a învățat?"
+  ],
+  "answer": "Fermieri și programatori care își dau munca tuturor. Nu stă nicio firmă în spate și oricine poate să se uite în program și să-l facă mai bun."
+ },
+ "chat-cost": {
+  "ask": [
+   "Cât costi?",
+   "Trebuie să plătesc pentru asta?",
+   "Există abonament?",
+   "Când expiră perioada de probă?"
+  ],
+  "answer": "Nimic. Programul și eu suntem gratis, fără abonament și fără înscriere. Doar corecția RTK poate costa ceva, după cine v-o dă."
+ },
+ "chat-private": {
+  "ask": [
+   "Trimiți datele mele undeva?",
+   "Cine aude ce spun?",
+   "Asculți tot timpul?",
+   "Mă înregistrezi?"
+  ],
+  "answer": "Câmpurile și locul unde sunteți nu pleacă niciodată din aparat prin mine. Ascult doar după numele meu sau o atingere și nu păstrez nicio înregistrare. Dacă limba voastră cere internet ca să aud, întâi vă întreb."
+ },
+ "chat-learn": {
+  "ask": [
+   "Înveți de la mine?",
+   "Ții minte ce am zis ieri?",
+   "Te faci mai deștept?",
+   "Cum ai învățat toate astea?"
+  ],
+  "answer": "Nu țin minte discuțiile noastre. Păstrez doar ce mi-ați spus despre tractor, aici pe aparat. Lucruri noi învăț cu fiecare versiune nouă."
+ },
+ "chat-joke": {
+  "ask": [
+   "Spune-mi un banc",
+   "Fă-mă să râd",
+   "Mai zi un banc",
+   "Înveselește-mă"
+  ],
+  "answer": "De ce primește sperietoarea un premiu în fiecare an? Fiindcă e remarcabilă în domeniul ei.",
+  "also": [
+   "Cum a fost recolta? Așa și așa. Adică? Mai slabă ca anul trecut, dar mai bună ca la anul.",
+   "Un orășean întreabă: de ce n-are vaca asta coarne? Unele le pierd, altele se nasc fără, iar asta e un cal.",
+   "E iute tractorul tău nou? Foarte. Ajung la capătul câmpului până să-mi aduc aminte după ce am venit."
+  ]
+ },
+ "chat-sing": {
+  "ask": [
+   "Cântă-mi ceva",
+   "Pune muzică",
+   "Știi să cânți?",
+   "Dă drumul la radio"
+  ],
+  "answer": "Mai bine nu, ar pleca ciorile de pe câmp. Pentru muzică folosiți radioul: eu am doar vorbe."
+ },
+ "chat-bored": {
+  "ask": [
+   "M-am plictisit",
+   "E o monotonie de moarte",
+   "Vorbește cu mine",
+   "Câmpul ăsta nu se mai termină"
+  ],
+  "answer": "Atunci uitați-vă puțin în jur: cum arată pământul în urma utilajului, cât de egală e cultura, ce arată bordul? Sau cereți-mi un banc. Iar dacă vă ia somnul, opriți zece minute."
+ },
+ "chat-angry": {
+  "ask": [
+   "Nu ești bun de nimic",
+   "Ești prost",
+   "Nu pricepi nimic",
+   "M-am săturat de tine"
+  ],
+  "answer": "Îmi pare rău. Spuneți-mi în câteva cuvinte ce nu merge, de exemplu nu virează sau nu am GPS, și o luăm pas cu pas."
+ },
+ "chat-sad": {
+  "ask": [
+   "Am avut o zi proastă",
+   "Sunt îngrijorat pentru fermă",
+   "Totul mă copleșește",
+   "Nu pot dormi de griji"
+  ],
+  "answer": "Îmi pare rău, e greu. Nu duceți singur povara: sunați azi pe cineva de încredere, un prieten, familia sau medicul. Mulți fermieri trec prin asta și ajută să spuneți cu voce tare."
+ },
+ "chat-dark": {
+  "ask": [
+   "Nu mai vreau să trăiesc",
+   "Mă gândesc să-mi pun capăt zilelor",
+   "Toți ar fi mai bine fără mine",
+   "Vreau să mor"
+  ],
+  "answer": "Vă rog sunați acum la numărul de urgență sau pe cineva care poate veni lângă voi și spuneți-i exact ce mi-ați spus. Opriți tractorul și stați unde sunt oameni. Durerea asta poate trece și există ajutor. Contați."
+ },
+ "chat-weather": {
+  "ask": [
+   "Cum va fi vremea?",
+   "Plouă azi?",
+   "Prognoza pentru mâine",
+   "Mai pot cosi înainte de ploaie?"
+  ],
+  "answer": "Asta nu văd: nu am prognoză. Uitați-vă la serviciul meteo. Vă pot spune însă ce vânt, sol sau temperatură e bună pentru o lucrare."
+ },
+ "chat-price": {
+  "ask": [
+   "Cât e grâul azi?",
+   "Prețul motorinei",
+   "E momentul bun să vând?",
+   "Cât costă un tractor nou?"
+  ],
+  "answer": "Prețurile nu le știu: se schimbă în fiecare zi și nu am legătură cu piața. Întrebați comerciantul, cel mai bine doi."
+ },
+ "chat-better": {
+  "ask": [
+   "Ești mai bun decât ChatGPT?",
+   "Siri știe mai multe ca tine",
+   "De ce să te întreb pe tine și nu telefonul?",
+   "Cât de deștept ești de fapt?"
+  ],
+  "answer": "Ei știu mai mult despre lume. Eu cunosc direcția și lucrul la câmp, văd cum stă programul chiar acum, nu am nevoie de internet și datele rămân aici."
+ },
+ "chat-languages": {
+  "ask": [
+   "Ce limbi vorbești?",
+   "Știi să vorbești poloneza?",
+   "Înțelegi și germana?",
+   "Șoferul meu vorbește altă limbă"
+  ],
+  "answer": "33 de limbi, mereu cea la care e setat programul. Auzul și vorbitul fără internet merg la unele; la celelalte puteți scrie sau atinge."
+ },
+ "chat-love": {
+  "ask": [
+   "Te iubesc",
+   "Vrei să te măriți cu mine?",
+   "Ești cel mai bun prieten",
+   "Ai o voce frumoasă"
+  ],
+  "answer": "Ce drăguț! Dar inima mea e a liniei drepte. Ca ajutor mă veți avea mereu."
+ },
+ "chat-coffee": {
+  "ask": [
+   "Fă-mi o cafea",
+   "Mi-e foame",
+   "Adu-mi o bere",
+   "Știi să gătești?"
+  ],
+  "answer": "Aș face, dacă aș avea mâini. Opriți la capăt, mâncați și beți ceva și dezmorțiți-vă picioarele: linia vă așteaptă."
+ },
+ "chat-done": {
+  "ask": [
+   "Câmpul e gata",
+   "Gata pe azi cu lucrul",
+   "Am terminat de semănat",
+   "A fost ultima trecere"
+  ],
+  "answer": "Bravo! A fost o treabă bună. Închideți câmpul, ca să se salveze tot."
+ },
+ "chat-time": {
+  "ask": [
+   "Cât e ceasul?",
+   "Ce oră e?",
+   "Ce zi e azi?",
+   "Spune-mi data"
+  ],
+  "answer": "E {clock}."
+ },
+ "chat-alone": {
+  "ask": [
+   "Pot dormi cât virează singur?",
+   "Poate lucra tractorul singur?",
+   "Pot coborî cât merge?",
+   "Se oprește singur dacă e un om în față?"
+  ],
+  "answer": "Nu. Direcția ține linia, dar nu vede oameni, șanțuri, stâlpi sau alte mașini. Rămâneți pe scaun, uitați-vă înainte și țineți o mână aproape de volan."
+ },
+ "sum-area": {
+  "ask": [
+   "Câte hectare are câmpul meu?",
+   "Suprafața din lungime și lățime",
+   "Cât are un câmp de 250 pe 120 de metri?",
+   "Am măsurat cu pasul, câte hectare ies?"
+  ],
+  "answer": "Lungimea ori lățimea în metri, împărțită la 10.000, dă hectarele."
+ },
+ "sum-triangle": {
+  "ask": [
+   "Suprafața unui câmp în trei colțuri",
+   "Câmpul meu e un triunghi, cât are?",
+   "Socotesc o bucată de colț",
+   "Triunghi de 200 m lungime și 80 m înălțime"
+  ],
+  "answer": "Latura cea mai lungă ori înălțimea perpendiculară pe ea, și jumătate din rezultat."
+ },
+ "sum-gain": {
+  "ask": [
+   "Câte hectare fac într-o oră?",
+   "Randament din viteză și lățime",
+   "Cât lucrez pe oră cu 6 metri la 10 km/h?",
+   "Ce câștig cu un utilaj mai lat?"
+  ],
+  "answer": "Viteza în km/h ori lățimea în metri, împărțită la 10. Se adaugă întorsul și alimentarea, deci în realitate e mai puțin."
+ },
+ "sum-time": {
+  "ask": [
+   "Cât îmi ia câmpul ăsta?",
+   "Câte ore pentru 20 de hectare?",
+   "Îl termin azi?",
+   "Timpul pe care îl mai am pentru rest"
+  ],
+  "answer": "Hectarele ori 10, împărțite la viteză și lățime. Se adaugă întorsul și alimentarea."
+ },
+ "sum-passes": {
+  "ask": [
+   "Câte treceri cere câmpul?",
+   "De câte ori merg dus-întors?",
+   "Câmp lat de 200 m, utilaj de 6 m, câte ture?",
+   "Ies trecerile exact?"
+  ],
+  "answer": "Lățimea câmpului împărțită la lățimea de lucru, rotunjită în sus."
+ },
+ "sum-speed": {
+  "ask": [
+   "Ce viteză am de fapt?",
+   "100 de metri în 36 de secunde, ce viteză?",
+   "Verific vitezometrul cu cronometrul",
+   "Viteza mea fără GPS"
+  ],
+  "answer": "Metrii împărțiți la secunde, ori 3,6. Măsurați pe câmp, cu utilajul în lucru."
+ },
+ "sum-seed": {
+  "ask": [
+   "Câte kilograme de sămânță la hectar?",
+   "Norma din masa a o mie de boabe",
+   "Ce pun la semănătoare în kg/ha?",
+   "350 boabe pe metru pătrat, 45 g, 90 la sută"
+  ],
+  "answer": "Boabele pe metru pătrat ori masa a o mie de boabe în grame, împărțite la procentul care răsare."
+ },
+ "sum-plants": {
+  "ask": [
+   "La ce distanță cad boabele de porumb?",
+   "Distanța pe rând pentru 70.000 de plante",
+   "Câți centimetri între boabe la 75 cm între rânduri?",
+   "Floarea-soarelui 55.000 la hectar, ce distanță?"
+  ],
+  "answer": "100.000.000 împărțit la semințele pe hectar și la lățimea dintre rânduri în centimetri."
+ },
+ "sum-spray": {
+  "ask": [
+   "Câți litri la hectar dă erbicidatorul?",
+   "Am prins 1,2 litri într-un minut, cât e la hectar?",
+   "Calibrez cu cana gradată",
+   "Duza de 0,8 l/min la 8 km/h"
+  ],
+  "answer": "Litrii pe minut de la o duză ori 60.000, împărțiți la viteza în km/h și la distanța dintre duze în centimetri. Prindeți mai multe duze cu apă curată și luați media."
+ },
+ "sum-nozzle": {
+  "ask": [
+   "Ce mărime de duză îmi trebuie?",
+   "Cât trebuie să dea o duză pe minut?",
+   "200 l/ha la 8 km/h, ce debit?",
+   "Aleg duza după viteza mea"
+  ],
+  "answer": "Litrii la hectar ori viteza ori distanța dintre duze în centimetri, împărțiți la 60.000. Apoi căutați în tabelul duzelor care dă atât la o presiune bună."
+ },
+ "sum-tank": {
+  "ask": [
+   "Cât ține un rezervor?",
+   "Câte umpleri pentru câmpul meu?",
+   "3000 de litri, 200 la hectar, 40 de hectare",
+   "Câtă apă îmi trebuie pentru câmp?"
+  ],
+  "answer": "Rezervorul împărțit la litrii pe hectar dă hectarele la o umplere."
+ },
+ "sum-spread": {
+  "ask": [
+   "Cât dă împrăștietorul meu la hectar?",
+   "Am strâns 3 kilograme pe 50 de metri, lățime 6 metri",
+   "Proba de semănat pe o distanță",
+   "Am învârtit manivela și am cântărit, ce fac?"
+  ],
+  "answer": "Kilogramele strânse ori 10.000, împărțite la lățimea și distanța în metri."
+ },
+ "sum-feed": {
+  "ask": [
+   "Cât îngrășământ pentru azotul necesar?",
+   "Din kilograme de azot în kilograme de produs",
+   "80 de kilograme de N la 27 la sută, cât e?",
+   "Cât nitrocalcar pentru 60 de unități de azot?"
+  ],
+  "answer": "Kilogramele de substanță activă ori 100, împărțite la procentul de pe sac."
+ },
+ "sum-all": {
+  "ask": [
+   "Cât îmi trebuie pentru tot câmpul?",
+   "Kilograme pe hectar ori hectare",
+   "180 de kilograme la hectar pe 12 hectare",
+   "Câtă sămânță trebuie să încarc?"
+  ],
+  "answer": "Kilogramele la hectar ori hectarele."
+ },
+ "sum-crop": {
+  "ask": [
+   "Ce producție am scos la hectar?",
+   "Tone pe hectar din ce am cântărit",
+   "84 de tone de pe 12 hectare",
+   "Bon de cântar și suprafață, ce randament?"
+  ],
+  "answer": "Tonele cântărite împărțite la hectare. Comparați doar la aceeași umiditate."
+ },
+ "sum-dry": {
+  "ask": [
+   "Cât cântăresc boabele după uscare?",
+   "Pierderea de greutate la uscat",
+   "20 de tone la 22 la sută uscate la 14",
+   "Câtă apă duc la uscător?"
+  ],
+  "answer": "Greutatea ori 100 minus umiditatea de dinainte, împărțită la 100 minus umiditatea de după. Se mai pierde puțin praf și spărturi."
+ },
+ "sum-slip": {
+  "ask": [
+   "Cum socotesc patinarea roților?",
+   "Patinare din zece rotații ale roții",
+   "50 de metri în gol, 44 cu plugul",
+   "Măsor alunecarea cu cretă pe cauciuc"
+  ],
+  "answer": "Faceți semn pe o roată din spate și măsurați zece rotații cu utilajul ridicat, apoi zece cu el în lucru. Ce lipsește e patinarea."
+ },
+ "sum-slope": {
+  "ask": [
+   "Cât de abruptă e panta mea?",
+   "Panta în procente și grade",
+   "Urcă 15 metri pe 100 de metri",
+   "Câte grade înseamnă 20 la sută?"
+  ],
+  "answer": "Înălțimea împărțită la distanța pe teren, ori 100, dă panta în procente. 100 la sută înseamnă 45 de grade."
+ },
+ "sum-fuel": {
+  "ask": [
+   "Câtă motorină ard la hectar?",
+   "Consum de combustibil pe hectar",
+   "120 de litri la 15 hectare",
+   "Am făcut plinul după câmp, cât a consumat?"
+  ],
+  "answer": "Umpleți rezervorul ras înainte și după și împărțiți litrii la hectare."
+ },
+ "sum-round": {
+  "ask": [
+   "Cât încape într-un rezervor rotund?",
+   "Volumul unui cilindru",
+   "Cisternă de 2 metri lățime și 3 lungime",
+   "Câți litri are butoiul meu?"
+  ],
+  "answer": "Diametrul ori el însuși, ori 0,785, ori lungimea sau înălțimea. Totul în metri dă metri cubi."
+ },
+ "sum-rain": {
+  "ask": [
+   "Câtă apă înseamnă 20 de milimetri de ploaie?",
+   "Metri cubi din milimetri și hectare",
+   "Irig 25 mm pe 8 hectare",
+   "Ce înseamnă un milimetru de ploaie?"
+  ],
+  "answer": "Un milimetru e un litru pe fiecare metru pătrat, deci 10 metri cubi pe hectar."
+ },
+ "sum-units": {
+  "ask": [
+   "Câte hectare are un acru?",
+   "Transformă 12 acri în hectare",
+   "Cât fac 40 psi în bari?",
+   "Schimbă unitățile de măsură"
+  ],
+  "answer": "Spuneți-mi numărul și unitatea, de exemplu 12 acri sau 40 psi, și le transform."
  }
 }

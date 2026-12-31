@@ -7,12 +7,14 @@ import secrets
 import threading
 import time
 
-from . import aloud, cloud, deeds, findings, joints, local, name, rules, said, search, steer, texts
+from . import aloud, cloud, deeds, findings, fit, joints, sums, local, name, rules, said, search, steer, texts
 
 PAGES = {"program", "ready", "wifi", "mobile", "wired", "screen", "region", "fields", "worklog", "usb", "together", "update", "service", "test", "power"}
-TOPICS = ("steering", "gps", "work", "fields", "vehicle", "networks", "machine", "help")
+PROGRAM = ("steering", "gps", "work", "fields", "vehicle", "networks", "machine", "help")       # about this program itself
+HANDS = (*PROGRAM, "fitting", "electronics", "isobus")     # where somebody who looks in from far away can help
+TOPICS = ("steering", "gps", "work", "fields", "vehicle", "networks", "machine", "fitting", "electronics", "isobus", "fieldwork", "sums", "tractor", "safety", "soil", "crops", "weather", "help")
 SURE = 0.45         # one answer is shown at once only when it fits this well ...
-AHEAD = 2.0         # ... and so much better than the next. Otherwise the driver chooses.
+AHEAD = 1.8         # ... and so much better than the next. Otherwise the driver chooses.
 LONGEST = 300       # signs of a question
 BACK = 1.0          # seconds until the memory of a voice that was just stopped is surely back
 # What the network in the page (mind/, ui/mind.js) understood: the share of the likeliest meaning from which it is answered at once,
@@ -40,7 +42,8 @@ class Helper:
         self.folder, self.os_ui, self.app_i18n = knowledge, os_ui, app_i18n
         self.entries = texts.read(os.path.join(knowledge, "entries.json"))
         self.next = texts.read(os.path.join(knowledge, "next.json"))           # what to look at when an answer did not help
-        self.kept, self.thinks = {}, None
+        self.fit = texts.read(os.path.join(knowledge, "fit.json"))             # what belongs to which tractor, and the pins of the box
+        self.kept, self.thinks, self.turns = {}, None, 0
         self.spoken = texts.read(os.path.join(knowledge, "speech.json"))       # heard well enough in the trial
         self.ties = os.path.join(knowledge, "tie")                             # what each language does not write, for the hearing on the machine
         self.speech, self.day = speech, (None, "")
@@ -92,7 +95,7 @@ class Helper:
             raise Refused("unknown")
         lang = req["lang"]
         quick = self.voices["voices"][self.voices["languages"][lang]["voice"]].get("quick")         # it need not be cut to begin soon, and sounds better whole
-        pieces = aloud.sentences(text[:aloud.LONGEST], self.spelling.get(lang), aloud.PIECE if quick else aloud.FIRST)
+        pieces = aloud.sentences(text[:aloud.LONGEST], self.spelling.get(lang), aloud.PIECE if quick else aloud.FIRST, self._read("sums", lang, english=False).get("units"))
         if not 0 <= at < len(pieces):
             return {"left": 0}
         if self.hearing.locked():
@@ -131,7 +134,7 @@ class Helper:
         if not self.hearing.acquire(blocking=False):
             raise cloud.Away("failed")
         try:
-            return local.hear(*to, sound, tie=os.path.join(self.ties, lang + ".bin")) if way == "here" else cloud.hear(to, sound, lang, self.day[1])
+            return local.hear(*to, sound, tie=os.path.join(self.ties, lang + ".bin")) if way == "here" else (cloud.hear(to, sound, lang, self.day[1]), [])
         finally:
             self.hearing.release()
 
@@ -166,14 +169,14 @@ class Helper:
                 shown[e["id"]] = e | {"ask": text["ask"], "parts": filled, "en": fell and lang != "en"}
         why = self._read("why", lang)
         orders = self._read("deeds", lang)
-        kept = {"stamp": stamp, "orders": orders, "deeds": deeds.Deeds(orders, lang), "shown": shown, "why": {c: p for c, x in why.items() if (p := texts.parts(x, own, app))}, "app": app,
-                "panel": self._read("panel", "en") | self._read("panel", lang), "index": search.Index({i: e["ask"] for i, e in shown.items()})}
+        kept = {"stamp": stamp, "orders": orders, "deeds": deeds.Deeds(orders, lang), "fit": fit.Fit(self.fit, self._read("fit", lang)), "sums": sums.Sums(self._read("sums", lang), lang), "also": {i: x["also"] for i, x in know.items() if "also" in x}, "shown": shown, "why": {c: p for c, x in why.items() if (p := texts.parts(x, own, app))}, "app": app,
+                "panel": self._read("panel", "en") | self._read("panel", lang), "index": search.Index({i: e["ask"] for i, e in shown.items()}, [i for i, e in shown.items() if e["topic"] in PROGRAM])}
         # One language in memory: a machine speaks one, and a change is rare.
         self.kept = {lang: kept}
         return kept
 
-    def _read(self, folder, lang):
-        for code in (lang, "en"):
+    def _read(self, folder, lang, english=True):
+        for code in (lang, "en")[:2 if english else 1]:
             try:
                 return texts.read(os.path.join(self.folder, folder, code + ".json"))
             except FileNotFoundError:
@@ -191,7 +194,7 @@ class Helper:
             with self.lock:
                 return self._answered(req)
         try:
-            heard = self._hear(req)         # seconds, so the others are not kept waiting
+            heard, words = self._hear(req)  # seconds, so the others are not kept waiting
         except cloud.Away as e:
             return {"sorry": str(e)}
         need, sure = 0, req.get("sure")
@@ -210,12 +213,16 @@ class Helper:
             heard = rest[0].upper() + rest[1:]
         if not need and (how := self._voice(req.get("lang"))):
             self.reader.wake(how)       # its voice is ready when the answer is
+        doubt = [w for w, p in words if p < local.DOUBT]
         with self.lock:
-            answer = self._answered(req | {"do": "find", "text": heard})
+            # A yes that was hardly heard and sounds like a no is asked once more. A no is taken as it is.
+            if doubt and isinstance(req.get("asked"), dict) and self._language(req.get("lang"))["deeds"].nearly_no(heard):
+                return {"called": True} if req.get("called") else {"sorry": "nothing"}
+            answer = self._answered(req | {"do": "find", "text": heard, "doubt": doubt})
         # Its name was hardly to be heard, but nobody says that to anybody else: so it asks back.
         if need and "deed" in answer:
             need, answer["deed"]["sure"] = 0, False
-        return ({"called": True, "need": need} if req.get("called") else {}) | {"heard": heard[:LONGEST]} | answer
+        return ({"called": True, "need": need} if req.get("called") else {}) | {"heard": heard[:LONGEST]} | ({"dim": True} if local.dim(words) else {}) | answer
 
     def _answered(self, req):
         do, k = req.get("do"), self._language(req.get("lang"))
@@ -223,7 +230,8 @@ class Helper:
         if do == "open":
             topics = {t: [] for t in TOPICS}
             for e in k["shown"].values():
-                topics[e["topic"]].append(self._title(e))
+                if e["topic"] in topics:            # small talk is answered, not offered
+                    topics[e["topic"]].append(self._title(e))
             speak = self._way(req.get("lang"))[0]
             return {"panel": k["panel"], "speak": speak, "aloud": bool(self._voice(req.get("lang")))} | ({} if speak or not self._short(req.get("lang")) else {"deaf": "memory"}) | {"now": [self._title(k["shown"][i]) for i in self.now(state) if i in k["shown"]][:3],
                     "topics": [{"topic": t, "all": all_} for t, all_ in topics.items() if all_]} | (
@@ -231,19 +239,25 @@ class Helper:
         if do == "answer":
             if not isinstance(req.get("id"), str) or req["id"] not in k["shown"]:
                 raise Refused("unknown")
-            return {"answer": self._answer(k, req["id"], state, req.get("drive"))}
+            return {"answer": self._answer(k, req["id"], state, req)}
+        if do == "fit":
+            return self._plan(k, req)
+        if do == "sum":
+            return self._sum(k, req, state)
         if do == "find":
             text = req.get("text")
             if not isinstance(text, str) or not text.strip():
                 raise Refused("empty")
             if deed := self._deed(k, req, state):
                 return deed
+            if told := self._told(k, req):
+                return told
             if meant := self._meant(k, req, state):
                 return meant
             hits = k["index"].find(text[:LONGEST])
             out = {"hits": [self._title(k["shown"][i]) for i, _ in hits]}
             if hits and hits[0][1] >= SURE and (len(hits) == 1 or hits[0][1] >= AHEAD * hits[1][1]):
-                out |= {"answer": self._answer(k, hits[0][0], state, req.get("drive")), "hits": out["hits"][1:]}
+                out |= {"answer": self._answer(k, hits[0][0], state, req), "hits": out["hits"][1:]}
             return out
         if do == "tape":
             return self._tape(k, req, state)
@@ -259,7 +273,7 @@ class Helper:
         if isinstance(asked, dict) and asked.get("id") in deeds.ALL and (yes := k["deeds"].answer(req["text"])) is not None:
             cm = asked.get("cm")
             return {"deed": {"id": asked["id"], "cm": cm if type(cm) in (int, float) and 0 < cm <= deeds.MOST else None, "sure": True}} if yes else {"no": True}
-        found = k["deeds"].heard(req["text"], bool(state.get("inches")), bool(state.get("sim")) if "simSpeed" in state else None)
+        found = k["deeds"].heard(req["text"], bool(state.get("inches")), bool(state.get("sim")) if "simSpeed" in state else None, [d for d in req["doubt"] if isinstance(d, str)] if isinstance(req.get("doubt"), list) else ())
         return {"deed": found} if found else None
 
     def _tape(self, k, req, state):
@@ -339,13 +353,13 @@ class Helper:
         entries = [(i, p) for i, p in sure if i in k["shown"]]
         title = lambda all_: [self._title(k["shown"][i]) for i in all_][:3]
         if likeliest == "same" and after:
-            return {"answer": self._answer(k, after, state, req.get("drive")), "hits": [], "again": True}
+            return {"answer": self._answer(k, after, state, req), "hits": [], "again": True}
         if likeliest == "more" and after:
-            left = [i for i in dict.fromkeys(self.next.get(after, []) + ["remote"]) if i in k["shown"] and i not in given and i != after]
-            return {"answer": self._answer(k, left[0], state, req.get("drive")), "hits": title(left[1:]), "more": True} if left else {"hits": []}
+            left = [i for i in dict.fromkeys(self.next.get(after, []) + (["remote"] if k["shown"][after]["topic"] in HANDS else [])) if i in k["shown"] and i not in given and i != after]
+            return {"answer": self._answer(k, left[0], state, req), "hits": title(left[1:]), "more": True} if left else {"hits": []}
         if likeliest in k["shown"]:
             if share >= CLEAR:
-                return {"answer": self._answer(k, likeliest, state, req.get("drive")), "hits": title([i for i, p in entries[1:] if p >= ALSO])}
+                return {"answer": self._answer(k, likeliest, state, req), "hits": title([i for i, p in entries[1:] if p >= ALSO])}
             return {"hits": title([i for i, _ in entries])}
         # It is nothing that it knows: said plainly, and only what comes near is named.
         return {"hits": [], "near": title([i for i, p in entries if p >= ALSO])}
@@ -355,13 +369,73 @@ class Helper:
         # "en": it is in English although the page is not, so the page can not know which way it runs.
         return {"id": e["id"], "ask": e["ask"][0]} | ({"en": True} if e["en"] else {})
 
-    def _answer(self, k, i, state, drive=None):
-        e = k["shown"][i]
+    def _told(self, k, req):
+        """The card asks what is on the tractor ("talk"), and the driver says it: {"fit": {...}, "say": ...}. A question that is plainly meant is still answered."""
+        if req.get("talk") is not True or not (told := k["fit"].told(req["text"])):
+            return None
+        if req["text"].rstrip().endswith(("?", "？", "؟")):
+            try:                    # without the network it is not known yet what is asked: the page comes again with that
+                if "sure" not in req or req["sure"][0][0] != "fit-plan" and req["sure"][0][1] >= CLEAR:
+                    return None
+            except (TypeError, IndexError, KeyError):
+                return None
+        t = k["fit"].texts["talk"]
+        return {"fit": told, "say": t["noted"].replace("{what}", ", ".join(t[w] for w in told.values()))}
+
+    def _plan(self, k, req):
+        """What goes where on this driver's tractor."""
+        have, ids = fit.clean(req.get("fit"), self.fit["asks"]), [i for i in k["shown"] if i.startswith("fit-") and i != "fit-plan"]
+        if "fit-plan" not in k["shown"]:
+            raise Refused("unknown")
+        t, mine = k["fit"].texts["talk"], k["fit"].mine(have)
+        lines = ([["", mine]] if mine else []) + k["fit"].plan(have, {i: "".join(p for p, _ in e["parts"]) for i, e in k["shown"].items()})
+        return {"answer": Helper._title(k["shown"]["fit-plan"]) | {"code": "plan", "lead": [[t["plan"], None]], "list": lines, "parts": [], "page": "program"}, "hits": [self._title(k["shown"][i]) for i in ids]}
+
+    def _sum(self, k, req, state):
+        """The card of a sum with what stands in it, {"values": {field: [number, unit]}}, and what was said since then ("said"): {"sum": None} when no number of it was in that."""
+        i, all_ = req.get("id"), k["sums"]
+        if i not in sums.SUMS or i not in k["shown"]:
+            raise Refused("unknown")
+        said, have = req.get("said"), req.get("values")
+        new = all_.heard(i, said[:LONGEST]) if isinstance(said, str) else {}
+        if isinstance(said, str) and not new:
+            return {"sum": None}
+        have = {f: v for f, v in have.items() if isinstance(v, list) and len(v) == 2 and type(v[0]) in (int, float) and math.isfinite(v[0]) and isinstance(v[1], str | None)} if isinstance(have, dict) else {}
+        return {"sum": all_.card(i, have | new, state.get("inches") is True)}
+
+    def _answer(self, k, i, state, req):
+        e, drive = k["shown"][i], req.get("drive")
         out = Helper._title(e)
         filled = e["parts"]
+        if i in sums.SUMS:
+            said, t = req["text"][:LONGEST] if isinstance(req.get("text"), str) else "", k["sums"]
+            out |= {"code": "sum", "lead": filled, "list": [], "parts": [], "page": "program"}
+            if i == "sum-units":
+                return out | {"list": [["", " = ".join(p)] for p in t.same(said)]}
+            return out | {"sum": t.card(i, t.heard(i, said), state.get("inches") is True) | {n: t.texts[n] for n in ("how", "odd", "anew")}}
+        if also := k["also"].get(i):         # small talk: not the same words every time
+            self.turns += 1
+            if self.turns % (len(also) + 1):
+                filled = [[also[self.turns % (len(also) + 1) - 1], None]]
+        if e["topic"] == "talk":
+            return out | {"code": i, "lead": filled, "list": [], "parts": [], "page": "program"}
+        if i in self.fit["points"]:
+            have = fit.clean(req.get("fit"), self.fit["asks"]) | (k["fit"].told(req["text"], True) if isinstance(req.get("text"), str) else {})
+            out |= {"code": i, "lead": filled, "list": k["fit"].lines(i, have), "parts": [], "page": "program"}
+            if i == "fit-plan":
+                out["talk"] = self.fit["asks"], k["fit"].texts["talk"], have
+            elif i == "fit-plug":
+                out["plug"] = plug = k["fit"].plug(have, k["fit"].pin(req["text"]) if isinstance(req.get("text"), str) else None)
+                out |= {"lead": [[plug["said"], None]] if "said" in plug else filled, "list": [["look", plug["text"]["sure"]]]}
+            elif i == "box-data":
+                out |= {"list": k["fit"].box(state), "live": True}
+                if not out["list"]:         # an older program, or a page that tells nothing of its modules
+                    return self._answer(k, "modules", state, req) if "modules" in k["shown"] else out
+            return out
         if i == "no-steer":
             code = rules.steering(state)
-            filled = k["why"].get(code) or k["why"].get("unknown") or filled
+            own = code == "unknown" and rules.told(state)
+            filled = [[findings.say(own, k["app"]), None]] if own else k["why"].get(code) or k["why"].get("unknown") or filled
             out["code"] = code
         # What the program found out comes first, then where it stands in the program.
         elif found := findings.tell(i, state, {c: "".join(t for t, _ in p) for c, p in k["why"].items()}, k["app"]):

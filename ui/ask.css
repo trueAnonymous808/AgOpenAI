@@ -66,6 +66,7 @@
 
 /* What it heard, what it answers, what it did. */
 .aoa-heard { position:relative; margin:0 8px 16px; padding-inline-end:34px; font-size:26px; font-weight:500; line-height:1.25; letter-spacing:-.01em; overflow-wrap:anywhere; }
+.aoa-body > p.aoa-dim { margin-top:-8px; padding:10px 14px; border-inline-start:4px solid var(--warn,#ffb74d); font-size:18px; }
 .aoa-heard::after { content:"✎"; position:absolute; inset-inline-end:0; top:0; font-size:22px; font-weight:400; color:var(--muted,#9fb3cc); }
 .aoa-a { margin:0 8px 16px; } .aoa-a b { display:block; margin-bottom:12px; font-size:22px; line-height:1.3; } .aoa-a p,#aoa-note p { margin:0 0 16px; font-size:19px; line-height:1.5; }
 .aoa-shall b,.aoa-did b { font-size:26px; font-weight:600; line-height:1.25; letter-spacing:-.01em; } .aoa-did b { padding-inline-start:38px; position:relative; }
@@ -99,6 +100,16 @@
 .aoa-way[aria-pressed=true] { background:var(--accent,#2f7fd1); border-color:#fff; }
 .aoa-joint-row input { scroll-margin:40px 0; }
 .aoa-sides { display:flex; gap:10px; margin:0 0 10px; } .aoa-sides .aoa-main { flex:1 1 0; min-width:0; min-height:88px; margin:0; } .aoa-low:disabled { opacity:.35; }
+/* What is on the tractor, and the plug of the box: each kind of pin has its colour, and the list below has the same. */
+.aoa-choice { display:flex; flex-wrap:wrap; gap:8px; margin:0 8px 8px; } .aoa-choice .aoa-way { flex:1 1 calc(50% - 4px); padding:8px 10px; font-size:18px; }
+.aoa-go { margin-top:20px; } .aoa-body > p.aoa-told { margin:0 0 16px; padding:14px 16px; font-size:20px; border-radius:12px; color:#1a1a12; background:var(--straw); }
+.aoa-plug { margin:20px 0 4px; padding:14px 6px; border:3px solid var(--line,#2a3550); border-radius:14px; background:var(--bg,#0f1115); } .aoa-plug div { display:flex; justify-content:center; gap:4px; } .aoa-plug div + div { margin-top:6px; }
+.aoa-pin { --of:#8494ab; flex:0 0 calc((100% - 28px) / 8); min-width:0; height:56px; padding:0; font-size:19px; font-weight:600; color:var(--of); background:var(--raised,#1b2333); border:2px solid var(--of); border-radius:10px; }
+.aoa-pin[aria-pressed=true] { color:#10141b; background:var(--of); }
+[data-for=sensor] { --of:#efdfb0; } [data-for=move] { --of:#7cc0ff; } [data-for=switch] { --of:#7bd88f; } [data-for=power] { --of:#ff8a80; } [data-for=can] { --of:#c9b0ff; } [data-for=speed] { --of:#f2a33a; }
+.aoa-pins .aoa-q { display:flex; gap:14px; border-inline-start:4px solid var(--of,#8494ab); } .aoa-pins i { flex:none; min-width:56px; font-style:normal; font-weight:600; color:var(--of,#8494ab); }
+.aoa-out { display:block; margin:14px 0 6px; padding:14px 16px; font-size:24px; font-weight:600; line-height:1.3; border-radius:12px; color:#1a1a12; background:var(--straw); } .aoa-out[hidden] { display:none; }
+.aoa-body > p.aoa-odd { margin:12px 0; color:#f2c46d; } .aoa-add > div input { flex:1; width:auto; min-width:0; } .aoa-unit { flex:0 0 116px; font-size:20px; } .aoa-unit:disabled { background:none; color:inherit; }
 /* What is left of the panel after "Show me": the answer, so that one can follow it with the buttons in view. */
 #aoa-note { position:absolute; z-index:4; top:72px; left:50%; transform:translateX(-50%); width:min(560px,calc(100% - 24px)); display:flex; gap:10px; padding:12px 12px 12px 22px;
   background:var(--panel,#161b24); color:var(--text,#e7eef9); border:2px solid var(--accent,#2f7fd1); border-radius:12px; box-shadow:0 4px 24px rgba(0,0,0,.5); }

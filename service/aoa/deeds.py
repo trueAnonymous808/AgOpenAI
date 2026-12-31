@@ -29,6 +29,7 @@ NOT = {"bg": "не", "cs": "ne není", "da": "ikke", "de": "nicht kein keine", "
        "ta": "வேண்டாம் இல்லை", "tr": "değil", "uk": "не", "ur": "نہیں مت نہ", "vi": "không"}
 DENSE = ("ja", "zh-Hans")                # written without spaces
 LONG = "0n"              # stands for a length
+NEARLY = 2               # signs: so little apart, two words sound nearly the same
 
 
 def ways(text):
@@ -97,6 +98,7 @@ class Deeds:
         for key, (deed, nots) in self.alike.items():
             self.near_by.setdefault((nots, len(key)), []).append((sum(self.bits[c] for c in set(key)), key, deed))
         self.answers = {w: yes for name, yes in (("yes", True), ("no", False)) for text in know.get(name, []) for w in ("".join(search.words(text)), "".join(self._kept(search.words(text)))) if w}
+        self.vocabulary = {w for _, kept in self.ways.values() for w in kept} - {LONG}
         joined = lambda w: " ".join(search.words(w))
         self.numbers = {joined(w): n for w, n in said.NUMBERS.get(lang, {}).items()}
         self.units = {joined(w): name for name in ("cm", "in") for w in know.get(name, [])}
@@ -119,6 +121,11 @@ class Deeds:
         if whole is None and words and len(each := {self.answers.get(w) for w in words}) == 1:
             whole = each.pop()
         return whole
+
+    def nearly_no(self, text):
+        """Is it a yes that sounds like a no: "do it" like "don't", or "csináld" like "ne csináld", of which the beginning was not heard?"""
+        said = "".join(search.words(text))
+        return bool(self.answer(text)) and any(off(said, no, 1) <= 1 or len(said) > SMALL and no.endswith(said) for no, yes in self.answers.items() if not yes)
 
     def _near(self, kept, long, most, hidden):
         """[(how many signs are wrong, deed), ...] of the ways that come so near, for each deed the nearest.
@@ -169,8 +176,29 @@ class Deeds:
                     most = min(most, max(far, APART))
         return sorted((far, deed) for deed, far in near.items() if far <= most)
 
-    def heard(self, text, inches=False, sim=None):
-        """{"id": deed, "cm": how far or None, "sure": do it, or ask first}; None when it is no deed. sim: the simulator is on, or off; None where the page can not say."""
+    def _other(self, words, doubt, deed):
+        """One of these words was hardly heard, and another one that sounds nearly like it would make another deed of it: "be" or "le", on or off. A number may always have been another one."""
+        for i, word in enumerate(words):
+            if word not in doubt:
+                continue
+            if any(c.isdigit() for c in word) or word in self.numbers:
+                return True
+            for other in self.vocabulary:
+                if other != word and off(other, word, NEARLY) <= NEARLY:
+                    way = self.ways.get("".join(self._kept(self.length.sub(f" {LONG} ", " ".join([*words[:i], other, *words[i + 1:]])).split())))
+                    if way and way[0] != deed:
+                        return True
+        return False
+
+    def heard(self, text, inches=False, sim=None, doubt=()):
+        """{"id": deed, "cm": how far or None, "sure": do it, or ask first}; None when it is no deed. sim: the simulator is on, or off; None where the page can not say.
+        doubt: the words that the recogniser was not sure of."""
+        found = self._heard(text, inches, sim)
+        if found and found["sure"] and doubt and found["id"] not in OFF and self._other(search.words(text), {w for d in doubt for w in search.words(d)}, found["id"]):
+            found["sure"] = False
+        return found
+
+    def _heard(self, text, inches, sim):
         hidden = TRACTOR | {"sim-on", "sim-off"} if sim is None else () if sim else TRACTOR
         words, found, strange, bare = search.words(re.sub(r"(?<=\d)[.,](?=\d)", "p", re.sub(r"(?<=[^\W\d_])(?=\d)", " ", text))), [], [], []
         if not words or len(words) > WORDS or len(text) > search.MOST:

@@ -1,0 +1,39 @@
+{
+ "asks": {
+  "frame": ["axle", "joint", "tracks", "other"],
+  "drive": ["keya", "motor", "valve", "ready"],
+  "roof": ["one", "two"],
+  "board": ["v4", "v2", "else"]
+ },
+ "hear": {
+  "frame": ["other", "joint", "tracks", "axle"],
+  "drive": ["keya", "ready", "valve", "motor"],
+  "roof": ["two", "one"],
+  "board": ["v4", "v2"]
+ },
+ "points": {
+  "fit-plan": [],
+  "fit-sensor": [["sensor-axle", {"frame": ["axle"]}], ["sensor-ram", {"frame": ["axle"]}], ["sensor-joint", {"frame": ["joint"]}], ["!sensor-tracks", {"frame": ["tracks"]}], ["!sensor-other", {"frame": ["other"]}], ["sensor-can", {"drive": ["ready"]}], ["sensor-link", {"frame": ["axle", "joint"]}], ["sensor-middle", {"frame": ["axle", "joint"]}], ["!sensor-guard"]],
+  "fit-sensor-kind": [["kind-rover"], ["kind-avx"], ["kind-avx-arm"], ["kind-deere"], ["!kind-check"]],
+  "fit-box": [["box-low"], ["box-straight"], ["box-firm"], ["box-dry"], ["box-zero"]],
+  "fit-inside": [["in-teensy"], ["in-cytron"], ["in-tilt"], ["in-gps"], ["in-ads"], ["in-can"], ["in-current"], ["in-volts"], ["in-relays"]],
+  "fit-plug": [],
+  "fit-antenna": [["antenna-plate"], ["antenna-along"], ["antenna-firm"], ["antenna-sizes", {"frame": ["axle", "tracks", "other"]}], ["antenna-sizes-joint", {"frame": ["joint"]}], ["antenna-why"]],
+  "fit-two-antennas": [["two-one"], ["two-two"], ["two-apart"]],
+  "fit-drive": [["drive-ready", {"drive": ["ready"]}], ["drive-keya", {"drive": ["keya"]}], ["drive-motor", {"drive": ["motor"]}], ["drive-valve", {"drive": ["valve"]}]],
+  "fit-hydraulic": [["valve-four"], ["valve-five"], ["valve-lock"], ["!valve-pressure"], ["valve-who"]],
+  "fit-power": [["power-pins"], ["!power-volts"], ["power-motor", {"drive": ["motor", "valve"]}], ["power-wires"], ["power-fuse"], ["!power-usb"]],
+  "fit-override": [["grab-motor", {"drive": ["keya", "motor"]}], ["grab-valve", {"drive": ["valve"]}], ["grab-switch"], ["!grab-try"]],
+  "fit-switches": [["switch-steer"], ["switch-work"]],
+  "fit-first-test": [["test-box"], ["test-angle"], ["test-sizes"], ["test-motor"], ["!test-grab"], ["test-drive"]],
+  "how-steering": [["steers-chain"], ["steers-cable"]],
+  "how-rtk": [["rtk-way"], ["rtk-near"], ["rtk-fix"]],
+  "how-tilt": [["tilt-turn"], ["tilt-zero"]],
+  "box-data": []
+ },
+ "plan": [["@fit-box"], ["sensor-axle", {"frame": ["axle"]}], ["sensor-joint", {"frame": ["joint"]}], ["!sensor-tracks", {"frame": ["tracks"]}], ["!sensor-other", {"frame": ["other"]}], ["sensor-can", {"drive": ["ready"]}], ["@fit-antenna"], ["two-apart", {"roof": ["two"]}], ["antenna-sizes", {"frame": ["axle", "tracks", "other"]}], ["antenna-sizes-joint", {"frame": ["joint"]}], ["drive-ready", {"drive": ["ready"]}], ["drive-keya", {"drive": ["keya"]}], ["drive-motor", {"drive": ["motor"]}], ["drive-valve", {"drive": ["valve"]}], ["valve-who", {"drive": ["valve"]}], ["@fit-power"], ["power-pins", {"board": ["v4", "v2"]}], ["grab-motor", {"drive": ["keya", "motor"]}], ["grab-valve", {"drive": ["valve"]}], ["!grab-switch"], ["!test-grab"]],
+ "plug": {
+  "v4": [["sensor", "sensor-plus"], ["sensor", "sensor-signal"], ["sensor", "sensor-second"], ["sensor", "sensor-ground"], ["move", "motor-left"], ["move", "motor-right"], ["move", "lock"], ["switch", "steer-switch"], ["switch", "work-switch"], ["switch", "grab"], ["none", "direct"], ["none", "direct"], ["none", "direct"], ["speed", "speed-plus"], ["speed", "speed-minus"], ["can", "can-high"], ["can", "can-low"], ["power", "motor-power"], ["none", "empty"], ["power", "out"], ["power", "ground"], ["power", "plus"], ["power", "minus"]],
+  "v2": [["sensor", "sensor-plus"], ["sensor", "sensor-signal"], ["sensor", "sensor-second"], ["sensor", "sensor-ground"], ["move", "motor-left"], ["move", "motor-right-2"], ["move", "lock"], ["switch", "steer-switch"], ["switch", "work-switch"], ["switch", "grab-2"], ["none", "direct"], ["none", "direct"], ["none", "direct"], ["speed", "speed-plus"], ["speed", "speed-minus"], ["can", "can-high-2"], ["can", "can-low"], ["can", "can2-high"], ["can", "can2-low"], ["power", "out"], ["power", "ground"], ["power", "plus"], ["power", "minus"]]
+ }
+}
