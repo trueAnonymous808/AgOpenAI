@@ -267,6 +267,11 @@ The first one can be built in without the second: then the service stays without
 The recording lies in the machine's memory while it is being heard and is gone afterwards. What goes out on the second way: the recording (WebM/Opus, 4 KB a second), the
 language, a number of chance that is new every day. No position, no names, no state. As with every web server, Cloudflare sees the internet address it comes from.
 
+Opening a microphone takes a machine up to a second, and whoever spoke as soon as the button was touched lost the first word. So where the machine hears by itself, and the driver has
+touched the button once before (`aoa-spoken` in `localStorage`, or `may('spoken')` and `allow(true, 'spoken')`), the page opens the microphone together with the panel. It closes it with the
+panel, or a minute after the last question, and the small green microphone stands at the "?" as long as it is open. Until the button is touched nothing is recorded or sent: the last two
+seconds lie in the browser's sound thread, and 0.4 of them go before the question. Where the internet hears, the microphone opens only at the touch, as before.
+
 ### Called by its name
 
 "Agronika, why does it not steer?", without a touch ([PLAN-NAME.md](PLAN-NAME.md)). It comes with the first way and needs nothing more in the image than the two files above. Only where the

@@ -25,6 +25,7 @@ Touching the microphone button once does the same as the name. The button is no 
 - The steering comes first: AgOpenOS measures it. Where the listener or the recogniser disturbs it, it does not run while AutoSteer is on, and the panel says so (`"steering"`); the same
   where too little memory is free (`"memory"`).
 - The microphone button lights up when the first sound has arrived, not when it is touched: from then on nothing is lost.
+  Who has spoken once finds the microphone open with the panel, so that what is said together with the touch is not lost either.
 
 ## Measured first: the name in the text alone (28 December)
 

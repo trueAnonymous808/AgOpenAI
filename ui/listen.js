@@ -3,7 +3,7 @@
    Nothing is kept but the last two seconds, in memory, so that the recogniser hears the sentence from its beginning.
    The same steps as listener/sound.py, where they are explained; tests/listen.test.mjs compares the two. The numbers are in agronika.json.
 
-   to it:    { record: true | false }                   give the sound, or no more
+   to it:    { record: true | false, back }             give the sound, or no more; back: also what came so many ms before, as far as it has it
              { over: true }                             the end
    from it:  { heard: sure, sound }                     the name has just ended; the two seconds until now, and from here on it records
              { sound, voice, sure }                     while it records, every 32 ms; voice above 0: somebody speaks; sure: how much it sounds like the name */
@@ -153,12 +153,23 @@ else registerProcessor('aoa-listen', class extends AudioWorkletProcessor {
     super();
     const numbers = unpack(net);
     this.ear = new Listener(numbers); this.ear.settle(); this.ear.asked = !!asked; this.bell = new Bell(numbers.limit);
-    this.past = new Float32Array(BEFORE); this.at = 0; this.part = new Float32Array(2 * HOP); this.has = 0; this.record = false; this.over = false; this.voice = -99;
-    this.port.onmessage = ({ data }) => { if ('record' in data) this.record = this.ear.asked = data.record; if (data.over) this.over = true; };
+    this.past = new Float32Array(BEFORE); this.at = 0; this.came = 0; this.part = new Float32Array(2 * HOP); this.has = 0; this.record = false; this.over = false; this.voice = -99;
+    this.port.onmessage = ({ data }) => {
+      if (data.record && !this.record && data.back) this.before(data.back * RATE / 1000);
+      if ('record' in data) this.record = this.ear.asked = data.record;
+      if (data.over) this.over = true;
+    };
+  }
+  // What was said just before the touch, in one piece.
+  before(most) {
+    const n = Math.min(most, this.came);
+    if (n) this.port.postMessage({ sound: Float32Array.from({ length: n }, (_, i) => this.past[(this.at + BEFORE - n + i) % BEFORE]), voice: this.voice, sure: this.bell.now });
+    this.has = 0;
   }
   process([[sound]]) {
     if (!sound) return !this.over;
     for (const x of sound) { this.past[this.at] = x; this.at = (this.at + 1) % BEFORE; }
+    this.came = Math.min(BEFORE, this.came + sound.length);
     this.part.set(sound, this.has); this.has += sound.length;
     for (const [name, voice] of this.ear.hear(sound)) {
       this.voice = voice;

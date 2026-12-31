@@ -127,6 +127,8 @@ const SAID = JSON.parse(readFileSync(join(TOP, 'tests/listen.json'), 'utf-8')), 
 const both = Array.from({ length: all.length / 2 }, (_, i) => all.readInt16LE(2 * i) / 32768), NAME = both.slice(0, SAID.name), ASKED = both.slice(SAID.name);
 const still = s => Array.from({ length: 16000 * s }, () => (Math.random() - 0.5) / 500);
 const QUESTION = wav([...still(2), ...ASKED, ...still(20)]), NOTHING = wav(still(20));
+// The microphone stays open between two questions, so what is said goes on: the question again and again.
+const AGAIN = wav(Array.from({ length: 12 }, () => [...still(2), ...ASKED, ...still(1.5)]).flat());
 const MIC = '.aoa-mic';
 const listens = p => p.js(`() => document.querySelector('.aoa-mic').classList.contains('on')`);
 // Touched, spoken, and touched again: then it does not wait for the silence.
@@ -137,6 +139,7 @@ const WATCH = `() => { window.streams = []; window.heard = []; const Node = Audi
   const add = AudioWorklet.prototype.addModule;
   AudioWorklet.prototype.addModule = async function (...a) { await add.apply(this, a); setTimeout(() => { window.left = streams.filter(s => s.getTracks().some(t => t.readyState === 'live')).length; }); }; const real = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
   navigator.mediaDevices.getUserMedia = async c => { window.since = performance.now(); await window.late; if (window.forbidden) throw new DOMException('no', 'NotAllowedError'); const s = await real(c); streams.push(s); return s; }; }`;
+const sign = p => p.js(`() => !!document.querySelector('.aoa-ear')?.classList.contains('on')`);      // the small microphone at the "?"
 const closed = p => p.js(`() => streams.every(s => s.getTracks().every(t => t.readyState === 'ended'))`);
 
 // What the page plays: how long each piece is, how loud it was told to be, and whether the last sound was ended.
@@ -145,6 +148,22 @@ const PLAYS = `() => { window.plays = []; window.loud = []; window.outs = []; co
   AudioParam.prototype.setTargetAtTime = function (v, ...a) { loud.push(v); return gain.call(this, v, ...a); }; }`;
 const reads = p => p.js(`() => !!document.querySelector('.aoa-say.on')`), plays = p => p.js('() => plays.length'), ended = p => p.js(`() => outs.at(-1).state === 'closed'`);
 
+// ms: how long the microphone is open already when it is touched.
+async function late(kept, ms) {
+  const sound = wav([...Array(16000 * 2).fill(0), ...still(2).map(v => v * 10), ...ASKED, ...still(20).map(v => v * 10)]);
+  await stage({ sound, model: async () => assert.fail('it went out'), here: hears('Miért nem kormányoz a traktor?') }, async ({ open, got }) => {
+    const p = await open('hu', kept);
+    await p.js(WATCH);
+    await p.click('#st-ask');
+    await p.at(MIC); await until('time to touch it', () => p.js(`() => performance.now() - (window.since ?? performance.now() - ${ms}) >= ${ms}`));
+    await p.click(MIC);
+    await until('answer', async () => (await p.text()).includes('Miért nem kormányoz a traktor?') && p.js(`() => !!document.querySelector('.aoa-a')`));
+    const heard = (await p.js('() => heard')).map(h => h.split('/').map(Number)), before = heard.slice(0, heard.findIndex(([, , loud]) => loud > 50));
+    assert.ok(before.filter(([, voice]) => voice > 0).length < 5, `speech before the question; ms/voice/loudness: ${before.map(h => h.join('/')).join(' ')}`);
+    const all = got(0), loud = Array.from({ length: (all.length - 44) / 2 }, (_, i) => Math.abs(all.readInt16LE(44 + 2 * i))), least = 32768 * 0.05;
+    assert.ok(loud.filter(v => v > least).length > 1000, `the question is not in it: ${loud.length / 16} ms`);
+  });
+}
 const CASES = {
   async 'read aloud: the button in every language'() {
     await stage({ sound: NOTHING, model: async () => ({ text: '' }), voices: true }, async ({ open }) => {
@@ -162,7 +181,7 @@ const CASES = {
     });
   },
   async 'read aloud: a spoken question by itself, a typed one at a touch, and a touch ends it'() {
-    await stage({ sound: QUESTION, model: async () => assert.fail('it went out'), here: hears('Miért nem kormányoz a traktor?'), voices: true }, async ({ open, said }) => {
+    await stage({ sound: AGAIN, model: async () => assert.fail('it went out'), here: hears('Miért nem kormányoz a traktor?'), voices: true }, async ({ open, said }) => {
       const p = await open('hu');
       await p.js(PLAYS);
       await p.js(`() => { m.line = false; }`);
@@ -249,20 +268,8 @@ const CASES = {
     });
   },
   // As many a microphone begins: at first nothing, and then the room. That was taken for speech. (Together less than the six seconds that the page waits for a question, however quick it is.)
-  async 'a microphone that gives nothing at first'() {
-    const sound = wav([...Array(16000 * 2).fill(0), ...still(2).map(v => v * 10), ...ASKED, ...still(20).map(v => v * 10)]);
-    await stage({ sound, model: async () => assert.fail('it went out'), here: hears('Miért nem kormányoz a traktor?') }, async ({ open, got }) => {
-      const p = await open('hu');
-      await p.js(WATCH);
-      await p.click('#st-ask');
-      await p.click(MIC);
-      await until('answer', async () => (await p.text()).includes('Miért nem kormányoz a traktor?') && p.js(`() => !!document.querySelector('.aoa-a')`));
-      const heard = (await p.js('() => heard')).map(h => h.split('/').map(Number)), before = heard.slice(0, heard.findIndex(([, , loud]) => loud > 50));
-      assert.ok(before.filter(([, voice]) => voice > 0).length < 5, `speech before the question; ms/voice/loudness: ${before.map(h => h.join('/')).join(' ')}`);
-      const all = got(0), loud = Array.from({ length: (all.length - 44) / 2 }, (_, i) => Math.abs(all.readInt16LE(44 + 2 * i))), least = 32768 * 0.05;
-      assert.ok(loud.filter(v => v > least).length > 1000, `the question is not in it: ${loud.length / 16} ms`);
-    });
-  },
+  async 'a microphone that gives nothing at first'() { await late({}, 0); },
+  async 'a microphone that gives nothing at first, opened with the panel'() { await late({ 'aoa-spoken': 'yes' }, 1900); },
   // The cab's noise sounds a little like speech now and then. Whoever thinks for a moment before asking was cut off by that.
   async 'the question is not over before it is asked, though the cab hums'() {
     await stage({ sound: NOTHING, model: async () => assert.fail('it went out'), here: hears('Miért nem kormányoz a traktor?') }, async ({ open, got }) => {
@@ -381,7 +388,7 @@ const CASES = {
       await p.click(MIC);                                          // at once: nothing leaves, so nothing is asked
       await until('answer', () => p.js(`() => !!document.querySelector('.aoa-a')`));
       assert.ok((await p.text()).startsWith('Miért nem kormányoz a traktor?'));
-      assert.equal(far.got.length, 0); assert.ok(await closed(p));
+      assert.equal(far.got.length, 0); assert.equal(await p.js(`() => localStorage.getItem('aoa-spoken')`), 'yes');
       const file = got(0), samples = new Int16Array(file.buffer.slice(file.byteOffset + 44, file.byteOffset + file.length));
       assert.equal(file.toString('latin1', 0, 4) + file.toString('latin1', 8, 16), 'RIFFWAVEfmt ');
       assert.deepEqual([file.readUInt16LE(20), file.readUInt16LE(22), file.readUInt32LE(24), file.readUInt16LE(34), file.readUInt32LE(40), file.readUInt32LE(4)], [1, 1, 16000, 16, file.length - 44, file.length - 8]);
@@ -394,6 +401,35 @@ const CASES = {
       await q.click('#st-ask');
       await q.click(MIC);
       await until('consent', async () => (await q.text()).includes('Cloudflare'));
+    });
+  },
+  // Whoever speaks as soon as it is touched lost the first word: opening a microphone takes a machine up to a second.
+  async 'who has spoken once finds the microphone open with the panel, and loses no first word'() {
+    await stage({ sound: wav([...still(3), ...ASKED, ...still(20)]), model: async () => assert.fail('it went out'), here: hears('Miért nem kormányoz a traktor?') }, async ({ open, got }) => {
+      const p = await open('hu', { 'aoa-spoken': 'yes' }), many = () => p.js('() => streams.length');
+      await p.js(WATCH);
+      await p.js(`() => { window.minute = []; const real = setTimeout; window.setTimeout = (f, ms, ...a) => ms === 60000 ? minute.push(f) : real(f, ms, ...a); }`);
+      await p.click('#st-ask');
+      await until('open before it is touched', async () => await many() === 1);
+      assert.ok(!await listens(p)); await until('it shows that it is open', () => sign(p));
+      const since = await p.js('() => since');
+      await until('somebody speaks already', () => p.js(`() => performance.now() - ${since} > 3300`));
+      await p.click(MIC);
+      await until('answer', () => p.js(`() => !!document.querySelector('.aoa-a')`));
+      const file = got(0), samples = new Int16Array(file.buffer.slice(file.byteOffset + 44, file.byteOffset + file.length)), loud = samples.findIndex(v => Math.abs(v) > 3000);
+      assert.ok(loud >= 0 && loud < 16000, `it begins ${loud / 16} ms late`);
+      assert.ok(samples.length > 6400 + 16000, `${samples.length} samples`);
+      assert.equal(await many(), 1); assert.equal(await closed(p), false);              // ready for the next question
+      await p.js('() => minute.at(-1)()');
+      await until('closed after a minute', () => closed(p)); assert.ok(!await sign(p));
+      await p.click('#st-ask'); await p.click('#st-ask');
+      await until('open again', async () => await many() === 2 && !await closed(p));
+      await p.click('#st-ask');
+      await until('closed with the panel', () => closed(p));
+      const q = await open('tr', { 'aoa-spoken': 'yes', 'aoa-speech': 'yes' });          // what the internet hears: only while one speaks
+      await q.js(WATCH);
+      await q.click('#st-ask'); await q.at(MIC); await sleep(300);
+      assert.equal(await q.js('() => streams.length'), 0);
     });
   },
   async 'called by its name: asked first, then the answer without a touch'() {
@@ -610,7 +646,7 @@ const CASES = {
     });
   },
   async 'a tape: said, read back, and any other question is answered as ever'() {
-    await stage({ sound: QUESTION, model: async () => assert.fail('it went out'), here: hears('Bal oldalt tizenkét centi hézag, jobb oldalt három centi átfedés.', 'Miért nem kormányoz a traktor?'), voices: true }, async ({ open, said }) => {
+    await stage({ sound: AGAIN, model: async () => assert.fail('it went out'), here: hears('Bal oldalt tizenkét centi hézag, jobb oldalt három centi átfedés.', 'Miért nem kormányoz a traktor?'), voices: true }, async ({ open, said }) => {
       const p = await open('hu');
       await p.click('#st-ask'); await p.at('.aoa-body .aoa-q');
       await p.js(`t => { document.querySelector('.aoa-ask input').value = t; }`, 'Minden második csatlakozósor rossz'); await p.click('.aoa-ask button');

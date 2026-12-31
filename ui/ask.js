@@ -175,6 +175,12 @@ const AgOpenAI = (() => {
     const deaf = () => ears === 'here' ? (state() || {}).deaf || null : ears ? null : short;
     const inSight = () => button.getClientRects().length > 0;
     const waits = () => may('name') === true && ears === 'here' && !deaf();
+    /* Opening a microphone takes a machine up to a second, and whoever spoke as soon as it was touched lost the first word. So for those who have spoken before it is open
+       already when the panel opens, and for a minute after that and after each question. What it hears stays in the listener, two seconds of it, until it is touched. */
+    const WARM = 60000, JUST = 400;              // ms; how much of what was said just before the touch counts
+    let warm = null;
+    const near = () => !!warm && !panel.hidden && ears === 'here' && !deaf() && may('spoken') === true;
+    function ready() { clearTimeout(warm); warm = setTimeout(() => { warm = null; rest(); }, WARM); }
     let ear = null, opening = null, net = null;
     function listen() {
       return ear ? Promise.resolve(ear) : opening ||= (async () => {
@@ -184,7 +190,7 @@ const AgOpenAI = (() => {
           net ||= Uint8Array.from(atob((await (await fetch(new URL('agronika.json', HERE))).json()).net), c => c.charCodeAt(0)).buffer;
           e.sound = new AudioContext({ sampleRate: RATE, latencyHint: 'playback' });
           await e.sound.audioWorklet.addModule(new URL('listen.js', HERE));
-          e.node = new AudioWorkletNode(e.sound, 'aoa-listen', { numberOfOutputs: 0, processorOptions: { net, asked: !!talk } });
+          e.node = new AudioWorkletNode(e.sound, 'aoa-listen', { numberOfOutputs: 0, processorOptions: { net, asked: !!talk || !waits() } });
           e.node.port.onmessage = m => { if (ear === e) hears(m.data); };
           e.stream.getTracks()[0].onended = () => { if (ear !== e) return; release(true); hush(e); ear = null; look(); };     // pulled out: what there is counts
           e.sound.createMediaStreamSource(e.stream).connect(e.node);
@@ -193,16 +199,16 @@ const AgOpenAI = (() => {
       })();
     }
     function hush(e) { e.node?.port.postMessage({ over: true }); e.stream?.getTracks().forEach(t => t.stop()); e.sound?.close().catch(() => {}); }
-    const record = on => ear?.node.port.postMessage({ record: on });
+    const record = (on, back = 0) => ear?.node.port.postMessage({ record: on, back });
     // Closes the microphone when nobody needs it, and opens it when it waits for the name.
     function rest() {
-      if (ear && !talk && !asking && !waits()) { hush(ear); ear = null; }
+      if (ear && !talk && !asking && !waits() && !near()) { hush(ear); ear = null; }
       if (sign.parentNode !== button) button.append(sign);
-      sign.classList.toggle('on', !!ear && waits());
+      sign.classList.toggle('on', !!ear && (waits() || near()));       // whoever looks sees that the microphone is open
     }
     async function look() {
       const a = first, has = await hasMic(), is = !!ears && has;
-      if (waits() && is && !ear && !talk) await listen().catch(() => {});
+      if ((waits() || near()) && is && !ear && !talk) await listen().catch(() => {});
       rest();
       if (first !== a || !first) return;
       const why = deaf();
@@ -220,6 +226,7 @@ const AgOpenAI = (() => {
     async function press() {
       if (talk?.faint) { talk = null; record(false); }
       if (talk) return release(true);
+      const back = reading ? 0 : JUST;           // not its own voice
       silent(); input.blur();
       if (ears === 'far' && may() !== true) return choice('consent', () => { allow(true); start(); press(); }, () => { allow(false); start(); });
       const mine = talk = { parts: [], count: 0, still: 0, spoke: 0, plain: 0 };
@@ -229,7 +236,8 @@ const AgOpenAI = (() => {
         if (talk !== mine) return rest();        // closed before the microphone was ready
         if (ears === 'far') { mine.rec = new MediaRecorder(ear.stream, { mimeType: KIND, audioBitsPerSecond: 32000 }); mine.rec.ondataavailable = d => { mine.sent = d.data; }; mine.rec.start(); }
       } catch { if (talk === mine) { talk = null; tell('nomic'); } return rest(); }
-      record(true);                              // the light comes with the first sound: from then on nothing is lost
+      if (ears === 'here') { allow(true, 'spoken'); ready(); }
+      record(true, back);                        // the light comes with the first sound: from then on nothing is lost
     }
     function hears(m) {
       if ('heard' in m) {
@@ -307,6 +315,7 @@ const AgOpenAI = (() => {
         return void call({ do: 'tape', said: a.heard, lang: lang(), state: state() || {} }).then(on, () => on(null));
       }
       input.value = a.heard;                     // to put right what was heard wrong
+      if (warm) ready();
       const mine = turn, put = b => { found(b); body.prepend(h('p.aoa-heard', { dir: 'auto' }, a.heard)); read(b.answer ? spelt(b.answer) : offered(b)); };
       if (!mind) return put(a);
       // The words are there: now what they mean. If that fails, what the service found by the words stays.
@@ -477,7 +486,7 @@ const AgOpenAI = (() => {
       note.hidden = true; panel.hidden = false; button.setAttribute('aria-expanded', 'true'); dot(); wake(); last = card = null; filling = false;
       panel.dir = note.dir = rtl() ? 'rtl' : 'ltr';
       input.value = ''; row.hidden = NO_KEYS.includes(lang()); mic.hidden = calls.hidden = quiet.hidden = true;
-      first = null; body.replaceChildren(); load(then);
+      first = null; body.replaceChildren(); ready(); load(then);
     }
     function load(then) {
       get({ do: 'open' }, async a => {
@@ -492,7 +501,7 @@ const AgOpenAI = (() => {
       });
     }
     function knows(a) { text = a.panel; ears = a.speak || null; short = a.deaf || null; aloud = !!a.aloud; earsIn = lang(); }
-    function shut() { turn++; silent(); release(false); input.blur(); keys.hidden = true; panel.hidden = true; button.setAttribute('aria-expanded', 'false'); rest(); clearTimeout(leave); leave = setTimeout(sleep, KEEP); }
+    function shut() { turn++; silent(); clearTimeout(warm); warm = null; release(false); input.blur(); keys.hidden = true; panel.hidden = true; button.setAttribute('aria-expanded', 'false'); rest(); clearTimeout(leave); leave = setTimeout(sleep, KEEP); }
     /* The dot on the "?": the program found something on the tractor, or leaves something to be set, and the panel was not opened since.
        No sound and nothing over the map. What was measured good in between makes a dot again. */
     const seen = new Set();
