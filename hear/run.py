@@ -7,7 +7,7 @@ with tempfile.TemporaryDirectory(dir=".") as d:
     files = [shutil.copy(f, d) for f in sorted(pathlib.Path(folder).glob("*.wav"))]; t = time.time()
     if model == "whisper": c = [R / "whisper-cli.exe", "-m", "../model/ggml-large-v3-turbo.bin", "-l", "hu", "-nt", "-np", "-otxt"]
     else: c = [R / "parakeet-cli.exe", "-np", "-otxt", "-t", "4", "-m", "../tablet/ggml-parakeet-tdt-0.6b-v3-q4_0.bin" if model == "q4_0" else model + ".bin"] + (["-ng"] if cpu else [])
-    subprocess.run([*map(str, c), *files], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    for i in range(0, len(files), 100): subprocess.run([*map(str, c), *files[i:i + 100]], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)         # a command can not be longer
     got = {}
     for f in files:
         p = [x for x in (pathlib.Path(f + ".txt"), pathlib.Path(f).with_suffix(".txt")) if x.exists()]

@@ -1,7 +1,7 @@
 """Hungarian orders as people say them: with their articles, which the lists leave out."""
-N = set("""kormányzást kormányt kormánykereket robotkormányt robotkormányzást robotpilótát önvezetést automata automatikus önálló szakaszokat szakaszolást szakaszvezérlést szakaszt fordulást fordulót összes vonalat nyomot nyomvonalat vonalra
+N = set("""szimulátort szimulátor szimulációt szimuláció szimulátorból szimulációból traktort kormányzást kormányt kormánykereket robotkormányt robotkormányzást robotpilótát önvezetést automata automatikus önálló szakaszokat szakaszolást szakaszvezérlést szakaszt fordulást fordulót összes vonalat nyomot nyomvonalat vonalra
 nyomvonalra következő előző szomszéd kontúrt kontúrkövetést kontúrvezetést kontúr fordulósávot forgósávot forgót táblavéget helyet pontot éjszakai esti sötét nappali világos traktor traktorhoz tábla sor""".split())
-V = set("""kapcsold kapcsolja tedd rakd vedd indítsd kezdd aktiváld állítsd hagyd engedd add nyisd zárd told toljad vidd húzd hozd igazítsd válaszd kérem kövesd kövessük jelöld jegyezd átveszem visszaveszem váltsd állj ugorj menj fordulj válts""".split())
+V = set("""kapcsold kapcsolja tedd rakd vedd indítsd kezdd aktiváld állítsd hagyd engedd add nyisd zárd told toljad vidd húzd hozd igazítsd válaszd kérem kövesd kövessük jelöld jegyezd átveszem visszaveszem váltsd állj ugorj menj fordulj válts zárd fejezd lépj indulj álljon menjen induljon""".split())
 A = set("zászlót jelet jelölőt".split())
 def natural(t, r):
     w, out = t.split(), []; low = [x.lower().strip(".,!") for x in w]; verb = V & set(low); one = {"csinálj", "tegyél", "rakj", "tűzz"} & set(low)
