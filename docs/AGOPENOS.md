@@ -281,7 +281,9 @@ now: () => seenAt > Date.now() - 5000 ? seen : null,          // the last "now";
 - `transport`, `tick`, `config`, `scene`, `connState` and `iHoldControl` belong to the program's page: `publish-app.sh` should check that they are still there, and that these commands are:
   `autosteer.toggle`, `section.master`, `section.manual`, `youturn.toggle`, `youturn.manualLeft`, `youturn.manualRight`, `track.nudgeLeft`, `track.nudgeRight`, `track.fineNudgeLeft`, `track.fineNudgeRight`, `track.snapPivot`,
   `track.cycle`, `track.cycleBack`, `contour.toggle`, `headland.toggle`, `flag.placeHere`, `display.toggleTheme`.
-- To try: `ui/deeds.js` in the page of the real program, with its simulator, for each deed. Here only a made-up program has done them.
+- Pass on what `act` was given and what it answers as they are. There is one more order, `line-back` (the last shift undone), and the answer may have `id`, `contour`, `idle`, `stopped`, `name`, `cm` and `said` beside `done`, `was` and `why`.
+- `state().modules.steer` is looked at with "steering on": `false`, and not in the simulator, means that the driver is told that nothing is heard of the module.
+- Tried in the page of the real program (26.12.31.3) with its simulator: `real/deeds.mjs`, all of them. Not tried: the message to and fro between the two pages, which is AgOpenOS's.
 
 ## Asking by voice
 

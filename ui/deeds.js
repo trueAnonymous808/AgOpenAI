@@ -42,6 +42,15 @@ const AgronikaDeeds = (() => {
       if (cm !== null && !(typeof cm === 'number' && cm > 0 && cm <= MOST) || whole + rest > STEPS) return null;
       return { cm: quarters * step / 4, commands: [...Array(whole).fill('track.nudge' + way), ...Array(rest).fill('track.fineNudge' + way)] };
     }
+    /* The last shift, taken back. The program shifts to the driver's left or right, and tells the offset so: after the turn at the end of the field both are the other way round.
+       So what was "right" may have to be undone with "right". Whether the tractor turned round is told by the offset itself; where that is nought, by the heading. */
+    let last = null;
+    const heading = () => tick()?.pose?.heading;
+    function undo() {
+      if (!last || name() !== last.name) return null;
+      const turned = last.off && Math.abs(Math.abs(off()) - Math.abs(last.off)) < 0.001 ? off() * last.off < 0 : Math.cos(heading() - last.heading) < 0;
+      return 'line-' + ((last.side === 'left') === turned ? 'left' : 'right');
+    }
     // What a deed is: {is: it is so already, commands, so: the program tells that it is done, more: what else is to be told}
     function plan(id, cm) {
       const [what, how] = id.split(/-(?=[a-z]+$)/), s = Object.hasOwn(SWITCH, what) && SWITCH[what];
@@ -53,9 +62,9 @@ const AgronikaDeeds = (() => {
       if (id === 'turn-left' || id === 'turn-right') return { is: false, commands: ['youturn.manual' + (how === 'left' ? 'Left' : 'Right')], so: () => !!op().executing, busy: !!op().executing, wait: PLANS };
       if (id === 'line-left' || id === 'line-right') {
         const to = shift(how, cm), was = off();
-        return to && { is: false, commands: to.commands, so: () => Math.abs(Math.abs(off() - was) - to.cm / 100) < 0.004, more: { cm: to.cm } };
+        return to && { side: how, is: false, commands: to.commands, so: () => Math.abs(Math.abs(off() - was) - to.cm / 100) < 0.004, more: { cm: to.cm } };
       }
-      if (id === 'line-here') { const was = off(), xte = tick()?.crossTrackError; return { is: Math.abs(xte) < 0.005, commands: ['track.snapPivot'], so: () => Math.abs(off() - was) > 0.0005 }; }
+      if (id === 'line-here') { const was = off(), xte = tick()?.crossTrackError; return { is: !!name() && !op().executing && Math.abs(xte) < 0.005, commands: ['track.snapPivot'], so: () => Math.abs(off() - was) > 0.0005 }; }
       if (id === 'line-next' || id === 'line-before') { const was = name(); return { is: false, commands: [how === 'next' ? 'track.cycle' : 'track.cycleBack'], so: () => name() && name() !== was, name: true }; }
       if (id === 'flag') { const was = flags(); return { is: false, commands: ['flag.placeHere'], so: () => was === null || flags() > was }; }
       return null;
@@ -83,17 +92,25 @@ const AgronikaDeeds = (() => {
       if (!mine()) return no('control');
       if (Date.now() > until) return no('late');
       if (id === 'steer-off') return leaving ||= leave().finally(() => { leaving = null; });
+      const back = id === 'line-back';
+      if (back && last) { id = undo(); cm = last.cm; }
+      // In contour mode the line is not followed, and the program has no button for it then. Shifted all the same, it would lie wrong without a word when contour is off again.
+      if (/^line-/.test(id) && op().contour) return no('failed', { contour: true });
       const p = typeof id === 'string' ? plan(id, cm) : null;
       if (!p || busy || leaving || p.busy) return no('failed');
       const steered = !!op().autoSteer, since = performance.now();
-      const end = more => ({ ...more, ...(p.more || {}), ...(p.name ? { name: name() } : {}), ...(p.half && op().moduleNotSteering ? { idle: true } : {}), ...(steered && !op().autoSteer ? { stopped: true } : {}) });
+      const end = more => ({ ...more, ...(p.more || {}), ...(p.name ? { name: name() } : {}), ...(back ? { id } : {}), ...(p.half && op().moduleNotSteering ? { idle: true } : {}), ...(steered && !op().autoSteer ? { stopped: true } : {}) });
       if (p.is) return end({ done: true, was: true });
       busy = id; sent = since;
       try {
         for (const c of p.commands) send(c);
         while (performance.now() - since < (p.wait || WAIT)) {
           await look();
-          if (p.so()) return end({ done: true, was: false });
+          if (!p.so()) continue;
+          if (p.side) last = { side: p.side, cm: p.more.cm, name: name(), off: off(), heading: heading() };
+          // Another line, or contour with nothing to follow, ends the steering, and that may show a moment later.
+          for (const at = performance.now(); steered && /^contour|^line-(next|before)/.test(id) && op().autoSteer && performance.now() - at < SETTLE;) await look();
+          return end({ done: true, was: false });
         }
         if (p.half?.()) return end({ done: true, was: false });
       } finally { busy = null; }

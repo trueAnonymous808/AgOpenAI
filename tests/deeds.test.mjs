@@ -14,7 +14,7 @@ function program(how = {}) {
     'autosteer.toggle': () => !m.op.autoSteer && !m.line ? tell('AutoSteer not available - no active track') : flip(m.op, 'autoSteer'),
     'section.master': () => { flip(m.op, 'sectionAuto'); if (m.op.sectionAuto) m.op.sectionManual = false; },
     'section.manual': () => { flip(m.op, 'sectionManual'); if (m.op.sectionManual) m.op.sectionAuto = false; },
-    'youturn.toggle': () => flip(m.op, 'youturn'), 'contour.toggle': () => flip(m.op, 'contour'),
+    'youturn.toggle': () => flip(m.op, 'youturn'), 'contour.toggle': () => { flip(m.op, 'contour'); if (m.strip === false) setTimeout(() => { m.op.autoSteer = false; }, 80); },
     'headland.toggle': () => m.headland ? flip(m.tools, 'headlandOn') : tell('No headland defined'),
     'youturn.manualLeft': () => { m.op.executing = m.room; }, 'youturn.manualRight': () => { m.op.executing = true; },
     'display.toggleTheme': () => flip(m.config.display, 'isDayMode'), 'flag.placeHere': () => { m.flags++; },
@@ -23,9 +23,10 @@ function program(how = {}) {
   };
   for (const [way, sign] of [['Left', -1], ['Right', 1]]) for (const [name, part] of [['nudge', 1], ['fineNudge', 0.25]])
     does[`track.${name}${way}`] = () => { m.op.nudgeOffset += sign * part * m.config.autosteer.nudgeDistance / 100; };
-  m.xte = 0;
+  m.xte = 0; m.heading = 0.1;
+  m.round = () => { m.heading += Math.PI; m.op.nudgeOffset = -m.op.nudgeOffset; };       // the program tells the offset as the driver sees it
   const deeds = Deeds.make({ send: c => { m.sent.push(c); assert.ok(does[c], c); if (!m.deaf) setTimeout(does[c], m.slow); }, linked: () => m.link, mine: () => m.mine, said: () => m.said, flags: () => m.flags,
-    tick: () => ({ op: m.op, tools: m.tools, activeTrackName: m.names[m.at], crossTrackError: m.xte }), config: () => m.config });
+    tick: () => ({ op: m.op, tools: m.tools, activeTrackName: m.names[m.at], crossTrackError: m.xte, pose: { heading: m.heading } }), config: () => m.config });
   return Object.assign(m, deeds);
 }
 const all = (cases, act) => Promise.all(cases.map(async c => { try { await act(...c); } catch (e) { e.message = `${c[0]}: ${e.message}`; throw e; } }));
@@ -61,6 +62,38 @@ test('the line goes by the step that is set, as near as it comes, and it says ho
   assert.deepEqual(m.sent, sent);
   assert.ok(Math.abs(Math.abs(m.op.nudgeOffset) - went / 100) < 1e-9);
 }));
+
+// real/deeds.mjs found it in the program itself: the driver's right is the other side of the line after the turn at the end of the field.
+test('a shift is undone to where the line was, on the way back, too', () => all([
+  ['the same way', {}, 'line-right', 10, false, 'line-left', 0], ['turned round', {}, 'line-right', 10, true, 'line-right', 0], ['the other side', {}, 'line-left', 5, true, 'line-left', 0],
+  ['it was shifted before', { op: { nudgeOffset: 0.3 } }, 'line-left', 20, true, 'line-left', -0.3], ['and lies at nought now', { op: { nudgeOffset: -0.1 } }, 'line-right', 10, true, 'line-right', 0.1],
+], async (name, how, id, cm, round, back, off) => {
+  const m = program(how);
+  assert.equal((await m.act(id, { cm })).done, true);
+  if (round) m.round();
+  assert.deepEqual(await m.act('line-back'), { done: true, was: false, cm, id: back });
+  assert.ok(Math.abs(m.op.nudgeOffset - off) < 1e-9, `${m.op.nudgeOffset}`);
+  assert.deepEqual(m.sent.filter(c => c.endsWith(back === 'line-right' ? 'Left' : 'Right')).length > 0, !round);
+}));
+test('nothing to undo: no shift, or another line now', async () => {
+  const m = program();
+  assert.deepEqual(await m.act('line-back'), { done: false, why: 'failed' });
+  await m.act('line-right', { cm: 5 }); await m.act('line-next');
+  assert.deepEqual(await m.act('line-back'), { done: false, why: 'failed' });
+  assert.deepEqual(m.sent, ['track.fineNudgeRight', 'track.cycle']);
+});
+// Measured in the program itself: with nothing to follow it switches the steering off 30 to 85 ms after it says that contour is on.
+test('contour switches the steering off a moment later: told, too', async () => {
+  const off = program({ op: { autoSteer: true }, strip: false }), on = program({ op: { autoSteer: true } });
+  assert.deepEqual(await Promise.all([off.act('contour-on'), on.act('contour-on')]), [{ done: true, was: false, stopped: true }, { done: true, was: false }]);
+});
+test('a line that is not followed is left alone', async () => {
+  const m = program({ op: { contour: true } });
+  for (const id of ['line-left', 'line-right', 'line-here', 'line-next', 'line-before', 'line-back']) assert.deepEqual(await m.act(id), { done: false, why: 'failed', contour: true }, id);
+  assert.deepEqual(m.sent, []);
+  const none = program({ names: [''] }), turning = program({ op: { executing: true } });          // "under the tractor already", with no line or in a turn, where the distance is another one
+  assert.equal((await none.act('line-here')).was ?? false, false); assert.deepEqual([none.sent, (await turning.act('line-here')).was ?? false], [['track.snapPivot'], false]);
+});
 
 test('the next line: its name, and that the steering went off because of it', async () => {
   const m = program({ op: { autoSteer: true } });

@@ -31,14 +31,16 @@ const LABELS = { app: 'Guidance program answers', operator: 'This screen has the
 
 // What the program's buttons do, and that it refuses what can not be. With ?act=0 the page can do nothing, as in an older AgOpenOS.
 const op = { sectionAuto: false, sectionManual: false, youturn: false, contour: false, executing: false, nudgeOffset: 0 }, tools = { headlandOn: false }, config = { autosteer: { nudgeDistance: 20 }, display: { isDayMode: true } };
-const names = ['AB 1', 'AB 2'], sent = []; let chosen = 0, flags = 0;
+const names = ['AB 1', 'AB 2'], sent = []; let chosen = 0, flags = 0, heading = 0;
+// At the end of the field the tractor turns round, and the program tells the offset as the driver sees it from then on.
+const turnRound = () => { heading += Math.PI; op.nudgeOffset = -op.nudgeOffset; };
 const flip = (o, n) => () => { o[n] = !o[n]; }, shift = cm => () => { op.nudgeOffset += cm / 100; }, change = way => () => { chosen = (chosen + way + names.length) % names.length; m.steer = false; };
 const turn = () => { if (m.line) { op.executing = true; setTimeout(() => { op.executing = false; }, 4000); } };
 const COMMANDS = { 'autosteer.toggle': () => { m.steer = !m.steer && m.line && !m.lost; }, 'section.master': () => { flip(op, 'sectionAuto')(); op.sectionManual = false; }, 'section.manual': flip(op, 'sectionManual'), 'youturn.toggle': flip(op, 'youturn'),
   'contour.toggle': flip(op, 'contour'), 'headland.toggle': flip(tools, 'headlandOn'), 'youturn.manualLeft': turn, 'youturn.manualRight': turn, 'display.toggleTheme': flip(config.display, 'isDayMode'), 'flag.placeHere': () => { flags++; },
   'track.snapPivot': shift(3), 'track.cycle': change(1), 'track.cycleBack': change(-1), 'track.nudgeLeft': shift(-20), 'track.nudgeRight': shift(20), 'track.fineNudgeLeft': shift(-5), 'track.fineNudgeRight': shift(5) };
 const deeds = AgronikaDeeds.make({ send: c => { sent.push(c); setTimeout(() => { COMMANDS[c](); draw(); }, 120); }, linked: () => m.app, mine: () => m.operator, flags: () => flags, config: () => config,
-  tick: () => ({ op: { ...op, autoSteer: m.steer, autoSteerAvail: m.line, moduleNotSteering: m.idle }, tools, activeTrackName: m.line ? names[chosen] : '', crossTrackError: 0.03 }) });
+  tick: () => ({ op: { ...op, autoSteer: m.steer, autoSteerAvail: m.line, moduleNotSteering: m.idle }, tools, activeTrackName: m.line ? names[chosen] : '', crossTrackError: 0.03, pose: { heading } }) });
 function el(tag, props, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
 const ask = AgOpenAI.mount({
   box: document.querySelector('main'), button: $('st-ask'), lang: () => lang, rtl: () => RTL.includes(lang), state,

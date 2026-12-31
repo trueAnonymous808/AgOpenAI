@@ -1,0 +1,222 @@
+/* The orders in the page of the real program: AgOpenWeb's own code, page and simulator, with a field, two lines and a headland. Nothing reaches the network (real/Program.cs).
+
+     bash real/take.sh && dotnet build real/real.csproj -c Release && node real/deeds.mjs ["part of a case's name"]
+
+   Each case runs in this order and leaves the tractor standing with everything off. */
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createInterface } from 'node:readline';
+import { fileURLToPath } from 'node:url';
+
+const TOP = fileURLToPath(new URL('..', import.meta.url)), HOST = join(TOP, 'trial/work/real/host');
+const CHROME = process.env.CHROME || ['/usr/bin/google-chrome', '/usr/bin/chromium', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(existsSync);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const until = async (what, look, most = 15000) => { const end = Date.now() + most; let got; while (!(got = await look())) { if (Date.now() > end) throw Error('waited in vain: ' + what); await sleep(50); } return got; };
+
+async function program(folder) {
+  const p = spawn('dotnet', [join(HOST, 'real.dll'), folder], { stdio: ['pipe', 'pipe', 'inherit'] }), lines = createInterface({ input: p.stdout }), waiting = [];
+  const first = new Promise((yes, no) => { waiting.push(yes); p.on('exit', c => no(Error('the program ended: ' + c))); });
+  lines.on('line', l => waiting.shift()?.(l));
+  const say = line => new Promise(yes => { waiting.push(yes); p.stdin.write(line + '\n'); });
+  const url = (await first).replace(/^ready /, '');
+  return { url, how: async () => JSON.parse(await say('= how')), end: () => { p.stdin.end(); setTimeout(() => p.kill(), 3000).unref(); },
+    async do(...all) { for (const line of all) { const a = await say(line); if (a !== 'ok') throw Error(`${line}: ${a}`); } } };
+}
+
+async function browser(folder) {
+  const p = spawn(CHROME, ['--headless=new', '--no-first-run', '--remote-debugging-port=0', '--user-data-dir=' + folder, '--window-size=1280,800', ...(process.env.CI ? ['--no-sandbox'] : []), 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  const address = await new Promise((yes, no) => { let all = ''; p.stderr.on('data', d => { all += d; const m = /DevTools listening on (\S+)/.exec(all); if (m) yes(m[1]); }); p.on('exit', () => no(Error('no browser: ' + all))); });
+  const ws = new WebSocket(address), waiting = new Map(); let n = 0;
+  await new Promise((yes, no) => { ws.onopen = yes; ws.onerror = no; });
+  ws.onmessage = e => { const m = JSON.parse(e.data), w = waiting.get(m.id); if (w) { waiting.delete(m.id); m.error ? w[1](Error(m.error.message)) : w[0](m.result); } };
+  const send = (method, params = {}, sessionId) => new Promise((...w) => { waiting.set(++n, w); ws.send(JSON.stringify({ id: n, method, params, sessionId })); });
+  return {
+    async page(url) {
+      const { targetId } = await send('Target.createTarget', { url: 'about:blank' }), { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
+      const run = async expression => { const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }, sessionId); if (r.exceptionDetails) throw Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
+      await Promise.all([send('Page.enable', {}, sessionId), send('Runtime.enable', {}, sessionId)]);
+      await send('Page.navigate', { url }, sessionId);
+      await until('the page', () => run(`document.readyState === 'complete' && location.href !== 'about:blank'`));
+      return { run, js: (code, ...values) => run(`(${code})(${values.map(v => JSON.stringify(v)).join(',')})`),
+        async picture(name) { const { data } = await send('Page.captureScreenshot', {}, sessionId); mkdirSync(join(TOP, 'trial/work/pictures'), { recursive: true }); writeFileSync(join(TOP, 'trial/work/pictures', name + '.png'), Buffer.from(data, 'base64')); } };
+    },
+    async end() { const gone = new Promise(r => p.on('exit', r)); send('Browser.close').catch(() => {}); await Promise.race([gone, sleep(5000)]); p.kill(); },
+  };
+}
+
+// A made-up field of 200 x 600 m, two lines from south to north, an eight metres wide boom.
+const LAT = 41.512, LON = -5.493, R = 6371000 * Math.PI / 180, at = (e, n) => [(LAT + n / R).toFixed(9), (LON + e / (R * Math.cos(LAT * Math.PI / 180))).toFixed(9)];
+async function field(prog, folder) {
+  const ring = [[0, 0], [200, 0], [200, 600], [0, 600], [0, 0]].map(([e, n]) => at(e, n).reverse().join(',') + ',0').join(' ');
+  mkdirSync(join(folder, 'AgOpenWeb/Import'), { recursive: true });
+  writeFileSync(join(folder, 'AgOpenWeb/Import/Trial.kml'), `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Trial</name><Placemark><name>Trial</name><Polygon><outerBoundaryIs><LinearRing><coordinates>${ring}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark></Document></kml>\n`);
+  await prog.do('config.set|display.autoDayNight:0', 'config.set|tool.numSections:8', ...Array.from({ length: 8 }, (_, i) => `config.set|tool.sectionWidth:${i},100`), 'profile.save');
+  await prog.do('sim.setCoords|' + at(40, 30).join(','), 'import.scan', 'field.fromKml|Trial.kml\tTrial');
+  await until('the field', async () => (await prog.how()).field === 'Trial');
+  for (const e of [80, 40]) await prog.do('track.latLonAB|' + [...at(e, 10), ...at(e, 590)].join(','));
+  await prog.do('headland.wholeBoundary|16', 'field.startJob|Trial\tSpraying\ttrial\tSpraying');
+}
+
+const only = process.argv[2] || '', folder = mkdtempSync(join(tmpdir(), 'aoa-real-'));
+let prog, chrome, p, failed = 0;
+// An order as the panel gives it: what came of it, and what was sent for it.
+const act = (id, cm = null) => p.js(`async (id, cm) => { sent.length = 0; const r = await deeds.act(id, { cm }); return { ...r, sent: sent.join(' ') }; }`, id, cm);
+const now = () => p.js(`() => ({ ...deeds.now(), xte: 100 * tick.crossTrackError, heading: tick.pose.heading, turning: !!tick.op.executing })`);
+const is = async want => { const got = await now(), how = await prog.how(); assert.deepEqual(Object.fromEntries(Object.keys(want).map(k => [k, got[k]])), want); assert.deepEqual([how.steer, how.contour], [got.steer, got.contour], 'the page and the program do not say the same'); };
+const done = async (id, cm, more = {}) => { const { sent, ...r } = await act(id, cm); assert.deepEqual(r, { done: true, was: false, ...more }, id + ' ' + JSON.stringify(r)); return sent; };
+async function rest() {
+  await prog.do('= speed 0', '= switch 0', '= module 1');
+  for (const id of ['contour-off', 'steer-off', 'sections-off', 'turns-off', 'headland-on']) assert.ok((await act(id)).done, id);
+  if (Math.cos((await now()).heading) < 0) await prog.do('sim.reverseDir');
+  await prog.do('sim.steerReset', 'sim.reset', 'sim.setCoords|' + at(40, 60).join(','), 'track.resetNudge');
+  await until('on its line again', async () => { const n = await now(); return !n.off && Math.cos(n.heading) > .9; });
+}
+
+const cases = {
+  async 'each order, standing: done, and the program says the same'() {
+    assert.equal(await done('steer-on'), 'autosteer.toggle'); await is({ steer: true, idle: false });
+    assert.deepEqual(await act('steer-on'), { done: true, was: true, sent: '' });
+    await done('steer-off'); await is({ steer: false });
+    for (const [on, off, what] of [['sections-on', 'sections-off', 'sections'], ['turns-on', 'turns-off', 'turns'], ['contour-on', 'contour-off', 'contour'], ['headland-off', 'headland-on', 'headland'], ['night', 'day', 'day']]) {
+      const first = (await now())[what];
+      await done(on); await is({ [what]: !first }); await done(off); await is({ [what]: first });
+    }
+    const { name } = await now(), other = await act('line-next');
+    assert.ok(other.done && other.name && other.name !== name); await is({ name: other.name });
+    assert.equal((await act('line-before')).name, name);
+    await done('flag'); await done('flag');
+  },
+  async 'the sections, switched on by hand'() {
+    await prog.do('section.manual'); await until('by hand', async () => (await now()).sections);
+    await done('sections-off'); assert.equal((await prog.how()).manual, false);
+    await done('sections-on'); await prog.do('section.manual'); await sleep(300); await done('sections-off');
+    const { master, manual } = await prog.how(); assert.deepEqual([master, manual], [false, false]);
+  },
+  async 'the line, to the right as the driver sees it, both ways along the field'() {
+    for (const turned of [false, true]) {
+      if (turned) { await prog.do('sim.reverseDir'); await sleep(800); }
+      const from = (await now()).xte;
+      await done('line-right', 5, { cm: 5 }); let n = await now();
+      assert.ok(Math.abs(n.xte - from + 5) < 0.5 && n.off === 5, JSON.stringify(n));         // the line lies further right, so the tractor less far right of it
+      assert.equal((await done('line-left', 45, { cm: 45 })).split(' ').length, 3); n = await now();
+      assert.ok(Math.abs(n.xte - from - 40) < 0.5 && n.off === -40, JSON.stringify(n));
+      await done('line-right', 40, { cm: 40 });
+      await done('line-right', 200, { cm: 200 }); await done('line-left', 200, { cm: 200 });
+      await done('line-right', 2, { cm: 5 }); await done('line-left', null, { cm: 20 });
+      await prog.do('sim.setCoords|' + at(40.3, 60).join(',')); await sleep(600);
+      await done('line-here'); assert.ok(Math.abs((await now()).xte) < 0.5);
+      assert.deepEqual(await act('line-here'), { done: true, was: true, sent: '' });
+      await prog.do('track.resetNudge'); await sleep(300);
+    }
+  },
+  // The program shifts to the driver's right. After the turn at the end of the field that is the other side of the line.
+  async 'undo a shift, before and after the tractor turned round'() {
+    for (const turned of [false, true]) {
+      await done('line-right', 10, { cm: 10 });
+      if (turned) await prog.do('sim.reverseDir');
+      await sleep(400);
+      const r = await act('line-back');
+      assert.deepEqual([r.done, r.id, r.cm, (await now()).off + 0], [true, turned ? 'line-right' : 'line-left', 10, 0], JSON.stringify(r));
+      const again = await act('line-back');                                                  // and the undoing can be undone
+      assert.deepEqual([again.done, again.cm, Math.abs((await now()).off)], [true, 10, 10]);
+      await prog.do('track.resetNudge'); await sleep(300);
+      if (turned) await prog.do('sim.reverseDir');
+    }
+    await done('line-right', 10, { cm: 10 }); await act('line-next');
+    const r = await act('line-back'); assert.deepEqual([r.done, r.sent], [false, ''], 'it shifted another line');
+    await act('line-before');
+  },
+  async 'a line that is not followed is not shifted: contour, and no line at all'() {
+    await done('contour-on');
+    for (const [id, cm] of [['line-right', 5], ['line-left', null], ['line-here'], ['line-next'], ['line-before']]) { const r = await act(id, cm); assert.deepEqual([r.done, r.sent, r.contour], [false, '', true], id + JSON.stringify(r)); }
+    await is({ off: 0, contour: true }); await done('contour-off');
+  },
+  // A line along two sides of the field round its corner, and circles round a pivot: neither has one heading.
+  async 'a curved line and a pivot: shifted, undone, and undone after turning round'() {
+    const lines = [['track.boundaryCurveSeg|60,-30,160,270,160,-30', 190, 200], ['track.latLonPivot|' + at(100, 300).join(','), 160, 300]];
+    for (const [make, e, n] of lines) {
+      const before = (await now()).name;
+      await prog.do(make); await until('the new line', async () => (await now()).name !== before);
+      await prog.do('sim.setCoords|' + at(e, n).join(',')); await sleep(800);
+      const own = (await now()).name;
+      for (const turned of [false, true]) {
+        const from = (await now()).xte;
+        await done('line-right', 10, { cm: 10 });
+        let x = await now(); assert.ok(Math.abs(x.xte - from + 10) < 0.7, `${own}: ${from} ${x.xte}`);
+        if (turned) { await prog.do('sim.reverseDir'); await sleep(600); }
+        const r = await act('line-back'); x = await now();
+        assert.deepEqual([r.done, Math.abs(x.off)], [true, 0], own + JSON.stringify(r));
+        assert.ok(Math.abs(Math.abs(x.xte) - Math.abs(from)) < 0.7, `${own}, undone: ${from} ${x.xte}`);
+      }
+      await prog.do('sim.reverseDir', '= speed 6'); await done('steer-on'); await sleep(500); await done('line-left', 5, { cm: 5 }); await done('steer-off'); await prog.do('= speed 0');
+    }
+    for (let i = 0; i < 4 && !(await now()).name.startsWith('AB'); i++) assert.ok((await act('line-next')).done);
+    assert.ok((await now()).name.startsWith('AB'));
+  },
+  async 'while it steers: another line, contour and the switch at the wheel'() {
+    await prog.do('= speed 8'); await done('steer-on'); await sleep(500);
+    await done('line-right', 5, { cm: 5 }); await done('sections-on'); await is({ steer: true, sections: true });
+    const r = await act('line-next'); assert.deepEqual([r.done, r.stopped], [true, true]); await is({ steer: false }); await act('line-before');
+    for (const ms of [0, 30, 60, 90]) {
+      await act('steer-on'); await sleep(300 + ms); const c = await act('contour-on');
+      await sleep(500); assert.equal((await now()).steer, !c.stopped, 'the steering went off, and it was not told'); await done('contour-off'); await act('steer-off');
+    }
+    await prog.do('= switch 1'); await sleep(300);
+    await done('steer-on', null, { idle: true }); await is({ steer: true, idle: true });
+    await prog.do('= switch 0'); await until('it steers', async () => !(await now()).idle); await done('steer-off');
+  },
+  async 'a turn: refused without the steering, done with it, and "off" goes past it'() {
+    const no = await act('turn-left'); assert.deepEqual([no.done, no.why], [false, 'failed']);
+    await prog.do('= speed 8'); await done('steer-on'); await sleep(800);
+    await done('turn-right'); await is({ turning: true });
+    assert.equal((await act('turn-left')).done, false);
+    await done('steer-off'); await sleep(500); await is({ steer: false, turning: false });
+    await done('steer-on'); await sleep(500);
+    const both = await p.js(`() => Promise.all([deeds.act('turn-left'), new Promise(r => setTimeout(r, 30)).then(() => deeds.act('steer-off'))])`);
+    assert.equal(both[1].done, true); await sleep(1500); await is({ steer: false, turning: false });
+  },
+  async 'on and off at once, again and again: it always ends off'() {
+    await prog.do('= speed 8');
+    for (const late of [0, 5, 20, 40, 60, 90, 130, 200]) {
+      const r = await p.js(`ms => { sent.length = 0; return Promise.all([deeds.act('steer-on'), new Promise(r => setTimeout(r, ms)).then(() => deeds.act('steer-off'))]).then(r => [...r.map(x => x.done), sent.length]); }`, late);
+      await sleep(400); assert.deepEqual(r, [true, true, 2], late + ' ms'); await is({ steer: false });
+      await done('steer-on');
+      const two = await p.js(`ms => { sent.length = 0; return Promise.all([deeds.act('steer-off'), new Promise(r => setTimeout(r, ms)).then(() => deeds.act('steer-off'))]).then(r => r.map(x => x.done)); }`, late);
+      await sleep(400); assert.deepEqual(two, [true, true], late + ' ms'); await is({ steer: false });
+      await done('steer-on');
+      await p.js(`ms => Promise.all([deeds.act('line-next'), new Promise(r => setTimeout(r, ms)).then(() => deeds.act('steer-off'))])`, late);
+      await sleep(400); await is({ steer: false });
+    }
+  },
+};
+
+try {
+  prog = await program(join(folder, 'data'));
+  if (!process.env.BARE) await field(prog, join(folder, 'data'));
+  chrome = await browser(join(folder, 'profile'));
+  p = await chrome.page(prog.url);
+  await until('the control', () => p.run(`connState === 'connected' && iHoldControl && !!tick && !!config`));
+  await p.run(readFileSync(join(TOP, 'ui/deeds.js'), 'utf-8'));
+  // As docs/AGOPENOS.md says it.
+  await p.run(`var heard = null, sent = [], deeds = AgronikaDeeds.make({
+    send: c => { sent.push(c); transport.send(c); }, tick: () => tick, config: () => config, flags: () => scene?.flags?.length ?? null,
+    linked: () => connState === 'connected', mine: () => iHoldControl, said: () => heard }); 0`);
+  if (process.env.LOOK) {
+    // name:cm, name+name at once, "= speed 8", "!command of the page", "~ms to wait"
+    const brief = `(() => { const n = deeds.now(); return [n.steer ? 'STEER' + (n.idle ? ' idle' : '') : '-', n.sections && 'sections', n.turns && 'turns', n.contour && 'contour', n.headland && 'headland', op.executing && 'TURNING'].filter(Boolean).join(' ') + ' off ' + n.off + ' xte ' + (100 * tick.crossTrackError).toFixed(1) + ' head ' + tick.pose.heading.toFixed(2) + ' ' + n.name; })()`.replace('op.executing', 'tick.op.executing');
+    for (const id of process.env.LOOK.split(',')) {
+      if (id[0] === '=') { await prog.do(id); await sleep(1200); continue; }
+      if (id[0] === '~') { await sleep(+id.slice(1)); console.log(id, await p.run(brief)); continue; }
+      if (id[0] === '!') { await prog.do(id.slice(1)); await sleep(500); console.log(id, await p.run(brief)); continue; }
+      const t = Date.now(), all = id.split('+').map(x => x.split(':'));
+      console.log(id, await p.js(`async all => JSON.stringify([await Promise.all(all.map(([id, cm, late]) => new Promise(r => setTimeout(r, +late || 0)).then(() => deeds.act(id, { cm: +cm || null })))), sent.splice(0).join(' ')])`, all), Date.now() - t, 'ms |', await p.run(brief), '|', JSON.stringify((({ steer, idle, told }) => [steer, idle, told])(await prog.how())));
+    }
+  }
+  else for (const [name, one] of Object.entries(cases)) if (name.includes(only)) {
+    try { await rest(); await one(); console.log('ok   ' + name); } catch (e) { failed++; console.log('FAIL ' + name + '\n' + e.stack.split('\n').slice(0, 14).join('\n') + '\n   the program said: ' + JSON.stringify((await prog.how()).told)); }
+  }
+} finally { await chrome?.end(); prog?.end(); await sleep(500); try { rmSync(folder, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); } catch (e) { console.log('left behind: ' + e.message); } }
+process.exit(failed ? 1 : 0);

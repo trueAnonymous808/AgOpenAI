@@ -801,6 +801,36 @@ const CASES = {
       assert.deepEqual(await p.js('() => sent'), ['section.master']);
     });
   },
+  // "Undo" is touched on the way back: what was the driver's right lies at his left now.
+  async 'a deed: a shift undone after the tractor turned round'() {
+    await stage({ sound: NOTHING, model: async () => ({ text: '' }) }, async ({ open }) => {
+      const p = await open('hu'), type = words => p.js(`t => { document.querySelector('.aoa-ask input').value = t; document.querySelector('.aoa-ask button').click(); }`, words), long = '\u206610 cm\u2069';
+      await p.click('#st-ask'); await p.at('.aoa-tile');
+      await type('Tíz centit jobbra'); await done(p, 'line-right', long);
+      await p.js('() => turnRound()');
+      await button(p, DEEDS.text.undo); await until('undone', () => p.js('() => sent.length === 4'));
+      await done(p, 'line-right', long);                                        // and it says so as the driver sees it
+      assert.deepEqual(await p.js('() => [Math.abs(op.nudgeOffset) < 1e-9, sent]'), [true, Array(4).fill('track.fineNudgeRight')]);
+      await button(p, DEEDS.text.undo); await done(p, 'line-left', long);       // undone the undoing
+      assert.equal(await p.js('() => Math.round(100 * op.nudgeOffset)'), -10);
+      await p.js(`() => { op.contour = true; }`);                               // in contour mode the line is not followed
+      await type('Tíz centit jobbra'); await until('not done', () => p.js(`() => !!document.querySelector('.aoa-not')`));
+      assert.equal(await p.js('() => sent.length'), 6);
+      const { ask } = JSON.parse(readFileSync(join(TOP, 'knowledge/lang/hu.json'), 'utf-8')).contour;
+      await until('about contour', async () => (await p.text()).includes(ask[0]));
+    });
+  },
+  // The button says "on". Nobody turns the wheel when nothing is heard of the module.
+  async 'a deed: the steering is on, but its module is silent'() {
+    await stage({ sound: NOTHING, model: async () => ({ text: '' }) }, async ({ open }) => {
+      const p = await open('hu'), type = words => p.js(`t => { document.querySelector('.aoa-ask input').value = t; document.querySelector('.aoa-ask button').click(); }`, words);
+      await p.js('() => { m.steerModule = false; m.sim = false; }');
+      await p.click('#st-ask'); await p.at('.aoa-tile');
+      await type('Kapcsold be a kormányzást'); await done(p, 'steer-on');
+      const cause = JSON.parse(readFileSync(join(TOP, 'knowledge/why/hu.json'), 'utf-8'))['module-silent'];
+      await until('and why it does not steer', async () => (await p.text()).includes(String(cause).slice(0, 20)));
+    });
+  },
   // The panel only hides what stands there. A "yes" that is said later, to somebody else or to another question, must not switch the steering on.
   async 'a deed: a question that was closed is not answered any more'() {
     const asks = async p => {

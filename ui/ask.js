@@ -430,23 +430,28 @@ const AgOpenAI = (() => {
       if (tile) tile.classList.add('aoa-waits'); else { last = card = null; filling = false; body.replaceChildren(...(heard ? [said(heard)] : []), h('p.aoa-waits', { role: 'status' }, text.wait)); }
       move();
       let r = null;
-      try { r = await act(d.id, { cm: d.cm ?? null, until: Date.now() + SOON }); } catch { /* the program's page is gone */ }
+      try { r = await act(d.back ? 'line-back' : d.id, { cm: d.cm ?? null, until: Date.now() + SOON }); } catch { /* the program's page is gone */ }
       if (mine !== turn || !first) return;
       if (tile && r?.done && !r.stopped && !r.idle) { tile.classList.remove('aoa-waits'); return tiles(); }
-      if (r?.why === 'late') return shall(d, heard, spoken);
+      if (r?.why === 'late' && !d.back) return shall(d, heard, spoken);
+      if (r?.id && first.deeds[r.id]) d = { id: r.id, cm: r.cm };         // undone after the tractor turned round: that was the other side
+      // "On" is what the button says. When nothing is heard of the module, nobody turns the wheel.
+      const s = state() || {};
+      if (d.id === 'steer-on' && r?.done && !s.sim && s.modules?.steer === false) r.idle = true;
       const w = first.deeds.text, is = first.deeds[d.id];
       const lines = r?.done ? [withName(filled(r.was && is.is || is.did, r.cm ?? d.cm), r.name)] : [w[r?.why] || (r ? w.failed : w.link)];
-      if (r?.said && !r.done && !WHY[d.id]) lines.push(r.said);
+      if (r?.said && !r.done && !WHY[d.id] && !r.contour) lines.push(r.said);
       if (r?.stopped) lines.push(w.stopped);
       const tell = (...more) => {
         const other = r?.done && !r.was && BACK[d.id], cm = r?.cm ?? d.cm, shift = /^line-(left|right)$/.test(d.id) && r?.done;
         body.replaceChildren(...(heard ? [said(heard)] : []), h('div.aoa-a.aoa-did' + (r?.done ? '' : '.aoa-not'), { role: 'status' }, h('b', null, lines[0]), ...lines.slice(1).map(l => h('p', null, l)), ...(shift && cm ? [shifted(d.id, cm)] : []),
-          ...(other ? [h('button.aoa-main.aoa-no', { onclick: () => doing({ id: other, cm }) }, w.undo)] : []), ...(shift ? [h('button.aoa-main.aoa-no', { onclick: () => doing({ id: d.id, cm }) }, w.more)] : [])), ...more);
+          ...(other ? [h('button.aoa-main.aoa-no', { onclick: () => doing({ id: other, cm, ...(shift ? { back: true } : {}) }) }, w.undo)] : []), ...(shift ? [h('button.aoa-main.aoa-no', { onclick: () => doing({ id: d.id, cm }) }, w.more)] : [])), ...more);
         body.scrollTop = 0;
       };
       tell(back());
       // Refused: the question that looks for the cause is answered with it.
-      if (r && (r.idle || !r.done && r.why === 'failed') && WHY[d.id]) return get({ do: 'answer', id: WHY[d.id] }, a => { answer(a.answer, []); const why = [...body.childNodes]; tell(...why); if (spoken) read([...lines, spelt(a.answer)].join('\n')); });
+      const why = r?.contour ? 'contour' : WHY[d.id];
+      if (r && (r.idle || !r.done && r.why === 'failed') && why) return get({ do: 'answer', id: why }, a => { answer(a.answer, []); tell(...body.childNodes); if (spoken) read([...lines, spelt(a.answer)].join('\n')); });
       if (spoken) read(lines.join('\n'));
     }
     // The line before and now, as seen from the cab.

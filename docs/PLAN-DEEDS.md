@@ -45,8 +45,22 @@ exist for the program's page. "Stop" is not a deed either: it can not stop a tra
 5. **Never the wrong way.** The program's buttons switch over. Agronika looks first how it is: what is on already stays on, and it says so. One deed at a time; only "steering off" waits for no other. It sends its one
    touch when it is known that it will switch *off*: right after "on", or after another line, which switches the steering off by itself, it waits until the program has told that back, 0.3 s at most for the line.
    A cab shakes: of two touches on the same spot within 0.4 s the second counts only for what was there at the first. And a question ends with the panel: a "yes" that comes after it was closed does nothing.
-6. **A way back** stands on the card where there is one.
+6. **A way back** stands on the card where there is one. A shift is undone to where the line *was*: the program shifts to the driver's left or right, and after the turn at the end of the field that is the other side of
+   the line. When another line is followed by then, there is nothing to undo.
 7. **Aloud** only after a spoken word, as with answers.
+
+## In the program itself
+
+`real/` starts AgOpenWeb's own code (26.12.31.3) with its own page and simulator, and a network in memory with a steering module in it: nothing reaches a real module. `node real/deeds.mjs` gives it every order in its own page.
+All 20 are done, most within 0.12 s, a turn within 0.4 s. On and off at once, 0 to 200 ms apart: it always ends off. What the made-up program had not shown, and is mended:
+
+- **Undo after the turn** shifted the line the same way once more: "10 cm to the right", turned round, *Undo*, and it lay 20 cm off.
+- **Contour while it steers**: with nothing to follow the program ends the steering 30 to 85 ms after it says that contour is on. Five times of six it was not told that the steering is off. Now it looks 0.3 s longer.
+- **A line that is not followed.** In contour mode the program hides its buttons for the line; the orders went through all the same, "done", and the line would have lain wrong when contour was off again. Now they are refused.
+  "Bring the line here" said "done" when there was no line at all.
+- **Steering on, and no module**: the program engages without one. Now it tells at once, with "the steering is on", that nothing is heard of the module.
+
+A curved line and circles round a pivot are shifted and undone as well. Not tried: a real tractor, a real module.
 
 ## Approaches
 
