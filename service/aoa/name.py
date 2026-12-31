@@ -8,7 +8,8 @@ NAME = "agronika"
 MOST = 2        # how far from the name the best place may be; see docs/PLAN-NAME.md for what was measured
 # In the noise the recogniser makes "Hey a kamika" of the name, or "Fia", or nothing. So three things count together: how near to the name it is, how sure the listener was, and
 # whether what follows is a question that the helper knows, which people who talk of something else hardly ever ask: listener/whole.py choose chose these with calls and with hours of talk.
-NEAR, STEEP, KNOWN = 1.5, 0.4, 4.0
+# KNOWN was 4 with the recogniser as it was made. The taught one (hear/) writes the name down better, so less has to be guessed.
+NEAR, STEEP, KNOWN = 1.5, 0.4, 2.5
 MUCH = 4.0      # surer than this the listener may be, it does not count: what was written down has a word in it, too
 BEGIN = 22      # letters: the name is over by then
 CYRILLIC = dict(zip("абвгґдеєжзиіїйклмнопрстуфхцчшщыэюя", ["a", "b", "v", "g", "g", "d", "e", "e", "z", "z", "i", "i", "i", "j", "k", "l", "m", "n", "o", "p", "r", "s", "t", "u", "f", "h", "c", "c", "s", "s", "i", "e", "u", "a"], strict=True))

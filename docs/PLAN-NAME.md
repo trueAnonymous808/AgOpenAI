@@ -82,6 +82,22 @@ Other people opened it 0.8 times in an hour; the listener woke the recogniser 30
 - It takes 2 % of one core of a laptop.
 - The microphone opened by a touch: whoever spoke at once was not noticed in 37 of 130 questions in the cab, because the listener had nothing behind it yet. It now starts as if it had
   listened to a still room for two seconds; since then all 780 such questions were noticed, and none was cut off.
+
+## With the taught recogniser (31 December)
+
+The recogniser was taught further ([hear/README.md](../hear/README.md)). The same calls and the same talk, made once and written down by both:
+
+| Of 100 calls answered | hu | en | de | pl | uk | Opened by others, 32 languages | the five alone |
+|---|---|---|---|---|---|---|---|
+| Cab, as it was made | 95 | 95 | 87 | 100 | 82 | 0.95 an hour | 1.0 |
+| Cab, taught, the rule as it was (`KNOWN` 4) | 98 | 97 | 92 | 100 | 82 | 1.40 | **3.1** |
+| **Cab, taught, `KNOWN` 2.5** | **98** | **97** | **92** | **100** | **82** | **0.73** | **1.0** |
+| Loud old cab, as it was made | 80 | 64 | 53 | 99 | 89 | | |
+| **Loud old cab, taught, `KNOWN` 2.5** | **81** | **74** | **69** | **100** | **89** | | |
+
+It writes ordinary talk down better, too, so more of it looked like a question that the helper knows; therefore that counts for less now. Every call in the cab that the listener noticed is
+answered. What is still missed, the listener misses: in Ukrainian it noticed only 82 this time (90 on 28 December, with other calls; the program of the
+made voice now reports a sound that it does not know, which may be why), so Ukrainian is below the nine of ten. The five languages were talked for 2.9 hours only: 1.0 an hour is three times. With the recogniser as it was made and the new rule: 93, 95, 86, 100, 82 in the cab.
 - A pause between the touch and the question was not measured then, and it mattered. Asked at once, or half a second, 1.5 or 4 seconds later, 99 of 360 questions in the cab and 116 of 360
   in the loud cab were over before they were asked: the noise sounds a little like speech now and then. Now 0 and 4, because the short silence ends a question only after plain speech, and
   after anything less it takes three seconds. Chosen with Hungarian, German, Ukrainian and English, confirmed with Polish, Romanian, Turkish, Chinese and Tamil. In a still room none was lost.
