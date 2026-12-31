@@ -126,6 +126,8 @@ the program (`service/aoa/local.py`). The file of the model stays as it is. What
 
 36 of 100 is still poor. 30 pieces are few, the room is worked out, and these people read sentences about anything, not about guidance.
 
+Then the recogniser was taught further, with people from videos and with the farmer's own words. What came of it, and how: [hear/README.md](../hear/README.md).
+
 ## What it tells
 
 - In seven languages hearing costs nearly nothing in cab noise. What is missed there is missed in writing too: one question in twenty, mostly "it does not find
