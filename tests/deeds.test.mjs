@@ -6,7 +6,7 @@ const Deeds = createRequire(import.meta.url)('../ui/deeds.js');
 
 // As AgOpenWeb does it: buttons switch over, and what is not possible is refused with a sentence.
 function program(how = {}) {
-  const m = { link: true, mine: true, line: true, slow: 60, sent: [], said: null, names: ['AB 1', 'AB 2'], at: 0, flags: 0, headland: true, deaf: false, tools: { headlandOn: false },
+  const m = { link: true, mine: true, line: true, room: true, slow: 60, sent: [], said: null, names: ['AB 1', 'AB 2'], at: 0, flags: 0, headland: true, deaf: false, tools: { headlandOn: false },
     config: { autosteer: { nudgeDistance: 20 }, display: { isDayMode: true } }, ...how };
   m.op = { autoSteer: false, autoSteerAvail: true, sectionAuto: false, sectionManual: false, youturn: false, contour: false, executing: false, nudgeOffset: 0, ...how.op };
   const tell = text => { m.said = { text, at: performance.now() }; }, flip = (o, n) => { o[n] = !o[n]; };
@@ -16,7 +16,7 @@ function program(how = {}) {
     'section.manual': () => { flip(m.op, 'sectionManual'); if (m.op.sectionManual) m.op.sectionAuto = false; },
     'youturn.toggle': () => flip(m.op, 'youturn'), 'contour.toggle': () => flip(m.op, 'contour'),
     'headland.toggle': () => m.headland ? flip(m.tools, 'headlandOn') : tell('No headland defined'),
-    'youturn.manualLeft': () => { m.op.executing = true; }, 'youturn.manualRight': () => { m.op.executing = true; },
+    'youturn.manualLeft': () => { m.op.executing = m.room; }, 'youturn.manualRight': () => { m.op.executing = true; },
     'display.toggleTheme': () => flip(m.config.display, 'isDayMode'), 'flag.placeHere': () => { m.flags++; },
     'track.snapPivot': () => { m.op.nudgeOffset += m.xte; m.xte = 0; },
     'track.cycle': () => { m.at = (m.at + 1) % m.names.length; m.op.autoSteer = false; }, 'track.cycleBack': () => { m.at = (m.at + m.names.length - 1) % m.names.length; m.op.autoSteer = false; },
@@ -91,6 +91,59 @@ test('nothing that is not in the list, too late, too far, or twice at once', asy
   assert.deepEqual([both.map(r => r.done), m.sent, m.op.autoSteer], [[true, false], ['autosteer.toggle'], true]);
   m.op.executing = true;
   assert.equal((await m.act('turn-left')).done, false);                                    // it turns already
+});
+
+// Whoever says "steering off" sees that something is wrong. The button only switches over, so one touch too many would switch it on.
+test('the steering goes off whatever else is under way, and stays off', async () => {
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const on = { op: { autoSteer: true } };
+  await Promise.all([
+    async () => {                                                                          // a turn that the program never begins
+      const m = program({ ...on, room: false }), turn = m.act('turn-left');
+      await wait(400);
+      assert.deepEqual(await m.act('steer-off'), { done: true, was: false });
+      assert.deepEqual([m.sent, m.op.autoSteer], [['youturn.manualLeft', 'autosteer.toggle'], false]);
+      assert.equal((await m.act('flag')).done, false);                                     // the turn is still looked for, and nothing else goes past it
+      assert.deepEqual(await turn, { done: false, why: 'failed', stopped: true });
+      assert.equal((await m.act('flag')).done, true);
+    },
+    async () => {                                                                          // the turn does begin
+      const m = program(on), both = await Promise.all([m.act('turn-left'), m.act('steer-off')]);
+      assert.deepEqual([both.map(r => r.done), m.sent.length, m.op.autoSteer], [[true, true], 2, false]);
+    },
+    async () => {                                                                          // on, and at once off again: the program has not told yet that it is on
+      const m = program({ slow: 300 }), first = m.act('steer-on');
+      await wait(30);
+      const off = await m.act('steer-off');
+      await first; await wait(700);
+      assert.deepEqual([off.done, m.sent.length, m.op.autoSteer], [true, 2, false]);
+    },
+    async () => {                                                                          // on is refused: then a second touch would be one too many
+      const m = program({ line: false }), first = m.act('steer-on');
+      const off = await m.act('steer-off');
+      m.line = true;
+      assert.deepEqual([(await first).done, off, m.sent.length, m.op.autoSteer], [false, { done: true, was: true }, 1, false]);
+    },
+    async () => {                                                                          // twice at once
+      const m = program({ ...on, slow: 200 }), both = await Promise.all([m.act('steer-off'), wait(100).then(() => m.act('steer-off'))]);
+      await wait(500);
+      assert.deepEqual([both.map(r => r.done), m.sent, m.op.autoSteer], [[true, true], ['autosteer.toggle'], false]);
+    },
+    async () => {                                                                          // the next line switches it off by itself
+      const m = program(on), next = m.act('line-next'), off = await m.act('steer-off');
+      await next; await wait(300);
+      assert.deepEqual([off.done, m.sent, m.op.autoSteer], [true, ['track.cycle'], false]);
+    },
+    async () => {                                                                          // on, while it goes off
+      const m = program({ ...on, slow: 200 }), off = m.act('steer-off');
+      assert.equal((await m.act('steer-on')).done, false);
+      assert.deepEqual([(await off).done, m.sent.length, m.op.autoSteer], [true, 1, false]);
+    },
+    async () => {                                                                          // the program does not listen: told
+      const m = program({ ...on, deaf: true });
+      assert.deepEqual(await m.act('steer-off'), { done: false, why: 'failed' });
+    },
+  ].map(f => f()));
 });
 
 test('on, but the module does not steer: told', async () => {

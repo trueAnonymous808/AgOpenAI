@@ -42,7 +42,9 @@ exist for the program's page. "Stop" is not a deed either: it can not stop a tra
 3. **The program decides.** Agronika sends what the button sends, so every condition of the program holds (a line, the heading, the steer wizard). Only the screen that has the control can do it.
 4. **Done is what the program tells back.** Not sent, but so: only when the program's own state says that the steering is on, it says so. Within two seconds (a turn at the headland is looked for first: four), or it says that it did not work, and why, in the
    program's own words when it gave some, or with the answer to the question that fits, such as "Why does it not steer?". What came too late is not done any more.
-5. **Never the wrong way.** The program's buttons switch over. Agronika looks first how it is: what is on already stays on, and it says so.
+5. **Never the wrong way.** The program's buttons switch over. Agronika looks first how it is: what is on already stays on, and it says so. One deed at a time; only "steering off" waits for no other. It sends its one
+   touch when it is known that it will switch *off*: right after "on", or after another line, which switches the steering off by itself, it waits until the program has told that back, 0.3 s at most for the line.
+   A cab shakes: of two touches on the same spot within 0.4 s the second counts only for what was there at the first. And a question ends with the panel: a "yes" that comes after it was closed does nothing.
 6. **A way back** stands on the card where there is one.
 7. **Aloud** only after a spoken word, as with answers.
 

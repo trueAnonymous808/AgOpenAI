@@ -20,7 +20,7 @@
 
    docs/PLAN-DEEDS.md says why it is as it is. */
 const AgronikaDeeds = (() => {
-  const WAIT = 2000, PLANS = 4000, LOOK = 50, MOST = 200, STEPS = 40;       // ms until the program has to have told it back; a turn is looked for first; between two looks; cm; so many touches of a button at most
+  const WAIT = 2000, PLANS = 4000, LOOK = 50, SETTLE = 300, MOST = 200, STEPS = 40;       // ms until the program has to have told it back; a turn is looked for first; between two looks; until what was sent has had its effect; cm; so many touches of a button at most
 
   function make({ send, tick, config, flags = () => null, linked, mine, said = () => null }) {
     const op = () => tick()?.op || {}, tools = () => tick()?.tools || {};
@@ -61,28 +61,43 @@ const AgronikaDeeds = (() => {
       return null;
     }
 
-    let busy = false;
+    let busy = null, sent = 0, leaving = null;    // the deed that is under way, and since when; the steering that is being switched off
+    const look = () => new Promise(r => setTimeout(r, LOOK));
+    /* Whoever wants the steering off sees that something is wrong: that waits for no other deed. But the button only switches over, so it is touched once, and not blindly:
+       "on" that the program has not told back yet, or another line, which switches the steering off by itself, would make "on" of it. */
+    async function leave() {
+      const steered = !!op().autoSteer, since = performance.now();
+      while (busy && performance.now() - since < WAIT && (busy === 'steer-on' ? !op().autoSteer : op().autoSteer && performance.now() - sent < SETTLE)) await look();
+      if (!linked() || !tick()) return { done: false, why: 'link' };
+      if (!mine()) return { done: false, why: 'control' };
+      if (!op().autoSteer) return { done: true, was: !steered };
+      const p = plan('steer-off'), from = performance.now();
+      p.commands.forEach(send);
+      while (performance.now() - from < WAIT) { await look(); if (p.so()) return { done: true, was: false }; }
+      return refused(from);
+    }
+    const refused = (since, more) => { const s = said(); return { done: false, why: linked() ? 'failed' : 'link', ...(s && s.at >= since && s.text ? { said: String(s.text).slice(0, 300) } : {}), ...more }; };
     async function act(id, { cm = null, until = Date.now() + WAIT } = {}) {
       const no = (why, more) => ({ done: false, why, ...more });
       if (!linked() || !tick()) return no('link');
       if (!mine()) return no('control');
       if (Date.now() > until) return no('late');
+      if (id === 'steer-off') return leaving ||= leave().finally(() => { leaving = null; });
       const p = typeof id === 'string' ? plan(id, cm) : null;
-      if (!p || busy || p.busy) return no('failed');
+      if (!p || busy || leaving || p.busy) return no('failed');
       const steered = !!op().autoSteer, since = performance.now();
-      const end = more => ({ ...more, ...(p.more || {}), ...(p.name ? { name: name() } : {}), ...(p.half && op().moduleNotSteering ? { idle: true } : {}), ...(steered && id !== 'steer-off' && !op().autoSteer ? { stopped: true } : {}) });
+      const end = more => ({ ...more, ...(p.more || {}), ...(p.name ? { name: name() } : {}), ...(p.half && op().moduleNotSteering ? { idle: true } : {}), ...(steered && !op().autoSteer ? { stopped: true } : {}) });
       if (p.is) return end({ done: true, was: true });
-      busy = true;
+      busy = id; sent = since;
       try {
         for (const c of p.commands) send(c);
         while (performance.now() - since < (p.wait || WAIT)) {
-          await new Promise(r => setTimeout(r, LOOK));
+          await look();
           if (p.so()) return end({ done: true, was: false });
         }
         if (p.half?.()) return end({ done: true, was: false });
-      } finally { busy = false; }
-      const s = said();
-      return no(linked() ? 'failed' : 'link', { ...(s && s.at >= since && s.text ? { said: String(s.text).slice(0, 300) } : {}), ...(steered && !op().autoSteer ? { stopped: true } : {}) });
+      } finally { busy = null; }
+      return refused(since, steered && !op().autoSteer ? { stopped: true } : {});
     }
     function now() {
       if (!linked() || !tick()) return null;

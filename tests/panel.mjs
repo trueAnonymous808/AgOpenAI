@@ -76,7 +76,9 @@ async function browser(folder, sound) {
       const mouse = async (type, [x, y]) => to('Input.dispatchMouseEvent', { type, x, y, button: 'left', buttons: type === 'mouseReleased' ? 0 : 1, clickCount: 1 });
       const at = selector => until(selector, () => js(`s => { const e = document.querySelector(s); if (!e) return null; e.scrollIntoView({block: 'nearest'}); const r = e.getBoundingClientRect(); return r.width ? [r.x + r.width / 2, r.y + r.height / 2] : null; }`, selector)).catch(async e => { throw Error(e.message + ' ' + await js(`async () => JSON.stringify({ panel: !document.querySelector('#aoa-panel')?.hidden, says: document.querySelector('.aoa-body')?.innerText.slice(0, 90), devices: (await navigator.mediaDevices.enumerateDevices()).map(d => d.kind) })`)); });
       const down = async s => mouse('mousePressed', await at(s)), up = async s => mouse('mouseReleased', await at(s));
-      return { js, to, at, down, up, async click(s) { await down(s); await up(s); }, text: () => js(`() => document.querySelector('.aoa-body').innerText`),
+      // As a person touches: two touches within 0.4 s on the same spot are one that slipped (ui/ask.js), unless that is what is tried.
+      let last = 0;
+      return { js, to, at, down, up, async click(s, gap = 450) { await at(s); await sleep(last + gap - Date.now()); last = Date.now(); await down(s); await up(s); }, text: () => js(`() => document.querySelector('.aoa-body').innerText`),
         async picture(name) { const { data } = await to('Page.captureScreenshot', {}); mkdirSync(join(WORK, 'pictures'), { recursive: true }); writeFileSync(join(WORK, 'pictures', name + '.png'), Buffer.from(data, 'base64')); } };
     },
     // For a case that failed: what its pages show, and what the browser said.
@@ -89,10 +91,10 @@ async function browser(folder, sound) {
   };
 }
 
-// A stand-in for the program on the machine: keeps what it was given, and says one text after the other, the last again and again.
+// A stand-in for the program on the machine: keeps what it was given, and says one text after the other, the last again and again. [2, text]: it takes 2 s longer.
 const hears = (...says) => folder => {
   const windows = process.platform === 'win32', script = join(folder, 'hear.py'), program = join(folder, windows ? 'hear.cmd' : 'hear'), python = windows ? PYTHON.replace(/^\/(\w)\//, '$1:/') : PYTHON;
-  writeFileSync(script, `import os, shutil, sys\nn = 0\nwhile os.path.exists(os.path.join(${JSON.stringify(folder)}, f"got{n}.wav")): n += 1\nshutil.copy(sys.argv[-1], os.path.join(${JSON.stringify(folder)}, f"got{n}.wav"))\nsays = ${JSON.stringify(says)}\nprint(says[min(n, len(says) - 1)])\n`);
+  writeFileSync(script, `import os, shutil, sys, time\nn = 0\nwhile os.path.exists(os.path.join(${JSON.stringify(folder)}, f"got{n}.wav")): n += 1\nshutil.copy(sys.argv[-1], os.path.join(${JSON.stringify(folder)}, f"got{n}.wav"))\nsays = ${JSON.stringify(says)}\nsaid = says[min(n, len(says) - 1)]\nif isinstance(said, list): time.sleep(said[0]); said = said[1]\nprint(said)\n`);
   writeFileSync(program, windows ? `@"${python}" -X utf8 "${script}" %*\r\n` : `#!/bin/sh\nexec "${python}" -X utf8 "${script}" "$@"\n`, { mode: 0o755 });
   writeFileSync(join(folder, 'model.bin'), 'x');
   return { program, model: join(folder, 'model.bin') };
@@ -565,7 +567,7 @@ const CASES = {
   async 'how it drove: the cause, better settings at a touch, and back again'() {
     await stage({ sound: NOTHING, model: async () => ({ text: '' }) }, async ({ open }) => {
       const p = await open('hu'), ask = async () => { await p.js(`t => { const b = document.querySelector('#st-ask'); if (b.getAttribute('aria-expanded') !== 'true') b.click(); }`); await p.js(`() => { document.querySelector('.aoa-body').replaceChildren(); document.querySelector('.aoa-ask input').value = 'imbolyog a vonalon'; }`); await look(p);
-        await until('questions or an answer', () => p.js(`() => !!document.querySelector('.aoa-body .aoa-a, .aoa-body .aoa-q')`)); if (!await p.js(`() => !!document.querySelector('.aoa-a')`)) await p.click('.aoa-body .aoa-q:not(.aoa-calls)'); await p.at('.aoa-a'); };
+        await until('questions or an answer', () => p.js(`() => !document.querySelector('.aoa-hero') && !!document.querySelector('.aoa-body .aoa-a, .aoa-body .aoa-q')`)); if (!await p.js(`() => !!document.querySelector('.aoa-a')`)) await p.click('.aoa-body .aoa-q:not(.aoa-calls)'); await p.at('.aoa-a'); };
       const has = () => p.js(`() => ({ ...set })`), item = () => p.js(`() => document.querySelector('.aoa-a li')?.className`);
       await p.js(`() => { window.fetched = []; const real = window.fetch; window.fetch = (u, o) => { if (o?.body) fetched.push(JSON.parse(o.body)); return real(u, o); }; }`);
       await ask();
@@ -797,6 +799,53 @@ const CASES = {
       const p = await open('hu', { 'aoa-name': 'yes' });
       await done(p, 'sections-on');
       assert.deepEqual(await p.js('() => sent'), ['section.master']);
+    });
+  },
+  // The panel only hides what stands there. A "yes" that is said later, to somebody else or to another question, must not switch the steering on.
+  async 'a deed: a question that was closed is not answered any more'() {
+    const asks = async p => {
+      await p.click('#st-ask'); await p.at(MIC); await p.at('.aoa-tile');
+      await p.js(`t => { document.querySelector('.aoa-ask input').value = t; document.querySelector('.aoa-ask button').click(); }`, 'Kapcsol be a kormányzást');
+      await until('it asks', () => p.js(`() => !!document.querySelector('.aoa-shall')`));
+    };
+    const says = (text, act) => stage({ sound: wav([...still(10), ...both, ...still(20)]), model: async () => assert.fail('it went out'), here: hears(text) }, async ({ open, got }) => {
+      const p = await open('hu', { 'aoa-name': 'yes' });
+      await asks(p); await act(p, () => until('called', () => got(0)));
+    }), nothing = async (p, ms) => { await sleep(ms); assert.deepEqual(await p.js('() => [sent, m.steer]'), [[], false]); };
+    await Promise.all([
+      says('Hej Agronika, igen.', async (p, called) => { await p.click('.aoa-x'); await called(); await nothing(p, 3000); }),
+      says([3, 'Hej Agronika, igen.'], async (p, called) => { await called(); await p.click('.aoa-x'); await nothing(p, 6000); }),          // closed while it was looked at what was said
+      says('Hej Agronika, igen.', async (p, called) => { await called(); await done(p, 'steer-on'); }),                     // and as long as it stands there, it is
+    ]);
+  },
+  // A cab shakes, and a finger touches twice.
+  async 'the menu: a tile touched twice'() {
+    await stage({ sound: NOTHING, model: async () => ({ text: '' }) }, async ({ open }) => {
+      const p = await open('hu'), T = DEEDS.tiles;
+      await p.click('#st-ask'); await until('menu', () => p.js(`() => !!document.querySelector('.aoa-tile')`)); await p.at(MIC); await sleep(500);
+      const steer = () => p.js(`t => [...document.querySelectorAll('.aoa-tile')].find(e => e.querySelector('b').innerText === t)?.querySelector('span').innerText`, T.steer);
+      for (const gap of [40, 200, 300]) for (const is of [true, false]) {                   // before the program has told it back, and after
+        const before = await p.js('() => sent.length');
+        await p.click('.aoa-tile'); await p.click('.aoa-tile', gap);
+        await sleep(700);
+        assert.deepEqual([await steer(), await p.js('() => sent.length') - before, await p.js('() => m.steer')], [is ? T.on : T.off, 1, is], `${gap} ms, ${is ? 'on' : 'off'}`);
+      }
+      // A tile that opens two sides: the second touch meets what was not there yet.
+      await button(p, T.turn, '.aoa-tile'); await p.click('.aoa-body .aoa-back'); await until('menu again', () => p.js(`() => !!document.querySelector('.aoa-tile')`)); await sleep(500);
+      const twice = async (what, at) => { for (const [i, type] of ['mousePressed', 'mouseReleased', 'mousePressed', 'mouseReleased'].entries()) { if (i === 2) await sleep(150); await p.to('Input.dispatchMouseEvent', { type, x: at[0], y: at[1], button: 'left', buttons: type === 'mousePressed' ? 1 : 0, clickCount: 1 }); } };
+      const where = words => p.js(`t => { const r = [...document.querySelectorAll('.aoa-body button')].find(e => e.innerText.includes(t)).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }`, words), sent = await p.js('() => sent.length');
+      for (const x of [0, 1]) {
+        await twice('turn', await where(T.turn));
+        await until('two sides', () => p.js(`() => !!document.querySelector('.aoa-sides')`)); await sleep(500);
+        assert.equal(await p.js('() => sent.length'), sent);
+        await p.click('.aoa-body .aoa-back'); await until('menu again', () => p.js(`() => !!document.querySelector('.aoa-tile')`)); await sleep(500);
+      }
+      // Touched again while the program does not answer, and the menu was drawn anew in between: it goes on waiting, and then says why.
+      await p.js(`() => { m.line = false; }`); await sleep(700);
+      await p.click('.aoa-tile'); await sleep(200); await p.js(`() => { op.nudgeOffset += 0.05; }`); await sleep(800); await p.click('.aoa-tile'); await sleep(300);
+      assert.equal(await p.js(`() => !!document.querySelector('.aoa-tile')`), true, 'still waiting');
+      await until('refused', () => p.js(`() => !!document.querySelector('.aoa-not')`));
+      assert.equal(await p.js('() => sent.length'), sent + 1);
     });
   },
   async 'the menu: how it is now, and a touch does it'() {

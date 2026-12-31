@@ -55,7 +55,7 @@ const AgOpenAI = (() => {
     ['line-next', 'line-before'], ['night', 'day']].flatMap(([a, b]) => [[a, b], [b, a]]));
   const WHY = { 'steer-on': 'no-steer', 'sections-on': 'sections', 'turns-on': 'no-turn', 'turn-left': 'no-turn', 'turn-right': 'no-turn', 'line-left': 'choose-line', 'line-right': 'choose-line', 'line-here': 'choose-line',
     'line-next': 'choose-line', 'line-before': 'choose-line', 'contour-on': 'contour', 'headland-on': 'headland' };
-  const LATE = 8000, SOON = 1500, FRESH = 500;    // ms: what was understood later than that after it was said is asked back; the page of the program has to begin with it by then; between two looks at how it is
+  const LATE = 8000, SOON = 1500, FRESH = 500, TWICE = 400, NEAR = 90;    // ms, and pixels: what was understood later than that after it was said is asked back; the page of the program has to begin with it by then; between two looks at how it is; two touches that are one, and how near to each other
   // Agronika's sign: an A whose sides are two rows that run to the horizon, and between them the bars of a voice.
   const SIGN = ['M7 40 21.3 9.7a3 3 0 0 1 5.4 0L41 40', 'M17.5 40v-6', 'M24 40V22', 'M30.5 40v-6'];
   const LENS = 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 21 21';
@@ -352,6 +352,7 @@ const AgOpenAI = (() => {
       try { a = await call({ do: 'hear', called: true, sure: mine.sure, sound: await coded(wav(mine.parts)), ...able(mine.asked), lang: lang(), state: state() || {} }); if (a?.need && !await known(a)) a = null; } catch { a = null; /* not sure, so nothing */ }
       asking = null;
       if (talk) return;                          // the button was touched in between
+      if (mine.asked && a?.deed && waiting() !== mine.asked) a.deed.sure = false;        // it was a yes to a question that is closed by now
       if (!a?.called || !waits() || !inSight()) { softly(false); record(false); return rest(); }
       silent();
       if (a.heard) { record(false); rest(); return panel.hidden ? open(() => heard(a)) : (turn++, heard(a)); }
@@ -404,7 +405,7 @@ const AgOpenAI = (() => {
 
     /* What the driver wants done. The service only says what it was; it is done by the program's page (deeds.js), and what is told here is what the program tells back. */
     let pending = null;                          // "Shall I ...?": as long as that stands there
-    const waiting = () => body.querySelector('.aoa-shall') ? pending : null;
+    const waiting = () => !panel.hidden && body.querySelector('.aoa-shall') ? pending : null;
     const able = asked => act ? { act: true, ...(asked ? { asked } : {}) } : {};
     const long = cm => `\u2066${inches() ? +(cm / 2.54).toFixed(1) + ' in' : +cm.toFixed(1) + ' cm'}\u2069`;
     const filled = (what, cm, name) => cm > 0 ? what.replace('{n}', long(cm)) : what.replace(/[\s:：]*\{n\}/, '');
@@ -455,9 +456,18 @@ const AgOpenAI = (() => {
       s.append(path(`M${150 - 22 * at} 0v96`, 'aoa-was'), path(`M${150 + 22 * at} 0v96`, 'aoa-is'), path(`M${150 - 15 * at} 48h${28 * at}m${-8 * at} -7l${8 * at} 7l${-8 * at} 7`, 'aoa-to'));
       return h('div', { dir: 'ltr' }, s);
     }
+    // A cab shakes, and a finger touches twice. What was drawn between the two, the other way of the same tile or "undo", was not meant.
+    let touch = { at: -TWICE, x: 0, y: 0, there: [] }, stray = false;
+    body.addEventListener('pointerdown', e => {
+      const at = performance.now(), again = at - touch.at < TWICE && Math.hypot(e.clientX - touch.x, e.clientY - touch.y) < NEAR, on = e.target.closest('button');
+      stray = again && !!on && !touch.there.includes(on);
+      touch = { at, x: e.clientX, y: e.clientY, there: again ? touch.there : [...body.querySelectorAll('button')] };
+    }, true);
+    body.addEventListener('click', e => { if (stray) { stray = false; e.stopPropagation(); e.preventDefault(); } }, true);
     /* The menu: a tile for each thing that can be done, with how it is now. A touch does the same as the word. */
     const SWITCHES = ['steer', 'sections', 'turns', 'contour', 'headland'];
     let shows = '';
+    const going = new Set();                     // the tiles that wait for the program
     function tiles() {
       const box = body.querySelector('.aoa-tiles');
       if (!box || !act || !first?.deeds) return;
@@ -466,7 +476,12 @@ const AgOpenAI = (() => {
       shows = as;
       if (!s) return box.replaceChildren();
       const tile = (name, is, on, onclick, half) => h('button.aoa-tile' + (on ? '.on' : half ? '.aoa-half' : ''), { onclick, ...(s.mine === false ? { disabled: '' } : {}), ...(on === null ? {} : { 'aria-pressed': String(!!on) }) }, h('b', null, t[name]), h('span', null, h('bdi', null, is)));
-      const flip = name => e => { const at = now(); if (at) doing({ id: name === 'view' ? (at.day ? 'night' : 'day') : name + (at[name] ? '-off' : '-on') }, '', false, e.currentTarget); };
+      const flip = name => async e => {
+        const at = now();
+        if (!at || going.has(name)) return;
+        going.add(name);
+        try { await doing({ id: name === 'view' ? (at.day ? 'night' : 'day') : name + (at[name] ? '-off' : '-on') }, '', false, e.currentTarget); } finally { going.delete(name); }
+      };
       const beside = s.off ? `${s.off < 0 ? '◄ ' : ''}${long(Math.abs(s.off))}${s.off > 0 ? ' ►' : ''}` : '';
       box.replaceChildren(...(s.mine === false ? [h('p', null, first.deeds.text.control)] : []), ...SWITCHES.slice(0, 3).map(n => tile(n, t[s[n] ? 'on' : 'off'], s[n] && (n !== 'steer' || !s.idle), flip(n), n === 'steer' && s.idle)),
         tile('turn', `${t.left} / ${t.right}`, null, () => pick('turn')), tile('line', [s.name || t.none, beside].filter(Boolean).join(', '), null, () => pick('line')),
@@ -672,7 +687,7 @@ const AgOpenAI = (() => {
       });
     }
     function knows(a) { text = a.panel; ears = a.speak || null; short = a.deaf || null; aloud = !!a.aloud; earsIn = lang(); }
-    function shut() { turn++; silent(); clearTimeout(warm); warm = null; release(false); input.blur(); unboard(); panel.hidden = true; button.setAttribute('aria-expanded', 'false'); rest(); clearTimeout(leave); leave = setTimeout(sleep, KEEP); }
+    function shut() { turn++; silent(); pending = null; clearTimeout(warm); warm = null; release(false); input.blur(); unboard(); panel.hidden = true; button.setAttribute('aria-expanded', 'false'); rest(); clearTimeout(leave); leave = setTimeout(sleep, KEEP); }
     /* The dot on the button: the program found something on the tractor, or leaves something to be set, and the panel was not opened since.
        No sound and nothing over the map. What was measured good in between makes a dot again. */
     const seen = new Set();
