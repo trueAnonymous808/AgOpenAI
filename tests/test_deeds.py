@@ -16,7 +16,8 @@ ORDERS = {lang: texts.read(KNOW / "deeds" / f"{lang}.json") for lang in LANGS if
 DEEDS = {lang: deeds.Deeds(know, lang) for lang, know in ORDERS.items()}
 # Asked by a farmer in knowledge/lang, and an order for that very thing: whoever says it so wants it done. Read one by one, for each language.
 OF = {"steer-off": {"steer-off"}, "u-turn": {"turns-on"}, "choose-line": {"line-next", "line-before"}, "nudge": {"line-left", "line-right", "line-here"}, "flag": {"flag"}, "night": {"night", "day"},
-      "turn-by-hand": {"turn-left", "turn-right"}, "contour": {"contour-on"}, "headland": {"headland-on"}, "one-section": {"sections-off"}, "steer": {"steer-on"}, "sections": {"sections-on"}, "brightness": {"night", "day"}}
+      "turn-by-hand": {"turn-left", "turn-right"}, "contour": {"contour-on"}, "headland": {"headland-on"}, "one-section": {"sections-off"}, "steer": {"steer-on"}, "sections": {"sections-on"}, "brightness": {"night", "day"}, "simulator": {"sim-on", "sim-off"}}
+SIM = {"sim": True}         # the simulator is on, and the page can say what to it
 
 
 class Ways(unittest.TestCase):
@@ -37,7 +38,7 @@ class Ways(unittest.TestCase):
         for lang, know in ORDERS.items():
             for deed, d in know["deeds"].items():
                 for way in (w for s in d["say"] for w in deeds.ways(s)):
-                    got = DEEDS[lang].heard(way.replace("{n}", "5 " + know["cm"][0]))
+                    got = DEEDS[lang].heard(way.replace("{n}", "5 " + know["cm"][0]), **SIM)
                     twin = deed in deeds.MOVES and any(w.startswith(deeds.TWIN) for w in search.words(way))         # "start" is what is heard for "stop"
                     self.assertEqual(got, {"id": deed, "cm": 5.0 if "{n}" in way else None, "sure": not twin}, (lang, way))
 
@@ -73,6 +74,9 @@ class Heard(unittest.TestCase):
     def questions(self, langs):
         for lang in langs:
             d = DEEDS[lang]
+            for ask in [ask for e in texts.read(KNOW / "lang" / f"{lang}.json").values() for ask in e["ask"]]:          # the same in the simulator, where a word can also start and stop its tractor
+                self.assertTrue(((got := d.heard(ask, **SIM)) or {}).get("id") in (None, "sim-go", "sim-stop") or got == d.heard(ask, sim=False), (lang, ask, got))
+                self.assertFalse(got and got["id"] in ("sim-go", "sim-stop") and got["sure"], (lang, ask, got))
             for entry, e in texts.read(KNOW / "lang" / f"{lang}.json").items():
                 for ask in e["ask"]:
                     if (got := d.heard(ask)) and got["sure"]:
@@ -93,9 +97,21 @@ class Heard(unittest.TestCase):
                 for way in [w for s in d["say"] for w in deeds.ways(s)][::25]:
                     text = way.replace("{n}", "5 cm")
                     for i in range(0, len(text), 2):
-                        got = DEEDS[lang].heard(text[:i] + "x" + text[i + 1:])
+                        got = DEEDS[lang].heard(text[:i] + "x" + text[i + 1:], **SIM)
                         if got and got["sure"] and got["id"] != deed:
                             self.fail((lang, text[:i] + "x" + text[i + 1:], got))
+
+    def test_the_simulator(self):
+        """Its tractor starts and stops at a word only where it is there: on a real tractor nobody may think that "stop" stops it."""
+        for lang, text, deed in (("hu", "Kapcsold ki a szimulátort.", "sim-off"), ("hu", "Kapcsold be a szimulátort!", "sim-on"), ("hu", "Szimulátor ki", "sim-off"), ("hu", "Indulj el", "sim-go"), ("hu", "Állj meg!", "sim-stop"),
+                                 ("en", "Switch the simulator off.", "sim-off"), ("en", "Turn on the simulator", "sim-on"), ("en", "Drive off", "sim-go"), ("en", "Stop!", "sim-stop"), ("en", "Stop the tractor.", "sim-stop")):
+            d = DEEDS[lang]
+            self.assertEqual(d.heard(text, sim=True), {"id": deed, "cm": None, "sure": True}, text)
+            self.assertEqual(d.heard(text, sim=False), {"id": deed, "cm": None, "sure": True} if deed in ("sim-on", "sim-off") else None, text)
+            self.assertNotIn((d.heard(text) or {}).get("id"), ("sim-on", "sim-off", "sim-go", "sim-stop"), text)          # a page that does not know the simulator can not do it
+        for lang, text, deed in (("hu", "Kapcsold ki a szimulátor.", "sim-off"), ("hu", "Kapcsold ki a szimulát", "sim-off")):          # as the recogniser wrote it down in noise
+            self.assertEqual((DEEDS[lang].heard(text, sim=True) or {}).get("id"), deed, text)
+        self.assertEqual(DEEDS["hu"].heard("Kapcsold ki a kormányzást", sim=True)["id"], "steer-off")
 
     def test_not(self):
         for lang, text in (("hu", "Nem kapcsol be a kormányzás"), ("hu", "Nem kormányoz"), ("hu", "Kikapcsol a kormányzás"), ("hu", "Kikapcsolt a kormányzás"), ("en", "The steering switches off"), ("en", "The steering goes off"), ("de", "Die Lenkung schaltet aus"), ("hu", "Nem kormányoz a traktor"), ("en", "It does not steer"), ("en", "Does not steer"), ("de", "Lenkt nicht"), ("hu", "Hogyan kapcsolom be a kormányzást?"), ("hu", "Nem fordulj balra"), ("hu", "Miért nem kormányoz?"), ("hu", "kormányzás"), ("en", "Do not switch the steering on"),
@@ -158,6 +174,14 @@ class Asked(unittest.TestCase):
     def test_a_deed(self):
         self.assertEqual(self.ask("Switch the steering on"), {"deed": {"id": "steer-on", "cm": None, "sure": True}})
         self.assertEqual(self.ask("two to the left", state={"inches": True})["deed"]["cm"], 5.08)
+
+    def test_the_simulator_is_offered_where_the_page_knows_it(self):
+        off = {"id": "sim-off", "cm": None, "sure": True}
+        self.assertEqual(self.ask("Switch the simulator off", state={"sim": True, "simSpeed": 0})["deed"], off)
+        self.assertEqual(self.ask("Stop", state={"sim": True, "simSpeed": 8.5})["deed"]["id"], "sim-stop")
+        self.assertNotIn("deed", self.ask("Stop", state={"sim": False, "simSpeed": 0}))
+        for state in ({"sim": True}, {"sim": True, "simSpeed": "8"}, {}):
+            self.assertNotIn("deed", self.ask("Switch the simulator off", state=state), state)
 
     def test_a_page_that_can_do_nothing_gets_an_answer_as_before(self):
         for more in ({"act": False}, {"act": "yes"}, {"act": None}):

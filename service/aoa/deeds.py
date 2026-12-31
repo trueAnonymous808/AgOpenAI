@@ -12,13 +12,14 @@ from . import said, search
 # Letting go of the steering may never take a second try: near enough is enough.
 OFF = {"steer-off"}
 ALL = ("steer-on", "steer-off", "sections-on", "sections-off", "turns-on", "turns-off", "turn-left", "turn-right", "line-left", "line-right", "line-here", "line-next", "line-before",
-       "contour-on", "contour-off", "headland-on", "headland-off", "flag", "night", "day")
+       "contour-on", "contour-off", "headland-on", "headland-off", "flag", "night", "day", "sim-on", "sim-off", "sim-go", "sim-stop")
+TRACTOR = {"sim-go", "sim-stop"}          # only while the simulator is on: a real tractor neither drives off nor stops at a word, and nobody may think so
 MOST = 200              # cm: further than that nobody shifts a line by a word; it was heard wrong
 WORDS = 14              # a longer sentence is no order
 ASKED, SHORT, SLIP = 6, 6, 2     # one sign in so many may be wrong when it is asked back; a shorter one has to be right; so many when it is done at once
 SMALL = 3               # a word of so few signs has to be right
 LOOSE, ALIKE = 8, 0.3    # heard badly it may still be asked back: a sentence of so many signs, with no more than this share of them wrong
-LIGHT = {"line-left", "line-right", "line-here", "line-next", "line-before", "sections-off", "turns-off", "contour-off", "headland-on", "headland-off", "flag", "night", "day"}
+LIGHT = {"line-left", "line-right", "line-here", "line-next", "line-before", "sections-off", "turns-off", "contour-off", "headland-on", "headland-off", "flag", "night", "day", "sim-off", "sim-go", "sim-stop"}
 MOVES = {"steer-on", "sections-on", "turns-on"}
 TWIN = ("start", "\u0441\u0442\u0430\u0440\u0442")          # "stop steering" was written down as "Start steering.", more than once: with this word it is asked back
 PLAIN, APART = 12, 3     # one sign wrong in so many, and every other deed so much further away: these are done at once all the same. They start neither steering nor a turn nor spraying
@@ -119,7 +120,7 @@ class Deeds:
             whole = each.pop()
         return whole
 
-    def _near(self, kept, long, most):
+    def _near(self, kept, long, most, hidden):
         """[(how many signs are wrong, deed), ...] of the ways that come so near, for each deed the nearest.
         Word by word, since one word more may be a "not"; in one piece only for words that were heard as one, or cut in two, and there one sign may be wrong."""
         said, near, seen = "".join(kept), {}, {}
@@ -132,7 +133,7 @@ class Deeds:
             return seen[a, b]
 
         for key, (deed, way) in self.ways.items():
-            if (LONG in key) != long or abs(len(key) - len(said)) > most:
+            if (LONG in key) != long or abs(len(key) - len(said)) > most or deed in hidden:
                 continue
             if self.dense or len(kept) != len(way):
                 may = most if self.dense else 1
@@ -146,7 +147,7 @@ class Deeds:
                 near[deed] = min(far, near.get(deed, far))
         return sorted((far, deed) for deed, far in near.items())
 
-    def _alike(self, kept):
+    def _alike(self, kept, hidden):
         """[(how many signs are wrong, deed), ...], the nearest first, of the whole sentence in one piece: heard badly, words run together or come apart.
         Of the deeds after the first only those that matter: as near as the first, or nearer than APART."""
         said, near = "".join(kept).replace(LONG, ""), {}
@@ -159,6 +160,8 @@ class Deeds:
         signs, others = sum(self.bits.get(c, 0) for c in places), sum(c not in self.bits for c in places)
         for long in sorted(range(size - most, size + most + 1), key=lambda n: abs(n - size)):
             for its, key, deed in self.near_by.get((nots, long), ()):
+                if deed in hidden:
+                    continue
                 # Each sign that only one of the two has is a mistake at least: most need no closer look.
                 may = min(near.get(deed, most + 1), most + 1)
                 if abs(long - size) < may and bin(its & ~signs).count("1") < may and bin(signs & ~its).count("1") + others < may and (far := apart(key, places, size)) < may:
@@ -166,8 +169,9 @@ class Deeds:
                     most = min(most, max(far, APART))
         return sorted((far, deed) for deed, far in near.items() if far <= most)
 
-    def heard(self, text, inches=False):
-        """{"id": deed, "cm": how far or None, "sure": do it, or ask first}; None when it is no deed."""
+    def heard(self, text, inches=False, sim=None):
+        """{"id": deed, "cm": how far or None, "sure": do it, or ask first}; None when it is no deed. sim: the simulator is on, or off; None where the page can not say."""
+        hidden = TRACTOR | {"sim-on", "sim-off"} if sim is None else () if sim else TRACTOR
         words, found, strange, bare = search.words(re.sub(r"(?<=\d)[.,](?=\d)", "p", re.sub(r"(?<=[^\W\d_])(?=\d)", " ", text))), [], [], []
         if not words or len(words) > WORDS or len(text) > search.MOST:
             return None
@@ -186,16 +190,16 @@ class Deeds:
             tried.append((self._kept(with_length.split()), round(found[0], 2)))
         asks = any(c in text for c in "?\uff1f\u061f")
         for kept, cm in tried:
-            if way := self.ways.get("".join(kept)):
+            if (way := self.ways.get("".join(kept))) and way[0] not in hidden:
                 return {"id": way[0], "cm": cm, "sure": way[0] in OFF or not asks and not (cm and any(strange)) and not (way[0] in MOVES and any(w.startswith(TWIN) for w in kept))}          # inches where all else is metric: heard wrong, more likely
         kept, cm = tried[-1]
         size = len("".join(kept))
         if asks or size < SHORT or len(found) > 1:
             return None
-        order = self._near(kept, cm is not None, size // ASKED)
+        order = self._near(kept, cm is not None, size // ASKED, hidden)
         letting_go = bool(order) and order[0][1] in OFF and order[0][0] <= SLIP
         # Heard badly, a number is one only with its centimetres: "five metres" is no order. "One" without them is the small word, and a number that is left over was lost.
-        alike = [] if found and bare[0] and found[0] != 1 or cm is None and any(c.isdigit() for w in kept for c in w) else self._alike(tried[0][0] if found and bare[0] else kept)
+        alike = [] if found and bare[0] and found[0] != 1 or cm is None and any(c.isdigit() for w in kept for c in w) else self._alike(tried[0][0] if found and bare[0] else kept, hidden)
         if not order and (order := [o for o in alike if o[0] <= size * ALIKE]) and bare == [True]:
             cm = None
         if not order or len(order) > 1 and order[1][0] == order[0][0]:

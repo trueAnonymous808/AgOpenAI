@@ -22,11 +22,16 @@ function program(how = {}) {
     'track.snapPivot': () => { m.op.nudgeOffset += m.xte; m.xte = 0; },
     'track.cycle': () => { m.at = (m.at + 1) % m.names.length; m.op.autoSteer = false; }, 'track.cycleBack': () => { m.at = (m.at + m.names.length - 1) % m.names.length; m.op.autoSteer = false; },
   };
+  m.sim = { on: false, speed: 0, ten: false, ...how.sim };
+  Object.assign(does, {
+    'sim.toggleEnable': () => m.fixes && !m.sim.on ? tell('Simulator not turned on: a GPS receiver is sending fixes') : (flip(m.sim, 'on'), setTimeout(() => { m.op.autoSteer = false; }, 40)),
+    'sim.speedUp': () => { m.sim.speed = Math.min(25, m.sim.speed + 0.5); }, 'sim.stop': () => { m.sim.speed = 0; },
+  });
   for (const [way, sign] of [['Left', -1], ['Right', 1]]) for (const [name, part] of [['nudge', 1], ['fineNudge', 0.25]])
     does[`track.${name}${way}`] = () => { m.op.nudgeOffset += sign * part * m.config.autosteer.nudgeDistance / 100; };
   m.xte = 0; m.heading = 0.1;
   m.round = () => { m.heading += Math.PI; m.op.nudgeOffset = -m.op.nudgeOffset; };       // the program tells the offset as the driver sees it
-  const deeds = Deeds.make({ send: c => { m.sent.push(c); assert.ok(does[c], c); if (!m.deaf) setTimeout(does[c], m.slow); }, linked: () => m.link, mine: () => m.mine, said: () => m.said, flags: () => m.flags,
+  const deeds = Deeds.make({ send: c => { m.sent.push(c); assert.ok(does[c], c); if (!m.deaf) setTimeout(does[c], m.slow); }, linked: () => m.link, mine: () => m.mine, said: () => m.said, flags: () => m.flags, ...(how.sim === null ? {} : { sim: () => m.sim }),
     tick: () => m.old || ({ op: m.op, tools: m.tools, activeTrackName: m.names[m.at], crossTrackError: m.xte, pose: { heading: m.heading } }), config: () => m.config });
   return Object.assign(m, deeds);
 }
@@ -39,6 +44,8 @@ test('each deed sends what the button sends, and is done when the program tells 
   ['contour-on', {}, ['contour.toggle']], ['contour-off', { op: { contour: true } }, ['contour.toggle']], ['headland-on', {}, ['headland.toggle']], ['headland-off', { tools: { headlandOn: true } }, ['headland.toggle']],
   ['line-here', { xte: 0.31 }, ['track.snapPivot']], ['flag', {}, ['flag.placeHere']], ['night', {}, ['display.toggleTheme']],
   ['day', { config: { autosteer: {}, display: { isDayMode: false } } }, ['display.toggleTheme']],
+  ['sim-on', {}, ['sim.toggleEnable']], ['sim-off', { sim: { on: true, speed: 5 } }, ['sim.toggleEnable']], ['sim-stop', { sim: { on: true, speed: 5 } }, ['sim.stop']], ['sim-stop', { sim: { on: true, speed: -2 } }, ['sim.stop']],
+  ['sim-go', { sim: { on: true } }, Array(16).fill('sim.speedUp')], ['sim-go', { sim: { on: true, ten: true } }, Array(2).fill('sim.speedUp')], ['sim-go', { sim: { on: true, speed: -2 } }, Array(20).fill('sim.speedUp')],
 ], async (id, how, sent) => {
   const m = program(how);
   if (how.xte) m.xte = how.xte;
@@ -48,6 +55,7 @@ test('each deed sends what the button sends, and is done when the program tells 
 
 test('what is so already is not switched over', () => all([
   ['steer-on', { op: { autoSteer: true } }], ['steer-off', {}], ['sections-on', { op: { sectionAuto: true } }], ['sections-off', {}], ['turns-off', {}], ['contour-off', {}], ['headland-off', {}], ['day', {}], ['line-here', {}],
+  ['sim-on', { sim: { on: true } }], ['sim-off', {}], ['sim-stop', { sim: { on: true } }], ['sim-go', { sim: { on: true, speed: 3 } }],
 ], async (id, how) => {
   const m = program(how);
   assert.deepEqual(await m.act(id), { done: true, was: true });
@@ -248,7 +256,18 @@ test('on, but the module does not steer: told', async () => {
 
 test('how things are now, for the tiles', () => {
   const m = program({ op: { autoSteer: true, moduleNotSteering: true, sectionManual: true, nudgeOffset: -0.05 } });
-  assert.deepEqual(m.now(), { steer: true, sections: true, turns: false, contour: false, headland: false, able: true, idle: true, day: true, name: 'AB 1', off: -5, step: 20, mine: true });
+  assert.deepEqual(m.now(), { steer: true, sections: true, turns: false, contour: false, headland: false, sim: false, able: true, idle: true, day: true, name: 'AB 1', off: -5, step: 20, mine: true, simSpeed: 0 });
   m.link = false;
   assert.equal(m.now(), null);
+});
+
+test('the simulator: only where the page tells of it, its tractor only while it is on, and the steering that ends with it is told', async () => {
+  for (const id of ['sim-on', 'sim-off', 'sim-go', 'sim-stop']) { const m = program({ sim: null }); assert.equal((await m.act(id)).done, false, id); assert.deepEqual(m.sent, [], id); assert.ok(!('sim' in m.now()), id); }
+  for (const id of ['sim-go', 'sim-stop']) { const m = program({}); assert.equal((await m.act(id)).done, false, id); assert.deepEqual(m.sent, [], id); }
+  const m = program({ op: { autoSteer: true }, sim: { on: true, speed: 8 } });
+  assert.deepEqual([m.now().sim, m.now().simSpeed], [true, 8]);
+  assert.deepEqual(await m.act('sim-off'), { done: true, was: false, stopped: true });
+  const n = program({ fixes: true });
+  assert.deepEqual(await n.act('sim-on'), { done: false, why: 'failed', said: 'Simulator not turned on: a GPS receiver is sending fixes' });
+  assert.equal(program({ sim: { on: true, speed: 1.5, ten: true } }).now().simSpeed, 15);
 });

@@ -5,7 +5,7 @@ let lang = LANGS[params.get('lang')] ? params.get('lang') : 'en', page = 'progra
 const SAID = { '': '', 'RTK lost': 'AutoSteer disengaged - RTK fix lost', 'No strip': 'AutoSteer disengaged - no contour strip to follow', 'Too fast': 'AutoSteer disengaged - above maximum steering speed (25.0 km/h)',
   'Wheels the wrong way': 'AutoSteer off: steering runaway: the wheels turned away from the steer angle (at 12.1°, asked for -3.0°).',
   'Switch at the steering': 'AutoSteer off: steer module stopped steering (switch, button or kickout)' };
-const m = { app: true, operator: true, steer: false, line: true, lost: false, rtk: true, sim: false, ntrip: true, data: true, steerModule: true, idle: false, said: '', tune: true, found: false, changed: false, suggests: false, deaf: '' };
+const m = { app: true, operator: true, steer: false, line: true, lost: false, rtk: true, sim: false, simSpeed: 0, fixes: false, ntrip: true, data: true, steerModule: true, idle: false, said: '', tune: true, found: false, changed: false, suggests: false, deaf: '' };
 // As AgOpenWeb writes them: sentences joined by \x1e, their values after \x1f.
 const FOUND = "2\tPlay\t{value}\x1fvalue=2.4°\tMuch play: check the steering joints and the steer angle sensor's mounting\n", CHECKS = '1\tSteer angle sensor zero\t{value}\x1fvalue=0.2°\t\n1\tTurning speed\tleft {left}, right {right}\x1fleft=21°/s\x1fright=22°/s\t\n0\tRange of the sensor\tLearning...\t';
 const TUNED = '14:05\tRoll zero\x1e({old} → {new})\x1fold=0.10°\x1fnew=0.35°\x1ePasses both ways disagree: the zero is off\n13:20\tLook-ahead\x1e({old} → {new})\x1fold=2.4\x1fnew=2.6\x1eWeaves across the line: longer look-ahead';
@@ -26,7 +26,7 @@ async function drive() {
   at += drives.samples.length / 10 + 60;
 }
 const LABELS = { app: 'Guidance program answers', operator: 'This screen has the control', steer: 'AutoSteer is on', idle: 'Module says: not steering', line: 'A line is chosen',
-  lost: 'No position', rtk: 'RTK fix', sim: 'Simulator', ntrip: 'NTRIP switched on', data: 'Correction arrives', steerModule: 'Steering module heard',
+  lost: 'No position', rtk: 'RTK fix', sim: 'Simulator', fixes: 'A receiver sends positions: no simulator then', ntrip: 'NTRIP switched on', data: 'Correction arrives', steerModule: 'Steering module heard',
   tune: 'Automatic tuning is on', found: 'The tractor check found play', changed: 'The tuning changed something', suggests: 'The tuning suggests something' };
 
 // What the program's buttons do, and that it refuses what can not be. With ?act=0 the page can do nothing, as in an older AgOpenOS.
@@ -38,8 +38,9 @@ const flip = (o, n) => () => { o[n] = !o[n]; }, shift = cm => () => { op.nudgeOf
 const turn = () => { if (m.line) { op.executing = true; setTimeout(() => { op.executing = false; }, 4000); } };
 const COMMANDS = { 'autosteer.toggle': () => { m.steer = !m.steer && m.line && !m.lost; if (m.steer && op.contour) setTimeout(() => { m.steer = false; m.said = 'No strip'; draw(); }, 100); }, 'section.master': () => { flip(op, 'sectionAuto')(); op.sectionManual = false; }, 'section.manual': flip(op, 'sectionManual'), 'youturn.toggle': flip(op, 'youturn'),
   'contour.toggle': flip(op, 'contour'), 'headland.toggle': flip(tools, 'headlandOn'), 'youturn.manualLeft': turn, 'youturn.manualRight': turn, 'display.toggleTheme': flip(config.display, 'isDayMode'), 'flag.placeHere': () => { flags++; },
+  'sim.toggleEnable': () => { if (m.fixes && !m.sim) return; m.sim = !m.sim; m.steer = false; }, 'sim.speedUp': () => { m.simSpeed = Math.min(25, m.simSpeed + 0.5); }, 'sim.stop': () => { m.simSpeed = 0; },
   'track.snapPivot': shift(3), 'track.cycle': change(1), 'track.cycleBack': change(-1), 'track.nudgeLeft': shift(-20), 'track.nudgeRight': shift(20), 'track.fineNudgeLeft': shift(-5), 'track.fineNudgeRight': shift(5) };
-const deeds = AgronikaDeeds.make({ send: c => { sent.push(c); setTimeout(() => { COMMANDS[c](); draw(); }, 120); }, linked: () => m.app, mine: () => m.operator, flags: () => flags, config: () => config,
+const deeds = AgronikaDeeds.make({ send: c => { sent.push(c); setTimeout(() => { COMMANDS[c](); draw(); }, 120); }, linked: () => m.app, mine: () => m.operator, flags: () => flags, ...(params.get('sim') === '0' ? {} : { sim: () => ({ on: m.sim, speed: m.simSpeed, ten: false }) }), config: () => config,
   tick: () => ({ op: { ...op, autoSteer: m.steer, autoSteerAvail: m.line, moduleNotSteering: m.idle }, tools, activeTrackName: m.line ? names[chosen] : '', crossTrackError: 0.03, pose: { heading } }) });
 function el(tag, props, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
 const ask = AgOpenAI.mount({

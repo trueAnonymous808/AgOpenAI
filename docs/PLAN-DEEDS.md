@@ -25,9 +25,11 @@
 | `headland-on`, `headland-off` | `headland.toggle` | the other one |
 | `flag` | `flag.placeHere` | none |
 | `night`, `day` | `display.toggleTheme` | the other one |
+| `sim-on`, `sim-off` | `sim.toggleEnable` | the other one |
+| `sim-go`, `sim-stop`, only while the simulator is on | `sim.speedUp` until 8 km/h, `sim.stop` | the other one |
 
 Never: deleting anything, opening or closing a field, settings of the implement, updates, the network, switching the terminal off. They are not in the list, and what is not in the list does not
-exist for the program's page. "Stop" is not a deed either: it can not stop a tractor, and nobody may believe that it can.
+exist for the program's page. "Stop" is not a deed either on a real tractor: it can not stop one, and nobody may believe that it can. Only the simulator's tractor drives off and stops at a word.
 
 ## Rules
 
@@ -52,7 +54,7 @@ exist for the program's page. "Stop" is not a deed either: it can not stop a tra
 ## In the program itself
 
 `real/` starts AgOpenWeb's own code (26.12.31.3) with its own page and simulator, and a network in memory with a steering module in it: nothing reaches a real module. `node real/deeds.mjs` gives it every order in its own page.
-All 20 are done, most within 0.12 s, a turn within 0.4 s. On and off at once, 0 to 200 ms apart: it always ends off. Orders at random, some of them two at once, at any speed (`SEED=5 STEPS=200 node real/deeds.mjs random`), are compared
+All 24 are done, most within 0.12 s, a turn within 0.4 s. On and off at once, 0 to 200 ms apart: it always ends off. Orders at random, some of them two at once, at any speed (`SEED=5 STEPS=200 node real/deeds.mjs random`), are compared
 with what the program does half a second later. What the made-up program had not shown, and is mended:
 
 - **Undo after the turn** shifted the line the same way once more: "10 cm to the right", turned round, *Undo*, and it lay 20 cm off.

@@ -671,6 +671,10 @@ class Rules(unittest.TestCase):
                 (off | {"said": "AutoSteer disengaged - above maximum steering speed ({speed})\x1fspeed:kmh=25", "ago": 5}, "too-fast"),
                 # The simulator needs neither a receiver nor a module.
                 (off | {"sim": True, "lost": True, "modules": {"steer": False}}, "press"), (on | {"sim": True, "lost": True}, "simulator"),
+                # There it steers the tractor on the map. That one may stand, and the driver wonders why nothing happens.
+                (on | {"sim": True, "simSpeed": 0}, "sim-stands"), (on | {"sim": True, "simSpeed": 8.5}, "simulator"), (on | {"sim": True, "simSpeed": -3}, "simulator"), (on | {"simSpeed": 0}, "steers"),
+                (off | {"said": "AutoSteer off: simulator turned off", "ago": 5}, "sim-switched"), (off | {"sim": True, "said": "AutoSteer off: simulator turned on", "ago": 5}, "sim-switched"),
+                (off | {"line": False, "said": "AutoSteer off: simulator turned off", "ago": 5}, "no-line"),
                 ({"app": True}, "unknown")):
             self.assertEqual(rules.steering(state), code, state)
 
@@ -725,7 +729,21 @@ class Findings(unittest.TestCase):
         self.assertEqual([r[1] for r in rows[2:]], ["Good: Turning speed", "Still being measured: Range of the sensor"])
         self.assertEqual(self.ask("tractor-check", checks=self.GOOD)[0], "find-good")
         self.assertEqual(self.ask("tractor-check", checks=self.WAITS)[0], "find-learns")
-        self.assertEqual(self.ask("tractor-check", checks=self.PLAY, sim=True), ("find-sim", []))
+
+    def test_in_the_simulator(self):
+        """What was found on the real tractor is told there, too, and that it is from before. Nothing of it: the simulator measures nothing."""
+        code, rows = self.ask("tractor-check", checks="\n".join((self.GOOD, self.PLAY)), sim=True)
+        self.assertEqual((code, [mark for mark, _ in rows]), ("find-sim-was", ["look", "good"]))
+        self.assertEqual(self.ask("what-to-set", held=self.HELD, tune=True, sim=True)[0], "find-sim-was")
+        self.assertEqual(self.ask("what-learnt", tuned=self.LOG, tune=True, sim=True)[0], "find-sim-was")
+        for i, state in (("tractor-check", {}), ("tractor-check", {"checks": self.WAITS}), ("what-to-set", {"held": "", "tune": True, "checks": self.GOOD}), ("what-learnt", {"tune": True, "tuned": ""}), ("what-learnt", {})):
+            self.assertEqual(self.ask(i, sim=True, **state), ("find-sim", []), (i, state))
+
+    def test_advice_is_for_the_real_tractor(self):
+        for i, code in (("weaves", "sim-drives"), ("slow-steer", "sim-drives"), ("beside-line", "sim-drives"), ("no-gps", "sim-needs-none"), ("no-ntrip", "sim-needs-none"), ("modules", "sim-needs-none")):
+            self.assertEqual(self.ask(i, sim=True), (code, []), i)
+            self.assertEqual(self.ask(i, sim=False), (None, None), i)
+        self.assertEqual(self.ask("wifi", sim=True), (None, None))
 
     def test_a_new_installation(self):
         # What AgOpenOS sent in its trial in a virtual machine. Nothing was measured, and that is said: not that all is well.

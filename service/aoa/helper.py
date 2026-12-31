@@ -20,6 +20,8 @@ BACK = 1.0          # seconds until the memory of a voice that was just stopped 
 CLEAR, ALSO = 0.5, 0.05
 # The questions that are answered from the way the tractor drove, when the page tells it.
 DROVE = {"weaves", "slow-steer", "beside-line", "tractor-check", "what-to-set"}
+# In the simulator the advice is for the real tractor. Its own tractor is a simple one, and needs neither receiver nor module.
+IN_SIM = dict.fromkeys(("weaves", "slow-steer", "beside-line"), "sim-drives") | dict.fromkeys(("no-gps", "no-ntrip", "modules"), "sim-needs-none")
 LEANS = 3           # degrees that the program must read before anybody can say which side is lower
 OFFSET = 25         # m that the program takes as an implement's offset
 
@@ -257,7 +259,7 @@ class Helper:
         if isinstance(asked, dict) and asked.get("id") in deeds.ALL and (yes := k["deeds"].answer(req["text"])) is not None:
             cm = asked.get("cm")
             return {"deed": {"id": asked["id"], "cm": cm if type(cm) in (int, float) and 0 < cm <= deeds.MOST else None, "sure": True}} if yes else {"no": True}
-        found = k["deeds"].heard(req["text"], bool(state.get("inches")))
+        found = k["deeds"].heard(req["text"], bool(state.get("inches")), bool(state.get("sim")) if "simSpeed" in state else None)
         return {"deed": found} if found else None
 
     def _tape(self, k, req, state):
@@ -365,6 +367,8 @@ class Helper:
         elif found := findings.tell(i, state, {c: "".join(t for t, _ in p) for c, p in k["why"].items()}, k["app"]):
             code, lines = found
             out |= {"code": code, "lead": k["why"].get(code, []), "list": lines}
+        elif state.get("sim") and i in IN_SIM:
+            out |= {"code": IN_SIM[i], "lead": k["why"].get(IN_SIM[i], []), "list": []}
         # How it drove comes before that: it was measured just now.
         if (i in DROVE or out.get("code") == "wheels") and not state.get("sim") and (drove := self._drove(k, drive, state)):
             if i == "no-steer":

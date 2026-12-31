@@ -7,6 +7,7 @@
      tick: () => tick,             // what the program drew last: {op: {...}, tools: {...}, activeTrackName, crossTrackError}
      config: () => config,         // {autosteer: {nudgeDistance}, display: {isDayMode}}
      flags: () => 3,               // how many there are; may be left out
+     sim: () => ({on, speed, ten}),   // the simulator, the speed that is set there in km/h, and whether it goes ten times as fast; without it nothing is done with the simulator
      linked: () => true,           // the program is there
      mine: () => true,             // this screen has the control
      said: () => ({text, at}),     // the last thing that the program told its driver, in the driver's language, and when (performance.now())
@@ -20,9 +21,9 @@
 
    docs/PLAN-DEEDS.md says why it is as it is. */
 const AgronikaDeeds = (() => {
-  const WAIT = 2000, PLANS = 4000, LOOK = 50, SETTLE = 300, HEARD = 1000, HOLDS = 600, MOST = 200, STEPS = 40;       // ms until the program has to have told it back; a turn is looked for first; between two looks; until what was sent has had its effect; after the program's words, then they were its no; so long the steering has to have stayed on; cm; so many touches of a button at most
+  const WAIT = 2000, PLANS = 4000, LOOK = 50, SETTLE = 300, HEARD = 1000, HOLDS = 600, MOST = 200, STEPS = 40, KMH = 8;       // ms until the program has to have told it back; a turn is looked for first; between two looks; until what was sent has had its effect; after the program's words, then they were its no; so long the steering has to have stayed on; cm; so many touches of a button at most
 
-  function make({ send, tick, config, flags = () => null, linked, mine, said = () => null }) {
+  function make({ send, tick, config, flags = () => null, sim = null, linked, mine, said = () => null }) {
     const op = () => tick()?.op || {}, tools = () => tick()?.tools || {};
     // How it is, what makes it so, for each thing that is on or off.
     const SWITCH = {
@@ -31,7 +32,9 @@ const AgronikaDeeds = (() => {
       turns: { is: () => !!op().youturn, on: ['youturn.toggle'], off: () => ['youturn.toggle'] },
       contour: { is: () => !!op().contour, on: ['contour.toggle'], off: () => ['contour.toggle'] },
       headland: { is: () => !!tools().headlandOn, on: ['headland.toggle'], off: () => ['headland.toggle'] },
+      ...(sim ? { sim: { is: () => !!sim()?.on, on: ['sim.toggleEnable'], off: () => ['sim.toggleEnable'] } } : {}),
     };
+    const goes = () => (sim?.()?.speed || 0) * (sim?.()?.ten ? 10 : 1);
     const day = () => !!config()?.display?.isDayMode, name = () => tick()?.activeTrackName || '', off = () => op().nudgeOffset || 0;
 
     // The line goes by the step that is set in the program, or by a quarter of it: as near as these come.
@@ -56,6 +59,10 @@ const AgronikaDeeds = (() => {
       const [what, how] = id.split(/-(?=[a-z]+$)/), s = Object.hasOwn(SWITCH, what) && SWITCH[what];
       // On, but the module does not steer: that is not what was asked for, and is told.
       if (id === 'steer-on') return { is: s.is(), commands: s.on, so: () => s.is() && !op().moduleNotSteering, half: s.is };
+      if (what === 'sim' && !sim?.()) return null;
+      // Its tractor drives off at a working speed; the button makes it half a km/h faster. Only the simulator's: no word makes a real tractor go or stop.
+      if (id === 'sim-go') return sim().on ? { is: goes() > 0, commands: Array(Math.ceil(2 * ((sim().ten ? 1 : KMH) - sim().speed))).fill('sim.speedUp'), so: () => goes() > 0 } : null;
+      if (id === 'sim-stop') return sim().on ? { is: !goes(), commands: ['sim.stop'], so: () => !goes() } : null;
       if (s && how === 'on') return { is: s.is(), commands: s.on, so: s.is };
       if (s && how === 'off') return { is: !(s.any || s.is)(), commands: s.off(), so: () => !(s.any || s.is)() };
       if (id === 'night' || id === 'day') return { is: day() === (id === 'day'), commands: ['display.toggleTheme'], so: () => day() === (id === 'day') };
@@ -129,8 +136,8 @@ const AgronikaDeeds = (() => {
             continue;
           }
           if (p.side) last = { side: p.side, cm: p.more.cm, name: name(), off: off(), heading: heading() };
-          // With nothing to follow, or too fast, the program drops the steering that it just took on; another line, or contour, ends it. Both show a moment later (measured: up to 0.26 s).
-          const holds = id === 'steer-on' || steered && /^contour|^line-(next|before)/.test(id);
+          // With nothing to follow, or too fast, the program drops the steering that it just took on; another line, contour or the simulator's switch ends it. Both show a moment later (measured: up to 0.26 s).
+          const holds = id === 'steer-on' || steered && /^contour|^line-(next|before)|^sim-o/.test(id);
           if (holds) { free(); if (id !== 'steer-on') ends = id; }     // the program has done it: the next one need not wait for that
           for (const at = performance.now(); holds && op().autoSteer && performance.now() - at < HOLDS;) await look();
           if (id === 'steer-on' && !op().autoSteer && left < since) return refused(since);
@@ -143,7 +150,7 @@ const AgronikaDeeds = (() => {
     function now() {
       if (!linked() || !tick()) return null;
       return { ...Object.fromEntries(Object.entries(SWITCH).map(([n, s]) => [n, (s.any || s.is)()])), able: !!op().autoSteerAvail, idle: !!(op().autoSteer && op().moduleNotSteering), day: day(), name: name(),
-        off: Math.round(100 * off()), step: config()?.autosteer?.nudgeDistance ?? null, mine: !!mine() };
+        off: Math.round(100 * off()), step: config()?.autosteer?.nudgeDistance ?? null, mine: !!mine(), ...(sim ? { simSpeed: goes() } : {}) };
     }
     return { act, now };
   }

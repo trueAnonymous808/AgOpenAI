@@ -931,6 +931,30 @@ const CASES = {
       await until('no program, no tiles', () => p.js(`() => !document.querySelector('.aoa-tile')`));
     });
   },
+  // Practising at the kitchen table: the simulator by a word and at a touch, and an answer that fits it. Its tile is there only while it is on.
+  async 'the simulator: off, on, off you go and stop'() {
+    await stage({ sound: NOTHING, model: async () => ({ text: '' }) }, async ({ open }) => {
+      const p = await open('hu'), T = DEEDS.tiles, WHYS = JSON.parse(readFileSync(join(TOP, 'knowledge/why/hu.json'), 'utf-8')), sent = () => p.js('() => sent.splice(0)');
+      const type = words => p.js(`t => { document.querySelector('.aoa-ask input').value = t; document.querySelector('.aoa-ask button').click(); }`, words);
+      const names = () => p.js(`() => [...document.querySelectorAll('.aoa-tile b')].map(e => e.innerText)`), home = async () => { await p.click('.aoa-body .aoa-back'); await until('menu', async () => (await names()).length); };
+      await p.click('#st-ask'); await until('menu', async () => (await names()).includes(T.steer)); assert.ok(!(await names()).includes(T.sim));
+      await type('Állj meg!'); await until('an answer', () => p.js(`() => !document.querySelector('.aoa-waits') && !document.querySelector('.aoa-tile')`)); assert.deepEqual(await sent(), [], 'no word stops a real tractor');
+      await type('Kapcsold be a szimulátort'); await done(p, 'sim-on'); assert.deepEqual(await sent(), ['sim.toggleEnable']);
+      await p.js('() => { m.steer = true; }'); await type('Nem kormányoz a traktor'); await until('why', async () => (await p.text()).includes(WHYS['sim-stands'].slice(0, 60)));
+      await type('Indulj el!'); await done(p, 'sim-go'); assert.deepEqual(await sent(), Array(16).fill('sim.speedUp'));
+      await type('Nem kormányoz a traktor'); await until('why', async () => (await p.text()).includes(WHYS.simulator.slice(0, 60)));
+      await p.click('.aoa-body .aoa-back'); await until('its tile', async () => (await names()).includes(T.sim)); await p.picture('menu-sim-hu');
+      assert.equal(await p.js(`t => [...document.querySelectorAll('.aoa-tile')].find(e => e.querySelector('b').innerText === t).querySelector('span').innerText.replace(/[\u2066\u2069]/g, '')`, T.sim), '8 km/h');
+      await button(p, T.sim, '.aoa-tile'); await p.picture('sim-hu'); await button(p, T.stop); await done(p, 'sim-stop'); assert.deepEqual(await sent(), ['sim.stop']);
+      await home(); await button(p, T.sim, '.aoa-tile'); await button(p, T.out); await done(p, 'sim-off'); assert.deepEqual(await sent(), ['sim.toggleEnable']);
+      await until('and that the steering ended with it', async () => (await p.text()).includes(DEEDS.text.stopped));
+      await home(); await until('no tile', async () => !(await names()).includes(T.sim));
+      // An older AgOpenOS does not tell of the simulator: then she explains where its switch is.
+      const old = await open('hu&sim=0'); await old.click('#st-ask'); await until('menu', () => old.js(`() => !!document.querySelector('.aoa-tile')`));
+      await old.js(`t => { m.sim = true; document.querySelector('.aoa-ask input').value = t; document.querySelector('.aoa-ask button').click(); }`, 'Kapcsold ki a szimulátort');
+      await until('where it is', async () => (await old.text()).includes('„SZIM”')); assert.deepEqual(await old.js('() => sent'), []);
+    });
+  },
   // It takes a moment until it is known whether there is a microphone, and longer until it is open. A finger may be on its way to the steering then: nothing may move under it.
   async 'the menu stands still from the first moment'() {
     await stage({ sound: NOTHING, model: async () => ({ text: '' }), here: hears('x') }, async ({ open }) => {

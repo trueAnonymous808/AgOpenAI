@@ -260,6 +260,7 @@ let heard = null;                                  // the program's last words, 
 const deeds = AgronikaDeeds.make({
   send: c => transport.send(c), tick: () => tick, config: () => config, flags: () => scene?.flags?.length ?? null,
   linked: () => connState === 'connected', mine: () => iHoldControl, said: () => heard,       // heard = { text: words(msg), at: performance.now() }
+  sim: () => statusBar && { on: !!statusBar.simEnabled, speed: statusBar.simSpeedKph || 0, ten: !!statusBar.sim10x },
 });
 let was = '', at = 0;                              // how it is: when it changes, and every two seconds
 setInterval(() => { const now = JSON.stringify(deeds.now()); if (now !== was || Date.now() - at > 2000) { was = now; at = Date.now(); parent.postMessage({ now: JSON.parse(now) }, SYSTEM); } }, 200);
@@ -280,7 +281,9 @@ now: () => seenAt > Date.now() - 5000 ? seen : null,          // the last "now";
 - A deed takes up to two seconds, a turn at the headland up to four, because it is told only when the program itself says that it is so.
 - `transport`, `tick`, `config`, `scene`, `connState` and `iHoldControl` belong to the program's page: `publish-app.sh` should check that they are still there, and that these commands are:
   `autosteer.toggle`, `section.master`, `section.manual`, `youturn.toggle`, `youturn.manualLeft`, `youturn.manualRight`, `track.nudgeLeft`, `track.nudgeRight`, `track.fineNudgeLeft`, `track.fineNudgeRight`, `track.snapPivot`,
-  `track.cycle`, `track.cycleBack`, `contour.toggle`, `headland.toggle`, `flag.placeHere`, `display.toggleTheme`.
+  `track.cycle`, `track.cycleBack`, `contour.toggle`, `headland.toggle`, `flag.placeHere`, `display.toggleTheme`, `sim.toggleEnable`, `sim.speedUp`, `sim.stop`.
+- `sim` is new (31 December), and so is `statusBar` among what belongs to the page. With it the driver can switch the simulator on and off by a word, and while it is on make its tractor drive off and stop. `now()` then has
+  `sim` and `simSpeed`: pass them on as they are. Without this line everything is as before, and these four are not offered.
 - Pass on what `act` was given and what it answers as they are. There is one more order, `line-back` (the last shift undone), and the answer may have `id`, `contour`, `idle`, `stopped`, `name`, `cm` and `said` beside `done`, `was` and `why`.
 - `state().modules.steer` is looked at with "steering on": `false`, and not in the simulator, means that the driver is told that nothing is heard of the module.
 - Tried in the page of the real program (26.12.31.3) with its simulator: `real/deeds.mjs`, all of them. Not tried: the message to and fro between the two pages, which is AgOpenOS's.

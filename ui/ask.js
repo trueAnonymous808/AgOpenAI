@@ -52,7 +52,7 @@ const AgOpenAI = (() => {
   const KEYS = 'M3.5 6.5h17a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-17a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zM6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M8 14h8';
   // What takes a deed back, where something does; and the question that says why it may have been refused.
   const BACK = Object.fromEntries([['steer-on', 'steer-off'], ['sections-on', 'sections-off'], ['turns-on', 'turns-off'], ['contour-on', 'contour-off'], ['headland-on', 'headland-off'], ['line-left', 'line-right'],
-    ['line-next', 'line-before'], ['night', 'day']].flatMap(([a, b]) => [[a, b], [b, a]]));
+    ['line-next', 'line-before'], ['night', 'day'], ['sim-on', 'sim-off'], ['sim-go', 'sim-stop']].flatMap(([a, b]) => [[a, b], [b, a]]));
   const WHY = { 'steer-on': 'no-steer', 'sections-on': 'sections', 'turns-on': 'no-turn', 'turn-left': 'no-turn', 'turn-right': 'no-turn', 'line-left': 'choose-line', 'line-right': 'choose-line', 'line-here': 'choose-line',
     'line-next': 'choose-line', 'line-before': 'choose-line', 'contour-on': 'contour', 'headland-on': 'headland' };
   const LATE = 8000, SOON = 1500, FRESH = 500, TWICE = 400, NEAR = 90;    // ms, and pixels: what was understood later than that after it was said is asked back; the page of the program has to begin with it by then; between two looks at how it is; two touches that are one, and how near to each other
@@ -406,7 +406,7 @@ const AgOpenAI = (() => {
     /* What the driver wants done. The service only says what it was; it is done by the program's page (deeds.js), and what is told here is what the program tells back. */
     let pending = null;                          // "Shall I ...?": as long as that stands there
     const waiting = () => !panel.hidden && body.querySelector('.aoa-shall') ? pending : null;
-    const asItIs = () => { const at = act && now(); return { ...(state() || {}), ...(at ? { contour: !!at.contour } : {}) }; };      // with what the tiles know, too
+    const asItIs = () => { const at = act && now(); return { ...(state() || {}), ...(at ? { contour: !!at.contour } : {}), ...(at && 'simSpeed' in at ? { sim: !!at.sim, simSpeed: at.simSpeed } : {}) }; };      // with what the tiles know, too
     const able = asked => act ? { act: true, ...(asked ? { asked } : {}) } : {};
     const long = cm => `\u2066${inches() ? +(cm / 2.54).toFixed(1) + ' in' : +cm.toFixed(1) + ' cm'}\u2069`;
     const filled = (what, cm, name) => cm > 0 ? what.replace('{n}', long(cm)) : what.replace(/[\s:：]*\{n\}/, '');
@@ -491,11 +491,19 @@ const AgOpenAI = (() => {
       const beside = s.off ? `${s.off < 0 ? '◄ ' : ''}${long(Math.abs(s.off))}${s.off > 0 ? ' ►' : ''}` : '';
       box.replaceChildren(...(s.mine === false ? [h('p', null, first.deeds.text.control)] : []), ...SWITCHES.slice(0, 3).map(n => tile(n, t[s[n] ? 'on' : 'off'], s[n] && (n !== 'steer' || !s.idle), flip(n), n === 'steer' && s.idle)),
         tile('turn', `${t.left} / ${t.right}`, null, () => pick('turn')), tile('line', [s.name || t.none, beside].filter(Boolean).join(', '), null, () => pick('line')),
-        ...SWITCHES.slice(3).map(n => tile(n, t[s[n] ? 'on' : 'off'], !!s[n], flip(n))), tile('view', t[s.day ? 'day' : 'night'], null, flip('view')), tile('flag', '', null, e => doing({ id: 'flag' })));
+        ...SWITCHES.slice(3).map(n => tile(n, t[s[n] ? 'on' : 'off'], !!s[n], flip(n))), tile('view', t[s.day ? 'day' : 'night'], null, flip('view')), tile('flag', '', null, e => doing({ id: 'flag' })),
+        ...(s.sim && 'simSpeed' in s ? [tile('sim', pace(s.simSpeed), null, () => pick('sim'))] : []));
     }
+    const pace = kmh => `\u2066${inches() ? +(kmh / 1.609344).toFixed(1) + ' mph' : +kmh.toFixed(1) + ' km/h'}\u2069`;
     // Two sides to choose from, and with the line what else can be done with it.
     function pick(what) {
       turn++; silent(); last = card = null; filling = false;
+      if (what === 'sim') {
+        const t = first.deeds.tiles, one = (id, name, more = '') => h('button.aoa-main' + more, { onclick: () => doing({ id }) }, name);
+        body.replaceChildren(h('b.aoa-card', null, t.sim), h('div.aoa-sides', null, one('sim-go', t.go), one('sim-stop', t.stop)), one('sim-off', t.out, '.aoa-no'), back(start));
+        body.scrollTop = 0;
+        return;
+      }
       const t = first.deeds.tiles, s = now() || {}, side = way => h('button.aoa-main', { onclick: () => doing({ id: `${what}-${way}` }) }, `${way === 'left' ? '◄ ' : ''}${t[way]}${way === 'right' ? ' ►' : ''}`, ...(what === 'line' && s.step > 0 ? [h('small', null, long(s.step))] : []));
       body.replaceChildren(h('b.aoa-card', null, t[what]), ...(what === 'line' ? [h('p', { dir: 'auto' }, s.name || t.none)] : []), h('div.aoa-sides', { dir: 'ltr' }, side('left'), side('right')),
         ...(what === 'line' ? [h('button.aoa-main.aoa-no', { onclick: () => doing({ id: 'line-here' }) }, t.here), h('button.aoa-main.aoa-no', { onclick: () => doing({ id: 'line-next' }) }, t.next)] : []), back(start));

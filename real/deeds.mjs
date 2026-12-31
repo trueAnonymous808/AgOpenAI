@@ -74,6 +74,7 @@ const now = () => p.js(`() => ({ ...deeds.now(), xte: 100 * tick.crossTrackError
 const is = async want => { const got = await now(), how = await prog.how(); assert.deepEqual(Object.fromEntries(Object.keys(want).map(k => [k, got[k]])), want); assert.deepEqual([how.steer, how.contour], [got.steer, got.contour], 'the page and the program do not say the same'); };
 const done = async (id, cm, more = {}) => { const { sent, ...r } = await act(id, cm); assert.deepEqual(r, { done: true, was: false, ...more }, id + ' ' + JSON.stringify(r)); return sent; };
 async function rest() {
+  await until('the control', async () => (await now())?.mine);                    // on a busy computer the link may just have been quiet, and the control comes a moment after it
   await prog.do('= speed 0', '= switch 0', '= module 1');
   for (const id of ['contour-off', 'steer-off', 'sections-off', 'turns-off', 'headland-on']) { const r = await act(id); assert.ok(r.done, id + JSON.stringify([r, await p.js('() => [connState, iHoldControl, location.href, lastControl]')])); }
   if (Math.cos((await now()).heading) < 0) await prog.do('sim.reverseDir');
@@ -89,7 +90,8 @@ async function inject(p) {
   await p.run(readFileSync(join(TOP, 'ui/deeds.js'), 'utf-8'));
   await p.run(`var heard = null, sent = [], deeds = AgronikaDeeds.make({
     send: c => { sent.push(c); transport.send(c); }, tick: () => tick, config: () => config, flags: () => scene?.flags?.length ?? null,
-    linked: () => connState === 'connected', mine: () => iHoldControl, said: () => heard });
+    linked: () => connState === 'connected', mine: () => iHoldControl, said: () => heard,
+    sim: () => statusBar && { on: !!statusBar.simEnabled, speed: statusBar.simSpeedKph || 0, ten: !!statusBar.sim10x } });
     { const words = hostText; hostText = msg => { const text = words(msg); heard = { text, at: performance.now() }; return text; }; } 0`);
 }
 
@@ -106,6 +108,16 @@ const cases = {
     assert.ok(other.done && other.name && other.name !== name); await is({ name: other.name });
     assert.equal((await act('line-before')).name, name);
     await done('flag'); await done('flag');
+  },
+  async 'the simulator: off you go, stop, off and on again'() {
+    const { sim, simSpeed } = await now(); assert.deepEqual([sim, simSpeed], [true, 0]);
+    assert.deepEqual(await act('sim-on'), { done: true, was: true, sent: '' }); assert.deepEqual(await act('sim-stop'), { done: true, was: true, sent: '' });
+    await done('sim-go'); assert.equal((await now()).simSpeed, 8); assert.equal((await prog.how()).speed, 8); assert.deepEqual(await act('sim-go'), { done: true, was: true, sent: '' });
+    await done('steer-on'); await done('sim-stop'); assert.equal((await prog.how()).speed, 0);
+    assert.equal(await done('sim-off', null, { stopped: true }), 'sim.toggleEnable'); assert.equal((await prog.how()).simulator, false);
+    for (const id of ['sim-go', 'sim-stop']) assert.equal((await act(id)).done, false, id);
+    assert.deepEqual(await act('sim-off'), { done: true, was: true, sent: '' });
+    await done('sim-on'); assert.equal((await prog.how()).simulator, true);
   },
   async 'the sections, switched on by hand'() {
     await prog.do('section.manual'); await until('by hand', async () => (await now()).sections);

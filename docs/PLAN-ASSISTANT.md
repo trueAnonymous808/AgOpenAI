@@ -1,0 +1,45 @@
+# The goal: a helper like a good neighbour
+
+Written on 31 December 2026, from what its user asked for on that day.
+
+**Agronika is to be somebody one can talk to about anything, as one talks to a clever friend who farms, too. Above all it knows the guidance program, the machine and the box. It understands clearly
+what is said to it: from anybody, from afar, through a bad microphone, and in loud noise.**
+
+It stays what it is: free, without an account, nothing that is said or driven leaves the machine, and it speaks only when it is asked.
+
+## What it can not be
+
+A large assistant on the internet runs on machines that cost more than a farm. This one runs beside the guidance program on a small computer in a cab, without the internet. It will know less, and
+think more slowly, than those. So it is measured by what a farmer needs, and it says so when it does not know something. An answer that was made up is worse than none: somebody may drive by it.
+
+## The points, and how each is measured
+
+| | Point | It is reached when |
+|---|---|---|
+| 1 | **It understands anybody.** Men and women, young and old, whose voices it was never taught with | of 100 words that 200 such people read out near the microphone, no more than 10 are written wrongly |
+| 2 | **From afar, through a bad microphone, in noise** | of 100 orders, 90 are understood from afar, 90 through a bad microphone, 80 in noise that is as loud as the voice; never more than 1 in 200 is taken for another one and done |
+| 3 | **It says so when it hears badly**, and does not guess | when the voice drowns in the noise it asks to be told again, nearer; it shows what it heard |
+| 4 | **Everything on the map at a word**, in 33 languages | every button that a driver uses during work has its words, is done, and is told back; what is not possible is said, with the reason |
+| 5 | **It helps in the simulator, too** | it starts, stops and leaves the simulator at a word, explains there what differs from the real tractor, and tells what was found on the real one |
+| 6 | **It knows how it all works, and why** | questions on the wheel angle sensor, antenna, box, valve, motor, wiring and RTK are answered from checked sources, each with its reason |
+| 7 | **It helps before and during the installation** | the farmer tells it what is on the tractor, and it says where each part goes, what is on each pin of the plug, and what to test first |
+| 8 | **It reads the box** | it tells in plain words what the modules report: sensor, switches, voltage, version, and what is wrong with it |
+| 9 | **It can talk about other things**, in free words | a small language model on the machine answers 80 of 100 everyday and farming questions rightly in Hungarian and English, begins within 3 seconds, and does not slow the steering. What cannot be reached is written down here |
+| 10 | **It keeps the thread** | "and why?", "the other one", "that did not help" are understood from what was said before |
+| 11 | **It sounds like a neighbour** | short, warm, plain, at home in the work. No flattery, no lecture, no pretending to be a person |
+| 12 | **It is honest** | what is certain, what is likely, and what it does not know are told apart; wiring, hydraulics and anything that can hurt come only from checked sources |
+
+## The order
+
+1. Hearing (points 1 to 3): without it the rest is of no use. How far it is: [hear/README.md](../hear/README.md).
+2. The simulator (5).
+3. Installation, the box and how it works (6 to 8). Pins and hydraulics are written by hand from the drawings, never by a language model.
+4. The rest of the map at a word (4), and the thread (10).
+5. Free questions (9). Which models a small machine can carry is tried and measured first. The checked answers always come before the free ones, and a free one is marked as such.
+
+## Rules that hold for all of it
+
+- Nothing leaves the machine. What is learned from the driver's own voice, if ever, is asked for first and stays there.
+- No order is done on a guess. What sounds only like an order is asked back.
+- No spoken warnings, no camera, no word unless asked.
+- A new point is finished when its measure is written down here, with how it was measured, also when it was missed.

@@ -6,7 +6,8 @@ state (what is not known is left out, or None):
   line      a line, curve or contour to follow     lost      no position
   contour   contour mode is on (the panel adds it from what its tiles know)
   fix       4 is RTK                               had_rtk   there was an RTK fix since the start
-  sim       the simulator drives                   modules   {"steer": heard, "machine": ..., "imu": ...}
+  sim       the simulator drives                   simSpeed  how fast its tractor goes, km/h (the panel adds it from what its tiles know)
+  modules   {"steer": heard, "machine": ..., "imu": ...}
   said      the program's last message about AutoSteer going off, in English as the program has it; none once it is on again
   ago       seconds since then
   ntrip     the correction is switched on          data      it arrives
@@ -14,7 +15,7 @@ and what the program found out about the tractor: findings.py.
 """
 from . import findings, joints, steer
 
-KINDS = {"said": str, "ago": (int, float), "fix": int, "modules": dict} | findings.KINDS        # the others are true or false
+KINDS = {"said": str, "ago": (int, float), "simSpeed": (int, float), "fix": int, "modules": dict} | findings.KINDS        # the others are true or false
 
 
 def clean(state):
@@ -36,6 +37,7 @@ SAID = (
     ("gps-lost", ("no gps/guidance update",)),
     ("too-fast", ("above maximum steering speed", "faster than 15 km/h")),
     ("too-slow", ("below minimum steering speed",)),
+    ("sim-switched", ("simulator turned",)),
     ("module-off", ("steer module stopped steering", "reached the trip point")),
 )
 # Only a message that begins so tells why it went off or could not go on. "RTK fix lost: the RTK bridge carries on" does not.
@@ -62,7 +64,7 @@ def steering(state):
         return "gps-lost"
     if s.get("steer"):
         if s.get("sim"):
-            return "simulator"
+            return "sim-stands" if s.get("simSpeed") == 0 else "simulator"
         return "module-silent" if silent else "module-idle" if s.get("idle") else "steers"
     if silent:
         return "module-silent"
@@ -83,4 +85,4 @@ def steering(state):
     return "press" if s.get("line") else "unknown"
 
 
-CODES = {c for c, _ in SAID} | {"program", "not-operator", "simulator", "module-silent", "module-idle", "steers", "rtk-back", "press", "unknown"} | findings.CODES | joints.CODES | steer.CODES
+CODES = {c for c, _ in SAID} | {"program", "not-operator", "simulator", "sim-stands", "sim-drives", "sim-needs-none", "module-silent", "module-idle", "steers", "rtk-back", "press", "unknown"} | findings.CODES | joints.CODES | steer.CODES

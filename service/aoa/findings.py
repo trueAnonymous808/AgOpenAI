@@ -17,7 +17,7 @@ MOST = 12                   # changes that are shown
 UNITS = {"m": ("m", "ft", 3.28084), "cm": ("cm", "in", 1 / 2.54), "kmh": ("km/h", "mph", 0.621371)}
 SETTINGS = ("Steer angle sensor zero", "Antenna to the side")      # of the tractor check, what is put right in the settings and not on the tractor
 MEASURE = re.compile(r"[-+]?\d")
-CODES = {"find-sim", "find-good", "find-learns", "find-bad", "tune-off", "tune-none", "tune-did", "set-none", "set-some", "good", "measured", "play"}
+CODES = {"find-sim", "find-sim-was", "find-good", "find-learns", "find-bad", "tune-off", "tune-none", "tune-did", "set-none", "set-some", "good", "measured", "play"}
 
 
 def say(wire, app, inches=False):
@@ -63,11 +63,18 @@ def held(state):
 
 
 def tell(question, state, why, app):
-    """(code of the first sentence, [[mark, text], ...]), None when the program does not tell. mark: "bad", "look", "good", "wait" or "" ."""
+    """(code of the first sentence, [[mark, text], ...]), None when the program does not tell. mark: "bad", "look", "good", "wait" or "" .
+    The simulator measures nothing. What was found on the real tractor before is told there all the same."""
+    told = _tell(question, state, why, app)
+    if not state.get("sim") or question not in ("tractor-check", "what-learnt", "what-to-set"):
+        return told
+    lines = [line for line in told[1] if line[0] != "wait"] if told else []
+    return ("find-sim-was", lines) if lines else ("find-sim", [])
+
+
+def _tell(question, state, why, app):
     word = lambda wire: say(wire, app, state.get("inches"))
     name = lambda r: why.get("play", word(r[1])) if r[1] == "Play" else word(r[1])         # AgOpenWeb up to 26.12.27.1 says "Play", which is also the word on a button
-    if state.get("sim"):
-        return "find-sim", []
     if question == "tractor-check":
         rows, wrong = checks(state), bad(state)
         if not rows:
