@@ -116,6 +116,9 @@ runs on the tablet. Of 100 words that it wrote, so many nobody had said:
 | As it is | 54 | 13 | 12 | 18 | 26 |
 | **Tied to the language that is set** | **36** | **12** | **12** | **19** | **23** |
 
+Thirty pieces are few: packing the same model anew, which only rounds its numbers a little otherwise, already moved the Hungarian 36 to 40. With 106 other Hungarian pieces, made
+in the same way, it is 35 as it is and **30** tied to its language, so the first thirty were hard ones.
+
 Hungarian is far worse than the others. The recogniser guesses the language by itself, and in noise and echo it slips: Hungarian speech came out as English, Swedish, Finnish or in
 Cyrillic letters. It can not be told the language, but it can be held back from writing what the language does not write: `knowledge/tie/<language>.bin` has a number for each of
 its 8192 pieces of words, from how often they stand in 60,000 sentences of each language ([hear/tie.py](../hear/tie.py)), and the service changes them in the model on its way to
