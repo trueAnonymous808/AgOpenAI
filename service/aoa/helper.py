@@ -282,12 +282,17 @@ class Helper:
         asked: the deed that the page has asked back, {"id", "cm"}. Nothing is done here: the page does it, and says what came of it."""
         if req.get("act") is not True:
             return None
-        asked = req.get("asked")
-        if isinstance(asked, dict) and asked.get("id") in deeds.ALL and (yes := k["deeds"].answer(req["text"], asked["id"])) is not None:
+        asked, text = req.get("asked"), req["text"]
+        if isinstance(asked, dict) and asked.get("id") in deeds.ALL:
             cm = asked.get("cm")
-            return {"deed": {"id": asked["id"], "cm": cm if type(cm) in (int, float) and 0 < cm <= deeds.MOST else None, "sure": True}, "yes": True} if yes else {"no": True}
-        plain = "".join(search.words(req["text"]))
-        found = k["deeds"].heard(req["text"], bool(state.get("inches")), bool(state.get("sim")) if "simSpeed" in state else None, [d for d in req["doubt"] if isinstance(d, str)] if isinstance(req.get("doubt"), list) else (), state.get("view") is True)
+            cm = cm if type(cm) in (int, float) and 0 < cm <= deeds.MOST else None
+            yes = k["deeds"].answer(text, asked["id"], cm)
+            if isinstance(yes, str):
+                text = yes                  # "no, section four off": the order behind it
+            elif yes is not None:
+                return {"deed": {"id": asked["id"], "cm": cm, "sure": True}, "yes": True} if yes else {"no": True}
+        plain = "".join(search.words(text))
+        found = k["deeds"].heard(text, bool(state.get("inches")), bool(state.get("sim")) if "simSpeed" in state else None, [d for d in req["doubt"] if isinstance(d, str)] if isinstance(req.get("doubt"), list) else (), state.get("view") is True)
         # What nearly sounds like an order, but is word for word one of the questions that are ready, is a question.
         return {"deed": found} if found and (found["sure"] or plain not in k["asked"]) else None
 
@@ -408,13 +413,17 @@ class Helper:
         lines = ([["", mine]] if mine else []) + k["fit"].plan(have, {i: "".join(p for p, _ in e["parts"]) for i, e in k["shown"].items()})
         return {"answer": Helper._title(k["shown"]["fit-plan"]) | {"code": "plan", "lead": [[t["plan"], None]], "list": lines, "parts": [], "page": "program"}, "hits": [self._title(k["shown"][i]) for i in ids]}
 
+    @staticmethod
+    def _values(have):
+        """The numbers on the card of a sum, as the page sends them."""
+        return {f: v for f, v in have.items() if isinstance(v, list) and len(v) == 2 and type(v[0]) in (int, float) and math.isfinite(v[0]) and isinstance(v[1], str | None)} if isinstance(have, dict) else {}
+
     def _sum(self, k, req, state):
         """The card of a sum with what stands in it, {"values": {field: [number, unit]}}, and what was said since then ("said"): {"sum": None} when no number of it was in that."""
         i, all_ = req.get("id"), k["sums"]
         if i not in sums.SUMS or i not in k["shown"]:
             raise Refused("unknown")
-        said, have = req.get("said"), req.get("values")
-        have = {f: v for f, v in have.items() if isinstance(v, list) and len(v) == 2 and type(v[0]) in (int, float) and math.isfinite(v[0]) and isinstance(v[1], str | None)} if isinstance(have, dict) else {}
+        said, have = req.get("said"), self._values(req.get("values"))
         new = all_.heard(i, said[:LONGEST], have) if isinstance(said, str) and not self._else(k, i, said, req, state) else {}
         if isinstance(said, str) and not new:
             return {"sum": None}
@@ -445,7 +454,11 @@ class Helper:
             out |= {"code": "sum", "lead": filled, "list": [], "parts": [], "page": "program"}
             if i == "sum-units":
                 return out | {"list": [["", " = ".join(p)] for p in t.same(said)]}
-            return out | {"sum": t.card(i, t.heard(i, said), state.get("inches") is True) | {n: t.texts[n] for n in ("how", "odd", "anew")}}
+            new, stood = t.heard(i, said), req.get("stood")
+            # "Say that again", "and with 250": the card that stands there is not emptied by what does not fill it anew.
+            if isinstance(stood, dict) and stood.get("id") == i and len(new) < len(sums.SUMS[i][0]) and req.get("do") != "answer":
+                new = self._values(stood.get("values"))
+            return out | {"sum": t.card(i, new, state.get("inches") is True) | {n: t.texts[n] for n in ("how", "odd", "anew")}}
         if also := k["also"].get(i):         # small talk: not the same words every time
             self.turns += 1
             if self.turns % (len(also) + 1):

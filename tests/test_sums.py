@@ -607,6 +607,55 @@ class Otherwise(unittest.TestCase):
         self.assertIn("32", self.sums["en"].same("0 celsius")[0][1])
 
 
+class Eighth(unittest.TestCase):
+    """Numbers that went to the wrong field, and a field that was written over."""
+    sums, card = Third.sums, Third.card
+
+    def each(self, *rows):
+        for lang, id_, text, have, want in rows:
+            with self.subTest(lang=lang, text=text):
+                self.assertEqual(self.card(lang, id_, text, have), want)
+
+    def test_each_number_behind_its_name(self):
+        """"350 Körner TKG 45 Feldaufgang 90" was 90 grams and 45 percent, for a name stood behind the first number."""
+        seed = {"seeds": 350, "grain": 45, "comes": 90}
+        self.each(*((lang, "sum-seed", text, None, seed) for lang, text in (("de", "350 Körner TKG 45 Feldaufgang 90"), ("fr", "350 grains PMG 45 levée 90"), ("pl", "350 ziaren MTZ 45 wschody 90"), ("en", "350 seeds thousand grain weight 45 emergence 90"), ("hu", "350 szem ezermag 45 kelés 90"))),
+                  ("en", "sum-area", "200 width 300 length", None, {"width": 200, "length": 300}), ("de", "sum-area", "300 Länge 200 Breite", None, {"width": 200, "length": 300}))
+
+    def test_a_rate_without_its_measure(self):
+        """"2000 litres, 150 per hectare": the tank held 150, and 2000 went on a hectare."""
+        want = {"tank": 2000, "spray": 150, "area": 30}
+        self.each(*((lang, "sum-tank", text, None, want) for lang, text in (("en", "2000 litres, 150 per hectare, 30 hectares"), ("de", "2000 Liter, 150 pro Hektar, 30 Hektar"), ("pl", "2000 litrów, 150 na hektar, 30 hektarów"), ("hu", "2000 liter, hektáronként 150, 30 hektár"), ("fr", "2000 litres, 150 par hectare, 30 hectares"),
+                                                                             ("ru", "2000 литров, 150 на гектар, 30 гектаров"), ("ro", "2000 de litri, 150 la hectar, 30 de hectare"), ("pt-BR", "2000 litros, 150 por hectare, 30 hectares"), ("gu", "2000 લિટર, હેક્ટરે 150, 30 હેક્ટર"))),
+                  ("en", "sum-tank", "600 gallons, 20 per acre", None, {"tank": 2271.247, "spray": 187.079}), ("bg", "sum-tank", "бъчвата е 3000 литра, пръскам с 20 на декар", None, {"tank": 3000, "spray": 200}),
+                  ("lt", "sum-all", "po 250 kilų į hektarą, o hektarų 64", None, {"each": 250, "area": 64}), ("hu", "sum-nozzle", "Fúvóka egy adott hektáronkénti mennyiséghez", None, {"gap": 1}))
+
+    def test_a_rate_between_two_amounts(self):
+        """The word for the area stood between the tank and the rate, and it was taken for a hectare."""
+        self.each(("tr", "sum-tank", "3000 litre depo dekara 20 litre 100 dekar", None, {"tank": 3000, "spray": 200, "area": 10}), ("hu", "sum-tank", "tartály 3000 liter holdanként 100 liter 30 hold", None, {"tank": 3000, "spray": 173.762, "area": 17.265}),
+                  ("hu", "sum-tank", "100 liter holdanként 3000 liter 30 hold", None, {"tank": 3000, "spray": 173.762, "area": 17.265}), ("no", "sum-tank", "tank 3000 liter 20 liter på målet 100 mål", None, {"tank": 3000, "spray": 200, "area": 10}),
+                  ("no", "sum-all", "20 kilo på målet 100 mål", None, {"each": 200, "area": 10}), ("da", "sum-all", "100 kilo på tønden 20 tønder land", None, {"each": 181.291, "area": 11.032}), ("en", "sum-tank", "15 litres 300 litres per acre", None, {"tank": 15, "spray": 741.316}),
+                  ("gu", "sum-tank", "500 લિટર એકર દીઠ 100 લિટર 5 એકર", None, {"tank": 500, "spray": 247.105, "area": 2.023}))
+
+    def test_replace_one_by_the_other(self):
+        """"Replace 200 by 250" made a field of 200 by 250 of one of 300 by 200."""
+        have = {"length": [300, "m"], "width": [200, "m"]}
+        self.each(*((lang, "sum-area", text, have, {"width": 250}) for lang, text in (("en", "Replace 200 by 250"), ("en", "swap 200 for 250"), ("de", "ersetze 200 durch 250"), ("ru", "замени 200 на 250"), ("uk", "заміни 200 на 250"), ("pl", "zamień 200 na 250"), ("it", "sostituisci 200 con 250"), ("es", "reemplaza 200 por 250"), ("ro", "înlocuiește 200 cu 250"),
+                                                                                       ("nl", "vervang 200 door 250"), ("da", "erstat 200 med 250"), ("no", "erstatt 200 med 250"), ("sv", "ersätt 200 med 250"), ("cs", "nahraď 200 za 250"), ("sk", "nahraď 200 za 250"), ("sl", "zamenjaj 200 z 250"), ("hr", "zamijeni 200 s 250"), ("sr", "zameni 200 sa 250"), ("bg", "замени 200 с 250"), ("pt", "substitui 200 por 250"),
+                                                                                       ("lt", "pakeisk 200 į 250"), ("lv", "aizstāj 200 ar 250"), ("et", "asenda 200 250-ga"), ("fi", "korvaa 200 250:llä"), ("tr", "200'ü 250 ile değiştir"), ("zh-Hans", "把200换成250"), ("ja", "200を250に替えて"))))
+
+    def test_what_if_it_is_dried_further(self):
+        """The moisture that there is was written over, and dried to less than what was wanted."""
+        have = {"mass": [20, "t"], "wet": [22, "%"], "dry": [14, "%"]}
+        self.each(*((lang, "sum-dry", text, have, {"dry": 15}) for lang, text in (("en", "and if I dry it to 15 percent"), ("de", "und wenn ich auf 15 Prozent trockne"), ("hu", "és ha 15 százalékra szárítom"), ("pl", "a jeśli wysuszę do 15 procent"), ("uk", "а якщо висушу до 15 відсотків"), ("ro", "și dacă îl usuc la 15 la sută"), ("fr", "et si je sèche à 15 pour cent"), ("tr", "peki yüzde 15'e kurutursam"))),
+                  ("en", "sum-dry", "and if it is 24 percent", have, {"wet": 24}), ("en", "sum-dry", "and if I dry 30 tonnes", have, {"mass": 30}))
+
+    def test_measures_that_were_cut(self):
+        self.each(("en", "sum-tank", "one twenty litres for fifteen hectares", None, {"tank": 120, "area": 15}), ("en", "sum-area", "two fifty metres by one fifty metres", None, {"length": 250, "width": 150}), ("pl", "sum-round", "rura 2 cale średnicy", None, {"across": 0.051}), ("en", "sum-area", "10 km 6 m wide", None, {"length": 10000, "width": 6}),
+                  ("de", "sum-area", "10 Kilometer 6 Meter breit", None, {"length": 10000, "width": 6}), ("en", "sum-area", "1 km 200 m long", None, {"length": 1200}))
+        self.assertEqual(self.sums["en"].units.found("two fifty pound bags", "en"), [(2, None), (50, "lb")])
+
+
 class Fitted(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

@@ -94,6 +94,43 @@ class Ways(unittest.TestCase):
         for lang, text in (("en", "No."), ("en", "Don't."), ("en", "Don't stop."), ("en", "Leave it."), ("hu", "Ne!"), ("hu", "Nem."), ("de", "Nicht ausschalten"), ("es", "No."), ("pt", "Não.")):
             self.assertIsNot(DEEDS[lang].answer(text, "steer-off"), True, text)
 
+    def test_dont_switch_it_off_is_no_yes(self):
+        """"Shall I switch the steering off?" - "Please don't switch it off." It was cut into "don't" and "switch it off", and off it went, in 21 languages."""
+        for row in ("en Please don't switch it off|en No, don't turn it off|en Don't switch it off.|de Bitte nicht ausschalten.|de Nein, nicht ausschalten.|de Nein nicht ausschalten|nl Alsjeblieft niet uitzetten|nl Nee, niet uitschakelen|no Nei, ikke slå av|da Nej, ikke slukke|"
+                    "sv Nej, stäng inte av|ru Нет, не выключай|ru Пожалуйста, не выключай|uk Ні не вимикай|uk Ні, не вимикай|hu Most ne kapcsold ki|hu Nem, ne kapcsold ki!|hu Kérlek, ne kapcsold ki|cs Ne, nevypínej|cs Nevypínej to|sk Nie, nevypínaj|lv Nē, neizslēdz|lt Ne, neišjunk|tr Hayır, kapatma|tr Lütfen kapatma").split("|"):
+            lang, text = row.split(" ", 1)
+            for asked in ("steer-off", "sections-off", "section-off", "turns-off"):
+                self.assertIs(DEEDS[lang].answer(text, asked, 3), False, (row, asked))
+        # Where "no" and "not" are one word nobody knows whether it was "no, switch it off": that is asked once more, and is no yes.
+        for row in "es Por favor no apagar|es No, no lo apagues|pt Por favor não desliga|pt-BR Não, não desliga|it No, non spegnere|fr Non, ne coupe pas|sl Prosim ne izklopi|sl Ne, ne izklopi|gu ના, બંધ ન કરો|ur نہیں، بند مت کرو|pl Proszę nie wyłączaj|bg Не, не изключвай|ro Nu, nu opri|hr Ne, nemoj isključiti".split("|"):
+            lang, text = row.split(" ", 1)
+            for asked in ("steer-off", "sections-off", "turns-off"):
+                self.assertIsNot(DEEDS[lang].answer(text, asked), True, (row, asked))
+        self.assertEqual([DEEDS["en"].answer("Don't switch it on", a) for a in ("steer-on", "steer-off")], [False, None])
+        self.assertEqual([DEEDS["de"].answer(t, "steer-off") for t in ("Nein, mach aus!", "Ja, ausschalten")], [True, True])
+
+    def test_an_urgent_order(self):
+        """"Steering off! Steering off!" and "switch the steering off immediately" were no order at all: who says it so needs it most."""
+        for row in ("en Steering off right now|en Switch the steering off immediately|en Steering off! Steering off!|en steering off steering off|en Autosteer disengage|en Disengage|en Let go!|de Lenkung sofort aus|de Lenkung aus! Lenkung aus!|de Lass los|hu Kormányzás ki, kormányzás ki!|hu Azonnal kapcsold ki a kormányzást!|"
+                    "hu Kapcsold ki azonnal a kormányzást|pl Natychmiast wyłącz autopilota|pl Wyłącz autopilota! Wyłącz autopilota!|pl Rozłącz autopilota|uk Негайно вимкни кермування|ro Oprește pilotul automat! Oprește pilotul automat!|tr Otopilotu kapat! Otopilotu kapat!|nl Zet de automatische piloot uit").split("|"):
+            lang, text = row.split(" ", 1)
+            self.assertEqual(DEEDS[lang].heard(text), {"id": "steer-off", "cm": None, "sure": True}, row)
+        for lang, know in ORDERS.items():
+            first = deeds.ways(know["deeds"]["steer-off"]["say"][0])[0]
+            for text in (f"{first}! {first}!", f"{first}, {know['short']['also'][0]}!", f"{know['short']['also'][0]} {first}"):
+                self.assertEqual(DEEDS[lang].heard(text), {"id": "steer-off", "cm": None, "sure": True}, (lang, text))
+        # What starts something, or may be meant twice, is asked back.
+        self.assertEqual(DEEDS["en"].heard("Steering on! Steering on!"), {"id": "steer-on", "cm": None, "sure": False})
+        self.assertEqual(DEEDS["en"].heard("5 cm left, 5 cm left"), {"id": "line-left", "cm": 5, "sure": False})
+        self.assertEqual(DEEDS["en"].heard("Turn right now"), {"id": "turn-right", "cm": None, "sure": True})
+
+    def test_a_length_in_words(self):
+        for lang, text, id_, cm in (("ro", "Cinci centimetri la stânga", "line-left", 5), ("tr", "beş santim sola", "line-left", 5), ("es", "cinco centímetros a la izquierda", "line-left", 5), ("ru", "двадцать сантиметров влево", "line-left", 20), ("nl", "tien centimeter naar links", "line-left", 10),
+                                    ("en", "two and a half centimetres left", "line-left", 2.5), ("hu", "két és fél centivel balra", "line-left", 2.5), ("de", "zweieinhalb Zentimeter nach links", "line-left", 2.5)):
+            got = DEEDS[lang].heard(text)
+            self.assertEqual(got, {"id": id_, "cm": cm, "sure": True}, (lang, text))
+        self.assertIsNone(DEEDS["ru"].heard("двадцать пять сантиметров влево"))            # twenty-five: not five
+
     def test_leave_it_is_no_yes(self):
         """"Shall I switch the steering off?" - "No, leave it." It was switched off: what was left of it sounded like one of the ways to say so."""
         off = ("hu Kormányozz tovább!|hu Nem, kormányozz tovább!|hu Nem, hagyd azt|hu Tovább!|hu Majd!|en Do steer!|en Let me see|en No, let me see|en No, leave it on.|en Keep steering|pl Nie, zostaw go|pl Zostaw|ru Нет, оставь его|ru Брось!|ru Дальше!|ru Не выключай|uk Ні, залиш його|uk Далі!|bg Не, остави го|hr Ne, pusti ga|sr Ne, pusti ga|lt Ne, palik jį|lt Toliau!|"
@@ -479,6 +516,33 @@ class Asked(unittest.TestCase):
     def test_a_question(self):
         self.assertNotIn("deed", self.ask("How do I switch the steering on?"))
         self.assertIn("deed", self.ask("Switch the steering on", sure=[["no-steer", 0.99]]))        # the words count, not what the network makes of them
+
+    def test_another_number_behind_the_yes_or_no(self):
+        """"Shall I switch section 3 off?" - "No, section four off." Number three went off: the number in the answer was not looked at."""
+        ask = lambda lang, text, id_, cm=None: self.helper.ask({"do": "find", "act": True, "lang": lang, "text": text, "asked": {"id": id_, "cm": cm}, "state": {}})
+        for lang, text, asked, cm, want in (("en", "No, section four off.", "section-off", 3, ("section-off", 4)), ("hu", "Nem, a negyedik szakaszt kapcsold ki.", "section-off", 3, ("section-off", 4)), ("de", "Nein, Teilbreite vier aus.", "section-off", 3, ("section-off", 4)),
+                                            ("en", "Yes, 15 cm to the left.", "line-left", 5, ("line-left", 15)), ("hu", "Igen, 15 centit balra.", "line-left", 5, ("line-left", 15)), ("en", "No, section four off", "section-off", 4, None), ("en", "No, 15 cm to the left", "line-left", 5, ("line-left", 15)),
+                                            ("en", "No, turn right.", "turn-left", None, ("turn-right", None)), ("hu", "Nem, fordulj jobbra!", "turn-left", None, ("turn-right", None)), ("pl", "Nie, skręć w prawo.", "turn-left", None, ("turn-right", None)),
+                                            ("en", "No section four off", "section-off", 3, ("section-off", 4)), ("en", "No, switch the steering off", "steer-on", None, ("steer-off", None)), ("en", "Yes, section three off.", "section-off", 3, ("section-off", 3)),
+                                            ("en", "Yes, 5 cm to the left.", "line-left", 5, ("line-left", 5)), ("en", "Yes, move the line left", "line-left", 5, ("line-left", 5))):
+            got = ask(lang, text, asked, cm)
+            if want:
+                self.assertEqual((got["deed"]["id"], got["deed"]["cm"], got["deed"]["sure"]), (*want, True), (lang, text))
+            else:
+                self.assertTrue(got.get("yes"), (lang, text, got))
+        self.assertTrue(ask("en", "No, switch the steering on", "steer-off").get("no"))            # "leave it on"
+
+    def test_the_card_of_a_sum_is_not_emptied(self):
+        """"Say that again", or "and with 250", and the card came back with nothing on it."""
+        stood = {"id": "sum-area", "values": {"length": [300, "m"], "width": [200, "m"]}}
+        find = lambda text, *sure, **more: [f["value"] for f in self.helper.ask({"do": "find", "lang": "en", "text": text, "sure": [list(s) for s in sure], "state": {}} | more)["answer"]["sum"]["fields"]]
+        self.assertEqual(find("Say that again", ("same", 0.9), after="sum-area", stood=stood), [300, 200])
+        self.assertEqual(find("and with 250", ("sum-area", 0.9), stood=stood), [300, 200])
+        self.assertEqual(find("How many hectares is a field of 400 by 250 metres?", ("sum-area", 0.9), stood=stood), [400, 250])        # anew
+        self.assertEqual(find("How many hectares is my field?", ("sum-area", 0.9)), [None, None])
+        for broken in ([], {"id": "sum-area"}, {"id": "sum-area", "values": {"length": ["x", 5]}}, {"id": "sum-tank", "values": {}}):
+            self.assertEqual(find("Say that again", ("same", 0.9), after="sum-area", stood=broken), [None, None])
+        self.assertEqual([f["value"] for f in self.helper.ask({"do": "answer", "lang": "en", "id": "sum-area", "stood": stood, "state": {}})["answer"]["sum"]["fields"]], [None, None])       # "Begin again"
 
     def test_shall_i(self):
         asked = {"id": "line-left", "cm": 5}

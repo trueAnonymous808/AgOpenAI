@@ -115,6 +115,15 @@ def apart(a, places, long):
     return far
 
 
+# Twenty to fifty, as they are said where no table of said.py has them; one to sixteen stand in "count". As a length they count only with a unit behind them.
+TENS = {"bg": "двадесет тридесет четиридесет петдесет", "cs": "dvacet třicet čtyřicet padesát", "da": "tyve tredive fyrre halvtreds", "es": "veinte treinta cuarenta cincuenta", "et": "kakskümmend kolmkümmend nelikümmend viiskümmend",
+        "fi": "kaksikymmentä kolmekymmentä neljäkymmentä viisikymmentä", "fr": "vingt trente quarante cinquante", "gu": "વીસ ત્રીસ ચાલીસ પચાસ", "hr": "dvadeset trideset četrdeset pedeset", "it": "venti trenta quaranta cinquanta",
+        "ja": "二十 三十 四十 五十", "lt": "dvidešimt trisdešimt keturiasdešimt penkiasdešimt", "lv": "divdesmit trīsdesmit četrdesmit piecdesmit", "nl": "twintig dertig veertig vijftig", "no": "tjue tretti førti femti", "pt": "vinte trinta quarenta cinquenta",
+        "pt-BR": "vinte trinta quarenta cinquenta", "ro": "douăzeci treizeci patruzeci cincizeci", "ru": "двадцать тридцать сорок пятьдесят", "sk": "dvadsať tridsať štyridsať päťdesiat", "sl": "dvajset trideset štirideset petdeset",
+        "sr": "dvadeset trideset četrdeset pedeset", "sv": "tjugo trettio fyrtio femtio", "ta": "இருபது முப்பது நாற்பது ஐம்பது", "tr": "yirmi otuz kırk elli", "ur": "بیس تیس چالیس پچاس", "vi": "hai_mươi ba_mươi bốn_mươi năm_mươi", "zh-Hans": "二十 三十 四十 五十"}
+ONCE = {"line-left", "line-right", "zoom-in", "zoom-out", "skip"}          # said twice, this may be meant twice
+
+
 # "Ja, gleich": not yet. In an order the same word is one that says nothing, and in the other languages no yes has one.
 SOON = {"gleich"}
 
@@ -147,7 +156,9 @@ class Deeds:
         # What is said when it asks: yes, no, and in short on, off and stop. By heart, each of them whole: of "leave it" and "keep steering" nothing may be left over that sounds like "switch it off".
         short = know.get("short", {})
         self.also = [[*search.words(w)] for w in short.get("also", [])]
+        self.no_ = set(search.words(next(iter(know.get("no", [])), "")))               # "no" itself: in many languages it is "not", too
         self.replies, self.plain = {}, {}
+        self.little = {w for n in ("on", "off") for text in short.get(n, []) for w in search.words(text.replace("|", " ").replace("[", " ").replace("]", " "))}          # "it", "them"
         self.just_yes = "".join(search.words(next(iter(know.get("yes", [])), "yes")))             # "yes" itself, and none of the words that can also say that all is well
         for name, all_ in [*((n, short.get(n, [])) for n in ("stop", "on", "off")), ("no", know.get("as-is", [])), *((n, know.get(n, [])) for n in ("no", "yes"))]:            # "fine as it is" is a no, and its end alone, "fine", none that was heard badly
             for text in all_:
@@ -155,15 +166,20 @@ class Deeds:
                     meant = self.replies.setdefault(signs(way), name)
                     for key in {"".join(search.words(way)), "".join(self._kept(search.words(way)))} - {""}:
                         self.plain[key] = meant if self.plain.get(key, meant) == meant else None       # without its accents "dừng", stop, is "đừng", don't
+        for i, w in enumerate(again := search.words(AGAIN.get(lang, ""))):
+            self.plain.setdefault(w, "off" if i >= len(again) // 2 else "on")
         self.far = {deed for key, (deed, _) in self.ways.items() if LONG in key and deed not in COUNTED}             # those that a length belongs to
         self.denies = {key: self._denied(kept) for key, (_, kept) in self.ways.items()}
         joined = lambda w: " ".join(search.words(w))
         self.numbers = {joined(w): n for w, n in said.NUMBERS.get(lang, {}).items()}
+        self.loose = not self.numbers              # the words for the numbers are only those below: without a unit they are no length
+        if self.loose:
+            self.numbers = {joined(w): n for n, all_ in enumerate(know.get("count", []), 1) for w in all_.split("||")[0].split("|") if w} | {joined(w.replace("_", " ")): 10 * n for n, w in enumerate(TENS.get(lang, "").split(), 2)}
         self.units = {joined(w): name for name in ("cm", "in") for w in know.get(name, [])}
         either = lambda all_: "|".join(sorted(map(re.escape, all_), key=len, reverse=True)) or "(?!)"
         begins, ends = ("", "") if self.dense else (r"(?<![\w\u0900-\u0dff])", r"(?![\w\u0900-\u0dff])")            # in Indian writings the sign of a vowel is no letter to \w: "six" is no beginning of "leave out"
         self.sign = re.compile(rf"{SIGN}(?!\d+\s*(?:{either({x for name in ('cm', 'in') for u in know.get(name, []) for x in (u, joined(u))})})(?!\w))", re.I)
-        self.length = re.compile(rf"{begins}(?:(\d+(?:p\d+)?)|({either(self.numbers)}){said.END.get(lang, '')})(?:\s*({either(self.units)}){ends}|{ends})")
+        self.length = re.compile(rf"{begins}(?:(\d+(?:p\d+)?)|({either(self.numbers)}){said.END.get(lang, '')})(?P<half>{said.HALF.get(lang, '(?!)')}{ends})?(?:\s*({either(self.units)}){ends}|{ends})")
 
         # "Three", "third" and "3rd" are the same section.
         self.counts = {joined(w): n for n, all_ in enumerate(know.get("count", []), 1) for w in all_.split("|") if w}
@@ -181,36 +197,64 @@ class Deeds:
             key = key.replace(w, "")
         return [key]
 
-    def answer(self, text, asked=None):
-        """True for a plain yes, False for a plain no, None for anything else. asked: the deed that it was asked about."""
-        got = self._answer(text, asked)
+    def answer(self, text, asked=None, cm=None):
+        """True for a plain yes, False for a plain no, None for anything else. asked: the deed that it was asked about, and cm how far, or which one.
+        A text: behind the yes or the no stands an order for something else, or with another number ("no, section four off"). That one counts."""
+        got = self._answer(text, asked, cm)
         return None if got and SOON & set(search.words(text)) else got
 
-    def _answer(self, text, asked):
+    def _not(self, text):
+        """"Don't switch it off": "not off". Where "no" and "not" are the same word it may also be "no, switch it off": "maybe off"."""
+        if self.dense:
+            return None
+        words = search.words(text)
+        if nots := self.nots.intersection(words):
+            what = self._reply(" ".join(w for w in words if w not in nots and not (self.lang == "en" and w in ("t", "do"))))
+            return f"{'not' if nots - self.no_ else 'maybe'} {what}" if what in ("on", "off", "stop") else None
+        for i, w in enumerate(words if self.with_not else []):
+            if not (m := self.with_not.fullmatch(w)):
+                continue
+            rest = [*words[:i], *words[i + 1:]]
+            what = self._reply(" ".join([*words[:i], m[1], *words[i + 1:]])) or (self.plain.get(m[1]) if all(x in self.little or x in self.drop for x in rest) else None)
+            if what in ("on", "off", "stop"):
+                return f"not {what}"
+        return None
+
+    def _answer(self, text, asked, cm=None):
         either = "".join(search.words(text)) in EITHER
         if either and not PART.search(text.strip().rstrip(".!")):
             return None
         said = None if either else self._reply(text)
-        parts = [said] if said else [self._reply(p) for p in PART.split(text) if search.words(p)]
+        parts = [said] if said else [self._reply(p) or self._not(p) for p in PART.split(text) if search.words(p)]
+        if len(parts) > 1 and None in parts and len(more := [p for p in PART.split(text) if self._kept(search.words(p)) or self._reply(p)]) < len(parts):           # "please, ..."
+            return self._answer(", ".join(more), asked, cm) if more else None
         if not self.dense and (len(parts) == 1 and parts[0] is None or len(parts) > 1 and None in parts):           # "yes switch it off", "ja ja": without a comma
             words = PART.sub(" ", text).split()
-            two = next(([a, b] for i in range(1, len(words)) if (a := self._reply(" ".join(words[:i]))) in ("yes", "no") and (b := self._reply(" ".join(words[i:])))), None)
-            if two and len(parts) == 1 and two[0] == "no" and two[1] not in ("yes", "no") and self.nots & set(search.words(words[0])):
-                return None                 # "не выключай": is it "no, switch it off", or "do not"?
-            parts = two or parts
+            two = next(([a, b, words[i - 1]] for i in range(1, len(words)) if (a := self._reply(" ".join(words[:i]))) in ("yes", "no") and (b := self._reply(rest := " ".join(words[i:])) or self._not(rest))), None)
+            if two and two[0] == "no" and two[1] in ("on", "off", "stop") and self.nots & set(search.words(two[2])):
+                return None                 # "no apagar": is it "no, switch it off", or "do not"?
+            parts = two[:2] if two else parts
+            # "No section four off", without a comma.
+            if not two and len(parts) == 1 and asked and (i := next((i for i in range(1, min(4, len(words))) if self._reply(" ".join(words[:i])) in ("yes", "no") and not (self.nots - ({"no"} if self.lang == "en" else set())) & set(search.words(words[i - 1]))), 0)):
+                text = f'{" ".join(words[:i])}, {" ".join(words[i:])}'
+                parts = [self._reply(" ".join(words[:i])), None]
         if not parts:
             return None
+        # "No, no lo apagues": behind a "no" the second one is a "not".
+        parts = [p and p.replace("maybe", "not") if parts[0] == "no" and i else p for i, p in enumerate(parts)]
         means = {"yes": True, "no": False} | ({"stop": asked in RUNS} if asked else {"stop": False})
         if asked in AGAINST:
             means |= {"on": asked.endswith("-on") or asked == "sim-go", "off": asked.endswith("-off") or asked == "sim-stop"}
         if None in parts and parts[0] in ("yes", "no") and (first := PART.search(text)) and (rest := text[first.end():]).strip():
             deed = self._heard(rest, False, None, True)
-            deed = deed["id"] if deed and deed["sure"] else None
+            deed, much = (deed["id"], deed["cm"]) if deed and deed["sure"] else (None, None)
+            if asked and deed and (deed == asked or parts[0] == "no" and (asked not in COUNTED or deed != AGAINST.get(asked))) and (deed != asked or much is not None and much != cm) and not (asked in RUNS and asked not in COUNTED and deed == AGAINST[asked]):
+                return rest
             # "No, leave it on", "no, keep steering": whatever it is, it is no yes. An order behind it is looked at as one; "yes, switch the steering off" and "no, stop steering" say the same as was asked.
             if deed == asked and (parts[0] == "yes" or asked in RUNS):
                 return True
             return False if parts[0] == "no" and (deed is None or asked in RUNS and deed == AGAINST[asked]) else None
-        got = [means.get(p) for p in parts]
+        got = [(False if means.get(p[4:]) else None) if p and p.startswith("not ") else means.get(p) for p in parts]
         if None in got:
             return None
         if len(set(got)) == 1:
@@ -347,6 +391,41 @@ class Deeds:
     def heard(self, text, inches=False, sim=None, doubt=(), view=False):
         """{"id": deed, "cm": how far, or how many (COUNTED), or None, "sure": do it, or ask first}; None when it is no deed. sim: the simulator is on, or off; None where the page can not say.
         doubt: the words that the recogniser was not sure of. view: the page can bring the map nearer and tilt it."""
+        found = self._found(text, inches, sim, doubt, view)
+        if found and found["sure"] or not (less := self._less(text)):
+            return found
+        less, twice = less
+        if again := self._found(less, inches, sim, doubt, view):
+            again["sure"] = again["sure"] and again["id"] not in MOVES and not (twice and again["id"] in ONCE)
+        return again if again and again["sure"] else found or again
+
+    def _less(self, text):
+        """The same without "at once", and once when it was said twice: that is how one says it when it is urgent. (text, whether it was said twice), or None when there is nothing to leave out."""
+        parts = []
+        for part in PART.split(text):
+            if self.dense:
+                for w in sorted(("".join(w) for w in self.also), key=len, reverse=True):
+                    part = part.replace(w, "")
+                parts.append([part.strip()] if part.strip() else [])
+                continue
+            words = part.split()
+            plain = ["".join(search.words(w)) for w in words]
+            for more in self.also:
+                for i in range(len(words) - len(more), -1, -1):
+                    if plain[i:i + len(more)] == more:
+                        del words[i:i + len(more)], plain[i:i + len(more)]
+            parts.append(words)
+        parts = [p for p in parts if search.words(" ".join(p))]
+        same = lambda all_: len({"".join(search.words(" ".join(p))) for p in all_}) == 1
+        twice = len(parts) > 1 and same(parts)
+        words = parts[0] if twice else [w for p in parts for w in p]
+        for n in (3, 2):
+            if not twice and len(words) % n == 0 and len(words) > n and same([words[i:i + len(words) // n] for i in range(0, len(words), len(words) // n)]):
+                words, twice = words[:len(words) // n], True
+        less = " ".join(words)
+        return (less, twice) if less and search.words(less) != search.words(text) else None
+
+    def _found(self, text, inches, sim, doubt, view):
         found = self._heard(text, inches, sim, view)
         if found and found["id"] in ("line-left", "line-right", "turn-left", "turn-right"):
             if self.too.intersection(search.words(text)) or any(t in text.lower() for t in TOO_IN.get(self.lang, ())):
@@ -366,15 +445,19 @@ class Deeds:
 
     def _heard(self, text, inches, sim, view):
         hidden = (TRACTOR | {"sim-on", "sim-off"} if sim is None else set() if sim else TRACTOR) | (set() if view else VIEW)
-        words, found, strange, bare = self._words(text), [], [], []
+        words, found, strange, bare, spare, torn = self._words(text), [], [], [], [], []
         if not words or len(words) > WORDS or len(text) > search.MOST:
             return None
 
         def length(m):
-            unit = self.units.get(m[3], "in" if inches else "cm")
+            if self.loose and m[2] and not m[4]:
+                spare.extend([m.end()] * (self.numbers[m[2]] > 1))         # "a 7 centimetres"
+                return m[0]
+            torn.append(any(0 <= m.start() - end <= 4 for end in spare))
+            unit = self.units.get(m[4], "in" if inches else "cm")
             strange.append(unit == "in" and not inches and self.metric)
-            found.append((float(m[1].replace("p", ".")) if m[1] else self.numbers[m[2]]) * (2.54 if unit == "in" else 1))
-            bare.append(not m[3])
+            found.append(((float(m[1].replace("p", ".")) if m[1] else self.numbers[m[2]]) + (0.5 if m["half"] else 0)) * (2.54 if unit == "in" else 1))
+            bare.append(not m[4])
             return f" {LONG} "
 
         if METRES.search(" ".join(words)):
@@ -382,6 +465,8 @@ class Deeds:
         # "One" is a number, and a small word like any other: "put a flag here".
         tried = [(self._kept(words), None)]
         with_length = self.length.sub(length, " ".join(words))
+        if any(torn):
+            return None                     # "twenty", and then "five centimetres"
         if len(found) == 1 and 0 < found[0] <= MOST:
             tried.append((self._kept(with_length.split()), round(found[0], 2)))
         # Without spaces a word that is left out may have a number in it: 一下, "a little", is no one.

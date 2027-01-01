@@ -167,7 +167,7 @@ def _digits(text, lang):
     for words, n in WORDS.get(lang, {}).items():
         text = re.sub(rf"(?<!\w)(?:{words})(?!\w)", f"{n} ", text)
     if lang == "en":            # "one eighty pounds per acre", "two fifty an acre": only where something goes on a measure, for "two fifty pound bags" are two
-        text = re.sub(r"(?<!\w)(one|two|three|four|five|six|seven|eight|nine) ((?:ten|eleven|twelve|(?:thir|four|fif|six|seven|eigh|nine)teen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?: (?:one|two|three|four|five|six|seven|eight|nine))?)(?= (?:\w+ )?(?:per|an|a|to the) )", r"\1 hundred \2", text)
+        text = re.sub(r"(?<!\w)(one|two|three|four|five|six|seven|eight|nine) ((?:ten|eleven|twelve|(?:thir|four|fif|six|seven|eigh|nine)teen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?: (?:one|two|three|four|five|six|seven|eight|nine))?)(?= (?:\w+ )?(?:per|an|a|to the) | (?:metres|meters|litres|liters|kilos|kilograms|tonnes|tons|pounds|gallons|feet|yards|hectares|acres|seeds|grains|plants)(?!\w))", r"\1 hundred \2", text)
     edge = ("", "") if lang in DENSE else (r"(?<!\w)", r"(?!\w)")
     for words, n in ((ONE_HALF.get(lang), "1.5"), (TWO_HALF.get(lang), "2.5")):
         text = re.sub(f"{edge[0]}(?:{words}){edge[1]}", n, text) if words else text

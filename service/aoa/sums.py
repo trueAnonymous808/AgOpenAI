@@ -2,6 +2,7 @@
 number that it was worked out with, and can put it right."""
 import math
 
+import itertools
 import re
 
 from .aloud import front
@@ -40,6 +41,13 @@ LIKE = {"bg": "дълъг дълг дълж|широк шир шири|висо�
 LIKE = {lang: [set(map(fold, w.split())) for w in all_.split("|")] for lang, all_ in LIKE.items()}
 CHANGE = {lang: re.compile(("" if lang in DENSE else r"(?<!\w)") + f"(?:{fold(all_)})") for lang, all_ in CHANGE.items()}
 NOT_AFTER = {"tr", "ta", "gu", "ur", "ja"}            # "300 değil 400": the "not" stands behind what is wrong
+PUT = {"en": "replac|swap|exchang|substitut", "de": "ersetz|tausch|austausch|getauscht", "hu": "kicserel|lecserel|csere", "fr": "substitu|echang", "es": "reemplaz|remplaz|sustitu", "it": "sostitu", "pt": "substitu", "pt-BR": "substitu", "ro": "inlocu", "nl": "vervang|verwissel", "da": "erstat|udskift|skift|byt", "no": "erstatt|bytt|skift",
+       "sv": "ersatt|byt", "pl": "zamie|zastap|podmie", "cs": "nahrad|vymen|zamen", "sk": "nahrad|vymen|zamen", "sl": "zamenj|nadomest", "hr": "zamijen|zamjen", "sr": "zamen", "bg": "замен|замест", "ru": "замен", "uk": "замін", "lt": "pakeit|pakeič|sukeisk", "lv": "aizstaj|aizviet|samain", "et": "asenda|vaheta", "fi": "korvaa", "ta": "மாற்று", "ja": "置き換え|替え|取り替え", "zh-Hans": "替换|换"}          # "replace 200 by 250"
+CHANGE = {lang: re.compile(r.pattern[:-1] + "|" + fold(PUT[lang]) + ")") if lang in PUT else r for lang, r in CHANGE.items()}
+# The verb of drying: on a full card "and if I dry it to 15 percent" is what is wanted, and not what there is.
+DRYING = {"en": "dry|drie", "de": "trockn|getrockn|runtertrockn", "hu": "szarit|megszarit|leszarit", "fr": "sech|descend", "es": "sec[aoó]|seque", "it": "essic|asciug|secc", "pt": "sec[aoo]|sequ", "pt-BR": "sec[aoo]|sequ", "ro": "usuc|usca", "nl": "droog|drog|gedroog", "da": "tørr|nedtørr", "no": "tørk|nedtørk", "sv": "tork|nedtork", "pl": "susz|wysusz|dosusz|podsusz", "cs": "sus|vysus|dosus",
+          "sk": "sus|vysus|dosus", "sl": "sus|posus|osus", "hr": "sus|osus|dosus|posus", "sr": "sus|osus|dosus|posus", "bg": "суш|изсуш|досуш", "ru": "суш|высуш|досуш|подсуш", "uk": "суш|висуш|досуш|підсуш", "lt": "džiov|išdžiov", "lv": "kalt|žāv|izkalt|izžāv", "et": "kuiv", "fi": "kuiva", "tr": "kurut", "gu": "સૂકવ|સુકવ", "ta": "உலர|காய", "ur": "خشک|سکھا", "vi": "sấy|phơi", "ja": "乾燥|乾か", "zh-Hans": "烘|晒|干燥|干到"}
+DRYING = {lang: re.compile(("" if lang in DENSE else r"(?<!\w)") + f"(?:{fold(w)})") for lang, w in DRYING.items()}
 INSTEAD = {"en": "instead of", "de": "statt|anstatt", "fr": "au lieu de", "es": "en vez de|en lugar de", "it": "invece di|al posto di", "pt": "em vez de", "pt-BR": "em vez de", "ro": "in loc de", "nl": "in plaats van", "da": "i stedet for", "no": "i stedet for", "sv": "i stallet for|istallet for", "pl": "zamiast", "cs": "misto", "sk": "namiesto", "sl": "namesto",
            "hr": "umjesto", "sr": "umesto", "bg": "вместо", "ru": "вместо", "uk": "замість", "vi": "thay vi"}          # before the one that goes; in the others behind it
 INSTEAD_AFTER = {"hu": "helyett", "tr": "yerine", "lt": "vietoj", "lv": "vieta", "et": "asemel", "fi": "sijaan|sijasta", "gu": "બદલે|ના બદલે", "ta": "பதிலாக", "ur": "کی بجائے|کے بجائے", "ja": "の代わり|ではなく|じゃなく|でなく"}
@@ -198,15 +206,29 @@ class Sums:
                 return f"{much[0]}/{area[0]}", much[1] / area[1]
         return None
 
-    def _per(self, id_, text, said):
-        """Which area a rate was said of, "per acre", and at which number: (unit, place in said), or None."""
+    def _per(self, id_, text, said, not_it=()):
+        """Which area a rate was said of, "per acre", and at which number: (unit, place in said), or None. not_it: those that are something else, by their names."""
         amounts = {"spray": ("l", "gal"), "spread": ("kg", "t", "lb", "g")}
         rate = next((k for _, k, *_ in SUMS[id_][0] if k in amounts), None)
         areas = self.units.alone(text, said, set(self.areas))
         if len(areas) > 1:
             areas = [a for a in areas if a[0] != "ha"] or areas           # "ha" is a word like any other in some languages
-        near = [(self._apart(text, a, said[i]), i, unit) for unit, *a in areas for i in range(len(said)) if rate and said[i][1] and "/" not in said[i][1] and self._in(RATES[rate], said[i][1])]
-        return (areas[0][0], None) if areas and not near else min(near)[::-1][:2] if near else None
+        may = [i for i, x in enumerate(said) if rate and i not in not_it and (x[1] is None or "/" not in x[1] and self._in(RATES[rate], x[1]))]
+        near = [(self._apart(text, a, said[i]), said[i][1] is None, i, unit, a) for unit, *a in areas for i in may]
+        # "2000 litres, 150 per hectare": right beside it, and only when no other number with its measure is there.
+        between = lambda x: text[said[x[2]][3]:x[4][0]] if said[x[2]][2] < x[4][0] else text[x[4][1]:said[x[2]][2]]
+        beside = [x for x in near if re.fullmatch(r"[^\d,;:.，。、；：]{0,7}", between(x).strip()) and said[x[2]][0] != 1]
+        near = [x for x in near if not x[1] or x in beside and all(o[1] for o in beside) and not any("/" in (u or "") and self._in(rate, u) for _, u, *_ in said)]
+        if not near:
+            return (areas[0][0], None) if areas else None
+        best = min(near)
+        # Between two amounts it belongs to one of them: "3000 litres dekara 20 litres", and the smaller one is the rate where the language may say it before.
+        around = [next((x for x in order if x[4] == best[4]), None) for order in ([x for x in sorted(near, key=lambda x: -x[2]) if said[x[2]][3] <= best[4][0]], [x for x in sorted(near, key=lambda x: x[2]) if said[x[2]][2] >= best[4][1]])]
+        if all(around) and all(x[0] < CLOSE for x in around):
+            of, (least, most) = (lambda x: self._in(rate, (said[x[2]][1] or next((u for _, u, *_ in said if u and u != NO_UNIT and "/" not in u and self._in(RATES[rate], u)), next(iter(KINDS[RATES[rate]])))) + "/" + x[3])), next((a, b) for _, k, a, b in SUMS[id_][0] if k == rate)
+            size = lambda x: said[x[2]][0] * (of(x) or (None, 1))[1]
+            best = min(around, key=size) if self.lang in BEHIND or not least <= size(around[0]) <= most else around[0]
+        return best[3], best[2]
 
     def _apart(self, text, word, number):
         """How many signs stand between a word (begins, ends) and a number; a comma counts for many."""
@@ -239,7 +261,9 @@ class Sums:
             return {named[0]: [read[1][0][0], self._in(kind, read[1][0][1])[0] if read[1][0][1] else None]}
         # "1 km 200 m wide" is one measure where only one is asked for, and two where that leaves a field empty; so is "25 metres 80".
         apart = [("km", "m")] + [("m", "cm")] * all(kind == "long" for f, kind, *_ in fields if f in empty)
-        if len(read[1]) < len(empty) and len(self._are_named(id_, read[0])) != 1 and len((two := self.units.read(text, self.lang, apart=apart))[1]) == len(empty):
+        # "10 km 6 m wide" are two: nobody says ten kilometres and six metres for one.
+        far = len(read[1]) == 1 and read[1][0][1] == "km" and 0 < round(read[1][0][0] % 1, 6) < 0.1
+        if len(read[1]) < len(empty) and (far or len(self._are_named(id_, read[0])) != 1) and len((two := self.units.read(text, self.lang, apart=apart))[1]) == len(empty):
             got = self._heard(id_, *two, have)
             if all(f in got and least <= got[f][0] * (self._in(kind, got[f][1]) or (None, 1))[1] <= most for f, kind, least, most in fields if f in empty):
                 return got
@@ -276,6 +300,14 @@ class Sums:
         names = sorted(((self.units.figures(name).strip(), f) for f, name in self.texts["sums"][id_]["names"].items()), key=lambda x: -len(x[0]))
         at = {f: m for name, f in names if (m := re.search(re.escape(name) if self.lang in DENSE else rf"(?<!\w){re.escape(name)}(?!\w)", text))}
         before = bool(at) and min(m.start() for m in at.values()) < min((x[2] for x in said if not any(m.start() <= x[2] < m.end() for m in at.values())), default=0)
+        if at and not before and not self.lang in DENSE:          # "350 Körner TKG 45 Feldaufgang 90": two names between two numbers, so each of the others has its name in front of it
+            rest = text
+            for m in at.values():
+                rest = rest[:m.start()] + " " * (m.end() - m.start()) + rest[m.end():]
+            for m in at.values():
+                i = next((i for i, x in enumerate(said) if x[3] <= m.start() and not text[x[3]:m.start()].strip()), 0)
+                between = rest[said[i - 1][3]:said[i][2]] if i else ""
+                before |= any(re.match(r"[\s:=,\-–]{0,4}\d", text[m.end():]) for m in at.values()) and sum(any(re.search(self._word(w), between) for w in words) for words in self.names.get(id_, {}).values()) > 1
         if at and not before:               # "20 độ ẩm" is no 20 degrees: what follows the number is the name
             behind = {m.start() for m in at.values()}
             said = [(n, None, a, end) if a < (end := a + re.match(r"(?:\d+(?:[.,]\d+)*)?", text[a:]).end()) and any(end <= b and not text[end:b].strip() for b in behind) else (n, unit, a, b_) for n, unit, a, b_ in said]
@@ -315,9 +347,9 @@ class Sums:
         said = self._of_some_land(kinds, text, said)
         called = {f: i for f, at in whole.items() for i, x in enumerate(said) if x[2] == at}
         others = len("".join(WORD.findall(text))) / 3 if self.lang in DENSE else len(WORD.findall(text))
-        if have is not None and others > WORDS and not any(self._in(kind, u) for _, u, *_ in said if u for _, kind, *_ in fields) and not (said and (whole or self.named(id_, text))):
+        if have is not None and others > WORDS and not (id_ == "sum-dry" and len(said) == 1 and self.lang in DRYING and DRYING[self.lang].search(text)) and not any(self._in(kind, u) for _, u, *_ in said if u for _, kind, *_ in fields) and not (said and (whole or self.named(id_, text))):
             return {}
-        per = self._per(id_, text, said)
+        per = self._per(id_, text, said, {i for f, i in called.items() if kinds[f] not in RATES})
         units = [u for _, u, *_ in said]
         for at, (n, unit, *_) in enumerate(said):
             if unit is None:                # 300 by 200 m, 250 m long and 120 wide: the same unit
@@ -325,8 +357,9 @@ class Sums:
                 units[at] = near[0] if near else None
                 if near and (kind := next((k for k in kinds.values() if self._in(k, near[0])), None)) and n * self._in(kind, near[0])[1] > next(most for _, k, _, most in fields if k == kind):
                     units[at] = next(iter(KINDS[kind]))         # "300 by 1.5 km": no field is 300 km long
-        if per and per[1] is not None and per[0] != "ha":
-            units[per[1]] += "/" + per[0]
+        if per and per[1] is not None and (per[0] != "ha" or said[per[1]][1] is None):
+            rate = RATES[next(k for k in kinds.values() if k in ("spray", "spread"))]
+            units[per[1]] = (said[per[1]][1] or next((u for _, u, *_ in said if u and u != NO_UNIT and "/" not in u and self._in(rate, u)), next(iter(KINDS[rate])))) + "/" + per[0]
         fits = lambda f, i: units[i] and self._in(kinds[f], units[i])
         taken = {}
 
@@ -350,6 +383,10 @@ class Sums:
         for f, i in named:
             put(f, i)
         empty = lambda f: have is None or not (have.get(f) or [None])[0]
+        wet = [i for i, u in enumerate(units) if i not in taken and (u == "%" or u is None and len(said) == 1)] if id_ == "sum-dry" and have and not empty("wet") and not empty("dry") and "dry" not in out and self.lang in DRYING and DRYING[self.lang].search(text) else []
+        if len(wet) == 1 and said[wet[0]][0] <= have["wet"][0]:          # "and if I dry it to 15 percent?"
+            units[wet[0]] = "%"
+            put("dry", wet[0])
         for i in range(len(said)):
             places = [f for f in kinds if f not in out and fits(f, i)] if i not in taken else []
             if places := [f for f in places if empty(f)] or places:
@@ -439,6 +476,7 @@ class Sums:
     def _instead(self, id_, text, said, have):
         """"Not 300 but 400", "change 300 to 400": of two numbers one stands on the card, and the other is to stand there. None when it is not that."""
         kinds = {f: kind for f, kind, *_ in SUMS[id_][0]}
+        said = [(n, None if u == "s" and not any(self._in(kind, u) for kind in kinds.values()) else u, a, b) for n, u, a, b in said]           # "zamijeni 200 s 250": "with", and no seconds
         if len(said) != 2 or any(u == NO_UNIT for _, u, *_ in said) or len(named := self._named(id_, text, said, lambda f, i: said[i][1] is None or self._in(kinds[f], said[i][1]))) == 2:
             return None
         size = lambda f, n, u: n * (self._in(kinds[f], u) or (None, 1))[1]
@@ -470,11 +508,17 @@ class Sums:
             return []
         first = min(spots)[0] < said[0][2]                         # "length 300, width 200", or "300 long and 200 wide"?
         near = sorted((self._apart(text, (a, b), s) + (5 if (a < s[2]) != first else 0), order, i, f) for order, (a, b, f) in enumerate(sorted(spots)) for i, s in enumerate(said) if (how := may(f, i)) and (how != 2 or self._apart(text, (a, b), s) < CLOSE or len(said) == 1 and len({f for *_, f in spots}) == 1))           # "latimea trebuie să fie 250"
-        out = {}
-        for far, _, i, f in near:
-            if far < STOP and f not in out and i not in out.values():
-                out[f] = i
-        return list(out.items())
+        costs = {}
+        for far, order, i, f in near:
+            if far < STOP:
+                costs.setdefault((f, i), (far, order))
+        best, out = None, {}
+        fields = list(dict.fromkeys(f for f, _ in costs))
+        for places in itertools.product(*[[None, *(i for g, i in costs if g == f)] for f in fields]) if len(costs) <= 12 else ():
+            pairs = [(f, i) for f, i in zip(fields, places) if i is not None]
+            if len({i for _, i in pairs}) == len(pairs) and (best is None or (worth := (-len(pairs), sum(costs[p][0] for p in pairs), sorted(costs[p] for p in pairs))) < best):
+                best, out = (-len(pairs), sum(costs[p][0] for p in pairs), sorted(costs[p] for p in pairs)), dict(pairs)
+        return sorted(out.items(), key=lambda x: costs[x])
 
     def named(self, id_, text):
         """Is there a word in it for something on this card: "and it is 200 wide"?"""
