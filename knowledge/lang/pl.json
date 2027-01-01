@@ -416,7 +416,7 @@
    "Jak awaryjnie wyjść z autosteera?",
    "Zwolnij kierownicę"
   ],
-  "answer": "Dotknij {app:AutoSteer} na prawym brzegu mapy albo użyj wyłącznika przy kierownicy. Z ustawionym czujnikiem puszcza też, gdy obrócisz kierownicą. Wypróbuj to przed pierwszą pracą."
+  "answer": "Dotknij {app:AutoSteer} na prawym brzegu mapy albo użyj wyłącznika przy kierownicy. Z ustawionym czujnikiem puszcza też, gdy obrócisz kierownicą. W razie niebezpieczeństwa zatrzymaj ciągnik i odetnij zasilanie silnika kierownicy jego wyłącznikiem. Wypróbuj to przed pierwszą pracą."
  },
  "steer-reverse": {
   "ask": [
@@ -1856,7 +1856,7 @@
    "Czy mogę zasilać z zapalniczki?",
    "Mam w ciągniku 24 wolty"
   ],
-  "answer": "Prosto z akumulatora, przez bezpiecznik i wyłącznik, do którego sięgniesz z fotela."
+  "answer": "Prosto z akumulatora, przez bezpiecznik blisko akumulatora i wyłącznik, do którego sięgniesz z fotela."
  },
  "fit-override": {
   "ask": [
@@ -2297,7 +2297,7 @@
    "W którą stronę liczyć odległość anteny?",
    "Skąd mierzyć odległość anteny do przodu na ciągniku, a skąd na kombajnie?"
   ],
-  "answer": "{app:Antenna pivot} mierzy się od tylnej osi w zwykłym ciągniku, do przodu plus, do tyłu minus. W kombajnie i w ciągniku przegubowym mierzy się od przedniej osi."
+  "answer": "{app:Antenna pivot} mierzy się od tylnej osi w zwykłym ciągniku, do przodu plus, do tyłu minus. W kombajnie mierzy się od przedniej osi. W ciągniku przegubowym kieruj się obrazkiem na tej stronie."
  },
  "hydraulic-times": {
   "ask": [
@@ -2981,7 +2981,7 @@
    "Głębokość sama się zmienia",
    "Założyłem kosiarkę i sama się podnosi i opada, co mam źle ustawione?"
   ],
-  "answer": "Regulacja pozycyjna trzyma podnośnik na jednej wysokości: do kosiarek, rozsiewaczy, opryskiwaczy i transportu. Siłowa lekko podnosi i opuszcza, żeby uciąg był równy, do pługów i kultywatorów. Do pracy pozycyjnej opuść dźwignię siłową do końca."
+  "answer": "Regulacja pozycyjna trzyma podnośnik na jednej wysokości: do kosiarek, rozsiewaczy, opryskiwaczy i transportu. Siłowa lekko podnosi i opuszcza, żeby uciąg był równy, do pługów i kultywatorów. Do pracy pozycyjnej ustaw regulację siłową w skrajnym położeniu, w którym jest najmniej czuła; w którą to stronę, mówi twoja instrukcja."
  },
  "top-link": {
   "ask": [
@@ -2990,7 +2990,7 @@
    "Przód kultywatora idzie głębiej niż tył",
    "Pług wchodzi dziobem, a tył ledwo dotyka, czym pokręcić?"
   ],
-  "answer": "Wydłużaj lub skracaj, aż rama na głębokości roboczej stoi poziomo; dla każdej maszyny długość jest inna. Otwory na ciągniku też mają znaczenie: górny otwór daje mocniejszą reakcję regulacji siłowej, dolny jest zwykły bez niej. Zajrzyj do obu instrukcji."
+  "answer": "Wydłużaj lub skracaj, aż rama na głębokości roboczej stoi poziomo; dla każdej maszyny właściwa długość jest inna. Otwory na ciągniku też mają znaczenie: zmieniają, jak mocno reaguje regulacja siłowa, a który otwór daje mocniejszą reakcję, zależy od marki. Zajrzyj do obu instrukcji."
  },
  "implement-attach": {
   "ask": [
@@ -3377,7 +3377,7 @@
    "Czy ciągnik mi się nie wywróci?",
    "Mam uprawiać górkę za domem, jak po niej jeździć?"
   ],
-  "answer": "Zapnij pas i jeźdź tylko ciągnikiem z bezpieczną kabiną. Nie wjeżdżaj na mokre lub zamarznięte zbocza ani na skraj rowu. Zawracaj pod górę, a w dół jedź prosto na niskim biegu wybranym na górze, nigdy na luzie. Jak masz wątpliwości, zostaw ten kawałek."
+  "answer": "Zapnij pas i jeźdź tylko ciągnikiem z bezpieczną kabiną. Nie wjeżdżaj na mokre lub zamarznięte zbocza ani na skraj rowu. Unikaj skręcania na zboczu, a jeśli musisz, najpierw zwolnij. Gdy czujesz, że ciągnik jest niestabilny, skręć w dół zbocza, nigdy pod górę. W dół jedź prosto na niskim biegu wybranym na górze, nigdy na luzie. Jak masz wątpliwości, zostaw ten kawałek."
  },
  "power-line-contact": {
   "ask": [
@@ -3512,7 +3512,7 @@
    "Jak bezpiecznie mieszać lagunę?",
    "Kolega stracił przytomność przy zbiorniku, a mieszadło chodzi, iść do niego?"
   ],
-  "answer": "Nie wchodź tam: kto wchodzi na pomoc, też ginie. Zostań na świeżym powietrzu, zadzwoń na numer alarmowy i powiedz, że to gaz z gnojowicy. Do mieszania wybierz wietrzny dzień, wyprowadź ludzi i zwierzęta, otwórz wszystko i nie podchodź przez pierwsze 30 minut. Nosowi nie można ufać."
+  "answer": "Nie wchodź tam: kto wchodzi na pomoc, też ginie. Zostań na świeżym powietrzu, zadzwoń na numer alarmowy i powiedz, że to gaz z gnojowicy. Do mieszania wybierz wietrzny dzień, wyprowadź ludzi i zwierzęta, otwórz wszystko i zostań na zewnątrz co najmniej 30 minut od rozpoczęcia mieszania, i znowu tyle samo po każdym przestawieniu pompy. Gdy pompa stanie, niech się wietrzy jeszcze 30 minut, zanim ktokolwiek wejdzie. Nosowi nie można ufać."
  },
  "silo-gas": {
   "ask": [
@@ -3620,16 +3620,16 @@
    "Serce mu stanęło, co teraz?",
    "Tata leży, nie odzywa się i nie widzę, żeby oddychał"
   ],
-  "answer": "Zadzwoń na numer alarmowy i włącz głośnik. Połóż poszkodowanego na plecach, obie dłonie na środku klatki piersiowej i uciskaj na głębokość 5 do 6 cm, dwa razy na sekundę, bez przerw. Wyślij kogoś po defibrylator: urządzenie powie ci, co robić. Nie przestawaj, dopóki nie przyjdzie pomoc."
+  "answer": "Zadzwoń na numer alarmowy i włącz głośnik. Łapanie powietrza od czasu do czasu to nie jest oddychanie. Połóż poszkodowanego na plecach, obie dłonie na środku klatki piersiowej i uciskaj na głębokość 5 do 6 cm, dwa razy na sekundę, bez przerw. Wyślij kogoś po defibrylator: urządzenie powie ci, co robić. Nie przestawaj, dopóki nie przyjdzie pomoc."
  },
  "unconscious": {
   "ask": [
-   "Ktoś jest nieprzytomny, ale oddycha",
+   "Ktoś jest nieprzytomny",
    "Pozycja boczna bezpieczna",
    "Jak obrócić człowieka na bok?",
    "Spadł z przyczepy, nie odpowiada, ale klatka mu się rusza"
   ],
-  "answer": "Zadzwoń na numer alarmowy. Obróć poszkodowanego na bok z głową odchyloną do tyłu, żeby drogi oddechowe były drożne; po upadku trzymaj głowę i plecy w jednej linii. Cały czas pilnuj oddechu: jeśli ustanie, obróć na plecy i zacznij uciskać klatkę piersiową. Nic nie dawaj do picia."
+  "answer": "Zadzwoń na numer alarmowy i włącz głośnik. Patrz na klatkę piersiową najwyżej 10 sekund: jeśli poszkodowany nie oddycha albo tylko od czasu do czasu łapie powietrze, od razu zacznij uciskać klatkę piersiową. Jeśli oddycha normalnie, obróć go na bok z głową odchyloną do tyłu, żeby drogi oddechowe były drożne; po upadku trzymaj głowę i plecy w jednej linii. Cały czas pilnuj oddechu: jeśli ustanie, obróć go na plecy i zacznij uciskać klatkę piersiową. Nic nie dawaj do picia."
  },
  "heart-attack": {
   "ask": [
@@ -3656,7 +3656,7 @@
    "Zakrztusił się przy jedzeniu i nie może złapać tchu",
    "Jak to wyciągnąć z tchawicy?"
   ],
-  "answer": "Jeśli może kaszleć, niech kaszle. Jeśli nie, pochyl go do przodu i uderz mocno pięć razy między łopatki, potem obejmij go od tyłu, pięść nad pępkiem, i pięć razy mocno pociągnij do siebie i w górę. Rób uderzenia i pociągnięcia na zmianę i zadzwoń na numer alarmowy. Niemowlęciu nigdy nie uciskaj brzucha, tylko pięć razy naciśnij środek klatki piersiowej. Gdy straci przytomność, zacznij reanimację: uciskaj klatkę piersiową."
+  "answer": "Jeśli może kaszleć, niech kaszle. Jeśli nie, pochyl go do przodu i uderz mocno pięć razy między łopatki, potem obejmij go od tyłu, pięść nad pępkiem, i pięć razy mocno pociągnij do siebie i w górę. Kobiecie w ciąży przyłóż pięść do mostka i pociągaj tam, nigdy na brzuchu. Rób uderzenia i pociągnięcia na zmianę i zadzwoń na numer alarmowy. Niemowlęciu nigdy nie uciskaj brzucha, tylko pięć razy naciśnij środek klatki piersiowej. Gdy poszkodowany straci przytomność, zacznij reanimację: uciskaj klatkę piersiową. Po takich pociągnięciach poszkodowanego musi potem zbadać lekarz."
  },
  "choking-baby": {
   "ask": [
@@ -3665,7 +3665,7 @@
    "Dzidziuś coś połknął, sinieje i nie wydaje żadnego dźwięku",
    "Co mam robić, gdy zadławi się niemowlę poniżej roku?"
   ],
-  "answer": "Połóż niemowlę twarzą w dół na swoim udzie, wzdłuż, podtrzymuj mu główkę, ma być niżej niż ciało, i nasadą dłoni uderz pięć razy zdecydowanie między łopatki. Potem obróć je twarzą do góry i dwoma palcami pięć razy energicznie naciśnij środek klatki piersiowej. Rób to na zmianę i zadzwoń na numer alarmowy. Nigdy nie uciskaj brzucha. Gdy straci przytomność, powiedz to przez telefon: powiedzą ci, co robić."
+  "answer": "Połóż niemowlę twarzą w dół na swoim udzie, wzdłuż, podtrzymuj mu główkę, ma być niżej niż ciało, i nasadą dłoni uderz pięć razy zdecydowanie między łopatki. Potem obróć je twarzą do góry i pięć razy energicznie naciśnij środek klatki piersiowej nasadą jednej dłoni albo oboma kciukami, obejmując dłońmi klatkę piersiową. Rób to na zmianę i zadzwoń na numer alarmowy. Nigdy nie uciskaj brzucha. Gdy straci przytomność, zacznij reanimację: uciskaj klatkę piersiową, i powiedz to przez telefon: powiedzą ci, co robić."
  },
  "broken-bone": {
   "ask": [
@@ -4115,7 +4115,7 @@
    "Czuć dym w stodole z sianem",
    "Ułożyłem bele trochę wilgotne i są ciepłe, przy jakiej temperaturze wzywać pomoc?"
   ],
-  "answer": "Jeśli dymi albo pokazuje 80 °C, od razu wezwij straż pożarną i nie rozbieraj sterty. Od 65 °C sprawdzaj dwa razy dziennie, przy 70 co kilka godzin. Powyżej 50 °C miej na oku; pożar może wybuchnąć tygodnie po ułożeniu."
+  "answer": "Jeśli dymi albo pokazuje 80 °C, od razu wezwij straż pożarną i nie rozbieraj sterty. Jeśli ma ponad 70 °C i dalej się grzeje, też wezwij straż, zanim ruszysz choćby jedną belę: od świeżego powietrza sterta może się zapalić. Od 65 °C sprawdzaj dwa razy dziennie, od 50 °C miej na oku; pożar może wybuchnąć tygodnie po ułożeniu."
  },
  "hay-raking": {
   "ask": [
@@ -4825,7 +4825,7 @@
    "Czy cały czas słuchasz?",
    "Nagrywasz mnie?"
   ],
-  "answer": "Twoje pola i to, gdzie jesteś, nigdy nie opuszczają przeze mnie tej maszyny. Słucham tylko po moim imieniu lub dotknięciu i nie zachowuję nagrań. Jeśli twój język wymaga internetu do słuchania, najpierw cię zapytam."
+  "answer": "Twoje pola i to, gdzie jesteś, nigdy nie opuszczają przeze mnie tej maszyny, i nie zachowuję nagrań. Jeśli włączone jest wołanie mnie po imieniu, mikrofon działa przez cały czas, ale to, co słyszy, zostaje tutaj. W przeciwnym razie słucham tylko po dotknięciu. Jeśli twój język wymaga internetu do słuchania, najpierw cię zapytam."
  },
  "chat-learn": {
   "ask": [

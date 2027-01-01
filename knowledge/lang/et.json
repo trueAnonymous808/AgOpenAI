@@ -416,7 +416,7 @@
    "Kuidas hädaolukorras automaatroolist välja saada?",
    "Vabasta rool"
   ],
-  "answer": "Puuduta kaardi paremas servas „{app:AutoSteer}“ või kasuta lülitit rooli juures. Kui andur on seadistatud, laseb ta lahti ka siis, kui rooli keerad. Proovi see enne esimest tööd läbi."
+  "answer": "Puuduta kaardi paremas servas „{app:AutoSteer}“ või kasuta lülitit rooli juures. Kui andur on seadistatud, laseb ta lahti ka siis, kui rooli keerad. Ohu korral peata traktor ja lülita roolimootori toide selle lülitist välja. Proovi see enne esimest tööd läbi."
  },
  "steer-reverse": {
   "ask": [
@@ -1855,7 +1855,7 @@
    "Mu traktoril on 24 volti",
    "Kui jämedad peavad juhtmed olema?"
   ],
-  "answer": "Otse akult, läbi kaitsme ja lüliti, milleni istmelt ulatud."
+  "answer": "Otse akult, läbi aku lähedal oleva kaitsme ja lüliti, milleni istmelt ulatud."
  },
  "fit-override": {
   "ask": [
@@ -2062,7 +2062,7 @@
    "Iga pöörderiba pööre läheb üle",
    "Automaatne pööre joonistub hästi, aga traktor sõidab joonistatud teest väljas, mida muuta?"
   ],
-  "answer": "„{app:U-Turn Compensation}“ aknas „{app:▶ Full}“, sakk „{app:Algorithm}“, nihutab roolimist pööretes: miinuse poole läheb laiemaks, plussi poole kitsamaks. Kui traktor sõidab teest väljas, mine veidi plussi; kui lõikab seespoolt, siis miinusesse."
+  "answer": "„{app:U-Turn Compensation}“ aknas „{app:▶ Full}“, sakk „{app:Algorithm}“, nihutab roolimist U-pööretes: miinuse poole läheb laiemaks, plussi poole kitsamaks. Kui traktor sõidab teest väljas, mine veidi plussi; kui lõikab seespoolt, siis miinusesse."
  },
  "min-steer-speed": {
   "ask": [
@@ -2296,7 +2296,7 @@
    "Kummale poole antenni kaugust lugeda?",
    "Kust traktoril antenni kaugust ette mõõta ja kuidas kombainil?"
   ],
-  "answer": "„{app:Antenna pivot}“ mõõdetakse tavalisel traktoril tagasillast, ette on pluss, taha miinus. Kombainil ja liigendraamiga traktoril mõõdetakse esisillast."
+  "answer": "„{app:Antenna pivot}“ mõõdetakse tavalisel traktoril tagasillast, ette on pluss, taha miinus. Kombainil mõõdetakse esisillast. Liigendraamiga traktoril lähtu selle lehe pildist."
  },
  "hydraulic-times": {
   "ask": [
@@ -2980,7 +2980,7 @@
    "Sügavus muutub ise",
    "Panin niiduki külge ja see tõuseb ja langeb ise, mis seade on vale?"
   ],
-  "answer": "Asendiregulatsioon hoiab haaket ühel kõrgusel: kasuta niidukile, laoturile, pritsile ja transpordiks. Jõuregulatsioon tõstab ja langetab veidi, et veojõud püsiks ühtlane, atradele ja kultivaatoritele. Asenditööks lükka jõukang lõpuni alla."
+  "answer": "Asendiregulatsioon hoiab haaket ühel kõrgusel: kasuta niidukile, laoturile, pritsile ja transpordiks. Jõuregulatsioon tõstab ja langetab veidi, et veojõud püsiks ühtlane, atradele ja kultivaatoritele. Asenditööks sea jõuregulatsioon lõpuni kõige vähem tundlikuks; kummale poole see käib, on kirjas sinu juhendis."
  },
  "top-link": {
   "ask": [
@@ -2989,7 +2989,7 @@
    "Millisesse auku tsentraalhoob panna?",
    "Ader läheb ninaga sisse, aga tagumine ots vaevu puudutab, mida keerata?"
   ],
-  "answer": "Pikenda või lühenda, kuni raam seisab töösügavusel loodis; õige pikkus on igal riistal erinev. Loevad ka traktori augud: ülemine auk paneb jõuregulatsiooni rohkem reageerima, alumist kasutatakse tavaliselt ilma selleta. Vaata mõlemat juhendit."
+  "answer": "Pikenda või lühenda, kuni raam seisab töösügavusel loodis; õige pikkus on igal riistal erinev. Loevad ka traktori augud: need muudavad seda, kui tugevalt jõuregulatsioon reageerib, ja see, millises augus ta reageerib rohkem, on margiti erinev. Vaata mõlemat juhendit."
  },
  "implement-attach": {
   "ask": [
@@ -3376,7 +3376,7 @@
    "Kas ma lähen ümber?",
    "Pean maja taga mäekülge harima, kuidas seal sõita?"
   ],
-  "answer": "Pane turvavöö peale ja sõida ainult turvakabiiniga traktoriga. Hoidu märgadest või külmunud nõlvadest ja kraaviservadest. Pööra ülesmäge ja sõida alla otse, madala käiguga, mille valid üleval, mitte kunagi vabakäiguga. Kui kahtled, jäta see koht harimata."
+  "answer": "Pane turvavöö peale ja sõida ainult turvakabiiniga traktoriga. Hoidu märgadest või külmunud nõlvadest ja kraaviservadest. Väldi nõlval pööramist, ja kui pead, võta enne hoog maha. Kui traktor tundub ebakindel, rooli allamäge, mitte kunagi ülesmäge. Sõida alla otse, madala käiguga, mille valisid juba üleval, mitte kunagi vabakäiguga. Kui kahtled, jäta see koht harimata."
  },
  "power-line-contact": {
   "ask": [
@@ -3511,7 +3511,7 @@
    "Mädamuna hais",
    "Sõber kukkus segisti töötamise ajal mahuti kõrval teadvusetult maha, kas lähen juurde?"
   ],
-  "answer": "Ära mine sisse: ka need, kes lähevad appi, surevad. Jää värske õhu kätte, helista hädaabinumbrile ja ütle, et tegu on lägagaasiga. Enne segamist vali tuuline päev, vii inimesed ja loomad välja, ava kõik ning hoia esimesed 30 minutit eemale. Nina peale ei saa loota."
+  "answer": "Ära mine sisse: ka need, kes lähevad appi, surevad. Jää värske õhu kätte, helista hädaabinumbrile ja ütle, et tegu on lägagaasiga. Enne segamist vali tuuline päev, vii inimesed ja loomad välja, ava kõik ning püsi pärast segamise algust vähemalt 30 minutit väljas, ja sama kaua uuesti iga kord, kui pump ümber tõstetakse. Kui pump on seisma jäänud, lase veel 30 minutit tuulduda, enne kui keegi sisse läheb. Nina peale ei saa loota."
  },
  "silo-gas": {
   "ask": [
@@ -3619,16 +3619,16 @@
    "Süda on seisma jäänud, mis nüüd?",
    "Isa lamab maas, ei vasta ja ma ei näe, et ta hingaks"
   ],
-  "answer": "Helista hädaabinumbrile, telefon valjuhääldil. Pane inimene selili, aseta mõlemad käed rindkere keskele ja suru 5 kuni 6 cm sügavale, kaks korda sekundis, vahet pidamata. Saada keegi defibrillaatori järele: seade ütleb, mida teha. Jätka, kuni abi saabub."
+  "answer": "Helista hädaabinumbrile, telefon valjuhääldil. Aeg-ajalt õhu ahmimine ei ole hingamine. Pane inimene selili, aseta mõlemad käed rindkere keskele ja suru 5 kuni 6 cm sügavale, kaks korda sekundis, vahet pidamata. Saada keegi defibrillaatori järele: seade ütleb, mida teha. Jätka, kuni abi saabub."
  },
  "unconscious": {
   "ask": [
-   "Keegi on teadvuseta, aga hingab",
+   "Keegi on teadvuseta",
    "Stabiilne küliliasend",
    "Kuidas inimene küljele keerata?",
    "Ta kukkus haagiselt alla ega vasta, aga rindkere käib üles-alla"
   ],
-  "answer": "Helista hädaabinumbrile. Keera inimene küljele, pea kuklasse, et hingamisteed püsiksid lahti; pärast kukkumist hoia pea ja selg ühel joonel. Jälgi kogu aeg hingamist: kui see lakkab, keera ta selili ja alusta südamemassaaži. Ära anna midagi juua."
+  "answer": "Helista hädaabinumbrile, telefon valjuhääldil. Vaata kuni 10 sekundit rindkeret: kui inimene ei hinga või ainult ahmib aeg-ajalt õhku, alusta kohe südamemassaaži. Kui ta hingab normaalselt, keera ta küljele, pea kuklasse, et hingamisteed püsiksid lahti; pärast kukkumist hoia pea ja selg ühel joonel. Jälgi kogu aeg hingamist: kui see lakkab, keera ta selili ja alusta südamemassaaži. Ära anna midagi juua."
  },
  "heart-attack": {
   "ask": [
@@ -3655,7 +3655,7 @@
    "Ta ei saa hingata, just sõi",
    "Ta tõmbas toidu valesse kurku ega saa õhku"
   ],
-  "answer": "Kui ta saab köhida, lase köhida. Kui ei, kummarda ta ette ja löö viis korda tugevalt abaluude vahele. Siis võta tal selja tagant ümbert kinni, rusikas nabast ülalpool, ja tõmba viis korda tugevalt sissepoole ja üles. Jätka lööke ja tõmbeid vaheldumisi ja helista hädaabinumbrile. Imikule ära tee neid tõmbeid kunagi, vaid suru viis korda rindkere keskele. Kui kannatanu kaotab teadvuse, alusta südamemassaaži."
+  "answer": "Kui ta saab köhida, lase köhida. Kui ei, kummarda ta ette ja löö viis korda tugevalt abaluude vahele. Siis võta tal selja tagant ümbert kinni, rusikas nabast ülalpool, ja tõmba viis korda tugevalt sissepoole ja üles. Rasedal pane rusikas rinnakule ja tõmba sealt, mitte kunagi kõhust. Jätka lööke ja tõmbeid vaheldumisi ja helista hädaabinumbrile. Imikule ära tee neid tõmbeid kunagi, vaid suru viis korda rindkere keskele. Kui kannatanu kaotab teadvuse, alusta südamemassaaži. Kes neid tõmbeid sai, peab pärast arsti juurde minema."
  },
  "choking-baby": {
   "ask": [
@@ -3664,7 +3664,7 @@
    "Beebi neelas midagi alla, läheb siniseks ega tee häält",
    "Mida teha, kui alla aastasel beebil jääb midagi kurku kinni?"
   ],
-  "answer": "Pane beebi piki oma reit, nägu allapoole, toeta pead ja hoia see madalal, ning löö peopesa alumise osaga viis korda järsult abaluude vahele. Siis keera ta näoga ülespoole ja suru kahe sõrmega viis korda järsult rindkere keskele. Jätka vaheldumisi ja helista hädaabinumbrile. Ära suru kunagi kõhule. Kui beebi kaotab teadvuse, ütle seda telefonis: sulle öeldakse, mida teha."
+  "answer": "Pane beebi piki oma reit, nägu allapoole, toeta pead ja hoia see madalal, ning löö peopesa alumise osaga viis korda järsult abaluude vahele. Siis keera ta näoga ülespoole ja suru viis korda järsult rindkere keskele, ühe peopesa alumise osaga või kahe pöidlaga, käed ümber rindkere. Jätka vaheldumisi ja helista hädaabinumbrile. Ära suru kunagi kõhule. Kui beebi kaotab teadvuse, alusta südamemassaaži ja ütle seda telefonis: sulle öeldakse, mida teha."
  },
  "broken-bone": {
   "ask": [
@@ -4114,7 +4114,7 @@
    "Heinaküünis on suitsuhais",
    "Ladusin veidi niisked pallid ja nüüd on need soojad, mis temperatuuri juures abi kutsuda?"
   ],
-  "answer": "Kui suitseb või näitab 80 °C, kutsu kohe päästjad ja ära virna laiali tõmba. Alates 65 °C kontrolli kaks korda päevas, 70 juures iga paari tunni järel. Üle 50 °C jälgi edasi; tulekahju võib alata nädalaid pärast ladumist."
+  "answer": "Kui suitseb või näitab 80 °C, kutsu kohe päästjad ja ära virna laiali tõmba. Kui on üle 70 °C ja tõuseb veel, kutsu nad samuti, enne kui ühtki palli liigutad: värske õhu käes võib virn põlema minna. Alates 65 °C kontrolli kaks korda päevas, alates 50 °C jälgi edasi; tulekahju võib alata nädalaid pärast ladumist."
  },
  "hay-raking": {
   "ask": [
@@ -4267,7 +4267,7 @@
    "Vaos uitab, mida kontrollida?",
    "Miks ader liigub viltu?"
   ],
-  "answer": "Pöördadra puhul kontrolli esmalt: sama rõhk mõlemas tagarehvis, mõlemad tõmmitsad sama pikad, esiratta rööbe umbes 5 kuni 10 cm laiem kui tagaratta. Siis kontrolli, et adra kered seisavad maapinnaga 90° all."
+  "answer": "Pöördadra puhul kontrolli esmalt: sama rõhk mõlemas tagarehvis, mõlemad tõmmitsad sama pikad, esiratta rööbe umbes 5 kuni 10 cm laiem kui tagaratta. Siis kontrolli, et adra jalad seisavad maapinnaga 90° all."
  },
  "plough-depth-level": {
   "ask": [
@@ -4285,7 +4285,7 @@
    "Minnes hea, tulles halb künd",
    "Miks ei ole töö adra mõlemal pöördel ühesugune?"
   ],
-  "answer": "Kontrolli, et mõlemas tagarehvis on sama rõhk ja mõlemad tõmmitsad sama pikad: väikegi erinevus paistab. Siis sea kumbki pool nii, et kered seisavad maapinnaga 90° all, täpsustades pöördepiirikutega."
+  "answer": "Kontrolli, et mõlemas tagarehvis on sama rõhk ja mõlemad tõmmitsad sama pikad: väikegi erinevus paistab. Siis sea kumbki pool nii, et jalad seisavad maapinnaga 90° all, täpsustades pöördepiirikutega."
  },
  "plough-trash-burial": {
   "ask": [
@@ -4824,7 +4824,7 @@
    "Kas sa kuulad kogu aeg?",
    "Kas keegi saab sinu kaudu mu järele nuhkida?"
   ],
-  "answer": "Sinu põllud ja asukoht ei lahku minu kaudu sellest masinast. Kuulan ainult pärast nime ütlemist või puudutust ega salvesta midagi. Kui sinu keele kuulamiseks on vaja internetti, küsin enne."
+  "answer": "Sinu põllud ja asukoht ei lahku minu kaudu kunagi sellest masinast ja salvestust ma alles ei hoia. Kui nimepidi kutsumine on sisse lülitatud, on mikrofon kogu aeg lahti, aga mida see kuuleb, jääb siia. Muidu kuulan ainult pärast puudutust. Kui sinu keele kuulamiseks on vaja internetti, küsin enne."
  },
  "chat-learn": {
   "ask": [

@@ -416,7 +416,7 @@
    "Miten pääsen hätätilanteessa pois automaattiohjauksesta?",
    "Vapauta ratti"
   ],
-  "answer": "Kosketa kartan oikeassa reunassa ”{app:AutoSteer}” tai käytä ratin luona olevaa kytkintä. Jos anturi on säädetty, se päästää irti myös rattia kääntäessä. Kokeile tämä ennen ensimmäistä työtä."
+  "answer": "Kosketa kartan oikeassa reunassa ”{app:AutoSteer}” tai käytä ratin luona olevaa kytkintä. Jos anturi on säädetty, se päästää irti myös rattia kääntäessä. Vaaran uhatessa pysäytä traktori ja katkaise ohjausmoottorin virta sen omasta kytkimestä. Kokeile tämä ennen ensimmäistä työtä."
  },
  "steer-reverse": {
   "ask": [
@@ -1853,7 +1853,7 @@
    "Traktorissani on 24 volttia",
    "Kuinka paksut johtojen pitää olla?"
   ],
-  "answer": "Suoraan akulta, sulakkeen ja katkaisimen kautta, johon yletät penkiltä."
+  "answer": "Suoraan akulta, akun lähellä olevan sulakkeen ja sellaisen katkaisimen kautta, johon yletät penkiltä."
  },
  "fit-override": {
   "ask": [
@@ -2060,7 +2060,7 @@
    "Menee yli jokaisessa päistekäännöksessä",
    "Käännös piirtyy hyvin, mutta traktori ajaa polun ulkopuolella, mitä muutan?"
   ],
-  "answer": "”{app:U-Turn Compensation}” kohdassa ”{app:▶ Full}”, välilehti ”{app:Algorithm}”, siirtää ohjausta käännöksissä: miinusta kohti ulommas, plussaa kohti tiukemmin sisään. Jos traktori ajaa polun ulkopuolella, mene vähän plussalle; jos oikaisee sisäpuolelta, miinukselle."
+  "answer": "”{app:U-Turn Compensation}” kohdassa ”{app:▶ Full}”, välilehti ”{app:Algorithm}”, siirtää ohjausta U-käännöksissä: miinusta kohti ulommas, plussaa kohti tiukemmin sisään. Jos traktori ajaa polun ulkopuolella, mene vähän plussalle; jos oikaisee sisäpuolelta, miinukselle."
  },
  "min-steer-speed": {
   "ask": [
@@ -2294,7 +2294,7 @@
    "Mihin päin antennin etäisyys lasketaan?",
    "Mistä mittaan traktorin antennin etäisyyden eteenpäin, entä puimurissa?"
   ],
-  "answer": "”{app:Antenna pivot}” mitataan tavallisessa traktorissa taka-akselilta, eteenpäin on plus, taaksepäin miinus. Puimurissa ja runko-ohjatussa traktorissa se mitataan etuakselilta."
+  "answer": "”{app:Antenna pivot}” mitataan tavallisessa traktorissa taka-akselilta, eteenpäin on plus, taaksepäin miinus. Puimurissa se mitataan etuakselilta. Runko-ohjatussa traktorissa mittaa niin kuin sen sivun kuva näyttää."
  },
  "hydraulic-times": {
   "ask": [
@@ -2978,7 +2978,7 @@
    "Työsyvyys muuttuu itsestään",
    "Laitoin niittokoneen ja se nousee ja laskee itsestään, mikä säätö on väärin?"
   ],
-  "answer": "Asentosäätö pitää nostolaitteen yhdellä korkeudella: käytä sitä niittokoneisiin, levittimiin, ruiskuihin ja siirtoajoon. Vetovastussäätö nostaa ja laskee vähän pitääkseen vedon tasaisena, auroille ja äkeille. Asentotyössä laita vetovastusvipu aivan alas."
+  "answer": "Asentosäätö pitää nostolaitteen yhdellä korkeudella: käytä sitä niittokoneisiin, levittimiin, ruiskuihin ja siirtoajoon. Vetovastussäätö nostaa ja laskee vähän pitääkseen vedon tasaisena, auroille ja äkeille. Asentotyössä käännä vetovastussäätö kokonaan epäherkimpään päähän; kummalla puolella se on, lukee ohjekirjassasi."
  },
  "top-link": {
   "ask": [
@@ -2987,7 +2987,7 @@
    "Äkeen etuosa kaivaa syvemmälle kuin takaosa",
    "Aura menee kärjellä maahan, mutta takaosa tuskin koskee, mitä kierrän?"
   ],
-  "answer": "Pidennä tai lyhennä, kunnes runko on vaakasuorassa työsyvyydessä; oikea pituus on eri koneilla eri. Myös traktorin reiät vaikuttavat: ylempi reikä saa vetovastussäädön reagoimaan enemmän, alempi on tavallinen ilman sitä. Katso molempien ohjekirjat."
+  "answer": "Pidennä tai lyhennä, kunnes runko on vaakasuorassa työsyvyydessä; oikea pituus on eri koneilla eri. Myös traktorin reiät vaikuttavat: ne muuttavat sitä, kuinka voimakkaasti vetovastussäätö reagoi, ja se, missä reiässä se reagoi enemmän, vaihtelee merkeittäin. Katso molempien ohjekirjat."
  },
  "implement-attach": {
   "ask": [
@@ -3374,7 +3374,7 @@
    "Kaatuuko traktori mäessä?",
    "Pitää muokata talon takana oleva mäenrinne, miten ajan?"
   ],
-  "answer": "Pidä turvavyö kiinni ja aja vain turvaohjaamolla varustetulla traktorilla. Vältä märkiä ja jäisiä rinteitä sekä ojan reunoja. Käänny ylämäkeen päin, ja aja alas suoraan pienellä vaihteella, jonka valitset jo mäen päällä, ei koskaan vapaalla. Jos epäilyttää, jätä se kohta ajamatta."
+  "answer": "Pidä turvavyö kiinni ja aja vain turvaohjaamolla varustetulla traktorilla. Vältä märkiä ja jäisiä rinteitä sekä ojan reunoja. Vältä kääntymistä rinteessä, ja jos on pakko, hidasta ensin. Jos traktori tuntuu epävakaalta, ohjaa alamäkeen, älä koskaan ylämäkeen. Aja alas suoraan pienellä vaihteella, jonka valitset jo mäen päällä, ei koskaan vapaalla. Jos epäilyttää, jätä se kohta ajamatta."
  },
  "power-line-contact": {
   "ask": [
@@ -3509,7 +3509,7 @@
    "Haisee mädältä kananmunalta lietalan luona",
    "Kaveri kaatui tajuttomana säiliön viereen sekoittimen käydessä, menenkö sinne?"
   ],
-  "answer": "Älä mene sinne: myös ne, jotka menevät auttamaan, kuolevat. Pysy raittiissa ilmassa, soita hätänumeroon ja sano, että kyse on lietekaasusta. Valitse sekoittamiseen tuulinen päivä, vie ihmiset ja eläimet pois, avaa kaikki ja pysy poissa ensimmäiset 30 minuuttia. Hajuaistiin ei voi luottaa."
+  "answer": "Älä mene sinne: myös ne, jotka menevät auttamaan, kuolevat. Pysy raittiissa ilmassa, soita hätänumeroon ja sano, että kyse on lietekaasusta. Valitse sekoittamiseen tuulinen päivä, vie ihmiset ja eläimet pois, avaa kaikki ja pysy ulkona vähintään 30 minuuttia sekoituksen alkamisesta, ja taas yhtä kauan joka kerta, kun pumppua siirretään. Kun pumppu on pysähtynyt, anna tuulettua vielä 30 minuuttia, ennen kuin kukaan menee sisään. Hajuaistiin ei voi luottaa."
  },
  "silo-gas": {
   "ask": [
@@ -3617,16 +3617,16 @@
    "Sydän on pysähtynyt, mitä nyt?",
    "Isä makaa tuossa, ei vastaa enkä näe hengitystä"
   ],
-  "answer": "Soita hätänumeroon, puhelin kaiuttimelle. Aseta autettava selälleen, laita molemmat kädet keskelle rintakehää ja paina 5–6 cm syvään, kaksi kertaa sekunnissa, tauotta. Lähetä joku hakemaan defibrillaattori ja tee, mitä laite sanoo. Jatka, kunnes apu tulee."
+  "answer": "Soita hätänumeroon, puhelin kaiuttimelle. Hengen haukkominen silloin tällöin ei ole hengittämistä. Aseta autettava selälleen, laita molemmat kädet keskelle rintakehää ja paina 5–6 cm syvään, kaksi kertaa sekunnissa, tauotta. Lähetä joku hakemaan defibrillaattori ja tee, mitä laite sanoo. Jatka, kunnes apu tulee."
  },
  "unconscious": {
   "ask": [
-   "Tajuton, mutta hengittää",
+   "Joku on tajuton",
    "Kylkiasento, miten se tehdään?",
    "Hän pyörtyi eikä herää",
    "Hän putosi peräkärryltä eikä vastaa, mutta rinta nousee ja laskee"
   ],
-  "answer": "Soita hätänumeroon. Käännä autettava kyljelleen ja taivuta päätä taaksepäin, niin että hengitystiet pysyvät auki; putoamisen jälkeen pidä pää ja selkä samassa linjassa. Tarkkaile hengitystä koko ajan: jos se lakkaa, käännä selälleen ja aloita paineluelvytys. Älä anna mitään juotavaa."
+  "answer": "Soita hätänumeroon, puhelin kaiuttimelle. Katso rintakehää enintään 10 sekuntia: jos autettava ei hengitä tai vain haukkoo henkeä silloin tällöin, aloita heti paineluelvytys. Jos hän hengittää normaalisti, käännä hänet kyljelleen ja taivuta päätä taaksepäin, niin että hengitystiet pysyvät auki; putoamisen jälkeen pidä pää ja selkä samassa linjassa. Tarkkaile hengitystä koko ajan: jos se lakkaa, käännä selälleen ja aloita paineluelvytys. Älä anna mitään juotavaa."
  },
  "heart-attack": {
   "ask": [
@@ -3653,7 +3653,7 @@
    "Ruoka meni väärään kurkkuun eikä hän saa ilmaa",
    "Miten saan sen pois henkitorvesta?"
   ],
-  "answer": "Jos hän pystyy yskimään, anna yskiä. Jos ei, taivuta häntä eteenpäin ja lyö viisi kovaa iskua lapaluiden väliin. Kierrä sitten kädet takaa hänen ympärilleen, nyrkki navan yläpuolelle, ja nykäise viisi kertaa kovaa sisään ja ylös. Jatka iskuja ja nykäisyjä vuorotellen, ja soita hätänumeroon. Älä koskaan nykäise vauvaa vatsasta, vaan paina viisi kertaa keskeltä rintakehää. Jos autettava menettää tajuntansa, aloita paineluelvytys."
+  "answer": "Jos hän pystyy yskimään, anna yskiä. Jos ei, taivuta häntä eteenpäin ja lyö viisi kovaa iskua lapaluiden väliin. Kierrä sitten kädet takaa hänen ympärilleen, nyrkki navan yläpuolelle, ja nykäise viisi kertaa kovaa sisään ja ylös. Jos autettava on raskaana, pane nyrkki rintalastan päälle ja nykäise siitä, älä koskaan vatsasta. Jatka iskuja ja nykäisyjä vuorotellen, ja soita hätänumeroon. Älä koskaan nykäise vauvaa vatsasta, vaan paina viisi kertaa keskeltä rintakehää. Jos autettava menettää tajuntansa, aloita paineluelvytys. Nykäisyjä saaneen on käytävä jälkeenpäin lääkärissä."
  },
  "choking-baby": {
   "ask": [
@@ -3662,7 +3662,7 @@
    "Vauva nielaisi jotain, sinertää eikä saa ääntä",
    "Mitä teen, kun alle vuoden ikäinen vauva tukehtuu?"
   ],
-  "answer": "Aseta vauva pitkittäin reitesi päälle, kasvot alaspäin, tue päätä ja pidä se alhaalla, ja lyö kämmenen tyvellä viisi napakkaa iskua lapaluiden väliin. Käännä sitten vauva kasvot ylöspäin ja paina kahdella sormella viisi kertaa napakasti keskeltä rintakehää. Jatka vuorotellen, ja soita hätänumeroon. Älä koskaan paina vatsaa. Jos vauva menettää tajuntansa, sano se puhelimeen: sieltä neuvotaan, mitä teet."
+  "answer": "Aseta vauva pitkittäin reitesi päälle, kasvot alaspäin, tue päätä ja pidä se alhaalla, ja lyö kämmenen tyvellä viisi napakkaa iskua lapaluiden väliin. Käännä sitten vauva kasvot ylöspäin ja paina viisi kertaa napakasti keskeltä rintakehää, yhden käden kämmenen tyvellä tai molemmilla peukaloilla kädet rintakehän ympärillä. Jatka vuorotellen, ja soita hätänumeroon. Älä koskaan paina vatsaa. Jos vauva menettää tajuntansa, aloita paineluelvytys ja sano se puhelimeen: sieltä neuvotaan, mitä teet."
  },
  "broken-bone": {
   "ask": [
@@ -4112,7 +4112,7 @@
    "Heinäladosta haisee savu",
    "Pinosin paaleja vähän kosteina ja nyt ne tuntuvat lämpimiltä, missä lämpötilassa tarvitsen apua?"
   ],
-  "answer": "Jos se savuaa tai näyttää 80 °C, soita palokunta heti äläkä pura pinoa. Alkaen 65 °C tarkista kahdesti päivässä, 70:ssä muutaman tunnin välein. Yli 50 °C jatka seuraamista; palo voi syttyä viikkoja pinoamisen jälkeen."
+  "answer": "Jos se savuaa tai näyttää 80 °C, soita palokunta heti äläkä pura pinoa. Jos se on yli 70 °C ja nousee yhä, soita palokunta silloinkin, ennen kuin siirrät yhtäkään paalia: raitis ilma voi sytyttää pinon palamaan. Alkaen 65 °C tarkista kahdesti päivässä, alkaen 50 °C jatka seuraamista; palo voi syttyä viikkoja pinoamisen jälkeen."
  },
  "hay-raking": {
   "ask": [
@@ -4822,7 +4822,7 @@
    "Nauhoitatko minua?",
    "Voiko joku vakoilla minua sinun kauttasi?"
   ],
-  "answer": "Peltosi ja sijaintisi eivät lähde tästä koneesta minun kauttani. Kuuntelen vain nimeni tai kosketuksen jälkeen enkä säilytä nauhoitusta. Jos kielesi tarvitsee kuulemiseen nettiä, kysyn sinulta ensin."
+  "answer": "Peltosi ja sijaintisi eivät koskaan lähde tästä koneesta minun kauttani, enkä säilytä nauhoitusta. Jos nimeltä kutsuminen on kytketty päälle, mikrofoni on auki koko ajan, mutta se, mitä se kuulee, jää tänne. Muuten kuuntelen vain kosketuksen jälkeen. Jos kielesi tarvitsee kuulemiseen nettiä, kysyn sinulta ensin."
  },
  "chat-learn": {
   "ask": [

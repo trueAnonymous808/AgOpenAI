@@ -416,7 +416,7 @@
    "Como saio do piloto numa emergência?",
    "Liberar a direção"
   ],
-  "answer": "Toque em {app:AutoSteer} na borda direita do mapa, ou use a chave na direção. Com sensor, ele também solta quando você gira o volante. Teste isso antes do primeiro serviço."
+  "answer": "Toque em {app:AutoSteer} na borda direita do mapa, ou use a chave na direção. Com sensor, ele também solta quando você gira o volante. Em caso de perigo, pare o trator e corte a energia do motor da direção na chave dele. Teste isso antes do primeiro serviço."
  },
  "steer-reverse": {
   "ask": [
@@ -1852,7 +1852,7 @@
    "Meu trator é de 24 volts",
    "Que grossura de fio usar?"
   ],
-  "answer": "Direto da bateria, passando por um fusível e uma chave que você alcança do banco."
+  "answer": "Direto da bateria, passando por um fusível perto da bateria e uma chave que você alcança do banco."
  },
  "fit-override": {
   "ask": [
@@ -2059,7 +2059,7 @@
    "Passa do ponto em toda volta de cabeceira",
    "A manobra é desenhada certa, mas o trator sai por fora do traçado, o que mudo?"
   ],
-  "answer": "{app:U-Turn Compensation}, em {app:▶ Full}, aba {app:Algorithm}, mexe na direção nas voltas: para menos vai mais por fora, para mais fecha mais. Se o trator sai por fora do traçado, ponha um pouco para mais; se corta por dentro, para menos."
+  "answer": "{app:U-Turn Compensation}, em {app:▶ Full}, aba {app:Algorithm}, mexe na direção nas voltas de cabeceira: para menos vai mais por fora, para mais fecha mais. Se o trator sai por fora do traçado, ponha um pouco para mais; se corta por dentro, para menos."
  },
  "min-steer-speed": {
   "ask": [
@@ -2293,7 +2293,7 @@
    "Para que lado conto a distância da antena?",
    "No trator, de onde meço a distância da antena para a frente, e na colheitadeira?"
   ],
-  "answer": "{app:Antenna pivot} é medido do eixo traseiro num trator normal: para a frente é mais, para trás é menos. Na colheitadeira e no trator articulado mede-se do eixo dianteiro."
+  "answer": "{app:Antenna pivot} é medido do eixo traseiro num trator normal: para a frente é mais, para trás é menos. Na colheitadeira mede-se do eixo dianteiro. No trator articulado, siga a imagem na página da antena."
  },
  "hydraulic-times": {
   "ask": [
@@ -2977,7 +2977,7 @@
    "O hidráulico fica subindo e descendo",
    "Ponho a roçadeira e ela sobe e desce sozinha, o que está errado?"
   ],
-  "answer": "O controle de posição segura o engate numa altura: use para roçadeira, distribuidor, pulverizador e transporte. O de esforço sobe e desce um pouco para manter a tração igual, para arado e cultivador. Em serviço de posição, deixe a alavanca de esforço toda para baixo."
+  "answer": "O controle de posição segura o engate numa altura: use para roçadeira, distribuidor, pulverizador e transporte. O de esforço sobe e desce um pouco para manter a tração igual, para arado e cultivador. Em serviço de posição, deixe o controle de esforço na ponta menos sensível; para que lado ela fica, o seu manual diz."
  },
  "top-link": {
   "ask": [
@@ -2986,7 +2986,7 @@
    "O cultivador cava mais na frente que atrás",
    "O arado entra de ponta e a traseira mal encosta, o que giro?"
   ],
-  "answer": "Alongue ou encurte até o chassi ficar nivelado na profundidade de trabalho; o comprimento certo muda em cada implemento. O furo no trator também conta: o de cima faz o controle de esforço reagir mais, os de baixo são usados sem ele. Veja os dois manuais."
+  "answer": "Alongue ou encurte até o chassi ficar nivelado na profundidade de trabalho; o comprimento certo muda em cada implemento. O furo no trator também conta: ele muda a força com que o controle de esforço reage, e qual furo faz reagir mais depende da marca. Veja os dois manuais."
  },
  "implement-attach": {
   "ask": [
@@ -3373,7 +3373,7 @@
    "Será que o trator tomba?",
    "Preciso gradear o morro atrás de casa, como dirijo?"
   ],
-  "answer": "Ponha o cinto e use só trator com cabine de segurança. Evite ladeira molhada ou com geada e beira de valeta. Manobre para o lado de cima e desça reto, em marcha reduzida escolhida lá em cima, nunca em ponto morto. Na dúvida, deixe esse pedaço."
+  "answer": "Ponha o cinto e use só trator com cabine de segurança. Evite ladeira molhada ou com geada e beira de valeta. Evite virar na ladeira e, se precisar mesmo, diminua a velocidade antes. Se sentir o trator instável, vire para o lado de baixo, nunca para o de cima. Desça reto, em marcha reduzida escolhida lá em cima, nunca em ponto morto. Na dúvida, deixe esse pedaço."
  },
  "power-line-contact": {
   "ask": [
@@ -3508,7 +3508,7 @@
    "Cheiro de ovo podre do dejeto",
    "Meu colega caiu desacordado do lado do tanque com o agitador ligado, entro lá?"
   ],
-  "answer": "Não entre: quem entra para ajudar também morre. Fique no ar fresco, ligue para a emergência e diga que é gás de esterco líquido. Antes de agitar, escolha um dia com vento, tire gente e animais, abra tudo e fique longe os primeiros 30 minutos. Não confie no nariz."
+  "answer": "Não entre: quem entra para ajudar também morre. Fique no ar fresco, ligue para a emergência e diga que é gás de esterco líquido. Antes de agitar, escolha um dia com vento, tire gente e animais, abra tudo e fique do lado de fora pelo menos 30 minutos depois que começar a agitação, e de novo cada vez que a bomba mudar de lugar. Depois que a bomba parar, deixe ventilar mais 30 minutos antes de alguém entrar. Não confie no nariz."
  },
  "silo-gas": {
   "ask": [
@@ -3616,16 +3616,16 @@
    "O coração dele parou, e agora?",
    "Meu pai está caído, não responde e não vejo ele respirar"
   ],
-  "answer": "Ligue para a emergência no viva-voz. Deite a pessoa de barriga para cima, ponha as duas mãos no meio do peito e afunde de 5 a 6 cm, duas vezes por segundo, sem parar. Mande alguém buscar um desfibrilador: o aparelho diz o que fazer. Continue até o socorro chegar."
+  "answer": "Ligue para a emergência no viva-voz. Só puxar o ar de vez em quando não é respirar. Deite a pessoa de barriga para cima, ponha as duas mãos no meio do peito e afunde de 5 a 6 cm, duas vezes por segundo, sem parar. Mande alguém buscar um desfibrilador: o aparelho diz o que fazer. Continue até o socorro chegar."
  },
  "unconscious": {
   "ask": [
-   "Alguém desacordado mas respirando",
+   "Alguém está desacordado",
    "Desmaiou e não acorda",
    "Como coloco a pessoa de lado?",
    "Ele caiu da carreta e não responde, mas o peito sobe e desce"
   ],
-  "answer": "Ligue para a emergência. Vire a pessoa de lado com a cabeça inclinada para trás, para a passagem de ar ficar aberta; depois de queda, mantenha cabeça e costas alinhadas. Observe a respiração o tempo todo: se parar, vire de barriga para cima e comece as compressões torácicas. Não dê nada para beber."
+  "answer": "Ligue para a emergência no viva-voz. Olhe o peito da pessoa por no máximo 10 segundos: se ela não respira, ou só puxa o ar de vez em quando, comece imediatamente as compressões torácicas. Se respira normalmente, vire a pessoa de lado com a cabeça inclinada para trás, para a passagem de ar ficar aberta; depois de queda, mantenha cabeça e costas alinhadas. Observe a respiração o tempo todo: se parar, vire de barriga para cima e comece as compressões torácicas. Não dê nada para beber."
  },
  "heart-attack": {
   "ask": [
@@ -3652,7 +3652,7 @@
    "Ele estava comendo e não consegue respirar",
    "Ela engoliu errado e não entra ar"
   ],
-  "answer": "Se consegue tossir, deixe tossir. Se não, incline para a frente e dê cinco tapas fortes no meio das costas, entre as escápulas, depois abrace por trás, punho acima do umbigo, e dê cinco puxões fortes para dentro e para cima. Vá alternando tapas e puxões e ligue para a emergência. Em bebê, nunca dê puxões na barriga: aperte cinco vezes no meio do peito. Se desmaiar, comece a massagem cardíaca."
+  "answer": "Se consegue tossir, deixe tossir. Se não, incline para a frente e dê cinco tapas fortes no meio das costas, entre as escápulas, depois abrace por trás, punho acima do umbigo, e dê cinco puxões fortes para dentro e para cima. Em grávida, passe os braços em volta do peito e dê os puxões no osso do meio do peito, nunca na barriga. Vá alternando tapas e puxões e ligue para a emergência. Em bebê, nunca dê puxões na barriga: aperte cinco vezes no meio do peito. Se desmaiar, comece a massagem cardíaca. Quem levou os puxões precisa passar por um médico depois."
  },
  "choking-baby": {
   "ask": [
@@ -3661,7 +3661,7 @@
    "O bebê engoliu alguma coisa, está ficando roxo e não faz nenhum som",
    "O que faço se um bebê com menos de um ano engasgar?"
   ],
-  "answer": "Deite o bebê de bruços sobre a sua coxa, ao comprido, segure a cabeça, mais baixa que o corpo, e dê cinco tapas firmes no meio das costas, entre as escápulas, com a base da palma da mão. Depois vire de barriga para cima e, com dois dedos, aperte cinco vezes, seco e firme, no meio do peito. Vá alternando e ligue para a emergência. Nunca aperte a barriga. Se desmaiar, avise no telefone: eles dizem o que fazer."
+  "answer": "Deite o bebê de bruços sobre a sua coxa, ao comprido, segure a cabeça, mais baixa que o corpo, e dê cinco tapas firmes no meio das costas, entre as escápulas, com a base da palma da mão. Depois vire de barriga para cima e aperte cinco vezes, seco e firme, no meio do peito, com a base da palma de uma mão, ou com os dois polegares e as suas mãos em volta do peito dele. Vá alternando e ligue para a emergência. Nunca aperte a barriga. Se desmaiar, comece a massagem cardíaca e avise no telefone: eles dizem o que fazer."
  },
  "broken-bone": {
   "ask": [
@@ -4111,7 +4111,7 @@
    "Cheiro de fumaça no galpão de feno",
    "Empilhei fardo um pouco úmido e está morno, a que temperatura preciso de ajuda?"
   ],
-  "answer": "Se sair fumaça ou marcar 80 °C, chame os bombeiros já e não desmanche a pilha. A partir de 65 °C confira duas vezes por dia, a 70 de poucas em poucas horas. Acima de 50 °C fique de olho; o fogo pode começar semanas depois."
+  "answer": "Se sair fumaça ou marcar 80 °C, chame os bombeiros já e não desmanche a pilha. Se passar de 70 °C e continuar subindo, chame também, antes de mexer em um único fardo: o ar fresco pode fazer o feno pegar fogo. A partir de 65 °C confira duas vezes por dia, a partir de 50 °C fique de olho; o fogo pode começar semanas depois de empilhar."
  },
  "hay-raking": {
   "ask": [
@@ -4821,7 +4821,7 @@
    "Você me grava?",
    "Dá para me espionar por você?"
   ],
-  "answer": "Seus campos e onde você está nunca saem desta máquina por mim. Só escuto depois do meu nome ou de um toque, e não guardo gravação. Se seu idioma precisa de internet para ouvir, pergunto antes."
+  "answer": "Seus campos e onde você está nunca saem desta máquina por mim, e não guardo gravação. Se a chamada pelo meu nome estiver ligada, o microfone fica aberto o tempo todo, mas o que ele ouve fica aqui. Se não, só escuto depois de um toque. Se seu idioma precisa de internet para ouvir, pergunto antes."
  },
  "chat-learn": {
   "ask": [

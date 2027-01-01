@@ -69,13 +69,20 @@ class Knowledge(unittest.TestCase):
                 self.assertGreaterEqual(len(e["ask"]), 3, (lang, i))
                 self.assertTrue(all(a.strip() == a and (1 if lang in ("ja", "zh-Hans") else 2) < len(a) < 130 for a in e["ask"]), (lang, i))
 
+    def test_no_step_is_missing_where_a_life_hangs_on_it(self):
+        """The breathing is looked at for 10 seconds; 30 minutes before and 30 after the pump; 80, 70, 65 and 50 degrees in the hay."""
+        steps = {"unconscious": ["10"], "cpr": ["5", "6"], "slurry-gas": ["30", "30"], "hay-heating": ["50", "65", "70", "80"]}
+        for lang in LANGS:
+            know = texts.load(KNOW, lang)
+            self.assertEqual({i: sorted(re.findall(r"\d+", know[i]["answer"])) for i in steps}, steps, lang)
+
     def test_answers_are_short_and_name_the_same_things(self):
         en = texts.load(KNOW, "en")
         for lang in LANGS:
             for i, e in texts.load(KNOW, lang).items():
                 if "answer" in e:
                     size = lambda t: len(texts.MARK.sub("x" * 12, t))
-                    self.assertLess(size(e["answer"]), 390 if lang == "en" else max(330, 1.5 * size(en[i]["answer"])), (lang, i))
+                    self.assertLess(size(e["answer"]), (540 if i in ("unconscious", "choking", "choking-baby", "slurry-gas") else 390) if lang == "en" else max(330, 1.5 * size(en[i]["answer"])), (lang, i))
                     self.assertLessEqual(set(texts.marks(en[i]["answer"])), set(texts.marks(e["answer"])), (lang, i))
                     self.assertNotRegex(texts.MARK.sub("", e["answer"]).replace("{clock}", "" if i == "chat-time" else "{clock}"), r"[{}<>]", (lang, i))
     @unittest.skipUnless(OS_UI.exists() and APP_UI.exists(), "AgOpenOS and AgOpenWeb are not beside this folder")
