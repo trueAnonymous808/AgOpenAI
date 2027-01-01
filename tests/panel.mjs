@@ -975,6 +975,10 @@ const CASES = {
       await p.js(`t => { document.querySelector('.aoa-ask input').value = t; document.querySelector('.aoa-ask button').click(); }`, 'Ampseal csatlakozó kiosztása a 18-as, 2.4-es panel?');
       await until('the board that was named', async () => (await says()).includes(P['can2-high'])); assert.ok(!(await p.text()).includes(P['motor-power']));
       await button(p, T.v2, '.aoa-way'); await until('the other board', async () => (await says()).includes(P['can2-high'])); assert.ok(!(await says()).includes(P['motor-power']));
+      // Of a board that is not known nothing is said: no pin, and not where 12 volts go.
+      await p.js(`t => { document.querySelector('.aoa-ask input').value = t; document.querySelector('.aoa-ask button').click(); }`, 'Ampseal csatlakozó kiosztása, 5-ös verziójú panel, 18-as láb?');
+      await until('another board', async () => (await p.text()).includes(P.unknown)); assert.ok(!(await p.text()).includes(P.sure));
+      await button(p, T.v4, '.aoa-way'); await until('the known one again', () => p.js(`() => document.querySelectorAll('.aoa-pin').length === 23`));
       await button(p, T.else, '.aoa-way'); await until('unknown', async () => (await p.text()).includes(P.unknown)); assert.equal(await p.js(`() => document.querySelectorAll('.aoa-pin').length`), 0);
       await p.click('.aoa-body .aoa-back'); await until('menu', () => p.js(`() => !!document.querySelector('.aoa-tile')`));
     });
@@ -1025,6 +1029,10 @@ const CASES = {
       await put(0, '1.200'); await put(1, '300'); await until('twelve hundred', async () => await out() === 'Ez 36 ha.');
       await button(p, S.anew); await until('empty again', async () => (await rows()).every(r => r[0] === ''));
       await type('300 méter'); await until('the first', async () => (await rows())[0][0] === '300'); await type('200 méter'); await until('the second', async () => await out() === 'Ez 6 ha.'); assert.deepEqual(await rows(), [['300', 'm'], ['200', 'm']]);
+      // The service is gone for a moment: no result of other numbers stays. And what is typed while a spoken number is worked out is not lost.
+      await p.js(`() => { window.real = window.fetch; window.fetch = (u, o) => o?.body?.includes('"sum"') ? Promise.reject(Error('gone')) : real(u, o); }`); await put(1, '100'); await until('no old result', async () => !await out());
+      await p.js(`() => { window.fetch = (u, o) => new Promise(r => setTimeout(r, o?.body?.includes('"said"') ? 900 : 0)).then(() => real(u, o)); }`); await put(1, '200'); await until('there again', async () => await out() === 'Ez 6 ha.');
+      await type('A hossza 400 méter'); await new Promise(r => setTimeout(r, 400)); await put(1, '250'); await until('both of them', async () => await out() === 'Ez 10 ha.'); await p.js(`() => { window.fetch = real; }`);
       // A number in a question, and one in an order, is none for the card.
       await home(); await ask('sum-seed'); await type('Mire való a 18-as láb azon a nagy csatlakozón?'); await until('a question with a number', async () => !await p.js(`() => !!document.querySelector('.aoa-add')`));
       await home(); await ask('sum-seed'); await type('350 szem, 48 gramm, 95 százalék'); await until('the seed', async () => await out() === 'Ez 177 kg/ha.');
@@ -1077,8 +1085,13 @@ const CASES = {
       const type = words => p.js(`t => { document.querySelector('.aoa-ask input').value = t; document.querySelector('.aoa-ask button').click(); }`, words), says = what => until(what, async () => (await p.text()).replace(/[\u2068\u2069]/g, '').includes(what));
       const did = (id, n) => says(DEEDS.deeds[id].did.replace('{n}', n));
       await p.click('#st-ask'); await until('menu', () => p.js(`() => !!document.querySelector('.aoa-tile')`));
+      await type('Kapcsold be a szakaszokat'); await did('sections-on'); assert.deepEqual(await sent(), ['section.master']);
       await type('Kapcsold ki a harmadik szakaszt!'); await did('section-off', 3); assert.deepEqual(await sent(), ['section.toggle|2', 'section.toggle|2']); await p.picture('section-hu');
       await button(p, T.undo); await did('section-on', 3); assert.deepEqual(await sent(), ['section.toggle|2']);
+      // All of them off, when one was switched on by itself and the button for all of them is off.
+      await type('Kapcsold ki a szakaszokat'); await did('sections-off'); assert.deepEqual(await sent(), ['section.master']);
+      await type('Kapcsold be a második szakaszt'); await did('section-on', 2); await sent(); await type('Kapcsold ki a szakaszokat'); await until('all off', () => p.js('() => sections.every(s => s === 0)')); await did('sections-off'); await sent();
+      await type('Kapcsold be a szakaszokat'); await did('sections-on'); await sent();
       await type('Kapcsold ki a kilencedik szakaszt'); await says(T.few.replace('{n}', 6)); assert.deepEqual(await sent(), []);
       await type('Hagyj ki két sort'); await did('skip', 2); assert.equal((await sent()).length, 2); await type('Ne hagyj ki sort'); await did('skip-off'); assert.equal((await sent()).length, 8);
       await type('Kapcsol ki a harmadik szakaszt'); await says(DEEDS.deeds['section-off'].ask.replace('{n}', 3)); await button(p, T.do); await did('section-off', 3); await sent();

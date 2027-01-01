@@ -9,7 +9,7 @@ _hundreds = lambda lang, word: {o + gap + word: 100 * n for n in range(1, 20) if
 _listed = lambda *words: {fold(w): 100 * n for n, all_ in enumerate(words, 1) for w in all_.split("/")}
 HUNDREDS = {"hu": _hundreds("hu", "szaz"), "en": _hundreds("en", "hundred") | {"a hundred": 100}, "de": _hundreds("de", "hundert"),
             "pl": _listed("sto/stu", "dwieście/dwustu", "trzysta/trzystu", "czterysta/czterystu", "pięćset/pięciuset", "sześćset/sześciuset", "siedemset/siedmiuset", "osiemset/ośmiuset", "dziewięćset/dziewięciuset"),
-            "uk": _listed("сто/ста", "двісті/двохсот", "триста/трьохсот", "чотириста/чотирьохсот", "п'ятсот/пятсот", "шістсот", "сімсот", "вісімсот", "дев'ятсот/девятсот")}
+            "uk": _listed("сто/ста", "двісті/двохсот", "триста/трьохсот", "чотириста/чотирьохсот", "п'ятсот/пятсот/п'ятисот/пятисот", "шістсот/шестисот", "сімсот/семисот", "вісімсот/восьмисот", "дев'ятсот/девятсот/дев'ятисот/девятисот")}
 THOUSAND = {"hu": "ezer", "en": "(?:a )?thousand", "de": "tausend", "pl": "tysi(?:ac(?:e|a)?|ecy)", "uk": "тисяч[аіу]?"}
 AND = {"en": r"and\s+", "de": r"und\s*"}
 POINT = {"hu": "egesz|vesszo", "en": "point", "de": "komma|punkt", "pl": "przecinek|i|kropka", "uk": "кома|цілих|ціла|крапка"}
@@ -32,8 +32,28 @@ PIECES = {lang: {fold(words): n for words, n in all_.items()} for lang, all_ in 
 MINUS = fold("minusz|miinus|minus|минус|мінус|menos|meno|moins|eksi|âm|零下|负|マイナス|氷点下|માઈનસ|மைனஸ்|منفی|مائنس")
 SIGNS = "\u0e00-\u0eff\u3040-\u30ff\u4e00-\u9fff"           # writings that put no space between two words
 START = rf"(?:(?<![\w.])|(?<=[{SIGNS}]))"
+# One and a half, in letters, where else numbers are written in digits; and in the south of Asia a word before the number: "ساڑھے 3" is 3.5.
+ONE_HALF = {"bg": "един и половина|една и половина|едно и половина", "cs": "jeden a pul|puldruheho|jednu a pul|jedna a pul", "da": "halvanden|halvandet|en og en halv|et og et halvt", "de": "eineinhalb|anderthalb|ein und ein halb|einundeinhalb", "en": "one and a half|one and one half", "es": "uno y medio|una y media|un[oa]? y medi[oa]", "et": "poolteist|pooleteise",
+            "fi": "puolitoista|puolentoista", "fr": "une? et demie?", "gu": "દોઢ", "hr": "jed(?:an|na|no) i pol?|jedan i pola", "hu": "masfel|egy es fel", "it": "un[oa]? e mezz[oa]", "ja": "一つ半", "lt": "pusantr\\w+", "lv": "pusotr\\w+", "nl": "anderhalve?", "no": "halvannen|halvannet|en og en halv", "pl": "poltor(?:a|ej)|jeden i pol",
+            "pt": "uma? e mei[oa]", "pt-BR": "uma? e mei[oa]", "ro": "un[ua] si jumatate|un[ua] jumate", "ru": "полтор\\w+", "sk": "jeden a pol|jedna a pol|jeden a pol|poldruha", "sl": "en[ao]? in pol", "sr": "jed(?:an|na|no) i po(?:la?)?", "sv": "en och en halv|ett och ett halvt|halvannan", "ta": "ஒன்றரை", "tr": "bir bucuk", "uk": "півтор\\w+", "ur": "ڈیڑھ", "vi": "mot ruoi", "zh-Hans": "一个半"}
+TWO_HALF = {"gu": "અઢી", "ur": "ڈھائی|اڑھائی", "ta": "இரண்டரை"}
+ONE_HALF, TWO_HALF = ({lang: fold(words) for lang, words in all_.items()} for all_ in (ONE_HALF, TWO_HALF))
+BEFORE = {"gu": {"સાડા": 0.5, "સવા": 0.25, "પોણા": -0.25}, "ur": {"ساڑھے": 0.5, "سوا": 0.25, "پونے": -0.25}}
+BEFORE = {lang: {fold(w): n for w, n in all_.items()} for lang, all_ in BEFORE.items()}
+# "Two and a quarter", "2 and three quarters".
+QUARTER = {"hu": ("es (?:egy )?negyed", "es haromnegyed"), "en": ("and (?:a|one|1) quarter", "and (?:three|3) quarters"), "de": ("(?:und )?ein ?viertel", "(?:und )?dreiviertel"), "pl": ("i (?:jedna )?cwierc", "i trzy czwarte"), "uk": ("з чвертю", "і три чверті"), "ru": ("с четвертью", "и три четверти"), "fr": ("(?:et )?(?:un )?quart", "(?:et )?trois quarts"),
+           "es": ("y (?:un )?cuarto", "y tres cuartos"), "it": ("e (?:un )?quarto", "e tre quarti"), "pt": ("e (?:um )?quarto", "e tres quartos"), "pt-BR": ("e (?:um )?quarto", "e tres quartos"), "nl": ("en een kwart", "en drie ?kwart"), "da": ("og en kvart", "og trekvart"), "no": ("og en kvart", "og trekvart"), "sv": ("och en kvart", "och trekvart"),
+           "cs": ("a ctvrt", "a tri ctvrte"), "sk": ("a stvrt", "a tri stvrte"), "bg": ("и четвърт", "и три четвърти"), "ro": ("si un sfert", "si trei sferturi"), "hr": ("i cetvrt", "i tri cetvrt(?:i|ine)"), "sr": ("i cetvrt", "i tri cetvrtine"), "sl": ("in cetrt", "in tri cetrt(?:i|ine)"), "fi": ("ja neljannes", "ja kolme neljannesta"), "et": ("ja veerand", "ja kolmveerand"),
+           "lt": ("su ketvirciu", "ir trys ketvirciai"), "lv": ("ar ceturtdalu", "un tris ceturtdalas"), "tr": ("ceyrek",)}
+QUARTER = {lang: tuple(map(fold, all_)) for lang, all_ in QUARTER.items()}
+# Measures whose size nobody can know: a number of them is none for the card, and least of all the same number of tonnes.
+STRANGE = ("bushel bu. hundredweight cwt sack sacks bag bags bale barrel scheffel sacke sacs boisseau sacos costal fanega quintal worek work[ió]w pytel pytl vrece vriec dzak zsak meshk мешк чувал мішк мішок торб vrec vreca vreca kese sæk saek sekk sack zak zakken kotti kott maiss maisu maisi maisai maisu cuval torba bao 袋 包 மூட்டை ગુણી થેલ બોરી کٹے بوری saci sacchi sacc balle ballen balles balot").split()
+STRANGE = re.compile(r"\s*-?\s*(?:" + "|".join(sorted({w.replace(".", r"\.") for w in map(fold, STRANGE)}, key=len, reverse=True)) + r")(?:\w{0,4}(?!\w)|(?<=[\u3040-\u9fff]))")
+NO_UNIT = "?"
 # Two measures one behind the other that are one: "1 minute 12 seconds", "2 m 50 cm".
-JOINED = {("h", "min"): 1 / 60, ("min", "s"): 1 / 60, ("m", "cm"): 0.01, ("ft", "in"): 1 / 12, ("t", "kg"): 0.001}
+JOINED = {("h", "min"): 1 / 60, ("min", "s"): 1 / 60, ("m", "cm"): 0.01, ("ft", "in"): 1 / 12, ("t", "kg"): 0.001, ("km", "m"): 0.001}
+# What stands behind it without a unit: "2 m 50", "6 foot 6", "1 km 200", "1 min 12". {unit: (the unit of it, how it is written, no more than so many of the first)}
+BARE = {"m": ("cm", r"\d\d", 30), "ft": ("in", r"\d|1[01]", 30), "km": ("m", r"\d00|\d50", 50), "min": ("s", r"[0-5]?\d", 60), "h": ("min", r"[0-5]\d", 24)}
 TIMES = {"hu": "(?:sz[oe]r)?", "de": "(?:mal)?"}        # háromszázszor, fünfmal
 ENDS = {"hu": "(?:[a-z]{0,3})?"}
 DOT = {"en", "ja", "zh-Hans", "ta", "gu", "ur"}          # these write 1,200.5 and the others 1.200,5
@@ -59,9 +79,16 @@ SPOKEN = {lang: _spoken(lang) for lang in NUMBERS}
 SUFFIX = {"hu": re.compile(r"(?:[a-z]?[ae]l|[oea]s|r[ae]|[oea]n|t|[oea]t|b[ae]n?|h[oe]z|n[ae]k|n|bol|rol|tol|)")}      # what a number may end with; anything else is another word: "egyik", "hatalmas", "negyed"
 
 
-def digits(text, lang):
-    """The folded text with the spoken numbers in digits."""
+def digits(text, lang, between=False):
+    """The folded text with the spoken numbers in digits. between: "5-6" is taken for what it is, neither of the two."""
+    text = re.sub(r"(?<![\d.,\-–])(\d+(?:[.,]\d+)?)\s?[-–—]\s?(\d+(?:[.,]\d+)?)(?![\d\-–]|[.,]\d)", lambda m: f"{m[1]}\u2026{m[2]}" if 1 < float(m[2].replace(",", ".")) / (float(m[1].replace(",", ".")) or 1) <= 2 else m[0], text) if between else text
     text = re.sub("[\u00a0\u202f]", " ", fold(text))
+    edge = ("", "") if lang in DENSE else (r"(?<!\w)", r"(?!\w)")
+    for words, n in ((ONE_HALF.get(lang), "1.5"), (TWO_HALF.get(lang), "2.5")):
+        text = re.sub(f"{edge[0]}(?:{words}){edge[1]}", n, text) if words else text
+    for w, n in BEFORE.get(lang, {}).items():
+        text = re.sub(rf"(?<!\w){w}\s+(\d+)(?![\d.,])", lambda m: f"{int(m[1]) + n:g}", text)
+    text = re.sub(r"(?<![\d./,])(?:(\d+)\s+)?(\d{1,2})\s?/\s?(2|3|4|8|16)(?![\d/]|[.,]\d)", lambda m: f"{int(m[1] or 0) + round(int(m[2]) / int(m[3]), 3):g}" if 0 < int(m[2]) < int(m[3]) else m[0], text)          # 1/2, 2 3/4
     # 1 200 and 1.200 are one number, 1,5 is one and a half, and 0.125 is less than one everywhere
     for mark in (" ", "'", "," if lang in DOT else r"\."):
         text = re.sub(rf"(?<![\d.,])[1-9]\d{{0,2}}(?:{mark}\d{{3}})+(?!\d)", lambda m: re.sub(r"\D", "", m[0]), text)
@@ -95,6 +122,8 @@ def digits(text, lang):
 
 
 def _half(text, lang):
+    for words, part in zip(QUARTER.get(lang, ()), (25, 75)):
+        text = re.sub(rf"(?<![\d.])(\d+) ?(?:{words})(?!\w)", rf"\1.{part}", text)
     return re.sub(rf"(?<![\d.])(\d+)(?:{HALF.get(lang, '(?!)')}){'' if lang in DENSE else ENDS_WORD}", r"\1.5", text)
 
 
@@ -104,6 +133,8 @@ def _many(text, lang):
         if lang in DENSE:
             text = re.sub(rf"(\d+(?:\.\d+)?)(?:{words})(?:(\d{{1,4}})(?![\d.]))?", lambda m: str(round(float(m[1]) * n) + int(m[2] or 0)), text)
         else:
+            if n == 1e3:            # "3 thousand 500"
+                text = re.sub(rf"(?<![\d.])(\d{{1,3}})\s?(?:{words})\s+(\d{{3}})(?![\d]|[.,]\d)", lambda m: str(int(m[1]) * 1000 + int(m[2])), text)
             text = re.sub(rf"(\d+(?:\.\d+)?)\s?(?:{words}){ENDS_WORD}", lambda m: f"{round(float(m[1]) * n)} ", text)
     return text
 
@@ -111,21 +142,40 @@ def _many(text, lang):
 class Units:
     """words: {"m": ["méter", ...], ...}: what a unit is called; its sign ("m", "kg/ha") is known in every language."""
 
-    def __init__(self, words, signs, lang=None):
-        self.all = []
+    def __init__(self, words, signs, lang=None, areas=(), small=None):
+        """areas: the units that something can be said of, "kg/acre"; "kg/h" is no kilo. small: {word: number}, for the languages whose number words are not known here else."""
+        self.all, self.areas = [], frozenset(areas)
+        small = {fold(w): n for w, n in (small or {}).items()} if lang not in SPOKEN else {}
+        edge = (r"(?<![一二三四五六七八九十百千两〇\d])", "") if lang in DENSE else (r"(?<!\w)", r"(?!\w)")
+        self.small = (re.compile(f"{edge[0]}(?:{'|'.join(sorted(map(re.escape, small), key=len, reverse=True))}){edge[1]}"), small) if small else None
         for unit in signs:
             for w in {fold(unit), *map(fold, words.get(unit, ())), *(digits(w, lang).strip() for w in words.get(unit, ()) if " " in w)}:    # "auf einen Hektar" is read as "auf 1 hektar"
                 whole = len(w) <= 3 or w == fold(unit) and w not in map(fold, words.get(unit, ()))              # "10 holdra" is 10 hold
-                self.all.append((w, unit, re.compile(r"\s*-?" + re.escape(w).replace(r"\ ", r"\s+") + (r"(?![\w²/])" if whole and w.isascii() else ""))))
+                self.all.append((w, unit, re.compile(r"\s*-?" + re.escape(w).replace(r"\ ", r"\s+") + (r"(?![\w²])" if whole and w.isascii() else ""))))
         self.all.sort(key=lambda x: -len(x[0]))
 
     def _at(self, text, at):
         """(unit, where its word ends) of the unit that is named there."""
-        return next(((u, m.end()) for _, u, p in self.all if (m := p.match(text, at))), (None, at))
+        unit, end = next(((u, m.end()) for _, u, p in self.all if (m := p.match(text, at))), (None, at))
+        if unit is None and (m := STRANGE.match(text, at)):
+            return NO_UNIT, m.end()
+        if unit and "/" not in unit and (over := re.compile(r"\s?/\s?(?=[^\W\d])").match(text, end)) and next((u for _, u, p in self.all if p.match(text, over.end())), None) not in self.areas:
+            return NO_UNIT, end
+        return unit, end
+
+    def _letters(self, text, lang):
+        """"Deux hectares": a small number in letters, where its unit stands behind it, or a word that makes more of it stands before it. "One" is mostly no number: "une hectare" only with a half behind it."""
+        pattern, small = self.small
+
+        def number(m):
+            unit, end = self._at(text, m.end())
+            half = lang in HALF and re.compile(HALF[lang]).match(text, end)
+            return f"{small[m[0]]}" if half or small[m[0]] > 1 and (unit or any(text[:m.start()].rstrip().endswith(w) for w in BEFORE.get(lang, ()))) else m[0]
+        return pattern.sub(number, text)
 
     def read(self, text, lang, signed=False):
         """(the text with its numbers in digits, [(number, unit or None, where it begins, where it ends)] in the order in which they were said). signed: "minus five" is less than nothing."""
-        text, out, end = digits(text, lang), [], 0
+        text, out, end = digits(self._letters(fold(text.replace("-", "\u00ac")).replace("\u00ac", "-"), lang) if self.small else text, lang, not signed), [], 0
         for words, n in PIECES.get(lang, {}).items():
             text = re.sub(("" if lang in DENSE else r"(?<!\w)(?:1 )?") + f"(?:{words})", lambda m: f"{n} " if self._at(m.string, m.end())[0] and not re.search(r"\d$", m.string[:m.start()].rstrip()) else m[0], text)
         for m in re.finditer(rf"((?<!\S)[-−–]\s?|(?:{MINUS})\s*)?{START}(\d+(?:\.\d+)?)" if signed else rf"(){START}(\d+(?:\.\d+)?)", text):
@@ -138,6 +188,13 @@ class Units:
             if out and (part := JOINED.get((out[-1][1], unit))) and n * part < 1 and re.fullmatch(r"\s*(?:\w{1,3}\s+)?" if unit in ("min", "s") else r"\s*", text[out[-1][3]:m.start()]):
                 out[-1] = (out[-1][0] + n * part, out[-1][1], out[-1][2], end)
                 continue
+            if out and unit is None and (bare := BARE.get(out[-1][1])) and out[-1][0] <= bare[2] and out[-1][0] == int(out[-1][0]) and re.fullmatch(bare[1], m[2]) and not text[out[-1][3]:m.start()].strip():
+                out[-1] = (round(out[-1][0] + n * JOINED[out[-1][1], bare[0]], 6), out[-1][1], out[-1][2], m.end())
+                continue
+            if "\u2026" in text[m.end():m.end() + 1]:                # the first of "5-6 hectares"; what follows is the second
+                unit = NO_UNIT
+            elif text[max(0, m.start() - 1):m.start()] == "\u2026":
+                unit = NO_UNIT
             out.append((-n if m[1] else n, unit, m.start(), end))
         return text, out
 

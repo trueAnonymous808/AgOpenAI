@@ -169,7 +169,7 @@ class Helper:
                 shown[e["id"]] = e | {"ask": text["ask"], "parts": filled, "en": fell and lang != "en"}
         why = self._read("why", lang)
         orders = self._read("deeds", lang)
-        kept = {"stamp": stamp, "orders": orders, "deeds": deeds.Deeds(orders, lang), "fit": fit.Fit(self.fit, self._read("fit", lang)), "sums": sums.Sums(self._read("sums", lang), lang), "also": {i: x["also"] for i, x in know.items() if "also" in x}, "shown": shown, "why": {c: p for c, x in why.items() if (p := texts.parts(x, own, app))}, "app": app,
+        kept = {"stamp": stamp, "orders": orders, "deeds": deeds.Deeds(orders, lang), "fit": fit.Fit(self.fit, self._read("fit", lang)), "sums": sums.Sums(self._read("sums", lang), lang, orders.get("count", [])), "also": {i: x["also"] for i, x in know.items() if "also" in x}, "shown": shown, "why": {c: p for c, x in why.items() if (p := texts.parts(x, own, app))}, "app": app,
                 "panel": self._read("panel", "en") | self._read("panel", lang), "asked": {"".join(search.words(a)) for e in know.values() for a in e.get("ask", [])}, "index": search.Index({i: e["ask"] for i, e in shown.items()}, [i for i, e in shown.items() if e["topic"] in PROGRAM])}
         # One language in memory: a machine speaks one, and a change is rare.
         self.kept = {lang: kept}
@@ -227,6 +227,8 @@ class Helper:
     def _answered(self, req):
         do, k = req.get("do"), self._language(req.get("lang"))
         state = rules.clean(req.get("state"))
+        if req.get("lang") == "sr" and isinstance(req.get("text"), str):
+            req = req | {"text": req["text"].translate(said.LATIN)} | ({"doubt": [w.translate(said.LATIN) for w in req["doubt"] if isinstance(w, str)]} if isinstance(req.get("doubt"), list) else {})
         if do == "open":
             topics = {t: [] for t in TOPICS}
             for e in k["shown"].values():
@@ -444,7 +446,7 @@ class Helper:
                 out["talk"] = self.fit["asks"], k["fit"].texts["talk"], have
             elif i == "fit-plug":
                 out["plug"] = plug = ({"board": have["board"]} if "board" in have else {}) | k["fit"].plug(have, k["fit"].pin(req["text"]) if isinstance(req.get("text"), str) else None)
-                out |= {"lead": [[plug["said"], None]] if "said" in plug else filled, "list": [["look", plug["text"]["sure"]]]}
+                out |= {"lead": [[plug["said"], None]] if "said" in plug else filled, "list": [["look", plug["text"]["sure"]]] if have.get("board") != "else" else []}          # where 12 volts go is not known of another board
             elif i == "box-data":
                 out |= {"list": k["fit"].box(state), "live": True}
                 if not out["list"]:         # an older program, or a page that tells nothing of its modules

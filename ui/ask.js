@@ -25,6 +25,9 @@
    Text goes in as text everywhere, never as markup. */
 const AgOpenAI = (() => {
   // The terminal's keyboard has a to z. The search does not mind missing accents, but other alphabets need letters of their own.
+  // Serbian is written in two ways; what the understanding was taught is in Latin letters.
+  const SERBIAN = Object.fromEntries([...'абвгдђежзијклљмнњопрстћуфхцчџш'].map((c, i) => [c, 'a b v g d đ e ž z i j k l lj m n nj o p r s t ć u f h c č dž š'.split(' ')[i]]));
+  const latin = text => text.replace(/[а-џ]/gi, c => { const to = SERBIAN[c.toLowerCase()] ?? c; return c === c.toLowerCase() ? to : to[0].toUpperCase() + to.slice(1); });
   const LATIN = ['1234567890', 'qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
   const LETTERS = {
     ru: ['1234567890', 'йцукенгшщзхъ', 'фывапролджэ', 'ячсмитьбюё'],
@@ -164,7 +167,7 @@ const AgOpenAI = (() => {
       const id = ++thought;
       mind.waits.set(id, done);
       setTimeout(() => { if (mind?.waits.delete(id)) done(null); }, PATIENCE);
-      mind.postMessage({ id, say, before: last?.ask || '' });
+      mind.postMessage({ id, say: lang() === 'sr' ? latin(say) : say, before: last?.ask || '' });
     });
     // A question in the driver's own words.
     async function wants(say, show) {
@@ -627,8 +630,8 @@ const AgOpenAI = (() => {
         const which = [h('p', null, t.which), either('board', [...Object.keys(p.pins), 'else'], b => p.names[b], () => { named = null; draw(); }, mine)];
         body.replaceChildren(h('b.aoa-card', null, a.ask), ...(pins ? [] : which),
           ...(pins ? [h('div.aoa-plug', { dir: 'ltr' }, rows), h('div.aoa-a', { role: 'status' }, ...(on ? [h('b', null, name(on)), h('p', null, pins[on - 1][1])] : [h('p', null, words(a.lead))]))]
-            : have.board === 'else' ? [h('div.aoa-a', null, h('ul', null, h('li.aoa-look', null, t.unknown)))] : on ? [h('div.aoa-a', { role: 'status' }, h('p', null, words(a.lead)))] : []),
-          ...(have.board === 'else' ? [] : [h('div.aoa-a', null, h('ul', null, h('li.aoa-look', null, t.sure)))]), ...(pins ? [h('p.aoa-where', null, t.side), ...which] : []),
+            : mine === 'else' ? [h('div.aoa-a', null, h('ul', null, h('li.aoa-look', null, t.unknown)))] : on ? [h('div.aoa-a', { role: 'status' }, h('p', null, words(a.lead)))] : []),
+          ...(mine === 'else' ? [] : [h('div.aoa-a', null, h('ul', null, h('li.aoa-look', null, t.sure)))]), ...(pins ? [h('p.aoa-where', null, t.side), ...which] : []),
           ...(pins ? [h('div.aoa-pins', null, groups.map(([what, [g, ...all]]) => h('button.aoa-q', { 'data-for': g, onclick: () => { on = all[0]; draw(); body.scrollTop = 0; } }, h('i', { dir: 'ltr' }, all.join(', ')), what)))] : []),
           ...(others.length ? [h('h2', null, text.other), ...others.map(question)] : []), back(start));
         body.scrollTop = keep;
@@ -644,7 +647,10 @@ const AgOpenAI = (() => {
       const anew = h('button.aoa-main.aoa-no', { onclick: () => get({ do: 'answer', id: a.id }, b => reckons(b.answer, others)) }, s.anew);
       const show = b => { anew.hidden = Object.values(values).every(v => v[0] === null); out.replaceChildren(b.out || ''); out.hidden = !b.out; odd.hidden = !(b.wrong || b.fields.some(f => f.wrong)); s.out = b.out; s.say = b.say; rows.forEach((r, i) => r.classList.toggle('aoa-missing', !!b.fields[i].wrong)); };
       let asked = 0;
-      const count = async () => { const n = ++asked; try { const b = await call({ do: 'sum', id: a.id, values, lang: lang(), state: asItIs() }); if (n === asked && out.isConnected && b?.sum) show(b.sum); } catch { /* the numbers stay */ } };
+      const count = async () => {
+        const n = ++asked; let b = null; try { b = await call({ do: 'sum', id: a.id, values, lang: lang(), state: asItIs() }); } catch { /* the numbers stay, and no result of others beside them */ }
+        if (n === asked && out.isConnected) b?.sum ? show(b.sum) : show({ fields: s.fields.map(() => ({})) });
+      };
       const rows = s.fields.map(f => {
         const v = values[f.key], far = h('input', { type: 'text', inputmode: 'decimal', maxlength: 9, autocomplete: 'off', 'aria-label': f.name });
         const unit = h('button.aoa-way.aoa-unit', { dir: 'ltr', ...(f.units.length < 2 ? { disabled: '' } : {}), onclick: () => { v[1] = f.units[(f.units.indexOf(v[1]) + 1) % f.units.length]; unit.textContent = v[1]; count(); } }, f.unit);
@@ -669,11 +675,18 @@ const AgOpenAI = (() => {
     };
     // Another number, said while the card stands there. When none of it fits, it was a question.
     async function adding(heard, typed = false, sure) {
-      const mine = turn;
+      const mine = turn, now = () => Object.fromEntries(Object.entries(adds.values).map(([f, v]) => [f, [...v]])), ask = more => call({ do: 'sum', id: adds.id, lang: lang(), state: asItIs(), ...more });
       if (sure === undefined) sure = await means(heard);
-      let b = null; try { b = await call({ do: 'sum', id: adds.id, values: adds.values, said: heard, ...(act ? { act: true } : {}), ...(sure ? { sure } : {}), lang: lang(), state: asItIs() }); } catch { /* asked as a question */ }
+      const before = now();
+      let b = null; try { b = await ask({ values: before, said: heard, ...(act ? { act: true } : {}), ...(sure ? { sure } : {}) }); } catch { /* asked as a question */ }
       if (mine !== turn) return true;
       if (!b?.sum) return false;
+      // What was typed meanwhile into another field stays.
+      const typed_ = now(), moved = b.sum.fields.filter(f => String(typed_[f.key]) !== String(before[f.key]) && f.value === before[f.key][0]);
+      if (moved.length) {
+        try { b = await ask({ values: { ...Object.fromEntries(b.sum.fields.map(f => [f.key, [f.value, f.unit]])), ...Object.fromEntries(moved.map(f => [f.key, typed_[f.key]])) } }); } catch { b = null; }
+        if (mine !== turn || !b?.sum) return true;
+      }
       reckons({ ...adds, sum: { ...adds.sum, ...b.sum, out: b.sum.out, say: b.sum.say, wrong: b.sum.wrong } }, []);
       if (!typed) read(b.sum.say || adds.sum.how);
       return true;
@@ -779,7 +792,7 @@ const AgOpenAI = (() => {
       keys.className = rows.length > 4 ? 'many' : '';
       // A vowel sign alone needs something to sit on.
       keys.replaceChildren(...rows.map(r => h('div', null, split(r).map(c => key(/^\p{M}$/u.test(c) ? '◌' + c : c, () => type(c))))),
-        digits ? h('div', null, key('⌫', () => type(null), '.wide'), key(',', () => type(',')), key('✓', () => typing.blur(), '.wide.ok')) : h('div', null, key('⌫', () => type(null), '.wide'), key(' ', () => type(' '), '.space'), key('?', () => type('?')), key('✓', find, '.wide.ok')));
+        digits ? h('div', null, key('⌫', () => type(null), '.wide'), key(dotted() ? '.' : ',', () => type(dotted() ? '.' : ',')), key('✓', () => typing.blur(), '.wide.ok')) : h('div', null, key('⌫', () => type(null), '.wide'), key(' ', () => type(' '), '.space'), key('?', () => type('?')), key('✓', find, '.wide.ok')));
       keys.hidden = false; panel.classList.add('aoa-typing');
       // What is written into stays in sight above the keys.
       panel.style.paddingBottom = Math.max(0, panel.getBoundingClientRect().bottom - keys.getBoundingClientRect().top) + 'px';

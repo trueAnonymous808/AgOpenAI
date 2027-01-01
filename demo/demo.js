@@ -30,13 +30,15 @@ const LABELS = { app: 'Guidance program answers', operator: 'This screen has the
   tune: 'Automatic tuning is on', found: 'The tractor check found play', changed: 'The tuning changed something', suggests: 'The tuning suggests something' };
 
 // What the program's buttons do, and that it refuses what can not be. With ?act=0 the page can do nothing, as in an older AgOpenOS.
-const op = { sectionAuto: false, sectionManual: false, youturn: false, contour: false, executing: false, nudgeOffset: 0 }, tools = { headlandOn: false, skipRows: 0, skipMode: 0, tramMode: 0, autoTrack: false }, sections = [5, 5, 5, 5, 5, 5], view = { scale: 4, tilt: 0, steep: 1.1 }, config = { autosteer: { nudgeDistance: 20 }, display: { isDayMode: true } };
+const op = { sectionAuto: false, sectionManual: false, youturn: false, contour: false, executing: false, nudgeOffset: 0 }, tools = { headlandOn: false, skipRows: 0, skipMode: 0, tramMode: 0, autoTrack: false }, sections = [0, 0, 0, 0, 0, 0], view = { scale: 4, tilt: 0, steep: 1.1 }, config = { autosteer: { nudgeDistance: 20 }, display: { isDayMode: true } };
 const names = ['AB 1', 'AB 2'], sent = []; let chosen = 0, flags = 0, heading = 0;
 // At the end of the field the tractor turns round, and the program tells the offset as the driver sees it from then on.
 const turnRound = () => { heading += Math.PI; op.nudgeOffset = -op.nudgeOffset; };
 const flip = (o, n) => () => { o[n] = !o[n]; }, shift = cm => () => { op.nudgeOffset += cm / 100; }, change = way => () => { chosen = (chosen + way + names.length) % names.length; m.steer = false; };
 const turn = () => { if (m.line) { op.executing = true; setTimeout(() => { op.executing = false; }, 4000); } };
-const COMMANDS = { 'autosteer.toggle': () => { m.steer = !m.steer && m.line && !m.lost; if (m.steer && op.contour) setTimeout(() => { m.steer = false; m.said = 'No strip'; draw(); }, 100); }, 'section.master': () => { flip(op, 'sectionAuto')(); op.sectionManual = false; }, 'section.manual': flip(op, 'sectionManual'), 'youturn.toggle': flip(op, 'youturn'),
+// As the program does it: the buttons for all of them set each one, too.
+const all = () => { sections.fill(op.sectionAuto ? 5 : op.sectionManual ? 1 : 0); };
+const COMMANDS = { 'autosteer.toggle': () => { m.steer = !m.steer && m.line && !m.lost; if (m.steer && op.contour) setTimeout(() => { m.steer = false; m.said = 'No strip'; draw(); }, 100); }, 'section.master': () => { flip(op, 'sectionAuto')(); op.sectionManual = false; all(); }, 'section.manual': () => { flip(op, 'sectionManual')(); op.sectionAuto = false; all(); }, 'youturn.toggle': flip(op, 'youturn'),
   'contour.toggle': flip(op, 'contour'), 'headland.toggle': flip(tools, 'headlandOn'), 'youturn.manualLeft': turn, 'youturn.manualRight': turn, 'display.toggleTheme': flip(config.display, 'isDayMode'), 'flag.placeHere': () => { flags++; },
   'sim.toggleEnable': () => { if (m.fixes && !m.sim) return; m.sim = !m.sim; m.steer = false; }, 'sim.speedUp': () => { m.simSpeed = Math.min(25, m.simSpeed + 0.5); }, 'sim.stop': () => { m.simSpeed = 0; },
   'youturn.skipCycle': () => { tools.skipRows = (tools.skipRows + 1) % 10; }, 'youturn.skipToggle': () => { tools.skipMode = (tools.skipMode + 1) % 3; }, 'track.autoTrack': flip(tools, 'autoTrack'), 'tram.cycle': () => { tools.tramMode = (tools.tramMode + 1) % 4; },

@@ -15,7 +15,7 @@
 | Deed | The program's own command | Way back |
 |---|---|---|
 | `steer-on`, `steer-off` | `autosteer.toggle` | the other one |
-| `sections-on`, `sections-off` | `section.master` (off: `section.manual`, too, if that is on) | the other one |
+| `sections-on`, `sections-off` | `section.master` (off: `section.manual`, too, if that is on). One that was switched by its number leaves that button as it is, so each section is looked at, and those that are not so yet are touched one by one | the other one |
 | `turns-on`, `turns-off` | `youturn.toggle` | the other one |
 | `turn-left`, `turn-right` | `youturn.manualLeft`, `youturn.manualRight` | none |
 | `line-left`, `line-right`, with a length or the program's own step | `track.nudgeLeft`, `track.fineNudgeLeft` and so on | the same length the other way |
@@ -35,6 +35,7 @@
 | `sim-go`, `sim-stop`, only while the simulator is on | `sim.speedUp` until 8 km/h, `sim.stop` | the other one |
 
 "One section" can mean the first or any: with the word for one it is asked back. So it is when the number was lost on the way: "switch off x section" does not switch all of them off. And "the third section", "section three" and "3rd" are the same.
+"Two sections" is not section two: a number that says how many, right before the word for a section, is asked back. A digit is only where one section and more of them are the same word ("2 szakaszt", but not "2 секцию"). "Skip the third row" is no order at all: three rows are not meant.
 
 Never: deleting anything, opening or closing a field, settings of the implement, updates, the network, switching the terminal off. They are not in the list, and what is not in the list does not
 exist for the program's page. "Stop" is not a deed either on a real tractor: it can not stop one, and nobody may believe that it can. Only the simulator's tractor drives off and stops at a word.
@@ -46,6 +47,7 @@ exist for the program's page. "Stop" is not a deed either on a real tractor: it 
    steering on" are questions as ever. When it only sounds like one, it asks: "Shall I switch the steering on?", and *Yes*, said or touched, does it. "Sounds like": up to three signs in ten are wrong, no
    other deed is as near, and a "not" is where a "not" belongs. What is word for word one of the questions that are ready ("make tramlines") is that question, however near an order may be. For switching the *steering* off nearly is enough: that may never take a second try. One wrong sign in a sentence of twelve or more is let pass, too, for what
    starts neither the steering nor a turn nor the spraying, when every other deed is more than three signs away; and a line is shifted unasked only when the length was heard with it. Inches where all else is metric are asked back.
+   "Nevypni" and "kapatma" are "do not switch off" in one word, two signs away from "switch off": where a language puts the "not" into the word, it is taken out and looked at. And when the one wrong sign is the last of a word, a line is not shifted unasked: "moved the line 5 cm to the left" tells what was.
    Whatever switches the steering, the sections or the turns on with the word "start" is always asked back: "stop steering" was written down as "Start steering." When something that is hardly understood would switch on what is on already, it
    asks whether to switch it *off*.
    When the answer to such a question was not understood, she says so and listens once more, once; then the question only stands there, to be touched. A yes is never guessed.

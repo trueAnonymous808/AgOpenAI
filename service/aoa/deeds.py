@@ -4,7 +4,7 @@ Something moves because of it, so nothing here guesses. A sentence is a deed whe
 for those that say nothing ("please"). When it only sounds like one of them, and like no other as much, it is asked back. Everything else is a question like any other.
 
 In those files [a|b] stands for a or b, [|a] for a or nothing, and {n} for a length: "five centimetres", "5 cm". With one section and with the rows that are skipped {n} is a count: "section three", "the third
-section"; "count" holds the words for 1 to 16."""
+section"; "count" holds the words for 1 to 16: how many, then after "||" which one ("two||second")."""
 import itertools
 import re
 
@@ -31,11 +31,18 @@ MOVES = {"steer-on", "sections-on", "turns-on", "section-on"}
 TWIN = ("start", "\u0441\u0442\u0430\u0440\u0442")          # "stop steering" was written down as "Start steering.", more than once: with this word it is asked back
 PLAIN, APART = 12, 3     # one sign wrong in so many, and every other deed so much further away: these are done at once all the same. They start neither steering nor a turn nor spraying
 # "Not" makes the opposite of it. In Czech and its neighbours it is a part of the word, too, and there far enough away.
-NOT = {"bg": "не", "cs": "ne není", "da": "ikke", "de": "nicht kein keine", "en": "not don no never", "es": "no", "et": "ei ära mitte", "fi": "ei älä", "fr": "ne pas n", "gu": "નહીં ના ન", "hr": "ne nije nemoj", "hu": "ne nem",
-       "it": "non", "lt": "ne", "lv": "ne nav", "nl": "niet geen", "no": "ikke", "pl": "nie", "pt": "não", "pt-BR": "não", "ro": "nu", "ru": "не", "sk": "nie ne", "sl": "ne ni", "sr": "ne nije nemoj", "sv": "inte",
-       "ta": "வேண்டாம் இல்லை", "tr": "değil", "uk": "не", "ur": "نہیں مت نہ", "vi": "không"}
+NOT = {"bg": "не недей недейте", "cs": "ne není", "da": "ikke", "de": "nicht kein keine", "en": "not don no never", "es": "no", "et": "ei ära ärge mitte", "fi": "ei älä älkää", "fr": "ne pas n", "gu": "નહીં ના ન", "hr": "ne nije nemoj nemojte", "hu": "ne nem",
+       "it": "non", "lt": "ne", "lv": "ne nav", "nl": "niet geen", "no": "ikke", "pl": "nie", "pt": "não", "pt-BR": "não", "ro": "nu", "ru": "не", "sk": "nie ne", "sl": "ne ni nikar", "sr": "ne nije nemoj nemojte", "sv": "inte ej",
+       "ta": "வேண்டாம் இல்லை", "tr": "değil", "uk": "не", "ur": "نہیں مت نہ", "vi": "không đừng chớ"}
 DENSE = ("ja", "zh-Hans")                # written without spaces
-NOT_IN = {"ja": ("ない", "しな", "なくて", "無し"), "zh-Hans": ("别", "不", "勿", "没")}          # there it is looked for as a sign
+NOT_IN = {"ja": ("ない", "しな", "なくて", "無し", "るな", "くな", "すな", "つな"), "zh-Hans": ("别", "不", "勿", "没")}          # there it is looked for as a sign
+# "Nevypni" is "do not switch off" in one word, and so is "kapatma". What is left without that has to be a word of an order.
+NOT_WITH = {"cs": r"ne(.+)", "sk": r"ne(.+)", "lv": r"ne(.+)", "lt": r"ne(.+)", "tr": r"(.+?)(?:m[ae](?:y[ıi]n(?:[ıi]z)?)?)"}
+NUMBER = {search.plain(w) for w in "nolu numara numaralı num no number nummer numero número numéro номер நம்பர் எண் નંબર નંબરનું નંબરના نمبر".split()}          # "2 numaralı bölüm" is "section number 2"
+# So far one section and more of them are the same word: "2 szakaszt". Where the word is another one, "2 секцию" can only be the second.
+ONE_FORM = {"hu": 99, "tr": 99, "gu": 99, "ur": 99, "ta": 99, "pl": 4, "cs": 4}
+SIGN = re.compile(r"(?<!\w)(?:n[or]|num|nro|č|št|br|бр|nº|n\.?\s?[ºo°]|№|#)(?!\w)\.?\s*(?=\d)", re.I)
+SEVERAL = ("个", "個", "段", "分段", "つ")
 LONG = "0n"              # stands for a length
 NEARLY = 2               # signs: so little apart, two words sound nearly the same
 
@@ -89,7 +96,7 @@ def apart(a, places, long):
 
 class Deeds:
     def __init__(self, know, lang):
-        self.dense, self.metric = lang in DENSE, lang != "en"
+        self.lang, self.dense, self.metric = lang, lang in DENSE, lang != "en"
         self.drop = sorted({w for text in know.get("drop", []) for w in search.words(text)}, key=len, reverse=True)
         self.nots, self.not_in = set(search.words(NOT.get(lang, ""))), tuple(search.plain(w) for w in NOT_IN.get(lang, ()))
         self.ways, self.alike = {}, {}
@@ -100,14 +107,16 @@ class Deeds:
                     for heard in [way] + [re.sub(r"\bAB\b", ab, way) for ab in know.get("ab", []) if "AB" in way]:
                         kept = self._kept(search.words(heard.replace("{n}", f" {LONG} ")))
                         self.ways.setdefault("".join(kept), (deed, kept))
-                        self.alike.setdefault("".join(kept).replace(LONG, ""), (deed, frozenset(self.nots.intersection(kept))))
+                        self.alike.setdefault("".join(kept).replace(LONG, ""), (deed, kept))
+        self.with_not = re.compile(NOT_WITH[lang]) if lang in NOT_WITH else None
+        self.vocabulary = {w for _, kept in self.ways.values() for w in kept} - {LONG}
+        self.alike = {key: (deed, self._denied(kept)) for key, (deed, kept) in self.alike.items()}
         self.near_by = {}                # the same by what is quickly looked at: which "not" and how many signs; and for each its different signs, as bits
         self.bits = {c: 1 << i for i, c in enumerate(sorted({c for key in self.alike for c in key}))}
         for key, (deed, nots) in self.alike.items():
             self.near_by.setdefault((nots, len(key)), []).append((sum(self.bits[c] for c in set(key)), key, deed))
         self.answers = {w: yes for name, yes in (("yes", True), ("no", False)) for text in know.get(name, []) for w in ("".join(search.words(text)), "".join(self._kept(search.words(text)))) if w}
         self.far = {deed for key, (deed, _) in self.ways.items() if LONG in key and deed not in COUNTED}             # those that a length belongs to
-        self.vocabulary = {w for _, kept in self.ways.values() for w in kept} - {LONG}
         self.denies = {key: self._denied(kept) for key, (_, kept) in self.ways.items()}
         joined = lambda w: " ".join(search.words(w))
         self.numbers = {joined(w): n for w, n in said.NUMBERS.get(lang, {}).items()}
@@ -117,7 +126,11 @@ class Deeds:
         self.length = re.compile(rf"{begins}(?:(\d+(?:p\d+)?)|({either(self.numbers)}){said.END.get(lang, '')})(?:\s*({either(self.units)}){ends}|{ends})")
 
         # "Three", "third" and "3rd" are the same section.
-        self.counts = {joined(w): n for n, all_ in enumerate(know.get("count", []), 1) for w in all_.split("|")}
+        self.counts = {joined(w): n for n, all_ in enumerate(know.get("count", []), 1) for w in all_.split("|") if w}
+        self.many = {joined(w) for all_ in know.get("count", []) for w in all_.split("||")[0].split("|")}
+        after = lambda deed: {way[way.index(LONG) + 1] for d, way in self.ways.values() if d == deed and LONG in way[:-1]}
+        self.all = {w for deed, way in self.ways.values() if deed in ("sections-on", "sections-off") for w in way}
+        self.nouns = (after("section-on") & after("section-off")) - NUMBER
         self.count = re.compile(rf"{begins}(?:(\d+)(?: ?(?:{either({joined(w) for w in know.get('count-ends', [])})}))?|({either(self.counts)})){ends}")
 
     def _kept(self, words):
@@ -143,7 +156,23 @@ class Deeds:
 
     def _denied(self, kept):
         """Which "not" is in it. With another one it is no slip of the ear or the finger, but the opposite."""
-        return frozenset(w for w in self.not_in if w in "".join(kept)) if self.dense else frozenset(self.nots.intersection(kept))
+        if self.dense:
+            return frozenset(w for w in self.not_in if w in "".join(kept))
+        return frozenset(self.nots.intersection(kept)) | {"-" for w in kept if self.with_not and (m := self.with_not.fullmatch(w)) and (m[1] in self.vocabulary or w not in self.vocabulary and len(m[1]) > SMALL and any(off(v, m[1], 1) <= 1 for v in self.vocabulary))}
+
+    def _which(self, text, joined, m):
+        """Is it which one, "the second section" and "section two", or how many, "two sections"? None: how many, but beside what is counted, where it may be either."""
+        if m[1]:
+            which = m[0] != m[1] or re.search(rf"(?<!\d){m[1]}\.(?=\s*\w)", text)
+        else:
+            which = m[2] not in self.many
+        if self.dense:
+            return bool(which) or joined[:m.start()].endswith("第") or joined.startswith("つ目", m.end()) or (None if joined.startswith(SEVERAL, m.end()) else False)
+        return bool(which) or (None if (not m[1] or int(m[1]) <= ONE_FORM.get(self.lang, 0)) and set(joined[m.end():].split()[:1]) & self.nouns else False)
+
+    def _another_end(self, kept, deed):
+        """Is it a way of this deed, but for the last sign of one word? "Moved the line", "moves the line": that is told, and no order."""
+        return any(d == deed and len(way) == len(kept) and [abs(len(a) - len(b)) < 2 and a[:max(len(a), len(b)) - 1] == b[:max(len(a), len(b)) - 1] for a, b in zip(kept, way) if a != b] == [True] for d, way in self.ways.values())
 
     def _near(self, kept, long, most, hidden):
         """[(how many signs are wrong, deed), ...] of the ways that come so near, for each deed the nearest.
@@ -176,7 +205,7 @@ class Deeds:
         """[(how many signs are wrong, deed), ...], the nearest first, of the whole sentence in one piece: heard badly, words run together or come apart.
         Of the deeds after the first only those that matter: as near as the first, or nearer than APART."""
         said, near = "".join(kept).replace(LONG, ""), {}
-        size, nots, places = len(said), frozenset(self.nots.intersection(kept)), {}
+        size, nots, places = len(said), self._denied(kept), {}
         if self.dense or not LOOSE <= size:
             return []
         for i, c in enumerate(said):
@@ -219,7 +248,8 @@ class Deeds:
 
     @staticmethod
     def _words(text):
-        """"right10 cm" is "right 10 cm", and 2.5 stays one number."""
+        """"right10 cm" is "right 10 cm", 2.5 stays one number, and "no. 3" is just 3."""
+        text = SIGN.sub(" ", text)
         return search.words(re.sub(r"(?<=\d)[.,](?=\d)", "p", re.sub(r"(?<=[^\W\d_])(?=\d)", " ", text)))
 
     def _heard(self, text, inches, sim, view):
@@ -243,11 +273,17 @@ class Deeds:
         # Without spaces a word that is left out may have a number in it: 一下, "a little", is no one.
         asks, joined = any(c in text for c in "?\uff1f\u061f"), "".join(self._kept(words)) if self.dense else " ".join(words)
         # Each number for itself: in Urdu "two" is a part of "switch on", too.
-        numbers = [(int(m[1]) if m[1] else self.counts[m[2]], m[2] in ARTICLES, self._kept(f"{joined[:m.start()]} {LONG} {joined[m.end():]}".split())) for m in self.count.finditer(joined)]
-        fits = [x for x in numbers if self.ways.get("".join(x[2]), ("",))[0] in COUNTED]
-        many, article, counted = [x[0] for x in fits or numbers], any(x[1] for x in fits), fits[0][2] if len(fits) == 1 else numbers[0][2] if len(numbers) == 1 else None
+        numbers = [(int(m[1]) if m[1] else self.counts[m[2]], m[2] in ARTICLES, self._which(text, joined, m), self._kept(f"{joined[:m.start()]} {LONG} {joined[m.end():]}".split())) for m in self.count.finditer(joined)]
+        if not numbers and self.lang == "en":               # "skip a row": elsewhere "a" and "one" are the same word
+            spoken = search.words(text)
+            numbers = [x for x in ((1, True, False, self._kept([*spoken[:i], LONG, *spoken[i + 1:]])) for i, w in enumerate(spoken) if w == "a") if self.ways.get("".join(x[3]), ("",))[0] == "skip"]
+        fits = [x for x in numbers if self.ways.get("".join(x[3]), ("",))[0] in COUNTED]
+        many, article, counted = [x[0] for x in fits or numbers], any(x[1] for x in fits), fits[0][3] if len(fits) == 1 else numbers[0][3] if len(numbers) == 1 else None
         if counted and (way := self.ways.get("".join(counted))) and way[0] in COUNTED:
-            return {"id": way[0], "cm": many[0], "sure": not asks and not (article and way[0] != "skip") and not (way[0] in MOVES and any(w.startswith(TWIN) for w in counted))} if 0 < many[0] <= COUNTED[way[0]] else None
+            which = (fits or numbers)[0][2]
+            if way[0] == "skip" and which:
+                return None                     # "skip the third row" is not "skip three rows"
+            return {"id": way[0], "cm": many[0], "sure": not asks and not ((article or which is None) and way[0] != "skip") and not (way[0] in MOVES and any(w.startswith(TWIN) for w in counted))} if 0 < many[0] <= COUNTED[way[0]] else None
         for kept, cm in tried:
             if (way := self.ways.get("".join(kept))) and way[0] not in hidden and way[0] not in COUNTED:
                 return {"id": way[0], "cm": cm, "sure": way[0] in OFF or not asks and not (cm and any(strange)) and not (way[0] in MOVES and any(w.startswith(TWIN) for w in kept))}          # inches where all else is metric: heard wrong, more likely
@@ -261,7 +297,7 @@ class Deeds:
             return None
         order = self._near(kept, cm is not None, size // ASKED, hidden)
         # "Switch off x section": the word that was heard wrong was the number of one, and all of them are not meant.
-        lost = any(self.ways.get("".join([*kept[:i], LONG, *kept[i + 1:]]), ("",))[0] in COUNTED and not any(len(v) > 3 and off(v, w, 1) == 1 for v in self.vocabulary) for i, w in enumerate(kept))
+        lost = any(self.ways.get("".join([*kept[:i], LONG, *kept[i + 1:]]), ("",))[0] in COUNTED and not any(len(v) > 3 and off(v, w, 1) == 1 for v in self.all) for i, w in enumerate(kept))
         letting_go = bool(order) and order[0][1] in OFF and order[0][0] <= SLIP and not lost
         # Heard badly, a number is one only with its centimetres: "five metres" is no order. "One" without them is the small word, and a number that is left over was lost.
         alike = [] if found and bare[0] and found[0] != 1 or cm is None and any(c.isdigit() for w in kept for c in w) else self._alike(tried[0][0] if found and bare[0] else kept, hidden)
@@ -272,6 +308,8 @@ class Deeds:
         if not order or len(order) > 1 and order[1][0] == order[0][0]:
             return None             # as near to "on" as to "off"
         deed = order[0][1]
+        if lost and deed in ("sections-on", "sections-off"):
+            return None
         # A length that was lost must not become the usual step, unasked.
-        plain = deed in LIGHT and (cm is not None and not any(strange) or not deed.startswith(("line-left", "line-right"))) and size >= PLAIN and alike and alike[0] == (1, deed) and (len(alike) < 2 or alike[1][0] > APART)
+        plain = deed in LIGHT and (cm is not None and not any(strange) or not deed.startswith(("line-left", "line-right"))) and size >= PLAIN and alike and alike[0] == (1, deed) and (len(alike) < 2 or alike[1][0] > APART) and not (deed.startswith("line-") and self._another_end(kept, deed))
         return {"id": deed, "cm": cm, "sure": letting_go or bool(plain) and not lost}

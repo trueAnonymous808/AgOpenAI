@@ -30,7 +30,9 @@ const AgronikaDeeds = (() => {
     // How it is, what makes it so, for each thing that is on or off.
     const SWITCH = {
       steer: { is: () => !!op().autoSteer, on: ['autosteer.toggle'], off: () => ['autosteer.toggle'] },
-      sections: { is: () => !!op().sectionAuto, any: () => !!(op().sectionAuto || op().sectionManual), on: ['section.master'], off: () => [op().sectionAuto ? 'section.master' : 'section.manual'] },
+      // One that was switched by its number leaves the button for all of them as it is: so each is looked at, and with that button alone these would stay.
+      sections: { is: () => !!op().sectionAuto && !codes().includes(0), any: () => !!(op().sectionAuto || op().sectionManual) || codes().some(c => c), get on() { return op().sectionAuto ? touch(true) : ['section.master']; },
+        off: () => op().sectionAuto ? ['section.master'] : op().sectionManual ? ['section.manual'] : touch(false) },
       turns: { is: () => !!op().youturn, on: ['youturn.toggle'], off: () => ['youturn.toggle'] },
       contour: { is: () => !!op().contour, on: ['contour.toggle'], off: () => ['contour.toggle'] },
       headland: { is: () => !!tools().headlandOn, on: ['headland.toggle'], off: () => ['headland.toggle'] },
@@ -69,6 +71,9 @@ const AgronikaDeeds = (() => {
       const t = config()?.tool || {}, zones = t.isSectionsNotZones === false && t.zoneRanges ? t.zones : 0;
       return { many: zones || tick()?.sections?.length || 0, how: () => tick()?.sections?.[zones ? t.zoneRanges[n] - 1 : n - 1], command: zones ? `section.toggleZone|${n}` : `section.toggle|${n - 1}` };
     }
+    const codes = () => Array.from(tick()?.sections || []);
+    // The touches that bring those of them on, or off, that are not so yet.
+    const touch = to => Array.from({ length: section(1).many }, (_, i) => section(i + 1)).flatMap(s => (s.how() !== 0) === to ? [] : Array(to || s.how() === 1 ? 1 : 2).fill(s.command));
     const rows = () => tools().skipRows || 0, skips = () => tools().skipMode || 0, tram = () => tools().tramMode || 0;
     const skip = n => Array((n - rows() + 10) % 10).fill('youturn.skipCycle');            // 0 to 9, and round again
     // What a deed is: {is: it is so already, commands, so: the program tells that it is done, more: what else is to be told; first, then: so far, and what is to be sent now}
@@ -90,7 +95,7 @@ const AgronikaDeeds = (() => {
       }
       if (id === 'line-here') { const was = off(), xte = tick()?.crossTrackError; return { is: !!name() && !op().executing && Math.abs(xte) < 0.005, commands: ['track.snapPivot'], so: () => Math.abs(off() - was) > 0.0005 }; }
       if (id === 'line-next' || id === 'line-before') { const was = name(); return { is: false, commands: [how === 'next' ? 'track.cycle' : 'track.cycleBack'], so: () => name() && name() !== was, name: true }; }
-      if (id === 'line-zero') return { is: !!name() && Math.abs(off()) < 0.0005, commands: ['track.resetNudge'], so: () => Math.abs(off()) < 0.0005 };
+      if (id === 'line-zero') return { is: !!name() && Math.abs(off()) < 0.0005, commands: ['track.resetNudge'], so: () => !!name() && Math.abs(off()) < 0.0005 };
       if (what === 'section') {
         const s = section(cm), on = () => s.how() !== 0;
         if (!Number.isInteger(cm) || cm < 1 || cm > s.many) return { few: s.many };

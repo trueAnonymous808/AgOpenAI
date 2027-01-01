@@ -38,7 +38,7 @@ class Ways(unittest.TestCase):
         for lang, know in ORDERS.items():
             for deed, d in know["deeds"].items():
                 for way in (w for s in d["say"] for w in deeds.ways(s)):
-                    got = DEEDS[lang].heard(way.replace("{n}", "5" if deed in deeds.COUNTED else "5 " + know["cm"][0]), **SIM)
+                    got = DEEDS[lang].heard(way.replace("{n}", "5 " + know["cm"][0] if deed not in deeds.COUNTED else "5." if deed != "skip" and (lang in deeds.ONE_FORM or lang in deeds.DENSE) else "5"), **SIM)          # "5 szakaszt" may be five of them, "5. szakaszt" is one
                     twin = deed in deeds.MOVES and any(w.startswith(deeds.TWIN) for w in search.words(way))         # "start" is what is heard for "stop"
                     self.assertEqual(got, {"id": deed, "cm": 5.0 if "{n}" in way else None, "sure": not twin}, (lang, way))
 
@@ -147,6 +147,63 @@ class Heard(unittest.TestCase):
         for lang, text, sure in (("de", "Schalte eine Teilbreite aus", False), ("de", "Teilbreite eins aus", True), ("hu", "Kapcsold ki egy szakaszt", False), ("hu", "Kapcsold ki az egyes szakaszt", True), ("tr", "Bir bölümü kapat", False), ("en", "Section one off", True)):
             self.assertEqual(DEEDS[lang].heard(text), {"id": "section-off", "cm": 1, "sure": sure}, text)
 
+    def test_two_sections_are_not_the_second_one(self):
+        """"Switch off two sections" switched off section 2 at once. It is asked back; "the second section", "section two" and "2." are done."""
+        for lang, text, sure in (("hu", "Kapcsold ki két szakaszt", False), ("hu", "Kapcsold ki a két szakaszt", False), ("hu", "Kapcsold ki 2 szakaszt", False), ("hu", "Kapcsold ki a 2. szakaszt", True), ("hu", "Kapcsold ki a kettes szakaszt", True), ("hu", "Kapcsold ki a 2-es szakaszt", True),
+                                 ("tr", "İki bölümü kapat", False), ("tr", "İkinci bölümü kapat", True), ("tr", "2 numaralı bölümü kapat", True), ("pl", "Wyłącz dwie sekcje", False), ("pl", "Wyłącz drugą sekcję", True), ("en", "Section two off", True), ("en", "Turn off the 2nd section", True), ("en", "Turn off two section", False),
+                                 ("de", "Zweite Teilbreite aus", True), ("de", "Schalte die 2. Teilbreite aus", True), ("zh-Hans", "关闭两个分段", False), ("zh-Hans", "关闭两段", False), ("zh-Hans", "关闭第二段", True), ("zh-Hans", "关闭2号段", True), ("ja", "2つ目のセクションオフ", True), ("ja", "2番セクションオフ", True), ("ru", "выключи 2 секцию", True), ("ru", "выключи две секции", False)):
+            got = DEEDS[lang].heard(text)
+            self.assertTrue(got is None and not sure or got and (got["id"], got["cm"], got["sure"]) == ("section-off", 2, sure), (lang, text, got))
+        n = {}
+        for lang, d in DEEDS.items():               # in every language, with its own words for 2 to 9
+            count, cards = texts.read(KNOW / "deeds" / f"{lang}.json")["count"], 0
+            for i, all_ in enumerate(count[1:9], 2):
+                many, _, which = all_.partition("||")
+                self.assertTrue(which or d.dense, (lang, all_))
+                for w in many.split("|"):
+                    for noun in d.nouns:
+                        for deed, way in d.ways.values():
+                            if deed == "section-off" and (at := way.index(deeds.LONG)) + 1 < len(way) and way[at + 1] == noun:
+                                got = d.heard(" ".join([*way[:at], w, *way[at + 1:]]))
+                                self.assertFalse(got and got["sure"], (lang, w, way, got))
+                                cards += 1
+            n[lang] = cards
+        self.assertGreater(sum(c > 0 for c in n.values()), 25, n)
+
+    def test_said_in_another_way(self):
+        for lang, text, deed, cm in (("en", "Skip a row", "skip", 1), ("en", "Skip one", "skip", 1), ("en", "Skip 3", "skip", 3), ("en", "Turn off section no. 3", "section-off", 3), ("en", "Turn off section #3", "section-off", 3), ("hu", "Hagyj ki egyet", "skip", 1), ("hu", "Hagyj ki kettőt", "skip", 2),
+                                     ("de", "Mach Teilbreite 3 zu", "section-off", 3), ("de", "Mach Teilbreite 3 auf", "section-on", 3), ("de", "Teilbreite Nr. 3 aus", "section-off", 3), ("es", "Salta dos filas", "skip", 2), ("es", "Cambia a la línea siguiente", "line-next", None), ("es", "Apaga la sección n.º 3", "section-off", 3),
+                                     ("ro", "Oprește secția 3", "section-off", 3), ("en", "Turn off 3D", "flat", None), ("en", "Switch 3D on", "deep", None), ("hu", "Kapcsold ki a 3D-t", "flat", None), ("hu", "Kapcsold be a 3D nézetet", "deep", None), ("pl", "Wyłącz 3D", "flat", None), ("ja", "3Dをオフ", "flat", None)):
+            self.assertEqual(DEEDS[lang].heard(text, view=True), {"id": deed, "cm": cm, "sure": True}, (lang, text))
+        self.assertFalse((DEEDS["en"].heard("Turn a section off") or {}).get("sure"))
+        # "The last one", "the twenty-first": which one is not known, and all of them were not meant.
+        for lang, text in (("hu", "Kapcsold ki a huszonegyes szakaszt"), ("hu", "Kapcsold ki az utolsó szakaszt"), ("en", "Turn off the last section"), ("de", "Schalte die letzte Teilbreite aus")):
+            self.assertNotIn((DEEDS[lang].heard(text) or {}).get("id"), ("sections-off", "sections-on"), (lang, text, DEEDS[lang].heard(text)))
+        self.assertEqual(DEEDS["hu"].heard("Kapcsold ki az öszes szakaszt")["id"], "sections-off")
+
+    def test_the_third_row_is_not_three_rows(self):
+        for lang, text in (("en", "Skip the third pass"), ("en", "Skip the 3rd row"), ("hu", "Hagyd ki a harmadik sort"), ("hu", "Hagyj ki 3. sort"), ("de", "Überspringe die dritte Spur"), ("ru", "Пропусти вторую полосу")):
+            self.assertFalse((DEEDS[lang].heard(text) or {}).get("sure"), (lang, text))
+
+    def test_not_in_one_word(self):
+        """"Nevypni řízení" is "do not switch the steering off": it was switched off, since the two are only two signs apart."""
+        for lang, text in (("cs", "Nevypni řízení"), ("cs", "Nevypínej řízení"), ("sk", "Nevypni riadenie"), ("sk", "Nevypínaj riadenie"), ("lv", "Neizslēdz stūrēšanu"), ("lv", "Neatslēdz stūrēšanu"), ("lt", "Neišjunk vairavimo"), ("tr", "Direksiyonu kapatma"), ("tr", "Otomatik direksiyonu kapatma"),
+                           ("tr", "Otomatik direksiyonu bırakma"), ("tr", "Otomatik direksiyonu kapatmayın"), ("ja", "自動操舵を切るな"), ("vi", "Đừng tắt lái tự động"), ("vi", "Chớ tắt lái tự động"), ("hr", "Nemojte isključiti upravljanje"), ("bg", "Недей да изключваш управлението")):
+            self.assertFalse((DEEDS[lang].heard(text) or {}).get("sure"), (lang, text, DEEDS[lang].heard(text)))
+        for lang, d in DEEDS.items():               # each way to let go of the steering, with the "not" of its language in it
+            if deeds.NOT_WITH.get(lang):
+                for deed, way in d.ways.values():
+                    for i, w in enumerate(way):
+                        no = w + ("ma" if set(w) & set("aıou") else "me") if lang == "tr" else "ne" + w
+                        if deed == "steer-off" and not d._denied(way) and len(w) > 3:
+                            got = d.heard(" ".join([*way[:i], no, *way[i + 1:]]))
+                            self.assertFalse(got and got["id"] == "steer-off" and got["sure"], (lang, way, no, got))
+
+    def test_what_is_told_is_no_order(self):
+        """"Moved 5 cm to the left" shifted the line."""
+        for lang, text in (("en", "Moved the line 5 cm to the left"), ("en", "Moves the line 5 cm to the left"), ("en", "Jumps to the next line"), ("de", "Springt zur nächsten Linie"), ("de", "Verschiebt die Linie 5 cm nach links"), ("nl", "Verplaatst de lijn 5 cm naar links"), ("sv", "Flyttar linjen 5 cm åt vänster")):
+            self.assertFalse((DEEDS[lang].heard(text) or {}).get("sure"), (lang, text, DEEDS[lang].heard(text)))
+
     def test_the_map(self):
         """Nearer and tilted only where the page can do it."""
         for lang, text, deed in (("hu", "Nagyíts!", "zoom-in"), ("hu", "Hozd közelebb a térképet", "zoom-in"), ("hu", "Kicsinyítsd a térképet.", "zoom-out"), ("hu", "Mutasd az egész táblát", "zoom-out"), ("hu", "Felülnézet", "flat"), ("hu", "Kérek térnézetet", "deep"),
@@ -251,6 +308,11 @@ class Asked(unittest.TestCase):
         for more in ({"act": False}, {"act": "yes"}, {"act": None}):
             self.assertNotIn("deed", self.ask("Switch the steering on", **more))
         self.assertNotIn("deeds", self.helper.ask({"do": "open", "lang": "en"}))
+
+    def test_serbian_in_its_other_letters(self):
+        for text, deed, cm in (("Искључи аутоматско навођење", "steer-off", None), ("Искључи секцију 3", "section-off", 3), ("Помери линију 5 цм лево", "line-left", 5)):
+            got = self.ask(text, "sr")
+            self.assertEqual((got.get("deed") or {}).get("id"), deed, (text, got if "deed" in got else None)); self.assertEqual(got["deed"]["cm"], cm, text)
 
     def test_a_question(self):
         self.assertNotIn("deed", self.ask("How do I switch the steering on?"))

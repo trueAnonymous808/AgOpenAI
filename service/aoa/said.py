@@ -8,6 +8,11 @@ import unicodedata
 MOST = 100              # cm
 
 
+# Serbian is written in two ways, one letter for one sound; what it is known by here is in Latin letters.
+LATIN = dict(zip("абвгдђежзијклљмнњопрстћуфхцчџш", ["a", "b", "v", "g", "d", "đ", "e", "ž", "z", "i", "j", "k", "l", "lj", "m", "n", "nj", "o", "p", "r", "s", "t", "ć", "u", "f", "h", "c", "č", "dž", "š"]))
+LATIN = str.maketrans(LATIN | {c.upper(): to.capitalize() for c, to in LATIN.items()})
+
+
 def fold(text):
     """Small letters without accents, and no hyphen inside a word."""
     text = "".join(c for c in unicodedata.normalize("NFD", text.lower()) if not unicodedata.combining(c))
@@ -29,18 +34,18 @@ def _count(ones, teens, tens, together):
 _hu = "nulla egy kettő/két három négy öt hat hét nyolc kilenc".split()
 _en = "zero/nothing one two three four five six seven eight nine".split()
 _de = "null/nichts eins/ein/eine/einen/einem zwei drei vier fünf sechs sieben acht neun".split()
-_pl = "zero jeden/jedna/jedną dwa/dwie trzy cztery pięć sześć siedem osiem dziewięć".split()
-_uk = "нуль один/одна/одну два/дві три чотири п'ять/пять шість сім вісім дев'ять/девять".split()
-_uk10 = "десять одинадцять дванадцять тринадцять чотирнадцять п'ятнадцять/пятнадцять шістнадцять сімнадцять вісімнадцять дев'ятнадцять/девятнадцять".split()
+_pl = "zero jeden/jedna/jedną dwa/dwie/dwóch/dwu trzy/trzech cztery/czterech pięć/pięciu sześć/sześciu siedem/siedmiu osiem/ośmiu dziewięć/dziewięciu".split()
+_uk = "нуль один/одна/одну два/дві/двох три/трьох чотири/чотирьох п'ять/пять/п'яти/пяти шість/шести сім/семи вісім/восьми дев'ять/девять/дев'яти/девяти".split()
+_uk10 = "десять/десяти одинадцять/одинадцяти дванадцять/дванадцяти тринадцять/тринадцяти чотирнадцять/чотирнадцяти п'ятнадцять/пятнадцять/п'ятнадцяти/пятнадцяти шістнадцять/шістнадцяти сімнадцять/сімнадцяти вісімнадцять/вісімнадцяти дев'ятнадцять/девятнадцять/дев'ятнадцяти/девятнадцяти".split()
 NUMBERS = {
     "hu": _count(_hu, "tíz tizenegy tizenkettő/tizenkét tizenhárom tizennégy tizenöt tizenhat tizenhét tizennyolc tizenkilenc".split(), "húsz harminc negyven ötven hatvan hetven nyolcvan kilencven".split(),
                  lambda t, o: ("huszon" if t == "húsz" else t) + o) | {"eggy": 1, "neggy": 4, "hussz": 20, "masfel": 1.5},
     "en": _count(_en, "ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(), "twenty thirty forty fifty sixty seventy eighty ninety".split(), lambda t, o: f"{t} {o}"),
     "de": _count(_de, "zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn".split(), "zwanzig dreißig vierzig fünfzig sechzig siebzig achtzig neunzig".split(),
                  lambda t, o: f"{o}und{t}") | {f"{fold(w)}einhalb": n + 0.5 for n, w in enumerate(_de) if n > 1} | {"eineinhalb": 1.5, "anderthalb": 1.5},
-    "pl": _count(_pl, "dziesięć jedenaście dwanaście trzynaście czternaście piętnaście szesnaście siedemnaście osiemnaście dziewiętnaście".split(),
-                 "dwadzieścia trzydzieści czterdzieści pięćdziesiąt sześćdziesiąt siedemdziesiąt osiemdziesiąt dziewięćdziesiąt".split(), lambda t, o: f"{t} {o}") | {"poltora": 1.5},
-    "uk": _count(_uk, _uk10, "двадцять тридцять сорок п'ятдесят/пятдесят шістдесят сімдесят вісімдесят дев'яносто/девяносто".split(), lambda t, o: f"{t} {o}") | {"півтора": 1.5},
+    "pl": _count(_pl, "dziesięć/dziesięciu jedenaście/jedenastu dwanaście/dwunastu trzynaście/trzynastu czternaście/czternastu piętnaście/piętnastu szesnaście/szesnastu siedemnaście/siedemnastu osiemnaście/osiemnastu dziewiętnaście/dziewiętnastu".split(),
+                 "dwadzieścia/dwudziestu trzydzieści/trzydziestu czterdzieści/czterdziestu pięćdziesiąt/pięćdziesięciu sześćdziesiąt/sześćdziesięciu siedemdziesiąt/siedemdziesięciu osiemdziesiąt/osiemdziesięciu dziewięćdziesiąt/dziewięćdziesięciu".split(), lambda t, o: f"{t} {o}") | {"poltora": 1.5},
+    "uk": _count(_uk, _uk10, "двадцять/двадцяти тридцять/тридцяти сорок/сорока п'ятдесят/пятдесят/п'ятдесяти/пятдесяти шістдесят/шістдесяти сімдесят/сімдесяти вісімдесят/вісімдесяти дев'яносто/девяносто/дев'яноста/девяноста".split(), lambda t, o: f"{t} {o}") | {"півтора": 1.5},
 }
 # "one" is an article or stands for a thing ("the left one") more often than for a number: it counts only with a unit behind it.
 ONE = {"hu": "egy", "en": "one", "de": "ein|eine|einen|einem", "pl": "jeden|jedna|jedną", "uk": "один|одна|одну"}

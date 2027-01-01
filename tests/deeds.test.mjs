@@ -13,8 +13,8 @@ function program(how = {}) {
   const does = {
     'autosteer.toggle': () => !m.op.autoSteer && !m.line ? tell('AutoSteer not available - no active track') : (flip(m.op, 'autoSteer'),
       m.op.autoSteer && m.op.contour && m.strip === false && setTimeout(() => { m.op.autoSteer = false; tell('AutoSteer disengaged - no contour strip to follow'); }, 260)),
-    'section.master': () => { flip(m.op, 'sectionAuto'); if (m.op.sectionAuto) m.op.sectionManual = false; },
-    'section.manual': () => { flip(m.op, 'sectionManual'); if (m.op.sectionManual) m.op.sectionAuto = false; },
+    'section.master': () => { flip(m.op, 'sectionAuto'); if (m.op.sectionAuto) m.op.sectionManual = false; m.sections = m.sections.map(() => m.op.sectionAuto ? 2 : 0); },
+    'section.manual': () => { flip(m.op, 'sectionManual'); if (m.op.sectionManual) m.op.sectionAuto = false; m.sections = m.sections.map(() => m.op.sectionManual ? 1 : 0); },
     'youturn.toggle': () => flip(m.op, 'youturn'), 'contour.toggle': () => { flip(m.op, 'contour'); if (m.strip === false) setTimeout(() => { m.op.autoSteer = false; }, m.drop || 80); },
     'headland.toggle': () => m.headland ? flip(m.tools, 'headlandOn') : tell('No headland defined'),
     'youturn.manualLeft': () => { if (m.no) tell(m.no); else if (m.late) { tell('RTK lost'); setTimeout(() => { m.op.executing = true; }, m.late); } else m.op.executing = m.room; }, 'youturn.manualRight': () => { m.op.executing = true; },
@@ -33,7 +33,7 @@ function program(how = {}) {
   for (const [way, sign] of [['Left', -1], ['Right', 1]]) for (const [name, part] of [['nudge', 1], ['fineNudge', 0.25]])
     does[`track.${name}${way}`] = () => { m.op.nudgeOffset += sign * part * m.config.autosteer.nudgeDistance / 100; };
   // A touch: off, automatic, on. The program tells 0 for off, 1 for on, and 2 to 5 for automatic.
-  m.sections ||= [2, 0, 1, 5];
+  m.sections ||= Array(4).fill(m.op.sectionAuto ? 2 : m.op.sectionManual ? 1 : 0);
   for (let n = 0; n < 4; n++) does[`section.toggle|${n}`] = () => { m.sections[n] = { 0: 5, 1: 0 }[m.sections[n]] ?? 1; };
   for (const n of [1, 2]) does[`section.toggleZone|${n}`] = () => { for (const i of n === 1 ? [0, 1] : [2, 3]) m.sections[i] = { 0: 5, 1: 0 }[m.sections[i]] ?? 1; };
   m.xte = 0; m.heading = 0.1;
@@ -65,7 +65,17 @@ test('one section, or one zone, by its number', () => all([
   ['on: automatic', {}, 'section-on', 2, { done: true, was: false, cm: 2 }, ['section.toggle|1'], [2, 5, 1, 5]], ['off already', {}, 'section-off', 2, { done: true, was: true, cm: 2 }, [], [2, 0, 1, 5]], ['on already', {}, 'section-on', 3, { done: true, was: true, cm: 3 }, [], [2, 0, 1, 5]],
   ['there is none', {}, 'section-off', 5, { done: false, why: 'failed', few: 4 }, [], [2, 0, 1, 5]], ['no field', { sections: [] }, 'section-off', 1, { done: false, why: 'failed' }, [], []], ['which one?', {}, 'section-off', null, { done: false, why: 'failed', few: 4 }, [], [2, 0, 1, 5]],
   ['a zone', { sections: [5, 5, 0, 0], config: { tool: { isSectionsNotZones: false, zones: 2, zoneRanges: [0, 2, 4] } } }, 'section-on', 2, { done: true, was: false, cm: 2 }, ['section.toggleZone|2'], [5, 5, 5, 5]],
-], async (name, how, id, cm, came, sent, now) => { const m = program(how); assert.deepEqual([await m.act(id, { cm }), m.sent, m.sections], [came, sent, now]); }));
+], async (name, how, id, cm, came, sent, now) => { const m = program({ sections: [2, 0, 1, 5], ...how }); assert.deepEqual([await m.act(id, { cm }), m.sent, m.sections], [came, sent, now]); }));
+
+// "All sections off" was told as done while one that was switched on by its number went on spraying.
+test('all of them, when some were switched by their number', () => all([
+  ['off, but for one', { sections: [0, 0, 1, 0] }, 'sections-off', ['section.toggle|2'], [0, 0, 0, 0]], ['off, two of them automatic', { sections: [5, 0, 1, 2] }, 'sections-off', ['section.toggle|0', 'section.toggle|0', 'section.toggle|2', 'section.toggle|3', 'section.toggle|3'], [0, 0, 0, 0]],
+  ['off, with the button on', { op: { sectionAuto: true }, sections: [2, 0, 1, 5] }, 'sections-off', ['section.master'], [0, 0, 0, 0]], ['off, by hand', { op: { sectionManual: true }, sections: [1, 0, 1, 1] }, 'sections-off', ['section.manual'], [0, 0, 0, 0]],
+  ['on, but for one', { op: { sectionAuto: true }, sections: [2, 0, 1, 5] }, 'sections-on', ['section.toggle|1'], [2, 5, 1, 5]], ['on, one of them already', { sections: [0, 0, 5, 0] }, 'sections-on', ['section.master'], [2, 2, 2, 2]],
+  ['a zone off', { sections: [0, 0, 1, 1], config: { tool: { isSectionsNotZones: false, zones: 2, zoneRanges: [0, 2, 4] } } }, 'sections-off', ['section.toggleZone|2'], [0, 0, 0, 0]],
+], async (name, how, id, sent, now) => { const m = program(how); assert.deepEqual([await m.act(id), m.sent, m.sections], [{ done: true, was: false }, sent, now]); }));
+
+test('without a line there is none to put back to its place', async () => { const m = program({ names: [''], op: { nudgeOffset: 0 } }); assert.equal((await m.act('line-zero')).done, false); });
 
 test('the rows that are skipped, tram lines, the nearest line, and the line back to its place', () => all([
   ['two rows', { tools: {} }, 'skip', 2, 2, ({ tools }) => tools.skipRows === 2], ['round again', { tools: { skipRows: 8 } }, 'skip', 1, 3, ({ tools }) => tools.skipRows === 1], ['none', { tools: { skipRows: 7 } }, 'skip-off', null, 3, ({ tools }) => tools.skipRows === 0],
