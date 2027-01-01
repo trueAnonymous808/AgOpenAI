@@ -14,7 +14,7 @@
      bounded: () => true,          // the field has a boundary; without it nothing is said about that
      said: () => ({text, at}),     // the last thing that the program told its driver, in the driver's language, and when (performance.now())
    });
-   await deeds.act('steer-on', { cm, until })   // until: performance.now() after which it is not wanted any more
+   await deeds.act('steer-on', { cm, until })   // until: Date.now() after which it is not wanted any more (performance.now() is another one in each page)
       -> { done: true, was: false }             // was: it was so already, nothing was sent
        | { done: false, why: 'control' | 'link' | 'late' | 'failed', said: 'AutoSteer not available - no active track' }
       with, where it is so: name (the line that is chosen now), cm (how far the line was shifted), stopped: true (the steering went off because of it),
@@ -152,7 +152,9 @@ const AgronikaDeeds = (() => {
       return refused(from);
     }
     const refused = (since, more) => { const s = said(); return { done: false, why: linked() ? 'failed' : 'link', ...(s && s.at >= since && s.text ? { said: String(s.text).slice(0, 300) } : {}), ...more }; };
-    async function act(id, { cm = null, until = performance.now() + WAIT } = {}) {
+    async function act(id, { cm = null, until = Date.now() + WAIT } = {}) {
+      // It comes from another page, so it is a time of day. From here on the time of day does not count: the GPS or the network may set it at any moment.
+      until = performance.now() + Math.min(until - Date.now(), WAIT);
       const no = (why, more) => ({ done: false, why, ...more });
       const asked = performance.now(), sees = sight(id);
       if (sees) { if (!sees.is) view.set(sees.to); return { done: true, was: sees.is }; }

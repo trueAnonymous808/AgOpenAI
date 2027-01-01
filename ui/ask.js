@@ -408,7 +408,7 @@ const AgOpenAI = (() => {
     function drop() { if (!asking) return; asking.dropped = true; asking = null; if (!talk) { record(false); rest(); } softly(false); }
     async function letGo() {
       let r = null;
-      try { r = await act('steer-off', { cm: null, until: performance.now() + SOON }); } catch { /* the program's page is gone */ }
+      try { r = await act('steer-off', { cm: null, until: Date.now() + SOON }); } catch { /* the program's page is gone */ }
       if (first) tiles();
       if (r?.done) return;
       const no = () => { if (first) below(`${first.deeds.tiles.steer}: ${first.deeds.text[r?.why] || first.deeds.text.failed}`); };
@@ -550,7 +550,7 @@ const AgOpenAI = (() => {
       move();
       let r = null;
       if (!under++) untold = [];
-      try { r = await act(d.back ? (/^sections-/.test(d.id) ? 'sections-back' : 'line-back') : d.id, { cm: d.cm ?? null, until: performance.now() + SOON }); } catch { /* the program's page is gone */ } finally { under--; }
+      try { r = await act(d.back ? (/^sections-/.test(d.id) ? 'sections-back' : 'line-back') : d.id, { cm: d.cm ?? null, until: Date.now() + SOON }); } catch { /* the program's page is gone */ } finally { under--; }
       if (!first) return;
       // What else came of it, or why it does not go.
       const w = first.deeds.text, also = [r?.stopped && w.stopped, ...(r?.ended || []).map(e => first.deeds[e].did), ...['contour', 'turning', 'bare'].map(x => r?.[x] && w[x])].filter(Boolean);

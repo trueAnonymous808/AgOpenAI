@@ -1,9 +1,20 @@
 # How AgOpenOS includes it
 
 Ready questions and "Why does it not steer?" are in AgOpenOS since 26.12.27.1. Since 26.12.28.1 (this repository at 92d7518) also free questions, what the program found out about the tractor,
-"Why does it weave?" and setting better values by a touch. **Not in it yet: asking by voice, its name, reading aloud, and operating the machine**, the last chapters here.
+"Why does it weave?" and setting better values by a touch. Asking by voice, its name and reading aloud are in it since 26.12.29, operating the machine since 26.12.31.1 (953f517).
 
-## What the next release needs for speaking
+**New since 953f517, and what AgOpenOS has to do for it**
+
+| What | Where | Without it |
+|---|---|---|
+| 765 subjects, fitting, sums, small talk | Nothing: `service/aoa/` and `knowledge/` are copied whole, `mind.bin` has 58 MB now | |
+| The simulator at a word | `sim` in `AgronikaDeeds.make`, "Operating the machine" | These four are not offered |
+| The map nearer, farther, tilted, from above | `view`, the same place | These four are not offered |
+| "No turn comes by itself: the field has no boundary" | `bounded`, the same place | It is not said |
+| One section, skipped rows, tram lines, the nearest line, the line back to its place | The new commands in the list that `publish-app.sh` checks; what `act` gives and takes goes through as it is | |
+| "What does the box say now?" | `box` in `ready()`, "What the control box says" | The state of the modules is told |
+
+## What speaking needed
 
 Naming a newer commit in `ASK_REF` is not enough: everything goes on as before, and nobody is told why.
 
@@ -282,6 +293,7 @@ const deeds = AgronikaDeeds.make({
   linked: () => connState === 'connected', mine: () => iHoldControl, said: () => heard,       // heard = { text: words(msg), at: performance.now() }
   sim: () => statusBar && { on: !!statusBar.simEnabled, speed: statusBar.simSpeedKph || 0, ten: !!statusBar.sim10x },
   view: { get: () => ({ scale: pxPerM, tilt: pitch, steep: MAX_PITCH }), set: v => { pxPerM = v.scale; pitch = v.tilt; } },
+  bounded: () => !!scene?.boundaries?.length,
 });
 let was = '', at = 0;                              // how it is: when it changes, and every two seconds
 setInterval(() => { const now = JSON.stringify(deeds.now()); if (now !== was || Date.now() - at > 2000) { was = now; at = Date.now(); parent.postMessage({ now: JSON.parse(now) }, SYSTEM); } }, 200);
@@ -298,7 +310,7 @@ act: (id, { cm, until }) => new Promise(yes => {   // answered by the message wi
 now: () => seenAt > Date.now() - 5000 ? seen : null,          // the last "now"; null when it is old: then there are no tiles
 ```
 
-- `until` is a time of `Date.now()`. What comes later is not done any more: the driver has long been told "no".
+- `until` is a time of `Date.now()`, since `performance.now()` is another one in each page; `act` takes it for two seconds at most. What comes later is not done any more: the driver has long been told "no".
 - A deed takes up to two seconds, a turn at the headland up to four, because it is told only when the program itself says that it is so.
 - `transport`, `tick`, `config`, `scene`, `connState` and `iHoldControl` belong to the program's page: `publish-app.sh` should check that they are still there, and that these commands are:
   `autosteer.toggle`, `section.master`, `section.manual`, `youturn.toggle`, `youturn.manualLeft`, `youturn.manualRight`, `track.nudgeLeft`, `track.nudgeRight`, `track.fineNudgeLeft`, `track.fineNudgeRight`, `track.snapPivot`,
@@ -308,7 +320,9 @@ now: () => seenAt > Date.now() - 5000 ? seen : null,          // the last "now";
   offered. `cm` is for one section which one it is, and for `skip` how many rows; the answer may have `few`, how many sections there are.
 - `sim` is new (31 December), and so is `statusBar` among what belongs to the page. With it the driver can switch the simulator on and off by a word, and while it is on make its tractor drive off and stop. `now()` then has
   `sim` and `simSpeed`: pass them on as they are. Without this line everything is as before, and these four are not offered.
-- Pass on what `act` was given and what it answers as they are. There is one more order, `line-back` (the last shift undone), and the answer may have `id`, `contour`, `idle`, `stopped`, `name`, `cm` and `said` beside `done`, `was` and `why`.
+- `bounded` is new: whether the field has a boundary. With `false` the answer to "automatic turns on" says that none will come by itself. `pick`, `simSpeed`, `view` and the rest of `now()` go through as they are.
+- Pass on what `act` was given and what it answers as they are. There are two more orders, `line-back` (the last shift undone) and `sections-back` (what was last done to all the sections), and the answer may have `id`, `contour`, `turning`, `bare`,
+  `ended`, `before`, `few`, `idle`, `stopped`, `name`, `cm` and `said` beside `done`, `was` and `why`.
 - `state().modules.steer` is looked at with "steering on": `false`, and not in the simulator, means that the driver is told that nothing is heard of the module.
 - Tried in the page of the real program (26.12.31.3) with its simulator: `real/deeds.mjs`, all of them. Not tried: the message to and fro between the two pages, which is AgOpenOS's.
 
