@@ -12,9 +12,10 @@ from . import aloud, cloud, deeds, findings, fit, joints, sums, local, name, rul
 PAGES = {"program", "ready", "wifi", "mobile", "wired", "screen", "region", "fields", "worklog", "usb", "together", "update", "service", "test", "power"}
 PROGRAM = ("steering", "gps", "work", "fields", "vehicle", "networks", "machine", "help")       # about this program itself
 HANDS = (*PROGRAM, "fitting", "electronics", "isobus")     # where somebody who looks in from far away can help
-TOPICS = ("steering", "gps", "work", "fields", "vehicle", "networks", "machine", "fitting", "electronics", "isobus", "fieldwork", "sums", "tractor", "safety", "soil", "crops", "weather", "help")
-SURE = 0.45         # one answer is shown at once only when it fits this well ...
-AHEAD = 1.8         # ... and so much better than the next. Otherwise the driver chooses.
+TOPICS = ("steering", "gps", "work", "fields", "vehicle", "networks", "machine", "fitting", "electronics", "isobus", "fieldwork", "sums", "tractor", "safety", "soil", "crops", "weather", "animals", "garden", "home", "health", "workshop", "nature", "help")
+# Measured in 33 languages with the 765 subjects (trial/questions-all.json and -third.json, mind/exam/wide.json): it answers 14 to 15 of 100 at once, 6 to 7 of 100 of these wrongly, as with 0.45 and 1.8 while there were 504.
+SURE = 0.5          # one answer is shown at once only when it fits this well ...
+AHEAD = 1.65        # ... and so much better than the next. Otherwise the driver chooses.
 LONGEST = 300       # signs of a question
 BACK = 1.0          # seconds until the memory of a voice that was just stopped is surely back
 QUEUE = 12               # seconds that one waits for another that is being written down

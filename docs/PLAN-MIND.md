@@ -6,7 +6,7 @@ a measure that was written down before anything was taught:
 | | What | Good enough when | Measured with |
 |---|---|---|---|
 | 1 | **Hears** its name | In cab noise at least 9 of 10 calls noticed in hu, en, de, pl, uk; wakes at most twice an hour by mistake | `listener/measure.py`, [PLAN-NAME.md](PLAN-NAME.md) |
-| 2 | **Understands** what is asked in free words | The first answer is right in 9 of 10, in **each** of the 33 languages | 126 questions in each language, 4,158 in all; with the 504 subjects of today 2,000 more |
+| 2 | **Understands** what is asked in free words | The first answer is right in 9 of 10, in **each** of the 33 languages | 126 questions in each language, 4,158 in all; with the subjects added since then 2,000 more |
 | 3 | **Talks**: keeps what was said before | 8 of 10 questions that only make sense after the last answer | 12 in each language |
 | 4 | **Is honest**: says when it does not know | 9 of 10 questions that no entry answers | 14 in each language |
 | 5 | **Reasons**: finds the cause from the state and the measured steering | 45 of 50 made-up faults | Made by a simulated tractor with that fault |
@@ -26,8 +26,8 @@ Where a good human helper could rightly give another answer too, the writer name
 
 ## Points 2 to 4: how it was taught, and how it did
 
-**What it is.** A network that reads 33 languages, eight layers deep, 56 MB, in a thread of its own in the page (`ui/mind.js`, plain JavaScript). It says for a sentence, together with the
-question that was answered before it, which of 507 things is meant: one of the 504 entries, "nothing that I know", "that did not help", or "say that again". So it chooses among checked answers
+**What it is.** A network that reads 33 languages, eight layers deep, 58 MB, in a thread of its own in the page (`ui/mind.js`, plain JavaScript). It says for a sentence, together with the
+question that was answered before it, which of 768 things is meant: one of the 765 entries, "nothing that I know", "that did not help", or "say that again". So it chooses among checked answers
 and can not make one up.
 
 What follows down to "With 504 subjects" was measured with the 126 entries of 26.12.28.1 to 26.12.31.1, a network of 44 MB.
@@ -69,6 +69,27 @@ none of the lessons. In no release yet.
 
 So four times as many subjects cost one in a hundred of the old ones, and it more often names a subject where it should say that it has none: of these 955 questions 24 got a wrong answer at once. The eight languages are to
 get more lessons. In the page an answer takes about half a second on a laptop, the slowest 1.2.
+
+**With 765 subjects.** The same evening 261 more came in: the animals of a farm, garden, orchard and vineyard, household, health, workshop, and why things in nature are as they are. The network was
+taught anew with all of them, nearly four hours on the laptop. In the same exam:
+
+| | 504 subjects | **765 subjects** |
+|---|---|---|
+| The older questions, 4,156: first answer right | 96.4 % | **96.0 %**, in no language under 90 (Slovenian) |
+| one of three | 99.4 % | 99.4 % |
+| The 1,972 of `exam/wide.json`: first answer right | 92.0 % | **92.5 %**; 5 languages are under 90, the least are Tamil and Vietnamese with 82 |
+| Asked why, 1,485 | 93.7 % | 92.6 % |
+| Leans on the answer before: older, 393, and newer, 261 | 91.9 % and 91.2 % | 92.9 % and 88.5 % |
+| Nothing answers it, and the network says so: older, 285, why, 218, and newer, 385 | 91.8 %, 88.3 % and 95.3 % | 93.3 %, **75.2 %** and 93.5 % |
+| The same as the page does it (see below): told so, and answered wrongly at once | 92 % and 24 of 955 | 92 % and 25 of 888 |
+
+What got worse are the questions that ask why and that nothing answers: many of them are about the kitchen, the house and the cow, where it knows something now and did not before. Half of these guesses are
+so unsure that the page does not say them, but 17 of the 218 got a wrong answer at once; in the other two groups it was 8 of 670. They need more lessons. There are fewer
+such questions in the exam than there were because the new subjects answer some: how long to boil an egg, why the evening sky is red. 19 were found only by looking at what the network had answered (10 have an
+answer, with 9 one could think either); without that correction the row of the network would be 91.1, 71.3 and 93.5 %.
+
+The exam was written before these 261 subjects and has no questions on them. 112 of our own, 72 Hungarian and 40 English, written by one who knew the names of the subjects and the lessons of ten of them: 103 got the
+right first answer. That is a small check in two languages, not an exam.
 
 **What the page does with it.** With a share of 50 % or more it answers at once and names what else may be meant; with less it asks "which do you mean?". Under 30 % it says that it does not know that, and names what lies nearest: of
 the lessons that were kept back the right one was among the three that it would have offered in 69 % from 30 to 40 %, and in 39 % below.

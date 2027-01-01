@@ -1237,7 +1237,7 @@ class Search(unittest.TestCase):
         ix = index("en")
         for text in ("", "   ", "?!", "🙂", "zzzz qqqq", "\x00\x01"):
             self.assertEqual(ix.find(text), [], repr(text))
-        self.assertLess(ix.find("How many moons has Jupiter?", least=0)[0][1], 0.2)
+        self.assertLess(ix.find("What is the capital of Peru?", least=0)[0][1], 0.2)
         self.assertLessEqual(len(ix.find("the " * 100000 + "field")), 3)
 
     def test_most_questions_find_their_entry(self):

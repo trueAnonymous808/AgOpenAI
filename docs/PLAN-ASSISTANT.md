@@ -40,7 +40,7 @@ think more slowly, than those. So it is measured by what a farmer needs, and it 
 | 8 | The wheel angle, the tilt, the power to the motor, the sensor that feels the hand, and silence are told in plain words. The voltage, the switches and the version are not yet |
 | 9 | Not reached with a free language model, and so none is built in: see below |
 | 10 | In writing: 92 of 100 second questions in 33 languages are understood from what was answered before (654 questions). In no release yet: [PLAN-MIND.md](PLAN-MIND.md) |
-| 12 | Of 955 questions that nothing answers 92 of 100 are told so, and 24 got a wrong answer at once. What is less sure than 30 % is no longer offered as if it were known |
+| 12 | Of 888 questions that nothing answers 92 of 100 are told so, and 25 got a wrong answer at once (with 765 subjects; with 504 it was 24 of 955). What is less sure than 30 % is no longer offered as if it were known |
 | 3, 11 | Not measured yet. How it sounds only people can tell |
 
 ## Free questions: what was tried
