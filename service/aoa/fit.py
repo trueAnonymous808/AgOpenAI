@@ -25,6 +25,10 @@ OTHERS = frozenset("or nor oder noch of vagy se sem ou ni o ne sau nici ani lub 
 # Of what a number is, when it is no pin: "12 volts".
 OF = re.compile(r"[\s\-\u2010-\u2013]*(?:(?:vol[tţțd]|wolt|vôn|вол[ьт]|વોલ્ટ|வோல்ட்|وولٹ|amp|ампер|એમ્પ|ஆம்ப|ایمپ|ohm|ом|watt|ma|mm|cm)\w*|%|°|ボルト|伏|アンペア|安)", re.I)
 OR = re.compile(r"\s*(?:[^\W\d]{1,8}|[-\u2010-\u2013/,])?\s*\d+(?:[.,]\d+)?" + OF.pattern, re.I)          # "12 or 24 volts"
+# A plug, and a row of its pins, in all languages: "the 23 pin plug" is none of the pins, and "the third pin in row 2" is not the third.
+PLUG = re.compile("|".join(map(fold, """ampseal plug connector stecker steckverbinder buchse csatlakoz dugó dugasz connecteur prise fiche conector enchufe connettor spina ficha tomada wtyczk złącz gniazd разъем разъём штекер коннектор конектор роз'єм розʼєм роз’єм роз єм куплунг съединител konektor zástrčk priključ vtič utikač mufa mufă fișă stekker stik konnektor
+    kontaktdon stickpropp liitin liitti pistoke pistik jungt kištuk savienotāj spraudn soket fiş phích giắc đầu コネクタ プラグ カプラ 插头 连接器 接头 插座 પ્લગ કનેક્ટર பிளக் கனெக்டர் இணைப்பி پلگ کنیکٹر""".split())))
+ROW = "row reihe sor rangée fila hilera fileira linha rând rij række rekke rad rivi rida reas eil rind rząd rzęd řad vrst red ред ряд sıra hàng 列 排 行 હરોળ வரிசை قطار".split()
 BEFORE, AFTER = rf"(?:(?<![\w{VOWELS}])|(?<=[{SIGNS}]))", rf"(?![\w{VOWELS}])"
 
 
@@ -38,9 +42,11 @@ class Fit:
     def __init__(self, data, texts):
         self.data, self.texts = data, texts
         begins = lambda word: (r"(?<!\d)(?<!\d[.,])" if word[:1].isdigit() else "" if _sign(word) else BEFORE) + re.escape(fold(word))         # "4 board" is no part of "2.4 board"
-        self.no, self.no_after = ({fold(w) for w in texts["words"][k]} for k in ("no", "no-after"))
+        # "there": ends what a "not" behind it can be said of, "motor var valf yok"; only words that are not said with a "not" beside them
+        self.no, self.no_after, self.there = ({fold(w) for w in texts["words"][k]} for k in ("no", "no-after", "there"))
         self.pull = re.compile("|".join(re.escape(fold(w)) for w in texts["words"]["pull"]))
         self.words = {w: re.compile("|".join(map(begins, all_))) for w, all_ in texts["words"].items() if all_}
+        self.boards = {b: re.compile(rf"(?:{self.words[b].pattern})(?:[.,]\d(?!\d))?") for b in ("v4", "v2")}          # "AiO v4.5" is a v4
         # "Version 4.5", "AiO 2", "v5", "4.5-ös panel", or nothing but "4.5". With the word for the board only what is no whole number: "the board, 5 volts" is none.
         version, board = ("(?:" + "|".join(map(begins, texts["words"][w])) + r")[^\W\d]*" for w in ("version", "board"))
         whole, part, end, small = r"([1-9])(?:[.,]\d)?", r"([1-9])[.,]\d", r"(?![.,]?\d)", r"(?:\s?(?!v\b|volt|в\b|вольт)[^\W\d]{1,4})?"
@@ -58,17 +64,23 @@ class Fit:
             words = {k: "|".join(stem(way(w)) for w, n in all_ if n == k and " " not in w) for k in (1, 2, 3, 20)}
             if words[20]:
                 self.teens.append((way, [(re.compile(rf"(?<!\w)(?:(?:{words[20]})[\s-]+(?:[^\W\d]{{1,3}}\s+)?(?:{words[k]})|(?:{words[k]})\s+[^\W\d]{{1,3}}\s+(?:{words[20]}))"), 20 + k) for k in (1, 2, 3) if words[k]]))
+        number = "(?:" + "|".join(re.escape(w) for w in sorted({fold(w) for w, _ in all_}, key=len, reverse=True)) + ")" + ("" if any(_sign(w) for w, _ in all_) else AFTER)
         # "Teensy pin 23": the small computer has pins of its own.
         pin = self.words["pin"].pattern
-        self.own = re.compile(rf"{COMPUTER}(?:'s)?[\s-]*(?:(?:{pin})|\d{{1,2}}(?![\d.,])\W?\w{{0,4}}\s+(?:{pin}))|(?:{pin})[^\W\d]*\W*\d{{1,2}}\W+(?:[^\W\d]{{1,3}}\W+){{0,2}}{COMPUTER}(?!\w|\s*\d)")
+        self.own = re.compile(rf"{COMPUTER}(?:'s)?(?:\s*4[.,]\d(?!\d))?[\s-]*(?:(?:{pin})|(?:\d{{1,2}}(?![\d.,])\W?\w{{0,4}}|{number})\s+(?:{pin}))|(?:{pin})[^\W\d]*\W*\d{{1,2}}\W+(?:[^\W\d]{{1,3}}\W+){{0,2}}{COMPUTER}(?!\w|\s*\d(?![.,]\d)|\s*\d[.,]\d\s+[^\W\d])")
+
+        row = BEFORE + "(?:" + "|".join(re.escape(fold(w)) for w in ROW) + r")[^\W\d]{0,4}"
+        self.row = re.compile(rf"{row}[\s.:#-]*(?:\d|{BEFORE}{number})|(?<![\d.,])\d{{1,2}}[\W_]{{0,2}}[^\W\d]{{0,3}}[\W_]?{row}|{BEFORE}{number}[\s-]*{row}")
+        # "The 23 pin plug", "der 23-polige Stecker"; "контакт" without an end is the 23rd one.
+        self.plugs = re.compile(rf"(?<![\d.,])23[\s\u2010-\u2013-]*(?:(?!контакт(?!\w))(?:{pin})|pol|пол)")
 
     def _board(self, text):
         """The boards that are named in it, as (board, begin, end), and the text without that, as long as before: a version is no pin."""
         blank = lambda m: (" . " if len(m[0]) > 2 else ". ")[:len(m[0])].ljust(len(m[0]))
         text, said = TEENSY.sub(blank, text), []
         for board in ("v4", "v2"):
-            said += [(board, *m.span()) for m in self.words[board].finditer(text)]
-            text = self.words[board].sub(blank, text)
+            said += [(board, *m.span()) for m in self.boards[board].finditer(text)]
+            text = self.boards[board].sub(blank, text)
         for way in self.version:
             if not said or way is self.version[0]:
                 said += [({"4": "v4", "2": "v2"}.get(m[1], "else"), *m.span()) for m in way.finditer(text)]
@@ -77,8 +89,11 @@ class Fit:
 
     def told(self, text, one=False):
         """{"frame": "joint", ...}: what the driver says that there is on the tractor. one: in a question like "Motor or valve?" neither is what there is."""
-        text, out = " ".join(fold(text).split()), {}
+        text, out = re.sub("(?<!没)有", ",", " ".join(fold(text).split())), {}
         hits = self._board(text)[0] + [(w, *m.span()) for ask, ways in self.data["hear"].items() if ask != "board" for w in ways if w in self.words for m in self.words[w].finditer(text)]
+        for _, _, end in hits:          # "szelep nincs motor van": the "not" belongs to the first, and the second is there
+            if (no := re.compile(r"\w*\s+([\w']+)(\s+)").match(text, end)) and no[1] in self.no_after and (b := next((b for _, a, b in hits if a == no.end()), None)) and (word := re.compile(r"\w*\s+(\w+)").match(text, b)) and word[1] in self.there:
+                text = text[:no.start(2)] + "," + text[no.start(2) + 1:]
         there = {w for w, begin, end in hits if self._there(text, begin, end, w, hits)}
         for ask, ways in self.data["hear"].items():         # the surer word stands first: a "Keya motor" is not just any motor
             said = [w for w in ways if w in there]
@@ -112,7 +127,9 @@ class Fit:
         if self.no & set(re.sub(r"[^\w\s']", " ", before).split()[-NEAR:]):
             return False
         for m in list(re.finditer(r"[\w']+", after))[:NEAR + 1]:          # a "not" behind it, but for that of another part: "a motor and not a valve"
-            if m[0] in self.no_after and not any(end + m.end() <= a < stop for _, a, _ in hits):
+            if m[0] in self.there:
+                break
+            if m[0] in self.no_after and not (self.no and any(end + m.end() <= a < stop for _, a, _ in hits)):
                 return False
         return True
 
@@ -120,20 +137,28 @@ class Fit:
         """The number of a pin in a question, None when there is none, or more than one. "Twelve volts" are no pin, and "a motor" is not pin one."""
         for volts, sign in ((" volt", "Vv\u0412"), (" amp", "Aa\u0410")):         # "12 V" and "12v"; a small letter by itself is a word in many languages
             text = re.sub(rf"(?<=\d)(?:\s?[{sign[0]}{sign[2]}]|{sign[1]})(?![^\W\u3040-\u30ff\u4e00-\u9fff])", volts, text)
-        if self.own.search(fold(text)):
+        if self.own.search(fold(text)) or self.row.search(fold(text)) or self.plugs.search(fold(text)) and PLUG.search(fold(text)):
             return None
         text = rest if (rest := self._board(fold(text))[1]) != fold(text) else text
         named, words = self.words["pin"].search(fold(text)), len(WORD.findall(text))
         short = len(re.findall(r"[^\W_]", text)) <= 6 if _sign(text) else words <= 3
-        found = {int(m[0]) for m in re.finditer(r"(?<![\d.,])\d+(?![\d]|[.,]\d)", text) if not OF.match(text, m.end()) and not (OR.match(text, m.end()) and not self._behind(text, m.start()))}
+        digits = [m for m in re.finditer(r"(?<![\d.,])\d+(?![\d]|[.,]\d)", text) if not OF.match(text, m.end()) and not (OR.match(text, m.end()) and not self._behind(text, m.start()))]
+        # "The third pin on the 2 wire sensor": a number in digits that is not at the word for a pin counts only where none in letters is.
+        said = self._in_words(text, True) if named and digits and not any(self._at_pin(text, m) for m in digits) else set()
+        found = said or {int(m[0]) for m in digits}
         found = {n for n in found if named or short or n > 4}               # "the two cables", "2 motors"
-        for way, all_ in () if found or not (named or short) else self.teens:
+        if not found and (named or short):
+            found = self._in_words(text, named)
+        return found.pop() if len(found) == 1 and max(found) <= 23 else None
+
+    def _in_words(self, text, named):
+        """The numbers that are written in letters, and can be that of a pin."""
+        found = set()
+        for way, all_ in self.teens:
             for pattern, n in all_:
                 if any(not OF.match(way(text), m.end()) and (not named or self._at_pin(way(text), m)) for m in pattern.finditer(way(text))):
                     found.add(n)
-        if found:
-            return found.pop() if len(found) == 1 and max(found) <= 23 else None
-        for way, all_ in () if found or not (named or short) else self.numbers:
+        for way, all_ in () if found else self.numbers:
             text = way(text)
             for word, n in all_:
                 pattern = re.escape(word) if _sign(word) else BEFORE + re.escape(word) + AFTER
@@ -141,8 +166,7 @@ class Fit:
                     if any(not OF.match(text, m.end()) and (self._at_pin(text, m) if named else fold(word) not in ARTICLES) for m in hits):
                         found.add(n)
                     text = re.sub(pattern, " . ", text)
-        found = {n for n in found if 1 <= n <= 23}
-        return found.pop() if len(found) == 1 else None
+        return {n for n in found if 1 <= n <= 23}
 
     def _behind(self, text, at):
         """Does the word for a pin stand right before it? "Pin 5 and 12 volts" names a pin."""

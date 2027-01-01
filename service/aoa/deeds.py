@@ -32,16 +32,23 @@ TWIN = ("start", "\u0441\u0442\u0430\u0440\u0442")          # "stop steering" wa
 PLAIN, APART = 12, 3     # one sign wrong in so many, and every other deed so much further away: these are done at once all the same. They start neither steering nor a turn nor spraying
 # "Not" makes the opposite of it. In Czech and its neighbours it is a part of the word, too, and there far enough away.
 NOT = {"bg": "не недей недейте", "cs": "ne není", "da": "ikke", "de": "nicht kein keine", "en": "not don no never", "es": "no", "et": "ei ära ärge mitte", "fi": "ei älä älkää", "fr": "ne pas n", "gu": "નહીં ના ન", "hr": "ne nije nemoj nemojte", "hu": "ne nem",
-       "it": "non", "lt": "ne", "lv": "ne nav", "nl": "niet geen", "no": "ikke", "pl": "nie", "pt": "não", "pt-BR": "não", "ro": "nu", "ru": "не", "sk": "nie ne", "sl": "ne ni nikar", "sr": "ne nije nemoj nemojte", "sv": "inte ej",
+       "it": "non no", "lt": "ne", "lv": "ne nav", "nl": "niet geen", "no": "ikke", "pl": "nie", "pt": "não", "pt-BR": "não", "ro": "nu", "ru": "не", "sk": "nie ne", "sl": "ne ni nikar", "sr": "ne nije nemoj nemojte", "sv": "inte ej",
        "ta": "வேண்டாம் இல்லை", "tr": "değil", "uk": "не", "ur": "نہیں مت نہ", "vi": "không đừng chớ"}
 DENSE = ("ja", "zh-Hans")                # written without spaces
 NOT_IN = {"ja": ("ない", "しな", "なくて", "無し", "るな", "くな", "すな", "つな"), "zh-Hans": ("别", "不", "勿", "没")}          # there it is looked for as a sign
 # "Nevypni" is "do not switch off" in one word, and so is "kapatma". What is left without that has to be a word of an order.
 NOT_WITH = {"cs": r"ne(.+)", "sk": r"ne(.+)", "lv": r"ne(.+)", "lt": r"ne(.+)", "tr": r"(.+?)(?:m[ae](?:y[ıi]n(?:[ıi]z)?)?)"}
+AGAIN = {"cs": "zapínej zapínejte vypínej vypínejte", "sk": "zapínaj zapínajte vypínaj vypínajte"}          # the other form of the word, which these languages use with "not"
 NUMBER = {search.plain(w) for w in "nolu numara numaralı num no number nummer numero número numéro номер நம்பர் எண் નંબર નંબરનું નંબરના نمبر".split()}          # "2 numaralı bölüm" is "section number 2"
 # So far one section and more of them are the same word: "2 szakaszt". Where the word is another one, "2 секцию" can only be the second.
-ONE_FORM = {"hu": 99, "tr": 99, "gu": 99, "ur": 99, "ta": 99, "pl": 4, "cs": 4}
-SIGN = re.compile(r"(?<!\w)(?:n[or]|num|nro|č|št|br|бр|nº|n\.?\s?[ºo°]|№|#)(?!\w)\.?\s*(?=\d)", re.I)
+ONE_FORM = {"hu": 99, "tr": 99, "gu": 99, "ur": 99, "ta": 99, "cs": 99, "lv": 99, "pl": 4}
+SIGN = r"(?<!\w)(?:n\.?\s?[º°]|n\.\s?o|no(?=\.)|(?<=section )no|nr|num|nro|č|št|br|бр|№|#)(?![^\W\d])\.?\s*(?=\d)"          # "no" alone is "not", too: "no 3 cm left"
+# "Switch on!" is a yes only where it was asked whether to switch on.
+YES_ON = {"bg": ("включвай", "включи"), "lt": ("įjunk",), "lv": ("ieslēdz",), "ru": ("включай", "включи"), "uk": ("вмикай", "увімкни")}
+# "5 cm too far left" tells where it is, and not where to go.
+TOO = {"bg": "твърде прекалено", "cs": "příliš moc", "da": "for", "de": "zu", "en": "too", "es": "demasiado", "et": "liiga", "fi": "liian", "fr": "trop", "gu": "વધારે વધુ", "hr": "previše", "hu": "túl túlságosan", "it": "troppo", "lt": "per", "lv": "pārāk",
+       "nl": "te", "no": "for", "pl": "za zbyt", "pt": "demasiado demais", "pt-BR": "demais", "ro": "prea", "ru": "слишком", "sk": "príliš", "sl": "preveč", "sr": "previše", "sv": "för", "ta": "அதிகமாக அதிகம்", "tr": "fazla çok", "uk": "занадто надто", "ur": "زیادہ", "vi": "quá"}
+TOO_IN = {"ja": ("すぎ", "過ぎ"), "zh-Hans": ("太", "过于", "偏左", "偏右")}
 SEVERAL = ("个", "個", "段", "分段", "つ")
 LONG = "0n"              # stands for a length
 NEARLY = 2               # signs: so little apart, two words sound nearly the same
@@ -110,6 +117,9 @@ class Deeds:
                         self.alike.setdefault("".join(kept).replace(LONG, ""), (deed, kept))
         self.with_not = re.compile(NOT_WITH[lang]) if lang in NOT_WITH else None
         self.vocabulary = {w for _, kept in self.ways.values() for w in kept} - {LONG}
+        self.forms = self.vocabulary | set(search.words(AGAIN.get(lang, "")))
+        self.too = set(search.words(TOO.get(lang, ""))) - self.vocabulary - set(self.drop)
+        self.yes_on = {"".join(search.words(w)) for w in YES_ON.get(lang, ())}
         self.alike = {key: (deed, self._denied(kept)) for key, (deed, kept) in self.alike.items()}
         self.near_by = {}                # the same by what is quickly looked at: which "not" and how many signs; and for each its different signs, as bits
         self.bits = {c: 1 << i for i, c in enumerate(sorted({c for key in self.alike for c in key}))}
@@ -123,6 +133,7 @@ class Deeds:
         self.units = {joined(w): name for name in ("cm", "in") for w in know.get(name, [])}
         either = lambda all_: "|".join(sorted(map(re.escape, all_), key=len, reverse=True)) or "(?!)"
         begins, ends = ("", "") if self.dense else (r"(?<![\w\u0900-\u0dff])", r"(?![\w\u0900-\u0dff])")            # in Indian writings the sign of a vowel is no letter to \w: "six" is no beginning of "leave out"
+        self.sign = re.compile(rf"{SIGN}(?!\d+\s*(?:{either({x for name in ('cm', 'in') for u in know.get(name, []) for x in (u, joined(u))})})(?!\w))", re.I)
         self.length = re.compile(rf"{begins}(?:(\d+(?:p\d+)?)|({either(self.numbers)}){said.END.get(lang, '')})(?:\s*({either(self.units)}){ends}|{ends})")
 
         # "Three", "third" and "3rd" are the same section.
@@ -141,9 +152,11 @@ class Deeds:
             key = key.replace(w, "")
         return [key]
 
-    def answer(self, text):
-        """True for a plain yes, False for a plain no, None for anything else."""
+    def answer(self, text, asked=None):
+        """True for a plain yes, False for a plain no, None for anything else. asked: the deed that it was asked about."""
         words = search.words(text)
+        if asked and asked.endswith("-on") and "".join(words) in self.yes_on:
+            return True
         whole = self.answers.get("".join(words), self.answers.get("".join(self._kept(words)) or None))
         if whole is None and words and len(each := {self.answers.get(w) for w in words}) == 1:
             whole = each.pop()
@@ -158,7 +171,7 @@ class Deeds:
         """Which "not" is in it. With another one it is no slip of the ear or the finger, but the opposite."""
         if self.dense:
             return frozenset(w for w in self.not_in if w in "".join(kept))
-        return frozenset(self.nots.intersection(kept)) | {"-" for w in kept if self.with_not and (m := self.with_not.fullmatch(w)) and (m[1] in self.vocabulary or w not in self.vocabulary and len(m[1]) > SMALL and any(off(v, m[1], 1) <= 1 for v in self.vocabulary))}
+        return frozenset(self.nots.intersection(kept)) | {"-" for w in kept if self.with_not and (m := self.with_not.fullmatch(w)) and (m[1] in self.forms or w not in self.vocabulary and len(m[1]) > SMALL and any(off(v, m[1], 1) <= 1 for v in self.forms))}
 
     def _which(self, text, joined, m):
         """Is it which one, "the second section" and "section two", or how many, "two sections"? None: how many, but beside what is counted, where it may be either."""
@@ -167,7 +180,7 @@ class Deeds:
         else:
             which = m[2] not in self.many
         if self.dense:
-            return bool(which) or joined[:m.start()].endswith("第") or joined.startswith("つ目", m.end()) or (None if joined.startswith(SEVERAL, m.end()) else False)
+            return bool(which) or joined[:m.start()].endswith("第") or bool(re.match(r"\w?目", joined[m.end():])) or (None if joined.startswith(SEVERAL, m.end()) else False)
         return bool(which) or (None if (not m[1] or int(m[1]) <= ONE_FORM.get(self.lang, 0)) and set(joined[m.end():].split()[:1]) & self.nouns else False)
 
     def _another_end(self, kept, deed):
@@ -242,14 +255,15 @@ class Deeds:
         """{"id": deed, "cm": how far, or how many (COUNTED), or None, "sure": do it, or ask first}; None when it is no deed. sim: the simulator is on, or off; None where the page can not say.
         doubt: the words that the recogniser was not sure of. view: the page can bring the map nearer and tilt it."""
         found = self._heard(text, inches, sim, view)
+        if found and found["id"] in ("line-left", "line-right") and (self.too.intersection(search.words(text)) or any(t in text for t in TOO_IN.get(self.lang, ()))):
+            return None
         if found and found["sure"] and doubt and found["id"] not in OFF and self._other(self._words(text), {w for d in doubt for w in self._words(d)}, found["id"]):
             found["sure"] = False
         return found
 
-    @staticmethod
-    def _words(text):
+    def _words(self, text):
         """"right10 cm" is "right 10 cm", 2.5 stays one number, and "no. 3" is just 3."""
-        text = SIGN.sub(" ", text)
+        text = self.sign.sub(" ", text)
         return search.words(re.sub(r"(?<=\d)[.,](?=\d)", "p", re.sub(r"(?<=[^\W\d_])(?=\d)", " ", text)))
 
     def _heard(self, text, inches, sim, view):
@@ -289,7 +303,7 @@ class Deeds:
                 return {"id": way[0], "cm": cm, "sure": way[0] in OFF or not asks and not (cm and any(strange)) and not (way[0] in MOVES and any(w.startswith(TWIN) for w in kept))}          # inches where all else is metric: heard wrong, more likely
         # Nearly "the third section off": looked for before the rest, or "third" would be a mistake in "the sections off".
         if counted and not asks and (size := len("".join(counted))) >= SHORT and (order := self._near(counted, True, size // ASKED, hidden | set(ALL) - set(COUNTED))) and 0 < many[0] <= COUNTED[order[0][1]]:
-            return None if len(order) > 1 and order[1][0] == order[0][0] else {"id": order[0][1], "cm": many[0], "sure": False}
+            return None if len(order) > 1 and order[1][0] == order[0][0] or order[0][1] == "skip" and (fits or numbers)[0][2] else {"id": order[0][1], "cm": many[0], "sure": False}
         hidden |= set(COUNTED)
         kept, cm = tried[-1]
         size = len("".join(kept))

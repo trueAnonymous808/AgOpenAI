@@ -23,7 +23,7 @@
    cm is how far a line is shifted, in cm. For one section it is which one, for the rows that are skipped in a turn how many.
    docs/PLAN-DEEDS.md says why it is as it is. */
 const AgronikaDeeds = (() => {
-  const WAIT = 2000, PLANS = 4000, LOOK = 50, SETTLE = 300, HEARD = 1000, HOLDS = 600, MOST = 200, STEPS = 40, KMH = 8, ZOOM = 1.7, NEAREST = 200, FARTHEST = 0.2;       // ms until the program has to have told it back; a turn is looked for first; between two looks; until what was sent has had its effect; after the program's words, then they were its no; so long the steering has to have stayed on; cm; so many touches of a button at most
+  const WAIT = 2000, NEXT = 3000, PLANS = 4000, LOOK = 50, SETTLE = 300, HEARD = 1000, HOLDS = 600, MOST = 200, STEPS = 40, KMH = 8, ZOOM = 1.7, NEAREST = 200, FARTHEST = 0.2;       // ms until the program has to have told it back; so long the next one waits for it; a turn is looked for first; between two looks; until what was sent has had its effect; after the program's words, then they were its no; so long the steering has to have stayed on; cm; so many touches of a button at most
 
   function make({ send, tick, config, flags = () => null, sim = null, linked, mine, view = null, said = () => null }) {
     const op = () => tick()?.op || {}, tools = () => tick()?.tools || {};
@@ -146,13 +146,21 @@ const AgronikaDeeds = (() => {
       }
       if (!mine()) return no('control');
       if (Date.now() > until) return no('late');
+      // One after the other: what comes while the program still takes on the one before waits for that.
+      if (busy === id || leaving && id === 'steer-on') return no('failed');        // the same once more at the same moment: a finger that shook; and it is going off
+      const from = Date.now();
+      while ((busy || leaving) && performance.now() - asked < NEXT) await look();
+      if (busy || leaving) return no('late');
+      until += Date.now() - from;
+      if (id === 'steer-on' && offAt >= asked) return no('failed');
+      if (!linked() || !tick()) return no('link');
       const back = id === 'line-back';
       if (back && last) { id = undo(); cm = last.cm; }
       // In contour mode the line is not followed, and the program has no button for it then. Shifted all the same, it would lie wrong without a word when contour is off again.
       if (/^line-/.test(id) && op().contour) return no('failed', { contour: true });
       const p = typeof id === 'string' ? plan(id, cm) : null;
       if (p && 'few' in p) return no('failed', p.few ? { few: p.few } : {});
-      if (!p || busy || leaving || p.busy) return no('failed');
+      if (!p || p.busy) return no('failed');
       const steered = !!op().autoSteer, since = performance.now();
       const end = more => ({ ...more, ...(p.more || {}), ...(p.name ? { name: name() } : {}), ...(back ? { id } : {}), ...(p.half && op().moduleNotSteering ? { idle: true } : {}), ...(steered && !op().autoSteer ? { stopped: true } : {}) });
       if (p.is) return end({ done: true, was: true });

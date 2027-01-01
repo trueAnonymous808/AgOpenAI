@@ -300,6 +300,50 @@ class Taken(unittest.TestCase):
         self.check(("en", "sum-round", "radius 2 m, length 5 m", {"across": 4, "length": 5}), ("hu", "sum-round", "sugara 2 m, hossza 5 m", {"across": 4, "length": 5}), ("de", "sum-round", "Radius 2 m, Länge 5 m", {"across": 4, "length": 5}), ("en", "sum-round", "diameter 2 m, length 5 m", {"across": 2, "length": 5}))
 
 
+class Third(unittest.TestCase):
+    """What was worked out wrong, and is not any more."""
+    sums = {lang: Sums(texts.read(KNOW / "sums" / f"{lang}.json"), lang, texts.read(KNOW / "deeds" / f"{lang}.json").get("count", [])) for lang in LANGS}
+
+    def numbers(self, lang, id_, text, have=None):
+        s = self.sums[lang]
+        got = s.card(id_, (have or {}) | s.heard(id_, text, have))
+        return [f["value"] for f in got["fields"]]
+
+    def test_one_number_in_the_place_of_another(self):
+        on = {"length": [300, "m"], "width": [200, "m"]}
+        for lang, text, want in (("en", "400 long and 200 wide", [400, 200]), ("en", "200 wide and 400 long", [400, 200]), ("en", "300 by 250", [300, 250]), ("en", "not 300 but 400", [400, 200]), ("en", "change 200 to 250", [300, 250]), ("en", "400 instead of 300", [400, 200]), ("hu", "400 hosszú és 200 széles", [400, 200]), ("hu", "nem 300, hanem 400", [400, 200]), ("hu", "300 helyett 400", [400, 200]),
+                                 ("de", "Länge 400, Breite 200", [400, 200]), ("de", "nicht 300, sondern 400", [400, 200]), ("en", "make it 250 wide", [300, 250])):
+            self.assertEqual(self.numbers(lang, "sum-area", text, on), want, (lang, text))
+        self.assertEqual(self.numbers("en", "sum-tank", "4000 litre tank and 200 litres per hectare", {"tank": [3000, "l"], "spray": [200, "l/ha"], "area": [30, "ha"]}), [4000, 200, 30])
+        self.assertEqual(self.numbers("en", "sum-dry", "25 to 15 percent", {"mass": [20, "t"], "wet": [25, "%"], "dry": [14, "%"]}), [20, 25, 15])
+
+    def test_a_number_in_the_name_of_a_field(self):
+        for lang, text in (("en", "350 seeds per m2, thousand grain weight 45 g, 90 percent"), ("pl", "masa tysiąca nasion 45 g 350 nasion na metr 90 procent"), ("bg", "350 семена, маса на 1000 семена 45 грама, 90 процента"), ("hu", "350 szem, ezerszemtömeg 45 gramm, 90 százalék")):
+            self.assertEqual(self.numbers(lang, "sum-seed", text), [350, 45, 90], (lang, text))
+        for lang, text in (("en", "from one nozzle 0.8 litres a minute, 8 km/h, 50 cm"), ("hu", "egy fúvóka 0,8 liter percenként 8 km per óra 50 centi"), ("de", "eine Düse gibt 0,8 Liter pro Minute, 8 km/h, 50 cm")):
+            self.assertEqual(self.numbers(lang, "sum-spray", text), [0.8, 8, 50], (lang, text))
+
+    def test_a_radius_and_a_height(self):
+        for lang, text in (("en", "radius 2 m height 3 m"), ("hu", "3 méter magas 2 méter a sugara"), ("de", "Radius 2 m Höhe 3 m"), ("pl", "promień 2 m wysokość 3 m"), ("uk", "радіус 2 м висота 3 м")):
+            self.assertEqual(self.numbers(lang, "sum-round", text), [4, 3], (lang, text))
+
+    def test_two_measures_or_one(self):
+        for lang, id_, text, want in (("en", "sum-area", "a field 1 km 200 m wide", [1, 200]), ("hu", "sum-area", "1 km 200 m széles", [1, 200]), ("en", "sum-gain", "8 km 6 m", [8, 6]), ("en", "sum-slip", "20 m 18", [20, 18]), ("en", "sum-gain", "6 metres 12", [12, 6]), ("en", "sum-area", "25 metres 80", [25, 80]),
+                                      ("en", "sum-area", "a field 400 long 20 m 50 wide", [400, 20.5]), ("en", "sum-slip", "100 and 85", [100, 85]), ("en", "sum-passes", "300 and 6", [300, 6]), ("en", "sum-dry", "20 t 25 to 14", [20, 25, 14]), ("hu", "sum-dry", "20 tonna 25-ről 14-re", [20, 25, 14]), ("vi", "sum-area", "dài 300 rộng 200 là bao nhiêu", [300, 200])):
+            self.assertEqual(self.numbers(lang, id_, text), want, (lang, text))
+
+    def test_from_so_much_to_so_much(self):
+        for lang, text, want in (("en", "300 to 400 m long and 200 wide", [None, 200]), ("hu", "kétszáz-háromszáz méter hosszú 100 széles", [None, 100]), ("de", "200 bis 300 Meter lang 100 breit", [None, 100])):
+            self.assertEqual(self.numbers(lang, "sum-area", text), want, (lang, text))
+        self.assertEqual([[bare(x) for x in pair] for pair in self.sums["en"].same("5-6 acres")], [["5 ac", "2.02 ha"], ["6 ac", "2.43 ha"]])
+        self.assertEqual([[bare(x) for x in pair] for pair in self.sums["de"].same("10 bis 20 °C")], [["10 °C", "50 °F"], ["20 °C", "68 °F"]])
+
+    def test_a_bale_is_no_tonne(self):
+        for lang, text in (("en", "3 trailers from 8 ha"), ("en", "60 rolls from 8 ha"), ("hu", "60 bála 8 hektárról"), ("hu", "3 pótkocsi 8 hektárról"), ("de", "60 Rundballen von 8 Hektar"), ("fr", "60 bottes sur 8 hectares"), ("es", "60 pacas de 8 hectáreas"), ("it", "3 rimorchi da 8 ettari"), ("pl", "60 bel z 8 hektarów"), ("cs", "3 vleky z 8 hektarů"), ("ru", "60 тюков с 8 гектаров"),
+                           ("uk", "3 причепи з 8 гектарів"), ("nl", "3 wagens van 8 hectare"), ("ro", "3 remorci de pe 8 hectare"), ("tr", "60 balya 8 hektar")):
+            self.assertEqual(self.numbers(lang, "sum-crop", text), [None, 8], (lang, text))
+
+
 class Fitted(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -333,6 +377,21 @@ class Fitted(unittest.TestCase):
         for lang, text, want in (("en", "I have no Keya motor, I have a hydraulic valve", {"drive": "valve"}), ("en", "Not two antennas, only one antenna", {"roof": "one"}), ("en", "I have no Keya motor but a hydraulic valve", {"drive": "valve"}), ("hu", "Nincs Keya motorom, hidraulikus szelep van", {"drive": "valve"}),
                                  ("hu", "Nem két antennám van, hanem egy antennám", {"roof": "one"}), ("de", "Kein Keya-Motor, ein Ventil", {"drive": "valve"}), ("tr", "Keya motorum yok, hidrolik valf var", {"drive": "valve"}), ("ja", "Keyaのモーターはありません。油圧バルブです", {"drive": "valve"}), ("en", "I have a Keya motor", {"drive": "keya"})):
             self.assertEqual(self.all[lang].told(text), want, (lang, text))
+
+    def test_neither_nor(self):
+        for lang, text, want in (("en", "neither a motor nor a valve", {}), ("de", "weder Motor noch Ventil", {}), ("pl", "ani silnika ani zaworu", {}), ("cs", "ani motor ani ventil", {}), ("hr", "ni motor ni ventil", {}), ("ro", "nici motor nici supapă", {}), ("nl", "noch een motor noch een klep", {}), ("hu", "sem motor sem szelep", {}),
+                                 ("hu", "szelep nincs motor van", {"drive": "motor"}), ("hu", "motorom nincs szelepem van", {"drive": "valve"}), ("hu", "motor van szelep nincs", {"drive": "motor"}), ("tr", "valf yok motor var", {"drive": "motor"}), ("fi", "moottori ja venttiili ei ole", {}), ("nl", "een motor van hier heb ik niet", {}), ("tr", "motor var valf yok", {"drive": "motor"}), ("zh-Hans", "没有电机有阀", {"drive": "valve"}), ("zh-Hans", "有阀没有电机", {"drive": "valve"})):
+            self.assertEqual(self.all[lang].told(text), want, (lang, text))
+
+    def test_which_board_by_its_version(self):
+        for lang, text, want in (("en", "AiO v4.5", "v4"), ("en", "All in one v4.5", "v4"), ("en", "AiO v2.4", "v2"), ("hu", "AiO v4.5-ös panelem van", "v4"), ("de", "AiO v4.5", "v4")):
+            self.assertEqual(self.all[lang].told(text), {"board": want}, (lang, text))
+
+    def test_which_number_is_the_pin(self):
+        for lang, text, want in (("en", "show me the 23 pin plug", None), ("hu", "mutasd a 23 lábú csatlakozót", None), ("de", "der 23-polige Stecker", None), ("fr", "la prise à 23 broches", None), ("ru", "разъем на 23 контакта", None), ("ja", "23ピンのコネクタ", None), ("en", "what is on pin 23 of the plug", 23), ("hu", "mi van a csatlakozó 23-as lábán", 23),
+                                 ("en", "third pin in row 2", None), ("en", "second row pin 5", None), ("hu", "a 2. sor harmadik lába", None), ("de", "dritter Pin in Reihe 2", None), ("fr", "troisième broche rangée 2", None), ("en", "the third pin on the 2 wire sensor", 3), ("en", "what is on the fifth pin of my 2 boards", 5),
+                                 ("en", "pin 23 of the teensy 4.1", None), ("en", "which teensy 4.1 pin 23", None), ("hu", "a teensy 4.1 23-as lába", None), ("hu", "a teensy 4.1 huszonhármas lába", None)):
+            self.assertEqual(self.all[lang].pin(text), want, (lang, text))
 
     def test_driven_is_not_steered(self):
         """A tractor that is driven on four wheels does not steer with four."""

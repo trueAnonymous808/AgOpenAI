@@ -272,7 +272,7 @@ class Helper:
         if req.get("act") is not True:
             return None
         asked = req.get("asked")
-        if isinstance(asked, dict) and asked.get("id") in deeds.ALL and (yes := k["deeds"].answer(req["text"])) is not None:
+        if isinstance(asked, dict) and asked.get("id") in deeds.ALL and (yes := k["deeds"].answer(req["text"], asked["id"])) is not None:
             cm = asked.get("cm")
             return {"deed": {"id": asked["id"], "cm": cm if type(cm) in (int, float) and 0 < cm <= deeds.MOST else None, "sure": True}} if yes else {"no": True}
         plain = "".join(search.words(req["text"]))

@@ -38,7 +38,27 @@ think more slowly, than those. So it is measured by what a farmer needs, and it 
 | 5 | Reached in the simulator of AgOpenWeb, in no release yet |
 | 6, 7 | Sensor, box, antenna, valve, motor, plug and first tests are answered, from the drawings and the source of the firmware. On a box in the hand nobody has compared the pins with it |
 | 8 | The wheel angle, the tilt, the power to the motor, the sensor that feels the hand, and silence are told in plain words. The voltage, the switches and the version are not yet |
-| 3, 9 to 12 | Not measured yet |
+| 9 | Not reached with a free language model, and so none is built in: see below |
+| 3, 10 to 12 | Not measured yet |
+
+## Free questions: what was tried
+
+200 questions of a farmer, 100 in Hungarian and 100 in English: farming, everyday things, "why", small talk, and some that nobody can answer. What a right answer has to say was written down first. Every answer was
+then read and marked: *right* when all of it was there and nothing in it was false.
+
+| | Right of 100 | Something false in it |
+|---|---|---|
+| English, Qwen3.5-4B | 40 | 27 |
+| English, gemma-4-E4B | 37 | 14 |
+| English, Ministral-3-3B | 26 | 54 |
+| English, gemma-4-E2B | 25 | 39 |
+| Hungarian, asked as it is: gemma-4-E4B | 19 | 43 |
+| Hungarian, asked as it is: Qwen3.5-4B | 15 | 63 |
+| Hungarian, translated into English and back (MADLAD-400 3B): Qwen3.5-4B | 26 | 33 |
+| Hungarian, translated into English and back: gemma-4-E4B | 23 | 22 |
+
+Among the false ones were mouldy hay for horses, boiling the poison out of green potatoes, and a tree felled without a hinge. An answer like that is worse than none, so none of these speaks on the farm. They are slow,
+too: the smallest of them, on six cores of a desktop processor, begins after half a second to two seconds and needs 4 to 15 for the whole answer. What is answered instead is what was written and checked beforehand.
 
 ## The order
 
@@ -46,7 +66,7 @@ think more slowly, than those. So it is measured by what a farmer needs, and it 
 2. The simulator (5).
 3. Installation, the box and how it works (6 to 8). Pins and hydraulics are written by hand from the drawings, never by a language model.
 4. The rest of the map at a word (4), and the thread (10).
-5. Free questions (9). Which models a small machine can carry is tried and measured first. The checked answers always come before the free ones, and a free one is marked as such.
+5. Free questions (9). Which models a small machine can carry was tried and measured first, and none was good enough. So what is known grows by checked answers, subject by subject, and the trial is done again when better small models appear.
 
 ## Rules that hold for all of it
 

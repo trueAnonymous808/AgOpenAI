@@ -36,6 +36,7 @@
 
 "One section" can mean the first or any: with the word for one it is asked back. So it is when the number was lost on the way: "switch off x section" does not switch all of them off. And "the third section", "section three" and "3rd" are the same.
 "Two sections" is not section two: a number that says how many, right before the word for a section, is asked back. A digit is only where one section and more of them are the same word ("2 szakaszt", but not "2 секцию"). "Skip the third row" is no order at all: three rows are not meant.
+"5 cm too far left" tells where the line is and not where it is to go, and "no 3 cm left" is no order, though "section no. 3" is the third one. "Switch on!" is a yes only to "Shall I switch ... on?".
 
 Never: deleting anything, opening or closing a field, settings of the implement, updates, the network, switching the terminal off. They are not in the list, and what is not in the list does not
 exist for the program's page. "Stop" is not a deed either on a real tractor: it can not stop one, and nobody may believe that it can. Only the simulator's tractor drives off and stops at a word.
@@ -51,10 +52,11 @@ exist for the program's page. "Stop" is not a deed either on a real tractor: it 
    Whatever switches the steering, the sections or the turns on with the word "start" is always asked back: "stop steering" was written down as "Start steering." When something that is hardly understood would switch on what is on already, it
    asks whether to switch it *off*.
    When the answer to such a question was not understood, she says so and listens once more, once; then the question only stands there, to be touched. A yes is never guessed.
+   A finger ends the listening: whoever touched *Yes* or *No*, or anything else, is not listened to any more, so nothing is done twice and a *No* can not become a yes.
 3. **The program decides.** Agronika sends what the button sends, so every condition of the program holds (a line, the heading, the steer wizard). Only the screen that has the control can do it.
 4. **Done is what the program tells back.** Not sent, but so: only when the program's own state says that the steering is on, it says so. Within two seconds (a turn at the headland is looked for first: four), or it says that it did not work, and why, in the
-   program's own words when it gave some, or with the answer to the question that fits, such as "Why does it not steer?". What came too late is not done any more.
-5. **Never the wrong way.** The program's buttons switch over. Agronika looks first how it is: what is on already stays on, and it says so. One deed at a time; only "steering off" waits for no other. It sends its one
+   program's own words when it gave some, or with the answer to the question that fits, such as "Why does it not steer?". What came too late is not done any more: an order that was understood only after eight seconds, spoken or typed, is asked back.
+5. **Never the wrong way.** The program's buttons switch over. Agronika looks first how it is: what is on already stays on, and it says so. One deed at a time: a second one that comes while the first is under way waits for it, three seconds at most, and both are told; only "steering off" waits for no other. It sends its one
    touch when it is known that it will switch *off*: right after "on", or after another line, which switches the steering off by itself, it waits until the program has told that back, 0.3 s at most for the line.
    A cab shakes: of two touches on the same spot within 0.4 s the second counts only for what was there at the first. And a question ends with the panel: a "yes" that comes after it was closed does nothing.
 6. **A way back** stands on the card where there is one. A shift is undone to where the line *was*: the program shifts to the driver's left or right, and after the turn at the end of the field that is the other side of

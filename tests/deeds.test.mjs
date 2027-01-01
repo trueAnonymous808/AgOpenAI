@@ -291,6 +291,17 @@ test('the steering goes off whatever else is under way, and stays off', async ()
   ].map(f => f()));
 });
 
+// The steering does not come on, and half a second later the sections are touched: these wait for it, and go on.
+test('two at nearly the same moment: one after the other', async () => {
+  const m = program({ line: false }), first = m.act('steer-on');
+  await new Promise(r => setTimeout(r, 300));
+  const second = m.act('sections-on', { until: Date.now() + 1500 });
+  assert.deepEqual([(await first).done, (await second).done, m.sent], [false, true, ['autosteer.toggle', 'section.master']]);
+  const shifts = program();
+  const both = await Promise.all([shifts.act('line-left'), shifts.act('line-right')]);
+  assert.deepEqual(both.map(r => r.done), [true, true]); assert.ok(Math.abs(shifts.op.nudgeOffset) < 1e-9);
+});
+
 test('on, but the module does not steer: told', async () => {
   const m = program({ op: { moduleNotSteering: true } });
   assert.deepEqual(await m.act('steer-on'), { done: true, was: false, idle: true });

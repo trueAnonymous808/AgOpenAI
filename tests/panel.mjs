@@ -1078,6 +1078,38 @@ const CASES = {
       await until('where it is', async () => (await old.text()).includes('„SZIM”')); assert.deepEqual(await old.js('() => sent'), []);
     });
   },
+  // While it listens for a "yes", a finger says it, or says no: what the microphone hears after that counts no more.
+  async 'a touch ends the listening: no yes after No, and none twice'() {
+    await stage({ sound: AGAIN, model: async () => assert.fail('out'), here: hears('Start steering.', 'five centimetres line left please now', 'Yes.'), voices: true }, async ({ open, got }) => {
+      const p = await open('en'), sent = () => p.js('() => sent.splice(0)'), asks = () => until('asks', () => p.js(`() => !!document.querySelector('.aoa-shall')`)).then(() => until('listens', () => listens(p)));
+      await p.click('#st-ask'); await p.click(MIC); await asks(); await p.click('.aoa-shall .aoa-no'); assert.equal(await listens(p), false);
+      await new Promise(r => setTimeout(r, 3500)); assert.deepEqual([await sent(), !!got(1)], [[], false]); assert.ok(await p.js(`() => !!document.querySelector('.aoa-tile')`));
+      await p.click(MIC); await asks(); await p.click('.aoa-shall .aoa-main'); await until('shifted', () => p.js(`() => !!document.querySelector('.aoa-did')`));
+      await new Promise(r => setTimeout(r, 3500)); assert.deepEqual([await sent(), !!got(2)], [['track.fineNudgeLeft'], false]); assert.ok(await p.js(`() => !!document.querySelector('.aoa-did')`));
+    });
+  },
+  // What goes wrong on the way: the service is gone, or slow, or two things are touched one right after the other.
+  async 'nothing is lost: back to a sum, an order that comes late, two tiles, and no service'() {
+    await stage({ sound: NOTHING, model: async () => ({ text: '' }) }, async ({ open }) => {
+      const p = await open('en'), T = JSON.parse(readFileSync(join(TOP, 'knowledge/deeds/en.json'), 'utf-8')), L = JSON.parse(readFileSync(join(TOP, 'knowledge/lang/en.json'), 'utf-8')), sent = () => p.js('() => sent.splice(0)');
+      const type = words => p.js(`t => { document.querySelector('.aoa-ask input').value = t; document.querySelector('.aoa-ask button').click(); }`, words), says = what => until(what, async () => (await p.text()).includes(what));
+      const slow = (what, ms) => p.js(`([w, ms]) => { window.real ??= window.fetch; window.fetch = (u, o) => !w || !o?.body?.includes(w) ? real(u, o) : ms < 0 ? Promise.reject(Error('gone')) : new Promise(r => setTimeout(r, ms)).then(() => real(u, o)); }`, [what, ms]);
+      const values = () => p.js(`() => [...document.querySelectorAll('.aoa-add input')].map(e => e.value)`), home = async () => { await p.click('.aoa-body .aoa-back'); await p.at('.aoa-tile'); };
+      await p.click('#st-ask'); await until('topics', () => p.js(`() => document.querySelectorAll('.aoa-q').length > 5`));
+      await p.js(`t => [...document.querySelectorAll('.aoa-q')].find(e => e.innerText === t).click()`, L['sum-area'].ask[0]); await p.at('.aoa-add');
+      await p.js(`() => document.querySelectorAll('.aoa-add input').forEach((e, i) => { e.value = ['300', '200'][i]; e.dispatchEvent(new Event('input')); })`); await says('6 ha');
+      await slow('"do":"', -1); await type('why does the tractor not steer'); await until('gone', async () => !(await values()).length); await slow();
+      await p.click('.aoa-body .aoa-back'); await until('the card again', async () => String(await values()) === '300,200'); await says('6 ha'); await type('400 m long'); await says('8 ha'); await home();
+      // Typed, and answered when nobody thinks of it any more.
+      await slow('"find"', 8500); await type('switch the steering on'); await until('it is at it', () => p.js(`() => !!document.querySelector('.aoa-body > .aoa-waits')`));
+      await until('asks', () => p.js(`() => !!document.querySelector('.aoa-shall')`), 15000); assert.deepEqual(await sent(), []); await slow(); await p.click('.aoa-shall .aoa-no'); await p.at('.aoa-tile');
+      // The steering can not come on without a line; the sections are touched before it is told.
+      await p.js('() => { m.line = false; }'); await says(T.tiles.none); await button(p, T.tiles.steer, '.aoa-tile'); await new Promise(r => setTimeout(r, 450)); await button(p, T.tiles.sections, '.aoa-tile');
+      await says(T.deeds['sections-on'].did); await says(`${T.tiles.steer}: ${T.text.failed}`); assert.deepEqual(await sent(), ['autosteer.toggle', 'section.master']); await home();
+      // Refused, and nothing more is to be had: that it was refused stays.
+      await slow('"answer"', -1); await type('switch the steering on'); await says(T.text.failed); await new Promise(r => setTimeout(r, 1200)); assert.ok((await p.text()).includes(T.text.failed));
+    });
+  },
   // The rest of the map at a word: one section, the rows of the turn, nearer and farther, and what there is none of.
   async 'the map at a word: a section by its number, rows, nearer and tilted'() {
     await stage({ sound: NOTHING, model: async () => ({ text: '' }) }, async ({ open }) => {

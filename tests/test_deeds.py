@@ -72,6 +72,12 @@ class Ways(unittest.TestCase):
             self.assertIs(DEEDS[lang].nearly_no(said), like, (lang, said))
 
 
+    def test_switch_on_is_a_yes_only_to_that(self):
+        for lang, text in (("ru", "включай"), ("uk", "вмикай"), ("bg", "включвай"), ("lv", "ieslēdz"), ("lt", "įjunk")):
+            self.assertEqual([DEEDS[lang].answer(text, a) for a in ("steer-on", "sections-on", "steer-off", "turn-left")], [True, True, None, None], lang)
+        self.assertIsNone(DEEDS["en"].answer("right", "turn-left"))
+
+
 class Heard(unittest.TestCase):
     def questions(self, langs):
         for lang in langs:
@@ -185,9 +191,16 @@ class Heard(unittest.TestCase):
         for lang, text in (("en", "Skip the third pass"), ("en", "Skip the 3rd row"), ("hu", "Hagyd ki a harmadik sort"), ("hu", "Hagyj ki 3. sort"), ("de", "Überspringe die dritte Spur"), ("ru", "Пропусти вторую полосу")):
             self.assertFalse((DEEDS[lang].heard(text) or {}).get("sure"), (lang, text))
 
+    def test_six_sections_are_not_the_sixth(self):
+        for lang, text, cm, sure in (("cs", "zapni 6 sekcí", 6, False), ("cs", "vypni 5. sekci", 5, True), ("lv", "izslēdz 11 sekciju", 11, False), ("lv", "izslēdz 11. sekciju", 11, True)):
+            got = DEEDS[lang].heard(text)
+            self.assertEqual((got["cm"], got["sure"]), (cm, sure), (lang, text))
+        for lang, text in (("hu", "hagyd ki a harmadik sort"), ("sv", "hoppa över tredje raden"), ("no", "hopp over tredje rad"), ("tr", "üçüncü sırayı atla"), ("ja", "3列目を飛ばして"), ("zh-Hans", "跳过第三行")):
+            self.assertIsNone(DEEDS[lang].heard(text), (lang, text))
+
     def test_not_in_one_word(self):
         """"Nevypni řízení" is "do not switch the steering off": it was switched off, since the two are only two signs apart."""
-        for lang, text in (("cs", "Nevypni řízení"), ("cs", "Nevypínej řízení"), ("sk", "Nevypni riadenie"), ("sk", "Nevypínaj riadenie"), ("lv", "Neizslēdz stūrēšanu"), ("lv", "Neatslēdz stūrēšanu"), ("lt", "Neišjunk vairavimo"), ("tr", "Direksiyonu kapatma"), ("tr", "Otomatik direksiyonu kapatma"),
+        for lang, text in (("cs", "Nevypni řízení"), ("cs", "Nevypínej řízení"), ("sk", "nezapínaj riadenie"), ("cs", "nezapínej řízení"), ("lv", "neieslēdz stūrēšanu"), ("sk", "Nevypni riadenie"), ("sk", "Nevypínaj riadenie"), ("lv", "Neizslēdz stūrēšanu"), ("lv", "Neatslēdz stūrēšanu"), ("lt", "Neišjunk vairavimo"), ("tr", "Direksiyonu kapatma"), ("tr", "Otomatik direksiyonu kapatma"),
                            ("tr", "Otomatik direksiyonu bırakma"), ("tr", "Otomatik direksiyonu kapatmayın"), ("ja", "自動操舵を切るな"), ("vi", "Đừng tắt lái tự động"), ("vi", "Chớ tắt lái tự động"), ("hr", "Nemojte isključiti upravljanje"), ("bg", "Недей да изключваш управлението")):
             self.assertFalse((DEEDS[lang].heard(text) or {}).get("sure"), (lang, text, DEEDS[lang].heard(text)))
         for lang, d in DEEDS.items():               # each way to let go of the steering, with the "not" of its language in it
@@ -230,6 +243,20 @@ class Heard(unittest.TestCase):
         self.assertEqual(DEEDS["en"].heard("two centimetres to the left", inches=True)["cm"], 2)
         for text in ("Five metres to the right", "500 cm to the right", "0 cm to the left", "5 cm 6 cm to the left", "5 to 6 cm to the left"):
             self.assertIsNone(DEEDS["en"].heard(text), text)
+
+    def test_a_no_before_a_number(self):
+        """"No 3 cm left" is no order, and "section no. 3" is one."""
+        for lang, text in (("en", "no 3 cm left"), ("en", "no 5 cm to the right"), ("en", "no 3 centimetres left"), ("en", "left no 3 cm"), ("es", "no 5 cm a la izquierda"), ("es", "a la izquierda no 5 cm"), ("it", "no 5 cm a sinistra"), ("it", "a sinistra no 5 cm"), ("pt", "não 5 cm para a esquerda")):
+            self.assertIsNone(DEEDS[lang].heard(text), (lang, text))
+        for lang, text in (("en", "section no. 3 off"), ("en", "section no 3 off"), ("en", "switch off section #3"), ("ru", "выключи секцию №3"), ("uk", "вимкни секцію №3"), ("bg", "изключи секция №3"), ("fr", "coupe le tronçon n°3"), ("es", "apaga la sección nº3"), ("pt", "desliga a secção nº3"), ("pl", "wyłącz sekcję nr3"), ("de", "schalte Teilbreite Nr.3 aus"), ("cs", "vypni sekci č.3")):
+            self.assertEqual(DEEDS[lang].heard(text), {"id": "section-off", "cm": 3, "sure": True}, (lang, text))
+
+    def test_too_far_is_no_order(self):
+        """Where it is, and not where to go."""
+        for lang, text in (("fr", "5 cm trop à gauche"), ("it", "5 cm troppo a sinistra"), ("cs", "5 cm příliš vlevo"), ("nl", "5 cm te ver naar links"), ("en", "5 cm too far left"), ("de", "5 cm zu weit links"), ("hu", "5 centivel túl balra"), ("sv", "5 cm för långt till vänster"), ("zh-Hans", "偏左5厘米"), ("ja", "5センチ左すぎ")):
+            self.assertIsNone(DEEDS[lang].heard(text), (lang, text))
+        for lang, text in (("fr", "5 cm à gauche"), ("it", "5 cm a sinistra"), ("nl", "5 cm naar links"), ("de", "5 cm nach links"), ("sv", "5 cm till vänster"), ("zh-Hans", "向左5厘米")):
+            self.assertEqual(DEEDS[lang].heard(text), {"id": "line-left", "cm": 5.0, "sure": True}, (lang, text))
 
     def test_a_small_mistake_is_asked_back(self):
         self.assertEqual(DEEDS["hu"].heard("Kapcsol be a kormányzást"), {"id": "steer-on", "cm": None, "sure": False})
