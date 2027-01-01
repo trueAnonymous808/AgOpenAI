@@ -250,7 +250,7 @@ Check the plug of the sensor you actually have; a wrongly pinned plug is a known
 | Setting | How to measure | Why | Conf. |
 |---|---|---|---|
 | Antenna height | ground to antenna | with roll, corrects the sideways lean on slopes | M configuration page |
-| Pivot distance | antenna to the pivot axle, plus = ahead, minus = behind. Tractor: rear axle; harvester: front axle; articulated: front axle | guidance is calculated from that point | M same |
+| Pivot distance | antenna to the pivot axle, plus = ahead, minus = behind. Tractor: rear axle; harvester: front axle; articulated: the joint between the two halves (so AgOpenOS counts it; its picture showed the front axle up to 26.12.31.5) | guidance is calculated from that point | M same |
 | Offset | antenna to the centre line, left or right. Dual: the position antenna is the **right** one | so the line is under the tractor's middle | M same; `AOW:...i18n/en.json:159-160` |
 
 Also needed: wheelbase (front to rear axle). M same
