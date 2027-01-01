@@ -178,7 +178,7 @@ class Helper:
                 shown[e["id"]] = e | {"ask": text["ask"], "parts": filled, "en": fell and lang != "en"}
         why = self._read("why", lang)
         orders = self._read("deeds", lang)
-        kept = {"stamp": stamp, "orders": orders, "deeds": deeds.Deeds(orders, lang), "fit": fit.Fit(self.fit, self._read("fit", lang)), "sums": sums.Sums(self._read("sums", lang), lang, orders.get("count", [])), "also": {i: x["also"] for i, x in know.items() if "also" in x}, "shown": shown, "why": {c: p for c, x in why.items() if (p := texts.parts(x, own, app))}, "app": app,
+        kept = {"stamp": stamp, "orders": orders, "deeds": deeds.Deeds(orders, lang), "fit": fit.Fit(self.fit, self._read("fit", lang), lang), "sums": sums.Sums(self._read("sums", lang), lang, orders.get("count", [])), "also": {i: x["also"] for i, x in know.items() if "also" in x}, "shown": shown, "why": {c: p for c, x in why.items() if (p := texts.parts(x, own, app))}, "app": app,
                 "panel": self._read("panel", "en") | self._read("panel", lang), "asked": {"".join(search.words(a)) for e in know.values() for a in e.get("ask", [])}, "index": search.Index({i: e["ask"] for i, e in shown.items()}, [i for i, e in shown.items() if e["topic"] in PROGRAM])}
         # A machine speaks one, and a second screen maybe another: more than two are not kept in memory.
         self.kept = {l: k for l, k in [*self.kept.items()][-1:] if l != lang} | {lang: kept}

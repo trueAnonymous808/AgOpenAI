@@ -67,7 +67,9 @@ async function browser(folder, sound) {
         if (r.exceptionDetails) throw Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
       pages.push(js);
       await Promise.all([to('Page.enable'), to('Runtime.enable'), to('Log.enable')]);
-      await to('Page.addScriptToEvaluateOnNewDocument', { source: Object.entries(kept).map(([k, v]) => `localStorage.setItem(${JSON.stringify(k)}, ${JSON.stringify(v)});`).join('') });
+      await to('Page.addScriptToEvaluateOnNewDocument', { source: Object.entries(kept).map(([k, v]) => `localStorage.setItem(${JSON.stringify(k)}, ${JSON.stringify(v)});`).join('')
+        // When the panel last showed something else: a person looks at it before touching it (ui/ask.js, CAME).
+        + `window.drew = -1e9; new MutationObserver(all => { if (all.some(r => r.target.classList?.contains('aoa-body') && (r.removedNodes.length || !r.previousSibling))) drew = performance.now(); }).observe(document, { childList: true, subtree: true });` });
       await to('Page.navigate', { url });
       await until('page', () => js(`() => document.readyState === 'complete' && location.href !== 'about:blank'`));
       // A page without its panel is told as what it is, with the files that came.
@@ -78,7 +80,7 @@ async function browser(folder, sound) {
       const down = async s => mouse('mousePressed', await at(s)), up = async s => mouse('mouseReleased', await at(s));
       // As a person touches: two touches within 0.4 s on nearly the same spot are one that slipped (ui/ask.js), unless that is what is tried.
       let last = 0;
-      return { js, to, at, down, up, async click(s, gap = 600) { await at(s); await sleep(Math.max(0, last + gap - Date.now())); last = Date.now(); await down(s); await up(s); }, text: () => js(`() => document.querySelector('.aoa-body').innerText`),
+      return { js, to, at, down, up, async click(s, gap = 600) { await at(s); for (let left; gap && (left = await js(`s => document.querySelector(s)?.closest('.aoa-body') ? drew + 650 - performance.now() : 0`, s)) > 0;) { await sleep(left); await at(s); } await sleep(Math.max(0, last + gap - Date.now())); last = Date.now(); await down(s); await up(s); }, text: () => js(`() => document.querySelector('.aoa-body').innerText`),
         async picture(name) { const { data } = await to('Page.captureScreenshot', {}); mkdirSync(join(WORK, 'pictures'), { recursive: true }); writeFileSync(join(WORK, 'pictures', name + '.png'), Buffer.from(data, 'base64')); } };
     },
     // For a case that failed: what its pages show, and what the browser said.
@@ -241,7 +243,7 @@ const CASES = {
     });
   },
   async 'read aloud: nothing found, and somebody who only seems to call'() {
-    await stage({ sound: wav([...still(3), ...both, ...still(6), ...both, ...still(20)]), model: async () => assert.fail('it went out'), here: hears('Hej Agronika, árvíztűrő?', 'A gróf mondta, hogy esni fog.'), voices: true }, async ({ open, said, got }) => {
+    await stage({ sound: wav([...still(3), ...both, ...still(6), ...both, ...still(20)]), model: async () => assert.fail('it went out'), here: hears('Hej Agronika, brumfliklap?', 'A gróf mondta, hogy esni fog.'), voices: true }, async ({ open, said, got }) => {
       const p = await open('hu', { 'aoa-name': 'yes' });
       await p.js(PLAYS);
       await until('called and answered aloud', () => plays(p), 30000);
@@ -346,7 +348,7 @@ const CASES = {
     });
   },
   async 'touches, closing, a forbidden microphone, no internet'() {
-    let say = 'árvíztűrő';
+    let say = 'brumfliklap';
     await stage({ sound: QUESTION, model: async () => { if (say instanceof Error) throw say; return { text: say }; } }, async ({ far, where, open }) => {
       const p = await open('hu');
       await p.js(WATCH);
@@ -354,8 +356,7 @@ const CASES = {
       await p.click('#st-ask');
       const shows = (what, text) => until(what, async () => (await p.text()).includes(text));
       await p.js('() => { window.late = new Promise(r => { window.come = r; }); }');
-      await p.click(MIC); await sleep(150); await p.click(MIC);   // touched again before the microphone is ready
-      await shows('too early', HU.nothing);
+      await p.click(MIC); await sleep(150); await p.click('.aoa-x'); await p.click('#st-ask'); await p.at('.aoa-tile');        // closed again before the microphone is ready
       await p.js('() => come()');                                  // now it comes, however long the machine takes for it, and is closed at once: not by the look every three seconds
       await until('the late microphone', () => p.js('() => window.left !== undefined'));
       assert.deepEqual(await p.js('() => [streams.length, left]'), [1, 0]); assert.ok(!await listens(p));
@@ -370,7 +371,7 @@ const CASES = {
       assert.equal(far.got.length, 0);
       await p.click('#st-ask'); await p.at(MIC);
       await speak(p, 3300);
-      await shows('nothing found', HU.none); await shows('what was heard', 'árvíztűrő');
+      await shows('nothing found', HU.none); await shows('what was heard', 'brumfliklap');
       say = '  ';
       await speak(p, 3300); await shows('no words', HU.nothing);
       say = Error('3036: You have used up your daily free allocation');
@@ -1058,6 +1059,103 @@ const CASES = {
       says('Agronika, kapcsold ki a kormányzást.', async (p, called, closed_) => { await p.js('() => { m.steer = true; }'); await called(); await p.click('.aoa-x'); await sleep(5000); assert.deepEqual([await p.js('() => [sent, m.steer]'), await closed_()], [[['autosteer.toggle'], false], true]); }),
       // Nothing was to be seen yet, so the driver touches the button to say it again: what was said first is done all the same.
       says('Agronika, kapcsold be a kormányzást.', async (p, called) => { await called(); await p.click(MIC); await done(p, 'steer-on'); assert.deepEqual([await p.js('() => sent'), await listens(p)], [['autosteer.toggle'], false]); }),
+    ]);
+  },
+  // What was understood comes up when it is ready. Whatever lies then under a finger that was on its way, or was down already, was not meant.
+  async 'what comes up by itself takes no touch that was on its way'() {
+    await stage({ sound: NOTHING, model: async () => assert.fail('it went out') }, async ({ open }) => {
+      const p = await open('en'), T = EN.tiles, sent = () => p.js('() => sent.splice(0)'), home = async () => { await p.click('.aoa-body .aoa-back'); await p.at('.aoa-tile'); await sleep(700); };
+      const type = words => p.js(`t => { document.querySelector('.aoa-ask input').value = t; document.querySelector('.aoa-ask button').click(); }`, words);
+      // Touched so many ms after it came up. Gives what was touched.
+      await p.js(`() => { window.meets = (what, after) => { window.met = null; const t = setInterval(() => { if (!document.querySelector(what)) return; clearInterval(t);
+        setTimeout(() => { const e = document.querySelector(what), r = e.getBoundingClientRect(), a = { clientX: r.x + r.width / 2, clientY: r.y + r.height / 2, bubbles: true, cancelable: true, pointerId: 1 };
+          for (const t of ['pointerdown', 'pointerup', 'click']) document.elementFromPoint(a.clientX, a.clientY).dispatchEvent(t === 'click' ? new MouseEvent(t, { ...a, detail: 1 }) : new PointerEvent(t, a)); met = e.innerText; }, after); }, 4); }; }`);
+      const meets = async (words, what, after) => { await p.js('(...all) => meets(...all)', what, after); await type(words); await until('touched', () => p.js('() => met')); await sleep(900); return [await p.js('() => met'), await sent(), await p.js('() => m.steer')]; };
+      await p.click('#st-ask'); await p.at('.aoa-tile'); await sleep(700); const late = ms => p.js(`ms => { window.real ??= window.fetch; window.fetch = (u, o) => new Promise(r => setTimeout(r, ms)).then(() => real(u, o)); }`, ms); await late(300);
+      for (const after of [60, 350]) { await p.js('() => { m.steer = true; }'); await sleep(700); assert.deepEqual(await meets('switch the steering off', '.aoa-did .aoa-main', after), [EN.text.undo, ['autosteer.toggle'], false], after + ' ms'); await home(); }
+      assert.deepEqual(await meets('start teering', '.aoa-shall .aoa-main', 250), [EN.text.do, [], false]);
+      assert.deepEqual((await meets('no', '.aoa-tile', 250)).slice(1), [[], false]); await sleep(700);
+      // The finger is down before it comes up, and is lifted after it.
+      await p.to('Emulation.setTouchEmulationEnabled', { enabled: true }); await p.js('() => { m.steer = true; }'); await sleep(700); const tile = await p.at('.aoa-tile');
+      await type('switch the steering off'); await finger(p, [tile[0], tile[1] + 20], 1900); await sleep(900);
+      assert.deepEqual([await sent(), await p.js('() => m.steer')], [['autosteer.toggle'], false]); await late(0);
+      // Who has looked may touch it, and what a touch brought may be touched at once.
+      await p.click('.aoa-did .aoa-main'); await done(p, 'steer-on', '', EN); await sent(); await home();
+      await p.js(`() => { const wait = ms => new Promise(r => setTimeout(r, ms)), touch = (s, t) => { const e = [...document.querySelectorAll(s)].find(e => e.innerText.includes(t)), r = e.getBoundingClientRect(), a = { clientX: r.x + r.width / 2, clientY: r.y + r.height / 2, bubbles: true, cancelable: true, pointerId: 1 };
+        for (const k of ['pointerdown', 'pointerup', 'click']) document.elementFromPoint(a.clientX, a.clientY).dispatchEvent(k === 'click' ? new MouseEvent(k, { ...a, detail: 1 }) : new PointerEvent(k, a)); };
+        window.quick = async (...all) => { for (const [s, t, ms] of all) { touch(s, t); await wait(ms); } }; }`);
+      await p.js('(...all) => quick(...all)', ['.aoa-tile', T.line, 250], ['.aoa-sides button', T.right, 900]); assert.deepEqual(await sent(), ['track.nudgeRight']);
+      for (const _ of [0, 1, 2]) await p.js('(...all) => quick(...all)', ['.aoa-did button', EN.text.more, 550]); assert.deepEqual(await sent(), Array(3).fill('track.nudgeRight'));
+    });
+  },
+  // The silence ends it, or a touch; both at nearly the same moment. And the microphone may take its time to open.
+  async 'the button: touched once more, just when the silence has ended it or before it listens'() {
+    const near = (ms, slow) => stage({ sound: QUESTION, model: async () => assert.fail('it went out'), here: hears([1.2, 'Kapcsold ki a kormányzást.'], [1.2, '']) }, async ({ open, got }) => {
+      const p = await open('hu'); await p.js('() => { m.steer = true; }'); if (slow) await p.js(`() => { const d = navigator.mediaDevices, get = d.getUserMedia.bind(d); d.getUserMedia = async x => { await new Promise(r => setTimeout(r, 1000)); return get(x); }; }`);
+      await p.click('#st-ask'); await p.at('.aoa-tile'); await sleep(700); const at = await p.at(MIC); await p.js(`([x, y]) => { const a = { clientX: x, clientY: y, bubbles: true, cancelable: true, pointerId: 1 }; window.touch = () => { for (const t of ['pointerdown', 'pointerup', 'click']) document.elementFromPoint(x, y).dispatchEvent(t === 'click' ? new MouseEvent(t, { ...a, detail: 1 }) : new PointerEvent(t, a)); }; touch(); }`, at);
+      if (slow) { await sleep(ms); assert.ok((await p.js(`() => document.querySelector('.aoa-mic').innerText`)).includes(HU.wait)); await p.js('() => touch()'); await until('listening', () => listens(p)); }
+      else { await until('listening', () => listens(p)); await p.js(`ms => { const t = setInterval(() => { if (document.querySelector('.aoa-mic').classList.contains('on')) return; clearInterval(t); setTimeout(touch, ms); }, 4); }`, ms); }
+      await done(p, 'steer-off'); assert.deepEqual([await p.js('() => sent'), await listens(p), !!got(1)], [['autosteer.toggle'], false, false]);
+    });
+    await Promise.all([near(60), near(350), near(600, true)]);
+  },
+  // docs/PLAN-DEEDS.md: an order to let go of the steering is done in any case.
+  async '"switch the steering off" is never lost, whatever is touched meanwhile'() {
+    const after = (how, touch) => stage({ sound: QUESTION, model: async () => assert.fail('it went out'), here: hears([2.6, 'Kapcsold ki a kormányzást.']) }, async ({ open, got }) => {
+      const p = await open('hu'); await p.js('() => { m.steer = true; }'); await p.click('#st-ask'); await p.at('.aoa-tile'); await sleep(700);
+      if (how === 'said') { await p.click(MIC); await until('heard', () => got(0), 30000); await sleep(600); }
+      else await p.js(`t => { const real = window.fetch; window.fetch = (u, o) => new Promise(r => setTimeout(r, 500)).then(() => real(u, o)); document.querySelector('.aoa-ask input').value = t; document.querySelector('.aoa-ask button').click(); }`, 'Kapcsold ki a kormányzást');
+      await p.js('s => document.querySelector(s).click()', touch); await until('it lets go', () => p.js('() => !m.steer'), 8000); await sleep(800);
+      assert.deepEqual((await p.js('() => sent')).filter(x => x === 'autosteer.toggle'), ['autosteer.toggle']); assert.equal(await p.js(`() => document.querySelector('#aoa-panel').hidden`), touch === '.aoa-x');
+    });
+    await Promise.all([after('said', '.aoa-x'), after('typed', '.aoa-x'), after('typed', '.aoa-tile:nth-child(2)')]);
+  },
+  // With real fingers: a field that is touched moves up when the keys come, and the finger is lifted from something else.
+  async 'the fields of the cards: a finger opens the keys, and they stay'() {
+    await stage({ sound: NOTHING, model: async () => assert.fail('it went out') }, async ({ open }) => {
+      const asks = JSON.parse(readFileSync(join(TOP, 'knowledge/lang/hu.json'), 'utf-8'));
+      for (const [width, height] of [[1280, 800], [800, 1280], [800, 480]]) {            // one after the other: a page that is not in front gets no fingers
+        const p = await open('hu'); await p.to('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false }); await p.to('Emulation.setTouchEmulationEnabled', { enabled: true }); await p.click('#st-ask'); await p.at('.aoa-tile');
+        const ask = t => p.js(`t => [...document.querySelectorAll('.aoa-q')].find(e => e.textContent === t).click()`, t);
+        const each = async fields => { const many = await p.js('s => document.querySelectorAll(s).length', fields); for (let n = 0; n < Math.min(many, 4); n++) {
+          const at = await p.js(`([s, n]) => { const e = document.querySelectorAll(s)[n]; e.scrollIntoView({ block: 'nearest' }); const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }`, [fields, n]); await finger(p, at, 70); await sleep(450);
+          assert.ok(await p.js(`([s, n]) => !document.querySelector('#aoa-keys').hidden && document.activeElement === document.querySelectorAll(s)[n]`, [fields, n]), `${width}x${height}, ${fields}, field ${n + 1}`); await p.js('() => document.activeElement.blur()'); await sleep(550); } };
+        await ask(asks['sum-area'].ask[0]); await p.at('.aoa-add'); await sleep(700); await each('.aoa-add input'); await p.js(`() => document.querySelector('.aoa-back').click()`); await p.at('.aoa-tile');
+        await p.js(`t => { document.querySelector('.aoa-ask input').value = t; document.querySelector('.aoa-ask button').click(); }`, asks['pass-gap'].ask[0]); await button(p, HU.tape); await p.at('.aoa-joint-row'); await sleep(700); await each('.aoa-joint-row input');
+      }
+    });
+  },
+  // Who types is not interrupted: it does not begin to listen, what a call heard is not written into the row, and when a card with its keys goes the next digits meet nothing.
+  async 'who types is left to type'() {
+    const key = (p, c) => p.js(`c => { const r = [...document.querySelectorAll('#aoa-keys button')].find(b => b.innerText === c)?.getBoundingClientRect(); return r?.width ? [r.x + r.width / 2, r.y + r.height / 2] : null; }`, c);
+    const types = async (p, words, ms = 250) => { const at = {}; for (const c of new Set(words)) at[c] = await key(p, c); await p.js('() => { under = 0; }'); for (const c of words) { await finger(p, at[c]); await sleep(ms); } };
+    const scene = (here, act, more = {}) => stage({ sound: NOTHING, model: async () => assert.fail('it went out'), here, ...more }, async ({ open }) => { const p = await open('hu', more.sound ? {} : { 'aoa-name': 'yes' }); await p.to('Emulation.setTouchEmulationEnabled', { enabled: true }); await p.js(FALSELY); await p.js(UNDER); await p.click('#st-ask'); await p.at('.aoa-tile'); await sleep(900); await act(p); });
+    await Promise.all([
+      scene(hears('Kapcsol be a kormányzást.', ''), async p => { await p.click(MIC); await until('asks', () => p.js(`() => !!document.querySelector('.aoa-shall')`), 20000); await finger(p, await p.at('.aoa-heard')); await p.at('#aoa-keys .ok'); await sleep(500);
+        await types(p, 'abcdefghabcdefgh'); assert.deepEqual(await p.js(`() => [document.querySelector('.aoa-ask input').value.endsWith('abcdefghabcdefgh'), document.querySelector('#aoa-keys').hidden, under]`), [true, false, 0]); assert.equal(await listens(p), false); }, { sound: QUESTION, voices: true }),
+      scene(hears([2, 'Agronika, miért nem kormányoz a traktor?'], ''), async p => { await p.click('.aoa-keyed'); await p.at('#aoa-keys .ok'); await p.js('() => falsely(1)'); await types(p, 'mikorkellvetni'); await until('answered', () => p.js(`() => !!document.querySelector('.aoa-a')`));
+        assert.deepEqual(await p.js(`() => [document.querySelector('.aoa-ask input').value, document.querySelector('#aoa-keys').hidden, under]`), ['mikorkellvetni', false, 0]); }),
+      scene(hears([2.5, 'Agronika, kapcsold ki a kormányzást.'], ''), async p => { await p.js('() => { m.steer = true; }'); const ask = JSON.parse(readFileSync(join(TOP, 'knowledge/lang/hu.json'), 'utf-8'))['sum-area'].ask[0]; await p.js(`t => [...document.querySelectorAll('.aoa-q')].find(e => e.textContent === t).click()`, ask); await p.at('.aoa-add'); await sleep(700);
+        await p.js(`() => document.querySelector('.aoa-add input').focus()`); await p.at('#aoa-keys .ok'); await p.js('() => falsely(1)'); await types(p, '12345678901234567890'); assert.deepEqual(await p.js(`() => [under, m.steer, document.querySelector('#aoa-keys').hidden]`), [0, false, true]); await until('and then it is gone', () => p.js(`() => document.querySelector('#aoa-shield').hidden`), 2500); }),
+    ]);
+  },
+  // An order that was understood late is asked back, whatever was touched since; "Read aloud" waits until the machine has heard; and a tile that was refused is told, whatever was opened since.
+  async 'late, busy or refused: and something was touched meanwhile'() {
+    await Promise.all([
+      stage({ sound: wav([...still(7), ...both, ...still(40)]), model: async () => assert.fail('it went out'), here: hears([10.5, 'Agronika, kapcsold be a kormányzást.'], '') }, async ({ open, got }) => {
+        const p = await open('hu', { 'aoa-name': 'yes' }); await p.click('#st-ask'); await p.at('.aoa-tile'); await until('called', () => got(0), 30000); await sleep(8500); await p.click(MIC);
+        await until('something', () => p.js(`() => !!document.querySelector('.aoa-shall, .aoa-did')`), 15000); await sleep(700); assert.deepEqual([await p.js(`() => !!document.querySelector('.aoa-shall')`), await p.js('() => sent')], [true, []]);
+      }),
+      stage({ sound: NOTHING, model: async () => assert.fail('it went out'), here: hears([3, 'A gróf mondta, hogy esni fog.'], ''), voices: true }, async ({ open, got }) => {
+        const p = await open('hu', { 'aoa-name': 'yes' }); await p.js(FALSELY); await p.js(PLAYS); await p.click('#st-ask'); await p.at('.aoa-tile'); await sleep(900);
+        await p.js(`t => { document.querySelector('.aoa-ask input').value = t; document.querySelector('.aoa-ask button').click(); }`, 'Miért nem kormányoz a traktor?'); await p.at('.aoa-say'); await sleep(700); await p.js('() => falsely(1)'); await until('it looks', () => got(0), 20000); await p.click('.aoa-say');
+        await until('it reads', () => p.js('() => plays.length > 0'), 12000);
+      }),
+      stage({ sound: NOTHING, model: async () => assert.fail('it went out') }, async ({ open }) => {
+        const p = await open('en'); await p.click('#st-ask'); await p.at('.aoa-tile'); await sleep(900); await p.js(`() => { COMMANDS['section.master'] = () => {}; }`);
+        await p.click('.aoa-tile:nth-child(2)'); await sleep(450); await p.click('.aoa-tile:nth-child(1)', 0); await sleep(450); await p.js(`() => document.querySelector('.aoa-body .aoa-q:not(.aoa-calls)').click()`);
+        await until('told', async () => (await p.text()).includes(EN.text.failed), 9000); assert.ok(await p.js('() => m.steer'));
+      }),
     ]);
   },
   async 'called for real while the machine looks at what was no call'() {

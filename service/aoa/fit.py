@@ -3,7 +3,7 @@ What the driver has (knowledge/fit.json, "asks") is told by touch or in words, s
 import re
 
 from .deeds import ARTICLES
-from .numbers import COMMA, POINT, SIGNS, WORD
+from .numbers import COMMA, DENSE, NO, NO_NOT, PARDON, POINT, SIGNS, WORD
 from .said import fold, whole
 
 STILL = 50          # degrees of the wheels: no sensor reads beyond STILL on a real axle (the firmware stops steering there, too)
@@ -46,8 +46,19 @@ UNSURE = re.compile("|".join(re.escape(fold(w)) for w in """don't know|dont know
 PROGRAM = re.compile(r"(?<!\w)(?:agopen\w*|agio|aog|windows|android|linux|firmware\w*|software\w*|szoftver\w*|program\w*|програм\w*|прошивк\w*|приложени\w*|aplikac\w*|alkalmazas\w*|app|receiver|vevo\w*|empfanger\w*|recepteur\w*|receptor\w*|ricevitore|odbiornik\w*|приемник\w*|приимач\w*|ontvanger|modtager\w*|mottak\w*|mottagar\w*|vastaanotin\w*|prijimac\w*|prijemnik\w*|sprejemnik\w*|f9p|um98\d|gps|gnss|tra[ck]tor\w*|трактор\w*)|アプリ|ソフト|ファームウェア|受信機|固件|软件|程序|接收机")
 BESIDE = re.compile(r"[^\W\d]*[\W_]*(?:[^\W\d]+[\W_]+){0,2}[^\W\d]*[\W_]*")              # so near to it
 # "Ne motor ne valf", "نہ موٹر نہ والو": once it is another word, twice it says no to both.
+# "The fifth pin from the right": how he looks at the plug is not known, and the numbers stand on it.
+SIDE = {"bg": "отдясно|отляво|от дясно|от ляво|отгоре|отдолу|отзад", "cs": "zprava|zleva|shora|zdola|odzadu|od konce", "da": "fra (?:højre|venstre|toppen|bunden|oven|neden|enden)", "de": "von (?:rechts|links|oben|unten|hinten)|vom ende", "en": "from the (?:right|left|top|bottom|end|back)|from (?:right|left|top|bottom)|counting (?:back|down)",
+        "es": "(?:desde|por|empezando por) (?:la |el )?(?:derecha|izquierda|arriba|abajo|final)", "et": "paremalt|vasakult|ülevalt|alt poolt|lõpust", "fi": "oikealta|vasemmalta|ylhäältä|alhaalta|lopusta", "fr": "(?:partant|partir|depuis) (?:de )?(?:la |le )?(?:droite|gauche|haut|bas|fin)|(?:de|par) la (?:droite|gauche)|du (?:haut|bas)",
+        "gu": "જમણેથી|ડાબેથી|ઉપરથી|નીચેથી|જમણી બાજુથી|ડાબી બાજુથી", "hr": "zdesna|slijeva|odozgo|odozdo|s desna|s lijeva|s kraja", "hu": "jobbról|balról|felülről|alulról|hátulról|a végéről", "it": "da (?:destra|sinistra|sopra|sotto)|dall'alto|dal basso|dalla (?:destra|sinistra|fine)", "ja": "右から|左から|上から|下から|後ろから", "lt": "iš (?:dešinės|kairės|viršaus|apačios|galo)", "lv": "no (?:labās|kreisās|augšas|apakšas|beigām)",
+        "nl": "van (?:rechts|links|boven|onder|achter)|vanaf (?:rechts|links|boven|onder)", "no": "fra (?:høyre|venstre|toppen|bunnen|enden)|ovenfra|nedenfra", "pl": "od (?:prawej|lewej|góry|dołu|końca)", "pt": "(?:da|a partir da|pela) (?:direita|esquerda)|de (?:cima|baixo)|do fim", "pt-BR": "(?:da|a partir da|pela) (?:direita|esquerda)|de (?:cima|baixo)|do fim", "ro": "din (?:dreapta|stânga)|de la (?:dreapta|stânga|coadă|capăt)|de (?:sus|jos)",
+        "ru": "справа|слева|сверху|снизу|с конца", "sk": "sprava|zľava|zhora|zdola|od konca", "sl": "z desne|z leve|od zgoraj|od spodaj|s konca", "sr": "zdesna|sleva|odozgo|odozdo|здесна|слева|одозго|одоздо", "sv": "från (?:höger|vänster|slutet)|uppifrån|nedifrån", "ta": "வலமிருந்து|இடமிருந்து|வலதிலிருந்து|இடதிலிருந்து|மேலிருந்து|கீழிருந்து", "tr": "sağdan|soldan|yukarıdan|aşağıdan|sondan", "uk": "справа|зліва|зверху|знизу|з кінця",
+        "ur": "دائیں سے|بائیں سے|اوپر سے|نیچے سے", "vi": "từ (?:phải|trái|trên|dưới|cuối)|bên (?:phải|trái) (?:sang|qua)", "zh-Hans": "从(?:右|左|上|下|后)"}
+SIDE = re.compile("|".join(("" if re.search(f"[{SIGNS}]", p) else r"(?<!\w)") + f"(?:{fold(p)})" for p in SIDE.values()))
+# The ends of "the eleventh", where a language has more of them than the count tells.
+CASES = {"pl": ("y", "ego emu ym a ą ej"), "cs": ("ý", "ého ému ém ým á é ou"), "sk": ("y", "eho emu om ym a u ej ej"), "ru": ("ый", "ого ому ым ом ая ую ое ой"), "uk": ("ий", "ого ому им ім а у ої ою е"), "bg": ("и", "ия ият а о")}
 TWICE = {fold(w) for w in ("ne", "نہ", "na")}
 SECOND = re.compile(r"(?<![\d.,])([24])[.,]\d(?!\d|[.,]\d)(?!\s?(?:m|cm|mm|v|a|в|а|м)(?![^\W\d]))")            # another version beside a board that was named: "the 2.4 or 4.5 board"
+LETTER = r"[\w\u0900-\u0dff]"           # in Indian writings the sign of a vowel is no letter to \w
 BEFORE, AFTER = rf"(?:(?<![\w{VOWELS}])|(?<=[{SIGNS}]))", rf"(?![\w{VOWELS}])"
 
 
@@ -58,8 +69,8 @@ def _sign(text):
 class Fit:
     """data: knowledge/fit.json; texts: knowledge/fit/<language>.json"""
 
-    def __init__(self, data, texts):
-        self.data, self.texts = data, texts
+    def __init__(self, data, texts, lang=""):
+        self.data, self.texts, self.lang = data, texts, lang
         begins = lambda word: (r"(?<!\d)(?<!\d[.,])" if word[:1].isdigit() else "" if _sign(word) else BEFORE) + re.escape(fold(word))         # "4 board" is no part of "2.4 board"
         # "there": ends what a "not" behind it can be said of, "motor var valf yok"; only words that are not said with a "not" beside them
         self.no, self.no_after, self.there = ({fold(w) for w in texts["words"][k]} for k in ("no", "no-after", "there"))
@@ -67,13 +78,21 @@ class Fit:
         self.words = {w: re.compile("|".join(map(begins, all_))) for w, all_ in texts["words"].items() if all_}
         self.boards = {b: re.compile(rf"(?:{self.words[b].pattern})(?:[.,]\d(?!\d))?") for b in ("v4", "v2")}          # "AiO v4.5" is a v4
         # "Version 4.5", "AiO 2", "v5", "4.5-ös panel", or nothing but "4.5". With the word for the board only what is no whole number: "the board, 5 volts" is none.
-        version, board = ("(?:" + "|".join(map(begins, texts["words"][w])) + r")[^\W\d]*" for w in ("version", "board"))
+        version, board = ("(?:" + "|".join(map(begins, texts["words"][w])) + (r")[^\W\d不没非无]{0,3}" if any(map(_sign, texts["words"][w])) else r")[^\W\d]*") for w in ("version", "board"))
         whole, part, end, small = r"([1-9])(?:[.,]\d)?", r"([1-9])[.,]\d", r"(?![.,]?\d)", r"(?:\s?(?!v\b|volt|в\b|вольт)[^\W\d]{1,4})?"
         self.version = [re.compile(p) for p in (rf"(?:{version}|{BEFORE}(?:aio|in one|v))[\s.:]*{whole}{end}", rf"{board}[\s.:]*{part}{end}", rf"(?<![\d.,]){whole}[.]?{small}\s*{version}", rf"(?<![\d.,]){part}{small}(?:\s+az?)?\s*{board}",
                                                 rf"^\W*(?:[^\W\d]+\W+){{0,2}}{part}\W*$")]
         # Where only an accent keeps two numbers apart (Norwegian "åttende", the 8th, and "attende", the 18th), it counts.
         all_ = [(w, n) for n, words in enumerate(texts["count"], 1) for w in words.split("|") if w]
-        twice = lambda w: len({n for x, n in all_ if fold(x) == fold(w)}) > 1
+        if lang == "hu":                        # "a hatosra", "az ötödiken"
+            all_ += [(w + e, n) for w, n in all_ if w[-1] in "sk" for e in "ra re ba be ban ben on en ön hoz hez höz ról ről ból ből t at et ot öt nál nél".split()]
+        if lang in CASES:
+            end, more = CASES[lang]
+            all_ += [(w[:-len(end)] + e, n) for w, n in all_ if n > 10 and w.endswith(end) for e in more.split() if (w[:-len(end)] + e, n) not in all_]
+        alike = {}
+        for w, n in all_:
+            alike.setdefault(fold(w), set()).add(n)
+        twice = lambda w: len(alike[fold(w)]) > 1
         self.numbers = [(way, sorted(((way(w), n) for w, n in all_ if (way is not fold) == twice(w)), key=lambda x: -len(x[0]))) for way in (str.lower, fold)]
 
         # "Zwei und zwanzig", "двадцать втором": 21 to 23 in two words, whatever their ends are. "Twenty" alone would be another pin.
@@ -138,7 +157,7 @@ class Fit:
             hits = hits + [({"4": "v4", "2": "v2"}[m[1]], *m.span()) for m in SECOND.finditer(rest) if not OF.match(rest, m.end())]
         hits += [(w, *m.span()) for ask, ways in self.data["hear"].items() if ask != "board" for w in ways if w in self.words for m in self.words[w].finditer(text)]
         for _, _, end in hits:          # "szelep nincs motor van": the "not" belongs to the first, and the second is there
-            if (no := re.compile(r"\w*\s+([\w']+)(\s+)").match(text, end)) and no[1] in self.no_after and (b := next((b for _, a, b in hits if a == no.end()), None)) and (word := re.compile(r"\w*\s+(\w+)").match(text, b)) and word[1] in self.there:
+            if (no := re.compile(rf"{LETTER}*\s+((?:{LETTER}|')+)(\s+)").match(text, end)) and no[1] in self.no_after and (b := next((b for _, a, b in hits if a == no.end()), None)) and (word := re.compile(rf"{LETTER}*\s+({LETTER}+)").match(text, b)) and word[1] in self.there:
                 text = text[:no.start(2)] + "," + text[no.start(2) + 1:]
         there = {w for w, begin, end in hits if self._there(text, begin, end, w, hits)}
         for ask, ways in self.data["hear"].items():         # the surer word stands first: a "Keya motor" is not just any motor
@@ -174,10 +193,13 @@ class Fit:
         before, after = text[start:begin], text[end:stop]
         if _sign(whole[start:stop]):
             before, after = before.replace(" ", ""), after.replace(" ", "")
-            return not (any(w in before[-4 * NEAR:] for w in self.no) or any(w in after[:4 * NEAR] for w in self.no_after))
-        if self.no & set(re.sub(r"[^\w\s']", " ", before).split()[-NEAR:]) or any(w in TWICE and whole.split().count(w) > 1 for w in before.split()[-2:]):
+            other = bool(self.no) and any(end < a < stop for _, a, _ in hits)          # "电机没有阀有": the "not" may be of the second
+            return not (any(w in before[-4 * NEAR:] for w in self.no) or not other and any(w in after[:4 * NEAR] for w in self.no_after))
+        if self.lang == "tr" and re.match(r"s[uiü]z(?!\w)", whole[end:]):            # "motorsuz"
             return False
-        for m in list(re.finditer(r"[\w']+", after))[:NEAR + 1]:          # a "not" behind it, but for that of another part: "a motor and not a valve"
+        if self.no & set(re.sub(rf"(?!{LETTER})[^\s']", " ", before).split()[-NEAR:]) or any(w in TWICE and whole.split().count(w) > 1 for w in before.split()[-2:]):
+            return False
+        for m in list(re.finditer(rf"(?:{LETTER}|')+", after))[:NEAR + 1]:          # a "not" behind it, but for that of another part: "a motor and not a valve"
             if m[0] in self.there:
                 break
             if m[0] in self.no_after and not (self.no and any(end + m.end() <= a < stop for _, a, _ in hits)):
@@ -186,6 +208,10 @@ class Fit:
 
     def pin(self, text):
         """The number of a pin in a question, None when there is none, or more than one. "Twelve volts" are no pin, and "a motor" is not pin one."""
+        if SIDE.search(fold(text)):
+            return None
+        if self.lang and (new := self._put_right(text)) is not None:
+            return new or None
         for volts, sign in ((" volt", "Vv\u0412"), (" amp", "Aa\u0410")):         # "12 V" and "12v"; a small letter by itself is a word in many languages
             text = re.sub(rf"(?<=\d)(?:\s?[{sign[0]}{sign[2]}]|{sign[1]})(?![^\W\u3040-\u30ff\u4e00-\u9fff])", volts, text)
         text = SMALL.sub(lambda m: f"{m[1] or m[2]} volt", text)
@@ -210,6 +236,19 @@ class Fit:
         if not found and (named or short):
             found = self._in_words(text, named)
         return found.pop() if len(found) == 1 and 1 <= max(found) <= 23 else None
+
+    def _put_right(self, text):
+        """"Pin five, no, six" is the sixth; 0 when nobody knows which of the two, "pin öt nem hat", and None when nothing is put right."""
+        sure, either, edge = "|".join(x for x in (NO.get(self.lang), PARDON.get(self.lang)) if x), NO_NOT.get(self.lang), ("", "") if self.lang in DENSE else (r"(?<!\w)", r"(?![\w\u0900-\u0dff])")
+        plain, cut = fold(text), r"\s*[,.;:!…、，。–-]\s*"
+        hits = [*re.finditer(rf"{edge[0]}(?:{sure}){edge[1]}", plain)] if sure else []
+        hits += re.finditer(rf"(?<={'[,.;:!…、，。]'})\s*{edge[0]}(?:{either}){edge[1]}(?={cut})", plain) if either else []
+        for m in reversed(hits):
+            before, after = plain[:m.start()], re.sub(r"^[\s,.;:!…、，。–-]*(?:[^\W\d]{1,3}\s+){0,3}", "", plain[m.end():])
+            pin = self.words["pin"].search(before)
+            if pin and 0 < len(WORD.findall(after) or re.findall(r"\d+", after)) <= 6 and self.pin(before) and (new := self.pin(after if self.words["pin"].search(after) else f"{pin[0]} {after}")):
+                return new
+        return None
 
     def _in_words(self, text, named):
         """The numbers that are written in letters, and can be that of a pin."""

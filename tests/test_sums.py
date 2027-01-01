@@ -2,6 +2,7 @@
 import pathlib
 import re
 import sys
+import time
 import unittest
 
 TOP = pathlib.Path(__file__).resolve().parent.parent
@@ -224,7 +225,7 @@ class Reckoned(unittest.TestCase):
             self.assertEqual({i: (set(x["names"]), sorted(re.findall("{.}", x["out"]))) for i, x in t["sums"].items()}, {i: (set(x["names"]), sorted(re.findall("{.}", x["out"]))) for i, x in want["sums"].items()}, lang)
 
     def test_a_measure_is_said_in_another(self):
-        for lang, text, want in (("hu", "12 hold", "6,91 ha"), ("hu", "40 psi", "2,76 bar"), ("en", "12 acres", "4.86 ha"), ("en", "five miles", "8.05 km"), ("en", "20 degrees celsius", "68 °F"), ("hu", "egy font", "0,45 kg")):
+        for lang, text, want in (("hu", "12 hold", "6,91 ha"), ("hu", "40 psi", "2,76 bar"), ("en", "12 acres", "4.86 ha"), ("en", "five miles", "8.05 km"), ("en", "20 degrees celsius", "68 °F"), ("hu", "egy font", "0,4536 kg")):
             self.assertIn([want], [[bare(b)] for _, b in self.all[lang].same(text)], text)
 
 
@@ -451,6 +452,96 @@ class Third(unittest.TestCase):
             self.assertEqual(self.numbers(lang, "sum-crop", text), [None, 8], (lang, text))
 
 
+class HowMany(unittest.TestCase):
+    """"How many square metres is an acre": a measure in another one, without a number."""
+    def test_in_many_languages(self):
+        bare = lambda s: s.replace("\u2068", "").replace("\u2069", "")
+        for lang, text, want in (("en", "How many hectares is an acre?", ["1 ac", "0.4047 ha"]), ("en", "how many square yards are in an acre", ["1 ac", "4840 yd²"]), ("en", "how many feet in a mile", ["1 mi", "5280 ft"]),
+                                 ("hu", "Hány négyzetméter egy kataszteri hold?", ["1 hold", "5755 m²"]), ("hu", "Hány deka egy kiló?", ["1 kg", "100 dkg"]), ("hu", "hány mázsa egy tonna", ["1 t", "10 q"]),
+                                 ("de", "Wie viele Ar sind ein Hektar?", ["1 ha", "100 Ar"]), ("fr", "combien d'ares dans un hectare", ["1 ha", "100 are"]), ("pl", "ile arów ma hektar", ["1 ha", "100 ar"]),
+                                 ("ru", "сколько соток в гектаре", ["1 ha", "100 соток"]), ("uk", "скільки соток у гектарі", ["1 ha", "100 соток"]), ("zh-Hans", "一公顷等于多少亩", ["1 ha", "15 亩"]),
+                                 ("ja", "1ヘクタールは何反", ["1 ha", "10.08 反"]), ("tr", "bir hektar kaç dönüm", ["1 ha", "10 dönüm"])):
+            with self.subTest(lang=lang, text=text):
+                self.assertIn(want[1], [bare(b) for a, b in Third.sums[lang].same(text) if bare(a) == want[0]])
+
+    def test_what_measures_something_else_is_no_answer(self):
+        self.assertEqual([Third.sums["en"].same(t) for t in ("how many litres in an acre", "how many hectares did I do")], [[], []])
+
+    def test_from_five_to_ten_is_no_measure(self):
+        self.assertNotIn("are", [unit for _, unit in Third.sums["fr"].units.found("de 5 à 10 hectares", "fr")])
+
+    def test_is_and_year_are_no_ares(self):
+        self.assertFalse([x for x in Third.sums["sv"].same("Hur många hektar är en acre?") if "ar\u2069" in "".join(x)])
+        for lang, text in (("sv", "300 är längden"), ("da", "3 år"), ("no", "3 år")):
+            self.assertNotIn("ar", [unit for _, unit in Third.sums[lang].units.found(text, lang)], text)
+
+    def test_what_is_seldom_used_is_understood_but_not_offered(self):
+        units = lambda text: Third.sums["hu"].card("sum-area", Third.sums["hu"].heard("sum-area", text))["fields"][0]["units"]
+        self.assertNotIn("négyszögöl", units("100 méter hosszú"))
+
+
+class Seventh(unittest.TestCase):
+    """Numbers that were ten or a hundred times off, and nothing on the card told so."""
+    sums, card = Third.sums, Third.card
+
+    def each(self, id_, rows):
+        for lang, text, want in rows:
+            with self.subTest(lang=lang, text=text):
+                self.assertEqual(self.card(lang, id_, text), want)
+
+    def test_one_of_a_measure_and_a_part_of_it(self):
+        """"One minute twelve seconds" was 12 seconds, and "one metre eighty" 80 metres."""
+        self.each("sum-speed", [(lang, text, {"way": 100, "time": 72}) for lang, text in (
+            ("en", "100 metres in a minute twelve"), ("de", "100 Meter in einer Minute zwölf Sekunden"), ("es", "100 metros en un minuto y doce segundos"), ("fr", "100 mètres en une minute 12"), ("it", "100 metri in un minuto e dodici secondi"), ("nl", "100 meter in een minuut en 12 seconden"),
+            ("da", "100 meter på et minut og tolv sekunder"), ("sv", "100 meter på en minut och tolv sekunder"), ("pl", "100 metrów w minutę i dwanaście sekund"), ("cs", "100 metrů za minutu a dvanáct sekund"), ("ru", "100 метров за минуту двенадцать секунд"), ("hr", "100 metara za minutu i dvanaest sekundi"),
+            ("zh-Hans", "100米用了1分12秒"), ("ja", "100メートルを1分12秒"))])
+        self.each("sum-round", [(lang, text, {"across": 1.8, "length": 9}) for lang, text in (
+            ("en", "one metre eighty across and nine metres high"), ("fr", "un mètre quatre-vingts de diamètre et neuf mètres de haut"), ("es", "un metro ochenta de diámetro y nueve metros de alto"), ("it", "un metro e ottanta di diametro e nove metri di altezza"), ("sv", "en meter åttio i diameter och nio meter hög"),
+            ("nl", "één meter tachtig doorsnee en negen meter hoog"), ("pl", "metr osiemdziesiąt średnicy i dziewięć metrów wysokości"), ("cs", "metr osmdesát průměr a devět metrů výška"), ("ru", "метр восемьдесят диаметр и девять метров высота"), ("hu", "egy méter nyolcvan az átmérője és kilenc méter magas"))])
+        self.each("sum-crop", [(lang, text, {"mass": 1.2, "area": 2}) for lang, text in (("en", "a tonne and 200 kilos off 2 hectares"), ("fr", "une tonne 200 kilos sur 2 hectares"), ("es", "una tonelada y 200 kilos de 2 hectáreas"), ("ru", "одна тонна 200 кило с 2 гектаров"), ("de", "eine Tonne zweihundert Kilo von zwei Hektar"))])
+        self.each("sum-area", [("en", "width in metres 80, length in metres 300", {"width": 80, "length": 300})])
+
+    def test_small_areas_and_those_whose_size_nobody_knows(self):
+        """"85 ares" were 85 hectares, and so was every measure that is not known."""
+        self.each("sum-crop", [(lang, text, {"mass": 6, "area": 0.85}) for lang, text in (
+            ("en", "6 tonnes off 85 ares"), ("de", "6 Tonnen von 85 Ar"), ("fr", "6 tonnes sur 85 ares"), ("es", "6 toneladas de 85 áreas"), ("it", "6 tonnellate da 85 are"), ("nl", "6 ton van 85 are"), ("da", "6 tons på 85 ar"), ("sv", "6 ton på 85 ar"), ("fi", "6 tonnia 85 aarilta"), ("hu", "6 tonna 85 árról"),
+            ("pl", "6 ton z 85 arów"), ("cs", "6 tun z 85 arů"), ("sk", "6 ton z 85 árov"), ("bg", "6 тона от 85 ара"), ("lt", "6 tonos iš 85 arų"), ("lv", "6 tonnas no 85 āriem"), ("et", "6 tonni 85 aarilt"), ("tr", "6 ton 85 ardan"), ("ro", "6 tone de pe 85 de ari"))])
+        self.each("sum-crop", [(lang, text, {"mass": 60}) for lang, text in (
+            ("pl", "60 ton z 20 mórg"), ("ro", "60 de tone de pe 20 de pogoane"), ("pt-BR", "60 toneladas em 10 alqueires"), ("it", "60 tonnellate da 20 pertiche"), ("fr", "60 tonnes sur 20 journaux"), ("nl", "60 ton van 20 gemeten"), ("vi", "60 tấn trên 5 sào"), ("ru", "60 тонн с 20 десятин"), ("lv", "60 tonnas no 20 pūrvietām"))])
+        self.each("sum-all", [("gu", "વીઘે 50 કિલો, 10 વીઘા", {})])
+        self.each("sum-crop", [("ja", "2町5反で200俵", {"mass": 12, "area": 2.479}), ("zh-Hans", "3亩5分收了3000斤", {"mass": 1.5, "area": 0.233}), ("ur", "2 ایکڑ 4 کنال سے 100 من", {"mass": 4, "area": 1.012}), ("da", "200 tons på 12 hektar og 50 ar", {"mass": 200, "area": 12.5}), ("de", "85 Dezitonnen von 1 Hektar", {"mass": 8.5, "area": 1})])
+
+    def test_put_right_in_the_middle(self):
+        """"500, no, 600 metres by 200" was 500."""
+        said = {"en": "500, no, 600 metres by 200", "de": "500, nein, 600 Meter mal 200", "hu": "500, nem, 600 méter szer 200", "fr": "500, non, 600 mètres sur 200", "es": "500, no, 600 metros por 200", "it": "500, no, 600 metri per 200", "pl": "500, nie, 600 metrów na 200", "ru": "500, нет, 600 метров на 200", "nl": "500, nee, 600 meter bij 200"}
+        self.each("sum-area", [(lang, text, {"length": 600, "width": 200}) for lang, text in said.items()])
+        self.each("sum-area", [("ja", "五百、いや、六百メートルかける二百", {"length": 600, "width": 200}), ("zh-Hans", "五百，不对，六百米乘二百米", {"length": 600, "width": 200})])
+        self.each("sum-crop", [("en", "12 tonnes, sorry, 14 off 2 hectares", {"mass": 14, "area": 2}), ("hu", "12 tonna, bocsánat, 14 tonna 2 hektárról", {"mass": 14, "area": 2})])
+
+    def test_fifteen_hundred(self):
+        for lang, text in (("cs", "patnáct set litrů"), ("sk", "pätnásťsto litrov"), ("et", "viisteist sada liitrit"), ("ur", "پندرہ سو لیٹر"), ("gu", "પંદરસો લિટર"), ("hr", "petnaest stotina litara"), ("da", "femten hundrede liter"), ("en", "fifteen hundred litres")):
+            self.assertEqual(self.card(lang, "sum-tank", text), {"tank": 1500}, (lang, text))
+        for lang, text in (("nl", "vijfentwintighonderd liter"), ("cs", "pětadvacet set litrů"), ("sv", "tjugofemhundra liter"), ("da", "femogtyvehundrede liter")):
+            self.assertEqual(self.card(lang, "sum-tank", text), {"tank": 2500}, (lang, text))
+        for lang, text in (("nl", "anderhalf duizend liter"), ("hr", "tisuću i pol litara"), ("sr", "hiljadu i po litara"), ("cs", "půl druhého tisíce litrů")):
+            self.assertEqual(self.card(lang, "sum-tank", text), {"tank": 1500}, (lang, text))
+        self.each("sum-crop", [("ja", "九・五ヘクタールで八十五トン", {"mass": 85, "area": 9.5})])
+        s = self.sums["zh-Hans"]
+        self.assertTrue(s.card("sum-crop", s.heard("sum-crop", "十亩收了一万二")).get("wrong"))           # 18,000 tonnes a hectare
+        self.assertEqual(self.card("nl", "sum-crop", "85 ton van twaalfenhalve hectare"), {"mass": 85, "area": 12.5})
+
+    def test_plants_on_a_small_area(self):
+        """"10アールあたり7000本" were 7000 on a hectare."""
+        self.each("sum-plants", [("ja", "10アールあたり7000本、条間75センチ", {"plants": 70000, "row": 75}), ("ja", "1反に1万8千株、条間30センチ", {"plants": 181507, "row": 30}), ("en", "7000 plants on 1000 square metres, 75 cm rows", {"plants": 70000, "row": 75}), ("en", "80000 plants per hectare, 75 cm rows", {"plants": 80000, "row": 75}),
+                                 ("fr", "90 000 pieds, 75 centimètres", {"plants": 90000, "row": 75}), ("vi", "một công 6000 cây, hàng cách 70 phân", {"row": 70})])
+        self.each("sum-seed", [("ja", "10アールあたり15万粒、千粒重47グラム、95パーセント", {"seeds": 150, "grain": 47, "comes": 95})])
+
+    def test_the_weight_of_a_thousand(self):
+        """"Масса тысячи сорок семь грамм" was 1047 grams."""
+        self.each("sum-seed", [(lang, text, {"seeds": 320, "grain": 47, "comes": 95}) for lang, text in (
+            ("ru", "320 зёрен, масса тысячи сорок семь грамм, 95 процентов"), ("pl", "320 ziaren, masa tysiąca czterdzieści siedem gramów, 95 procent"), ("cs", "320 zrn, hmotnost tisíce čtyřicet sedm gramů, 95 procent"), ("fr", "320 grains, poids de mille quarante-sept grammes, 95 pour cent"), ("es", "320 semillas, peso de mil cuarenta y siete gramos, 95 por ciento"))])
+
+
 class Otherwise(unittest.TestCase):
     """Numbers as they are really said: halves of a thousand, commas in words, long words torn apart."""
     sums, card = Third.sums, Third.card
@@ -520,7 +611,43 @@ class Fitted(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.data = texts.read(KNOW / "fit.json")
-        cls.all = {p.stem: fit.Fit(cls.data, texts.read(p)) for p in sorted((KNOW / "fit").glob("*.json"))}
+        cls.all = {p.stem: fit.Fit(cls.data, texts.read(p), p.stem) for p in sorted((KNOW / "fit").glob("*.json"))}
+
+    def test_every_language_is_read_in_no_time(self):
+        # The first question waits for it, on a small computer in a cab.
+        for lang in self.all:
+            words, began = texts.read(KNOW / f"fit/{lang}.json"), time.process_time()
+            fit.Fit(self.data, words, lang)
+            self.assertLess(time.process_time() - began, 2, lang)
+
+    def test_what_is_not_there(self):
+        """"મોટર નથી" was noted as a motor, and "my board is not 4.5" as the 4.5: the pins of the other board burn the electronics."""
+        for row in ("gu મારી પાસે મોટર નથી|ta என்கிட்ட மோட்டார் இல்லை|en it doesn't have a motor|it niente motore|es motor no tengo|pt motor não tenho|ro motor nu am|et mootorit ei ole|de Motor ist keiner dran|lv nevis motors|ja モーターはついていません|zh-Hans 电机没有|tr motorsuz|vi mô tơ không có|sl motorja ni|ur موٹر کے بغیر|fi moottori puuttuu").split("|"):
+            lang, text = row.split(" ", 1)
+            self.assertNotIn("drive", self.all[lang].told(text), row)
+        for row in "gu બોર્ડ 4.5 નથી|ta போர்டு 4.5 இல்லை|zh-Hans 我的板子不是4.5|zh-Hans 不是4.5的板子|en it wasn't version 4".split("|"):
+            lang, text = row.split(" ", 1)
+            self.assertNotIn("board", self.all[lang].told(text), row)
+        for row in "gu મારી પાસે મોટર છે|ta என்கிட்ட மோட்டார் இருக்கு|es tengo motor no válvula|zh-Hans 我有电机没有阀|de ein Elektromotor|hu elektromotor van rajta|nl een elektromotor|zh-Hans 有电机".split("|"):
+            lang, text = row.split(" ", 1)
+            self.assertEqual(self.all[lang].told(text).get("drive"), "motor", row)
+        self.assertEqual(self.all["zh-Hans"].told("我的板子是4.5").get("board"), "v4")
+
+    def test_a_pin_that_is_put_right_at_once(self):
+        """"Pin five, no, six" told what goes on the fifth."""
+        for row in ("en what goes on pin five, no, six|de was kommt auf Pin fünf, ach nein, auf die sechs|hu mi megy az ötös lábra, nem, a hatosra|fr qu'est-ce qui va sur la broche cinq, non, six|es qué va en el pin cinco, no, seis|pl co idzie na pin pięć, nie, sześć|ru что идёт на контакт пять, нет, шесть|nl wat komt er op pin vijf, nee, zes|"
+                    "pt o que vai no pino cinco, não, seis|tr beşinci pin, hayır, altıncı|ro ce vine pe pinul cinci, nu, șase|ja 5番ピン、いや、6番ピン|zh-Hans 5号针脚，不对，6号").split("|"):
+            lang, text = row.split(" ", 1)
+            self.assertEqual(self.all[lang].pin(text), 6, row)
+
+    def test_a_pin_counted_from_a_side_is_none(self):
+        for row in "en fifth pin from the right|de der fünfte Pin von rechts|hu jobbról az ötödik láb|fr cinquième broche en partant de la droite|es quinto pin desde la derecha|it quinto pin da destra|pl piąty pin od prawej|ru пятый контакт справа|tr sağdan beşinci pin|ja 右から5番目のピン|zh-Hans 从右数第五个针脚|nl vijfde pin van rechts|sv femte stiftet från höger".split("|"):
+            lang, text = row.split(" ", 1)
+            self.assertIsNone(self.all[lang].pin(text), row)
+
+    def test_a_pin_with_the_ends_of_its_case(self):
+        for lang, text, n in (("pl", "co jest na jedenastym pinie", 11), ("cs", "co je na dvanáctém pinu", 12), ("ru", "что на тринадцатом контакте", 13), ("uk", "що на чотирнадцятому контакті", 14)):
+            self.assertEqual(self.all[lang].pin(text), n, (lang, text))
 
     def test_a_board_that_is_denied_and_the_version_of_a_program(self):
         """"Not the 4.5" was noted as the 4.5, and so was "AgOpenGPS version 4.3". The pins of the other board burn the electronics."""
@@ -591,9 +718,9 @@ class Fitted(unittest.TestCase):
     def test_the_number_of_a_pin_is_a_whole_word_in_every_writing(self):
         for lang, text, n in (("no", "hva er åttende pinne", 8), ("no", "hva er attende pinne", 18), ("no", "pinne åtte", 8), ("gu", "પિન છ શું છે", 6), ("gu", "પિન શું છે", None), ("gu", "નવું પિન ક્યાં છે", None),
                               ("gu", "પિન નવ શું છે", 9), ("zh-Hans", "十二号针脚是什么", 12), ("en", "what is pin twenty-one", 21), ("hu", "mi van a tizenkettes lábon", 12)):
-            self.assertEqual(fit.Fit(texts.read(KNOW / "fit.json"), texts.read(KNOW / f"fit/{lang}.json")).pin(text), n, (lang, text))
+            self.assertEqual(fit.Fit(texts.read(KNOW / "fit.json"), texts.read(KNOW / f"fit/{lang}.json"), lang).pin(text), n, (lang, text))
         for lang, text in (("zh-Hans", "我有keya电机"), ("zh-Hans", "电机是keya的"), ("ja", "モーターはkeyaです")):
-            self.assertEqual(fit.Fit(texts.read(KNOW / "fit.json"), texts.read(KNOW / f"fit/{lang}.json")).told(text).get("drive"), "keya", text)
+            self.assertEqual(fit.Fit(texts.read(KNOW / "fit.json"), texts.read(KNOW / f"fit/{lang}.json"), lang).told(text).get("drive"), "keya", text)
 
     def test_only_a_pin_is_a_pin(self):
         for lang, text, want in (("hu", "Melyik lábra megy a 12 volt?", None), ("hu", "Hova kell kötni egy motort?", None), ("hu", "Mire való a 18-as láb?", 18), ("hu", "És a 18-as?", 18), ("hu", "tizennyolcas láb", 18), ("hu", "Mit csinál az első láb?", 1),

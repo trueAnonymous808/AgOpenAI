@@ -115,6 +115,10 @@ def apart(a, places, long):
     return far
 
 
+# "Ja, gleich": not yet. In an order the same word is one that says nothing, and in the other languages no yes has one.
+SOON = {"gleich"}
+
+
 class Deeds:
     def __init__(self, know, lang):
         self.lang, self.dense, self.metric = lang, lang in DENSE, lang != "en"
@@ -144,6 +148,7 @@ class Deeds:
         short = know.get("short", {})
         self.also = [[*search.words(w)] for w in short.get("also", [])]
         self.replies, self.plain = {}, {}
+        self.just_yes = "".join(search.words(next(iter(know.get("yes", [])), "yes")))             # "yes" itself, and none of the words that can also say that all is well
         for name, all_ in [*((n, short.get(n, [])) for n in ("stop", "on", "off")), ("no", know.get("as-is", [])), *((n, know.get(n, [])) for n in ("no", "yes"))]:            # "fine as it is" is a no, and its end alone, "fine", none that was heard badly
             for text in all_:
                 for way in ways(text):
@@ -178,6 +183,10 @@ class Deeds:
 
     def answer(self, text, asked=None):
         """True for a plain yes, False for a plain no, None for anything else. asked: the deed that it was asked about."""
+        got = self._answer(text, asked)
+        return None if got and SOON & set(search.words(text)) else got
+
+    def _answer(self, text, asked):
         either = "".join(search.words(text)) in EITHER
         if either and not PART.search(text.strip().rstrip(".!")):
             return None
@@ -207,7 +216,10 @@ class Deeds:
         if len(set(got)) == 1:
             return got[0]
         # "No, stop it!" and "no, switch it off!" mean the steering, and not the question. Nothing is started that way, and "yes, switch it on" is no answer to whether it is to be switched off.
-        return True if asked in RUNS and parts[0] == "no" and all(got[1:]) else None
+        if asked not in RUNS or parts[0] != "no" or not all(got[1:]):
+            return None
+        # "No, that's fine" is a no: the words for yes say there that all is well. Only behind "no, yes" nobody knows.
+        return True if {"stop", "off"} & set(parts[1:]) else None if "".join(search.words(text)).endswith(self.just_yes) else False
 
     def _reply(self, text):
         """Which of the short answers it is, the whole of it: "yes", "no", "on", "off", "stop"; or None."""

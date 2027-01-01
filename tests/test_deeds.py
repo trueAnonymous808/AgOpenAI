@@ -153,6 +153,28 @@ class AsItIs(unittest.TestCase):
             for text in texts.read(KNOW / f"deeds/{lang}.json")["as-is"]:
                 self.assertIs(d.answer(text, "steer-on"), False, (lang, text))
 
+    def test_a_no_with_something_nice_behind_it_is_a_no(self):
+        """"Shall I switch the steering off?" - "Nein, passt." "No, va bene." It was switched off: what stood behind the "no" was heard as a yes."""
+        rows = ("de nein, passt|de nein passt|nl nee, is goed|nl niet goed|da nej, det er fint|no nei, det er fint|sv nej, det är bra|sv nej, bra|it no, va bene|es no, claro|fr non, d'accord|pt-BR não pode|"
+               "pt-BR não, tá bom|pt não, está bem|ro nu se poate|ro nu, e bine|hr ne može|hr ne, dobro|sr ne može|sr ne, dobro|bg не може|bg не, добре|hu nem, jó|hu nem, rendben|hu nem, jó így|pl nie, dobrze|"
+               "cs ne, dobře|sk nie, dobre|sl ne, v redu|ru нет, хорошо|ru нет, ладно|uk ні, добре|uk не можна|lt ne, gerai|lv nē, labi|et ei, hästi|fi ei, ok|tr hayır, tamam|vi không được|vi thôi, được rồi|"
+               "ur نہیں، ٹھیک ہے|gu ના, ઠીક છે|ta வேண்டாம், சரி|ja いや、いいよ|zh-Hans 不用，没问题|zh-Hans 不，可以|zh-Hans 别动|en no, sure|en no, alright|en no, fine|en no, that's fine|en no, all good")
+        for row in rows.split("|"):
+            lang, text = row.split(" ", 1)
+            for asked in ("steer-off", "sections-off", "turns-off", "sim-stop"):
+                self.assertIs(DEEDS[lang].answer(text, asked), False, (row, asked))
+        for lang, text, asked in (("en", "no, stop", "steer-off"), ("de", "nein, aus", "steer-off"), ("hu", "nem, állj", "steer-off")):           # and that is what it was asked
+            self.assertIs(DEEDS[lang].answer(text, asked), True, (lang, text))
+
+    def test_in_a_moment_is_no_yes(self):
+        for lang, text in (("de", "ja, gleich"), ("de", "gleich"), ("ru", "да ну"), ("ru", "да ну его")):
+            for asked in ("steer-on", "turn-left", "sections-on"):
+                self.assertIsNot(DEEDS[lang].answer(text, asked), True, (lang, text, asked))
+        for text in ("schalte gleich dritte Sektion an", "Gleich, mache Wende nach rechts!"):
+            self.assertTrue(DEEDS["de"].heard(text)["sure"], text)
+        for lang, text, want in (("vi", "máy lái", None), ("ja", "自動操舵に戻して", "steer-on"), ("pl", "utrzymaj prowadzenie", "steer-on"), ("ru", "продолжи руление", "steer-on"), ("es", "mete el autoguiado", "steer-on"), ("zh-Hans", "别动", None)):
+            self.assertEqual((DEEDS[lang].heard(text) or {}).get("id"), want, (lang, text))
+
     def test_what_was_done_is_no_order(self):
         for lang, text in (("es", "giró a la izquierda"), ("es", "ya giré a la izquierda"), ("es", "ya activé el autoguiado"), ("es", "activé la sección 3"), ("es", "pasé a la siguiente línea")):
             got = DEEDS[lang].heard(text, sim=True)

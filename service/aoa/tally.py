@@ -68,7 +68,7 @@ APART = {"ta": {fold(a): fold(b) for a, b in {"இரண்டாயிர": "�
                   "ஒன்பதாயிர": "ஒன்பது ஆயிர", "பத்தாயிர": "பத்து ஆயிர"}.items()}}
 # "Per cent" is no hundred.
 SHARE = {"fr": "pour", "es": "por", "it": "per", "pt": "por", "pt-BR": "por", "ro": "la", "bg": "на", "sl": "od", "hr": "od", "sr": "od", "sk": "od", "cs": "ze"}
-HUNDREDS = {"fr": ("cent", "cents"), "nl": ("honderd",), "sv": ("hundra",), "no": ("hundre",), "da": ("hundrede", "hundred")}
+HUNDREDS = {"hr": ("stotina",), "sr": ("stotina",), "cs": ("set",), "sk": ("sto",), "sl": ("sto",), "et": ("sada",), "ur": ("سو",), "gu": ("સો",), "fr": ("cent", "cents"), "nl": ("honderd",), "sv": ("hundra",), "no": ("hundre",), "da": ("hundrede", "hundred")}
 LEAST = 13                # smaller ones stand for too much else
 GAP = r"[\s-]*"
 EDGE = r"[\w\u0900-\u0dff]"
@@ -88,9 +88,9 @@ class Tally:
         self.tens = {w: 10 * n for n, all_ in enumerate(rows[2], 2) for w in all_}
         self.hundreds = {w: 100 * n for n, all_ in enumerate(rows[3], 1) for w in all_}
         if lang in HUNDREDS:                # "quinze cents", "femtonhundra"
-            self.hundreds |= {f"{w}_{h}": 100 * n for w, n in self.teens.items() if n in range(11, 20) for h in HUNDREDS[lang]}
+            self.hundreds |= {f"{w}_{h}": 100 * n for w, n in {**self.teens, **(self._two(fold(SAID[lang][6])) if lang in ("cs", "sk", "nl", "sv", "no", "da") else {})}.items() if n > 10 and n % 10 for h in map(fold, HUNDREDS[lang])}
         self.bare = {w.replace("_", "") for w in rows[3][0]}
-        thousand, and_, ways = fold(SAID[lang][4]).split("/"), fold(SAID[lang][5]), fold(SAID[lang][6])            # and_ may be several, "a|b"
+        self.thousand, and_, ways = fold(SAID[lang][4]).split("/"), fold(SAID[lang][5]), fold(SAID[lang][6])            # and_ may be several, "a|b"
         pairs = []
         for i, way in enumerate(w.split() for w in ways.split("|") if w):
             a, b = (("t", self.tens), ("o", self.ones)) if way[0] == "t" else (("o", self.ones), ("t", self.tens))
@@ -98,9 +98,18 @@ class Tally:
         below = "|".join([*pairs, rf"(?P<eX>{_any({**self.teens, **self.tens, **self.ones})})"])
         part = rf"(?:(?P<hX>{_any(self.hundreds)})(?:{GAP}{f'(?:(?:{and_}){GAP})?' if and_ else ''}(?:{below}))?|{below.replace('X>', 'Y>')})"
         name = lambda mark: part.replace("X>", f"X{mark}>").replace("Y>", f"Y{mark}>")
-        self.pattern = re.compile(rf"(?<!{EDGE})(?:(?:(?P<a>{name('a')}){GAP}(?:de{GAP})?)?(?P<k>{_any(thousand)})(?:{GAP}{f'(?:(?:{and_}){GAP})?' if and_ else ''}(?P<b>{name('b')}))?|(?P<c>{name('c')}))(?!{EDGE})")
+        self.pattern = re.compile(rf"(?<!{EDGE})(?:(?:(?P<a>{name('a')}){GAP}(?:de{GAP})?)?(?P<k>{_any(self.thousand)})(?:{GAP}{f'(?:(?:{and_}){GAP})?' if and_ else ''}(?P<b>{name('b')}))?|(?P<c>{name('c')}))(?!{EDGE})")
         self.apart, self.short = APART.get(lang, {}), re.compile(rf"(?<!\w)(?:{fold(SHORT[lang])})(?!\w)") if lang in SHORT else None
         self.percent = re.compile(rf"(?<!\w){SHARE[lang]}\s+$") if lang in SHARE else None
+
+    def _two(self, ways):
+        """{"vijf_en_twintig": 25, ...}: before "honderd" they are 2500."""
+        out = {}
+        for first, *and_, _ in (way.split() for way in ways.split("|") if way):
+            for t, a in self.tens.items():
+                for o, b in self.ones.items():
+                    out["_".join((t, *and_, o) if first == "t" else (o, *and_, t))] = a + b
+        return out
 
     def _value(self, m, mark):
         """What a part below a thousand is worth."""
