@@ -19,8 +19,9 @@ LONGEST = 300       # signs of a question
 BACK = 1.0          # seconds until the memory of a voice that was just stopped is surely back
 QUEUE = 12               # seconds that one waits for another that is being written down
 # What the network in the page (mind/, ui/mind.js) understood: the share of the likeliest meaning from which it is answered at once,
-# and from which another one is named beside it.
-CLEAR, ALSO = 0.5, 0.05
+# and from which another one is named beside it. Below GUESS it says that it does not know: of a hundred such questions the right one is among the three
+# in 39, from there on in 69 (sentences that were never taught, mind/lessons.py, kept).
+CLEAR, GUESS, ALSO = 0.5, 0.3, 0.05
 # The questions that are answered from the way the tractor drove, when the page tells it.
 DROVE = {"weaves", "slow-steer", "beside-line", "tractor-check", "what-to-set"}
 # In the simulator the advice is for the real tractor. Its own tractor is a simple one, and needs neither receiver nor module.
@@ -365,16 +366,18 @@ class Helper:
         after = after if isinstance(after, str) and after in k["shown"] else None
         given = {i for i in given if isinstance(i, str)} if isinstance(given, list) else set()
         entries = [(i, p) for i, p in sure if i in k["shown"]]
-        title = lambda all_: [self._title(k["shown"][i]) for i in all_][:3]
+        # Nobody is asked "do you mean that you do not want to live any more?". Where that is likely it is answered, else the gentler one is named.
+        kind = lambda i: "chat-sad" if i == "chat-dark" and "chat-sad" in k["shown"] else i
+        title = lambda all_: [self._title(k["shown"][i]) for i in dict.fromkeys(map(kind, all_))][:3]
         if likeliest == "same" and after:
             return {"answer": self._answer(k, after, state, req), "hits": [], "again": True}
         if likeliest == "more" and after:
             left = [i for i in dict.fromkeys(self.next.get(after, []) + (["remote"] if k["shown"][after]["topic"] in HANDS else [])) if i in k["shown"] and i not in given and i != after]
             return {"answer": self._answer(k, left[0], state, req), "hits": title(left[1:]), "more": True} if left else {"hits": []}
         if likeliest in k["shown"]:
-            if share >= CLEAR:
+            if share >= (GUESS if likeliest == "chat-dark" else CLEAR):
                 return {"answer": self._answer(k, likeliest, state, req), "hits": title([i for i, p in entries[1:] if p >= ALSO])}
-            return {"hits": title([i for i, _ in entries])}
+            return {"hits": title([i for i, _ in entries])} if share >= GUESS else {"hits": [], "near": title([i for i, _ in entries])}
         # It is nothing that it knows: said plainly, and only what comes near is named.
         return {"hits": [], "near": title([i for i, p in entries if p >= ALSO])}
 

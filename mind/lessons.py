@@ -7,6 +7,7 @@ import unicodedata
 
 TOP = pathlib.Path(__file__).resolve().parent.parent
 KNOW = TOP / "knowledge"
+MADE = TOP / "trial" / "work" / "wide" / "lessons"          # the ways of mind/wide/en.json and hu.json, put into the other languages by a translator (WIDE.md); not in the repository
 read = lambda p: json.loads(pathlib.Path(p).read_text(encoding="utf-8"))
 IDS = [e["id"] for e in read(KNOW / "entries.json")]
 # What a sentence can mean: one of the entries, nothing that the helper knows, "that did not help", "say that again".
@@ -22,6 +23,13 @@ def title(lang, id_, kept={}):
     return kept[lang][id_]
 
 
+def moved(lang, kept={}):
+    """The old sentences "that nothing answers" which have an answer since the knowledge grew: {sentence: id, or "?" where one could think either}."""
+    if lang not in kept:
+        kept[lang] = read(p).get("moved", {}) if (p := TOP / "mind" / "wide" / f"{lang}.json").exists() else {}
+    return kept[lang]
+
+
 def lessons(langs=LANGS, most=99, kept=False):
     """[(what stood before or None, what is said, class, language)]. kept: instead of these the few that are never taught, to choose limits with: every tenth
     that nothing answers, every tenth that leans on what was before, and one free question for every tenth entry."""
@@ -29,13 +37,13 @@ def lessons(langs=LANGS, most=99, kept=False):
     for lang in langs:
         for i, e in read(KNOW / "lang" / f"{lang}.json").items():
             out += [] if kept else [(None, a, AT[i], lang) for a in e["ask"]]
-        for folder, one in (("ways", 5), ("more", 5), ("why", 2)):          # one: which of the sentences is kept back
-            if not (path := TOP / "mind" / folder / f"{lang}.json").exists():
+        for folder, one in ((TOP / "mind" / "ways", 5), (TOP / "mind" / "more", 5), (TOP / "mind" / "why", 2), (TOP / "mind" / "wide", 5), (MADE, 5)):          # one: which of the sentences is kept back
+            if not (path := folder / f"{lang}.json").exists():
                 continue
             more = read(path)
             for k, (i, all_) in enumerate(more["asked"].items()):
                 out += [(None, a, AT[i], lang) for n, a in enumerate(all_[:most]) if (n == one and k % 10 == ord(lang[0]) % 10) == kept]
-            out += [(None, a, AT["unknown"], lang) for a in use(more["unknown"])]
+            out += [(None, a, AT[now], lang) for a in use(more["unknown"]) if (now := moved(lang).get(a, "unknown")) != "?"]
             out += [(title(lang, f["after"]), f["say"], AT[f["want"]], lang) for f in use(more.get("follow", []), 3)]
     return out
 

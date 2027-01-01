@@ -1,6 +1,7 @@
 """Teaches the network what farmers mean.   python mind/teach.py [rounds] [layers] [name] [teacher or -] [small or base]     writes trial/work/mean/<name>.pt
 teacher: the name of a bigger taught network, or several joined by +, whose judgement a smaller one learns as well: of the lessons, of as many mixed sentences, and what the first
-of them makes of a sentence before it judges. layers may name a taught network to begin with, too: 8:teacher2."""
+of them makes of a sentence before it judges. layers may name a taught network to begin with, too: 8:teacher2.
+After each round it is kept as <name>-on.pt; begun again in the same way it goes on from there."""
 import collections
 import queue
 import sys
@@ -58,6 +59,10 @@ def taught(name, keep=None):
     return m.to(HERE), reader(kept["keep"]), kept["keep"]
 
 
+def full(e):
+    return isinstance(e, RuntimeError) and "out of memory" in str(e)
+
+
 def ahead(rows, size, tok, rounds, mix):
     """The batches of all rounds, made ready while the last one is learned: (pieces, classes), None after each round. The mixed ones stand behind the lessons."""
     ready = queue.Queue(12)
@@ -76,6 +81,8 @@ def ahead(rows, size, tok, rounds, mix):
 
 def main(rounds, layers, name, teacher=None, base="small", size=128, most=99, pieces_=64000, begun=None):
     torch.manual_seed(1)
+    if HERE == "cuda":          # Windows lends the card the computer's own memory when it is full, and all gets many times slower: rather tidy up before that
+        torch.cuda.set_per_process_memory_fraction(0.84)
     olds = []
     for t in teacher.split("+") if teacher else []:
         olds.append(taught(t, olds[0][2] if olds else None))
@@ -95,34 +102,73 @@ def main(rounds, layers, name, teacher=None, base="small", size=128, most=99, pi
     best = torch.optim.AdamW([{"params": [p for n, p in m.named_parameters() if not n.startswith("last")], "lr": 7e-5 if base == "small" else 3e-5}, {"params": slow, "lr": 2e-3}], weight_decay=0.01)
     steps, start, n = rounds * (len(rows) // size), time.time(), 0
     pace = torch.optim.lr_scheduler.LambdaLR(best, lambda s: min((s + 1) / (0.08 * steps + 1), max(0.02, (steps - s) / (0.92 * steps))))
-    ready = ahead(rows, size, tok, rounds, Mix(rows) if olds else None)
-    for one in range(rounds):
+    on, done = WORK / f"{name}-on.pt", 0
+    if on.exists():
+        was = torch.load(on, map_location=HERE)
+        m.load_state_dict(was["net"]), best.load_state_dict(was["best"]), pace.load_state_dict(was["pace"])
+        if olds:
+            like.load_state_dict(was["like"])
+        done, n = was["done"], 50
+        torch.manual_seed(1 + done)
+        del was
+        print(f"goes on after round {done}", flush=True)
+
+    def learn(ids, class_):
+        """What a batch teaches is put together with what is there; how wrong it was."""
+        size = len(class_)
+        with torch.autocast(HERE, torch.bfloat16):
+            said = m.read(ids)
+            out = m.last(torch.nn.functional.dropout(said, m.drop))
+            if olds:
+                with torch.no_grad():
+                    saw = [old.read(ids) for old, *_ in olds]
+                    knows = sum(torch.softmax(old.last(s).float(), 1) for (old, *_), s in zip(olds, saw)) / len(olds)
+                alike = 1 - torch.nn.functional.cosine_similarity(like(said).float(), saw[0].float()).mean()
+        wrong = torch.nn.functional.cross_entropy(out[:size].float(), class_, label_smoothing=0 if olds else 0.1)
+        if olds:
+            wrong = 0.1 * wrong + 0.9 * torch.nn.functional.cross_entropy(out.float(), knows) + 2 * alike
+        wrong.backward()
+        return wrong.detach()
+
+    def halves(ids, class_):
+        """The same in two goes, for a batch that the card has no room for."""
+        h, size = len(class_) // 2, len(class_)
+        parts = [(torch.cat([ids[s], ids[size:][s]]), class_[s]) for s in (slice(0, h), slice(h, None))]
+        return sum(learn(*p) for p in parts) / 2
+
+    ready = ahead(rows, size, tok, rounds - done, Mix(rows) if olds else None)
+    for one in range(done, rounds):
         total = torch.zeros((), device=HERE)
         while (some := ready.get()) is not None:
             ids, class_ = (t.to(HERE, non_blocking=True) for t in some)
-            with torch.autocast(HERE, torch.bfloat16):
-                said = m.read(ids)
-                out = m.last(torch.nn.functional.dropout(said, m.drop))
-                if olds:
-                    with torch.no_grad():
-                        saw = [old.read(ids) for old, *_ in olds]
-                        knows = sum(torch.softmax(old.last(s).float(), 1) for (old, *_), s in zip(olds, saw)) / len(olds)
-                    alike = 1 - torch.nn.functional.cosine_similarity(like(said).float(), saw[0].float()).mean()
-            wrong = torch.nn.functional.cross_entropy(out[:size].float(), class_, label_smoothing=0 if olds else 0.1)
-            if olds:
-                wrong = 0.1 * wrong + 0.9 * torch.nn.functional.cross_entropy(out.float(), knows) + 2 * alike
             best.zero_grad()
-            wrong.backward()
+            try:
+                wrong, small = learn(ids, class_), False
+            except RuntimeError as e:
+                if not full(e):
+                    raise
+                small = True
+            if small:
+                best.zero_grad()
+                torch.cuda.empty_cache()
+                wrong = halves(ids, class_)
+                for p in [*m.parameters(), *(like.parameters() if olds else [])]:
+                    if p.grad is not None:
+                        p.grad /= 2
+                print("a batch in two goes", flush=True)
             torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0)
             best.step()
             pace.step()
-            total += wrong.detach()
+            total += wrong
             n += 1
             if n == 50:
                 print(f"{(time.time() - start) / 50 * steps / 60:.1f} minutes in all", flush=True)
         right, by = first(numbers(m, tok, check), check)
-        print(f"round {one + 1}: {total.item() / (steps // rounds):.3f}, first right {right:.1f}, least {by[:6]}, kept back: {whole(numbers(m, tok, back), back)}, {time.time() - start:.0f} s", flush=True)
+        print(f"round {one + 1}: {total.item() / (steps // rounds):.3f}, first right {right:.1f}, least {by[:6]}, kept back: {whole(numbers(m, tok, back), back)}, {time.time() - start:.0f} s, {torch.cuda.max_memory_reserved() / 2**30 if HERE == 'cuda' else 0:.1f} GB", flush=True)
+        torch.save({"net": m.state_dict(), "best": best.state_dict(), "pace": pace.state_dict(), "like": like.state_dict() if olds else None, "done": one + 1}, WORK / "half.pt")
+        (WORK / "half.pt").replace(on)          # whole, or the one before
     torch.save({"net": {k: v.half() for k, v in m.state_dict().items()}, "layers": layers, "classes": CLASSES, "keep": keep}, WORK / f"{name}.pt")
+    on.unlink()
 
 
 if __name__ == "__main__":

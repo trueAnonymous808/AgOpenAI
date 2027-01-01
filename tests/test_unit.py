@@ -140,6 +140,18 @@ class Meant(unittest.TestCase):
         self.assertNotIn("answer", self.meant([["more", 0.9]]))
         self.assertNotIn("answer", self.meant([["same", 0.9]], after="no such entry"))
 
+    def test_a_mere_guess_is_told_as_one(self):
+        """It is asked about wine: what comes nearest has a small share, and nothing to do with it."""
+        a = self.meant([["weaves", 0.2], ["unknown", 0.15], ["battery", 0.1], ["wifi", 0.01]])
+        self.assertEqual((a["hits"], [t["id"] for t in a["near"]]), ([], ["weaves", "battery", "wifi"]))
+
+    def test_nobody_is_asked_whether_he_wants_to_live(self):
+        a = self.meant([["unknown", 0.6], ["chat-dark", 0.2], ["chat-sad", 0.1]])
+        self.assertEqual([t["id"] for t in a["near"]], ["chat-sad"])
+        self.assertEqual([t["id"] for t in self.meant([["chat-better", 0.45], ["chat-dark", 0.2]])["hits"]], ["chat-better", "chat-sad"])
+        # But where it is likely, the answer comes at once.
+        self.assertEqual(self.meant([["chat-dark", 0.35], ["chat-sad", 0.3]])["answer"]["id"], "chat-dark")
+
     def test_same_again(self):
         a = self.meant([["same", 0.9], ["wifi", 0.05]], after="weaves")
         self.assertEqual((a["answer"]["id"], a["again"]), ("weaves", True))

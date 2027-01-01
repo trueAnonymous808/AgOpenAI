@@ -39,7 +39,9 @@ think more slowly, than those. So it is measured by what a farmer needs, and it 
 | 6, 7 | Sensor, box, antenna, valve, motor, plug and first tests are answered, from the drawings and the source of the firmware. On a box in the hand nobody has compared the pins with it |
 | 8 | The wheel angle, the tilt, the power to the motor, the sensor that feels the hand, and silence are told in plain words. The voltage, the switches and the version are not yet |
 | 9 | Not reached with a free language model, and so none is built in: see below |
-| 3, 10 to 12 | Not measured yet |
+| 10 | In writing: 92 of 100 second questions in 33 languages are understood from what was answered before (654 questions). In no release yet: [PLAN-MIND.md](PLAN-MIND.md) |
+| 12 | Of 955 questions that nothing answers 92 of 100 are told so, and 24 got a wrong answer at once. What is less sure than 30 % is no longer offered as if it were known |
+| 3, 11 | Not measured yet. How it sounds only people can tell |
 
 ## Free questions: what was tried
 
@@ -64,6 +66,9 @@ A third way was to look the answer up instead of making it up: the 60,000 most r
 For "when was the battle of Mohács", "above how many degrees is it a fever" or "how does a diesel engine work" the piece that is found says it. But only about 14 of the 100 questions are of that kind: how many days a sow
 carries, when to prune a peach, how to sharpen a chain saw or what to do with a bloated cow stands in no encyclopedia, and what is found instead is a mouflon, a wood-cutter's film or a virus. How near a piece is to the question
 does not tell the two apart (0.84 to 0.92 for both), so the helper could not know when to be silent. It is not built in either.
+
+**And what is built in.** The same 200 questions, asked of the helper with its 504 checked subjects on 1 January 2027: in Hungarian it answers 14 of 100 at once, and 5 or 6 of these answers are what was asked for; the others lie beside it (how to plant
+garlic got the sowing depth of grain). In English it answers 10. To 80 of 100 it says that it does not know, and names what lies nearest. So it is far from the 80 of this point, but no answer was dangerous. How to get nearer: more subjects, chosen by what these questions ask for.
 
 ## The order
 

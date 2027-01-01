@@ -93,7 +93,8 @@ def reader(keep=None, folder=BASE):
         whole["model"]["vocab"] = [vocab[n] for n in keep]
         whole["added_tokens"] = [a for a in whole["added_tokens"] if a["id"] < 4]
         text = json.dumps(whole)
-    return Tokenizer.from_str(text).compile()
+    tok = Tokenizer.from_str(text)
+    return tok.compile() if hasattr(tok, "compile") else tok             # quicker from version 1.0 of tokenizers on; it cuts the same
 
 
 def pieces(tok, texts, before=None):

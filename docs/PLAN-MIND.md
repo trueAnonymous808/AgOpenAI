@@ -6,7 +6,7 @@ a measure that was written down before anything was taught:
 | | What | Good enough when | Measured with |
 |---|---|---|---|
 | 1 | **Hears** its name | In cab noise at least 9 of 10 calls noticed in hu, en, de, pl, uk; wakes at most twice an hour by mistake | `listener/measure.py`, [PLAN-NAME.md](PLAN-NAME.md) |
-| 2 | **Understands** what is asked in free words | The first answer is right in 9 of 10, in **each** of the 33 languages | 126 questions in each language, 4,158 in all |
+| 2 | **Understands** what is asked in free words | The first answer is right in 9 of 10, in **each** of the 33 languages | 126 questions in each language, 4,158 in all; with the 504 subjects of today 2,000 more |
 | 3 | **Talks**: keeps what was said before | 8 of 10 questions that only make sense after the last answer | 12 in each language |
 | 4 | **Is honest**: says when it does not know | 9 of 10 questions that no entry answers | 14 in each language |
 | 5 | **Reasons**: finds the cause from the state and the measured steering | 45 of 50 made-up faults | Made by a simulated tractor with that fault |
@@ -26,9 +26,11 @@ Where a good human helper could rightly give another answer too, the writer name
 
 ## Points 2 to 4: how it was taught, and how it did
 
-**What it is.** A network that reads 33 languages, eight layers deep, 44 MB, in a thread of its own in the page (`ui/mind.js`, plain JavaScript). It says for a sentence, together with the
-question that was answered before it, which of 129 things is meant: one of the 126 entries, "nothing that I know", "that did not help", or "say that again". So it chooses among checked answers
+**What it is.** A network that reads 33 languages, eight layers deep, 56 MB, in a thread of its own in the page (`ui/mind.js`, plain JavaScript). It says for a sentence, together with the
+question that was answered before it, which of 507 things is meant: one of the 504 entries, "nothing that I know", "that did not help", or "say that again". So it chooses among checked answers
 and can not make one up.
+
+What follows down to "With 504 subjects" was measured with the 126 entries of 26.12.28.1 to 26.12.31.1, a network of 44 MB.
 
 **What it learnt from.** 109,000 sentences that were written for it in all 33 languages ([WAYS.md](../mind/WAYS.md), [MORE.md](../mind/MORE.md)), with typing mistakes, missing accents and small
 letters put in on the way. It began as [multilingual-e5](https://huggingface.co/intfloat/multilingual-e5-small) (Microsoft, MIT), which knows the languages and nothing of tractors. Two bigger
@@ -40,7 +42,7 @@ that were mixed from pieces. That last step made the difference:
 | The search for words, as in 26.12.27.1 | 68.8 % | all 33 | - | - |
 | First: six layers, fewer lessons | 92.5 % | 6 | 78.0 % | 74.6 % |
 | Eight layers, all lessons, mixed sentences | 96.8 % | none, the least is Lithuanian with 93 | 97.1 % | 89.8 % |
-| **Now: the same, and lessons that ask why** | **97.5 %** | **none**, the least is Slovak with 93 | **97.3 %** | **92.9 %** |
+| **The same, and lessons that ask why** | **97.5 %** | **none**, the least is Slovak with 93 | **97.3 %** | **92.9 %** |
 
 The exam, as said above: 4,156 questions, 451 that nothing answers, 393 that lean on the answer before. It was counted once for each way. With one of three answers offered the right one is
 among them in 99.6 %. The exam is no copy of the lessons: of the 2,988 questions that share the fewest letters with any lesson 96.3 % are right, too. What was chosen (how readily it says that
@@ -51,8 +53,25 @@ written about what lies close together, and only one answer counts.
 ([WHY.md](../mind/WHY.md)), and by others, who saw none of them, an exam of 45 questions and 10 that nothing answers (`mind/exam/why.json`). Of 1,485 the first answer was right in 84.4 % before
 (27 languages under 90) and is in **93.9 %** now (Spanish and Latvian have 89); one of three in 99.5 %. Of 326 that nothing answers 96.0 % are told so.
 
-**What the page does with it.** With a share of 50 % or more it answers at once and names what else may be meant; with less it asks "which do you mean?". Of what nothing answers 3 in 100 get a
-wrong answer at once.
+**With 504 subjects.** On 1 January 2027 the network was taught anew, with what was written since: fitting, the box, soil, crops, weather, the household of a farm, and company
+([WIDE.md](../mind/WIDE.md)). Its exam got 1,972 questions on the new subjects, 385 that nothing answers although they sound alike, and 261 that lean on the answer before (`mind/exam/wide.json`), by writers who saw
+none of the lessons. In no release yet.
+
+| | 126 subjects | **504 subjects** |
+|---|---|---|
+| The older questions, 4,156: first answer right | 97.5 % | **96.4 %**, in no language under 90 (Slovenian) |
+| one of three | 99.6 % | 99.4 % |
+| Those on the new subjects, 1,972: first answer right | - | **92.0 %**; 8 languages are under 90, the least are Tamil and Vietnamese with 82 |
+| one of three | - | 97.8 % |
+| Asked why, 1,485 | 93.9 % | 93.7 % |
+| Leans on the answer before: older, 393, and new, 261 | 92.9 % | **91.9 %** and 91.2 % |
+| Nothing answers it, and it says so: older, 306, why, 264, and new, 385 | 97.3 % of the older and others | 91.8 %, 88.3 % and 95.3 % |
+
+So four times as many subjects cost one in a hundred of the old ones, and it more often names a subject where it should say that it has none: of these 955 questions 24 got a wrong answer at once. The eight languages are to
+get more lessons. In the page an answer takes about half a second on a laptop, the slowest 1.2.
+
+**What the page does with it.** With a share of 50 % or more it answers at once and names what else may be meant; with less it asks "which do you mean?". Under 30 % it says that it does not know that, and names what lies nearest: of
+the lessons that were kept back the right one was among the three that it would have offered in 69 % from 30 to 40 %, and in 39 % below.
 
 **Said aloud.** The questions of the [trial of speech](TRIAL.md), 20 in each language, each said in five ways by made voices in the noise of a cab at work, as the machine's own recogniser wrote them down with its
 mistakes in them. Of 100, the first answer is right (the search before, now), and the right one is among three:
