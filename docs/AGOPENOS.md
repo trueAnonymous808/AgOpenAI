@@ -77,7 +77,7 @@ InaccessiblePaths=-/data
 ```
 
 `PartOf`: another version of the program means other names, so it ends with the old one, and the next question starts it again. `After`: not before the new version is chosen. It has no network and does not see `/data`: it can send nothing and read no field.
-It writes no question down. When it stops, only the "?" stops; the guidance does not need it, and it has the smallest share of the processor.
+It writes no question down. When it stops, only the helper stops; the guidance does not need it, and it has the smallest share of the processor.
 
 ## The server
 
@@ -140,7 +140,7 @@ a field or a line; the filter lets only those about steering through, and the se
 ### What it found out about the tractor (since 26.12.28.1)
 
 The program checks the tractor and tunes its own steering while one works, but tells it only in a tab of the steering settings. Three questions tell it here
-("Is the tractor's steering in order?", "What did the steering learn today?", "What should I set?"), and a dot on the "?" shows that there is something new. No sound,
+("Is the tractor's steering in order?", "What did the steering learn today?", "What should I set?"), and a dot on the button shows that there is something new. No sound,
 nothing over the map, and nothing is set: the helper only reads. Six more values, added to what `ready()` gives back:
 
 ```js
@@ -311,14 +311,14 @@ language, a number of chance that is new every day. No position, no names, no st
 
 Opening a microphone takes a machine up to a second, and whoever spoke as soon as the button was touched lost the first word. So where the machine hears by itself, and the driver has
 touched the button once before (`aoa-spoken` in `localStorage`, or `may('spoken')` and `allow(true, 'spoken')`), the page opens the microphone together with the panel. It closes it with the
-panel, or a minute after the last question, and the small green microphone stands at the "?" as long as it is open. Until the button is touched nothing is recorded or sent: the last two
+panel, or a minute after the last question, and the small green microphone stands at the button as long as it is open. Until the button is touched nothing is recorded or sent: the last two
 seconds lie in the browser's sound thread, and 0.4 of them go before the question. Where the internet hears, the microphone opens only at the touch, as before.
 
 ### Called by its name
 
 "Agronika, why does it not steer?", without a touch ([PLAN-NAME.md](PLAN-NAME.md)). It comes with the first way and needs nothing more in the image than the two files above. Only where the
 machine hears by itself the panel offers it, and it is off until the driver says *Yes*; kept in `localStorage` as `aoa-name`, or by `may('name')` and `allow(yes, 'name')`.
-From then on the page keeps the microphone open, a small green microphone stands at the "?", and a very small network in the browser's sound thread waits for the word. What it takes
+From then on the page keeps the microphone open, a small green microphone stands at the button, and a very small network in the browser's sound thread waits for the word. What it takes
 for its name goes to the service as `{"do": "hear", "called": true, "sure": 1.7, ...}`; the service answers `{"called": false}` when the recogniser wrote down nothing like the name, and the
 page then shows nothing. In the noise the name is often written down badly ("Hey a kamika"). Then the answer has a `need`, from 0 to 1: so clearly must what was said be a question that the
 helper knows, or the page shows nothing either. That is looked at in the page (`ui/mind.js`), which is why the text comes back to it; it goes nowhere else and is dropped.
@@ -331,7 +331,7 @@ helper knows, or the page shows nothing either. That is looked at in the page (`
 | `"memory"` | Too little memory is free. Where only the service notices it, it says so itself; also when it got short after the panel was opened, once it has given a voice that was just stopped a second to leave | That there is too little memory |
 | `"locked"` | The screen is locked, or shows something else than the guidance | Nothing |
 
-With the "?" out of sight (`display: none`) it can not be called either.
+With the button out of sight (`display: none`) it can not be called either.
 
 To try: with a microphone and without; touched twice; no internet; the network slow; little memory; and above all **the steering loop's worst gap while the
 machine is hearing**, on 2 and on 4 cores. The recogniser uses two threads at most, with the service's small share of the processor.
