@@ -171,8 +171,8 @@ class Helper:
         orders = self._read("deeds", lang)
         kept = {"stamp": stamp, "orders": orders, "deeds": deeds.Deeds(orders, lang), "fit": fit.Fit(self.fit, self._read("fit", lang)), "sums": sums.Sums(self._read("sums", lang), lang, orders.get("count", [])), "also": {i: x["also"] for i, x in know.items() if "also" in x}, "shown": shown, "why": {c: p for c, x in why.items() if (p := texts.parts(x, own, app))}, "app": app,
                 "panel": self._read("panel", "en") | self._read("panel", lang), "asked": {"".join(search.words(a)) for e in know.values() for a in e.get("ask", [])}, "index": search.Index({i: e["ask"] for i, e in shown.items()}, [i for i, e in shown.items() if e["topic"] in PROGRAM])}
-        # One language in memory: a machine speaks one, and a change is rare.
-        self.kept = {lang: kept}
+        # A machine speaks one, and a second screen maybe another: more than two are not kept in memory.
+        self.kept = {l: k for l, k in [*self.kept.items()][-1:] if l != lang} | {lang: kept}
         return kept
 
     def _read(self, folder, lang, english=True):
@@ -216,7 +216,7 @@ class Helper:
         doubt = [w for w, p in words if p < local.DOUBT]
         with self.lock:
             # A yes that was hardly heard and sounds like a no is asked once more. A no is taken as it is.
-            if doubt and isinstance(req.get("asked"), dict) and self._language(req.get("lang"))["deeds"].nearly_no(heard):
+            if doubt and isinstance(asked := req.get("asked"), dict) and ((d := self._language(req.get("lang"))["deeds"]).nearly_no(heard) or d.nearly_off(heard, asked.get("id") if isinstance(asked.get("id"), str) else None, doubt)):
                 return {"called": True} if req.get("called") else {"sorry": "nothing"}
             answer = self._answered(req | {"do": "find", "text": heard, "doubt": doubt})
         # Its name was hardly to be heard, but nobody says that to anybody else: so it asks back.
@@ -227,6 +227,8 @@ class Helper:
     def _answered(self, req):
         do, k = req.get("do"), self._language(req.get("lang"))
         state = rules.clean(req.get("state"))
+        if isinstance(req.get("text"), str):
+            req = req | {"text": req["text"][:LONGEST]}
         if req.get("lang") == "sr" and isinstance(req.get("text"), str):
             req = req | {"text": req["text"].translate(said.LATIN)} | ({"doubt": [w.translate(said.LATIN) for w in req["doubt"] if isinstance(w, str)]} if isinstance(req.get("doubt"), list) else {})
         if do == "open":
@@ -256,7 +258,7 @@ class Helper:
                 return told
             if meant := self._meant(k, req, state):
                 return meant
-            hits = k["index"].find(text[:LONGEST])
+            hits = k["index"].find(text)
             out = {"hits": [self._title(k["shown"][i]) for i, _ in hits]}
             if hits and hits[0][1] >= SURE and (len(hits) == 1 or hits[0][1] >= AHEAD * hits[1][1]):
                 out |= {"answer": self._answer(k, hits[0][0], state, req), "hits": out["hits"][1:]}

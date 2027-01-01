@@ -26,15 +26,29 @@ ACROSS = "diamet диамет діамет ø ⌀ durchmess".split()          # 
 RADII = [*map(fold, "radi|rayon|raggio|raza|raio|радиус|радіус|полупреч|sugar|halbmess|polomer|promien|poluprec|polmer|yarıçap|yaricap|spindul|raadius|säde|säteen|straal|bán kính|半径|ત્રિજ્યા|ஆரம்|نصف قطر".split("|"))]
 RADIUS = re.compile(r"(?<!\w)(?:" + "|".join(w for w in RADII if w != "半径") + ")|半径")          # half of what goes across
 # Words for putting one number in the place of another, beside "not": "400 instead of 300", "change 300 to 400".
-CHANGE = {"en": "instead|chang|correct", "de": "statt|anstatt|ander|korrigier", "hu": "helyett|valtoztas|cserel|modosit|javits|ird at", "fr": "au lieu|remplac|chang|corrig", "es": "en vez|en lugar|cambi|corrig", "it": "invece|al posto|cambi|corregg", "pt": "em vez|muda|mude|alter|troca|corrig", "pt-BR": "em vez|muda|mude|alter|troca|troque|corrig", "ro": "in loc|schimb|corect", "nl": "in plaats|verander|wijzig",
+CHANGE = {"en": "instead|chang|correct|wrong|should be|it was|make the", "de": "statt|anstatt|falsch|ander|korrigier", "hu": "helyett|rossz|valtoztas|cserel|modosit|javits|ird at", "fr": "au lieu|faux|remplac|chang|corrig", "es": "en vez|en lugar|cambi|corrig", "it": "invece|sbagliat|al posto|cambi|corregg", "pt": "em vez|muda|mude|alter|troca|corrig", "pt-BR": "em vez|muda|mude|alter|troca|troque|corrig", "ro": "in loc|schimb|corect", "nl": "in plaats|verander|wijzig",
           "da": "i stedet|aendr|ret ", "no": "i stedet|endre|rett ", "sv": "i stallet|istallet|andra|ratta", "pl": "zamiast|zmien|popraw", "cs": "misto|zmen|oprav", "sk": "namiesto|zmen|oprav", "sl": "namesto|spremen|poprav", "hr": "umjesto|promijen|isprav", "sr": "umesto|promen|isprav", "bg": "вместо|промен|поправ|смен", "ru": "вместо|измен|помен|исправ", "uk": "замість|змін|помін|виправ", "lt": "vietoj|pakeis|pataisy",
-          "lv": "vieta|nomain|main|izlabo", "et": "asemel|muuda|paranda", "fi": "sijaan|sijasta|vaihda|muuta|korjaa", "tr": "yerine|degistir|duzelt", "gu": "બદલ", "ta": "பதிலாக|மாற்ற", "ur": "بجائے|بدل", "vi": "thay|doi|sua", "ja": "ではなく|じゃなく|でなく|代わり|変え|直し", "zh-Hans": "不是|而是|改成|改为|换成|代替"}
+          "lv": "nevis|vieta|nomain|main|izlabo", "et": "asemel|muuda|paranda", "fi": "sijaan|sijasta|vaihda|muuta|korjaa", "tr": "yerine|degistir|duzelt|yap|yanlis", "gu": "બદલ|નહિ|ખોટ", "ta": "பதிலாக|மாற்ற|அல்ல|தவறு", "ur": "بجائے|بدل|غلط", "vi": "thay|đoi|sua|sai", "ja": "ではなく|じゃなく|でなく|代わり|変え|直し", "zh-Hans": "不是|而是|改成|改为|换成|代替"}
 # The beginnings of other words for how long, how wide and how high something is: "200 wide and 400 long".
 LIKE = {"bg": "дълъг дълг дълж|широк шир|висок висо", "cs": "dlouh delk|sirok sirk|vysok vysk", "da": "lang læng|bred|høj", "de": "lang läng|breit|hoch höh", "en": "long length|wide width|high height tall deep", "es": "larg longitud|anch|alt", "et": "pikk|lai|kõrg", "fi": "pitk pituu|leve|korke", "fr": "long|larg|haut", "gu": "લાંબ લંબ|પહોળ|ઊંચ",
         "hr": "dug dulj duž|širok širin|visok visin", "hu": "hossz|széles|magas", "it": "lung|larg|alt", "ja": "長|幅 横|高", "lt": "ilg|plot plač|aukšt", "lv": "gar|plat|augst", "nl": "lang leng|breed bred|hoog hog", "no": "lang leng|bred brei|høy", "pl": "dług|szerok|wysok", "pt": "comprid compriment|larg|alt", "pt-BR": "comprid compriment|larg|alt", "ro": "lung|lat lăț|înalt înălț",
         "ru": "длин|широк шири|высок высот", "sk": "dlh dĺž|širok šírk|vysok výšk", "sl": "dolg dolž|širok širin|visok višin", "sr": "dug duž|širok širin|visok visin", "sv": "lång läng|bred|hög höj", "ta": "நீள|அகல|உயர", "tr": "uzun boy|geniş eni|yüksek", "uk": "довж довг|широк шири|висок висот", "ur": "لمب|چوڑ|اونچ", "vi": "dài|rộng|cao", "zh-Hans": "长|宽|高"}
 LIKE = {lang: [set(map(fold, w.split())) for w in all_.split("|")] for lang, all_ in LIKE.items()}
 CHANGE = {lang: re.compile(("" if lang in DENSE else r"(?<!\w)") + f"(?:{fold(all_)})") for lang, all_ in CHANGE.items()}
+NOT_AFTER = {"tr", "ta", "gu", "ur", "ja"}            # "300 değil 400": the "not" stands behind what is wrong
+INSTEAD = {"en": "instead of", "de": "statt|anstatt", "fr": "au lieu de", "es": "en vez de|en lugar de", "it": "invece di|al posto di", "pt": "em vez de", "pt-BR": "em vez de", "ro": "in loc de", "nl": "in plaats van", "da": "i stedet for", "no": "i stedet for", "sv": "i stallet for|istallet for", "pl": "zamiast", "cs": "misto", "sk": "namiesto", "sl": "namesto",
+           "hr": "umjesto", "sr": "umesto", "bg": "вместо", "ru": "вместо", "uk": "замість", "vi": "thay vi"}          # before the one that goes; in the others behind it
+INSTEAD_AFTER = {"hu": "helyett", "tr": "yerine", "lt": "vietoj", "lv": "vieta", "et": "asemel", "fi": "sijaan|sijasta", "gu": "બદલે|ના બદલે", "ta": "பதிலாக", "ur": "کی بجائے|کے بجائے", "ja": "の代わり|ではなく|じゃなく|でなく"}
+INTO = {"it": "in", "nl": "in", "de": "in", "ro": "in"}             # "cambia 300 in 400": no inches
+# "50 metres more" is not the new length, and of what it is more nobody said.
+MORE = {"en": "more|longer|wider|higher|less|shorter|narrower|add|plus|minus", "hu": "meg(?= \\d)|tobb|hosszabb|szelesebb|magasabb|kevesebb|rovidebb|keskenyebb|plusz|minusz|adj hozza", "de": "mehr|langer|breiter|hoher|weniger|kurzer|schmaler|plus|minus|dazu", "fr": "de plus|plus|moins|ajoute", "es": "mas|menos|anad|agreg|sum", "it": "in piu|piu|meno|aggiung",
+        "pt": "mais|menos|acrescent|adicion|som", "pt-BR": "mais|menos|acrescent|adicion|som", "ro": "mai mult|mai putin|mai lung|mai lat|adaug|plus|minus", "nl": "meer|langer|breder|hoger|minder|korter|smaller|erbij|plus|min", "da": "mere|laengere|længere|bredere|mindre|kortere|plus|minus|laeg|læg", "no": "mer|lengre|bredere|mindre|kortere|smalere|pluss|minus|legg til",
+        "sv": "mer|langre|bredare|mindre|kortare|smalare|plus|minus|lagg till", "pl": "wiecej|dluzsz|szersz|mniej|krotsz|wezsz|dodaj|plus|minus", "cs": "vic|vice|delsi|sirsi|min|mene|kratsi|uzsi|pridej|plus|minus", "sk": "viac|dlhsi|sirsi|menej|kratsi|uzsi|pridaj|plus|minus", "sl": "vec|daljs|sirs|manj|krajs|ozj|dodaj|plus|minus", "hr": "vise|duz|dulj|sir|manje|krac|uz|dodaj|plus|minus",
+        "sr": "vise|duz|sir|manje|krac|uz|dodaj|plus|minus", "bg": "повече|по-дълг|по-широк|по-малко|по-къс|добави|плюс|минус", "ru": "больше|длиннее|шире|меньше|короче|уже|добавь|плюс|минус|еще", "uk": "більше|довше|ширше|менше|коротше|вужче|додай|плюс|мінус|ще", "lt": "daugiau|ilgesn|platesn|maziau|trumpesn|siauresn|pridek|plius|minus", "lv": "vairak|garak|platak|mazak|isak|saurak|pieliec|plus|minus",
+        "et": "rohkem|pikem|laiem|vahem|luhem|kitsam|lisa|pluss|miinus", "fi": "enemman|lisaa|pidempi|leveampi|vahemman|lyhyempi|kapeampi|plus|miinus", "tr": "daha|fazla|eksik|ekle|arti|eksi", "gu": "વધુ|વધારે|ઓછ|ઉમેર", "ta": "கூடுதல|அதிக|குறை|சேர்", "ur": "زیادہ|مزید|کم|جمع", "vi": "them|nua|dai hon|rong hon|it hon|ngan hon|bot", "ja": "もっと|長く|広く|短く|狭く|足し|増や|減ら|プラス|マイナス", "zh-Hans": "再加|加上|多|更长|更宽|减|少|短"}
+INSTEAD, INSTEAD_AFTER, MORE = ({lang: re.compile(("" if lang in DENSE else r"(?<!\w)") + f"(?:{fold(all_)})") for lang, all_ in table.items()} for table in (INSTEAD, INSTEAD_AFTER, MORE))
+# "4 trailers of 10 tonnes"
+OF_EACH = {"en": "of|with|at|a|each", "de": "zu|mit|a|von|je", "fr": "de|a", "es": "de|con", "it": "da|di|con", "pt": "de|com", "pt-BR": "de|com", "nl": "van|met|a", "da": "a|med|pa", "no": "a|med|pa", "sv": "a|med|pa", "pl": "po", "cs": "po", "sk": "po", "sl": "po", "hr": "po|od", "sr": "po|od", "bg": "по", "ru": "по", "uk": "по", "ro": "de|cu|a", "lt": "po", "lv": "pa"}
 BASES = (0.001, 0.01, 0.1)           # ha: "5 kg on 100 m2", "50 kg on 1000 m2" say how much goes on one
 CLOSE = 12              # signs: so near its word a number without a unit is of that field: "area 40"
 WORDS, STOP = 3, 20        # with so many other words a number without a unit is one for the card; a comma keeps two words so many signs apart
@@ -145,11 +159,19 @@ class Sums:
         fields = SUMS[id_][0]
         empty = [f for f, *_ in fields if have is None or not (have.get(f) or [None])[0]]
         read = self.units.read(text, self.lang)
-        if have and self._changes(read[0]) and (new := self._instead(id_, *self.units.read(text, self.lang, ranges=False), have)):
-            return new
+        if have and self._changes(read[0]):
+            # "Statt 300 400" is no 300,400, and "cambia 300 in 400" no 300 inches
+            for way in (text, re.sub(rf"(?<=\d)(\s?[^\W\d]*\s)(?:{INTO[self.lang]}|în)\s(?=\d)", r"\1, ", text) if self.lang in INTO else text, re.sub(r"(?<=\d)\s(?=\d{3}(?!\d))", " , ", text)):
+                text_, said = self.units.read(way, self.lang, ranges=False)
+                if (new := self._instead(id_, text_, said, have)) is not None:
+                    return new
+            if len(read[1]) > 1 and (gone := self._denied(*read)) is not None:          # "not 250, 400 long"
+                read = read[0], [x for i, x in enumerate(read[1]) if i != gone]
+        if have and not empty and len(read[1]) == 1 and self.lang in MORE and MORE[self.lang].search(read[0]):
+            return {}
         # "1 km 200 m wide" is one measure where only one is asked for, and two where that leaves a field empty; so is "25 metres 80".
         apart = [("km", "m")] + [("m", "cm")] * all(kind == "long" for f, kind, *_ in fields if f in empty)
-        if len(read[1]) < len(empty) and len((two := self.units.read(text, self.lang, apart=apart))[1]) == len(empty):
+        if len(read[1]) < len(empty) and len(self._are_named(id_, read[0])) != 1 and len((two := self.units.read(text, self.lang, apart=apart))[1]) == len(empty):
             got = self._heard(id_, *two, have)
             if all(f in got and least <= got[f][0] * (self._in(kind, got[f][1]) or (None, 1))[1] <= most for f, kind, least, most in fields if f in empty):
                 return got
@@ -157,7 +179,37 @@ class Sums:
 
     def _changes(self, text):
         """Is one number to be put in the place of another one?"""
-        return bool(self.lang in CHANGE and CHANGE[self.lang].search(text)) or (any(w in text for w in NOT_IN[self.lang]) if self.lang in DENSE else bool(set(fold(NOT.get(self.lang, "")).split()) & set(re.findall(r"[^\W\d_]+|[\u0900-\u0dff]+", text))))
+        return bool(self.lang in CHANGE and CHANGE[self.lang].search(text)) or (any(w in text for w in NOT_IN[self.lang]) if self.lang in DENSE else bool(set(fold(NOT.get(self.lang, "")).split()) & set(WORD.findall(text))))
+
+    def _denied(self, text, said):
+        """Which of the numbers is the one that is wrong: "not 300", "300 değil", "instead of 300"; None when that is not said."""
+        nots = NOT_IN[self.lang] if self.lang in DENSE else fold(NOT.get(self.lang, "")).split()
+        spots = [(m.span(), self.lang in NOT_AFTER) for w in nots for m in re.finditer(re.escape(w) if self.lang in DENSE else rf"(?<!\w){re.escape(w)}(?![\w\u0900-\u0dff])", text)]
+        spots += [(m.span(), False) for m in INSTEAD[self.lang].finditer(text)] if self.lang in INSTEAD else []
+        spots += [(m.span(), True) for m in INSTEAD_AFTER[self.lang].finditer(text)] if self.lang in INSTEAD_AFTER else []
+        gone = {i for (a, b), behind in spots for i, (_, _, begins, ends) in enumerate(said) if re.fullmatch(r"[^\W\d]{0,3}\W?[^\W\d]{0,2}\s*" if behind else r"\s*(?:[^\W\d]{1,5}\s+){0,2}", text[ends:a] if behind else text[b:begins]) and (ends <= a if behind else b <= begins)}
+        return gone.pop() if len(gone) == 1 else None
+
+    def _are_named(self, id_, text):
+        """The fields of which a word stands in it."""
+        return [f for f, words in self.names.get(id_, {}).items() if any(re.search(re.escape(w) if self.lang in DENSE else rf"(?<!\w){re.escape(w)}", text) for w in words) or digits(self.texts["sums"][id_]["names"][f], self.lang).strip() in text]
+
+    def _whole_names(self, id_, text, said, kinds):
+        """"Tank 3000 litres, litres per hectare 200": the names as they stand on the card, each before its number, or each behind it. ({field: where its number begins}, the text and the numbers without the names)"""
+        names = sorted(((digits(name, self.lang).strip(), f) for f, name in self.texts["sums"][id_]["names"].items()), key=lambda x: -len(x[0]))
+        at = {f: m for name, f in names if (m := re.search(re.escape(name) if self.lang in DENSE else rf"(?<!\w){re.escape(name)}(?!\w)", text))}
+        before = bool(at) and min(m.start() for m in at.values()) < min((x[2] for x in said if not any(m.start() <= x[2] < m.end() for m in at.values())), default=0)
+        if at and not before:               # "20 độ ẩm" is no 20 degrees: what follows the number is the name
+            behind = {m.start() for m in at.values()}
+            said = [(n, None, a, end) if a < (end := a + re.match(r"(?:\d+(?:[.,]\d+)*)?", text[a:]).end()) and any(end <= b and not text[end:b].strip() for b in behind) else (n, unit, a, b_) for n, unit, a, b_ in said]
+        next_to = lambda m, x: m.end() <= x[2] and re.fullmatch(r"[\s:=,\-–]{0,4}", text[m.end():x[2]]) if before else x[3] <= m.start() and not text[x[3]:m.start()].strip()
+        out = {f: x[2] for f, m in at.items() for x in said if next_to(m, x) and (x[1] is None or x[1] != NO_UNIT and self._in(kinds[f], x[1]))}
+        if not out:
+            return {}, text, said
+        for f in out:
+            a, b = at[f].span()
+            text, said = text[:a] + " " * (b - a) + text[b:], [x for x in said if not a <= x[2] < b]
+        return out, text, said
 
     def _own_numbers(self, id_, text, said):
         """Those without the ones that belong to the name of a field: "thousand grain weight", "from one nozzle"."""
@@ -170,7 +222,10 @@ class Sums:
     def _heard(self, id_, text, said, have):
         fields, out = SUMS[id_][0], {}
         kinds = {f: kind for f, kind, *_ in fields}
-        said = self._based(kinds, self._own_numbers(id_, text, said))
+        said = self._own_numbers(id_, text, said)
+        whole, text, said = self._whole_names(id_, text, said, kinds)
+        said = self._each(kinds, text, said if any(kinds[f] in RATES for f in whole) else self._based(kinds, text, said))
+        called = {f: i for f, at in whole.items() for i, x in enumerate(said) if x[2] == at}
         others = len("".join(WORD.findall(text))) / 3 if self.lang in DENSE else len(WORD.findall(text))
         if have is not None and others > WORDS and not any(self._in(kind, u) for _, u, *_ in said if u for _, kind, *_ in fields) and not (said and self.named(id_, text)):
             return {}
@@ -196,9 +251,12 @@ class Sums:
 
         def put(f, i):
             taken[i], out[f] = f, [said[i][0], self._in(kinds[f], units[i])[0]] if units[i] else [counted(f, said[i][0]), None]
+        for f, i in called.items():
+            units[i] = units[i] if fits(f, i) else None         # the neighbour's unit does not go to a number that was called by its own name
+            put(f, i)
         # A rate goes to the rate, before "3000 litres" could be taken for one.
         for f, kind in kinds.items():
-            if kind in RATES and per and per[1] is not None and fits(f, per[1]):
+            if kind in RATES and f not in out and per and per[1] is not None and per[1] not in taken and fits(f, per[1]):
                 put(f, per[1])
         named = self._named(id_, text, said, lambda f, i: f not in out and i not in taken and (fits(f, i) or units[i] is None and 2))
         for f, i in named:
@@ -214,7 +272,7 @@ class Sums:
         if len(bare) == len(left) or counts and len(bare) == len(counts):
             for f, i in zip(left if len(bare) == len(left) else counts, bare):
                 out[f] = [counted(f, said[i][0]), None]
-        if id_ == "sum-tank" and not per and "tank" in out and "spray" in out and {"l", "gal"} & set(units) and "l/ha" not in units and "gal/ac" not in units and out["tank"][0] < out["spray"][0]:
+        if id_ == "sum-tank" and not per and "tank" in out and "spray" in out and {"l", "gal"} & set(units) and "l/ha" not in units and "gal/ac" not in units and not called and out["tank"][0] * KINDS["tank"].get(out["tank"][1], 1) < out["spray"][0] and out["tank"][1] in (None, "l", "gal"):
             out["tank"][0], out["spray"][0] = out["spray"][0], out["tank"][0]
         if "across" in out and RADIUS.search(text if self.lang == "hu" else text.replace("sugar", "")):
             out["across"][0] *= 2
@@ -225,9 +283,29 @@ class Sums:
                 out[a], out[b] = out[b], out[a]
         return out
 
-    def _based(self, kinds, said):
+    def _each(self, kinds, text, said):
+        """"4 trailers of 10 tonnes" are 40. How much is on them is not known when something else stands between."""
+        kind = next((k for k in kinds.values() if k in ("heavy", "mass")), None)
+        for i, (n, unit, a, b) in enumerate(said[:-1]):
+            m, its, c, d = said[i + 1]
+            if kind and unit == NO_UNIT and its and its != NO_UNIT and self._in(kind, its) and (between := re.fullmatch(r"\s*([^\W\d]{0,4})\s*", text[b:c])):
+                if self.lang in OF_EACH and re.fullmatch(fold(OF_EACH[self.lang]), between[1]):
+                    return [*said[:i], (round(n * m, 6), its, a, d), *said[i + 2:]]
+                if between[1]:
+                    return [*said[:i], (n, NO_UNIT, a, b), (m, NO_UNIT, c, d), *said[i + 2:]]
+        return said
+
+    def _based(self, kinds, text, said):
         """"50 kg on 1000 m2", "10アールあたり50キロ": so much of it on a hectare."""
         rate = next((RATES[k] for k in kinds.values() if k in RATES), None)
+        if rate and self.units.alone(text, said, set(self.areas)):
+            return said                     # "180 kg per hectare on 1000 m2": it was said of what
+        # "1ヘクタールあたり180キロ、10アール": of one, and then how much there is
+        areas = [i for i, (_, u, *_) in enumerate(said) if rate and u and u != NO_UNIT and "/" not in u and self._in("area", u)]
+        ones = [i for i in areas if said[i][0] == 1]
+        if len(ones) == 1 and len(areas) > 1 and (much := [i for i, (_, u, *_) in enumerate(said) if u and u != NO_UNIT and "/" not in u and self._in(rate, u)]):
+            i, unit = min(much, key=lambda j: abs(j - ones[0])), said[ones[0]][1]
+            return [(n, f"{u}/{unit}", a, b) if j == i else (n, u, a, b) for j, (n, u, a, b) in enumerate(said) if j != ones[0]]
         small = [i for i, (n, u, *_) in enumerate(said) if rate and u and (of := self._in("area", u)) and any(abs(n * of[1] - b) < 0.01 * b for b in BASES)]
         much = [i for i, (_, u, *_) in enumerate(said) if rate and u and u != NO_UNIT and "/" not in u and self._in(rate, u)]
         if len(small) != 1 or not much or any("/" in (u or "") and self._in(next(k for k in kinds.values() if k in RATES), u) for _, u, *_ in said):
@@ -240,18 +318,28 @@ class Sums:
         return [(round(n, 4), of[0], min(said[i][2], base[2]), max(said[i][3], base[3])) if j == i else s for j, s in enumerate(said) if j != at]
 
     def _instead(self, id_, text, said, have):
-        """"Not 300 but 400", "change 300 to 400": of two numbers one stands on the card, and the other is to stand there."""
+        """"Not 300 but 400", "change 300 to 400": of two numbers one stands on the card, and the other is to stand there. None when it is not that."""
         kinds = {f: kind for f, kind, *_ in SUMS[id_][0]}
-        if len(said) != 2 or any(u == NO_UNIT for _, u, *_ in said) or len(self._named(id_, text, said, lambda f, i: said[i][1] is None or self._in(kinds[f], said[i][1]))) == 2:
-            return {}
+        if len(said) != 2 or any(u == NO_UNIT for _, u, *_ in said) or len(named := self._named(id_, text, said, lambda f, i: said[i][1] is None or self._in(kinds[f], said[i][1]))) == 2:
+            return None
         size = lambda f, n, u: n * (self._in(kinds[f], u) or (None, 1))[1]
         unit = lambda f, u: u or have[f][1]
         stands = [(f, i) for i, (n, u, *_) in enumerate(said) for f in kinds if have.get(f) and have[f][0] is not None and (u is None or self._in(kinds[f], u)) and abs(size(f, n, unit(f, u)) - size(f, *have[f])) < 1e-6 * max(1, abs(n))]
-        if len({i for _, i in stands}) != 1 or len(stands) != 1:
-            return {}
+        gone = self._denied(text, said)
+        if gone is not None and len(named) == 1:            # "not 300 wide but 200"
+            (f, _), (n, u, *_) = named[0], said[1 - gone]
+            if u is None or self._in(kinds[f], u):
+                return {f: [n, self._in(kinds[f], u)[0] if u else (have.get(f) or (0, None))[1]]}
+        if gone is not None and stands:
+            if not (stands := [x for x in stands if x[1] == gone]):
+                return {}                   # "not 400 but 300", and it is 300
+        elif len({i for _, i in stands}) == 2:
+            return {}                       # both are there: nobody knows which one is to go
+        if len(stands) != 1:
+            return None
         f, i = stands[0]
         n, u, *_ = said[1 - i]
-        return {f: [n, self._in(kinds[f], u)[0] if u else have[f][1]]} if u is None or self._in(kinds[f], u) else {}
+        return {f: [n, self._in(kinds[f], u)[0] if u else have[f][1]]} if u is None or self._in(kinds[f], u) else None
 
     def _named(self, id_, text, said, may):
         """[(field, place in said)] where a word at the number tells which it is: "2 metres in diameter"."""

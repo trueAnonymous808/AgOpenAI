@@ -328,7 +328,7 @@ class Third(unittest.TestCase):
             self.assertEqual(self.numbers(lang, "sum-round", text), [4, 3], (lang, text))
 
     def test_two_measures_or_one(self):
-        for lang, id_, text, want in (("en", "sum-area", "a field 1 km 200 m wide", [1, 200]), ("hu", "sum-area", "1 km 200 m széles", [1, 200]), ("en", "sum-gain", "8 km 6 m", [8, 6]), ("en", "sum-slip", "20 m 18", [20, 18]), ("en", "sum-gain", "6 metres 12", [12, 6]), ("en", "sum-area", "25 metres 80", [25, 80]),
+        for lang, id_, text, want in (("en", "sum-area", "a field 1 km 200 m", [1, 200]), ("en", "sum-area", "a field 1 km 200 m wide", [None, 1.2]), ("hu", "sum-area", "1 km 200 m széles", [None, 1.2]), ("en", "sum-gain", "8 km 6 m", [8, 6]), ("en", "sum-slip", "20 m 18", [20, 18]), ("en", "sum-gain", "6 metres 12", [12, 6]), ("en", "sum-area", "25 metres 80", [25, 80]),
                                       ("en", "sum-area", "a field 400 long 20 m 50 wide", [400, 20.5]), ("en", "sum-slip", "100 and 85", [100, 85]), ("en", "sum-passes", "300 and 6", [300, 6]), ("en", "sum-dry", "20 t 25 to 14", [20, 25, 14]), ("hu", "sum-dry", "20 tonna 25-ről 14-re", [20, 25, 14]), ("vi", "sum-area", "dài 300 rộng 200 là bao nhiêu", [300, 200])):
             self.assertEqual(self.numbers(lang, id_, text), want, (lang, text))
 
@@ -337,6 +337,62 @@ class Third(unittest.TestCase):
             self.assertEqual(self.numbers(lang, "sum-area", text), want, (lang, text))
         self.assertEqual([[bare(x) for x in pair] for pair in self.sums["en"].same("5-6 acres")], [["5 ac", "2.02 ha"], ["6 ac", "2.43 ha"]])
         self.assertEqual([[bare(x) for x in pair] for pair in self.sums["de"].same("10 bis 20 °C")], [["10 °C", "50 °F"], ["20 °C", "68 °F"]])
+
+    def test_one_measure_in_two_units(self):
+        """Beside the name of one field it is one measure, and the other field was never said: "Length 1 km 200 m" came out as 20 hectares."""
+        for lang, s in self.sums.items():
+            gap, word, called = "" if lang in ("ja", "zh-Hans") else " ", s.word, lambda id_, f: s.texts["sums"][id_]["names"][f]
+            for id_, f, text, want in (("sum-round", "across", ("2", "m", "50", "cm"), 2.5), ("sum-round", "length", ("2", "m", "50", "cm"), 2.5), ("sum-slope", "rise", ("2", "m", "50", "cm"), 2.5), ("sum-area", "length", ("1", "km", "200", "m"), 1.2), ("sum-area", "width", ("1", "km", "200", "m"), 1.2)):
+                said, name = gap.join(x if x.isdigit() else word(x) for x in text), called(id_, f)
+                for sentence in (f"{name}{gap}{said}", f"{said}{gap}{name.lower()}"):
+                    got = s.heard(id_, sentence)
+                    self.assertEqual({k: v[0] for k, v in got.items()}, {f: want}, (lang, sentence))
+
+    def test_with_the_names_of_the_card(self):
+        for lang, s in self.sums.items():
+            if lang in ("ja", "zh-Hans"):
+                continue                # "200,40" would be one number there
+            n, w = s.texts["sums"]["sum-tank"]["names"], s.word
+            self.assertEqual(self.numbers(lang, "sum-tank", f"{n['tank']} 3000 {w('l')}, {n['spray']} 200, 40 {w('ha')}"), [3000, 200, 40], lang)
+            n = s.texts["sums"]["sum-dry"]["names"]
+            self.assertEqual(self.numbers(lang, "sum-dry", f"{n['wet']} 20, {n['dry']} 14, {n['mass']} 40"), [40, 20, 14], lang)
+            self.assertEqual(self.numbers(lang, "sum-dry", f"20 {n['wet'].lower()}, 40 {n['mass'].lower()}, 14 {n['dry'].lower()}"), [40, 20, 14], lang)
+        self.assertEqual(self.numbers("en", "sum-tank", "tank of 3 cubic metres 200 litres 15 hectares"), [3, 200, 15])
+        self.assertEqual(self.numbers("ja", "sum-seed", "1m²の粒数350, 千粒重45, 出芽率90"), [350, 45, 90])
+        for lang, text in (("hu", "40 terület, 200 liter egy hektárra, 3000 tartály"), ("et", "3000 paak, 200 liitreid hektarile, 40 pindala")):
+            self.assertEqual(self.numbers(lang, "sum-tank", text), [3000, 200, 40], (lang, text))
+
+    def test_which_of_the_two_is_wrong(self):
+        """300 by 200 m stands there, and both numbers that were said do, too, or words are between them that no list had."""
+        on = {"length": [300, "m"], "width": [200, "m"]}
+        for lang, text in (("en", "not 200 but 300"), ("hu", "nem 200 hanem 300"), ("de", "nicht 200 sondern 300"), ("fr", "pas 200 mais 300"), ("es", "no 200 sino 300"), ("it", "non 200 ma 300"), ("pl", "nie 200 tylko 300"), ("ru", "не 200, а 300"), ("tr", "200 değil 300"), ("ja", "200ではなく300"), ("en", "300 instead of 200"), ("hu", "a 200 helyett legyen 300")):
+            self.assertEqual(self.numbers(lang, "sum-area", text, on), [300, 300], (lang, text))
+        for lang, text in (("vi", "đổi 300 thành 400"), ("ta", "300 இல்லை 400"), ("gu", "300 નહીં 400"), ("lv", "nevis 300, bet 400"), ("tr", "300'ü 400 yap"), ("en", "300 is wrong, 400"), ("en", "300 should be 400"), ("it", "cambia 300 in 400"), ("nl", "verander 300 in 400"), ("de", "ändere 300 in 400"), ("ro", "schimbă 300 în 400"), ("de", "statt 300 400")):
+            self.assertEqual(self.numbers(lang, "sum-area", text, on), [400, 200], (lang, text))
+        for lang, text in (("en", "50 metres more"), ("hu", "még 50 méter"), ("hu", "50 méterrel hosszabb"), ("de", "50 Meter länger"), ("fr", "50 mètres de plus"), ("es", "50 metros más"), ("pl", "50 metrów więcej"), ("ru", "на 50 метров больше"), ("en", "not 400 but 300"), ("tr", "400 değil 300")):
+            self.assertEqual(self.numbers(lang, "sum-area", text, on), [300, 200], (lang, text))
+        self.assertEqual(self.numbers("en", "sum-area", "no not 250, 400 long", on), [400, 200])
+        for lang, text, want in (("hu", "nem 300 széles hanem 200", [300, 200]), ("en", "the width is 300 not 200", [300, 300]), ("en", "not 200 long but 250", [250, 200])):
+            self.assertEqual(self.numbers(lang, "sum-area", text, on), want, (lang, text))
+
+    def test_a_rate_on_a_small_piece(self):
+        for lang, text in (("en", "180 kg per hectare on 1000 square metres"), ("hu", "180 kiló egy hektárra, 1000 négyzetméterre mennyi kell"), ("hu", "hektáronként 180 kiló 1000 négyzetméterre"), ("de", "180 kg pro Hektar auf 1000 Quadratmeter"), ("fr", "180 kg par hectare sur 1000 m²"), ("tr", "hektara 180 kilo, 1000 metrekare"), ("zh-Hans", "每公顷180公斤，1000平方米")):
+            self.assertEqual(self.numbers(lang, "sum-all", text), [180, 1000], (lang, text))
+        self.assertEqual(self.numbers("ja", "sum-all", "1ヘクタールあたり180キロ、10アール"), [180, 10])
+
+    def test_either_or(self):
+        for lang, text, want in (("en", "between 150 and 180 kg per hectare, 12 hectares", [None, 12]), ("hu", "hektáronként 150 és 180 kiló között, 12 hektár", [None, 12]), ("de", "zwischen 150 und 180 kg pro Hektar, 12 Hektar", [None, 12]), ("fr", "entre 150 et 180 kg par hectare, 12 hectares", [None, 12]), ("es", "entre 150 y 180 kilos por hectárea, 12 hectáreas", [None, 12]),
+                                 ("it", "tra 150 e 180 kg per ettaro, 12 ettari", [None, 12]), ("en", "180 kg per hectare for 5 or 6 hectares", [180, None]), ("hu", "180 kg hektáronként, 5 vagy 6 hektár", [180, None]), ("de", "180 kg pro Hektar, 5 oder 6 Hektar", [180, None]), ("en", "180 kilos per hectare, 2 to 5 hectares", [180, None]), ("en", "180 kg per hectare and 12 hectares", [180, 12])):
+            self.assertEqual(self.numbers(lang, "sum-all", text), want, (lang, text))
+
+    def test_hundreds_behind_digits(self):
+        for lang, text, want in (("en", "12 hundred by 300 metres", [1200, 300]), ("en", "4 hundred by 2 hundred metres", [400, 200]), ("hu", "4 száz méter hosszú 2 száz széles", [400, 200]), ("de", "4 hundert mal 2 hundert Meter", [400, 200]), ("fr", "4 cents mètres sur 2 cents", [400, 200]), ("fr", "quatre cents mètres sur deux cents", [400, 200]), ("nl", "twaalfhonderd bij driehonderd meter", [1200, 300])):
+            self.assertEqual(self.numbers(lang, "sum-area", text), want, (lang, text))
+
+    def test_so_many_with_so_much_on_each(self):
+        self.assertEqual(self.numbers("en", "sum-crop", "4 trailers of 10 tonnes from 5 hectares"), [40, 5])
+        self.assertEqual(self.numbers("de", "sum-crop", "4 Anhänger zu 10 Tonnen von 5 Hektar"), [40, 5])
+        self.assertEqual(self.numbers("en", "sum-crop", "3 trailers, 30 tonnes from 5 hectares"), [30, 5])
 
     def test_a_bale_is_no_tonne(self):
         for lang, text in (("en", "3 trailers from 8 ha"), ("en", "60 rolls from 8 ha"), ("hu", "60 bála 8 hektárról"), ("hu", "3 pótkocsi 8 hektárról"), ("de", "60 Rundballen von 8 Hektar"), ("fr", "60 bottes sur 8 hectares"), ("es", "60 pacas de 8 hectáreas"), ("it", "3 rimorchi da 8 ettari"), ("pl", "60 bel z 8 hektarów"), ("cs", "3 vleky z 8 hektarů"), ("ru", "60 тюков с 8 гектаров"),
@@ -349,6 +405,32 @@ class Fitted(unittest.TestCase):
     def setUpClass(cls):
         cls.data = texts.read(KNOW / "fit.json")
         cls.all = {p.stem: fit.Fit(cls.data, texts.read(p)) for p in sorted((KNOW / "fit").glob("*.json"))}
+
+    def test_which_board_is_not_certain(self):
+        """Two boards named, or "I don't know": then none is known, and it is asked. The pins of the other board burn the electronics."""
+        OR = dict(bg="или", cs="nebo", da="eller", de="oder", en="or", es="o", et="või", fi="tai", fr="ou", gu="કે", hr="ili", hu="vagy", it="o", ja="か", lt="ar", lv="vai", nl="of", no="eller", pl="albo", pt="ou", **{"pt-BR": "ou", "zh-Hans": "或"}, ro="sau", ru="или", sk="alebo", sl="ali", sr="ili", sv="eller", ta="அல்லது",
+                  tr="veya", uk="або", ur="یا", vi="hoặc")
+        for lang, f in self.all.items():
+            board, gap = f.texts["words"]["board"][0], "" if lang in ("ja", "zh-Hans") else " "
+            for a, b in (("2.4", "4.5"), ("4.5", "2.4")):
+                for text in (gap.join((a, OR[lang], b, board)), gap.join((board, a, OR[lang], b))):
+                    self.assertNotIn("board", f.told(text), (lang, text))
+        for lang, text in (("en", "I don't know if it's the 2.4 board"), ("en", "the 2.4 board is broken, now I have a 4.5"), ("hu", "a 2.4-es panelt lecseréltem 4.5-ösre"), ("hu", "Azt hiszem, 2.4-es panel"), ("de", "Ich weiß nicht, ob es die 2.4 Platine ist")):
+            self.assertNotIn("board", self.all[lang].told(text), text)
+        for lang, text, board in (("en", "I have the 2.4 board", "v2"), ("en", "the 4.5 board, not the 2.4", "v4"), ("de", "die 2.4 Platine, nicht die 4.5", "v2"), ("en", "Teensy 4.1 on the 2.4 board", "v2"), ("en", "the 2.4 board with a 4.5 m boom", "v2"), ("hu", "4.5-ös panelem van", "v4"), ("fr", "pas la carte 2.4 mais la 4.5", "v4")):
+            self.assertEqual(self.all[lang].told(text).get("board"), board, text)
+
+    def test_neither_in_one_word_twice(self):
+        for lang, text in (("tr", "ne motor ne valf"), ("tr", "Ne motor, ne valf var."), ("ur", "نہ موٹر نہ والو")):
+            self.assertEqual(self.all[lang].told(text), {}, text)
+        self.assertEqual(self.all["tr"].told("motor var")["drive"], "motor")
+
+    def test_a_row_only_in_its_own_language(self):
+        """"Red" is a row in Croatian, and "ряд" the beginning of "beside"."""
+        for lang, text, pin in (("en", "What is on pin 5, the red wire?", 5), ("en", "pin 14 radar", 14), ("de", "Pin 2 Radwinkelsensor", 2), ("hr", "pin 9 radni prekidač", 9), ("ru", "контакт 5 рядом с массой", 5), ("nl", "pin 14 rijsnelheid", 14), ("zh-Hans", "第5针行吗？", 5), ("zh-Hans", "针脚5行不行", 5),
+                                ("sk", "pin 14 radar", 14), ("fr", "broche 14 radar", 14), ("bg", "пин 14 радар", 14), ("es", "pin 16 red CAN", 16), ("hu", "a 8-as láb soros kapcsoló", 8),
+                                ("en", "the third pin in row 2", None), ("de", "Pin 3 in Reihe 2", None), ("hu", "a 2. sor 3. lába", None), ("ru", "контакт 3 в ряду 2", None), ("zh-Hans", "第2排第3针", None), ("ja", "2列目の3番ピン", None), ("sv", "stift 3 i rad 2", None), ("hr", "pin 3 u redu 2", None)):
+            self.assertEqual(self.all[lang].pin(text), pin, (lang, text))
 
     def test_what_is_on_the_tractor_is_understood(self):
         for lang, text, want in (("hu", "Csuklós traktorom van, Keya motorral és egy antennával.", {"frame": "joint", "drive": "keya", "roof": "one"}), ("en", "An articulated tractor with a hydraulic valve and two antennas", {"frame": "joint", "drive": "valve", "roof": "two"}),

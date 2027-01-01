@@ -1088,6 +1088,30 @@ const CASES = {
       await new Promise(r => setTimeout(r, 3500)); assert.deepEqual([await sent(), !!got(2)], [['track.fineNudgeLeft'], false]); assert.ok(await p.js(`() => !!document.querySelector('.aoa-did')`));
     });
   },
+  async '"Stop!" is no "no" when it is asked about switching off'() {
+    await stage({ sound: AGAIN, model: async () => assert.fail('out'), here: hears('Start steering.', 'Stop!', 'Start steering.', 'Switch off.'), voices: true }, async ({ open }) => {
+      const p = await open('en');
+      await p.click('#st-ask');
+      for (const word of ['Stop!', 'Switch off.']) {                  // it steers already, so "start" is asked about the other way
+        await p.js('() => { m.steer = true; }'); await p.click(MIC); await until('asks', () => p.js(`() => !!document.querySelector('.aoa-shall')`));
+        await until(word, () => p.js('() => !m.steer')); await until('told', () => p.js(`() => !!document.querySelector('.aoa-did')`));
+        await p.click('.aoa-body .aoa-back'); await p.at('.aoa-tile');
+      }
+    });
+  },
+  async 'the tiles stay under the finger while the numbers in them change'() {
+    await stage({ sound: NOTHING, model: async () => assert.fail('out') }, async ({ open }) => {
+      const p = await open('en');
+      await p.js('() => { m.steer = false; m.sim = true; m.simSpeed = 8; }'); await p.click('#st-ask'); await p.at('.aoa-tile');
+      await until('the simulator', () => p.js(`() => document.querySelector('.aoa-tiles').innerText.includes('8 km/h')`));
+      await p.js(`() => { window.was = [...document.querySelectorAll('.aoa-tile')]; was.at(-1).focus(); m.simSpeed = 9.5; }`);
+      await until('the new speed', () => p.js(`() => document.querySelector('.aoa-tiles').innerText.includes('9.5 km/h')`));
+      assert.ok(await p.js(`() => was.every((e, i) => e === document.querySelectorAll('.aoa-tile')[i]) && document.activeElement === was.at(-1)`));
+      await p.js(`() => { m.simSpeed = 11; }`); await p.down('.aoa-tile');
+      await until('another speed', () => p.js(`() => document.querySelector('.aoa-tiles').innerText.includes('11 km/h')`)); await p.up('.aoa-tile');
+      await until('it steers', () => p.js('() => m.steer')); await until('the tile says so', () => p.js(`() => was[0].classList.contains('on') && was[0].getAttribute('aria-pressed') === 'true' && !was[0].classList.contains('aoa-waits')`));
+    });
+  },
   // What goes wrong on the way: the service is gone, or slow, or two things are touched one right after the other.
   async 'nothing is lost: back to a sum, an order that comes late, two tiles, and no service'() {
     await stage({ sound: NOTHING, model: async () => ({ text: '' }) }, async ({ open }) => {

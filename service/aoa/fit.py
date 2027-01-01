@@ -28,7 +28,15 @@ OR = re.compile(r"\s*(?:[^\W\d]{1,8}|[-\u2010-\u2013/,])?\s*\d+(?:[.,]\d+)?" + O
 # A plug, and a row of its pins, in all languages: "the 23 pin plug" is none of the pins, and "the third pin in row 2" is not the third.
 PLUG = re.compile("|".join(map(fold, """ampseal plug connector stecker steckverbinder buchse csatlakoz dugó dugasz connecteur prise fiche conector enchufe connettor spina ficha tomada wtyczk złącz gniazd разъем разъём штекер коннектор конектор роз'єм розʼєм роз’єм роз єм куплунг съединител konektor zástrčk priključ vtič utikač mufa mufă fișă stekker stik konnektor
     kontaktdon stickpropp liitin liitti pistoke pistik jungt kištuk savienotāj spraudn soket fiş phích giắc đầu コネクタ プラグ カプラ 插头 连接器 接头 插座 પ્લગ કનેક્ટર பிளக் கனெக்டர் இணைப்பி پلگ کنیکٹر""".split())))
-ROW = "row reihe sor rangée fila hilera fileira linha rând rij række rekke rad rivi rida reas eil rind rząd rzęd řad vrst red ред ряд sıra hàng 列 排 行 હરોળ வரிசை قطار".split()
+# "I don't know if it is the 2.4 board": then it is not known. The box burns when the pins of the other one are taken.
+UNSURE = re.compile("|".join(re.escape(fold(w)) for w in """don't know|dont know|do not know|not sure|no idea|unsure|maybe|perhaps|i think|nem tudom|nem tudni|nem biztos|talán|lehet hogy|lehet, hogy|azt hiszem|weiß nicht|weiss nicht|nicht sicher|keine ahnung|vielleicht|ich glaube|ich denke
+    je ne sais pas|sais pas|pas sûr|peut-être|je crois|je pense|no sé|no estoy segur|quizá|tal vez|creo que|a lo mejor|não sei|não tenho certeza|não tenho a certeza|talvez|acho que|non so|non sono sicur|forse|credo|penso|nu știu|nu sunt sigur|poate|cred că
+    nie wiem|nie jestem pew|może|chyba|nevím|nejsem si jist|možná|asi|neviem|nie som si ist|možno|ne vem|nisem prepričan|mogoče|morda|ne znam|nisam sigur|možda|valjda|не знам|не съм сигур|може би|мисля|не знаю|не уверен|не впевнен|может быть|наверное|мабуть|можливо|здається|кажется
+    ved ikke|ikke sikker|måske|vet ikke|usikker|kanskje|jeg tror|vet inte|inte säker|kanske|jag tror|weet niet|niet zeker|misschien|ik denk|en tiedä|en ole varma|ehkä|luulen|ei tea|pole kindel|võib-olla|arvan|nežinau|nesu tikr|galbūt|gal |manau|nezinu|neesmu pārliecin|varbūt|laikam
+    bilmiyorum|emin değil|belki|galiba|sanırım|không biết|không chắc|có lẽ|có thể|わからない|分からない|知らない|たぶん|多分|かもしれ|かな|不知道|不确定|不清楚|可能|也许|大概|ખબર નથી|ચોક્કસ નથી|કદાચ|தெரியாது|தெரியவில்லை|ஒருவேளை|معلوم نہیں|پتہ نہیں|شاید""".replace("\n    ", "|").split("|")))
+# "Ne motor ne valf", "نہ موٹر نہ والو": once it is another word, twice it says no to both.
+TWICE = {fold(w) for w in ("ne", "نہ", "na")}
+SECOND = re.compile(r"(?<![\d.,])([24])[.,]\d(?!\d|[.,]\d)(?!\s?(?:m|cm|mm|v|a|в|а|м)(?![^\W\d]))")            # another version beside a board that was named: "the 2.4 or 4.5 board"
 BEFORE, AFTER = rf"(?:(?<![\w{VOWELS}])|(?<=[{SIGNS}]))", rf"(?![\w{VOWELS}])"
 
 
@@ -69,7 +77,7 @@ class Fit:
         pin = self.words["pin"].pattern
         self.own = re.compile(rf"{COMPUTER}(?:'s)?(?:\s*4[.,]\d(?!\d))?[\s-]*(?:(?:{pin})|(?:\d{{1,2}}(?![\d.,])\W?\w{{0,4}}|{number})\s+(?:{pin}))|(?:{pin})[^\W\d]*\W*\d{{1,2}}\W+(?:[^\W\d]{{1,3}}\W+){{0,2}}{COMPUTER}(?!\w|\s*\d(?![.,]\d)|\s*\d[.,]\d\s+[^\W\d])")
 
-        row = BEFORE + "(?:" + "|".join(re.escape(fold(w)) for w in ROW) + r")[^\W\d]{0,4}"
+        row = "(?:" + "|".join((r"(?<![\w])" if not _sign(w) else "") + re.escape(fold(w)) + (AFTER if not _sign(w) or "\u0900" <= w[0] <= "\u0dff" else "(?![吗不么动驶])") for w in texts["words"]["row"]) + ")"
         self.row = re.compile(rf"{row}[\s.:#-]*(?:\d|{BEFORE}{number})|(?<![\d.,])\d{{1,2}}[\W_]{{0,2}}[^\W\d]{{0,3}}[\W_]?{row}|{BEFORE}{number}[\s-]*{row}")
         # "The 23 pin plug", "der 23-polige Stecker"; "контакт" without an end is the 23rd one.
         self.plugs = re.compile(rf"(?<![\d.,])23[\s\u2010-\u2013-]*(?:(?!контакт(?!\w))(?:{pin})|pol|пол)")
@@ -90,14 +98,17 @@ class Fit:
     def told(self, text, one=False):
         """{"frame": "joint", ...}: what the driver says that there is on the tractor. one: in a question like "Motor or valve?" neither is what there is."""
         text, out = re.sub("(?<!没)有", ",", " ".join(fold(text).split())), {}
-        hits = self._board(text)[0] + [(w, *m.span()) for ask, ways in self.data["hear"].items() if ask != "board" for w in ways if w in self.words for m in self.words[w].finditer(text)]
+        hits, rest = self._board(text)
+        if hits:
+            hits = hits + [({"4": "v4", "2": "v2"}[m[1]], *m.span()) for m in SECOND.finditer(rest) if not OF.match(rest, m.end())]
+        hits += [(w, *m.span()) for ask, ways in self.data["hear"].items() if ask != "board" for w in ways if w in self.words for m in self.words[w].finditer(text)]
         for _, _, end in hits:          # "szelep nincs motor van": the "not" belongs to the first, and the second is there
             if (no := re.compile(r"\w*\s+([\w']+)(\s+)").match(text, end)) and no[1] in self.no_after and (b := next((b for _, a, b in hits if a == no.end()), None)) and (word := re.compile(r"\w*\s+(\w+)").match(text, b)) and word[1] in self.there:
                 text = text[:no.start(2)] + "," + text[no.start(2) + 1:]
         there = {w for w, begin, end in hits if self._there(text, begin, end, w, hits)}
         for ask, ways in self.data["hear"].items():         # the surer word stands first: a "Keya motor" is not just any motor
             said = [w for w in ways if w in there]
-            if ask == "board" and len(said) > 1:
+            if ask == "board" and (len(said) > 1 or said and UNSURE.search(text)):
                 continue                                    # one tractor has one box: which one is not certain, and a wrong pin burns it
             if said[:1] == ["keya"] and "motor" in said:
                 said.remove("motor")
@@ -124,7 +135,7 @@ class Fit:
         if _sign(whole[start:stop]):
             before, after = before.replace(" ", ""), after.replace(" ", "")
             return not (any(w in before[-4 * NEAR:] for w in self.no) or any(w in after[:4 * NEAR] for w in self.no_after))
-        if self.no & set(re.sub(r"[^\w\s']", " ", before).split()[-NEAR:]):
+        if self.no & set(re.sub(r"[^\w\s']", " ", before).split()[-NEAR:]) or any(w in TWICE and whole.split().count(w) > 1 for w in before.split()[-2:]):
             return False
         for m in list(re.finditer(r"[\w']+", after))[:NEAR + 1]:          # a "not" behind it, but for that of another part: "a motor and not a valve"
             if m[0] in self.there:

@@ -74,8 +74,38 @@ class Ways(unittest.TestCase):
 
     def test_switch_on_is_a_yes_only_to_that(self):
         for lang, text in (("ru", "включай"), ("uk", "вмикай"), ("bg", "включвай"), ("lv", "ieslēdz"), ("lt", "įjunk")):
-            self.assertEqual([DEEDS[lang].answer(text, a) for a in ("steer-on", "sections-on", "steer-off", "turn-left")], [True, True, None, None], lang)
+            self.assertEqual([DEEDS[lang].answer(text, a) for a in ("steer-on", "sections-on", "steer-off", "turn-left")], [True, True, False, None], lang)
         self.assertIsNone(DEEDS["en"].answer("right", "turn-left"))
+
+    def test_on_that_may_have_been_off(self):
+        """A short "switch it on" is a yes that starts something: of which word it was not sure, that is asked once more when "off" sounds nearly the same."""
+        for lang, text, doubt, asked, want in (("hu", "Kapcsold be.", ["be"], "steer-on", True), ("hu", "Kapcsold be.", [], "steer-on", False), ("hu", "Kapcsold be.", ["kapcsold"], "steer-on", False), ("hu", "Kapcsold be.", ["be"], "steer-off", False), ("hu", "Igen.", ["igen"], "steer-on", False),
+                                               ("de", "Einschalten.", ["Einschalten"], "steer-on", False), ("en", "Switch it on.", ["on"], "sections-on", True), ("fr", "Active.", ["Active"], "steer-on", True), ("en", "Switch it on.", ["it"], "sections-on", False), ("hu", "Kapcsold be.", ["be"], None, False)):
+            self.assertIs(DEEDS[lang].nearly_off(text, asked, doubt), want, (lang, text, doubt, asked))
+
+    def test_stop_lets_go(self):
+        """ "Shall I switch the steering off?" - "Stop!" It was taken for a "no", and the steering stayed on."""
+        for row in ("bg стоп|cs stop|da stop|de Stopp!|en Stop!|es ¡Para!|et stopp|fi seis|fr Stop !|hr stop|hu Állj!|it Stop!|lt stop|lv stop|nl Stop!|no stopp|pl stop|pt Pára!|pt-BR Para!|ro stop|ru стоп|sk stop|sl stop|sr stop|sv stopp|uk стоп|tr dur|ja 止めて|ja やめて|zh-Hans 停|"
+                    "vi dừng lại|en No, stop it!|hu Nem, állj!|en Stop it.|en Yes, stop.|hu Igen, állj!|de Ja, stopp.").split("|"):
+            lang, text = row.split(" ", 1)
+            self.assertEqual([DEEDS[lang].answer(text, a) for a in ("steer-off", "sections-off")], [True, True], row)
+            self.assertIsNot(DEEDS[lang].answer(text, "steer-on"), True, row)
+        self.assertIs(DEEDS["en"].answer("No! Stop steering!", "steer-off"), True)
+        for lang, text in (("en", "No."), ("en", "Don't."), ("en", "Don't stop."), ("en", "Leave it."), ("hu", "Ne!"), ("hu", "Nem."), ("de", "Nicht ausschalten"), ("es", "No."), ("pt", "Não.")):
+            self.assertIsNot(DEEDS[lang].answer(text, "steer-off"), True, text)
+
+    def test_the_same_again_in_short(self):
+        """Who is asked whether to switch off says "off", "switch off": the thing itself need not be said again. The opposite is a no."""
+        for lang, on, off in (("en", ("On.", "Switch it on."), ("Off", "Switch off.", "Switch it off", "Yes, switch it off.", "Turn off")), ("hu", ("Be.", "Kapcsold be!", "Igen, kapcsold be."), ("Ki!", "Le", "Kapcsold ki!", "Kapcsold le.", "Igen, kapcsold ki.", "Hagyd abba!")),
+                              ("de", ("Ein", "Schalt ein", "Ja, einschalten"), ("Aus.", "Schalt aus", "Ausschalten!", "Ja, aus.")), ("fr", ("Active",), ("Coupe", "Arrête")), ("ja", ("オン", "オンにして"), ("オフ", "オフにして", "切って")), ("zh-Hans", ("打开", "开"), ("关掉", "关"))):
+            for text in off:
+                self.assertEqual([DEEDS[lang].answer(text, "steer-off"), DEEDS[lang].answer(text, "steer-on")], [True, None if text.lower().startswith(("yes", "igen", "ja,")) else False], (lang, text))
+            for text in on:
+                self.assertEqual([DEEDS[lang].answer(text, "steer-on"), DEEDS[lang].answer(text, "steer-off")], [True, None if text.lower().startswith(("yes", "igen", "ja,")) else False], (lang, text))
+        self.assertIsNone(DEEDS["en"].answer("Start", "steer-on"))           # it is what is heard for "stop"
+        for lang in LANGS:                   # the whole of it is no short answer that could start something else
+            for asked in ("steer-on", "steer-off", "turn-left", "line-here"):
+                self.assertIsNone(DEEDS[lang].answer("x y z", asked), lang)
 
 
 class Heard(unittest.TestCase):
@@ -257,6 +287,36 @@ class Heard(unittest.TestCase):
             self.assertIsNone(DEEDS[lang].heard(text), (lang, text))
         for lang, text in (("fr", "5 cm à gauche"), ("it", "5 cm a sinistra"), ("nl", "5 cm naar links"), ("de", "5 cm nach links"), ("sv", "5 cm till vänster"), ("zh-Hans", "向左5厘米")):
             self.assertEqual(DEEDS[lang].heard(text), {"id": "line-left", "cm": 5.0, "sure": True}, (lang, text))
+
+    def test_where_the_line_is_moves_nothing(self):
+        """ "The line's 5 cm to the left" tells where it is: one small word more, and it must not be shifted further that way unasked."""
+        for lang, text in (("en", "The line's 5 cm to the left"), ("en", "the track's 5 cm to the right"), ("en", "The AB line's 5 cm left"), ("it", "La linea è 5 cm a sinistra"), ("it", "È 5 cm a destra"), ("ro", "Linia e 5 cm la stânga"), ("pt", "A linha é 5 cm à esquerda"), ("bg", "Линията е с 5 см вляво"),
+                           ("no", "Den er 5 cm til venstre"), ("vi", "đường quá trái 5 cm"), ("zh-Hans", "线左偏5厘米")):
+            got = DEEDS[lang].heard(text)
+            self.assertFalse(got and got["sure"], (lang, text, got))
+        for lang, text in (("vi", "đường qua trái 5 cm"), ("en", "the line 5 cm to the left"), ("it", "la linea 5 cm a sinistra")):
+            self.assertEqual((DEEDS[lang].heard(text) or {}).get("sure"), True, text)
+
+    def test_too_far_in_two_words(self):
+        for lang, text in (("de", "5 cm zu weit nach links"), ("da", "5 cm for langt til venstre"), ("no", "5 cm for langt til venstre"), ("lt", "5 cm per toli į kairę"), ("vi", "5 cm quá xa bên trái"), ("es", "demasiado a la izquierda"), ("hr", "previše lijevo"), ("sr", "previše levo")):
+            self.assertIsNone(DEEDS[lang].heard(text), (lang, text))
+
+    def test_a_metre_is_no_centimetre(self):
+        for lang in LANGS:
+            left = ORDERS[lang]["deeds"]["line-left"]["say"]
+            for way in (w for s in left for w in deeds.ways(s) if "{n}" in w):
+                for n in ("1 m", "1 mm", "1 km"):
+                    self.assertIsNone(DEEDS[lang].heard(way.replace("{n}", n)), (lang, way, n))
+
+    def test_on_is_on(self):
+        """ "Slå på styrningen" is two signs from "slå av styrningen", and did the opposite."""
+        for lang, text in (("sv", "Slå på styrningen"), ("sv", "Sätt på styrningen"), ("no", "Slå på styringen"), ("no", "Skru på styringen"), ("da", "Slå styringen til"), ("da", "Tænd styringen"), ("pt", "Ligue a direção"), ("pt-BR", "Ligue a direção"), ("nl", "Zet de besturing aan"), ("fr", "Active la direction"), ("fr", "Mets le guidage"), ("es", "Activa la dirección"),
+                           ("it", "Accendi la guida"), ("it", "Attiva lo sterzo"), ("ro", "Pornește direcția"), ("tr", "Dümenlemeyi aç")):
+            self.assertEqual(DEEDS[lang].heard(text), {"id": "steer-on", "cm": None, "sure": True}, text)
+        for lang, text in (("sv", "Slå av styrningen"), ("no", "Slå av styringen"), ("da", "Slå styringen fra"), ("da", "Sluk styringen"), ("pt", "Desligue a direção"), ("pt-BR", "Desligue a direção")):
+            self.assertEqual(DEEDS[lang].heard(text), {"id": "steer-off", "cm": None, "sure": True}, text)
+        for lang, text in (("da", "Slå på styringen"), ("sv", "Slå på styrninga"), ("no", "Skru på styringa")):
+            self.assertNotEqual((DEEDS[lang].heard(text) or {}).get("id"), "steer-off", text)
 
     def test_a_small_mistake_is_asked_back(self):
         self.assertEqual(DEEDS["hu"].heard("Kapcsol be a kormányzást"), {"id": "steer-on", "cm": None, "sure": False})

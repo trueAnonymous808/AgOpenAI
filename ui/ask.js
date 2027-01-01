@@ -486,11 +486,11 @@ const AgOpenAI = (() => {
       return h('div', { dir: 'ltr' }, s);
     }
     // A cab shakes, and a finger touches twice. What was drawn between the two, the other way of the same tile or "undo", was not meant.
-    let touch = { at: -TWICE, x: 0, y: 0, there: [] }, stray = false;
+    let touch = { at: -TWICE, since: 0, x: 0, y: 0, there: [] }, stray = false;
     body.addEventListener('pointerdown', e => {
       const at = performance.now(), again = at - touch.at < TWICE && Math.hypot(e.clientX - touch.x, e.clientY - touch.y) < NEAR, on = e.target.closest('button');
-      stray = again && !!on && !touch.there.includes(on);
-      touch = { at, x: e.clientX, y: e.clientY, there: again ? touch.there : [...body.querySelectorAll('button')] };
+      stray = again && !!on && (!touch.there.includes(on) || turned.get(on) > touch.since);
+      touch = { at, since: again ? touch.since : at, x: e.clientX, y: e.clientY, there: again ? touch.there : [...body.querySelectorAll('button')] };
     }, true);
     body.addEventListener('click', e => {
       if (stray) { stray = false; e.stopPropagation(); return e.preventDefault(); }
@@ -501,6 +501,7 @@ const AgOpenAI = (() => {
     const SWITCHES = ['steer', 'sections', 'turns', 'contour', 'headland'];
     let shows = '';
     const going = new Map();                     // the tiles that wait for the program, and since when
+    const turned = new WeakMap();                // when a tile came to say the other way
     function tiles() {
       const box = body.querySelector('.aoa-tiles');
       if (!box || !act || !first?.deeds) return;
@@ -516,10 +517,21 @@ const AgOpenAI = (() => {
         try { await doing({ id: name === 'view' ? (at.day ? 'night' : 'day') : name + (at[name] ? '-off' : '-on') }, '', false, e.currentTarget); } finally { going.delete(name); }
       };
       const beside = s.off ? `${s.off < 0 ? '◄ ' : ''}${long(Math.abs(s.off))}${s.off > 0 ? ' ►' : ''}` : '';
-      box.replaceChildren(...(s.mine === false ? [h('p', null, first.deeds.text.control)] : []), ...SWITCHES.slice(0, 3).map(n => tile(n, t[s[n] ? 'on' : 'off'], s[n] && (n !== 'steer' || !s.idle), flip(n), n === 'steer' && s.idle)),
+      const made = h('div', null, ...(s.mine === false ? [h('p', null, first.deeds.text.control)] : []), ...SWITCHES.slice(0, 3).map(n => tile(n, t[s[n] ? 'on' : 'off'], s[n] && (n !== 'steer' || !s.idle), flip(n), n === 'steer' && s.idle)),
         tile('turn', `${t.left} / ${t.right}`, null, () => pick('turn')), tile('line', [s.name || t.none, beside].filter(Boolean).join(', '), null, () => pick('line')),
         ...SWITCHES.slice(3).map(n => tile(n, t[s[n] ? 'on' : 'off'], !!s[n], flip(n))), tile('view', t[s.day ? 'day' : 'night'], null, flip('view')), tile('flag', '', null, e => doing({ id: 'flag' })),
         ...(s.sim && 'simSpeed' in s ? [tile('sim', pace(s.simSpeed), null, () => pick('sim'))] : []));
+      // The same tiles with other words in them stay where they are: a finger may be down on one, and the keyboard on another.
+      const old = [...box.children], fresh = [...made.children], same = (a, b) => a.tagName === b.tagName && a.querySelector('b')?.textContent === b.querySelector('b')?.textContent;
+      if (old.length !== fresh.length || !old.every((a, i) => same(a, fresh[i]))) return box.replaceChildren(...fresh);
+      for (const [i, a] of old.entries()) {
+        const b = fresh[i], waits = a.classList.contains('aoa-waits') && going.size;
+        if (a.getAttribute('aria-pressed') !== b.getAttribute('aria-pressed')) turned.set(a, performance.now());
+        for (const name of ['class', 'aria-pressed', 'disabled']) if (a.getAttribute(name) !== b.getAttribute(name)) b.hasAttribute(name) ? a.setAttribute(name, b.getAttribute(name)) : a.removeAttribute(name);
+        a.classList.toggle('aoa-waits', !!waits);
+        const is = a.querySelector('bdi'), to = b.querySelector('bdi');
+        if (is && is.textContent !== to.textContent) is.textContent = to.textContent;
+      }
     }
     const pace = kmh => `\u2066${inches() ? +(kmh / 1.609344).toFixed(1) + ' mph' : +kmh.toFixed(1) + ' km/h'}\u2069`;
     // Two sides to choose from, and with the line what else can be done with it.

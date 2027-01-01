@@ -24,6 +24,8 @@ MANY = {"bg": {"хиляд[аи]|хил": 1e3, "милион\\w*|млн": 1e6}, 
         "vi": {"nghin|ngan": 1e3, "trieu": 1e6}, "zh-Hans": {"千(?![克米瓦])": 1e3, "万": 1e4}}
 MANY = {lang: {fold(words): n for words, n in all_.items()} for lang, all_ in MANY.items()}
 # A part of one, only with a measure right behind it: "half a hectare".
+# "12 hundred", "4 száz": digits with the word behind them. The small numbers in letters of the languages that the machine does not hear by itself stand before it, too: "quatre cents".
+HUNDRED = {"en": "hundred", "de": "hundert", "hu": "szaz", "fr": "cents?", "nl": "honderd", "sv": "hundra", "no": "hundre", "da": "hundrede", "ja": "百", "zh-Hans": "百"}
 PIECES = {"hu": {"haromnegyed": 0.75, "negyed": 0.25, "fel": 0.5}, "en": {r"(?:three|3)[ -]quarters(?: of)?(?: an?)?": 0.75, r"(?:a )?quarter(?: of)?(?: an?)?": 0.25, r"half(?: of)?(?: an?)?": 0.5}, "de": {r"(?:drei|3 ?)viertel": 0.75, "viertel": 0.25, r"halb(?:e[nmrs]?)?": 0.5},
           "pl": {"(?:trzy|3) czwarte": 0.75, "cwierc": 0.25, "pol": 0.5}, "uk": {"(?:три|3) чверті": 0.75, "чверть": 0.25, "пів|половин\\w*": 0.5}, "bg": {"половин": 0.5}, "cs": {"pul": 0.5}, "da": {"(?:en |et )?halvt?": 0.5}, "es": {"medi[oa]": 0.5}, "et": {"pool": 0.5}, "fi": {"puoli": 0.5}, "fr": {"(?:une? )?demie?": 0.5},
           "hr": {"pola?": 0.5}, "it": {"mezz[oa]": 0.5}, "ja": {"半": 0.5}, "lt": {"puse|pus": 0.5}, "lv": {"pus\\w*": 0.5}, "nl": {"(?:een )?hal(?:f|ve)": 0.5}, "no": {"(?:en |et )?halvt?": 0.5}, "pt": {"mei[oa]": 0.5}, "pt-BR": {"mei[oa]": 0.5}, "ro": {"jumatate(?: de)?": 0.5}, "ru": {"пол|половин\\w*": 0.5}, "sk": {"pol": 0.5},
@@ -56,6 +58,16 @@ STRANGE = {lang: re.compile(r"\s*-?\s*(?:" + "|".join(sorted({w.replace(".", r"\
 # From so much to so much: neither of the two.
 TO = {"en": "to", "de": "bis", "fr": "a", "es": "a", "it": "a", "pt": "a", "pt-BR": "a", "ro": "la", "nl": "tot", "da": "til", "no": "til", "sv": "till", "pl": "do", "cs": "az", "sk": "az", "sl": "do", "hr": "do", "sr": "do", "bg": "до", "ru": "до", "uk": "до", "lt": "iki", "lv": "lidz", "et": "kuni", "tr": "ila", "vi": "den", "ja": "から", "zh-Hans": "到|至", "gu": "થી", "ta": "முதல்", "ur": "سے"}
 TO = {lang: fold(w) for lang, w in TO.items()}
+WIDE = {"fr", "es", "it", "pt", "pt-BR", "ro"}           # there the word is "at", too: "6 à 8 km/h". Elsewhere "2 to 5 hectares" is plain enough
+# "5 or 6 hectares", "between 150 and 180 kilos": neither of the two as well. ("between", "and", and what stands behind them where it is said there).
+OR = {"bg": "или", "cs": "nebo|anebo|ci", "da": "eller", "de": "oder", "en": "or", "es": "o|u", "et": "voi", "fi": "tai", "fr": "ou", "gu": "કે|અથવા", "hr": "ili", "hu": "vagy", "it": "o|oppure", "ja": "か|または", "lt": "ar|arba", "lv": "vai", "nl": "of", "no": "eller", "pl": "albo|lub|czy", "pt": "ou", "pt-BR": "ou", "ro": "sau", "ru": "или", "sk": "alebo|ci",
+      "sl": "ali", "sr": "ili", "sv": "eller", "ta": "அல்லது", "tr": "veya|ya da", "uk": "або|чи", "ur": "یا", "vi": "hoac|hay", "zh-Hans": "或|或者|还是"}
+OR = {lang: fold(w) for lang, w in OR.items()}
+MIDST = {"bg": ("между", "и"), "cs": ("mezi", "a"), "da": ("mellem", "og"), "de": ("zwischen", "und"), "en": ("between", "and"), "es": ("entre", "y|e"), "fr": ("entre", "et"), "hr": ("izmedu|između|izmedju", "i"), "it": ("tra|fra", "e|ed"), "lt": ("tarp", "ir"), "lv": ("starp", "un"), "nl": ("tussen", "en"), "no": ("mellom", "og"),
+         "pl": ("miedzy|pomiedzy", "a|i"), "pt": ("entre", "e"), "pt-BR": ("entre", "e"), "ro": ("intre", "si"), "ru": ("между", "и"), "sk": ("medzi", "a"), "sl": ("med", "in"), "sr": ("izmedu|između|izmedju", "i"), "sv": ("mellan", "och"), "uk": ("між", "і|та|й"), "vi": ("giua|tu", "va|đen")}
+MIDST = {lang: tuple(map(fold, w)) for lang, w in MIDST.items()}
+MIDST_AFTER = {"hu": ("es", "kozott|kozotti|kozt"), "et": ("ja", "vahel"), "fi": ("ja", "valilla|valissa|valilta"), "tr": ("ile|ve", "arasinda|arasi"), "ja": ("と", "の間"), "zh-Hans": ("和|与", "之间"), "gu": ("અને", "વચ્ચે"), "ta": ("மற்றும்", "இடையே|இடையில்"), "ur": ("اور", "کے درمیان")}
+MIDST_AFTER = {lang: tuple(map(fold, w)) for lang, w in MIDST_AFTER.items()}
 NO_UNIT = "?"
 # Two measures one behind the other that are one: "1 minute 12 seconds", "2 m 50 cm".
 JOINED = {("h", "min"): 1 / 60, ("min", "s"): 1 / 60, ("m", "cm"): 0.01, ("ft", "in"): 1 / 12, ("t", "kg"): 0.001, ("km", "m"): 0.001}
@@ -88,6 +100,17 @@ SUFFIX = {"hu": re.compile(r"(?:[a-z]?[ae]l|[oea]s|r[ae]|[oea]n|t|[oea]t|b[ae]n?
 
 def _between(text, lang=None):
     """5-6, and with the language "300 to 400": a sign between the two that read() knows."""
+    near = lambda most: lambda m: f"{m[1]}\u2026{m[2]}" if 1 < float(m[2]) / (float(m[1]) or 1) <= most else m[0]
+    if lang is not None:
+        n, unit, gap = r"(\d+(?:\.\d+)?)", r"(?:\s?(?:[^\W\d]{1,12}|[²%])){0,2}?", r"\s*" if lang in DENSE else r"\s+"
+        end = r"(?![\d]|\.\d)"
+        if lang in MIDST:
+            text = re.sub(rf"(?<!\w)(?:{MIDST[lang][0]})\s+{n}{unit}\s+(?:{MIDST[lang][1]})\s+{n}{end}", near(5), text)
+        if lang in MIDST_AFTER:
+            text = re.sub(rf"(?<![\d.,]){n}\w*{unit}{gap}(?:{MIDST_AFTER[lang][0]}){gap}{n}{end}(?=[^\d,;]{{0,30}}?(?:{MIDST_AFTER[lang][1]}))", near(5), text)
+        text = re.sub(rf"(?<![\d.,]){n}(?:[^\W\d]{{0,4}}|{unit}){gap}(?:{OR[lang]}){gap}{n}{end}", near(3), text)
+        if lang not in WIDE:
+            text = re.sub(rf"(?<![\d.,]){n}\s*(?:{TO.get(lang, '(?!)')})\s*{n}{end}", near(5), text)
     return re.sub(r"(?<![\d.,\-–])(\d+(?:[.,]\d+)?)\s?[-–—]\s?(\d+(?:[.,]\d+)?)(?![\d\-–]|[.,]\d)" if lang is None else rf"(?<![\d.,])(\d+(?:\.\d+)?)\s*(?:[-–—]|{TO.get(lang, '(?!)')})\s*(\d+(?:\.\d+)?)(?![\d]|\.\d)",
                   lambda m: f"{m[1]}\u2026{m[2]}" if 1 < float(m[2].replace(",", ".")) / (float(m[1].replace(",", ".")) or 1) <= 2 else m[0], text)
 
@@ -151,6 +174,8 @@ def _half(text, lang):
 
 def _many(text, lang):
     """70 thousand, 3.5 million, 1万5千."""
+    if lang in HUNDRED:
+        text = re.sub(rf"(?<![\d.])(\d{{1,2}})\s?(?:{HUNDRED[lang]}){'' if lang in DENSE else ENDS_WORD}", lambda m: f"{int(m[1]) * 100}{'' if lang in DENSE else ' '}", text)
     for words, n in MANY.get(lang, {}).items():
         if lang in DENSE:
             text = re.sub(rf"(\d+(?:\.\d+)?)(?:{words})(?:(\d{{1,4}})(?![\d.]))?", lambda m: str(round(float(m[1]) * n) + int(m[2] or 0)), text)
@@ -188,7 +213,8 @@ class Units:
     def _letters(self, text, lang):
         """"Deux hectares": a small number in letters, where its unit stands behind it, or a word that makes more of it stands before it. "One" is mostly no number: "une hectare" only with a half behind it."""
         pattern, small = self.small
-
+        if lang in HUNDRED:             # "quatre cents mètres"
+            text = re.sub(rf"(?<!\w)({'|'.join(sorted(map(re.escape, small), key=len, reverse=True))})[\s-]?(?:{HUNDRED[lang]}){ENDS_WORD}", lambda m: f"{small[m[1]] * 100}", text) if lang not in DENSE else text
         def number(m):
             unit, end = self._at(text, m.end())
             half = lang in HALF and re.compile(HALF[lang]).match(text, end)

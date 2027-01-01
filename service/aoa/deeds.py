@@ -48,7 +48,20 @@ YES_ON = {"bg": ("включвай", "включи"), "lt": ("įjunk",), "lv": (
 # "5 cm too far left" tells where it is, and not where to go.
 TOO = {"bg": "твърде прекалено", "cs": "příliš moc", "da": "for", "de": "zu", "en": "too", "es": "demasiado", "et": "liiga", "fi": "liian", "fr": "trop", "gu": "વધારે વધુ", "hr": "previše", "hu": "túl túlságosan", "it": "troppo", "lt": "per", "lv": "pārāk",
        "nl": "te", "no": "for", "pl": "za zbyt", "pt": "demasiado demais", "pt-BR": "demais", "ro": "prea", "ru": "слишком", "sk": "príliš", "sl": "preveč", "sr": "previše", "sv": "för", "ta": "அதிகமாக அதிகம்", "tr": "fazla çok", "uk": "занадто надто", "ur": "زیادہ", "vi": "quá"}
-TOO_IN = {"ja": ("すぎ", "過ぎ"), "zh-Hans": ("太", "过于", "偏左", "偏右")}
+# The same where it takes more than one word, or where the word alone stands in an order, too.
+TOO_IN = {"ja": ("すぎ", "過ぎ"), "zh-Hans": ("太", "过于", "偏左", "偏右"), "de": ("zu weit", "zu sehr", "zu viel"), "da": ("for langt", "for meget"), "no": ("for langt", "for mye"), "lt": ("per toli", "per daug"), "vi": ("quá xa", "quá nhiều")}
+MAYBE_TOO = {"vi": re.compile(r"\bquá\b")}            # "too", but for its accent the same as "to the"
+METRES = re.compile(r"(?<![^\W_])\d[\dp]* ?(?:m|mm|km|dm)(?![^\W\u3000-\u9fff])")           # with these it is no number of centimetres
+# "Shall I switch the steering off?" - "Stop!" There it is a yes; to anything else it is a no.
+STOPS = {"".join(search.words(w)) for w in "stop|stopp|стоп|seis|para|pára|pare|állj|állj le|állj meg|dur|halt|arrête|止めて|止まれ|やめて|停|停下|停止|روکو|રોકો|நிறுத்து|dừng|dừng lại".split("|")}
+RUNS = {"steer-off", "sections-off", "section-off", "turns-off", "sim-stop"}             # what ends by it
+AGAINST = {d: d[:-2] + "off" if d.endswith("-on") else d[:-3] + "on" for d in ALL if d.endswith(("-on", "-off")) and d != "skip-off"} | {"sim-go": "sim-stop", "sim-stop": "sim-go"}
+FEW = 33                 # a word that stands in less than one of so many ways of a deed is no short name for it
+# "It", and what else is said beside a short answer: "stop it", "schalt es jetzt aus".
+IT = set(search.words("it them that now es sie das jetzt sofort le la les ça lo los las ahora ya li adesso subito o a os as isso agora det den de nu nå straks genast het ze meteen to ho je ji jej go je teraz hned natychmiast ga ih odmah jih takoj seda ezt azt most rögtön azonnal "
+                      "его ее её их это сейчас его його її їх це зараз го я ги това сега se nyt heti see seda nüüd kohe îl o acum tai jį ją dabar to viņu tagad tūlīt onu bunu şimdi hemen nó ngay اسے اب இதை இப்போ તેને આને હવે"))
+IN_SHORT = {"ja": {"on": "オン オンにして オンにする 入れて 入れ つけて 開始 開始して".split(), "off": "オフ オフにして オフにする 切って 切る 停止して 解除 解除して 消して".split()},         # where no words stand apart
+            "zh-Hans": {"on": "开 打开 开启 启动 接通".split(), "off": "关 关掉 关闭 关上 停掉 断开".split()}}
 SEVERAL = ("个", "個", "段", "分段", "つ")
 LONG = "0n"              # stands for a length
 NEARLY = 2               # signs: so little apart, two words sound nearly the same
@@ -119,6 +132,7 @@ class Deeds:
         self.vocabulary = {w for _, kept in self.ways.values() for w in kept} - {LONG}
         self.forms = self.vocabulary | set(search.words(AGAIN.get(lang, "")))
         self.too = set(search.words(TOO.get(lang, ""))) - self.vocabulary - set(self.drop)
+        self.short = {}                  # the ways of one deed, as words, made when they are first needed
         self.yes_on = {"".join(search.words(w)) for w in YES_ON.get(lang, ())}
         self.alike = {key: (deed, self._denied(kept)) for key, (deed, kept) in self.alike.items()}
         self.near_by = {}                # the same by what is quickly looked at: which "not" and how many signs; and for each its different signs, as bits
@@ -126,6 +140,7 @@ class Deeds:
         for key, (deed, nots) in self.alike.items():
             self.near_by.setdefault((nots, len(key)), []).append((sum(self.bits[c] for c in set(key)), key, deed))
         self.answers = {w: yes for name, yes in (("yes", True), ("no", False)) for text in know.get(name, []) for w in ("".join(search.words(text)), "".join(self._kept(search.words(text)))) if w}
+        self.it = IT - set(self.answers)
         self.far = {deed for key, (deed, _) in self.ways.items() if LONG in key and deed not in COUNTED}             # those that a length belongs to
         self.denies = {key: self._denied(kept) for key, (_, kept) in self.ways.items()}
         joined = lambda w: " ".join(search.words(w))
@@ -155,17 +170,60 @@ class Deeds:
     def answer(self, text, asked=None):
         """True for a plain yes, False for a plain no, None for anything else. asked: the deed that it was asked about."""
         words = search.words(text)
-        if asked and asked.endswith("-on") and "".join(words) in self.yes_on:
-            return True
+        if asked and asked.endswith(("-on", "-off")) and "".join(words) in self.yes_on:
+            return asked.endswith("-on")
+        if asked and STOPS & {"".join(words), "".join(self._kept(words)), "".join(w for w in words if w not in self.it)}:
+            return asked in RUNS
         whole = self.answers.get("".join(words), self.answers.get("".join(self._kept(words)) or None))
         if whole is None and words and len(each := {self.answers.get(w) for w in words}) == 1:
             whole = each.pop()
+        if not whole and asked in RUNS and (m := re.match(r"\W*(\w+)\s*[,.!，。！،]\s*(.+)", text)) and self.answers.get("".join(search.words(m[1]))) is False and (self.answer(m[2], asked) or self.ways.get("".join(self._kept(search.words(m[2]))), ("",))[0] == asked):
+            return True                     # "No, stop it!" means the steering, and not the question
+        if whole is None and asked in AGAINST:
+            whole = self._in_short(words, asked)
+            # "Yes, stop", "yes, switch it off"
+            if whole is None and any(self.answers.get("".join(words[:i])) for i in range(1, len(words))):
+                whole = any(self.answers.get("".join(words[:i])) and (asked in RUNS and STOPS & {"".join(words[i:]), "".join(w for w in words[i:] if w not in self.it)} or self._in_short(words[i:], asked)) for i in range(1, len(words))) or None
         return whole
+
+    def _in_short(self, words, asked):
+        """"Off", "switch off" when it was asked whether to switch the steering off: True; "switch on": False; None when it is neither, or could be both ("the steering")."""
+        if self.dense:
+            kept, on = "".join(words), asked.endswith("-on") or asked == "sim-go"
+            return on if kept in IN_SHORT[self.lang]["on"] else not on if kept in IN_SHORT[self.lang]["off"] else None
+        own = self._words_of(asked) | self._words_of(AGAINST[asked])
+        kept = [w for w in self._kept(words) if w in own or w not in self.it]
+        if not kept or self._denied(kept) or asked in MOVES and any(w.startswith(TWIN) for w in kept):
+            return None
+
+        def part_of(deed):
+            if deed not in self.short:
+                self.short[deed] = [way for d, way in self.ways.values() if d == deed]
+            for way in self.short[deed]:
+                left = iter(way)
+                if len(kept) <= len(way) and all(w in left for w in kept):
+                    return True
+            return False
+
+        yes, no = part_of(asked), part_of(AGAINST[asked])
+        if yes and asked in MOVES and not any(sum(w in way for way in self.short[asked]) * FEW >= len(self.short[asked]) for w in kept if w not in self._words_of(AGAINST[asked])):
+            return None                     # a small word of one way only, "by" of "by yourself", starts nothing
+        return None if yes == no else yes
+
+    def _words_of(self, deed):
+        return {w for d, way in self.ways.values() if d == deed for w in way}
 
     def nearly_no(self, text):
         """Is it a yes that sounds like a no: "do it" like "don't", or "csináld" like "ne csináld", of which the beginning was not heard?"""
         said = "".join(search.words(text))
         return bool(self.answer(text)) and any(off(said, no, 1) <= 1 or len(said) > SMALL and no.endswith(said) for no, yes in self.answers.items() if not yes)
+
+    def nearly_off(self, text, asked, doubt):
+        """"Switch it on" was heard, one word of it hardly, and with another word that sounds nearly like it the same would be "off"? "Kapcsold be" and "kapcsold le" are one sign apart. Only for what starts something."""
+        words, doubt = self._words(text), {w for d in doubt for w in self._words(d)}
+        if asked not in MOVES or self.dense or not self._in_short(words, asked):
+            return False
+        return any(self._in_short([*words[:i], other, *words[i + 1:]], asked) is False for i, word in enumerate(words) if word in doubt for other in self.vocabulary if other != word and (off(other, word, NEARLY) <= NEARLY or len(word) > SMALL and other.endswith(word)))          # of "deactivate" the beginning may not have been heard
 
     def _denied(self, kept):
         """Which "not" is in it. With another one it is no slip of the ear or the finger, but the opposite."""
@@ -186,6 +244,10 @@ class Deeds:
     def _another_end(self, kept, deed):
         """Is it a way of this deed, but for the last sign of one word? "Moved the line", "moves the line": that is told, and no order."""
         return any(d == deed and len(way) == len(kept) and [abs(len(a) - len(b)) < 2 and a[:max(len(a), len(b)) - 1] == b[:max(len(a), len(b)) - 1] for a, b in zip(kept, way) if a != b] == [True] for d, way in self.ways.values())
+
+    def _in_a_word(self, kept, deed):
+        """Is it a way of this deed, but for one sign in one longer word? A small word more may be an "is": "the line's 5 cm to the left" tells where it is."""
+        return any(d == deed and len(way) == len(kept) and [min(len(a), len(b)) > SMALL for a, b in zip(kept, way) if a != b] == [True] for d, way in self.ways.values())
 
     def _near(self, kept, long, most, hidden):
         """[(how many signs are wrong, deed), ...] of the ways that come so near, for each deed the nearest.
@@ -255,8 +317,11 @@ class Deeds:
         """{"id": deed, "cm": how far, or how many (COUNTED), or None, "sure": do it, or ask first}; None when it is no deed. sim: the simulator is on, or off; None where the page can not say.
         doubt: the words that the recogniser was not sure of. view: the page can bring the map nearer and tilt it."""
         found = self._heard(text, inches, sim, view)
-        if found and found["id"] in ("line-left", "line-right") and (self.too.intersection(search.words(text)) or any(t in text for t in TOO_IN.get(self.lang, ()))):
-            return None
+        if found and found["id"] in ("line-left", "line-right", "turn-left", "turn-right"):
+            if self.too.intersection(search.words(text)) or any(t in text.lower() for t in TOO_IN.get(self.lang, ())):
+                return None
+            if self.lang in MAYBE_TOO and MAYBE_TOO[self.lang].search(text.lower()):
+                found["sure"] = False
         if found and found["sure"] and doubt and found["id"] not in OFF and self._other(self._words(text), {w for d in doubt for w in self._words(d)}, found["id"]):
             found["sure"] = False
         return found
@@ -279,6 +344,8 @@ class Deeds:
             bare.append(not m[3])
             return f" {LONG} "
 
+        if METRES.search(" ".join(words)):
+            return None
         # "One" is a number, and a small word like any other: "put a flag here".
         tried = [(self._kept(words), None)]
         with_length = self.length.sub(length, " ".join(words))
@@ -324,6 +391,9 @@ class Deeds:
         deed = order[0][1]
         if lost and deed in ("sections-on", "sections-off"):
             return None
+        # "Slå på styringa" is near to "slå av styringen", too, but it has the word that makes it the opposite.
+        if deed in AGAINST and not self.dense and (self._words_of(AGAINST[deed]) - self._words_of(deed)) & set(kept) and not (self._words_of(deed) - self._words_of(AGAINST[deed])) & set(kept):
+            return None
         # A length that was lost must not become the usual step, unasked.
-        plain = deed in LIGHT and (cm is not None and not any(strange) or not deed.startswith(("line-left", "line-right"))) and size >= PLAIN and alike and alike[0] == (1, deed) and (len(alike) < 2 or alike[1][0] > APART) and not (deed.startswith("line-") and self._another_end(kept, deed))
+        plain = deed in LIGHT and (cm is not None and not any(strange) or not deed.startswith(("line-left", "line-right"))) and size >= PLAIN and alike and alike[0] == (1, deed) and (len(alike) < 2 or alike[1][0] > APART) and not (deed.startswith("line-") and self._another_end(kept, deed)) and (deed not in ("line-left", "line-right") or self._in_a_word(kept, deed))
         return {"id": deed, "cm": cm, "sure": letting_go or bool(plain) and not lost}

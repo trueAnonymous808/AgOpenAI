@@ -192,6 +192,23 @@ class Service(unittest.TestCase):
                 a = self.ask(do="answer", lang=lang, id=i, state={"app": True})["answer"]
                 self.assertNotRegex("".join(p for p, _ in a["parts"]), r"[{}<>]|undefined", (lang, i))
 
+    def test_two_screens_in_two_languages(self):
+        """Neither throws the other's language out, and a third takes the place of the one that was there first."""
+        for lang in ("hu", "de", "hu", "de"):
+            self.ask(do="find", text="GPS", lang=lang)
+        first = [id(k) for k in self.h.kept.values()]
+        self.ask(do="find", text="GPS", lang="hu"); self.ask(do="find", text="GPS", lang="de")
+        self.assertEqual(([*self.h.kept], [id(k) for k in self.h.kept.values()]), (["hu", "de"], first))
+        self.ask(do="find", text="GPS", lang="fr")
+        self.assertEqual([*self.h.kept], ["de", "fr"])
+
+    def test_a_very_long_text_is_cut(self):
+        import time
+        start = time.perf_counter()
+        for do in ("find", "fit", "sum"):
+            self.ask(do=do, text="5 cm left and 300 m by 200 m " * 40000, lang="en", id="sum-area", talk=True)
+        self.assertLess(time.perf_counter() - start, 5)
+
     def test_other_languages_still_get_an_answer(self):
         for lang in ("ja", "ur", "xx", "../../x", "", None, 5, ["hu"]):
             self.assertIn("parts", self.ask(do="answer", lang=lang, id="wifi")["answer"], lang)
