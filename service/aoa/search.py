@@ -7,6 +7,8 @@ import math
 import re
 import unicodedata
 
+from .said import QUOTES
+
 # Written without spaces between words: one and two signs are the pieces.
 DENSE = re.compile(r"[\u3040-\u30ff\u3400-\u9fff]")
 MOST = 400      # signs of a question that are looked at
@@ -17,7 +19,7 @@ NEAR = 1.1
 
 def plain(text):
     """Small letters, and Latin, Greek and Cyrillic ones without accents. Vowel signs of other scripts stay: they carry the sound."""
-    text = unicodedata.normalize("NFKD", text[:MOST].casefold())
+    text = unicodedata.normalize("NFKD", text[:MOST].casefold().translate(QUOTES))
     return unicodedata.normalize("NFC", re.sub("[\u0300-\u036f]", "", text)).replace("ı", "i").replace("ł", "l").replace("đ", "d").replace("ø", "o")
 
 

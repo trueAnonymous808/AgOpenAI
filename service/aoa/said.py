@@ -13,10 +13,14 @@ LATIN = dict(zip("абвгдђежзијклљмнњопрстћуфхцчџш",
 LATIN = str.maketrans(LATIN | {c.upper(): to.capitalize() for c, to in LATIN.items()})
 
 
+# One sign for all that stand inside a word: "пʼять" and "п’ять" are "п'ять".
+QUOTES = str.maketrans(dict.fromkeys("’ʼ‘ʹ′`´", "'"))
+
+
 def fold(text):
     """Small letters without accents, and no hyphen inside a word."""
     text = "".join(c for c in unicodedata.normalize("NFD", text.lower()) if not unicodedata.combining(c))
-    return re.sub(r"(?<=\w)[-‐‑](?=\w)", " ", text.replace("ß", "ss").replace("ł", "l").replace("’", "'"))
+    return re.sub(r"(?<=\w)[-‐‑](?=\w)", " ", text.replace("ß", "ss").replace("ł", "l").translate(QUOTES))
 
 
 def _count(ones, teens, tens, together):
@@ -42,7 +46,7 @@ NUMBERS = {
                  lambda t, o: ("huszon" if t == "húsz" else t) + o) | {"eggy": 1, "neggy": 4, "hussz": 20, "masfel": 1.5},
     "en": _count(_en, "ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(), "twenty thirty forty fifty sixty seventy eighty ninety".split(), lambda t, o: f"{t} {o}"),
     "de": _count(_de, "zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn".split(), "zwanzig dreißig vierzig fünfzig sechzig siebzig achtzig neunzig".split(),
-                 lambda t, o: f"{o}und{t}") | {f"{fold(w)}einhalb": n + 0.5 for n, w in enumerate(_de) if n > 1} | {"eineinhalb": 1.5, "anderthalb": 1.5},
+                 lambda t, o: f"{o}und{t}") | {f"{fold(w)}einhalb": n + 0.5 for n, all_ in enumerate(_de + "zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn zwanzig".split()) for w in all_.split("/") if n > 1} | {"eineinhalb": 1.5, "anderthalb": 1.5},
     "pl": _count(_pl, "dziesięć/dziesięciu jedenaście/jedenastu dwanaście/dwunastu trzynaście/trzynastu czternaście/czternastu piętnaście/piętnastu szesnaście/szesnastu siedemnaście/siedemnastu osiemnaście/osiemnastu dziewiętnaście/dziewiętnastu".split(),
                  "dwadzieścia/dwudziestu trzydzieści/trzydziestu czterdzieści/czterdziestu pięćdziesiąt/pięćdziesięciu sześćdziesiąt/sześćdziesięciu siedemdziesiąt/siedemdziesięciu osiemdziesiąt/osiemdziesięciu dziewięćdziesiąt/dziewięćdziesięciu".split(), lambda t, o: f"{t} {o}") | {"poltora": 1.5},
     "uk": _count(_uk, _uk10, "двадцять/двадцяти тридцять/тридцяти сорок/сорока п'ятдесят/пятдесят/п'ятдесяти/пятдесяти шістдесят/шістдесяти сімдесят/сімдесяти вісімдесят/вісімдесяти дев'яносто/девяносто/дев'яноста/девяноста".split(), lambda t, o: f"{t} {o}") | {"півтора": 1.5},
@@ -51,8 +55,10 @@ NUMBERS = {
 ONE = {"hu": "egy", "en": "one", "de": "ein|eine|einen|einem", "pl": "jeden|jedna|jedną", "uk": "один|одна|одну"}
 END = {"hu": "(?:[a-z]?[ae]l)?"}            # tizenkettővel, öttel
 # "Two and a half", and in most languages "two hectares and a half", too. Gujarati, Tamil and Urdu put it before the number or into its word.
-HALF = {"hu": r"\s+es\s+fel", "en": r"\s+and\s+(?:a|one|1)\s+half", "pl": r"\s+i\s+pol", "uk": r"\s+з\s+половиною", "de": r"\s+und\s+(?:1|ein(?:en?)?)\s+halb\w*", "bg": r"\s+и\s+половина", "cs": r"\s+a\s+pul", "da": r"\s+og\s+(?:en|et)\s+halv\w*",
-        "es": r"\s+y\s+medi[oa]", "et": r"\s+ja\s+pool", "fi": r"\s+ja\s+puoli", "fr": r"\s+et\s+demie?", "hr": r"\s+i\s+po(?:la?)?", "it": r"\s+e\s+mezz[oa]", "ja": r"\s*半", "lt": r"\s+su\s+puse", "lv": r"\s+(?:ar|un)\s+pus\w*", "nl": r"\s+en\s+een\s+hal(?:f|ve)",
+# Recognisers tear long words apart: "negyven két centi", "tizen nyolcas láb".
+TORN = {"hu": re.compile(r"(?<!\w)(tizen|huszon|harminc|negyven|otven|hatvan|hetven|nyolcvan|kilencven)\s+(?=(?:egy|ket(?:to)?|harom|negy|ot|hat|het|nyolc|kilenc)(?:[a-z]{0,3})?(?!\w))")}
+HALF = {"hu": r"\s+es\s+fel", "en": r"\s+and\s+(?:a|one|1)\s+half", "pl": r"\s+i\s+pol", "uk": r"\s+з\s+половиною", "de": r"\s+und\s+(?:1|ein(?:en?)?)\s+halb\w*", "bg": r"\s+и\s+половина", "cs": r"\s+a\s+pul", "da": r"\s+(?:og\s+)?(?:en|et)\s+halv\w*",
+        "es": r"\s+y\s+medi[oa]", "et": r"\s+ja\s+pool", "fi": r"\s+ja\s+puoli", "fr": r"\s+et\s+demie?", "hr": r"\s+i\s+po(?:la?)?", "it": r"\s+e\s+mezz[oa]", "ja": r"\s*半", "lt": r"\s+(?:su|ir)\s+puse", "lv": r"\s+(?:ar|un)\s+pus\w*", "nl": r"\s+en\s+een\s+hal(?:f|ve)",
         "no": r"\s+og\s+(?:en|et)\s+halv\w*", "pt": r"\s+e\s+mei[oa]", "pt-BR": r"\s+e\s+mei[oa]", "ro": r"\s+si\s+jumatate", "ru": r"\s+с\s+половинои", "sk": r"\s+a\s+pol", "sl": r"\s+in\s+pol", "sr": r"\s+i\s+po(?:la?)?", "sv": r"\s+och\s+(?:en|ett)\s+halv\w*",
         "tr": r"\s+bucuk", "vi": r"\s+ruoi", "zh-Hans": r"\s*个?半"}
 UNIT = {"cm": r"cm\b|centi|zentimet|centym|сантим|см\b", "in": r"inch|\bins?\b|zoll|\bcol(?:l\w*)?\b|huvelyk|\bcal(?:a|e|i|ow)?\b|дюйм"}
@@ -96,13 +102,18 @@ def _way(part, lang):
     return (-1 if has[LAP] else 1) * (-1 if has[LESS] else 1)
 
 
+def whole(text, lang):
+    """The folded text with the words together that are one number."""
+    return TORN[lang].sub(r"\1", text) if lang in TORN else text
+
+
 def joints(text, lang, inches=False):
     """{"joints": {"left": [how far, 1 wider, -1 narrower or 0 when that was not said plainly], "right": ...}, what of it was said, in cm or in the terminal's inches; "place": 1 to 3 or None}.
     {"joints": None} when it is something else."""
     nothing = {"joints": None}
     if lang not in WORDS:
         return nothing
-    text, place = fold(text), None
+    text, place = whole(fold(text), lang), None
     if "?" in text or re.search(ASKS[lang], text) or re.search(OTHER, text):
         return nothing
     for n, words in enumerate(NTH[lang], 1):

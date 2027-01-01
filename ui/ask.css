@@ -29,7 +29,7 @@
 
 /* The menu: what can be done, and how it is now. One sheet, not a heap of cards. */
 .aoa-tiles { display:grid; grid-template-columns:1fr 1fr; gap:1px; margin:0 -16px; background:var(--line,#2a3550); border-block:1px solid var(--line,#2a3550); } .aoa-tiles:empty { display:none; }
-.aoa-tiles > p { grid-column:1/-1; margin:0; padding:12px 24px; font-size:18px; line-height:1.4; color:#f2c46d; background:var(--panel,#161b24); }
+.aoa-body > p.aoa-hand { margin:12px 8px 0; font-size:18px; line-height:1.4; color:#f2c46d; }
 .aoa-tile { position:relative; min-width:0; min-height:76px; padding:10px 14px 10px 24px; display:flex; flex-direction:column; justify-content:space-between; gap:6px; text-align:start; color:inherit; background:var(--panel,#161b24); border:0; border-radius:0; }
 [dir=rtl] .aoa-tile { padding:10px 24px 10px 14px; }
 .aoa-tile b { font-size:20px; font-weight:600; line-height:1.2; overflow-wrap:anywhere; } .aoa-tile span { font-size:17px; line-height:1.25; color:var(--muted,#9fb3cc); overflow-wrap:anywhere; text-align:start; }

@@ -11,28 +11,33 @@
      linked: () => true,           // the program is there
      mine: () => true,             // this screen has the control
      view: { get: () => ({ scale, tilt, steep }), set: ({ scale, tilt }) => {} },   // the map on this screen: pixels to a metre, how far it is tilted, and how far it can be; without it the view stays as it is
+     bounded: () => true,          // the field has a boundary; without it nothing is said about that
      said: () => ({text, at}),     // the last thing that the program told its driver, in the driver's language, and when (performance.now())
    });
    await deeds.act('steer-on', { cm, until })   // until: Date.now() after which it is not wanted any more
       -> { done: true, was: false }             // was: it was so already, nothing was sent
        | { done: false, why: 'control' | 'link' | 'late' | 'failed', said: 'AutoSteer not available - no active track' }
       with, where it is so: name (the line that is chosen now), cm (how far the line was shifted), stopped: true (the steering went off because of it),
-      idle: true (AutoSteer is on, but the steering module says that it does not steer), few: 4 (there is no such section, only so many)
+      idle: true (AutoSteer is on, but the steering module says that it does not steer), few: 4 (there is no such section, only so many),
+      contour: true (while contour is on the program follows no line and makes no turn), turning: true (not while it makes a turn), bare: true (the field has no boundary, so no turn comes by itself),
+      ended: ['turns-off'] (what the program switched off with it), before: true (the sections are as they were, some on and some off)
    deeds.now()   -> how each thing is, for the tiles; null without the program
+
+   'line-back' and 'sections-back' undo the last shift, and what was last done to all the sections; id tells then which deed that was.
 
    cm is how far a line is shifted, in cm. For one section it is which one, for the rows that are skipped in a turn how many.
    docs/PLAN-DEEDS.md says why it is as it is. */
 const AgronikaDeeds = (() => {
   const WAIT = 2000, NEXT = 3000, PLANS = 4000, LOOK = 50, SETTLE = 300, HEARD = 1000, HOLDS = 600, MOST = 200, STEPS = 40, KMH = 8, ZOOM = 1.7, NEAREST = 200, FARTHEST = 0.2;       // ms until the program has to have told it back; so long the next one waits for it; a turn is looked for first; between two looks; until what was sent has had its effect; after the program's words, then they were its no; so long the steering has to have stayed on; cm; so many touches of a button at most
 
-  function make({ send, tick, config, flags = () => null, sim = null, linked, mine, view = null, said = () => null }) {
+  function make({ send, tick, config, flags = () => null, sim = null, linked, mine, view = null, bounded = null, said = () => null }) {
     const op = () => tick()?.op || {}, tools = () => tick()?.tools || {};
     // How it is, what makes it so, for each thing that is on or off.
     const SWITCH = {
       steer: { is: () => !!op().autoSteer, on: ['autosteer.toggle'], off: () => ['autosteer.toggle'] },
       // One that was switched by its number leaves the button for all of them as it is: so each is looked at, and with that button alone these would stay.
-      sections: { is: () => !!op().sectionAuto && !codes().includes(0), any: () => !!(op().sectionAuto || op().sectionManual) || codes().some(c => c), get on() { return op().sectionAuto ? touch(true) : ['section.master']; },
-        off: () => op().sectionAuto ? ['section.master'] : op().sectionManual ? ['section.manual'] : touch(false) },
+      sections: { is: () => !!op().sectionAuto && !codes().includes(0), any: () => !!(op().sectionAuto || op().sectionManual) || codes().some(c => c), get on() { return op().sectionAuto ? touch(() => true) : ['section.master']; },
+        off: () => op().sectionAuto ? ['section.master'] : op().sectionManual ? ['section.manual'] : touch(() => false) },
       turns: { is: () => !!op().youturn, on: ['youturn.toggle'], off: () => ['youturn.toggle'] },
       contour: { is: () => !!op().contour, on: ['contour.toggle'], off: () => ['contour.toggle'] },
       headland: { is: () => !!tools().headlandOn, on: ['headland.toggle'], off: () => ['headland.toggle'] },
@@ -72,12 +77,24 @@ const AgronikaDeeds = (() => {
       return { many: zones || tick()?.sections?.length || 0, how: () => tick()?.sections?.[zones ? t.zoneRanges[n] - 1 : n - 1], command: zones ? `section.toggleZone|${n}` : `section.toggle|${n - 1}` };
     }
     const codes = () => Array.from(tick()?.sections || []);
-    // The touches that bring those of them on, or off, that are not so yet.
-    const touch = to => Array.from({ length: section(1).many }, (_, i) => section(i + 1)).flatMap(s => (s.how() !== 0) === to ? [] : Array(to || s.how() === 1 ? 1 : 2).fill(s.command));
+    // Each of them, on or off; and the touches that bring those on, or off, that are not as they are wanted.
+    const each = () => Array.from({ length: section(1).many }, (_, i) => section(i + 1).how() !== 0);
+    const touch = to => each().flatMap((on, i) => { const s = section(i + 1); return on === to(i) ? [] : Array(to(i) || s.how() === 1 ? 1 : 2).fill(s.command); });
+    /* What was done to all the sections, taken back: those that it switched are as they were, and no other. Were they switched by the button for all of them, that one comes first, or their own touches would leave it off. */
+    let switched = null;
+    function restore() {
+      if (!switched || switched.was.length !== section(1).many) return null;
+      const { was, is, button } = switched, now = each(), want = now.map((on, i) => was[i] !== is[i] ? was[i] : on), same = () => String(each()) === String(want);
+      const all = want.every(Boolean), none = !want.some(Boolean), more = { id: none ? 'sections-off' : 'sections-on', ...(all || none ? {} : { before: true }) };
+      if (none) return { ...plan('sections-off'), more };
+      let first = button && !op()[button];
+      return { is: same() && !first, commands: first ? [button === 'sectionAuto' ? 'section.master' : 'section.manual'] : touch(i => want[i]), so: same, more, first: () => first && op()[button] && each().every(Boolean), then: () => { first = false; return touch(i => want[i]); } };
+    }
     const rows = () => tools().skipRows || 0, skips = () => tools().skipMode || 0, tram = () => tools().tramMode || 0;
     const skip = n => Array((n - rows() + 10) % 10).fill('youturn.skipCycle');            // 0 to 9, and round again
     // What a deed is: {is: it is so already, commands, so: the program tells that it is done, more: what else is to be told; first, then: so far, and what is to be sent now}
     function plan(id, cm) {
+      if (id === 'sections-back') return restore();
       const [what, how] = id.split(/-(?=[a-z]+$)/), s = Object.hasOwn(SWITCH, what) && SWITCH[what];
       // On, but the module does not steer: that is not what was asked for, and is told.
       if (id === 'steer-on') return { is: s.is(), commands: s.on, so: () => s.is() && !op().moduleNotSteering, half: s.is };
@@ -88,7 +105,7 @@ const AgronikaDeeds = (() => {
       if (s && how === 'on') return { is: s.is(), commands: s.on, so: s.is };
       if (s && how === 'off') return { is: !(s.any || s.is)(), commands: s.off(), so: () => !(s.any || s.is)() };
       if (id === 'night' || id === 'day') return { is: day() === (id === 'day'), commands: ['display.toggleTheme'], so: () => day() === (id === 'day') };
-      if (id === 'turn-left' || id === 'turn-right') return { is: false, commands: ['youturn.manual' + (how === 'left' ? 'Left' : 'Right')], so: () => !!op().executing, busy: !!op().executing, wait: PLANS };
+      if (id === 'turn-left' || id === 'turn-right') return { is: false, commands: ['youturn.manual' + (how === 'left' ? 'Left' : 'Right')], so: () => !!op().executing, wait: PLANS };
       if (id === 'line-left' || id === 'line-right') {
         const to = shift(how, cm), was = off();
         return to && { side: how, is: false, commands: to.commands, so: () => Math.abs(Math.abs(off() - was) - to.cm / 100) < 0.004, more: { cm: to.cm } };
@@ -157,12 +174,17 @@ const AgronikaDeeds = (() => {
       const back = id === 'line-back';
       if (back && last) { id = undo(); cm = last.cm; }
       // In contour mode the line is not followed, and the program has no button for it then. Shifted all the same, it would lie wrong without a word when contour is off again.
-      if (/^line-/.test(id) && op().contour) return no('failed', { contour: true });
+      // And it makes no turn then, by itself or by hand, and chooses no line.
+      if (/^line-|^turn-|^(turns|pick)-on$/.test(id) && op().contour) return no('failed', { contour: true });
+      // At the end of a turn the tractor looks back along the next row already, and the program still counts from the row before: "to the right" went to the left.
+      if (/^line-(left|right|here)$|^turn-/.test(id) && op().executing) return no('failed', { turning: true });
       const p = typeof id === 'string' ? plan(id, cm) : null;
       if (p && 'few' in p) return no('failed', p.few ? { few: p.few } : {});
-      if (!p || p.busy) return no('failed');
-      const steered = !!op().autoSteer, since = performance.now();
-      const end = more => ({ ...more, ...(p.more || {}), ...(p.name ? { name: name() } : {}), ...(back ? { id } : {}), ...(p.half && op().moduleNotSteering ? { idle: true } : {}), ...(steered && !op().autoSteer ? { stopped: true } : {}) });
+      if (!p) return no('failed');
+      const steered = !!op().autoSteer, turned = !!op().youturn, since = performance.now(), sections = /^sections-/.test(id) && { was: each(), button: op().sectionAuto ? 'sectionAuto' : op().sectionManual ? 'sectionManual' : null };
+      // Another line ends the automatic turns as well, and nothing on the card for the steering says so.
+      const ended = () => turned && !op().youturn && id !== 'turns-off' ? ['turns-off'] : [];
+      const end = more => ({ ...more, ...(p.more || {}), ...(ended().length ? { ended: ended() } : {}), ...(id === 'turns-on' && bounded?.() === false ? { bare: true } : {}), ...(id === 'contour-on' && op().youturn ? { contour: true } : {}), ...(p.name ? { name: name() } : {}), ...(back ? { id } : {}), ...(p.half && op().moduleNotSteering ? { idle: true } : {}), ...(steered && !op().autoSteer ? { stopped: true } : {}) });
       if (p.is) return end({ done: true, was: true });
       busy = id; sent = since;
       let under = true;                             // it is still this deed that is under way
@@ -179,6 +201,7 @@ const AgronikaDeeds = (() => {
             if (id !== 'steer-on' && s?.text && s.at >= since && performance.now() - s.at > HEARD) break;
             continue;
           }
+          if (sections) switched = { ...sections, is: each() };
           if (p.side) last = { side: p.side, cm: p.more.cm, name: name(), off: off(), heading: heading() };
           // With nothing to follow, or too fast, the program drops the steering that it just took on; another line, contour or the simulator's switch ends it. Both show a moment later (measured: up to 0.26 s).
           const holds = id === 'steer-on' || steered && /^contour|^line-(next|before)|^sim-o/.test(id);
@@ -189,7 +212,7 @@ const AgronikaDeeds = (() => {
         }
         if (p.half?.()) return end({ done: true, was: false });
       } finally { free(); if (ends === id) ends = null; }
-      return refused(since, steered && !op().autoSteer ? { stopped: true } : {});
+      return refused(since, { ...(steered && !op().autoSteer ? { stopped: true } : {}), ...(ended().length ? { ended: ended() } : {}) });
     }
     function now() {
       if (!linked() || !tick()) return null;

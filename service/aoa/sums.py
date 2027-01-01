@@ -93,8 +93,17 @@ TIMES = {"en": "times|x", "de": "mal|x", "hu": "sz[oe]r|x", "fr": "fois|x", "es"
          "et": "korda|x", "fi": "kertaa|x", "tr": "kere|kez|defa|carpı|x", "gu": "વખત|x", "ta": "முறை|x", "ur": "بار|مرتبہ|x", "vi": "lan|x|nhan", "ja": "かける|x", "zh-Hans": "乘以|乘|x"}
 TIMES = {lang: fold(w) for lang, w in TIMES.items()}
 BASES = (0.001, 0.01, 0.1)           # ha: "5 kg on 100 m2", "50 kg on 1000 m2" say how much goes on one
+BEHIND = {"ja", "zh-Hans", "tr", "hu", "fi", "et", "gu", "ta", "ur"}          # here the area stands first: "10アールに100リットル"
 CLOSE = 12              # signs: so near its word a number without a unit is of that field: "area 40"
 WORDS, STOP = 3, 20        # with so many other words a number without a unit is one for the card; a comma keeps two words so many signs apart
+# What is sown, and what it weighs: "350 grains per square metre, thousand grain weight 45 grams" names the first with a word of the second, and the 1000 is a part of a name.
+SEED = {"bg": "семен|зърн", "cs": "semen|semin|zrn", "da": "frø|korn|kerne", "de": "korn|samen|saat", "en": "seed|grain|kernel", "es": "semilla|grano", "et": "seemne|seeme|tera|teri", "fi": "siemen|jyv", "fr": "grain|semence", "gu": "બીજ|દાણ", "hr": "zrn|sjemenk|sjemen", "hu": "szem|mag$|magok|magot|magbol", "it": "sem|gran|chicch",
+        "ja": "粒|種", "lt": "sekl|grud", "lv": "sekl|graud", "nl": "zaad|zaden|korrel", "no": "frø|korn", "pl": "nasion|nasien|ziaren|ziarn", "pt": "semente|grao", "pt-BR": "semente|grao", "ro": "boab|semint", "ru": "семян|семен|зерен|зерн", "sk": "semien|semen|zrn", "sl": "zrn|semen", "sr": "zrn|semen", "sv": "fro|korn|karn",
+        "ta": "விதை|மணி|தானிய", "tr": "tohum|tane|dane", "uk": "насін|зерен|зерн", "ur": "دان|بیج", "vi": "hat", "zh-Hans": "粒|籽|种"}
+WEIGHT = {"bg": "мас|тегл", "cs": "hmotn|hts|vah", "da": "vægt|tkv", "de": "gewicht|masse|tkg|tkm", "en": "weight|weigh|mass|tgw|tkw|tsw", "es": "peso|pesa|pmg|masa", "et": "mass|kaal|tkm", "fi": "paino|tjp|tsp", "fr": "poids|pmg|pese|masse", "gu": "વજન", "hr": "mas|tezin", "hu": "ezermag|ezerszem|tomeg|suly|emt", "it": "peso|pesa|pmg|massa",
+          "ja": "千粒重|粒重|重", "lt": "mas|svor|tgm", "lv": "mas|svar|tgm", "nl": "gewicht|dkg|tkg", "no": "vekt|tkv", "pl": "mas|wag|mtz|mtn", "pt": "peso|pesa|pmg|massa", "pt-BR": "peso|pesa|pmg|massa", "ro": "mas|greutat|mmb", "ru": "масс|вес|мтс", "sk": "hmotn|hts|vah", "sl": "mas|tez", "sr": "mas|tezin", "sv": "vikt|tkv",
+          "ta": "எடை", "tr": "ağırlı|agirli|kütle", "uk": "мас|ваг|мтз|мтн", "ur": "وزن", "vi": "trong luong|khoi luong|nang", "zh-Hans": "千粒重|粒重|重"}
+SEED, WEIGHT = ({lang: [fold(w) for w in words.split("|")] for lang, words in all_.items()} for all_ in (SEED, WEIGHT))
 METRIC = {"long": "m", "short": "cm", "area": "ha", "speed": "km/h"}
 INCHES = {"long": "ft", "short": "in", "area": "ac", "speed": "mph", "tank": "gal", "flow": "gal/min", "spray": "gal/ac", "mass": "lb", "spread": "lb/ac", "gain": "ac/h", "crop": "lb/ac", "rain": "in", "water": "gal", "burn": "gal/ac", "heavy": "lb"}
 SAME = [("ha", "ac"), ("m²", "ha"), ("km²", "ha"), ("m", "ft"), ("cm", "in"), ("mm", "in"), ("km", "mi"), ("km/h", "mph"), ("m/s", "km/h"), ("l", "gal"), ("l/ha", "gal/ac"), ("m³", "l"), ("kg", "lb"), ("g", "kg"), ("t", "kg"), ("kg/ha", "lb/ac"), ("t/ha", "kg/ha"), ("bar", "psi")]
@@ -164,6 +173,10 @@ class Sums:
             f = "length" if f == "height" and id_ == "sum-round" else f
             if f in words and not any(w.startswith(m) or m.startswith(w) or self.lang in DENSE and m in w for g, all_ in words.items() if g != f for w in all_ for m in more):
                 words[f] |= more
+        if id_ == "sum-seed" and self.lang not in DENSE:
+            sown = tuple(w.rstrip("$") for w in SEED.get(self.lang, SEED["en"]))
+            words["grain"] = {w for w in words["grain"] if not w.startswith(sown) and not any(s.startswith(w) for s in sown)} | set(WEIGHT.get(self.lang, WEIGHT["en"]))
+            words["seeds"] = (words["seeds"] | set(SEED.get(self.lang, SEED["en"]))) - {w for w in words["seeds"] if w.startswith(tuple(WEIGHT.get(self.lang, WEIGHT["en"])))}
         measure = lambda w: any(m[0].startswith(w) for m in self.units.all)             # "Litres per hectare"
         return {f: [w for w in all_ if not measure(w) and not any(w in more for g, more in words.items() if g != f)] for f, all_ in words.items()}
 
@@ -275,6 +288,14 @@ class Sums:
 
     def _own_numbers(self, id_, text, said):
         """Those without the ones that belong to the name of a field: "thousand grain weight", "from one nozzle"."""
+        if id_ == "sum-seed":
+            sown, weight = ("(?:" + "|".join(self._word(w) for w in all_[self.lang]) + r")[^\W\d]*" for all_ in (SEED, WEIGHT))
+            gap = r"[\s-]*" if self.lang in DENSE else r"[\s-]+"
+            behind = re.compile(rf"[\s-]*(?:[^\W\d]{{1,4}}{gap})??{sown}(?:{gap}{weight}|\s*(?:[:=,-]|[^\W\d]{{1,5}}\s)?\s*(?P<next>\d))")
+            before = re.compile(rf"{weight}(?:{gap}[^\W\d]{{1,4}}){{0,2}}{gap}?$")
+            light = {a for _, u, a, _ in said if u and u != NO_UNIT and self._in("light", u)}
+            in_name = lambda a, b: (m := behind.match(text, b)) and (m["next"] is None or m.start("next") in light) or before.search(text[:a])
+            said = [s for s in said if s[0] != 1000 or s[1] is not None or not in_name(s[2], s[3])]
         for name in self.texts["sums"][id_]["names"].values():
             in_name = {float(n) for n in re.findall(r"(?<![\w.])\d+(?![\w.])", self.units.figures(name))} | {1.0}
             stems = [w[:-2] if len(w) > 5 else w for w in WORD.findall(fold(name)) if len(w) > (0 if self.lang in DENSE else 3)]
@@ -377,7 +398,10 @@ class Sums:
         much = [i for i, (_, u, *_) in enumerate(said) if rate and u and u != NO_UNIT and "/" not in u and self._in(rate, u)]
         if len(small) != 1 or not much or any("/" in (u or "") and self._in(next(k for k in kinds.values() if k in RATES), u) for _, u, *_ in said):
             return said
-        base, (i, at) = said[small[0]], (min(much, key=lambda j: abs(j - small[0])), small[0])
+        # "Tank 500 litres, 100 litres on 1000 m2": which of two that stand beside it is not told by how near they are, but by a comma, and by the way in which the language says "on".
+        at, last = small[0], self.lang in BEHIND
+        cut = lambda j: bool(re.search(r"[,;:、，；：。]", text[said[min(j, at)][3]:said[max(j, at)][2]]))
+        base, i = said[at], min(much, key=lambda j: (abs(j - at), cut(j), (j < at) == last))
         n, unit = said[i][0] / (base[0] * self._in("area", base[1])[1]), next(u for u in (said[i][1] + "/ha",))
         kind = next(k for k in kinds.values() if k in RATES)
         if not (of := self._in(kind, unit)):

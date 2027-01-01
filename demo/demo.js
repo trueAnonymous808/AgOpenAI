@@ -34,8 +34,9 @@ const op = { sectionAuto: false, sectionManual: false, youturn: false, contour: 
 const names = ['AB 1', 'AB 2'], sent = []; let chosen = 0, flags = 0, heading = 0;
 // At the end of the field the tractor turns round, and the program tells the offset as the driver sees it from then on.
 const turnRound = () => { heading += Math.PI; op.nudgeOffset = -op.nudgeOffset; };
-const flip = (o, n) => () => { o[n] = !o[n]; }, shift = cm => () => { op.nudgeOffset += cm / 100; }, change = way => () => { chosen = (chosen + way + names.length) % names.length; m.steer = false; };
-const turn = () => { if (m.line) { op.executing = true; setTimeout(() => { op.executing = false; }, 4000); } };
+const flip = (o, n) => () => { o[n] = !o[n]; }, shift = cm => () => { op.nudgeOffset += cm / 100; }, change = way => () => { chosen = (chosen + way + names.length) % names.length; m.steer = op.youturn = false; };
+let told = null;
+const turn = () => { if (!m.steer) told = { text: 'Enable autosteer first', at: performance.now() }; else if (m.line) { op.executing = true; setTimeout(() => { op.executing = false; }, 4000); } };
 // As the program does it: the buttons for all of them set each one, too.
 const all = () => { sections.fill(op.sectionAuto ? 5 : op.sectionManual ? 1 : 0); };
 const COMMANDS = { 'autosteer.toggle': () => { m.steer = !m.steer && m.line && !m.lost; if (m.steer && op.contour) setTimeout(() => { m.steer = false; m.said = 'No strip'; draw(); }, 100); }, 'section.master': () => { flip(op, 'sectionAuto')(); op.sectionManual = false; all(); }, 'section.manual': () => { flip(op, 'sectionManual')(); op.sectionAuto = false; all(); }, 'youturn.toggle': flip(op, 'youturn'),
@@ -44,14 +45,14 @@ const COMMANDS = { 'autosteer.toggle': () => { m.steer = !m.steer && m.line && !
   'youturn.skipCycle': () => { tools.skipRows = (tools.skipRows + 1) % 10; }, 'youturn.skipToggle': () => { tools.skipMode = (tools.skipMode + 1) % 3; }, 'track.autoTrack': flip(tools, 'autoTrack'), 'tram.cycle': () => { tools.tramMode = (tools.tramMode + 1) % 4; },
   'track.resetNudge': () => { op.nudgeOffset = 0; }, 'section.toggle': n => { sections[n] = { 0: 5, 1: 0 }[sections[n]] ?? 1; },
   'track.snapPivot': shift(3), 'track.cycle': change(1), 'track.cycleBack': change(-1), 'track.nudgeLeft': shift(-20), 'track.nudgeRight': shift(20), 'track.fineNudgeLeft': shift(-5), 'track.fineNudgeRight': shift(5) };
-const deeds = AgronikaDeeds.make({ send: c => { sent.push(c); setTimeout(() => { const [what, n] = c.split('|'); COMMANDS[what](n); draw(); }, 120); }, linked: () => m.app, mine: () => m.operator, flags: () => flags, ...(params.get('sim') === '0' ? {} : { sim: () => ({ on: m.sim, speed: m.simSpeed, ten: false }) }), config: () => config, view: { get: () => view, set: v => Object.assign(view, v) },
+const deeds = AgronikaDeeds.make({ send: c => { sent.push(c); setTimeout(() => { const [what, n] = c.split('|'); COMMANDS[what](n); draw(); }, 120); }, linked: () => m.app, mine: () => m.operator, said: () => told, flags: () => flags, ...(params.get('sim') === '0' ? {} : { sim: () => ({ on: m.sim, speed: m.simSpeed, ten: false }) }), config: () => config, view: { get: () => view, set: v => Object.assign(view, v) },
   tick: () => ({ sections, op: { ...op, autoSteer: m.steer, autoSteerAvail: m.line, moduleNotSteering: m.idle }, tools, activeTrackName: m.line ? names[chosen] : '', crossTrackError: 0.03, pose: { heading } }) });
 function el(tag, props, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
 const ask = AgOpenAI.mount({
   box: document.querySelector('main'), button: $('st-ask'), lang: () => lang, rtl: () => RTL.includes(lang), state,
   call: async r => (await fetch('/api/ask', { method: 'POST', body: JSON.stringify(r) })).json(),
   page: name => { page = name; draw(); }, tuned, tool: () => tool, ...(params.get('act') === '0' ? {} : { act: deeds.act, now: deeds.now }),
-  apply: async all => { for (const [n, v] of Object.entries(all)) n === 'tool.offset' ? (tool.offset = v, m.steer = false) : set[n] = v; draw(); },
+  apply: async all => { await window.applies?.(); for (const [n, v] of Object.entries(all)) n === 'tool.offset' ? (tool.offset = v, m.steer = false) : set[n] = v; draw(); },
 });
 function draw() {
   $('t1').textContent = STR.en['tab-program']; $('t2').textContent = STR.en['tab-system'];

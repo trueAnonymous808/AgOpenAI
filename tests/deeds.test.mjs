@@ -23,7 +23,7 @@ function program(how = {}) {
     'youturn.skipToggle': () => { m.tools.skipMode = ((m.tools.skipMode || 0) + 1) % 3; m.tools.skipRows = m.tools.skipMode ? Math.max(1, m.chosen || 0) : m.chosen || 0; },
     'tram.cycle': () => { m.tools.tramMode = m.lines ? (m.tools.tramMode ? 0 : 2) : ((m.tools.tramMode || 0) + 1) % 4; },
     'track.snapPivot': () => { m.op.nudgeOffset += m.xte; m.xte = 0; },
-    'track.cycle': () => { m.at = (m.at + 1) % m.names.length; m.op.autoSteer = false; }, 'track.cycleBack': () => { m.at = (m.at + m.names.length - 1) % m.names.length; m.op.autoSteer = false; },
+    'track.cycle': () => { m.at = (m.at + 1) % m.names.length; m.op.autoSteer = m.op.youturn = false; }, 'track.cycleBack': () => { m.at = (m.at + m.names.length - 1) % m.names.length; m.op.autoSteer = m.op.youturn = false; },
   };
   m.sim = { on: false, speed: 0, ten: false, ...how.sim };
   Object.assign(does, {
@@ -38,7 +38,7 @@ function program(how = {}) {
   for (const n of [1, 2]) does[`section.toggleZone|${n}`] = () => { for (const i of n === 1 ? [0, 1] : [2, 3]) m.sections[i] = { 0: 5, 1: 0 }[m.sections[i]] ?? 1; };
   m.xte = 0; m.heading = 0.1;
   m.round = () => { m.heading += Math.PI; m.op.nudgeOffset = -m.op.nudgeOffset; };       // the program tells the offset as the driver sees it
-  const deeds = Deeds.make({ send: c => { m.sent.push(c); assert.ok(does[c], c); if (!m.deaf) setTimeout(does[c], m.slow); }, linked: () => m.link, mine: () => m.mine, said: () => m.said, ...(m.view ? { view: { get: () => ({ ...m.view, steep: 1.1 }), set: v => { m.view = v; } } } : {}), flags: () => m.flags, ...(how.sim === null ? {} : { sim: () => m.sim }),
+  const deeds = Deeds.make({ send: c => { m.sent.push(c); assert.ok(does[c], c); if (!m.deaf) setTimeout(does[c], m.slow); }, linked: () => m.link, mine: () => m.mine, said: () => m.said, ...(m.view ? { view: { get: () => ({ ...m.view, steep: 1.1 }), set: v => { m.view = v; } } } : {}), flags: () => m.flags, ...(how.sim === null ? {} : { sim: () => m.sim }), ...('bounded' in how ? { bounded: () => how.bounded } : {}),
     tick: () => m.old || ({ op: m.op, tools: m.tools, sections: m.sections, activeTrackName: m.names[m.at], crossTrackError: m.xte, pose: { heading: m.heading } }), config: () => m.config });
   return Object.assign(m, deeds);
 }
@@ -182,7 +182,7 @@ test('the next deed does not wait until the steering has proved to stay on', asy
   for (const [first, how] of [['steer-on', {}], ['contour-on', { op: { autoSteer: true } }]]) {
     const m = program(how), a = m.act(first); await new Promise(r => setTimeout(r, 200));
     assert.deepEqual(await m.act('sections-on'), { done: true, was: false }, first);
-    const c = m.act('turns-on'); assert.deepEqual([await a, await c], [{ done: true, was: false }, { done: true, was: false }], first);
+    const c = m.act('headland-on'); assert.deepEqual([await a, await c], [{ done: true, was: false }, { done: true, was: false }], first);
   }
   // "Off" just when contour is about to end the steering by itself: a touch of the button then would make "on" of it.
   for (const late of [70, 100, 120, 140]) {
@@ -202,11 +202,40 @@ test('words do not cut short the steering', async () => {
 test('a line that is not followed is left alone', async () => {
   const m = program({ op: { contour: true } });
   for (const id of ['line-left', 'line-right', 'line-here', 'line-next', 'line-before', 'line-back']) assert.deepEqual(await m.act(id), { done: false, why: 'failed', contour: true }, id);
+  // The program makes no turn in contour mode, and hides its buttons: "at the end of the field it turns by itself" was told, and it drove over the boundary.
+  for (const id of ['turns-on', 'turn-left', 'turn-right', 'pick-on']) assert.deepEqual(await m.act(id), { done: false, why: 'failed', contour: true }, id);
   assert.deepEqual(m.sent, []);
+  const both = program({ op: { youturn: true } }); assert.deepEqual(await both.act('contour-on'), { done: true, was: false, contour: true });
   const none = program({ names: [''] }), turning = program({ op: { executing: true } });          // "under the tractor already", with no line or in a turn, where the distance is another one
   assert.equal((await none.act('line-here')).was ?? false, false); assert.deepEqual([none.sent, (await turning.act('line-here')).was ?? false], [['track.snapPivot'], false]);
 });
 
+// Coming out of a turn the tractor looks back along the next row, and the program still takes the side from the row before: "to the right" went to the left.
+test('in a turn nothing is shifted, and no other turn is begun', async () => {
+  const m = program(); await m.act('line-right', { cm: 10 }); m.sent.length = 0; m.op.executing = true;
+  for (const id of ['line-left', 'line-right', 'line-here', 'line-back', 'turn-left', 'turn-right']) assert.deepEqual(await m.act(id), { done: false, why: 'failed', turning: true }, id);
+  assert.deepEqual(m.sent, []); m.op.executing = false; m.round();
+  assert.deepEqual(await m.act('line-back'), { done: true, was: false, cm: 10, id: 'line-right' });                       // and the undoing is not lost
+});
+test('automatic turns: what ends them is told, and that none comes without a boundary', async () => {
+  const m = program({ op: { autoSteer: true, youturn: true }, bounded: true }), bare = program({ bounded: false });
+  assert.deepEqual(await m.act('line-next'), { done: true, was: false, name: 'AB 2', stopped: true, ended: ['turns-off'] });
+  assert.deepEqual(await m.act('turns-on'), { done: true, was: false }); assert.deepEqual(await m.act('turns-off'), { done: true, was: false });
+  assert.deepEqual([await bare.act('turns-on'), await bare.act('turns-on'), await bare.act('turns-off')], [{ done: true, was: false, bare: true }, { done: true, was: true, bare: true }, { done: true, was: false }]);
+});
+test('all the sections on, or off, taken back: each is as it was', () => all([
+  ['one was off', { op: { sectionAuto: true }, sections: [5, 5, 0, 5] }, 'sections-on', [5, 5, 0, 5], { id: 'sections-on', before: true }],
+  ['all off but one', { op: { sectionAuto: true }, sections: [5, 5, 0, 5] }, 'sections-off', [5, 5, 0, 5], { id: 'sections-on', before: true }],
+  ['all were on', { op: { sectionAuto: true } }, 'sections-off', [2, 2, 2, 2], { id: 'sections-on' }], ['all were off', {}, 'sections-on', [0, 0, 0, 0], { id: 'sections-off' }],
+  ['by hand, one off', { op: { sectionManual: true }, sections: [1, 0, 1, 1] }, 'sections-off', [1, 0, 1, 1], { id: 'sections-on', before: true }],
+  ['zones', { op: { sectionAuto: true }, sections: [5, 5, 0, 0], config: { tool: { isSectionsNotZones: false, zones: 2, zoneRanges: [0, 2, 4] } } }, 'sections-on', [5, 5, 0, 0], { id: 'sections-on', before: true }],
+], async (name, how, id, back, told) => {
+  const m = program(how), on = m.op.sectionAuto; await m.act(id);
+  assert.deepEqual(await m.act('sections-back'), { done: true, was: false, ...told }, name); assert.deepEqual([m.sections.map(c => c && 1), m.op.sectionAuto], [back.map(c => c && 1), on], name);
+  await m.act('sections-back'); assert.equal(m.sections.every(c => !c === (id === 'sections-off')), true, name + ', and the undoing undone');
+  // What somebody switched since stays.
+  if (name === 'one was off') { await m.act('sections-back'); await m.act('sections-on'); await m.act('section-off', { cm: 1 }); await m.act('sections-back'); assert.deepEqual(m.sections, [0, 5, 0, 5]); }
+}));
 test('the next line: its name, and that the steering went off because of it', async () => {
   const m = program({ op: { autoSteer: true } });
   assert.deepEqual(await m.act('line-next'), { done: true, was: false, name: 'AB 2', stopped: true });

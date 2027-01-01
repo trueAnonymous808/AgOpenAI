@@ -6,7 +6,7 @@
    to it:    { record: true | false, back }             give the sound, or no more; back: also what came so many ms before, as far as it has it
              { over: true }                             the end
    from it:  { heard: sure, sound }                     the name has just ended; the two seconds until now, and from here on it records
-             { sound, voice, sure }                     while it records, every 32 ms; voice above 0: somebody speaks; sure: how much it sounds like the name */
+             { sound, voice, sure, rang }               while it records, every 32 ms; voice above 0: somebody speaks; sure: how much it sounds like the name; rang: it has just ended once more */
 const RATE = 16000, FRAME = 512, HOP = 256, BANDS = 40, SLOW = 0.04, EPS = 1e-5, GAIN = 0.9, BIAS = 2, ROOT = 0.5, KERNEL = 7, FIRST = 5, BEFORE = 2 * RATE, OPENS = 62, UP = 10;
 
 /* The numbers of each layer in a fixed order, 16 bit each, behind a scale of 32 bit for each row (a row makes one number of the next layer). */
@@ -153,7 +153,7 @@ else registerProcessor('aoa-listen', class extends AudioWorkletProcessor {
     super();
     const numbers = unpack(net);
     this.ear = new Listener(numbers); this.ear.settle(); this.ear.asked = !!asked; this.bell = new Bell(numbers.limit);
-    this.past = new Float32Array(BEFORE); this.at = 0; this.came = 0; this.part = new Float32Array(2 * HOP); this.has = 0; this.record = false; this.over = false; this.voice = -99;
+    this.past = new Float32Array(BEFORE); this.at = 0; this.came = 0; this.part = new Float32Array(2 * HOP); this.has = 0; this.record = false; this.over = false; this.voice = -99; this.rang = false;
     this.port.onmessage = ({ data }) => {
       if (data.record && !this.record && data.back) this.before(data.back * RATE / 1000);
       if ('record' in data) this.record = this.ear.asked = data.record;
@@ -173,12 +173,14 @@ else registerProcessor('aoa-listen', class extends AudioWorkletProcessor {
     this.part.set(sound, this.has); this.has += sound.length;
     for (const [name, voice] of this.ear.hear(sound)) {
       this.voice = voice;
-      if (this.bell.ring(name) && !this.record) {
+      if (!this.bell.ring(name)) continue;
+      if (this.record) this.rang = true;         // called while it records already: what it records for may have been no call
+      else {
         this.record = true; this.has = 0;
         this.port.postMessage({ heard: this.bell.now, sound: Float32Array.from(this.past, (_, i) => this.past[(this.at + i) % BEFORE]) });
       }
     }
-    if (this.has === this.part.length) { if (this.record) this.port.postMessage({ sound: this.part.slice(), voice: this.voice, sure: this.bell.now }); this.has = 0; }
+    if (this.has === this.part.length) { if (this.record) this.port.postMessage({ sound: this.part.slice(), voice: this.voice, sure: this.bell.now, rang: this.rang }); this.has = 0; this.rang = false; }
     return !this.over;
   }
 });

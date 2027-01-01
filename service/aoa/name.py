@@ -28,17 +28,36 @@ def letters(text):
 
 
 def place(text):
-    """(how far the best place is from the name, where the text goes on behind it)"""
+    """(how far the best place is from the name, where the text goes on behind it)
+
+    The last letter is easily swallowed, and then the first one of the order is as good for it: "Agronik, take over" was "ake over", and "Hey Agronic, I take over" switched the steering on. So the name ends where
+    a word ends, and a word that only begins when the name is nearly over is no part of it."""
     said = letters(text)[:BEGIN]
-    row, best = [float(i) for i in range(len(NAME) + 1)], (float(len(NAME)), 0)
+    row, far = [float(i) for i in range(len(NAME) + 1)], {}
     for c, at in said:
         new = [0.0]
         for i, n in enumerate(NAME):
             new.append(min(row[i] + (0 if c == n else ALIKE.get(frozenset((c, n)), 1)), row[i + 1] + 1, new[i] + 1))
         row = new
-        if row[-1] <= best[0]:
-            best = (row[-1], at + 1)
-    return best
+        far[at] = row[-1]
+    best = min(far.values(), default=float(len(NAME)))
+    if best >= len(NAME):
+        return float(len(NAME)), 0
+    within = lambda at: 0 <= at < len(text) and (text[at].isalpha() or unicodedata.category(text[at])[0] == "M")
+    places = [at for at, d in far.items() if d == best]
+    whole = next((at for at in places if not within(at + 1)), None)
+    if whole is not None:
+        return best, whole + 1
+    at = places[-1]
+    first = last = at
+    while within(first - 1):
+        first -= 1
+    while within(last + 1):
+        last += 1
+    before = max((i for i in far if i < first), default=None)
+    if before is not None and far[before] <= MOST:
+        return best, first
+    return best, (last if last - at <= 2 else at) + 1             # "Agronikám"; but "Agronikakapcsold"
 
 
 def called(text):

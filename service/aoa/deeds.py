@@ -53,6 +53,10 @@ MAYBE_TOO = {"vi": re.compile(r"\bquá\b")}            # "too", but for its acce
 METRES = re.compile(r"(?<![^\W_])\d[\dp]* ?(?:(?:m|mm|km|dm|м|мм|км|дм)(?![^\W\u3000-\u9fff])|(?:米|公尺|毫米|公里|千米|分米|メートル|ミリ|キロ)|(?:મી|મીમી|કિમી|மீ|மிமீ|கிமீ|میٹر|ملی|کلو)(?![\w\u0900-\u0dff]))")           # with these it is no number of centimetres
 RUNS = {"steer-off", "sections-off", "section-off", "turns-off", "sim-stop"}             # what ends by it
 AGAINST = {d: d[:-2] + "off" if d.endswith("-on") else d[:-3] + "on" for d in ALL if d.endswith(("-on", "-off")) and d != "skip-off"} | {"sim-go": "sim-stop", "sim-stop": "sim-go"}
+# "So it is good" and "yes, good" are the same two words there, and only the comma tells them apart. Without one it is asked anew.
+EITHER = {search.plain(w).replace(" ", "") for w in ("taip gerai", "tak dobrze", "dobrze tak", "так добре", "добре так")}
+# "Giró a la izquierda" tells what it did, and but for the accent it is the order "giro a la izquierda".
+PAST = {"es": "éóí", "it": "òìé", "fr": "é", "pt": "éó", "pt-BR": "éó"}
 PART = re.compile(r"[,.!?;:，。！？、،۔।]+(?:\s+|(?=[^\s\d])|$)")           # between "no" and "stop it"
 SEVERAL = ("个", "個", "段", "分段", "つ")
 LONG = "0n"              # stands for a length
@@ -116,10 +120,11 @@ class Deeds:
         self.lang, self.dense, self.metric = lang, lang in DENSE, lang != "en"
         self.drop = sorted({w for text in know.get("drop", []) for w in search.words(text)}, key=len, reverse=True)
         self.nots, self.not_in = set(search.words(NOT.get(lang, ""))), tuple(search.plain(w) for w in NOT_IN.get(lang, ()))
-        self.ways, self.alike = {}, {}
+        self.ways, self.alike, self.written = {}, {}, set()
         for deed in ALL:
             for text in know.get("deeds", {}).get(deed, {}).get("say", []):
                 for way in ways(text):
+                    self.written |= set(re.findall(r"\w+", way.lower()))
                     # "AB" is written down as it sounds, too.
                     for heard in [way] + [re.sub(r"\bAB\b", ab, way) for ab in know.get("ab", []) if "AB" in way]:
                         kept = self._kept(search.words(heard.replace("{n}", f" {LONG} ")))
@@ -139,7 +144,7 @@ class Deeds:
         short = know.get("short", {})
         self.also = [[*search.words(w)] for w in short.get("also", [])]
         self.replies, self.plain = {}, {}
-        for name, all_ in [*((n, short.get(n, [])) for n in ("stop", "on", "off")), *((n, know.get(n, [])) for n in ("no", "yes"))]:
+        for name, all_ in [*((n, short.get(n, [])) for n in ("stop", "on", "off")), ("no", know.get("as-is", [])), *((n, know.get(n, [])) for n in ("no", "yes"))]:            # "fine as it is" is a no, and its end alone, "fine", none that was heard badly
             for text in all_:
                 for way in ways(text):
                     meant = self.replies.setdefault(signs(way), name)
@@ -173,7 +178,10 @@ class Deeds:
 
     def answer(self, text, asked=None):
         """True for a plain yes, False for a plain no, None for anything else. asked: the deed that it was asked about."""
-        said = self._reply(text)
+        either = "".join(search.words(text)) in EITHER
+        if either and not PART.search(text.strip().rstrip(".!")):
+            return None
+        said = None if either else self._reply(text)
         parts = [said] if said else [self._reply(p) for p in PART.split(text) if search.words(p)]
         if not self.dense and (len(parts) == 1 and parts[0] is None or len(parts) > 1 and None in parts):           # "yes switch it off", "ja ja": without a comma
             words = PART.sub(" ", text).split()
@@ -333,6 +341,8 @@ class Deeds:
                 return None
             if self.lang in MAYBE_TOO and MAYBE_TOO[self.lang].search(text.lower()):
                 found["sure"] = False
+        if found and found["id"] not in OFF and self.lang in PAST and any(w[-1] in PAST[self.lang] and w not in self.written and search.plain(w) in self.vocabulary for w in re.findall(r"\w+", unicodedata.normalize("NFC", text).lower())):
+            found["sure"] = False
         if found and found["sure"] and doubt and found["id"] not in OFF and self._other(self._words(text), {w for d in doubt for w in self._words(d)}, found["id"]):
             found["sure"] = False
         return found

@@ -141,6 +141,26 @@ class Ways(unittest.TestCase):
                 self.assertIsNone(DEEDS[lang].answer("x y z", asked), lang)
 
 
+class AsItIs(unittest.TestCase):
+    def test_fine_as_it_is_is_no_yes(self):
+        """"Shall I switch the steering on?" "Bra så.": it is fine as it is."""
+        for lang, text in (("ja", "いいです"), ("sv", "bra så"), ("ru", "да ладно"), ("ro", "bine așa"), ("pl", "tak jest dobrze"), ("pl", "dobrze tak"), ("cs", "dobře tak"), ("sk", "dobre tak"), ("lt", "taip gerai"), ("lt", "ir taip gerai"), ("hr", "tako je dobro"), ("uk", "і так добре"), ("hu", "jó így"), ("de", "passt so")):
+            self.assertIsNot(DEEDS[lang].answer(text, "steer-on"), True, (lang, text))
+        for lang, text in (("uk", "Так, добре."), ("lt", "Taip, gerai."), ("pl", "Tak, dobrze."), ("sv", "Bra."), ("ja", "はい、いいです"), ("hr", "Dobro.")):
+            self.assertIs(DEEDS[lang].answer(text, "steer-on"), True, (lang, text))
+            self.assertFalse(DEEDS[lang].nearly_no(text), (lang, text))
+        for lang, d in DEEDS.items():
+            for text in texts.read(KNOW / f"deeds/{lang}.json")["as-is"]:
+                self.assertIs(d.answer(text, "steer-on"), False, (lang, text))
+
+    def test_what_was_done_is_no_order(self):
+        for lang, text in (("es", "giró a la izquierda"), ("es", "ya giré a la izquierda"), ("es", "ya activé el autoguiado"), ("es", "activé la sección 3"), ("es", "pasé a la siguiente línea")):
+            got = DEEDS[lang].heard(text, sim=True)
+            self.assertFalse(got and got["sure"], (lang, text))
+        for lang, text, id_ in (("es", "gira a la izquierda", "turn-left"), ("es", "activa la sección 3", "section-on"), ("es", "apagué el autoguiado", "steer-off")):
+            self.assertEqual((DEEDS[lang].heard(text, sim=True) or {}).get("id"), id_, (lang, text))
+
+
 class Heard(unittest.TestCase):
     def questions(self, langs):
         for lang in langs:

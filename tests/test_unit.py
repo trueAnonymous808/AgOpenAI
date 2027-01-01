@@ -483,6 +483,34 @@ class SpokenHere(unittest.TestCase):
     def ask(self, **req):
         return serve.answer(self.h, json.dumps({"lang": "hu", "do": "hear", "sound": base64.b64encode(self.SOUND).decode()} | req).encode())
 
+    def test_the_memory_of_the_one_that_runs_counts_as_free_for_the_next(self):
+        """With 700 to 1180 MB free the second recording was refused while the first was still being written down, and a panel opened just then could not listen at all."""
+        free = [900, 0]                         # MB, and how many run
+        local.strong = lambda cpu=None, memory=None, spare=local.SPARE: free[0] * 1024 - local.TAKES * free[1] >= spare
+        hear, begun = local.hear, threading.Event()
+
+        def slowly(*_, **__):
+            free[1] += 1
+            begun.set()
+            time.sleep(0.7)
+            free[1] -= 1
+            return "Kapcsold ki a kormányzást.", []
+        local.hear = slowly
+        self.addCleanup(setattr, local, "hear", hear)
+        for most, want in ((900, "Kapcsold ki a kormányzást."), (600, None)):
+            free[0] = most
+            begun.clear()
+            out = []
+            first = threading.Thread(target=lambda: out.append(self.ask(act=True)))
+            first.start()
+            if want:
+                self.assertTrue(begun.wait(5))
+                self.assertEqual(self.ask(do="open")["speak"], "here")
+            self.assertEqual(self.ask(act=True).get("heard"), want, most)
+            first.join()
+            self.assertEqual(out[0].get("heard"), want, most)
+        self.assertEqual(self.h.runs, 0)
+
     def test_a_number_stands_by_itself(self):
         self.does("print(' Rakd jobb felé15 centit, F9P, UM982, line right10 cm')")
         self.assertEqual(self.ask()["heard"], "Rakd jobb felé 15 centit, F9P, UM982, line right 10 cm")

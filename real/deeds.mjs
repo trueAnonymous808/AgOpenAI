@@ -91,6 +91,7 @@ async function inject(p) {
   await p.run(`var heard = null, sent = [], deeds = AgronikaDeeds.make({
     send: c => { sent.push(c); transport.send(c); }, tick: () => tick, config: () => config, flags: () => scene?.flags?.length ?? null,
     linked: () => connState === 'connected', mine: () => iHoldControl, said: () => heard,
+    bounded: () => !!scene?.boundaries?.length,
     sim: () => statusBar && { on: !!statusBar.simEnabled, speed: statusBar.simSpeedKph || 0, ten: !!statusBar.sim10x },
     view: { get: () => ({ scale: pxPerM, tilt: pitch, steep: MAX_PITCH }), set: v => { pxPerM = v.scale; pitch = v.tilt; } } });
     { const words = hostText; hostText = msg => { const text = words(msg); heard = { text, at: performance.now() }; return text; }; } 0`);
@@ -195,7 +196,7 @@ const cases = {
   },
   async 'a line that is not followed is not shifted: contour, and no line at all'() {
     await done('contour-on');
-    for (const [id, cm] of [['line-right', 5], ['line-left', null], ['line-here'], ['line-next'], ['line-before']]) { const r = await act(id, cm); assert.deepEqual([r.done, r.sent, r.contour], [false, '', true], id + JSON.stringify(r)); }
+    for (const [id, cm] of [['line-right', 5], ['line-left', null], ['line-here'], ['line-next'], ['line-before'], ['turns-on'], ['turn-left'], ['pick-on']]) { const r = await act(id, cm); assert.deepEqual([r.done, r.sent, r.contour], [false, '', true], id + JSON.stringify(r)); }
     await is({ off: 0, contour: true }); await done('contour-off');
   },
   // A line along two sides of the field round its corner, and circles round a pivot: neither has one heading.
@@ -234,14 +235,23 @@ const cases = {
     await prog.do('= switch 0'); await until('it steers', async () => !(await now()).idle); await done('steer-off');
   },
   async 'a turn: refused without the steering, done with it, and "off" goes past it'() {
-    const no = await act('turn-left'); assert.deepEqual([no.done, no.why], [false, 'failed']);
+    const no = await act('turn-left'); assert.deepEqual([no.done, no.why, !!no.said], [false, 'failed', true], JSON.stringify(no));
     await prog.do('= speed 8'); await done('steer-on'); await sleep(800);
     await done('turn-right'); await is({ turning: true });
-    assert.equal((await act('turn-left')).done, false);
+    for (const id of ['turn-left', 'line-left', 'line-here']) { const r = await act(id); assert.deepEqual([r.done, r.turning, r.sent], [false, true, ''], id + JSON.stringify(r)); }
     await done('steer-off'); await sleep(500); await is({ steer: false, turning: false });
     await done('steer-on'); await sleep(500);
     const both = await p.js(`() => Promise.all([deeds.act('turn-left'), new Promise(r => setTimeout(r, 30)).then(() => deeds.act('steer-off'))])`);
     assert.equal(both[1].done, true); await sleep(1500); await is({ steer: false, turning: false });
+  },
+  // The program ends the automatic turns with the line, and a section that was off is off again after the undoing.
+  async 'another line ends the turns, and the sections go back to what they were'() {
+    await prog.do('= speed 0'); await done('turns-on'); const r = await act('line-next'); assert.deepEqual([r.done, r.ended], [true, ['turns-off']], JSON.stringify(r)); await is({ turns: false }); await act('line-before');
+    assert.equal((await act('turns-on')).bare, undefined, 'the field has a boundary'); await done('turns-off');
+    const all = () => p.js(`() => Array.from(tick.sections, s => +!!s).join('')`);
+    await act('sections-on'); await done('section-off', 3, { cm: 3 }); const was = await all(); assert.ok(was.startsWith('110'), was);
+    for (const id of ['sections-on', 'sections-off']) { await done(id); const b = await act('sections-back'); assert.deepEqual([b.done, b.before, await all()], [true, true, was], id + JSON.stringify(b)); }
+    await act('sections-off');
   },
   // The whole way: a shift, the program's own turn at the end of the field, and the shift undone on the way back.
   async 'a shift undone after the turn that the program made itself'() {

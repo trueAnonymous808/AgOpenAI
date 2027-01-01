@@ -3,8 +3,8 @@ What the driver has (knowledge/fit.json, "asks") is told by touch or in words, s
 import re
 
 from .deeds import ARTICLES
-from .numbers import SIGNS, WORD
-from .said import fold
+from .numbers import COMMA, POINT, SIGNS, WORD
+from .said import fold, whole
 
 STILL = 50          # degrees of the wheels: no sensor reads beyond STILL on a real axle (the firmware stops steering there, too)
 
@@ -24,6 +24,14 @@ NEAR = 4                 # words, or 4 signs each where there are no spaces: so 
 OTHERS = frozenset("or nor oder noch of vagy se sem ou ni o ne sau nici ani lub czy nebo alebo ali niti или ни або чи ні eller tai eika ega voi arba nei vai veya hoac".split())
 # Of what a number is, when it is no pin: "12 volts".
 OF = re.compile(r"[\s\-\u2010-\u2013]*(?:(?:vol[tţțd]|wolt|vôn|вол[ьт]|વોલ્ટ|வோல்ட்|وولٹ|amp|ампер|એમ્પ|ஆம்ப|ایمپ|ohm|ом|watt|ma|mm|cm)\w*|%|°|ボルト|伏|アンペア|安)", re.I)
+# "12 v", "5 в": volts, but for the languages in which that letter is the word "in": there only where nothing is said behind it.
+SMALL = re.compile(r"(?<![\d.,])(3[.,]3|5|6|12|24|36|48)\s?[vвVВ](?=\s*(?:$|[,;:.!?)]))|(?<![\d.,])(12|24|5)\s?[vV](?=[-\u2010-\u2013]|\s(?!kon[ek]+tor|z[aá]str|z[aá]suv|ampseal|krab|box|vti[cč]|dopln))")
+# What a number belongs to when it is no pin: "the 2 wire sensor", "CAN 2".
+WIRES = re.compile(r"(?<![\d.,])[2-8][\s\u2010-\u2013-]*(?:wire|core\b|conductor|vezetek|eres\b|ad[er]r?ig|draht|fils?\b|hilos?\b|fili\b|fios?\b|fire\b|zylow|przewod|vodic|zilov|ziln|zic|жилен|жилн|жиль|провод|провід|дрот|leder|ledar|tradig|draad|aderig|johti|johdin|juhtme|laid|gysl|vadu\b|dzisl|telli|damar|day\b|線|芯|线|વાયર|તાર|வயர்|கம்பி|تار|وائر)")
+CAN = re.compile(r"(?<!\w)(?:can|кан|कैन)(?:[\s-]*(?:bus\w*|шин\w*))?\s*[-:]?\s*[1-3](?![\d.,]|\s*\w*\s*\d)")
+PLUS = r"(?:(?<!\w)(?:plus+z?|pliusas|arti|cong|(?:o|el|il)\s+(?:mas|mais|piu)|плюс|плус)\s*|(?:\+|プラス|પ્લસ|பிளஸ்|ப்ளஸ்|پلس)\s?)"
+# "2 point 4", "二点四": one number, whatever is said between, for two numbers of one sign stand on both sides of it.
+POINTS = "|".join(w.replace("|i|", "|") for w in dict.fromkeys((*POINT.values(), *COMMA.values()))) + "|点|點|phay|cham"
 OR = re.compile(r"\s*(?:[^\W\d]{1,8}|[-\u2010-\u2013/,])?\s*\d+(?:[.,]\d+)?" + OF.pattern, re.I)          # "12 or 24 volts"
 # A plug, and a row of its pins, in all languages: "the 23 pin plug" is none of the pins, and "the third pin in row 2" is not the third.
 PLUG = re.compile("|".join(map(fold, """ampseal plug connector stecker steckverbinder buchse csatlakoz dugó dugasz connecteur prise fiche conector enchufe connettor spina ficha tomada wtyczk złącz gniazd разъем разъём штекер коннектор конектор роз'єм розʼєм роз’єм роз єм куплунг съединител konektor zástrčk priključ vtič utikač mufa mufă fișă stekker stik konnektor
@@ -76,6 +84,11 @@ class Fit:
             if words[20]:
                 self.teens.append((way, [(re.compile(rf"(?<!\w)(?:(?:{words[20]})[\s-]+(?:[^\W\d]{{1,3}}\s+)?(?:{words[k]})|(?:{words[k]})\s+[^\W\d]{{1,3}}\s+(?:{words[20]}))"), 20 + k) for k in (1, 2, 3) if words[k]]))
         number = "(?:" + "|".join(re.escape(w) for w in sorted({fold(w) for w, _ in all_}, key=len, reverse=True)) + ")" + ("" if any(_sign(w) for w, _ in all_) else AFTER)
+        one = "|".join(re.escape(w) for w in sorted({fold(w) for w, n in all_ if n < 10}, key=len, reverse=True))
+        self.digit = {fold(w): n for w, n in all_ if n < 10}
+        self.point = re.compile(rf"(?<![\w.,])(\d|{one})\s*(?:{POINTS})\s*(\d|{one})" + (r"(?![\d.,])" if any(_sign(w) for w, _ in all_) else r"(?![\w.,])"))
+        # "2 4-es panel", "kettő négyes panel": the 2.4 with its point lost, or two boards
+        self.lost = re.compile(rf"(?<![\w.,])(?:[2-9]|{'|'.join(re.escape(w) for w in sorted((w for w, n in self.digit.items() if n > 1), key=len, reverse=True))})[\s,]*(?:[^\W\d]{{1,3}}\s+)?$")
         # "Teensy pin 23": the small computer has pins of its own.
         pin = self.words["pin"].pattern
         self.own = re.compile(rf"{COMPUTER}(?:'s)?(?:\s*4[.,]\d(?!\d))?[\s-]*(?:(?:{pin})|(?:\d{{1,2}}(?![\d.,])\W?\w{{0,4}}|{number})\s+(?:{pin}))|(?:{pin})[^\W\d]*\W*\d{{1,2}}\W+(?:[^\W\d]{{1,3}}\W+){{0,2}}{COMPUTER}(?!\w|\s*\d(?![.,]\d)|\s*\d[.,]\d\s+[^\W\d])")
@@ -85,19 +98,29 @@ class Fit:
         # "The 23 pin plug", "der 23-polige Stecker"; "контакт" without an end is the 23rd one.
         self.plugs = re.compile(rf"(?<![\d.,])23[\s\u2010-\u2013-]*(?:(?!контакт(?!\w))(?:{pin})|pol|пол)")
 
+    def _pointed(self, text):
+        """The folded text with "2 point 4" as 2.4."""
+        digit = lambda w: w if w.isdigit() else str(self.digit[w])
+        return self.point.sub(lambda m: f"{digit(m[1])}.{digit(m[2])}", text)
+
     def _board(self, text):
         """The boards that are named in it, as (board, begin, end), and the text without that, as long as before: a version is no pin."""
         blank = lambda m: (" . " if len(m[0]) > 2 else ". ")[:len(m[0])].ljust(len(m[0]))
         whole = text = TEENSY.sub(blank, text)
-        said = []
+        said, lost = [], []
+        number = lambda m: m[0][:1].isdigit() and not re.match(r"\d[.,]\d", m[0]) or any(m[0].startswith(w[:max(3, len(w) - 2)]) for w in self.digit)
         for board in ("v4", "v2"):
             said += [(board, *m.span()) for m in self.boards[board].finditer(text)]
+            lost += [(m.start(), before.start()) for m in self.boards[board].finditer(text) if number(m) and (before := self.lost.search(text[:m.start()]))]
             text = self.boards[board].sub(blank, text)
         for way in self.version:
             if not said or way is self.version[0]:
+                lost += [(m.start(), before.start()) for m in way.finditer(text) if number(m) and (before := self.lost.search(text[:m.start()]))]
                 said += [({"4": "v4", "2": "v2"}.get(m[1], "else"), m.start(1) if way is self.version[-1] else m.start(), m.end()) for m in way.finditer(text)]           # "not the 4.5": the "not" is none of the number
                 text = way.sub(blank, text)
-        return [x for x in said if not self._programs(whole, *x[1:])], text
+        for at, begin in lost:
+            text = text[:begin] + "." + " " * (at - begin - 1) + text[at:]
+        return [x for x in said if not self._programs(whole, *x[1:]) and not any(x[1] == at for at, _ in lost)], text
 
     def _programs(self, text, begin, end):
         """Is it the version of a program or of another part, with no board or box named near it?"""
@@ -109,7 +132,7 @@ class Fit:
 
     def told(self, text, one=False):
         """{"frame": "joint", ...}: what the driver says that there is on the tractor. one: in a question like "Motor or valve?" neither is what there is."""
-        text, out = re.sub("(?<!没)有", ",", " ".join(fold(text).split())), {}
+        text, out = self._pointed(re.sub("(?<!没)有", ",", " ".join(fold(text).split()))), {}
         hits, rest = self._board(text)
         if hits:
             hits = hits + [({"4": "v4", "2": "v2"}[m[1]], *m.span()) for m in SECOND.finditer(rest) if not OF.match(rest, m.end())]
@@ -120,6 +143,11 @@ class Fit:
         there = {w for w, begin, end in hits if self._there(text, begin, end, w, hits)}
         for ask, ways in self.data["hear"].items():         # the surer word stands first: a "Keya motor" is not just any motor
             said = [w for w in ways if w in there]
+            # "I swapped the Keya for a valve", "before I had a motor": which of the two is there now is told by the order of the words in some languages and by their ends in others. Then nothing is noted.
+            named = [(w, a, b) for w, a, b in hits if w in ways]
+            two = len({"motor" if w == "keya" else w for w, *_ in named}) > 1
+            if named and any(two or min(len(text[min(s.end(), b):max(a, s.start())].split()) for _, a, b in named) < 3 for s in self.words["swap"].finditer(text)) or two and self.words["once"].search(text):
+                continue
             if ask == "board" and (len(said) > 1 or said and UNSURE.search(text)):
                 continue                                    # one tractor has one box: which one is not certain, and a wrong pin burns it
             if said[:1] == ["keya"] and "motor" in said:
@@ -160,7 +188,10 @@ class Fit:
         """The number of a pin in a question, None when there is none, or more than one. "Twelve volts" are no pin, and "a motor" is not pin one."""
         for volts, sign in ((" volt", "Vv\u0412"), (" amp", "Aa\u0410")):         # "12 V" and "12v"; a small letter by itself is a word in many languages
             text = re.sub(rf"(?<=\d)(?:\s?[{sign[0]}{sign[2]}]|{sign[1]})(?![^\W\u3040-\u30ff\u4e00-\u9fff])", volts, text)
-        text = re.sub(r"(?:(?<!\w)(?:plus+|плюс|плус)\s*|\+\s?)\d+(?![\d.,])", " . ", text, flags=re.I)             # "where does the plus 12 go"
+        text = SMALL.sub(lambda m: f"{m[1] or m[2]} volt", text)
+        plain = self._pointed(whole(fold(text), "hu"))                  # "a tizen nyolcas láb"
+        plain = WIRES.sub(lambda m: m[0] if self._behind(plain, m.start()) else " . ", re.sub(PLUS + r"\d+(?![\d.,])", " . ", CAN.sub(" . ", plain)))          # "where does the plus 12 go"
+        text = plain if plain != fold(text) else text
         if self.own.search(fold(text)) or self.row.search(fold(text)):
             return None
         if self.plugs.search(fold(text)) and PLUG.search(fold(text)):               # "pin 18 of the 23 pin plug"

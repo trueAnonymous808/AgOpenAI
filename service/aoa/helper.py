@@ -50,6 +50,7 @@ class Helper:
         self.speech, self.day = speech, (None, "")
         self.voices, self.spelling, self.reader = texts.read(os.path.join(knowledge, "voices.json")), texts.read(os.path.join(knowledge, "spoken.json")), aloud.Reader()
         self.lock, self.hearing = threading.Lock(), threading.Lock()
+        self.runs = 0                   # KB that the recogniser has now: the next question waits for its end, and then that is free again
 
     def _way(self, lang):
         """How speech in this language becomes text now: ("here", program and model), ("far", address), or (None, None)."""
@@ -62,7 +63,7 @@ class Helper:
             return None, None
         # The machine itself first: then nothing leaves it, and it needs no internet.
         # What the voice holds is given back before anything is heard.
-        if lang in self.spoken["here"] and local.ready(*here, self.reader.holds()):
+        if lang in self.spoken["here"] and local.ready(*here, self.reader.holds() + self.runs):
             return "here", here
         if lang in self.spoken["far"] and cloud.usable(address):
             return "far", address
@@ -72,7 +73,7 @@ class Helper:
         """The machine could hear this language, but has too little memory free for it now."""
         try:
             with_ = texts.read(self.speech) if self.speech else {}
-            return lang in self.spoken["here"] and local.short(with_.get("program"), with_.get("model"), self.reader.holds())
+            return lang in self.spoken["here"] and local.short(with_.get("program"), with_.get("model"), self.reader.holds() + self.runs)
         except (OSError, ValueError, AttributeError):
             return False
 
@@ -135,8 +136,14 @@ class Helper:
         if not self.hearing.acquire(timeout=QUEUE if way == "here" else 0):
             raise cloud.Away("failed")
         try:
-            return local.hear(*to, sound, tie=os.path.join(self.ties, lang + ".bin")) if way == "here" else (cloud.hear(to, sound, lang, self.day[1]), [])
+            if way != "here":
+                return cloud.hear(to, sound, lang, self.day[1]), []
+            if not local.ready(*to, self.reader.holds()):        # what the last one gave back was not enough
+                raise cloud.Away("deaf-memory")
+            self.runs = local.TAKES
+            return local.hear(*to, sound, tie=os.path.join(self.ties, lang + ".bin"))
         finally:
+            self.runs = 0
             self.hearing.release()
 
     def _stamp(self, lang):

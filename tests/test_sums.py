@@ -451,6 +451,71 @@ class Third(unittest.TestCase):
             self.assertEqual(self.numbers(lang, "sum-crop", text), [None, 8], (lang, text))
 
 
+class Otherwise(unittest.TestCase):
+    """Numbers as they are really said: halves of a thousand, commas in words, long words torn apart."""
+    sums, card = Third.sums, Third.card
+
+    def check(self, rows):
+        for lang, id_, text, want in rows:
+            with self.subTest(lang=lang, text=text):
+                self.assertEqual(self.card(lang, id_, text), want)
+
+    def test_half_a_thousand_and_half_a_hundred(self):
+        tank = lambda n, area=40: {"tank": n, "spray": 200, "area": area}
+        self.check((("ru", "sum-tank", "бак две с половиной тысячи литров, двести литров на гектар, сорок гектаров", tank(2500)), ("ru", "sum-area", "полторы тысячи метров на двести метров", {"length": 1500, "width": 200}),
+                    ("ur", "sum-tank", "ڈھائی ہزار لیٹر ٹینک، 200 لیٹر فی ہیکٹر، 40 ہیکٹر", tank(2500)), ("et", "sum-tank", "poolteist tuhat liitrit, kakssada liitrit hektarile, kakskümmend hektarit", tank(1500, 20)),
+                    ("fi", "sum-tank", "puolitoista tuhatta litraa, kaksisataa litraa hehtaarille, kaksikymmentä hehtaaria", tank(1500, 20)), ("cs", "sum-tank", "dva a půl tisíce litrů, dvě stě litrů na hektar, dvacet hektarů", tank(2500, 20)),
+                    ("da", "sum-tank", "halvanden tusind liter, to hundrede liter pr. hektar, tyve hektar", tank(1500, 20)), ("bg", "sum-tank", "две хиляди и половина литра, двеста литра на хектар, двайсет хектара", tank(2500, 20)),
+                    ("ur", "sum-area", "ساڑھے تین سو میٹر لمبا، 200 میٹر چوڑا", {"length": 350, "width": 200}), ("gu", "sum-all", "દોઢ સો કિલો હેક્ટરે, 12 હેક્ટર", {"each": 150, "area": 12}),
+                    ("vi", "sum-area", "dài ba trăm rưỡi mét, rộng hai trăm mét", {"length": 350, "width": 200}), ("vi", "sum-all", "một trăm hai ký một héc ta, mười héc ta", {"each": 120, "area": 10}),
+                    ("ru", "sum-tank", "бак полтораста литров, двести литров на гектар, три гектара", tank(150, 3))))
+
+    def test_a_comma_in_words(self):
+        for lang, text in (("fr", "quarante tonnes sur deux virgule cinq hectares"), ("es", "cuarenta toneladas en dos coma cinco hectáreas"), ("it", "quaranta tonnellate su due virgola cinque ettari"), ("nl", "veertig ton van twee komma vijf hectare"),
+                           ("pt-BR", "quarenta toneladas em dois vírgula cinco hectares"), ("sv", "fyrtio ton på två komma fem hektar"), ("cs", "čtyřicet tun z dva celé pět hektarů"), ("tr", "iki virgül beş hektardan kırk ton"),
+                           ("zh-Hans", "四十吨，二点五公顷"), ("ja", "40トン、二点五ヘクタール"), ("da", "fyrre ton på to en halv hektar"), ("lt", "keturiasdešimt tonų iš du su puse hektaro")):
+            self.check([(lang, "sum-crop", text, {"mass": 40, "area": 2.5})])
+        self.check((("pt", "sum-crop", "meia tonelada em 2 hectares", {"mass": 0.5, "area": 2}), ("pt-BR", "sum-crop", "5 toneladas em meio hectare", {"mass": 5, "area": 0.5})))
+
+    def test_words_apart_and_other_forms(self):
+        self.check((("hu", "sum-crop", "negyven két tonna harminc öt hektárról", {"mass": 42, "area": 35}), ("fi", "sum-crop", "neljäkymmentä tonnia kakskyt viisi hehtaaria", {"mass": 40, "area": 25}), ("et", "sum-crop", "nelikümmend tonni kakskend viis hektarit", {"mass": 40, "area": 25}),
+                    ("uk", "sum-crop", "сорок тонн з двадцяти пʼяти гектарів", {"mass": 40, "area": 25}), ("de", "sum-tank", "fünfzehnhundert Liter, zweihundert Liter pro Hektar, zwölfeinhalb Hektar", {"tank": 1500, "spray": 200, "area": 12.5}),
+                    ("sv", "sum-tank", "ettusen tvåhundra liter tank, tvåhundra liter per hektar, sex hektar", {"tank": 1200, "spray": 200, "area": 6}), ("lv", "sum-tank", "tūkstoš divsimt litru tvertne, divsimt litru uz hektāru, seši hektāri", {"tank": 1200, "spray": 200, "area": 6})))
+        for text, want in (("one eighty pounds per acre, eighty acres", (180, 80)), ("two hundred pounds per acre, eighty acres", (200, 80))):
+            self.assertEqual([n for n, _ in self.sums["en"].units.found(text, "en")], list(want), text)
+        self.assertEqual([n for n, _ in self.sums["en"].units.found("twenty-five hundred gallons", "en")], [2500])
+
+    def test_the_thousand_of_the_weight_of_the_grains(self):
+        for lang, text in (("ru", "350 семян на метр, масса 1000 семян 45 г, 90 %"), ("pl", "350 ziaren na metr kwadratowy, masa tysiąca ziaren 45 gramów, 90 procent wschodów"), ("hr", "350 sjemenki po kvadratu, masa 1000 zrna 45 g, 90 %"), ("lv", "350 graudi uz kvadrātmetru, 1000 graudu masa 45 g, 90 %"),
+                           ("ro", "350 de boabe pe metru pătrat, masa a o mie de boabe 45 de grame, 90 la sută"), ("fr", "350 grains au mètre carré, PMG 45 g, 90 %"), ("es", "350 granos/m2, PMG 45 g, 90 %"), ("en", "350 grains per square metre, thousand grain weight 45 grams, 90 percent"),
+                           ("en", "TGW 45 g, 350 seeds, 90 percent"), ("de", "350 Körner, Tausendkorngewicht 45, Feldaufgang 90"), ("hu", "350 mag, 1000 mag súlya 45 gramm, 90 százalék"), ("tr", "metrekareye 350 tohum, 1000 tane ağırlığı 45 g, 90 %"), ("zh-Hans", "1000粒重45克，每平方米350粒，出苗率90%"),
+                           ("ja", "1000粒重45g、350粒、90%"), ("ta", "சதுர மீட்டருக்கு 350 விதை, 1000 மணி எடை 45 கிராம், 90 சதவீதம்"), ("vi", "350 hạt mỗi mét vuông, 1000 hạt nặng 45 gam, 90 phần trăm"), ("sr", "350 зрна по м², маса хиљаду зрна 45 г, 90 %")):
+            self.check([(lang, "sum-seed", text, {"seeds": 350, "grain": 45, "comes": 90})])
+        self.check([("en", "sum-seed", "1000 seeds per m2, 45 g, 90 %", {"seeds": 1000, "grain": 45, "comes": 90})])
+
+    def test_so_much_on_ten_ares_stands_where_the_language_puts_it(self):
+        for lang, text, want in (("ja", "タンク500リットル、10アールに100リットル、面積3ヘクタール", (500, 1000, 3)), ("ja", "タンク500リットル、10aあたり100リットル、3ヘクタール", (500, 1000, 3)), ("tr", "depo 3000 litre, 1000 metrekareye 20 litre, 45 hektar", (3000, 200, 45)),
+                                 ("fr", "cuve 600 litres, pour 1000 m2 30 litres, 2 hectares", (600, 300, 2)), ("ru", "бак 600 литров, на 1000 м2 30 литров, 2 гектара", (600, 300, 2)), ("hu", "600 literes tartály, 1000 négyzetméterre 30 liter, 2 hektár", (600, 300, 2)),
+                                 ("en", "600 litre tank, 30 litres on 1000 m2, 2 hectares", (600, 300, 2))):
+            self.check([(lang, "sum-tank", text, dict(zip(("tank", "spray", "area"), want)))])
+
+    def test_the_hour_of_a_speed_in_short(self):
+        for lang, text in (("hu", "6 méteres gép, 10 km/óra"), ("nl", "6 meter breed, 10 km/u"), ("fi", "6 metriä, 10 km/t"), ("es", "6 metros, 10 km/hora"), ("fr", "6 mètres, 10 km/heure"), ("pl", "6 metrów, 10 km/godz"), ("sr", "6 metara, 10 km/č"), ("sv", "6 meter, 10 km/tim"), ("tr", "6 metre, 10 km/saat"),
+                           ("ja", "時速10キロ、幅6メートル"), ("de", "10 km/Std, 6 Meter"), ("vi", "10 km/giờ, 6 mét"), ("ur", "10 کلومیٹر/گھنٹہ، 6 میٹر"), ("lv", "10 km/st, 6 metri")):
+            self.check([(lang, "sum-gain", text, {"speed": 10, "width": 6})])
+        self.check([("tr", "sum-all", "20 kg/da, 120 dekar", {"each": 200, "area": 12})])
+
+    def test_a_sign_of_a_unit_right_before_japanese_and_chinese(self):
+        for lang, text, want in (("ja", "12haから84t", [(12, "ha"), (84, "t")]), ("ja", "250mと120mの畑の広さは？", [(250, "m"), (120, "m")]), ("zh-Hans", "20吨水分22%降到14%", [(20, "t"), (22, "%"), (14, "%")]), ("ja", "12haに1haあたり180kg", [(12, "ha"), (1, "ha"), (180, "kg")])):
+            self.assertEqual(self.sums[lang].units.found(text, lang), want, text)
+        self.assertEqual(self.sums["ru"].units.found("из 7 частей по 3 метра", "ru"), [(7, None), (3, "m")])
+
+    def test_below_zero(self):
+        for lang, text in (("en", "ten below zero celsius"), ("de", "zehn Grad unter Null"), ("hu", "tíz fok nulla alatt"), ("ru", "десять градусов ниже нуля"), ("fr", "dix degrés en dessous de zéro"), ("ja", "氷点下10度"), ("sv", "tio grader under noll"), ("tr", "sıfırın altında 10 derece")):
+            self.assertIn("14", self.sums[lang].same(text)[0][1], (lang, text))
+        self.assertIn("32", self.sums["en"].same("0 celsius")[0][1])
+
+
 class Fitted(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -468,6 +533,27 @@ class Fitted(unittest.TestCase):
     def test_more_than_one_pin_and_other_numbers_beside_it(self):
         for lang, text, pin in (("en", "pins five to eight", None), ("en", "where does the plus 12 go", None), ("en", "pin 0", None), ("en", "what is on pin 18 of the 23 pin ampseal", 18), ("en", "I have 2 antennas, what is pin 7", 7), ("hu", "az ötös és a hatos láb", None), ("cs", "dvaadvacátý pin", 22), ("en", "what goes to pin five", 5), ("hu", "mi van az ötös lábon", 5), ("en", "the 23 pin plug", None),
                                 ("en", "pins 5 and 12", None)):
+            self.assertEqual(self.all[lang].pin(text), pin, (lang, text))
+
+    def test_a_board_whose_point_is_a_word(self):
+        """"2 point 4" was noted as the 4, and then pin 18 gets power: on that board it is the CAN."""
+        for lang, text in (("hu", "kettő egész négyes panelem van"), ("hu", "2 egész 4-es panel"), ("en", "the 2 point 4 version"), ("de", "die 2 Punkt 4 Version"), ("lt", "2 kablelis 4 versija"), ("lv", "2 komats 4 versija"), ("tr", "2 nokta 4 sürüm"), ("zh-Hans", "2点4版的板子"), ("ja", "2点4バージョン")):
+            self.assertEqual(self.all[lang].told(text).get("board"), "v2", (lang, text))
+        for lang, text in (("hu", "kettő négyes panel"), ("hu", "2 4-es panel"), ("en", "the 2 4 version"), ("ru", "2 и 4 версия"), ("cs", "deska dva čtyřka"), ("zh-Hans", "二点四代")):
+            self.assertNotEqual(self.all[lang].told(text).get("board"), "v4", (lang, text))
+        for lang, text in (("hu", "egy négyes panelem van"), ("hu", "van egy 4-es panelem"), ("en", "one v4 board"), ("de", "Ich habe die v4 Platine")):
+            self.assertEqual(self.all[lang].told(text).get("board"), "v4", (lang, text))
+
+    def test_one_part_in_the_place_of_another(self):
+        for lang, text in (("en", "I swapped the Keya for a valve"), ("de", "Keya hab ich rausgeschmissen, jetzt ist ein Ventil drin"), ("ro", "în loc de motor am supapă"), ("vi", "thay motor bằng van"), ("hu", "kicseréltem a Keyát szelepre")):
+            self.assertNotIn("drive", self.all[lang].told(text), (lang, text))
+        for lang, text, drive in (("fr", "roues avant, moteur Keya, une antenne", "keya"), ("ro", "am supapă", "valve"), ("hu", "szelep van, nem motor", "valve")):
+            self.assertEqual(self.all[lang].told(text).get("drive"), drive, (lang, text))
+
+    def test_numbers_of_pins_torn_apart_and_numbers_that_are_none(self):
+        for lang, text, pin in (("hu", "mi megy a tizen nyolcas lábra", 18), ("fi", "pinni kakskyt kolme", 23), ("et", "viik kakskend kolm", 23), ("hr", "pin dvajset tri", 23), ("no", "pinne tre og tyve", 23), ("ta", "இருபத்தி மூன்றாவது பின்", 23), ("vi", "chân hăm ba", 23),
+                                ("en", "which pin for 12 v", None), ("en", "which pin do I put the 5 v on", None), ("hu", "hova kötöm a 12 v-ot", None), ("hu", "melyik láb a plusz 12", None), ("es", "en qué pin va el más 12", None), ("hu", "a CAN 2 melyik lábon van", None),
+                                ("ru", "на какой контакт идёт 12 в", None), ("en", "which pin for the 2 wire sensor", None), ("cs", "co je na pinu 12 v konektoru", 12), ("ru", "что на контакте 12 в разъёме", 12), ("et", "Mais 25 pealt 14 protsendile, mis järele jääb?", None)):
             self.assertEqual(self.all[lang].pin(text), pin, (lang, text))
 
     def test_which_board_is_not_certain(self):
