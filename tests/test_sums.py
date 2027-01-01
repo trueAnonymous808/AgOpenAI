@@ -1,4 +1,4 @@
-"""The numbers in what a driver says, the sums worked out from them, and what goes where on the tractor: python -m unittest discover -s tests"""
+"""The numbers in what a driver says, the sums worked out from them, and what goes where on the tractor: python tests/parts.py"""
 import pathlib
 import re
 import sys

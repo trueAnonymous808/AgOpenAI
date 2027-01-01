@@ -1,4 +1,4 @@
-"""Fast checks: python -m unittest discover -s tests
+"""Fast checks: python tests/parts.py
 
 With the other two programs beside this folder, the names in the answers are checked against their texts too."""
 import array
@@ -1213,6 +1213,21 @@ class Taped(unittest.TestCase):
         for lang, text, cm, inches in (("en", "left ten centimetres wider", 10, 3.9), ("en", "left ten inches wider", 25.4, 10), ("en", "left ten wider", 10, 10), ("hu", "Balra tíz centivel szélesebb", 10, 3.9), ("en", "left sixty inches wider", None, None)):
             for state, far in (({}, cm), ({"inches": True}, inches)):
                 self.assertEqual(self.ask(lang, state=state, said=text)["joints"], far and {"left": [far, 1]}, (text, state))
+
+
+class Readme(unittest.TestCase):
+    """README.md stands beside README.hu.md and README.ru.md. What is changed in one is changed in all three."""
+
+    def test_the_three_say_the_same(self):
+        def facts(name):
+            text = (TOP / name).read_text(encoding="utf-8").split("<img", 1)[1]
+            links = re.findall(r"\]\(([^)]+)\)", text)
+            plain = re.sub(r"\]\([^)]+\)|`[^`]*`|https?://\S+", "", text)
+            numbers = sorted(re.sub(r"\D", "", n) for n in re.findall(r"\d+(?:[ \u00a0.,]\d+)*", plain))
+            return sorted(links), numbers, text.count("\n| "), text.count("\n## ")
+        english = facts("README.md")
+        for name in ("README.hu.md", "README.ru.md"):
+            self.assertEqual(facts(name), english, name)
 
 
 class Search(unittest.TestCase):

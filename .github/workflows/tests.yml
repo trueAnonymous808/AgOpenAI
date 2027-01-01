@@ -19,9 +19,14 @@ jobs:
           python3 trial/voices.py say voices hr "Za okretanje trebaju granica i odabrana linija."
         env:
           PYTHONIOENCODING: utf-8
-  tests:
+  # With 765 subjects they take longer than ten minutes one after the other: four machines, and on each several at once.
+  units:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        share: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,8 +35,18 @@ jobs:
       - run: |
           git clone -q --depth 1 https://github.com/trueAnonymous808/AgOpenOS.git
           git clone -q --depth 1 https://github.com/trueAnonymous808/AgOpenWeb.git
-      - run: python3 -m unittest discover -s tests -v
+      - run: python3 tests/parts.py ${{ matrix.share }}/4
         working-directory: AgOpenAI
+  page:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: AgOpenAI
+      - run: |
+          git clone -q --depth 1 https://github.com/trueAnonymous808/AgOpenOS.git
+          git clone -q --depth 1 https://github.com/trueAnonymous808/AgOpenWeb.git
       - uses: actions/setup-node@v4
         with:
           node-version: 24
