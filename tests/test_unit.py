@@ -18,6 +18,7 @@ import sys
 import tempfile
 import threading
 import time
+import tracemalloc
 import unittest
 
 TOP = pathlib.Path(__file__).resolve().parent.parent
@@ -220,6 +221,25 @@ class Service(unittest.TestCase):
         self.assertEqual(([*self.h.kept], [id(k) for k in self.h.kept.values()]), (["hu", "de"], first))
         self.ask(do="find", text="GPS", lang="fr")
         self.assertEqual([*self.h.kept], ["de", "fr"])
+
+    def test_the_page_opens_before_what_only_a_question_needs_is_ready(self):
+        h, goes, made = helper.Helper(str(KNOW), str(OS_UI), str(APP_UI)), threading.Event(), search.Index
+        search.Index, got = lambda *a: goes.wait(30) and made(*a), {}
+        ask = lambda **req: threading.Thread(target=lambda: got.update({req["do"]: h.ask(req | {"lang": "hu"})}), daemon=True)
+        try:
+            (opens := ask(do="open")).start(); opens.join(15)
+            self.assertIn("topics", got.get("open", {}))
+            (asks := ask(do="find", text="GPS")).start(); asks.join(1)
+            self.assertNotIn("find", got)                       # a question that comes sooner waits for it
+            goes.set(); asks.join(30)
+            self.assertTrue(got["find"]["hits"] or got["find"]["answer"])
+            # And it is made ready without any question.
+            h.ask({"do": "open", "lang": "de"}); end = time.monotonic() + 30
+            while len(h.kept["de"].later) and time.monotonic() < end:
+                time.sleep(0.05)
+            self.assertFalse(h.kept["de"].later)
+        finally:
+            goes.set(); search.Index = made
 
     def test_a_very_long_text_is_cut(self):
         import time
@@ -1241,6 +1261,16 @@ class Search(unittest.TestCase):
                     n += 1
                     if n % 15 == 0:
                         self.assertEqual(ix.find(a)[0][0], i, (lang, a))
+
+    def test_it_takes_little_memory(self):
+        """It is kept for two languages, on small machines. Some 300,000 pieces, as an object each, took 37 MB."""
+        tracemalloc.start()
+        try:
+            ix = index("hu")
+            self.assertLess(tracemalloc.get_traced_memory()[0], 15e6)
+        finally:
+            tracemalloc.stop()
+        self.assertTrue(ix.find("GPS"))
 
     def test_endings_accents_and_typing_mistakes(self):
         hu, en = index("hu"), index("en")

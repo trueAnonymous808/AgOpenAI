@@ -35,6 +35,21 @@ class Refused(Exception):
     pass
 
 
+class Kept(dict):
+    """What is kept of a language. What only a question needs is made when it is asked for first: the page does not wait for it."""
+
+    def __init__(self, later, now):
+        super().__init__(now)
+        self.later, self.lock = later, threading.Lock()
+
+    def __missing__(self, key):
+        with self.lock:
+            if key not in self:
+                self[key] = self.later[key]()
+                del self.later[key]
+            return self[key]
+
+
 class Helper:
     """knowledge: this repository's folder; os_ui: AgOpenOS's pages; app_i18n: the guidance program's languages;
     speech: a file {"program": ..., "model": ..., "address": "https://..."} of what turns speech into text on the machine and on the
@@ -179,11 +194,21 @@ class Helper:
                 shown[e["id"]] = e | {"ask": text["ask"], "parts": filled, "en": fell and lang != "en"}
         why = self._read("why", lang)
         orders = self._read("deeds", lang)
-        kept = {"stamp": stamp, "orders": orders, "deeds": deeds.Deeds(orders, lang), "fit": fit.Fit(self.fit, self._read("fit", lang), lang), "sums": sums.Sums(self._read("sums", lang), lang, orders.get("count", [])), "also": {i: x["also"] for i, x in know.items() if "also" in x}, "shown": shown, "why": {c: p for c, x in why.items() if (p := texts.parts(x, own, app))}, "app": app,
-                "panel": self._read("panel", "en") | self._read("panel", lang), "asked": {"".join(search.words(a)) for e in know.values() for a in e.get("ask", [])}, "index": search.Index({i: e["ask"] for i, e in shown.items()}, [i for i, e in shown.items() if e["topic"] in PROGRAM])}
+        asked = [a for e in know.values() for a in e.get("ask", [])]
+        later = {"deeds": lambda: deeds.Deeds(orders, lang), "asked": lambda: {"".join(search.words(a)) for a in asked},
+                 "index": lambda: search.Index({i: e["ask"] for i, e in shown.items()}, [i for i, e in shown.items() if e["topic"] in PROGRAM]),
+                 "fit": lambda: fit.Fit(self.fit, self._read("fit", lang), lang), "sums": lambda: sums.Sums(self._read("sums", lang), lang, orders.get("count", []))}
+        kept = Kept(later, {"stamp": stamp, "orders": orders, "also": {i: x["also"] for i, x in know.items() if "also" in x}, "shown": shown, "why": {c: p for c, x in why.items() if (p := texts.parts(x, own, app))}, "app": app,
+                "panel": self._read("panel", "en") | self._read("panel", lang)})
         # A machine speaks one, and a second screen maybe another: more than two are not kept in memory.
         self.kept = {l: k for l, k in [*self.kept.items()][-1:] if l != lang} | {lang: kept}
         return kept
+
+    def _ready(self, kept):
+        """Behind the answer to "open": somebody will ask something soon. Not for a language that is no longer kept."""
+        for key in [*kept.later]:
+            if any(k is kept for k in self.kept.values()):
+                kept[key]
 
     def _read(self, folder, lang, english=True):
         for code in (lang, "en")[:2 if english else 1]:
@@ -245,6 +270,8 @@ class Helper:
         if req.get("lang") == "sr" and isinstance(req.get("text"), str):
             req = req | {"text": req["text"].translate(said.LATIN)} | ({"doubt": [w.translate(said.LATIN) for w in req["doubt"] if isinstance(w, str)]} if isinstance(req.get("doubt"), list) else {})
         if do == "open":
+            if k.later:
+                threading.Thread(target=self._ready, args=(k,), daemon=True).start()
             topics = {t: [] for t in TOPICS}
             for e in k["shown"].values():
                 if e["topic"] in topics:            # small talk is answered, not offered

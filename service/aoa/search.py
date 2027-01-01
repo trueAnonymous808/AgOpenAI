@@ -2,6 +2,7 @@
 
 Words are cut into short pieces, so endings and small mistakes of typing or hearing do little harm, and pieces that stand in many
 entries count little. Nothing here knows a language; only what a word is differs between scripts."""
+import array
 import collections
 import math
 import re
@@ -35,42 +36,65 @@ def words(text):
     return out + [word] if word else out
 
 
-def pieces(text):
-    out = collections.Counter()
-    for w in words(text):
-        if DENSE.search(w):
-            for n in (1, 2):
-                for i in range(len(w) - n + 1):
-                    out[w[i:i + n]] += 1
-            continue
-        w = "^" + w + "$"
-        for n in (3, 4, 5):
-            for i in range(len(w) - n + 1):
-                # The beginning of a word says most about it.
-                out[w[i:i + n]] += 1.5 if i == 0 else 1
+def _cut(w):
+    """The pieces of one word, and how much each counts."""
+    if DENSE.search(w):
+        return [(w[i:i + n], 1) for n in (1, 2) for i in range(len(w) - n + 1)]
+    w = "^" + w + "$"
+    # The beginning of a word says most about it.
+    return [(w[i:i + n], 1.5 if i == 0 else 1) for n in (3, 4, 5) for i in range(len(w) - n + 1)]
+
+
+def _count(cut):
+    out = {}
+    for all_ in cut:
+        for k, n in all_:
+            out[k] = out.get(k, 0) + n
     return out
+
+
+def pieces(text):
+    return _count(map(_cut, words(text)))
 
 
 class Index:
     def __init__(self, asks, near=()):
         """asks: {id: [ways to ask]}; near: the ids that are asked for more often than the others"""
         self.near = set(near)
-        rows = [(i, pieces(a)) for i, ways in asks.items() for a in ways]
-        seen = collections.defaultdict(set)
-        for i, p in rows:
-            for k in p:
-                seen[k].add(i)
-        self.most = len(asks) + 1
-        self.weight = {k: math.log(self.most / len(ids)) for k, ids in seen.items()}
-        self.rows = [i for i, _ in rows]
+        self.rows = [i for i, ways in asks.items() for _ in ways]
         self.ways = collections.Counter(self.rows)
-        # For every piece the ways of asking that have it: only those are looked at.
-        self.where = collections.defaultdict(list)
-        for n, (_, p) in enumerate(rows):
-            v, size = self._vector(p)
+        self.most = len(asks) + 1
+        # The same words stand in many ways of asking: each is cut once.
+        cut, rows = {}, []
+        for ways in asks.values():
+            for a in ways:
+                rows.append(all_ := words(a))
+                for w in all_:
+                    if w not in cut:
+                        cut[w] = _cut(w)
+        # For every piece: in how many entries it stands, in how many ways of asking, and the entry where it was seen last.
+        seen = {}
+        for i, all_ in zip(self.rows, rows):
+            for k in {k for w in all_ for k, _ in cut[w]}:
+                if (x := seen.get(k)) is None:
+                    seen[k] = [1, 1, i]
+                else:
+                    if x[2] != i:
+                        x[0], x[2] = x[0] + 1, i
+                    x[1] += 1
+        self.weight = {k: math.log(self.most / x[0]) for k, x in seen.items()}
+        # For every piece the ways of asking that have it: only those are looked at. There are some 300,000, so they stand side by side as numbers, not as an object each:
+        # those of a piece begin at starts[place] and end where the next one's begin.
+        self.place, self.starts = {k: n for n, k in enumerate(seen)}, array.array("I", [0])
+        for x in seen.values():
+            self.starts.append(self.starts[-1] + x[1])
+        free = self.starts[:]
+        self.at, self.much = array.array("I", bytes(self.starts.itemsize * self.starts[-1])), array.array("d", bytes(8 * self.starts[-1]))
+        for n, all_ in enumerate(rows):
+            v, size = self._vector(_count(cut[w] for w in all_))
             for k, x in v.items():
-                if x:
-                    self.where[k].append((n, x / size))
+                j = free[p := self.place[k]]
+                self.at[j], self.much[j], free[p] = n, x / size, j + 1
 
     def _vector(self, p):
         # A piece that no entry has still counts in the length: a question about something else then fits nothing well.
@@ -82,8 +106,10 @@ class Index:
         q, long = self._vector(pieces(text))
         fits = collections.defaultdict(float)
         for k, x in q.items():
-            for n, y in self.where.get(k, ()):
-                fits[n] += x * y / long
+            if (p := self.place.get(k)) is not None:
+                a, b = self.starts[p:p + 2]
+                for n, y in zip(self.at[a:b], self.much[a:b]):
+                    fits[n] += x * y / long
         best, all_ = collections.defaultdict(float), collections.defaultdict(float)
         for n, s in fits.items():
             i = self.rows[n]

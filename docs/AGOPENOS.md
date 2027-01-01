@@ -7,7 +7,7 @@ Ready questions and "Why does it not steer?" are in AgOpenOS since 26.12.27.1. S
 
 | What | Where | Without it |
 |---|---|---|
-| 765 subjects, fitting, sums, small talk | Nothing: `service/aoa/` and `knowledge/` are copied whole, `mind.bin` has 58 MB now | |
+| 765 subjects, fitting, sums, small talk | Nothing: `service/aoa/` and `knowledge/` are copied whole, `mind.bin` has 58 MB now. The service takes about 60 MB with one language and 70 with two (35 and 45 before; measured on Windows), and answers `open` before what only a question needs is ready | |
 | The simulator at a word | `sim` in `AgronikaDeeds.make`, "Operating the machine" | These four are not offered |
 | The map nearer, farther, tilted, from above | `view`, the same place | These four are not offered |
 | "No turn comes by itself: the field has no boundary" | `bounded`, the same place | It is not said |
