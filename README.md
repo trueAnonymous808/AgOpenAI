@@ -1,9 +1,11 @@
 # AgOpenAI
 
+<img src="docs/sign.svg" width="72" align="right" alt="Agronika's sign">
+
 A helper for the farmer on the terminal of [AgOpenOS](https://github.com/trueAnonymous808/AgOpenOS): touch a ready question or type your own,
 in your own language, or say it. It explains and shows, and does what you ask for: "switch the steering on", "five centimetres to the right". It never does anything by itself, and changes a setting of the steering only when you touch the button for it.
 
-**It is in AgOpenOS since [26.12.27.1](https://github.com/trueAnonymous808/AgOpenOS/releases/tag/v26.12.27.1), behind the "?" at the left.** It works without internet. Free questions and what is wrong with the steering are in it since [26.12.28.1](https://github.com/trueAnonymous808/AgOpenOS/releases/tag/v26.12.28.1), speaking and listening since [26.12.29](https://github.com/trueAnonymous808/AgOpenOS/releases/tag/v26.12.29), working the program for you since [26.12.31.1](https://github.com/trueAnonymous808/AgOpenOS/releases/tag/v26.12.31.1). What it is to become: [PLAN-ASSISTANT.md](docs/PLAN-ASSISTANT.md).
+**It is in AgOpenOS since [26.12.27.1](https://github.com/trueAnonymous808/AgOpenOS/releases/tag/v26.12.27.1), behind Agronika's own sign at the left, the one in the picture.** Up to 26.12.31 it was a "?". It works without internet. Free questions and what is wrong with the steering are in it since [26.12.28.1](https://github.com/trueAnonymous808/AgOpenOS/releases/tag/v26.12.28.1), speaking and listening since [26.12.29](https://github.com/trueAnonymous808/AgOpenOS/releases/tag/v26.12.29), working the program for you since [26.12.31.1](https://github.com/trueAnonymous808/AgOpenOS/releases/tag/v26.12.31.1). What it is to become: [PLAN-ASSISTANT.md](docs/PLAN-ASSISTANT.md).
 
 | Part | State |
 |---|---|
@@ -16,9 +18,9 @@ in your own language, or say it. It explains and shows, and does what you ask fo
 | What a tape says of the joints | In AgOpenOS since 26.12.31.1: the driver measures the joints of three passes, types or says the numbers, and it works out how far beside the implement runs, sets the offset at a touch, and tells how much too far apart the passes lie. In the simulator, with a tape's error, 76 of 82 made-up tractors had more even joints with the offset it proposed, the other six were up to 1.3 cm more uneven (in the middle about 10 cm uneven before, 1.6 after). No real field yet: [steer/README.md](steer/README.md) |
 | Called by its name, "Agronika" | In AgOpenOS since 26.12.29, and off until the driver switches it on: in made cab noise it answers 95 of 100 calls in Hungarian and English, 89 in German, 100 in Polish, 90 in Ukrainian; other people open it less than once in an hour of talk. Made voices only: [PLAN-NAME.md](docs/PLAN-NAME.md) |
 | "Why does it not steer?" | Looks at what the program says at that moment. Tested with made-up states and in a virtual machine |
-| What the tractor check and the self-tuning found | In AgOpenOS since 26.12.28.1: three questions tell it in the driver's language, and a silent dot on the "?" shows that there is something new. It sets nothing. Tested with made-up findings only |
+| What the tractor check and the self-tuning found | In AgOpenOS since 26.12.28.1: three questions tell it in the driver's language, and a silent dot on the button shows that there is something new. It sets nothing. Tested with made-up findings only |
 | Asking by voice | In AgOpenOS since 26.12.29: touch a button and speak. On the machine itself, without internet, in 5 languages. Tried on a laptop with made voices and with recordings of volunteers; a tablet, a real microphone and a real cab are untried. Written, in no release: a recogniser that was taught with 20,000 more people, 1,200 of them Hungarian, noise, distance and bad microphones, which asks back when it hardly heard a word that decides, and says when it heard badly: [hear/README.md](hear/README.md), [TRIAL.md](docs/TRIAL.md), [AGOPENOS.md](docs/AGOPENOS.md) |
-| The "?" and its panel | Work in the browser with a made-up machine, and in AgOpenOS |
+| The button and its panel | Work in the browser with a made-up machine, and in AgOpenOS |
 | Operating the machine | In AgOpenOS since 26.12.31.1: 24 things such as steering, sections, a turn, the line, a flag and the simulator, by a word, by typing or at a touch, in all 33 languages. When it did not hear well it asks first, and it says "done" only when the program itself says so. Written, in no release, 13 more: one section by its number, the rows that are skipped in a turn, tram lines, always the nearest line, the line back to its place, and the map nearer, farther, from above and tilted. Tried in AgOpenWeb itself with its simulator, not on a tractor: [PLAN-DEEDS.md](docs/PLAN-DEEDS.md) |
 | Reading aloud | In AgOpenOS since 26.12.29: a spoken question is answered aloud, any other at a touch, in all 33 languages, on the machine alone. 22 languages have a voice that was taught by native speakers. A recogniser understands the made voices about as well as people; of people only one Hungarian heard them, and none in a cab: [PLAN-VOICE.md](docs/PLAN-VOICE.md) |
 | Small talk | Written, in no release: 25 things such as a greeting, thanks, a joke, a long day alone, each answered in a few ways |
@@ -29,7 +31,7 @@ No native speaker has checked the texts. Nothing has been tried in a real cab.
 
 ## Try it
 
-`python demo/demo.py` and http://localhost:5190/?lang=hu in a browser: a made-up machine to set by hand, and the "?" at the left. It is reached from this computer only.
+`python demo/demo.py` and http://localhost:5190/?lang=hu in a browser: a made-up machine to set by hand, and Agronika's sign at the left. It is reached from this computer only.
 AgOpenOS and AgOpenWeb must be beside this folder: the names of the buttons come from them.
 
 For the voices: `python trial/voices.py get voices hu`, and a file `speech.json` with `{"voices": "voices"}`; then `python demo/demo.py 5190 speech.json`. It needs ONNX Runtime and eSpeak NG,
