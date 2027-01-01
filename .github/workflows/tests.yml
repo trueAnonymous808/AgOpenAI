@@ -40,6 +40,10 @@ jobs:
   page:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        share: [1, 2, 3]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -50,8 +54,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node --test tests/cloud.test.mjs tests/listen.test.mjs tests/drive.test.mjs tests/mind.test.mjs tests/deeds.test.mjs
+      - if: matrix.share == 1
+        run: node --test tests/cloud.test.mjs tests/listen.test.mjs tests/drive.test.mjs tests/mind.test.mjs tests/deeds.test.mjs
         working-directory: AgOpenAI
-      # In a real browser, with a file as its microphone.
-      - run: node tests/panel.mjs
+      # In a real browser, with a file as its microphone. Some cases open four of them, so no more than two cases at once.
+      - run: node tests/panel.mjs ${{ matrix.share }}/3
         working-directory: AgOpenAI
+        env:
+          AT_ONCE: 2

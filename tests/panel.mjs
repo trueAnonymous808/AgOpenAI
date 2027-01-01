@@ -11,7 +11,7 @@
    Needs Chrome or Chromium (CHROME=...) and Python (PYTHON=...), and AgOpenOS and AgOpenWeb beside this folder. No account, no internet. */
 import assert from 'node:assert/strict';
 import { execFile, spawn } from 'node:child_process';
-import { existsSync, globSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, globSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import http from 'node:http';
 import { availableParallelism, constants, setPriority, tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -110,7 +110,9 @@ const FETCHED = new Set(['hu', 'en', 'fr', 'bg', 'ur'].map(lang => VOICE[lang].v
 
 /* One browser with one recording, one demo, one cloud. */
 async function stage({ sound, model, here = {}, voices = false }, act) {
-  const folder = mkdtempSync(join(tmpdir(), 'aoa-')), mic = join(folder, 'mic.wav'), where = join(folder, 'speech.json');
+  const folder = mkdtempSync(join(tmpdir(), 'aoa-')), mic = join(folder, 'mic.wav'), where = join(folder, 'speech.json'), began = Date.now();
+  // For a case that fails: when the recogniser was given something, and how long that was.
+  const heard = () => readdirSync(folder).filter(f => /^got\d+\.wav$/.test(f)).map(f => { const s = statSync(join(folder, f)); return `${((s.mtimeMs - began) / 1000).toFixed(1)} s: ${(s.size / 32000).toFixed(1)} s long`; });
   writeFileSync(mic, sound);
   const far = await serve(model);
   if (voices) for (const v of FETCHED) mkdirSync(join(folder, v));
@@ -122,7 +124,7 @@ async function stage({ sound, model, here = {}, voices = false }, act) {
     chrome = await browser(join(folder, 'profile'), mic);
     // What the driver agreed to earlier (kept) is there before the page starts.
     await act({ far, where, open: (lang, kept) => chrome.page(url + '?lang=' + lang, kept), chrome, said: () => { try { return readFileSync(join(folder, VOICE.hu.voice, 'said'), 'utf-8').trim().split('\n'); } catch { return []; } }, got: n => { try { return readFileSync(join(folder, `got${n}.wav`)); } catch { return null; } } });
-  } catch (e) { e.stack += '\n   ' + await chrome?.state(); throw e; } finally {
+  } catch (e) { e.stack += `\n   after ${((Date.now() - began) / 1000).toFixed(1)} s, heard [${heard().join(', ')}]\n   ` + await chrome?.state(); throw e; } finally {
     await chrome?.end(); demo.kill(); await far.end().catch(() => {});
     // The browser may hold its files a little longer. That is no fault of the page, and must not hide one.
     try { rmSync(folder, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); } catch (e) { console.log('left behind: ' + e.message); }
@@ -1226,23 +1228,24 @@ const CASES = {
     });
   },
   // "Agronika." What stands there stays, for the next word may be about it; and who waited for a slow machine has the full time to speak.
+  // On a busy computer the microphone opens after ten seconds or more, loses the first five, and the recogniser needs as long once again: the waits are long for that.
   async 'the name alone: the question stays, and there is time to say something'() {
     const says = (took, sound, kept, act, ...more) => stage({ sound, model: async () => assert.fail('it went out'), here: hears([took, 'Agronika.'], ...more) }, async ({ open, got }) => { const p = await open('hu', { 'aoa-name': 'yes' }); await act(p, got); });
     const typed = (p, words) => p.js(`t => { document.querySelector('.aoa-ask input').value = t; document.querySelector('.aoa-ask button').click(); }`, words), open_ = async p => { await p.click('#st-ask'); await p.at('.aoa-tile'); };
     await Promise.all([
-      says(0, wav([...still(9), ...NAME, ...still(3.5), ...ASKED, ...still(20)]), {}, async p => { await open_(p); await typed(p, 'Kapcsol be a kormányzást'); await until('asks', () => p.js(`() => !!document.querySelector('.aoa-shall')`)); await done(p, 'steer-on'); }, 'Igen.'),
-      says(0, wav([...still(11), ...NAME, ...still(3.5), ...ASKED, ...still(20)]), {}, async p => { await open_(p); await typed(p, 'Miért nem kormányoz a traktor?'); await until('an answer', () => p.js(`() => !!document.querySelector('.aoa-a')`)); await until('more of it', async () => (await p.text()).includes('És ha az sem segít?') && p.js(`() => !!document.querySelector('.aoa-a')`), 30000); }, 'És ha az sem segít?'),
+      says(0, wav([...still(12), ...NAME, ...still(3.5), ...ASKED, ...still(20)]), {}, async p => { await open_(p); await typed(p, 'Kapcsol be a kormányzást'); await until('asks', () => p.js(`() => !!document.querySelector('.aoa-shall')`)); await until('done', () => p.js(`t => document.querySelector('.aoa-did:not(.aoa-not) b')?.innerText === t`, DEEDS.deeds['steer-on'].did), 50000); }, 'Igen.'),
+      says(0, wav([...still(14), ...NAME, ...still(3.5), ...ASKED, ...still(20)]), {}, async p => { await open_(p); await typed(p, 'Miért nem kormányoz a traktor?'); await until('an answer', () => p.js(`() => !!document.querySelector('.aoa-a')`)); await until('more of it', async () => (await p.text()).includes('És ha az sem segít?') && p.js(`() => !!document.querySelector('.aoa-a')`), 50000); }, 'És ha az sem segít?'),
       // The light comes on after 2.6 s, in which nobody spoke: it stays on for the full six.
-      says(2.6, wav([...still(4), ...NAME, ...still(30)]), {}, async p => {
+      says(2.6, wav([...still(9), ...NAME, ...still(30)]), {}, async p => {
         await p.js(`() => { window.on = []; setInterval(() => { const b = document.querySelector('.aoa-mic').classList.contains('on'); if (!on.length ? b : on.at(-1)[1] !== b) on.push([performance.now(), b]); }, 20); }`);
-        await until('on, and off again', () => p.js('() => on.length === 4'), 40000); const [, , [a], [b]] = await p.js('() => on'); assert.ok(b - a > 5000, `${Math.round(b - a)} ms`); }),
+        await until('on, and off again', () => p.js('() => on.length === 4'), 60000); const [, , [a], [b]] = await p.js('() => on'); assert.ok(b - a > 5000, `${Math.round(b - a)} ms`); }),
       // The microphone is pulled out just then: it does not say that it listens while it can not.
-      stage({ sound: wav([...still(4), ...NAME, ...still(30)]), model: async () => assert.fail('it went out'), here: hears([2, 'Agronika.'], 'Igen.') }, async ({ open, got }) => {
+      stage({ sound: wav([...still(9), ...NAME, ...still(30)]), model: async () => assert.fail('it went out'), here: hears([2, 'Agronika.'], 'Igen.') }, async ({ open, got }) => {
         const p = await open('hu', { 'aoa-name': 'yes' }); await p.js(`() => { const real = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices), list = navigator.mediaDevices.enumerateDevices.bind(navigator.mediaDevices), N = MediaStreamAudioSourceNode; window.gone = false;
           const make = AudioContext.prototype.createMediaStreamSource; AudioContext.prototype.createMediaStreamSource = function (s) { window.stream = s; return make.call(this, s); };
           navigator.mediaDevices.enumerateDevices = async () => gone ? [] : list(); navigator.mediaDevices.getUserMedia = async c => { if (gone) throw new DOMException('none', 'NotFoundError'); return real(c); }; }`);
         await p.js(`() => { m.deaf = 'steering'; }`); await sleep(3600); await p.js(`() => { m.deaf = ''; }`);           // opened anew, so that the page's stream is known here
-        await until('called', () => got(0), 40000); await p.js(`() => { window.gone = true; const t = stream.getTracks()[0]; t.stop(); t.dispatchEvent(new Event('ended')); navigator.mediaDevices.dispatchEvent(new Event('devicechange')); }`);
+        await until('called', () => got(0), 60000); await p.js(`() => { window.gone = true; const t = stream.getTracks()[0]; t.stop(); t.dispatchEvent(new Event('ended')); navigator.mediaDevices.dispatchEvent(new Event('devicechange')); }`);
         await until('it says so', async () => (await p.text()).includes(HU.nomic), 15000); assert.equal(await listens(p), false);
         await p.js(`() => { window.gone = false; navigator.mediaDevices.dispatchEvent(new Event('devicechange')); }`); await p.click(MIC); await until('it listens again', () => listens(p));
       }),
@@ -1849,7 +1852,8 @@ else if (how === '--sent') await sent(rest);
 else if (how === '--steering') await steering(...rest);
 else {
   // Each case has a browser of its own. Too many at once, and the computer is so slow that a case misses what it waits for (AT_ONCE=2 for a busy one).
-  const todo = Object.entries(CASES).filter(([name]) => !how || name.includes(how)), results = [];
+  // 2/3: the second of three shares, for three machines.
+  const [, which, of] = /^(\d+)\/(\d+)$/.exec(how || '') || [], todo = Object.entries(CASES).filter(([name], n) => of ? n % of === which - 1 : !how || name.includes(how)), results = [];
   const one = async ([name, act]) => { try { await act(); console.log('ok   ' + name); return true; } catch (e) { console.log(`FAIL ${name}\n${e.stack}`); return false; } };
   await Promise.all(Array.from({ length: Number(process.env.AT_ONCE) || Math.max(3, Math.floor(availableParallelism() / 3)) }, async () => { while (todo.length) results.push(await one(todo.shift())); }));
   if (!results.length || results.includes(false)) process.exitCode = 1;
