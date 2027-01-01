@@ -17,6 +17,7 @@ SURE = 0.45         # one answer is shown at once only when it fits this well ..
 AHEAD = 1.8         # ... and so much better than the next. Otherwise the driver chooses.
 LONGEST = 300       # signs of a question
 BACK = 1.0          # seconds until the memory of a voice that was just stopped is surely back
+QUEUE = 12               # seconds that one waits for another that is being written down
 # What the network in the page (mind/, ui/mind.js) understood: the share of the likeliest meaning from which it is answered at once,
 # and from which another one is named beside it.
 CLEAR, ALSO = 0.5, 0.05
@@ -130,8 +131,8 @@ class Helper:
         today = time.strftime("%Y-%m-%d", time.gmtime())
         if self.day[0] != today:
             self.day = (today, secrets.token_hex(8))
-        # One at a time: there is one driver, and neither a slow connection nor the processor should carry two.
-        if not self.hearing.acquire(blocking=False):
+        # One at a time: there is one driver, and neither a slow connection nor the processor should carry two. What was said while the machine looked whether it was called waits for that.
+        if not self.hearing.acquire(timeout=QUEUE if way == "here" else 0):
             raise cloud.Away("failed")
         try:
             return local.hear(*to, sound, tie=os.path.join(self.ties, lang + ".bin")) if way == "here" else (cloud.hear(to, sound, lang, self.day[1]), [])
@@ -276,7 +277,7 @@ class Helper:
         asked = req.get("asked")
         if isinstance(asked, dict) and asked.get("id") in deeds.ALL and (yes := k["deeds"].answer(req["text"], asked["id"])) is not None:
             cm = asked.get("cm")
-            return {"deed": {"id": asked["id"], "cm": cm if type(cm) in (int, float) and 0 < cm <= deeds.MOST else None, "sure": True}} if yes else {"no": True}
+            return {"deed": {"id": asked["id"], "cm": cm if type(cm) in (int, float) and 0 < cm <= deeds.MOST else None, "sure": True}, "yes": True} if yes else {"no": True}
         plain = "".join(search.words(req["text"]))
         found = k["deeds"].heard(req["text"], bool(state.get("inches")), bool(state.get("sim")) if "simSpeed" in state else None, [d for d in req["doubt"] if isinstance(d, str)] if isinstance(req.get("doubt"), list) else (), state.get("view") is True)
         # What nearly sounds like an order, but is word for word one of the questions that are ready, is a question.

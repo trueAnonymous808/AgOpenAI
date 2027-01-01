@@ -7,6 +7,7 @@ In those files [a|b] stands for a or b, [|a] for a or nothing, and {n} for a len
 section"; "count" holds the words for 1 to 16: how many, then after "||" which one ("two||second")."""
 import itertools
 import re
+import unicodedata
 
 from . import said, search
 
@@ -43,25 +44,16 @@ NUMBER = {search.plain(w) for w in "nolu numara numaralı num no number nummer n
 # So far one section and more of them are the same word: "2 szakaszt". Where the word is another one, "2 секцию" can only be the second.
 ONE_FORM = {"hu": 99, "tr": 99, "gu": 99, "ur": 99, "ta": 99, "cs": 99, "lv": 99, "pl": 4}
 SIGN = r"(?<!\w)(?:n\.?\s?[º°]|n\.\s?o|no(?=\.)|(?<=section )no|nr|num|nro|č|št|br|бр|№|#)(?![^\W\d])\.?\s*(?=\d)"          # "no" alone is "not", too: "no 3 cm left"
-# "Switch on!" is a yes only where it was asked whether to switch on.
-YES_ON = {"bg": ("включвай", "включи"), "lt": ("įjunk",), "lv": ("ieslēdz",), "ru": ("включай", "включи"), "uk": ("вмикай", "увімкни")}
 # "5 cm too far left" tells where it is, and not where to go.
 TOO = {"bg": "твърде прекалено", "cs": "příliš moc", "da": "for", "de": "zu", "en": "too", "es": "demasiado", "et": "liiga", "fi": "liian", "fr": "trop", "gu": "વધારે વધુ", "hr": "previše", "hu": "túl túlságosan", "it": "troppo", "lt": "per", "lv": "pārāk",
        "nl": "te", "no": "for", "pl": "za zbyt", "pt": "demasiado demais", "pt-BR": "demais", "ro": "prea", "ru": "слишком", "sk": "príliš", "sl": "preveč", "sr": "previše", "sv": "för", "ta": "அதிகமாக அதிகம்", "tr": "fazla çok", "uk": "занадто надто", "ur": "زیادہ", "vi": "quá"}
 # The same where it takes more than one word, or where the word alone stands in an order, too.
 TOO_IN = {"ja": ("すぎ", "過ぎ"), "zh-Hans": ("太", "过于", "偏左", "偏右"), "de": ("zu weit", "zu sehr", "zu viel"), "da": ("for langt", "for meget"), "no": ("for langt", "for mye"), "lt": ("per toli", "per daug"), "vi": ("quá xa", "quá nhiều")}
 MAYBE_TOO = {"vi": re.compile(r"\bquá\b")}            # "too", but for its accent the same as "to the"
-METRES = re.compile(r"(?<![^\W_])\d[\dp]* ?(?:m|mm|km|dm)(?![^\W\u3000-\u9fff])")           # with these it is no number of centimetres
-# "Shall I switch the steering off?" - "Stop!" There it is a yes; to anything else it is a no.
-STOPS = {"".join(search.words(w)) for w in "stop|stopp|стоп|seis|para|pára|pare|állj|állj le|állj meg|dur|halt|arrête|止めて|止まれ|やめて|停|停下|停止|روکو|રોકો|நிறுத்து|dừng|dừng lại".split("|")}
+METRES = re.compile(r"(?<![^\W_])\d[\dp]* ?(?:(?:m|mm|km|dm|м|мм|км|дм)(?![^\W\u3000-\u9fff])|(?:米|公尺|毫米|公里|千米|分米|メートル|ミリ|キロ)|(?:મી|મીમી|કિમી|மீ|மிமீ|கிமீ|میٹر|ملی|کلو)(?![\w\u0900-\u0dff]))")           # with these it is no number of centimetres
 RUNS = {"steer-off", "sections-off", "section-off", "turns-off", "sim-stop"}             # what ends by it
 AGAINST = {d: d[:-2] + "off" if d.endswith("-on") else d[:-3] + "on" for d in ALL if d.endswith(("-on", "-off")) and d != "skip-off"} | {"sim-go": "sim-stop", "sim-stop": "sim-go"}
-FEW = 33                 # a word that stands in less than one of so many ways of a deed is no short name for it
-# "It", and what else is said beside a short answer: "stop it", "schalt es jetzt aus".
-IT = set(search.words("it them that now es sie das jetzt sofort le la les ça lo los las ahora ya li adesso subito o a os as isso agora det den de nu nå straks genast het ze meteen to ho je ji jej go je teraz hned natychmiast ga ih odmah jih takoj seda ezt azt most rögtön azonnal "
-                      "его ее её их это сейчас его його її їх це зараз го я ги това сега se nyt heti see seda nüüd kohe îl o acum tai jį ją dabar to viņu tagad tūlīt onu bunu şimdi hemen nó ngay اسے اب இதை இப்போ તેને આને હવે"))
-IN_SHORT = {"ja": {"on": "オン オンにして オンにする 入れて 入れ つけて 開始 開始して".split(), "off": "オフ オフにして オフにする 切って 切る 停止して 解除 解除して 消して".split()},         # where no words stand apart
-            "zh-Hans": {"on": "开 打开 开启 启动 接通".split(), "off": "关 关掉 关闭 关上 停掉 断开".split()}}
+PART = re.compile(r"[,.!?;:，。！？、،۔।]+(?:\s+|(?=[^\s\d])|$)")           # between "no" and "stop it"
 SEVERAL = ("个", "個", "段", "分段", "つ")
 LONG = "0n"              # stands for a length
 NEARLY = 2               # signs: so little apart, two words sound nearly the same
@@ -71,6 +63,11 @@ def ways(text):
     """Every sentence that a line with [a|b] in it stands for."""
     parts = re.split(r"\[([^\]]*)\]", text)
     return [" ".join("".join(p).split()) for p in itertools.product(*(p.split("|") if i % 2 else [p] for i, p in enumerate(parts)))]
+
+
+def signs(text):
+    """Only what is heard of a text, with its accents: "Không, đừng!" is "khôngđừng"."""
+    return "".join(c for c in unicodedata.normalize("NFC", text).lower() if c.isalnum() or unicodedata.category(c)[0] == "M")
 
 
 def off(a, b, most):
@@ -132,15 +129,22 @@ class Deeds:
         self.vocabulary = {w for _, kept in self.ways.values() for w in kept} - {LONG}
         self.forms = self.vocabulary | set(search.words(AGAIN.get(lang, "")))
         self.too = set(search.words(TOO.get(lang, ""))) - self.vocabulary - set(self.drop)
-        self.short = {}                  # the ways of one deed, as words, made when they are first needed
-        self.yes_on = {"".join(search.words(w)) for w in YES_ON.get(lang, ())}
         self.alike = {key: (deed, self._denied(kept)) for key, (deed, kept) in self.alike.items()}
         self.near_by = {}                # the same by what is quickly looked at: which "not" and how many signs; and for each its different signs, as bits
         self.bits = {c: 1 << i for i, c in enumerate(sorted({c for key in self.alike for c in key}))}
         for key, (deed, nots) in self.alike.items():
             self.near_by.setdefault((nots, len(key)), []).append((sum(self.bits[c] for c in set(key)), key, deed))
         self.answers = {w: yes for name, yes in (("yes", True), ("no", False)) for text in know.get(name, []) for w in ("".join(search.words(text)), "".join(self._kept(search.words(text)))) if w}
-        self.it = IT - set(self.answers)
+        # What is said when it asks: yes, no, and in short on, off and stop. By heart, each of them whole: of "leave it" and "keep steering" nothing may be left over that sounds like "switch it off".
+        short = know.get("short", {})
+        self.also = [[*search.words(w)] for w in short.get("also", [])]
+        self.replies, self.plain = {}, {}
+        for name, all_ in [*((n, short.get(n, [])) for n in ("stop", "on", "off")), *((n, know.get(n, [])) for n in ("no", "yes"))]:
+            for text in all_:
+                for way in ways(text):
+                    meant = self.replies.setdefault(signs(way), name)
+                    for key in {"".join(search.words(way)), "".join(self._kept(search.words(way)))} - {""}:
+                        self.plain[key] = meant if self.plain.get(key, meant) == meant else None       # without its accents "dừng", stop, is "đừng", don't
         self.far = {deed for key, (deed, _) in self.ways.items() if LONG in key and deed not in COUNTED}             # those that a length belongs to
         self.denies = {key: self._denied(kept) for key, (_, kept) in self.ways.items()}
         joined = lambda w: " ".join(search.words(w))
@@ -169,46 +173,51 @@ class Deeds:
 
     def answer(self, text, asked=None):
         """True for a plain yes, False for a plain no, None for anything else. asked: the deed that it was asked about."""
-        words = search.words(text)
-        if asked and asked.endswith(("-on", "-off")) and "".join(words) in self.yes_on:
-            return asked.endswith("-on")
-        if asked and STOPS & {"".join(words), "".join(self._kept(words)), "".join(w for w in words if w not in self.it)}:
-            return asked in RUNS
-        whole = self.answers.get("".join(words), self.answers.get("".join(self._kept(words)) or None))
-        if whole is None and words and len(each := {self.answers.get(w) for w in words}) == 1:
-            whole = each.pop()
-        if not whole and asked in RUNS and (m := re.match(r"\W*(\w+)\s*[,.!，。！،]\s*(.+)", text)) and self.answers.get("".join(search.words(m[1]))) is False and (self.answer(m[2], asked) or self.ways.get("".join(self._kept(search.words(m[2]))), ("",))[0] == asked):
-            return True                     # "No, stop it!" means the steering, and not the question
-        if whole is None and asked in AGAINST:
-            whole = self._in_short(words, asked)
-            # "Yes, stop", "yes, switch it off"
-            if whole is None and any(self.answers.get("".join(words[:i])) for i in range(1, len(words))):
-                whole = any(self.answers.get("".join(words[:i])) and (asked in RUNS and STOPS & {"".join(words[i:]), "".join(w for w in words[i:] if w not in self.it)} or self._in_short(words[i:], asked)) for i in range(1, len(words))) or None
-        return whole
-
-    def _in_short(self, words, asked):
-        """"Off", "switch off" when it was asked whether to switch the steering off: True; "switch on": False; None when it is neither, or could be both ("the steering")."""
-        if self.dense:
-            kept, on = "".join(words), asked.endswith("-on") or asked == "sim-go"
-            return on if kept in IN_SHORT[self.lang]["on"] else not on if kept in IN_SHORT[self.lang]["off"] else None
-        own = self._words_of(asked) | self._words_of(AGAINST[asked])
-        kept = [w for w in self._kept(words) if w in own or w not in self.it]
-        if not kept or self._denied(kept) or asked in MOVES and any(w.startswith(TWIN) for w in kept):
+        said = self._reply(text)
+        parts = [said] if said else [self._reply(p) for p in PART.split(text) if search.words(p)]
+        if not self.dense and (len(parts) == 1 and parts[0] is None or len(parts) > 1 and None in parts):           # "yes switch it off", "ja ja": without a comma
+            words = PART.sub(" ", text).split()
+            two = next(([a, b] for i in range(1, len(words)) if (a := self._reply(" ".join(words[:i]))) in ("yes", "no") and (b := self._reply(" ".join(words[i:])))), None)
+            if two and len(parts) == 1 and two[0] == "no" and two[1] not in ("yes", "no") and self.nots & set(search.words(words[0])):
+                return None                 # "не выключай": is it "no, switch it off", or "do not"?
+            parts = two or parts
+        if not parts:
             return None
+        means = {"yes": True, "no": False} | ({"stop": asked in RUNS} if asked else {"stop": False})
+        if asked in AGAINST:
+            means |= {"on": asked.endswith("-on") or asked == "sim-go", "off": asked.endswith("-off") or asked == "sim-stop"}
+        if None in parts and parts[0] in ("yes", "no") and (first := PART.search(text)) and (rest := text[first.end():]).strip():
+            deed = self._heard(rest, False, None, True)
+            deed = deed["id"] if deed and deed["sure"] else None
+            # "No, leave it on", "no, keep steering": whatever it is, it is no yes. An order behind it is looked at as one; "yes, switch the steering off" and "no, stop steering" say the same as was asked.
+            if deed == asked and (parts[0] == "yes" or asked in RUNS):
+                return True
+            return False if parts[0] == "no" and (deed is None or asked in RUNS and deed == AGAINST[asked]) else None
+        got = [means.get(p) for p in parts]
+        if None in got:
+            return None
+        if len(set(got)) == 1:
+            return got[0]
+        # "No, stop it!" and "no, switch it off!" mean the steering, and not the question. Nothing is started that way, and "yes, switch it on" is no answer to whether it is to be switched off.
+        return True if asked in RUNS and parts[0] == "no" and all(got[1:]) else None
 
-        def part_of(deed):
-            if deed not in self.short:
-                self.short[deed] = [way for d, way in self.ways.values() if d == deed]
-            for way in self.short[deed]:
-                left = iter(way)
-                if len(kept) <= len(way) and all(w in left for w in kept):
-                    return True
-            return False
-
-        yes, no = part_of(asked), part_of(AGAINST[asked])
-        if yes and asked in MOVES and not any(sum(w in way for way in self.short[asked]) * FEW >= len(self.short[asked]) for w in kept if w not in self._words_of(AGAINST[asked])):
-            return None                     # a small word of one way only, "by" of "by yourself", starts nothing
-        return None if yes == no else yes
+    def _reply(self, text):
+        """Which of the short answers it is, the whole of it: "yes", "no", "on", "off", "stop"; or None."""
+        if said := self.replies.get(signs(text)):
+            return said
+        words = search.words(text)
+        for known in (words, self._kept(words)):
+            if (key := "".join(known)) in self.plain:
+                return self.plain[key]
+        for more in self.also:
+            for i in range(len(words) - len(more), -1, -1):
+                if words[i:i + len(more)] == more:
+                    words = words[:i] + words[i + len(more):]
+        for known in (words, self._kept(words)):
+            if said := self.plain.get("".join(known)):
+                return said
+        each = {self.plain.get(w) for w in words}
+        return each.pop() if len(each) == 1 else None
 
     def _words_of(self, deed):
         return {w for d, way in self.ways.values() if d == deed for w in way}
@@ -220,10 +229,12 @@ class Deeds:
 
     def nearly_off(self, text, asked, doubt):
         """"Switch it on" was heard, one word of it hardly, and with another word that sounds nearly like it the same would be "off"? "Kapcsold be" and "kapcsold le" are one sign apart. Only for what starts something."""
-        words, doubt = self._words(text), {w for d in doubt for w in self._words(d)}
-        if asked not in MOVES or self.dense or not self._in_short(words, asked):
+        if asked not in MOVES or self.dense or self._reply(text) != "on":
             return False
-        return any(self._in_short([*words[:i], other, *words[i + 1:]], asked) is False for i, word in enumerate(words) if word in doubt for other in self.vocabulary if other != word and (off(other, word, NEARLY) <= NEARLY or len(word) > SMALL and other.endswith(word)))          # of "deactivate" the beginning may not have been heard
+        words, doubt = search.words(text), {w for d in doubt for w in search.words(d)}
+        others = {w for d in ("steer-off", "sections-off") for deed, way in self.ways.values() if deed == d for w in way} | {w for key in self.replies if self.replies[key] in ("off", "stop") for w in (search.plain(key),)}
+        return any(self._reply(" ".join([*words[:i], other, *words[i + 1:]])) in ("off", "stop") for i, word in enumerate(words) if word in doubt for other in others
+                   if other != word and (off(other, word, NEARLY) <= NEARLY or len(word) > SMALL and other.endswith(word)))          # of "deactivate" the beginning may not have been heard
 
     def _denied(self, kept):
         """Which "not" is in it. With another one it is no slip of the ear or the finger, but the opposite."""

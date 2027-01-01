@@ -2,6 +2,7 @@
 import re
 
 from .said import HALF, NUMBERS, fold
+from .tally import SAID, Tally, han
 
 _small = {lang: [[w for w, n in all_.items() if n == one] for one in range(20)] for lang, all_ in NUMBERS.items()}
 # "Fifteen hundred", "tizenötszáz" and "fünfzehnhundert" are as usual as "one thousand five hundred".
@@ -53,7 +54,7 @@ STRANGE = {"": "bushel bu. hundredweight cwt quintal", "en": "sack bag bale barr
            "es": "saco costal fanega bala paca alpaca fardo remolque rollo arroba", "it": "sacc ball rotoball rimorchi carr rotol", "pt": "saco fardo bala rolo reboque carrada", "pt-BR": "fardo bala rolo reboque carreta carga caminhão caminhões bag", "ro": "sac balot remorc rulou rulo", "nl": "zak baal balen kar wagen aanhanger rol", "da": "sæk balle rundballe vogn læs anhænger rulle",
            "no": "sekk ball rundball henger lass vogn rull", "sv": "säck bal rundbal vagn lass släp rulle", "fi": "säkki säkk säke paali paal pyöröpaal kärry peräkärry kuorma", "et": "kott koti kotti pall haagis haagist käru koorem koorma rull", "lt": "maiš bal ryšul rulon priekab", "lv": "mais ķīp rull piekab", "pl": "worek work bel bal balot przyczep kostk", "cs": "pytel pytl balík vlek přívěs valník fůr fur",
            "sk": "vrece vriec vreci balík príves vlečk fúr", "sl": "vreč bal prikolic", "hr": "vreć bal prikolic", "sr": "vreć džak bal prikolic", "bg": "чувал бал ремарке рул", "ru": "мешк мешок тюк рулон прицеп телег", "uk": "мішк мішок тюк рулон причіп причеп", "tr": "çuval torba balya römork rulo kasa", "gu": "ગુણી થેલ ગાંસડી ટ્રોલી ટ્રેલર", "ta": "மூட்டை கட்டு டிரெய்லர் டிராலி", "ur": "بوری بورے گٹھ گانٹھ ٹرالی ٹریلر",
-           "vi": "bao kiện cuộn rơmoóc rơ-moóc", "ja": "袋 ロール 梱包 トレーラー 台", "zh-Hans": "袋 包 捆 卷 车 拖车 筐"}
+           "vi": "xe bao kiện cuộn rơmoóc rơ-moóc", "ja": "袋 ロール 梱包 トレーラー 台", "zh-Hans": "袋 包 捆 卷 车 拖车 筐"}
 STRANGE = {lang: re.compile(r"\s*-?\s*(?:" + "|".join(sorted({w.replace(".", r"\.") for w in map(fold, f"{STRANGE['']} {all_}".split())}, key=len, reverse=True)) + (")" if lang in ("ja", "zh-Hans") else r")(?! nhieu)[\w\u0900-\u0dff]{0,5}(?![\w\u0900-\u0dff])")) for lang, all_ in STRANGE.items()}
 # From so much to so much: neither of the two.
 TO = {"en": "to", "de": "bis", "fr": "a", "es": "a", "it": "a", "pt": "a", "pt-BR": "a", "ro": "la", "nl": "tot", "da": "til", "no": "til", "sv": "till", "pl": "do", "cs": "az", "sk": "az", "sl": "do", "hr": "do", "sr": "do", "bg": "до", "ru": "до", "uk": "до", "lt": "iki", "lv": "lidz", "et": "kuni", "tr": "ila", "vi": "den", "ja": "から", "zh-Hans": "到|至", "gu": "થી", "ta": "முதல்", "ur": "سے"}
@@ -69,6 +70,8 @@ MIDST = {lang: tuple(map(fold, w)) for lang, w in MIDST.items()}
 MIDST_AFTER = {"hu": ("es", "kozott|kozotti|kozt"), "et": ("ja", "vahel"), "fi": ("ja", "valilla|valissa|valilta"), "tr": ("ile|ve", "arasinda|arasi"), "ja": ("と", "の間"), "zh-Hans": ("和|与", "之间"), "gu": ("અને", "વચ્ચે"), "ta": ("மற்றும்", "இடையே|இடையில்"), "ur": ("اور", "کے درمیان")}
 MIDST_AFTER = {lang: tuple(map(fold, w)) for lang, w in MIDST_AFTER.items()}
 NO_UNIT = "?"
+# "400 in length", "80000 in 75 cm", "400 in der Länge" are no inches: "in" is one only where nothing goes on, or what one measures in inches.
+INCH = re.compile(r"\s*(?:$|[,.;:!?)/]|(?:x|by|and|or|plus|wide|long|high|tall|deep|apart|across|spac\w*|row\w*|nozzle\w*|rain\w*|of rain|per|pro)(?!\w))")
 # Two measures one behind the other that are one: "1 minute 12 seconds", "2 m 50 cm".
 JOINED = {("h", "min"): 1 / 60, ("min", "s"): 1 / 60, ("m", "cm"): 0.01, ("ft", "in"): 1 / 12, ("t", "kg"): 0.001, ("km", "m"): 0.001}
 # What stands behind it without a unit: "2 m 50", "6 foot 6", "1 km 200", "1 min 12". {unit: (the unit of it, how it is written, no more than so many of the first)}
@@ -195,6 +198,7 @@ class Units:
         small = {fold(w): n for w, n in (small or {}).items()} if lang not in SPOKEN else {}
         edge = (r"(?<![一二三四五六七八九十百千两〇\d])", "") if lang in DENSE else (r"(?<!\w)", r"(?!\w)")
         self.small = (re.compile(f"{edge[0]}(?:{'|'.join(sorted(map(re.escape, small), key=len, reverse=True))}){edge[1]}"), small) if small else None
+        self.tally = Tally(lang) if lang in SAID else None
         for unit in signs:
             for w in {fold(unit), *map(fold, words.get(unit, ())), *(digits(w, lang).strip() for w in words.get(unit, ()) if " " in w)}:    # "auf einen Hektar" is read as "auf 1 hektar"
                 whole = len(w) <= 3 or w == fold(unit) and w not in map(fold, words.get(unit, ()))              # "10 holdra" is 10 hold
@@ -203,7 +207,9 @@ class Units:
 
     def _at(self, text, at):
         """(unit, where its word ends) of the unit that is named there."""
-        unit, end = next(((u, m.end()) for _, u, p in self.all if (m := p.match(text, at))), (None, at))
+        if self.lang == "ro" and (of := re.compile(r"\s+de(?=\s)").match(text, at)):          # "25 de hectare"
+            at = of.end() if any(p.match(text, of.end()) for _, _, p in self.all) else at
+        unit, end = next(((u, m.end()) for _, u, p in self.all if (m := p.match(text, at)) and not (u == "in" and m[0].strip() == "in" and not INCH.match(text, m.end()))), (None, at))
         if unit is None and (m := STRANGE.get(self.lang, STRANGE[""]).match(text, at)):
             return NO_UNIT, m.end()
         if unit and "/" not in unit and (over := re.compile(r"\s?/\s?(?=[^\W\d])").match(text, end)) and next((u for _, u, p in self.all if p.match(text, over.end())), None) not in self.areas:
@@ -221,10 +227,20 @@ class Units:
             return f"{small[m[0]]}" if half or small[m[0]] > 1 and (unit or any(text[:m.start()].rstrip().endswith(w) for w in BEFORE.get(lang, ()))) else m[0]
         return pattern.sub(number, text)
 
+    def figures(self, text, ranges=False, lang=None):
+        """The folded text with the numbers in it as digits."""
+        lang = lang or self.lang
+        if self.small or self.tally:
+            text = fold(text.replace("-", "\u00ac")).replace("\u00ac", "-")
+            unit = lambda t, at: self._at(t, at)[0]
+            text = self.tally.figures(text, unit) if self.tally else han(text, lang, unit) if lang in DENSE else text
+            text = self._letters(text, lang) if self.small else text
+        return digits(text, lang, ranges)
+
     def read(self, text, lang, signed=False, ranges=True, apart=()):
         """(the text with its numbers in digits, [(number, unit or None, where it begins, where it ends)] in the order in which they were said). signed: "minus five" is less than nothing.
         ranges: "5-6" is neither, and both where it is signed. apart: pairs of units that are two measures this time, "1 km and 200 m"."""
-        text, out, end = digits(self._letters(fold(text.replace("-", "\u00ac")).replace("\u00ac", "-"), lang) if self.small else text, lang, ranges), [], 0
+        text, out, end = self.figures(text, ranges, lang), [], 0
         for words, n in PIECES.get(lang, {}).items():
             text = re.sub(("" if lang in DENSE else r"(?<!\w)(?:1 )?") + f"(?:{words})", lambda m: f"{n} " if self._at(m.string, m.end())[0] and not re.search(r"\d$", m.string[:m.start()].rstrip()) else m[0], text)
         for m in re.finditer(rf"((?<!\S)[-−–]\s?|(?:{MINUS})\s*)?{START}(\d+(?:\.\d+)?)" if signed else rf"(){START}(\d+(?:\.\d+)?)", text):
@@ -232,7 +248,7 @@ class Units:
                 continue
             unit, end = self._at(text, m.end())
             n = float(m[2])
-            if unit and n == int(n) and (half := re.compile(HALF.get(lang, "(?!)") + ("" if lang in DENSE else ENDS_WORD)).match(text, end)):          # "2 hectares et demi"
+            if unit and n == int(n) and (half := re.compile(HALF.get(lang, "(?!)") + ("" if lang in DENSE else ENDS_WORD)).match(text, end)) and not (half[0].endswith("po") and re.match(r"\s+[^\W\d]", text[half.end():])):          # "2 hectares et demi"; "12 hektara i po hektaru 180 kila" is no half
                 n, end = n + 0.5, half.end()
             if out and (out[-1][1], unit) not in apart and (part := JOINED.get((out[-1][1], unit))) and n * part < 1 and re.fullmatch(r"\s*(?:\w{1,3}\s+)?" if unit in ("min", "s") else r"\s*", text[out[-1][3]:m.start()]):
                 out[-1] = (out[-1][0] + n * part, out[-1][1], out[-1][2], end)

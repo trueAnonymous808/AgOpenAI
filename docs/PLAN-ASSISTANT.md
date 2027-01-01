@@ -60,6 +60,11 @@ then read and marked: *right* when all of it was there and nothing in it was fal
 Among the false ones were mouldy hay for horses, boiling the poison out of green potatoes, and a tree felled without a hinge. An answer like that is worse than none, so none of these speaks on the farm. They are slow,
 too: the smallest of them, on six cores of a desktop processor, begins after half a second to two seconds and needs 4 to 15 for the whole answer. What is answered instead is what was written and checked beforehand.
 
+A third way was to look the answer up instead of making it up: the 60,000 most read articles of the Hungarian Wikipedia, cut into 593,531 pieces, searched by words and by meaning (multilingual-e5-small, on the machine).
+For "when was the battle of Mohács", "above how many degrees is it a fever" or "how does a diesel engine work" the piece that is found says it. But only about 14 of the 100 questions are of that kind: how many days a sow
+carries, when to prune a peach, how to sharpen a chain saw or what to do with a bloated cow stands in no encyclopedia, and what is found instead is a mouflon, a wood-cutter's film or a virus. How near a piece is to the question
+does not tell the two apart (0.84 to 0.92 for both), so the helper could not know when to be silent. It is not built in either.
+
 ## The order
 
 1. Hearing (points 1 to 3): without it the rest is of no use. How far it is: [hear/README.md](../hear/README.md).

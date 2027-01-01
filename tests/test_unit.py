@@ -514,11 +514,23 @@ class SpokenHere(unittest.TestCase):
         said(("▁K", 0.7, "true"), ("apcsold", 0.99, "false"), ("▁be", 0.6, "true"), ("▁a", 0.7, "true"), ("▁kontúr", 0.99, "true"), ("ezt", 0.4, "false"))
         self.assertIs(self.ask(act=True)["dim"], True)
 
+    def test_the_order_waits_while_a_call_is_looked_at(self):
+        """The radio seemed to call it, and the driver spoke just then: "the helper does not answer" was the answer to a clear order."""
+        self.does("time.sleep(1)\nprint('Kapcsold be a kormányzást.')")
+        out = []
+        radio = threading.Thread(target=lambda: out.append(self.ask(called=True)))
+        radio.start()
+        while not self.h.hearing.locked():
+            time.sleep(0.01)
+        self.assertEqual(self.ask(act=True)["deed"]["id"], "steer-on")
+        radio.join()
+        self.assertEqual(out, [{"called": False}])
+
     def test_a_yes_that_was_hardly_heard_is_no_yes(self):
         told = lambda word, p: self.does(f"print({word!r}); sys.stderr.buffer.write({f' p={p} plog=-0.5 word_start=true {chr(34)}{word}{chr(34)}{chr(10)}'.encode()!r})")
         asked = {"id": "steer-on", "cm": None}
-        for word, p, got in (("Csináld.", 0.9, {"heard": "Csináld.", "deed": asked | {"sure": True}}), ("Csináld.", 0.6, {"sorry": "nothing"}), ("Nem.", 0.6, {"heard": "Nem.", "no": True}),
-                             ("Igen.", 0.6, {"heard": "Igen.", "deed": asked | {"sure": True}})):
+        for word, p, got in (("Csináld.", 0.9, {"heard": "Csináld.", "deed": asked | {"sure": True}, "yes": True}), ("Csináld.", 0.6, {"sorry": "nothing"}), ("Nem.", 0.6, {"heard": "Nem.", "no": True}),
+                             ("Igen.", 0.6, {"heard": "Igen.", "deed": asked | {"sure": True}, "yes": True})):
             told(word, p)
             a = self.ask(act=True, asked=asked)
             self.assertEqual({n: x for n, x in a.items() if n != "dim"}, got, (word, p))

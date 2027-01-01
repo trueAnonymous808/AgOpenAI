@@ -14,7 +14,7 @@
 @keyframes aoa-voice { from { transform:scaleY(.55); } to { transform:scaleY(var(--most,2)); } } .aoa-sign path:nth-child(3) { --most:1.05; }
 @media (prefers-reduced-motion:reduce) { .aoa-live .aoa-sign path + path { animation:none; } }
 .aoa-button.aoa-news::after { content:""; position:absolute; top:-5px; inset-inline-end:-5px; width:14px; height:14px; border-radius:50%; background:#f2a33a; border:2px solid var(--panel,#161b24); }
-#aoa-panel[hidden],#aoa-note[hidden],#aoa-keys[hidden],.aoa-ask[hidden],.aoa-mic[hidden],.aoa-keyed[hidden],.aoa-calls[hidden],.aoa-quiet[hidden],.aoa-main[hidden] { display:none; }
+#aoa-panel[hidden],#aoa-note[hidden],#aoa-keys[hidden],#aoa-shield[hidden],.aoa-ask[hidden],.aoa-mic[hidden],.aoa-keyed[hidden],.aoa-calls[hidden],.aoa-quiet[hidden],.aoa-main[hidden] { display:none; }
 
 /* Its sign and its name. */
 .aoa-field { position:absolute; inset:0 0 auto; width:100%; height:150px; pointer-events:none; -webkit-mask-image:linear-gradient(transparent 8%,#000 38%,transparent 96%); mask-image:linear-gradient(transparent 8%,#000 38%,transparent 96%); }
@@ -114,6 +114,8 @@
 #aoa-note { position:absolute; z-index:4; top:72px; left:50%; transform:translateX(-50%); width:min(560px,calc(100% - 24px)); display:flex; gap:10px; padding:12px 12px 12px 22px;
   background:var(--panel,#161b24); color:var(--text,#e7eef9); border:2px solid var(--accent,#2f7fd1); border-radius:12px; box-shadow:0 4px 24px rgba(0,0,0,.5); }
 #aoa-note p { flex:1; margin:4px 0; }
+#aoa-shield { position:fixed; z-index:21; border-radius:50%; }
+#aoa-panel,#aoa-note,#aoa-keys,#aoa-shield,.aoa-button { touch-action:manipulation; }
 #aoa-keys { position:fixed; left:0; right:0; bottom:0; z-index:20; padding:8px; background:#0b0e14; border-top:1px solid var(--line,#2a3550); }
 #aoa-keys div { display:flex; justify-content:center; gap:6px; margin-bottom:6px; }
 #aoa-keys button { flex:1 1 0; min-width:0; max-width:110px; height:56px; padding:0; border:0; border-radius:6px; color:var(--text,#e7eef9); background:var(--raised,#1b2333); font-size:21px; }

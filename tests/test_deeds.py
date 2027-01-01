@@ -85,7 +85,7 @@ class Ways(unittest.TestCase):
 
     def test_stop_lets_go(self):
         """ "Shall I switch the steering off?" - "Stop!" It was taken for a "no", and the steering stayed on."""
-        for row in ("bg стоп|cs stop|da stop|de Stopp!|en Stop!|es ¡Para!|et stopp|fi seis|fr Stop !|hr stop|hu Állj!|it Stop!|lt stop|lv stop|nl Stop!|no stopp|pl stop|pt Pára!|pt-BR Para!|ro stop|ru стоп|sk stop|sl stop|sr stop|sv stopp|uk стоп|tr dur|ja 止めて|ja やめて|zh-Hans 停|"
+        for row in ("bg стоп|cs stop|da stop|de Stopp!|en Stop!|es ¡Para!|et stopp|fi seis|fr Stop !|hr stop|hu Állj!|it Stop!|lt stop|lv stop|nl Stop!|no stopp|pl stop|pt Pára!|pt-BR Para!|ro stop|ru стоп|sk stop|sl stop|sr stop|sv stopp|uk стоп|tr dur|ja 止めて|zh-Hans 停|"
                     "vi dừng lại|en No, stop it!|hu Nem, állj!|en Stop it.|en Yes, stop.|hu Igen, állj!|de Ja, stopp.").split("|"):
             lang, text = row.split(" ", 1)
             self.assertEqual([DEEDS[lang].answer(text, a) for a in ("steer-off", "sections-off")], [True, True], row)
@@ -93,6 +93,39 @@ class Ways(unittest.TestCase):
         self.assertIs(DEEDS["en"].answer("No! Stop steering!", "steer-off"), True)
         for lang, text in (("en", "No."), ("en", "Don't."), ("en", "Don't stop."), ("en", "Leave it."), ("hu", "Ne!"), ("hu", "Nem."), ("de", "Nicht ausschalten"), ("es", "No."), ("pt", "Não.")):
             self.assertIsNot(DEEDS[lang].answer(text, "steer-off"), True, text)
+
+    def test_leave_it_is_no_yes(self):
+        """"Shall I switch the steering off?" - "No, leave it." It was switched off: what was left of it sounded like one of the ways to say so."""
+        off = ("hu Kormányozz tovább!|hu Nem, kormányozz tovább!|hu Nem, hagyd azt|hu Tovább!|hu Majd!|en Do steer!|en Let me see|en No, let me see|en No, leave it on.|en Keep steering|pl Nie, zostaw go|pl Zostaw|ru Нет, оставь его|ru Брось!|ru Дальше!|ru Не выключай|uk Ні, залиш його|uk Далі!|bg Не, остави го|hr Ne, pusti ga|sr Ne, pusti ga|lt Ne, palik jį|lt Toliau!|"
+               "lv Nē, liec mierā|lv Tālāk!|et Ei, jäta see|es No, deja|de Nein, lassen|de Nicht ausschalten|tr Hayır, bırak|ur نہیں، چھوڑ دو|gu છોડી દો|no La meg se|vi Đừng!|vi Không, đừng!|vi Để đó|cs Nevypínej|ja いいえ|ja やめて|ja いいえ、やめて|zh-Hans 别关").split("|")
+        for row in off:
+            lang, text = row.split(" ", 1)
+            for asked in ("steer-off", "sections-off", "turns-off", "sim-stop"):
+                self.assertIsNot(DEEDS[lang].answer(text, asked), True, (row, asked))
+        for lang, text, asked in (("hu", "Fordulj meg automatikusan!", "turns-off"), ("en", "Do turn automatically", "turns-off"), ("vi", "Để đó", "sections-on"), ("en", "Let me see", "sim-go"), ("en", "Yes, later", "steer-on"), ("en", "No, switch it on", "steer-on")):
+            self.assertIsNot(DEEDS[lang].answer(text, asked), True, (lang, text))
+        for lang, text in (("en", "No, leave it."), ("hu", "Nem, hagyd azt"), ("pl", "Nie, zostaw go"), ("ru", "Нет, оставь его"), ("vi", "Không, đừng!"), ("vi", "Đừng!"), ("hu", "Nem, kormányozz tovább!"), ("de", "Nein, weiter so!")):
+            self.assertIs(DEEDS[lang].answer(text, "steer-off"), False, (lang, text))
+        for lang, text in (("en", "Please do."), ("en", "Do that"), ("vi", "Đúng"), ("vi", "Đúng rồi")):           # a plain yes, and no no
+            self.assertIs(DEEDS[lang].answer(text, "steer-on"), True, (lang, text))
+        for lang in LANGS:                   # an order with its "not" left out is no answer
+            for deed in ("steer-off", "sections-off", "turns-off"):
+                for way in [w for d, w in DEEDS[lang].ways.values() if d == deed][::7]:
+                    if (nots := set(DEEDS[lang].nots) & set(way)) and len(rest := [w for w in way if w not in nots]) > 1:
+                        self.assertIsNot(DEEDS[lang].answer(" ".join(rest), deed), True, (lang, rest))
+
+    def test_metres_in_other_writings_are_no_centimetres(self):
+        for lang, text in (("ru", "5 м влево"), ("uk", "5 м вліво"), ("bg", "5 м наляво"), ("zh-Hans", "向左移5米"), ("zh-Hans", "向左5毫米"), ("ja", "左に5メートル")):
+            self.assertIsNone(DEEDS[lang].heard(text), (lang, text))
+
+    def test_every_short_answer(self):
+        for lang, know in ORDERS.items():
+            for name in ("on", "off", "stop"):
+                for text in [w for t in know["short"][name] for w in deeds.ways(t)]:
+                    for more in ("", "!", ". " + text):
+                        got = [DEEDS[lang].answer(text + more, asked) for asked in ("steer-on", "steer-off", "contour-off", "line-left")]
+                        self.assertEqual(got, {"on": [True, False, False, None], "off": [False, True, True, None], "stop": [False, True, False, False]}[name], (lang, name, text + more))
+                        self.assertNotIn(DEEDS[lang].answer(text + more), (True,), (lang, text))
 
     def test_the_same_again_in_short(self):
         """Who is asked whether to switch off says "off", "switch off": the thing itself need not be said again. The opposite is a no."""
@@ -407,7 +440,7 @@ class Asked(unittest.TestCase):
 
     def test_shall_i(self):
         asked = {"id": "line-left", "cm": 5}
-        self.assertEqual(self.ask("Yes, please.", asked=asked), {"deed": {"id": "line-left", "cm": 5, "sure": True}})
+        self.assertEqual(self.ask("Yes, please.", asked=asked), {"deed": {"id": "line-left", "cm": 5, "sure": True}, "yes": True})         # and that it was only an answer: to a question that is closed by now it does nothing
         self.assertEqual(self.ask("No.", asked=asked), {"no": True})
         self.assertEqual(self.ask("Switch the steering off", asked=asked)["deed"]["id"], "steer-off")            # something else instead
         self.assertNotIn("deed", self.ask("Yes"))                       # nothing was asked

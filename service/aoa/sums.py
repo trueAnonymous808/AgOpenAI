@@ -6,7 +6,7 @@ import re
 
 from .aloud import front
 from .deeds import NOT, NOT_IN
-from .numbers import DENSE, DOT, NO_UNIT, WORD, Units, digits
+from .numbers import DENSE, DOT, MIDST, MIDST_AFTER, NO_UNIT, WORD, Units, digits
 from .said import fold
 
 # How much one of each is of the first.
@@ -27,12 +27,16 @@ RADII = [*map(fold, "radi|rayon|raggio|raza|raio|радиус|радіус|по�
 RADIUS = re.compile(r"(?<!\w)(?:" + "|".join(w for w in RADII if w != "半径") + ")|半径")          # half of what goes across
 # Words for putting one number in the place of another, beside "not": "400 instead of 300", "change 300 to 400".
 CHANGE = {"en": "instead|chang|correct|wrong|should be|it was|make the", "de": "statt|anstatt|falsch|ander|korrigier", "hu": "helyett|rossz|valtoztas|cserel|modosit|javits|ird at", "fr": "au lieu|faux|remplac|chang|corrig", "es": "en vez|en lugar|cambi|corrig", "it": "invece|sbagliat|al posto|cambi|corregg", "pt": "em vez|muda|mude|alter|troca|corrig", "pt-BR": "em vez|muda|mude|alter|troca|troque|corrig", "ro": "in loc|schimb|corect", "nl": "in plaats|verander|wijzig",
-          "da": "i stedet|aendr|ret ", "no": "i stedet|endre|rett ", "sv": "i stallet|istallet|andra|ratta", "pl": "zamiast|zmien|popraw", "cs": "misto|zmen|oprav", "sk": "namiesto|zmen|oprav", "sl": "namesto|spremen|poprav", "hr": "umjesto|promijen|isprav", "sr": "umesto|promen|isprav", "bg": "вместо|промен|поправ|смен", "ru": "вместо|измен|помен|исправ", "uk": "замість|змін|помін|виправ", "lt": "vietoj|pakeis|pataisy",
+          "da": "i stedet|aendr|ændr|ret ", "no": "i stedet|endre|rett ", "sv": "i stallet|istallet|andra|ratta", "pl": "zamiast|zmien|popraw", "cs": "misto|zmen|oprav", "sk": "namiesto|zmen|oprav", "sl": "namesto|spremen|poprav", "hr": "umjesto|promijen|isprav", "sr": "umesto|promen|isprav", "bg": "вместо|промен|поправ|смен", "ru": "вместо|измен|помен|исправ", "uk": "замість|змін|помін|виправ", "lt": "vietoj|pakeis|pataisy",
           "lv": "nevis|vieta|nomain|main|izlabo", "et": "asemel|muuda|paranda", "fi": "sijaan|sijasta|vaihda|muuta|korjaa", "tr": "yerine|degistir|duzelt|yap|yanlis", "gu": "બદલ|નહિ|ખોટ", "ta": "பதிலாக|மாற்ற|அல்ல|தவறு", "ur": "بجائے|بدل|غلط", "vi": "thay|đoi|sua|sai", "ja": "ではなく|じゃなく|でなく|代わり|変え|直し", "zh-Hans": "不是|而是|改成|改为|换成|代替"}
 # The beginnings of other words for how long, how wide and how high something is: "200 wide and 400 long".
-LIKE = {"bg": "дълъг дълг дълж|широк шир|висок висо", "cs": "dlouh delk|sirok sirk|vysok vysk", "da": "lang læng|bred|høj", "de": "lang läng|breit|hoch höh", "en": "long length|wide width|high height tall deep", "es": "larg longitud|anch|alt", "et": "pikk|lai|kõrg", "fi": "pitk pituu|leve|korke", "fr": "long|larg|haut", "gu": "લાંબ લંબ|પહોળ|ઊંચ",
-        "hr": "dug dulj duž|širok širin|visok visin", "hu": "hossz|széles|magas", "it": "lung|larg|alt", "ja": "長|幅 横|高", "lt": "ilg|plot plač|aukšt", "lv": "gar|plat|augst", "nl": "lang leng|breed bred|hoog hog", "no": "lang leng|bred brei|høy", "pl": "dług|szerok|wysok", "pt": "comprid compriment|larg|alt", "pt-BR": "comprid compriment|larg|alt", "ro": "lung|lat lăț|înalt înălț",
-        "ru": "длин|широк шири|высок высот", "sk": "dlh dĺž|širok šírk|vysok výšk", "sl": "dolg dolž|širok širin|visok višin", "sr": "dug duž|širok širin|visok visin", "sv": "lång läng|bred|hög höj", "ta": "நீள|அகல|உயர", "tr": "uzun boy|geniş eni|yüksek", "uk": "довж довг|широк шири|висок висот", "ur": "لمب|چوڑ|اونچ", "vi": "dài|rộng|cao", "zh-Hans": "长|宽|高"}
+LIKE = {"bg": "дълъг дълг дълж|широк шир шири|висок висо", "cs": "dlouh delk dél|sirok sirk šíř|vysok vysk výš", "da": "lang læng|bred tværs|høj", "de": "lang läng|breit quer|hoch höh",
+        "en": "long length lengthwise|wide width across broad breadth|high height tall deep", "es": "larg longitud|anch|alt", "et": "pikk|lai|kõrg", "fi": "pitk pituu|leve levy|korke korku", "fr": "long|larg|haut",
+        "gu": "લાંબ લંબ|પહોળ|ઊંચ", "hr": "dug dulj duž|širok širin|visok visin", "hu": "hossz|széles széle szélt kereszt|magas", "it": "lung|larg|alt", "ja": "長 縦 奥行|幅 横|高", "lt": "ilg|plot plač ploč ploci plat|aukšt aukšč",
+        "lv": "gar|plat|augst", "nl": "lang leng|breed bred|hoog hog", "no": "lang leng|bred brei|høy", "pl": "dług wzdłuż|szerok wszerz|wysok wzwyż", "pt": "comprid compriment extens|larg|alt",
+        "pt-BR": "comprid compriment extens|larg|alt", "ro": "lung|lat lăț|înalt înălț", "ru": "длин вдоль|широк шири поперек|высок высот вышин", "sk": "dlh dĺž|širok šírk naprieč|vysok výšk",
+        "sl": "dolg dolž|širok širin|visok višin", "sr": "dug duž|širok širin|visok visin", "sv": "lång läng|bred brett|hög höj", "ta": "நீள|அகல|உயர", "tr": "uzun boy|geniş eni enin enli en$|yüksek",
+        "uk": "довж довг завдовж вздовж|широк шири завширш впоперек|висок висот заввиш", "ur": "لمب طول طویل|چوڑ عرض|اونچ بلند", "vi": "dài|rộng ngang|cao", "zh-Hans": "长|宽|高"}
 LIKE = {lang: [set(map(fold, w.split())) for w in all_.split("|")] for lang, all_ in LIKE.items()}
 CHANGE = {lang: re.compile(("" if lang in DENSE else r"(?<!\w)") + f"(?:{fold(all_)})") for lang, all_ in CHANGE.items()}
 NOT_AFTER = {"tr", "ta", "gu", "ur", "ja"}            # "300 değil 400": the "not" stands behind what is wrong
@@ -40,15 +44,54 @@ INSTEAD = {"en": "instead of", "de": "statt|anstatt", "fr": "au lieu de", "es": 
            "hr": "umjesto", "sr": "umesto", "bg": "вместо", "ru": "вместо", "uk": "замість", "vi": "thay vi"}          # before the one that goes; in the others behind it
 INSTEAD_AFTER = {"hu": "helyett", "tr": "yerine", "lt": "vietoj", "lv": "vieta", "et": "asemel", "fi": "sijaan|sijasta", "gu": "બદલે|ના બદલે", "ta": "பதிலாக", "ur": "کی بجائے|کے بجائے", "ja": "の代わり|ではなく|じゃなく|でなく"}
 INTO = {"it": "in", "nl": "in", "de": "in", "ro": "in"}             # "cambia 300 in 400": no inches
-# "50 metres more" is not the new length, and of what it is more nobody said.
-MORE = {"en": "more|longer|wider|higher|less|shorter|narrower|add|plus|minus", "hu": "meg(?= \\d)|tobb|hosszabb|szelesebb|magasabb|kevesebb|rovidebb|keskenyebb|plusz|minusz|adj hozza", "de": "mehr|langer|breiter|hoher|weniger|kurzer|schmaler|plus|minus|dazu", "fr": "de plus|plus|moins|ajoute", "es": "mas|menos|anad|agreg|sum", "it": "in piu|piu|meno|aggiung",
-        "pt": "mais|menos|acrescent|adicion|som", "pt-BR": "mais|menos|acrescent|adicion|som", "ro": "mai mult|mai putin|mai lung|mai lat|adaug|plus|minus", "nl": "meer|langer|breder|hoger|minder|korter|smaller|erbij|plus|min", "da": "mere|laengere|længere|bredere|mindre|kortere|plus|minus|laeg|læg", "no": "mer|lengre|bredere|mindre|kortere|smalere|pluss|minus|legg til",
-        "sv": "mer|langre|bredare|mindre|kortare|smalare|plus|minus|lagg till", "pl": "wiecej|dluzsz|szersz|mniej|krotsz|wezsz|dodaj|plus|minus", "cs": "vic|vice|delsi|sirsi|min|mene|kratsi|uzsi|pridej|plus|minus", "sk": "viac|dlhsi|sirsi|menej|kratsi|uzsi|pridaj|plus|minus", "sl": "vec|daljs|sirs|manj|krajs|ozj|dodaj|plus|minus", "hr": "vise|duz|dulj|sir|manje|krac|uz|dodaj|plus|minus",
-        "sr": "vise|duz|sir|manje|krac|uz|dodaj|plus|minus", "bg": "повече|по-дълг|по-широк|по-малко|по-къс|добави|плюс|минус", "ru": "больше|длиннее|шире|меньше|короче|уже|добавь|плюс|минус|еще", "uk": "більше|довше|ширше|менше|коротше|вужче|додай|плюс|мінус|ще", "lt": "daugiau|ilgesn|platesn|maziau|trumpesn|siauresn|pridek|plius|minus", "lv": "vairak|garak|platak|mazak|isak|saurak|pieliec|plus|minus",
-        "et": "rohkem|pikem|laiem|vahem|luhem|kitsam|lisa|pluss|miinus", "fi": "enemman|lisaa|pidempi|leveampi|vahemman|lyhyempi|kapeampi|plus|miinus", "tr": "daha|fazla|eksik|ekle|arti|eksi", "gu": "વધુ|વધારે|ઓછ|ઉમેર", "ta": "கூடுதல|அதிக|குறை|சேர்", "ur": "زیادہ|مزید|کم|جمع", "vi": "them|nua|dai hon|rong hon|it hon|ngan hon|bot", "ja": "もっと|長く|広く|短く|狭く|足し|増や|減ら|プラス|マイナス", "zh-Hans": "再加|加上|多|更长|更宽|减|少|短"}
-INSTEAD, INSTEAD_AFTER, MORE = ({lang: re.compile(("" if lang in DENSE else r"(?<!\w)") + f"(?:{fold(all_)})") for lang, all_ in table.items()} for table in (INSTEAD, INSTEAD_AFTER, MORE))
+# "50 metres more" is not the new length, and of what it is more nobody said. Right before the number, right behind it, and "longer" on either side; "*" stands for any end of the word.
+MORE = {"en": ("add|plus|minus|another|subtract|take off", "more|less|extra", "longer|wider|higher|taller|shorter|narrower|lower|deeper|broader"), "hu": ("plusz|minusz|meg|adj hozza|tegyel hozza|vegyel le", "tobb|tobbel|kevesebb|kevesebbel|hozza|pluszban", "hosszabb*|szelesebb*|magasabb*|rovidebb*|keskenyebb*|alacsonyabb*"),
+        "de": ("plus|minus|weitere|addiere|zusätzlich", "mehr|weniger|dazu|extra|zusätzlich|drauf", "langer|breiter|hoher|kurzer|schmaler|niedriger"), "fr": ("plus|moins|ajoute*|rajoute*|encore|enleve*|retire*", "de plus|en plus|de moins|en moins|supplementaires", "plus (?:long|larg|haut|court|etroit)*|moins (?:long|larg|haut)*"),
+        "es": ("mas|menos|anad*|agreg*|suma*|quita*|otros", "mas|menos|adicionales", "(?:mas|menos) (?:larg|anch|alt|cort|estrech)*"), "it": ("piu|meno|aggiung*|somma*|togli*|altri", "piu|meno|in piu|in meno|di piu|di meno", "(?:piu|meno) (?:lung|larg|alt|cort|strett)*"),
+        "pt": ("mais|menos|acrescent*|adicion*|soma*|some|tira|tire|outros", "mais|menos|a mais|a menos", "(?:mais|menos) (?:comprid|larg|alt|curt|estreit)*"), "ro": ("plus|minus|adaug*|inca|scade", "mai mult*|mai putin*|in plus|in minus", "mai (?:lung|lat|inalt|scurt|ingust)*"),
+        "nl": ("plus|min|nog|extra|voeg", "meer|minder|erbij|extra|eraf", "langer|breder|hoger|korter|smaller|lager"), "da": ("plus|minus|læg|yderligere|tilføj", "mere|mindre|ekstra", "længere|bredere|højere|kortere|smallere"), "no": ("pluss|plus|minus|legg til|ytterligere", "mer|mindre|ekstra", "lengre|bredere|høyere|kortere|smalere"),
+        "sv": ("plus|minus|lägg till|ytterligare", "mer|mindre|extra", "längre|bredare|högre|kortare|smalare"), "pl": ("plus|minus|dodaj|jeszcze|odejmij", "więcej|mniej", "dluzsz*|szersz*|wyzsz*|krotsz*|wezsz*|nizsz*"), "cs": ("plus|minus|přidej|ještě|uber", "víc|více|míň|méně|navíc", "delsi|sirsi|vyssi|kratsi|uzsi|nizsi"),
+        "sk": ("plus|minus|pridaj|ešte|uber", "viac|menej|navyše", "dlhsi*|sirsi*|vyssi*|kratsi*|uzsi*|nizsi*"), "sl": ("plus|minus|dodaj|še|odštej", "več|manj", "daljs*|sirs*|visj*|krajs*|ozj*|nizj*"), "hr": ("plus|minus|dodaj|još|oduzmi", "više|manje", "duz[iae]|dulj[iae]|sir[iae]|vis[ia]|krac[iae]|uz[iae]"),
+        "sr": ("plus|minus|dodaj|još|oduzmi", "više|manje", "duz[iae]|sir[iae]|vis[ia]|krac[iae]|uz[iae]"), "bg": ("плюс|минус|добави*|още|извади", "повече|по малко", "по (?:дълг|дълъг|широк|висок|къс|тесен|тясн)*"),
+        "ru": ("плюс|минус|добав*|ещё|прибав*|убав*|отними", "больше|меньше", "длиннее|шире|выше|короче|ниже"), "uk": ("плюс|мінус|додай*|ще|відніми", "більше|менше", "довш*|ширш*|вищ*|коротш*|вужч*"), "lt": ("plius|minus|pridėk*|dar|atimk*", "daugiau|mažiau", "ilgesn*|platesn*|aukstesn*|trumpesn*|siauresn*|ilgiau|placiau"),
+        "lv": ("plus|mīnus|pieliec*|vēl|atņem*", "vairāk|mazāk", "garak*|platak*|augstak*|isak*|saurak*"), "et": ("pluss|miinus|lisa|veel", "rohkem|vähem|juurde", "pikem*|laiem*|korgem*|luhem*|kitsam*"), "fi": ("plus|miinus|lisää|vielä", "enemmän|vähemmän|lisää", "pidemp*|pitemp*|leveamp*|korkeamp*|lyhyemp*|kapeamp*"),
+        "tr": ("artı|arti|eksi|ekle", "daha|fazla|eksik|ekle*|daha fazla", "daha (?:uzun|genis|yuksek|kısa|kisa|dar)*"), "gu": ("વધુ|બીજા|હજુ", "વધુ|વધારે|ઓછ*|ઉમેર*", ""), "ta": ("கூடுதலாக|மேலும்", "கூடுதல*|அதிக*|குறை*|சேர்*", ""), "ur": ("مزید|جمع|منفی", "زیادہ|مزید|کم|اضافی", ""),
+        "vi": ("thêm|cộng|trừ|bớt", "nữa|hơn", "(?:dai|rong|cao|ngan|hep|thap) hon"), "ja": ("プラス|マイナス|あと|もう|さらに", "足し*|増や*|減ら*|長く|広く|短く|狭く|多く|追加", "もっと(?:長|広|高|短|狭)く?"), "zh-Hans": ("再加|加上|多|减|少|加|再", "更长|更宽|更高|更短|更窄", "(?:更|加|缩)(?:长|宽|高|短|窄)")}
+MORE["pt-BR"] = MORE["pt"]
+
+
+def _more(lang):
+    """One pattern for all of it: # stands for the number and its unit."""
+    edge, end, gap = ("", "", r"\s*") if lang in DENSE else (r"(?<!\w)", r"(?!\w)", r"\s+")
+    before, after, than = ("(?:" + "|".join(w[:-1] + (r"[^\W\d]*" if lang not in DENSE else "") if w.endswith("*") else w for w in re.split(r"\|(?![^(]*\))", fold(x))) + ")" if x else "(?!)" for x in MORE[lang])
+    by = r"(?:[^\W\d]{1,3}\s+)?" if lang not in DENSE else ""
+    both = re.compile(rf"{edge}(?:{after}|{before})(?:{gap}[^\W\d]{{1,5}})?{gap}(?:{after}|{before}){end}") if lang not in DENSE else None           # "more or less", "plus minus"
+    return both, re.compile(rf"{edge}{before}{gap}#|#{gap}{after}{end}|{edge}{than}{gap}{by}#|#{gap}{by}{than}{end}")
+
+
+MORE = {lang: _more(lang) for lang in MORE}
+# "At least 250 wide", and the Turkish "daha doğrusu", to be exact
+LEAST = re.compile(fold(r"(?<!\w)(?:al menos|por lo menos|a lo menos|como mas|au moins|du moins|au plus|pelo menos|ao menos|no mais|per lo meno|al meno|cel putin|cel mult|at most|daha dogrusu|daha doğrusu|не менше|не меньше|не больше|не більше|nicht mehr als|nicht weniger als|no more than|no less than)(?!\w)|至少|最多|最少|差不多"))
+# "Not 200 wide but 250": whatever stands between, the first one goes.
+BUT = {"en": "but", "de": "sondern", "hu": "hanem", "fr": "mais", "es": "sino|si no", "it": "ma|bensi", "pt": "mas|e sim|sim", "pt-BR": "mas|e sim|sim", "ro": "ci", "nl": "maar", "da": "men", "no": "men", "sv": "utan", "pl": "tylko|lecz|ale", "cs": "ale|nybrz", "sk": "ale", "sl": "ampak|temvec", "hr": "nego|vec", "sr": "nego|vec", "bg": "а|ами", "ru": "а", "uk": "а",
+       "lt": "o|bet", "lv": "bet", "et": "vaid", "fi": "vaan", "vi": "ma"}
+BUT = {lang: re.compile(rf"(?<!\w)(?:{fold(w)})(?!\w)(?:\s+[^\W\d]{{1,8}}){{0,2}}\s*$") for lang, w in BUT.items()}
+# "300 by 250": two of them, and not the one in the place of the other.
+BY = {"en": "by|times|and|to", "de": "mal|auf|und", "hu": "sz[oe]r|es", "fr": "sur|par|fois|et|a", "es": "por|y|a", "it": "per|e", "pt": "por|e|para", "pt-BR": "por|e|para", "ro": "pe|ori|cu|si", "nl": "bij|keer|maal|en|op", "da": "gange|gang|pa|og", "no": "ganger|gange|gang|pa|og", "sv": "ganger|gang|pa|och", "pl": "na|razy|i", "cs": "krat|na|a", "sk": "krat|na|a", "sl": "krat|na|in",
+      "hr": "puta|na|sa?|i", "sr": "puta|na|sa?|i", "bg": "на|по|и", "ru": "на|и", "uk": "на|і|та", "lt": "ant|is|ir", "lv": "reiz|uz|un", "et": "korda|ja", "fi": "kertaa|ja", "tr": "e|a|ye|ya|carpı|carpi|ve", "gu": "બાય|ગુણ્યા|અને", "ta": "க்கு|பெருக்கல்|மற்றும்", "ur": "ضرب|بائی|اور|بٹا", "vi": "nhan|va", "ja": "かける|掛ける|と", "zh-Hans": "乘以|乘|和"}
+# What keeps two measures apart: "3 m and length 8 m". Not the small words that stand before the name of one, too: "250 m på bredden".
+APART = {lang: ({w for part in BY[lang].split("|") for w in fold(part).split("|") if w.isalpha()} | {fold(w) for table, i in ((MIDST, 1), (MIDST_AFTER, 0)) if lang in table for w in table[lang][i].split("|")} | {"x"}) - {"na", "pa", "на", "a", "по", "to", "op", "sa", "cu", "auf", "fois", "para", "to"} for lang in BY}
+BY = {lang: re.compile(rf"[^\W\d]{{0,6}}[\s\-]*(?:x|×|\*|{fold(w)})\s*|\s*(?:x|×|\*|{fold(w)})\s*") for lang, w in BY.items()}
+INSTEAD, INSTEAD_AFTER = ({lang: re.compile(("" if lang in DENSE else r"(?<!\w)") + f"(?:{fold(all_)})") for lang, all_ in table.items()} for table in (INSTEAD, INSTEAD_AFTER))
 # "4 trailers of 10 tonnes"
-OF_EACH = {"en": "of|with|at|a|each", "de": "zu|mit|a|von|je", "fr": "de|a", "es": "de|con", "it": "da|di|con", "pt": "de|com", "pt-BR": "de|com", "nl": "van|met|a", "da": "a|med|pa", "no": "a|med|pa", "sv": "a|med|pa", "pl": "po", "cs": "po", "sk": "po", "sl": "po", "hr": "po|od", "sr": "po|od", "bg": "по", "ru": "по", "uk": "по", "ro": "de|cu|a", "lt": "po", "lv": "pa"}
+OF_EACH = {"en": "of|with|at|a|each", "de": "zu|mit|a|von|je", "fr": "de|a", "es": "de|con", "it": "da|di|con", "pt": "de|com", "pt-BR": "de|com", "nl": "van|met|a", "da": "a|med|pa", "no": "a|med|pa", "sv": "a|med|pa", "pl": "po", "cs": "po", "sk": "po", "sl": "po", "hr": "po|od", "sr": "po|od", "hu": "", "tr": "", "bg": "по", "ru": "по", "uk": "по", "ro": "de|cu|a", "lt": "po", "lv": "pa"}
+EACH = {"en": "each|apiece|per (?:trailer|load|truck|wagon|cart|bag|bale)", "de": "je|jeweils|jede[rsn]?|pro (?:anhanger|wagen|fuhre|sack|ballen)", "hu": "egyenkent|darabonkent|mindegyik\\w*|kocsinkent|potkocsinkent|balankent|zsakonkent|fordulonkent", "fr": "chacune?|chaque|par (?:remorque|benne|sac|balle)", "es": "cada un[oa]|cada|por (?:remolque|saco|paca)", "it": "ciascun[oa]|ognun[oa]|l'un[oa]|per (?:rimorchio|carro|sacco|balla)",
+        "pt": "cada|cada um[a]?|por reboque", "pt-BR": "cada|cada um[a]?|por (?:carreta|reboque)", "ro": "fiecare", "nl": "elk|ieder|per stuk|per (?:wagen|kar|zak|baal)", "da": "hver|pr\\.? (?:vogn|læs|sæk)", "no": "hver|pr\\.? (?:henger|lass|sekk)", "sv": "vardera|varje|var|styck", "pl": "kazd[aey]\\w*", "cs": "kazd[yae]\\w*", "sk": "kazd[yae]\\w*", "sl": "vsak[aio]?", "hr": "svak[aio]", "sr": "svak[aio]", "bg": "всек[иао]\\w*", "ru": "кажд\\w*",
+        "uk": "кожн\\w*", "lt": "kiekvien\\w*", "lv": "katr[aāsu]\\w*", "et": "iga\\w*", "fi": "kukin|jokainen|jokaisessa|kussakin|per (?:karry|sakki|kuorma)", "tr": "her|her bir\\w*", "gu": "દરેક\\w*", "ta": "ஒவ்வொ\\w*", "ur": "ہر|فی", "vi": "moi", "ja": "ずつ|それぞれ|各", "zh-Hans": "每|各"}
+EACH = {lang: re.compile(fold(w) if lang in DENSE or lang in ("gu", "ta", "ur") else rf"(?<!\w)(?:{fold(w)})(?!\w)") for lang, w in EACH.items()}
+TIMES = {"en": "times|x", "de": "mal|x", "hu": "sz[oe]r|x", "fr": "fois|x", "es": "veces|por|x", "it": "volte|per|x", "pt": "vezes|x", "pt-BR": "vezes|x", "ro": "ori|x", "nl": "keer|maal|x", "da": "gange|x", "no": "ganger|x", "sv": "ganger|x", "pl": "razy|x", "cs": "krat|x", "sk": "krat|x", "sl": "krat|x", "hr": "puta|x", "sr": "puta|x", "bg": "пъти|по|x", "ru": "раза?|по|x", "uk": "разів|рази|по|x", "lt": "kartus|x", "lv": "reiz(?:es)?|x",
+         "et": "korda|x", "fi": "kertaa|x", "tr": "kere|kez|defa|carpı|x", "gu": "વખત|x", "ta": "முறை|x", "ur": "بار|مرتبہ|x", "vi": "lan|x|nhan", "ja": "かける|x", "zh-Hans": "乘以|乘|x"}
+TIMES = {lang: fold(w) for lang, w in TIMES.items()}
 BASES = (0.001, 0.01, 0.1)           # ha: "5 kg on 100 m2", "50 kg on 1000 m2" say how much goes on one
 CLOSE = 12              # signs: so near its word a number without a unit is of that field: "area 40"
 WORDS, STOP = 3, 20        # with so many other words a number without a unit is one for the card; a comma keeps two words so many signs apart
@@ -103,10 +146,12 @@ class Sums:
     def __init__(self, texts, lang, count=()):
         """count: the words for 1 to 16, as in knowledge/deeds: "two||second"."""
         self.texts, self.lang = texts, lang
+        self.nots = NOT_IN[lang] if lang in DENSE else [*fold(NOT.get(lang, "")).split(), *(["eika"] if lang == "fi" else [])]
         self.own = {u: (x["is"], x["of"]) for u, x in texts.get("own", {}).items()}            # measures that only this country has
         self.units = Units({u: x if isinstance(x, list) else [x] for u, x in texts["units"].items()} | {u: x["words"] for u, x in texts.get("own", {}).items()}, SIGNS + list(self.own), lang,
                            [*KINDS["area"], *(u for u, (_, of) in self.own.items() if of in KINDS["area"])], {w: n for n, all_ in enumerate(count, 1) for w in all_.split("||")[0].split("|")})
         self.areas = [*KINDS["area"], *(u for u, (_, of) in self.own.items() if of in KINDS["area"])]
+        self.called = {id_: sorted((self.units.figures(name).strip() for name in texts["sums"][id_]["names"].values()), key=len, reverse=True) for id_ in SUMS if id_ in texts.get("sums", {})}            # as they stand on the card
         self.names = {id_: self._names(id_) for id_ in SUMS if id_ in texts.get("sums", {})}
 
     def _names(self, id_):
@@ -121,6 +166,10 @@ class Sums:
                 words[f] |= more
         measure = lambda w: any(m[0].startswith(w) for m in self.units.all)             # "Litres per hectare"
         return {f: [w for w in all_ if not measure(w) and not any(w in more for g, more in words.items() if g != f)] for f, all_ in words.items()}
+
+    def _word(self, w):
+        """Where it begins a word; the whole of it with a "$" behind."""
+        return re.escape(w) if self.lang in DENSE else rf"(?<!\w){re.escape(w[:-1])}(?!\w)" if w.endswith("$") else rf"(?<!\w){re.escape(w)}"
 
     def _in(self, kind, unit):
         """What one of a unit is in the first of its kind, None when it is something else."""
@@ -146,12 +195,11 @@ class Sums:
         near = [(self._apart(text, a, said[i]), i, unit) for unit, *a in areas for i in range(len(said)) if rate and said[i][1] and "/" not in said[i][1] and self._in(RATES[rate], said[i][1])]
         return (areas[0][0], None) if areas and not near else min(near)[::-1][:2] if near else None
 
-    @staticmethod
-    def _apart(text, word, number):
+    def _apart(self, text, word, number):
         """How many signs stand between a word (begins, ends) and a number; a comma counts for many."""
         a, b = (word[1], number[2]) if word[0] < number[2] else (number[3], word[0])
         between = text[a:b]
-        return len(between.strip()) + STOP * len(re.findall(r"[,;:。，、；：]|\.(?!\d)", between))
+        return len(between.strip()) + STOP * len(re.findall(r"[,;:。，、；：]|\.(?!\d)", between)) + CLOSE * bool(APART[self.lang] & set(between.split()))           # "3 m and length 8 m"
 
     def heard(self, id_, text, have=None):
         """{field: [number, unit]}: what was said, as far as it is clear which number is for what. have: what stands on the card already; it is only added to then, and a sentence with nothing but a number
@@ -159,7 +207,10 @@ class Sums:
         fields = SUMS[id_][0]
         empty = [f for f, *_ in fields if have is None or not (have.get(f) or [None])[0]]
         read = self.units.read(text, self.lang)
-        if have and self._changes(read[0]):
+        changes = bool(have and self.lang in CHANGE and CHANGE[self.lang].search(read[0]))
+        # "No, 300 by 250 metres", "no, 3 m across and 9 m long": both are said anew, and the "no" is none of a number
+        both = not changes and len(read[1]) == 2 and (BY[self.lang].fullmatch(read[0][read[1][0][3]:read[1][1][2]]) or len(self._named(id_, *read, lambda f, i: True)) == 2)
+        if have and not both and self._changes(read[0]):
             # "Statt 300 400" is no 300,400, and "cambia 300 in 400" no 300 inches
             for way in (text, re.sub(rf"(?<=\d)(\s?[^\W\d]*\s)(?:{INTO[self.lang]}|în)\s(?=\d)", r"\1, ", text) if self.lang in INTO else text, re.sub(r"(?<=\d)\s(?=\d{3}(?!\d))", " , ", text)):
                 text_, said = self.units.read(way, self.lang, ranges=False)
@@ -167,8 +218,10 @@ class Sums:
                     return new
             if len(read[1]) > 1 and (gone := self._denied(*read)) is not None:          # "not 250, 400 long"
                 read = read[0], [x for i, x in enumerate(read[1]) if i != gone]
-        if have and not empty and len(read[1]) == 1 and self.lang in MORE and MORE[self.lang].search(read[0]):
+        if have and not empty and len(read[1]) == 1 and self._more(id_, *read):
             return {}
+        if changes and len(read[1]) == 1 and len(named := self._are_named(id_, read[0])) == 1 and (read[1][0][1] is None or self._in(kind := next(k for f, k, *_ in fields if f == named[0]), read[1][0][1])):           # "the width was wrong, 250"
+            return {named[0]: [read[1][0][0], self._in(kind, read[1][0][1])[0] if read[1][0][1] else None]}
         # "1 km 200 m wide" is one measure where only one is asked for, and two where that leaves a field empty; so is "25 metres 80".
         apart = [("km", "m")] + [("m", "cm")] * all(kind == "long" for f, kind, *_ in fields if f in empty)
         if len(read[1]) < len(empty) and len(self._are_named(id_, read[0])) != 1 and len((two := self.units.read(text, self.lang, apart=apart))[1]) == len(empty):
@@ -177,14 +230,23 @@ class Sums:
                 return got
         return self._heard(id_, *read, have)
 
+    def _more(self, id_, text, said):
+        """Is it so much more or less than before: "50 metres more", "10 metres longer"? "250, more or less" is 250."""
+        (_, _, a, b), (both, more) = said[0], MORE[self.lang]
+        for name in self.called[id_]:           # "Lado más largo 330" is its name
+            text = re.sub(re.escape(name) if self.lang in DENSE else rf"(?<!\w){re.escape(name)}(?!\w)", lambda m: " " * len(m[0]), text)
+        text = text[:a] + "#" + (text[b:] if self.lang in DENSE else re.sub(r"^\w+", "", text[b:]))
+        return bool(more.search(LEAST.sub(" ", both.sub(" ", text) if both else text)))
+
     def _changes(self, text):
         """Is one number to be put in the place of another one?"""
-        return bool(self.lang in CHANGE and CHANGE[self.lang].search(text)) or (any(w in text for w in NOT_IN[self.lang]) if self.lang in DENSE else bool(set(fold(NOT.get(self.lang, "")).split()) & set(WORD.findall(text))))
+        return bool(self.lang in CHANGE and CHANGE[self.lang].search(text)) or (any(w in text for w in self.nots) if self.lang in DENSE else bool(set(self.nots) & set(WORD.findall(text))))
 
     def _denied(self, text, said):
         """Which of the numbers is the one that is wrong: "not 300", "300 değil", "instead of 300"; None when that is not said."""
-        nots = NOT_IN[self.lang] if self.lang in DENSE else fold(NOT.get(self.lang, "")).split()
-        spots = [(m.span(), self.lang in NOT_AFTER) for w in nots for m in re.finditer(re.escape(w) if self.lang in DENSE else rf"(?<!\w){re.escape(w)}(?![\w\u0900-\u0dff])", text)]
+        if len(said) == 2 and self.lang in BUT and BUT[self.lang].search(text[said[0][3]:said[1][2]]) and set(self.nots) & set(WORD.findall(text[:said[0][2]])):
+            return 0
+        spots = [(m.span(), self.lang in NOT_AFTER) for w in self.nots for m in re.finditer(re.escape(w) if self.lang in DENSE else rf"(?<!\w){re.escape(w)}(?![\w\u0900-\u0dff])", text)]
         spots += [(m.span(), False) for m in INSTEAD[self.lang].finditer(text)] if self.lang in INSTEAD else []
         spots += [(m.span(), True) for m in INSTEAD_AFTER[self.lang].finditer(text)] if self.lang in INSTEAD_AFTER else []
         gone = {i for (a, b), behind in spots for i, (_, _, begins, ends) in enumerate(said) if re.fullmatch(r"[^\W\d]{0,3}\W?[^\W\d]{0,2}\s*" if behind else r"\s*(?:[^\W\d]{1,5}\s+){0,2}", text[ends:a] if behind else text[b:begins]) and (ends <= a if behind else b <= begins)}
@@ -192,11 +254,11 @@ class Sums:
 
     def _are_named(self, id_, text):
         """The fields of which a word stands in it."""
-        return [f for f, words in self.names.get(id_, {}).items() if any(re.search(re.escape(w) if self.lang in DENSE else rf"(?<!\w){re.escape(w)}", text) for w in words) or digits(self.texts["sums"][id_]["names"][f], self.lang).strip() in text]
+        return [f for f, words in self.names.get(id_, {}).items() if any(re.search(self._word(w), text) for w in words) or self.units.figures(self.texts["sums"][id_]["names"][f]).strip() in text]
 
     def _whole_names(self, id_, text, said, kinds):
         """"Tank 3000 litres, litres per hectare 200": the names as they stand on the card, each before its number, or each behind it. ({field: where its number begins}, the text and the numbers without the names)"""
-        names = sorted(((digits(name, self.lang).strip(), f) for f, name in self.texts["sums"][id_]["names"].items()), key=lambda x: -len(x[0]))
+        names = sorted(((self.units.figures(name).strip(), f) for f, name in self.texts["sums"][id_]["names"].items()), key=lambda x: -len(x[0]))
         at = {f: m for name, f in names if (m := re.search(re.escape(name) if self.lang in DENSE else rf"(?<!\w){re.escape(name)}(?!\w)", text))}
         before = bool(at) and min(m.start() for m in at.values()) < min((x[2] for x in said if not any(m.start() <= x[2] < m.end() for m in at.values())), default=0)
         if at and not before:               # "20 độ ẩm" is no 20 degrees: what follows the number is the name
@@ -214,7 +276,7 @@ class Sums:
     def _own_numbers(self, id_, text, said):
         """Those without the ones that belong to the name of a field: "thousand grain weight", "from one nozzle"."""
         for name in self.texts["sums"][id_]["names"].values():
-            in_name = {float(n) for n in re.findall(r"(?<![\w.])\d+(?![\w.])", digits(name, self.lang))} | {1.0}
+            in_name = {float(n) for n in re.findall(r"(?<![\w.])\d+(?![\w.])", self.units.figures(name))} | {1.0}
             stems = [w[:-2] if len(w) > 5 else w for w in WORD.findall(fold(name)) if len(w) > (0 if self.lang in DENSE else 3)]
             said = [s for s in said if s[1] is not None or s[0] not in in_name or not any(text[s[3]:].lstrip().startswith(w) for w in stems)]
         return said
@@ -227,7 +289,7 @@ class Sums:
         said = self._each(kinds, text, said if any(kinds[f] in RATES for f in whole) else self._based(kinds, text, said))
         called = {f: i for f, at in whole.items() for i, x in enumerate(said) if x[2] == at}
         others = len("".join(WORD.findall(text))) / 3 if self.lang in DENSE else len(WORD.findall(text))
-        if have is not None and others > WORDS and not any(self._in(kind, u) for _, u, *_ in said if u for _, kind, *_ in fields) and not (said and self.named(id_, text)):
+        if have is not None and others > WORDS and not any(self._in(kind, u) for _, u, *_ in said if u for _, kind, *_ in fields) and not (said and (whole or self.named(id_, text))):
             return {}
         per = self._per(id_, text, said)
         units = [u for _, u, *_ in said]
@@ -284,15 +346,20 @@ class Sums:
         return out
 
     def _each(self, kinds, text, said):
-        """"4 trailers of 10 tonnes" are 40. How much is on them is not known when something else stands between."""
+        """"4 trailers of 10 tonnes" are 40, and so are "4 trailers, 10 tonnes each" and "4 times 10 tonnes". How much is on them is not known when something else stands between."""
         kind = next((k for k in kinds.values() if k in ("heavy", "mass")), None)
         for i, (n, unit, a, b) in enumerate(said[:-1]):
             m, its, c, d = said[i + 1]
-            if kind and unit == NO_UNIT and its and its != NO_UNIT and self._in(kind, its) and (between := re.fullmatch(r"\s*([^\W\d]{0,4})\s*", text[b:c])):
-                if self.lang in OF_EACH and re.fullmatch(fold(OF_EACH[self.lang]), between[1]):
+            if not kind or unit not in (NO_UNIT, None) or not its or its == NO_UNIT or not self._in(kind, its):
+                continue
+            between, each = text[b:c], self.lang in EACH and EACH[self.lang].search(text[b:])
+            if unit is None:                    # "4 times 10 tonnes", "4-szer 10 tonna", "4 x 10 tonnes"
+                if self.lang in TIMES and re.fullmatch(rf"[\s-]*(?:{TIMES[self.lang]})\s*", between):
                     return [*said[:i], (round(n * m, 6), its, a, d), *said[i + 2:]]
-                if between[1]:
-                    return [*said[:i], (n, NO_UNIT, a, b), (m, NO_UNIT, c, d), *said[i + 2:]]
+            elif self.lang in OF_EACH and re.fullmatch(rf"\w*\s*(?:{fold(OF_EACH[self.lang])})\s*", between) or each and re.fullmatch(r"[^\d]{0,8}" if self.lang in DENSE else r"[^\d.;:]{0,22}", between):
+                return [*said[:i], (round(n * m, 6), its, a, d), *said[i + 2:]]
+            elif between.strip() and not re.search(r"[,;.:、，。]", between):
+                return [*said[:i], (n, NO_UNIT, a, b), (m, NO_UNIT, c, d), *said[i + 2:]]
         return said
 
     def _based(self, kinds, text, said):
@@ -326,6 +393,8 @@ class Sums:
         unit = lambda f, u: u or have[f][1]
         stands = [(f, i) for i, (n, u, *_) in enumerate(said) for f in kinds if have.get(f) and have[f][0] is not None and (u is None or self._in(kinds[f], u)) and abs(size(f, n, unit(f, u)) - size(f, *have[f])) < 1e-6 * max(1, abs(n))]
         gone = self._denied(text, said)
+        if gone is None and not (self.lang in CHANGE and CHANGE[self.lang].search(text)):
+            return None                     # "No, 300, 250": nothing is said of what goes
         if gone is not None and len(named) == 1:            # "not 300 wide but 200"
             (f, _), (n, u, *_) = named[0], said[1 - gone]
             if u is None or self._in(kinds[f], u):
@@ -343,12 +412,12 @@ class Sums:
 
     def _named(self, id_, text, said, may):
         """[(field, place in said)] where a word at the number tells which it is: "2 metres in diameter"."""
-        names = {f: [m.span() for w in words for m in re.finditer(re.escape(w) if self.lang in DENSE else rf"(?<!\w){re.escape(w)}\w*", text)] for f, words in self.names.get(id_, {}).items()}
+        names = {f: [m.span() for w in words for m in re.finditer(self._word(w) + ("" if self.lang in DENSE else r"\w*"), text)] for f, words in self.names.get(id_, {}).items()}
         spots = [(a, b, f) for f, all_ in names.items() for a, b in all_]
         if not spots or not said:
             return []
         first = min(spots)[0] < said[0][2]                         # "length 300, width 200", or "300 long and 200 wide"?
-        near = sorted((self._apart(text, (a, b), s) + (5 if (a < s[2]) != first else 0), order, i, f) for order, (a, b, f) in enumerate(sorted(spots)) for i, s in enumerate(said) if (how := may(f, i)) and (how != 2 or self._apart(text, (a, b), s) < CLOSE))
+        near = sorted((self._apart(text, (a, b), s) + (5 if (a < s[2]) != first else 0), order, i, f) for order, (a, b, f) in enumerate(sorted(spots)) for i, s in enumerate(said) if (how := may(f, i)) and (how != 2 or self._apart(text, (a, b), s) < CLOSE or len(said) == 1 and len({f for *_, f in spots}) == 1))           # "latimea trebuie să fie 250"
         out = {}
         for far, _, i, f in near:
             if far < STOP and f not in out and i not in out.values():
@@ -357,7 +426,7 @@ class Sums:
 
     def named(self, id_, text):
         """Is there a word in it for something on this card: "and it is 200 wide"?"""
-        return any(re.search(re.escape(w) if self.lang in DENSE else rf"(?<!\w){re.escape(w)}", fold(text)) for all_ in self.names.get(id_, {}).values() for w in all_)
+        return any(re.search(self._word(w), fold(text)) for all_ in self.names.get(id_, {}).values() for w in all_)
 
     def _unit(self, kind, inches):
         return INCHES.get(kind) if inches and kind in INCHES else next(iter(KINDS[kind]))

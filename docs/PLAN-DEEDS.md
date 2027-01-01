@@ -53,6 +53,7 @@ exist for the program's page. "Stop" is not a deed either on a real tractor: it 
    Whatever switches the steering, the sections or the turns on with the word "start" is always asked back: "stop steering" was written down as "Start steering." When something that is hardly understood would switch on what is on already, it
    asks whether to switch it *off*.
    "Stop!" is then a *yes*, and "No, stop it!" as well: of the steering, the sections and the turns it can only mean one thing. "Off" and "switch it off" are a yes, "on" is a no. "Start" alone is never a yes.
+   A short answer counts only as it is written down for its language, sign by sign, with "please" and the like around it: "leave it on", "not now" and a word that only looks like "yes" switch nothing.
    An order that holds the word for the opposite ("off" in what sounds like "switch on") is not asked about at all: it is a question or nothing.
    When the answer to such a question was not understood, she says so and listens once more, once; then the question only stands there, to be touched. A yes is never guessed.
    A finger ends the listening: whoever touched *Yes* or *No*, or anything else, is not listened to any more, so nothing is done twice and a *No* can not become a yes.
@@ -61,7 +62,10 @@ exist for the program's page. "Stop" is not a deed either on a real tractor: it 
    program's own words when it gave some, or with the answer to the question that fits, such as "Why does it not steer?". What came too late is not done any more: an order that was understood only after eight seconds, spoken or typed, is asked back.
 5. **Never the wrong way.** The program's buttons switch over. Agronika looks first how it is: what is on already stays on, and it says so. One deed at a time: a second one that comes while the first is under way waits for it, three seconds at most, and both are told; only "steering off" waits for no other. It sends its one
    touch when it is known that it will switch *off*: right after "on", or after another line, which switches the steering off by itself, it waits until the program has told that back, 0.3 s at most for the line.
-   A cab shakes: of two touches on the same spot within 0.4 s the second counts only for what was there, and said the same, at the first. The tiles stay where they are while the numbers in them change, so a finger that is down on one still counts. And a question ends with the panel: a "yes" that comes after it was closed does nothing.
+   A cab shakes, and a finger touches twice. For 0.4 s after a touch nothing under that finger takes another one: no button of hers that was drawn in between, not the same tile once more, and none of the program's own buttons when the keys or the panel
+   went away from over them. Only the letters of the keys may come as fast as one likes. A tile does what it said when the finger came down, or just before: when the steering has let go by itself in that moment, the touch that was to switch it off does not switch it on again.
+   The tiles stay where they are while the numbers in them change, so a finger that is down on one still counts. And a question ends with the panel, or with a touch: a "yes" that comes after it was closed does nothing.
+   A call that was none (the radio in the cab) takes nothing away: what was said with the button meanwhile, or in answer to "Shall I ...?", is heard after it.
 6. **A way back** stands on the card where there is one. A shift is undone to where the line *was*: the program shifts to the driver's left or right, and after the turn at the end of the field that is the other side of
    the line. When another line is followed by then, there is nothing to undo.
 7. **Aloud** only after a spoken word, as with answers.

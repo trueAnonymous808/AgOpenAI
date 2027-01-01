@@ -266,7 +266,7 @@ class Taken(unittest.TestCase):
                                  ("fr", "un hectare et demi", 1.5), ("es", "una hectárea y media", 1.5), ("gu", "દોઢ હેક્ટર", 1.5), ("gu", "અઢી હેક્ટર", 2.5), ("gu", "સાડા 3 હેક્ટર", 3.5), ("gu", "સાડા ત્રણ હેક્ટર", 3.5), ("ur", "ساڑھے 3 ہیکٹر", 3.5), ("ur", "ڈیڑھ ہیکٹر", 1.5), ("pl", "półtora hektara", 1.5), ("uk", "півтора гектара", 1.5),
                                  ("fr", "deux hectares", 2), ("it", "dieci ettari", 10), ("cs", "pět hektarů", 5), ("tr", "on hektar", 10), ("fr", "deux hectares et demi", 2.5), ("zh-Hans", "十公顷", 10)):
             self.assertEqual(self.card(lang, "sum-all", text), {"area": want}, (lang, text))
-        self.assertEqual(self.card("zh-Hans", "sum-all", "二十公顷"), {})          # rather nothing than ten
+        self.assertEqual(self.card("zh-Hans", "sum-all", "二十公顷"), {"area": 20})
 
     def test_a_smaller_measure_that_is_not_named(self):
         self.check(("en", "sum-gain", "2 m 50 wide, 8 km/h", {"width": 2.5, "speed": 8}), ("en", "sum-gain", "8 mph, 6 foot 6", {"speed": 12.875, "width": 1.981}), ("fr", "sum-gain", "2 m 50, 8 km/h", {"width": 2.5, "speed": 8}), ("en", "sum-speed", "100 m in 1 min 12", {"way": 100, "time": 72}),
@@ -394,6 +394,57 @@ class Third(unittest.TestCase):
         self.assertEqual(self.numbers("de", "sum-crop", "4 Anhänger zu 10 Tonnen von 5 Hektar"), [40, 5])
         self.assertEqual(self.numbers("en", "sum-crop", "3 trailers, 30 tonnes from 5 hectares"), [30, 5])
 
+        for lang, text in (("en", "4 trailers, 10 tonnes each"), ("en", "4 times 10 tonnes"), ("de", "4 Anhänger mit je 10 Tonnen"), ("hu", "4 pótkocsi 10 tonnával"), ("hu", "4 pótkocsi, egyenként 10 tonna"), ("hu", "4-szer 10 tonna"), ("fr", "4 remorques, 10 tonnes chacune"), ("es", "4 remolques, 10 toneladas cada uno"), ("pl", "4 przyczepy, każda po 10 ton"),
+                           ("nl", "4 karren met elk 10 ton"), ("tr", "4 römork 10 ton"), ("ru", "4 прицепа, в каждом 10 тонн"), ("vi", "4 xe, mỗi xe 10 tấn"), ("gu", "4 ટ્રેલર, દરેકમાં 10 ટન"), ("ur", "4 ٹرالی، ہر ایک میں 10 ٹن"), ("zh-Hans", "4车，每车10吨")):
+            self.assertEqual(self.numbers(lang, "sum-crop", text), [40, None], (lang, text))
+
+    # Fifth round
+    def card(self, lang, id_, text, have=None):
+        """{field: size in the first unit of its kind}"""
+        s = self.sums[lang]
+        kinds = {f: k for f, k, *_ in SUMS[id_][0]}
+        return {f: round(n * (s._in(kinds[f], u) or (None, 1))[1], 3) for f, (n, u) in s.heard(id_, text, have).items()}
+
+    def test_numbers_in_words_everywhere(self):
+        """"Vingt-cinq tonnes" was read as 5 tonnes, and "trois cent cinquante mètres" as 300."""
+        for lang, text in (("bg", "двадесет и пет тона"), ("cs", "dvacet pět tun"), ("da", "femogtyve ton"), ("es", "veinticinco toneladas"), ("et", "kakskümmend viis tonni"), ("fi", "kaksikymmentäviisi tonnia"), ("fr", "vingt-cinq tonnes"), ("gu", "પચીસ ટન"), ("hr", "dvadeset pet tona"), ("it", "venticinque tonnellate"), ("ja", "二十五トン"), ("lt", "dvidešimt penkios tonos"), ("lv", "divdesmit piecas tonnas"),
+                           ("nl", "vijfentwintig ton"), ("no", "tjuefem tonn"), ("pt", "vinte e cinco toneladas"), ("pt-BR", "vinte e cinco toneladas"), ("ro", "douăzeci și cinci de tone"), ("ru", "двадцать пять тонн"), ("sk", "dvadsaťpäť ton"), ("sl", "petindvajset ton"), ("sr", "dvadeset pet tona"), ("sv", "tjugofem ton"), ("ta", "இருபத்தைந்து டன்"), ("tr", "yirmi beş ton"), ("ur", "پچیس ٹن"), ("vi", "hai mươi lăm tấn"), ("zh-Hans", "二十五吨")):
+            self.assertEqual(self.numbers(lang, "sum-crop", text), [25, None], (lang, text))
+        for lang, text, n in (("fr", "trois cent cinquante mètres", 350), ("no", "tre hundre og tjue meter", 320), ("da", "tre hundrede og tyve meter", 320), ("sv", "två hundra femtio meter", 250), ("nl", "tweehonderdvijftig meter", 250), ("fr", "quinze cents mètres", 1500), ("es", "mil doscientos metros", 1200), ("tr", "kırk altı metre", 46), ("vi", "một trăm lẻ năm mét", 105), ("zh-Hans", "三百五十米", 350), ("ja", "百メートル", 100),
+                              ("fr", "cent mètres", 100), ("hr", "sto metara", 100), ("ro", "o sută de metri", 100), ("fr", "quatre-vingt-dix-sept mètres", 97)):
+            self.assertEqual(self.sums[lang].units.found(text, lang), [(n, "m")], (lang, text))
+        for lang, text in (("hr", "Što je to?"), ("fr", "vingt pour cent"), ("zh-Hans", "千万不要"), ("ja", "千粒重"), ("es", "seis"), ("it", "cento")):          # no hundred
+            self.assertNotIn(100, [n for n, _ in self.sums[lang].units.found(text, lang)], (lang, text))
+
+    def test_one_number_of_a_full_card_by_its_name(self):
+        """"Širina 250" was left out because "šir" stood for "wider", "minute" began with "minus", and "address" with "add"."""
+        have = {"length": [300, "m"], "width": [200, "m"]}
+        for lang, text in (("hr", "Širina 250"), ("sr", "Širina 250 metara"), ("pt", "Somente 250 de largura"), ("en", "The address is wrong, width 250"), ("en", "More or less 250 metres wide"), ("en", "At least 250 wide"), ("es", "Al menos 250 de ancho"), ("ru", "Ширина уже 250"), ("fr", "Plus ou moins 250 mètres de large"), ("ro", "Lățimea trebuie să fie 250"), ("zh-Hans", "至少250米宽"), ("en", "The width was wrong, 250"),
+                           ("sv", "250 m brett"), ("fi", "250 metrin levyinen"), ("lt", "250 m pločio"), ("uk", "250 м завширшки"), ("en", "250 m across"), ("hu", "250 m a széle"), ("tr", "en 250 m"), ("ur", "عرض 250 میٹر"), ("vi", "bề ngang 250 m"), ("hr", "Nije široko 200 nego 250"), ("fi", "250 metriä leveä eikä 200"), ("de", "250 in der Breite")):
+            got = self.sums[lang].heard("sum-area", text, have)
+            self.assertEqual((list(got), got.get("width", [0])[0]), (["width"], 250), (lang, text))
+        for lang, text in (("en", "50 metres more"), ("en", "10 metres longer"), ("en", "add 50 metres"), ("en", "another 50 metres"), ("hu", "még 50 méter"), ("hu", "50 méterrel több"), ("hr", "50 metara više"), ("hr", "50 metara duže"), ("fr", "50 mètres de plus"), ("fr", "plus long de 50 mètres"), ("de", "50 Meter mehr"), ("ru", "на 50 метров больше"), ("ja", "もっと長く50メートル"), ("tr", "50 metre daha"), ("vi", "thêm 50 mét")):
+            self.assertEqual(self.sums[lang].heard("sum-area", text, have), {}, (lang, text))
+
+    def test_both_are_said_again(self):
+        """"No, 300 by 250 metres": 300 stood there for the length, and so 250 was put in its place."""
+        have = {"length": [300, "m"], "width": [200, "m"]}
+        for lang, text in (("en", "No, 300 by 250 metres"), ("en", "No 300 by 250"), ("de", "Nein, 300 mal 250 Meter"), ("hu", "Nem, 300-szor 250 méter"), ("hu", "Nem, 300 x 250"), ("fr", "Non, 300 sur 250 mètres"), ("es", "No, 300 por 250 metros"), ("pl", "Nie, 300 na 250 metrów"), ("ru", "Нет, 300 на 250 метров"), ("zh-Hans", "不，300乘250米"), ("en", "No, 250 m across and 300 m long")):
+            got = have | self.sums[lang].heard("sum-area", text, have)
+            self.assertEqual((got["length"][0], got["width"][0]), (300, 250), (lang, text))
+        self.assertEqual(self.sums["pl"].heard("sum-area", "zmień 300 na 400", have), {"length": [400, "m"]})
+        have = {"mass": [40, "t"], "wet": [18, "%"], "dry": [14, "%"]}
+        got = have | self.sums["en"].heard("sum-dry", "No, 20 to 15 percent", have)
+        self.assertEqual((got["wet"][0], got["dry"][0]), (20, 15))
+
+    def test_in_is_no_inch(self):
+        for lang, text in (("en", "400 in length and 200 in width"), ("de", "400 in der Länge und 200 in der Breite"), ("it", "400 in lunghezza e 200 in larghezza"), ("nl", "400 in de lengte en 200 in de breedte"), ("ro", "400 în lungime și 200 în lățime")):
+            self.assertEqual(self.card(lang, "sum-area", text), {"length": 400, "width": 200}, (lang, text))
+        self.assertEqual(self.numbers("de", "sum-plants", "80000 in 75 cm"), [80000, 75])
+        self.assertEqual(self.card("en", "sum-nozzle", "20 in apart, 5 mph")["gap"], 50.8)
+        self.assertEqual(self.card("en", "sum-area", "3 m and length 8 m"), {"length": 8, "width": 3})
+        self.assertEqual(self.card("hr", "sum-all", "12 hektara i po hektaru 180 kila"), {"area": 12, "each": 180})
+
     def test_a_bale_is_no_tonne(self):
         for lang, text in (("en", "3 trailers from 8 ha"), ("en", "60 rolls from 8 ha"), ("hu", "60 bála 8 hektárról"), ("hu", "3 pótkocsi 8 hektárról"), ("de", "60 Rundballen von 8 Hektar"), ("fr", "60 bottes sur 8 hectares"), ("es", "60 pacas de 8 hectáreas"), ("it", "3 rimorchi da 8 ettari"), ("pl", "60 bel z 8 hektarów"), ("cs", "3 vleky z 8 hektarů"), ("ru", "60 тюков с 8 гектаров"),
                            ("uk", "3 причепи з 8 гектарів"), ("nl", "3 wagens van 8 hectare"), ("ro", "3 remorci de pe 8 hectare"), ("tr", "60 balya 8 hektar")):
@@ -405,6 +456,19 @@ class Fitted(unittest.TestCase):
     def setUpClass(cls):
         cls.data = texts.read(KNOW / "fit.json")
         cls.all = {p.stem: fit.Fit(cls.data, texts.read(p)) for p in sorted((KNOW / "fit").glob("*.json"))}
+
+    def test_a_board_that_is_denied_and_the_version_of_a_program(self):
+        """"Not the 4.5" was noted as the 4.5, and so was "AgOpenGPS version 4.3". The pins of the other board burn the electronics."""
+        for row in "en not the 4.5|en not 2.4|hu nem 4.5-ös|hu nem a 2.4|de nicht die 4.5|fr pas la 2.4|es no es 4.5|et ei ole 4.5|hr to nije 2.4|ru это не 4.5|vi không phải 4.5|en AgOpenGPS version 4.3|en I use AgIO version 2|hu AgOpenGPS 4.3-as verzió|de Version 4.5 von AgOpenGPS|en The receiver is version 2.4|ru AgOpenGPS версия 4.3|en My firmware is version 2".split("|"):
+            lang, text = row.split(" ", 1)
+            self.assertNotIn("board", self.all[lang].told(text), row)
+        for lang, text in (("en", "Version 4.5"), ("en", "4.5"), ("hu", "a 4.5"), ("en", "The board for AgOpenGPS is version 4.5"), ("en", "AiO version 4.5"), ("en", "I have AgOpenGPS with the v4 board")):
+            self.assertEqual(self.all[lang].told(text).get("board"), "v4", (lang, text))
+
+    def test_more_than_one_pin_and_other_numbers_beside_it(self):
+        for lang, text, pin in (("en", "pins five to eight", None), ("en", "where does the plus 12 go", None), ("en", "pin 0", None), ("en", "what is on pin 18 of the 23 pin ampseal", 18), ("en", "I have 2 antennas, what is pin 7", 7), ("hu", "az ötös és a hatos láb", None), ("cs", "dvaadvacátý pin", 22), ("en", "what goes to pin five", 5), ("hu", "mi van az ötös lábon", 5), ("en", "the 23 pin plug", None),
+                                ("en", "pins 5 and 12", None)):
+            self.assertEqual(self.all[lang].pin(text), pin, (lang, text))
 
     def test_which_board_is_not_certain(self):
         """Two boards named, or "I don't know": then none is known, and it is asked. The pins of the other board burn the electronics."""

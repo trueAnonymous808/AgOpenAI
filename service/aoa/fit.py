@@ -34,6 +34,9 @@ UNSURE = re.compile("|".join(re.escape(fold(w)) for w in """don't know|dont know
     nie wiem|nie jestem pew|może|chyba|nevím|nejsem si jist|možná|asi|neviem|nie som si ist|možno|ne vem|nisem prepričan|mogoče|morda|ne znam|nisam sigur|možda|valjda|не знам|не съм сигур|може би|мисля|не знаю|не уверен|не впевнен|может быть|наверное|мабуть|можливо|здається|кажется
     ved ikke|ikke sikker|måske|vet ikke|usikker|kanskje|jeg tror|vet inte|inte säker|kanske|jag tror|weet niet|niet zeker|misschien|ik denk|en tiedä|en ole varma|ehkä|luulen|ei tea|pole kindel|võib-olla|arvan|nežinau|nesu tikr|galbūt|gal |manau|nezinu|neesmu pārliecin|varbūt|laikam
     bilmiyorum|emin değil|belki|galiba|sanırım|không biết|không chắc|có lẽ|có thể|わからない|分からない|知らない|たぶん|多分|かもしれ|かな|不知道|不确定|不清楚|可能|也许|大概|ખબર નથી|ચોક્કસ નથી|કદાચ|தெரியாது|தெரியவில்லை|ஒருவேளை|معلوم نہیں|پتہ نہیں|شاید""".replace("\n    ", "|").split("|")))
+# Other things that have a version: "AgOpenGPS version 4.3" says nothing of the board.
+PROGRAM = re.compile(r"(?<!\w)(?:agopen\w*|agio|aog|windows|android|linux|firmware\w*|software\w*|szoftver\w*|program\w*|програм\w*|прошивк\w*|приложени\w*|aplikac\w*|alkalmazas\w*|app|receiver|vevo\w*|empfanger\w*|recepteur\w*|receptor\w*|ricevitore|odbiornik\w*|приемник\w*|приимач\w*|ontvanger|modtager\w*|mottak\w*|mottagar\w*|vastaanotin\w*|prijimac\w*|prijemnik\w*|sprejemnik\w*|f9p|um98\d|gps|gnss|tra[ck]tor\w*|трактор\w*)|アプリ|ソフト|ファームウェア|受信機|固件|软件|程序|接收机")
+BESIDE = re.compile(r"[^\W\d]*[\W_]*(?:[^\W\d]+[\W_]+){0,2}[^\W\d]*[\W_]*")              # so near to it
 # "Ne motor ne valf", "نہ موٹر نہ والو": once it is another word, twice it says no to both.
 TWICE = {fold(w) for w in ("ne", "نہ", "na")}
 SECOND = re.compile(r"(?<![\d.,])([24])[.,]\d(?!\d|[.,]\d)(?!\s?(?:m|cm|mm|v|a|в|а|м)(?![^\W\d]))")            # another version beside a board that was named: "the 2.4 or 4.5 board"
@@ -85,15 +88,24 @@ class Fit:
     def _board(self, text):
         """The boards that are named in it, as (board, begin, end), and the text without that, as long as before: a version is no pin."""
         blank = lambda m: (" . " if len(m[0]) > 2 else ". ")[:len(m[0])].ljust(len(m[0]))
-        text, said = TEENSY.sub(blank, text), []
+        whole = text = TEENSY.sub(blank, text)
+        said = []
         for board in ("v4", "v2"):
             said += [(board, *m.span()) for m in self.boards[board].finditer(text)]
             text = self.boards[board].sub(blank, text)
         for way in self.version:
             if not said or way is self.version[0]:
-                said += [({"4": "v4", "2": "v2"}.get(m[1], "else"), *m.span()) for m in way.finditer(text)]
+                said += [({"4": "v4", "2": "v2"}.get(m[1], "else"), m.start(1) if way is self.version[-1] else m.start(), m.end()) for m in way.finditer(text)]           # "not the 4.5": the "not" is none of the number
                 text = way.sub(blank, text)
-        return said, text
+        return [x for x in said if not self._programs(whole, *x[1:])], text
+
+    def _programs(self, text, begin, end):
+        """Is it the version of a program or of another part, with no board or box named near it?"""
+        start, stop = max([x.end() for x in STOPS.finditer(text[:begin])], default=0), end + len(STOPS.split(text[end:], maxsplit=1)[0])
+        if self.words["board"].search(text[start:stop]) or re.search(r"(?<!\w)(?:aio|in one)", text[start:stop]):
+            return False
+        named = re.search(r"[^\W\d]{4,}", text[begin:end])              # "version 4.3", and not "v4": that is a board in nearly every mouth
+        return any(m.end() <= begin and (BESIDE.fullmatch(text[m.end():begin]) if named else not re.search(r"[^\W\d]", text[m.end():begin])) or named and end <= m.start() and BESIDE.fullmatch(text[end:m.start()]) for m in PROGRAM.finditer(text, start, stop))
 
     def told(self, text, one=False):
         """{"frame": "joint", ...}: what the driver says that there is on the tractor. one: in a question like "Motor or valve?" neither is what there is."""
@@ -148,19 +160,25 @@ class Fit:
         """The number of a pin in a question, None when there is none, or more than one. "Twelve volts" are no pin, and "a motor" is not pin one."""
         for volts, sign in ((" volt", "Vv\u0412"), (" amp", "Aa\u0410")):         # "12 V" and "12v"; a small letter by itself is a word in many languages
             text = re.sub(rf"(?<=\d)(?:\s?[{sign[0]}{sign[2]}]|{sign[1]})(?![^\W\u3040-\u30ff\u4e00-\u9fff])", volts, text)
-        if self.own.search(fold(text)) or self.row.search(fold(text)) or self.plugs.search(fold(text)) and PLUG.search(fold(text)):
+        text = re.sub(r"(?:(?<!\w)(?:plus+|плюс|плус)\s*|\+\s?)\d+(?![\d.,])", " . ", text, flags=re.I)             # "where does the plus 12 go"
+        if self.own.search(fold(text)) or self.row.search(fold(text)):
             return None
+        if self.plugs.search(fold(text)) and PLUG.search(fold(text)):               # "pin 18 of the 23 pin plug"
+            rest = self.plugs.sub(" . ", fold(text))
+            return self.pin(rest) if any(self._behind(rest, m.start()) for m in re.finditer(r"(?<![\d.,])\d+(?![\d]|[.,]\d)", rest)) else None
         text = rest if (rest := self._board(fold(text))[1]) != fold(text) else text
         named, words = self.words["pin"].search(fold(text)), len(WORD.findall(text))
         short = len(re.findall(r"[^\W_]", text)) <= 6 if _sign(text) else words <= 3
         digits = [m for m in re.finditer(r"(?<![\d.,])\d+(?![\d]|[.,]\d)", text) if not OF.match(text, m.end()) and not (OR.match(text, m.end()) and not self._behind(text, m.start()))]
+        if named and any(self._at_pin(text, m) for m in digits):                # "I have 2 antennas, what is pin 7"
+            digits = [m for m in digits if self._at_pin(text, m) or not re.match(r"\s[^\W\d]{4,}", text[m.end():])]
         # "The third pin on the 2 wire sensor": a number in digits that is not at the word for a pin counts only where none in letters is.
         said = self._in_words(text, True) if named and digits and not any(self._at_pin(text, m) for m in digits) else set()
         found = said or {int(m[0]) for m in digits}
         found = {n for n in found if named or short or n > 4}               # "the two cables", "2 motors"
         if not found and (named or short):
             found = self._in_words(text, named)
-        return found.pop() if len(found) == 1 and max(found) <= 23 else None
+        return found.pop() if len(found) == 1 and 1 <= max(found) <= 23 else None
 
     def _in_words(self, text, named):
         """The numbers that are written in letters, and can be that of a pin."""
@@ -170,13 +188,16 @@ class Fit:
                 if any(not OF.match(way(text), m.end()) and (not named or self._at_pin(way(text), m)) for m in pattern.finditer(way(text))):
                     found.add(n)
         for way, all_ in () if found else self.numbers:
-            text = way(text)
+            text, hits = way(text), []
             for word, n in all_:
                 pattern = re.escape(word) if _sign(word) else BEFORE + re.escape(word) + AFTER
-                if hits := list(re.finditer(pattern, text)):
-                    if any(not OF.match(text, m.end()) and (self._at_pin(text, m) if named else fold(word) not in ARTICLES) for m in hits):
-                        found.add(n)
-                    text = re.sub(pattern, " . ", text)
+                new = [(m, n, word) for m in re.finditer(pattern, text)]
+                hits += new
+                text = re.sub(pattern, lambda m: " " + "." * (len(m[0]) - 2) + " " if len(m[0]) > 2 else "." * len(m[0]), text) if new else text
+            good = [(m, n) for m, n, word in hits if not OF.match(text, m.end()) and (self._at_pin(text, m) if named else fold(word) not in ARTICLES)]
+            found |= {n for _, n in good}
+            # "Pins five to eight", "az ötös és a hatos láb": more than one
+            found |= {n for m, n, word in hits if fold(word) not in ARTICLES and named and not OF.match(text, m.end()) and any(re.fullmatch(r"\s*(?:[^\W\d]{1,4}\s+){1,2}|\s*[-,/]\s*", text[min(m.end(), x.end()):max(m.start(), x.start())]) for x, _ in good if x.start() != m.start())}
         return {n for n in found if 1 <= n <= 23}
 
     def _behind(self, text, at):
