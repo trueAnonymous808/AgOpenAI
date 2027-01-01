@@ -32,7 +32,7 @@ MOVES = {"steer-on", "sections-on", "turns-on", "section-on"}
 TWIN = ("start", "\u0441\u0442\u0430\u0440\u0442")          # "stop steering" was written down as "Start steering.", more than once: with this word it is asked back
 PLAIN, APART = 12, 3     # one sign wrong in so many, and every other deed so much further away: these are done at once all the same. They start neither steering nor a turn nor spraying
 # "Not" makes the opposite of it. In Czech and its neighbours it is a part of the word, too, and there far enough away.
-NOT = {"bg": "не недей недейте", "cs": "ne není", "da": "ikke", "de": "nicht kein keine", "en": "not don no never", "es": "no", "et": "ei ära ärge mitte", "fi": "ei älä älkää", "fr": "ne pas n", "gu": "નહીં ના ન", "hr": "ne nije nemoj nemojte", "hu": "ne nem",
+NOT = {"bg": "не недей недейте", "cs": "ne není", "da": "ikke", "de": "nicht kein keine", "en": "not don no never dont doesnt didnt cant cannot wont shouldnt mustnt", "es": "no", "et": "ei ära ärge mitte", "fi": "ei älä älkää", "fr": "ne pas n", "gu": "નહીં ના ન", "hr": "ne nije nemoj nemojte", "hu": "ne nem",
        "it": "non no", "lt": "ne", "lv": "ne nav", "nl": "niet geen", "no": "ikke", "pl": "nie", "pt": "não", "pt-BR": "não", "ro": "nu", "ru": "не", "sk": "nie ne", "sl": "ne ni nikar", "sr": "ne nije nemoj nemojte", "sv": "inte ej",
        "ta": "வேண்டாம் இல்லை", "tr": "değil", "uk": "не", "ur": "نہیں مت نہ", "vi": "không đừng chớ"}
 DENSE = ("ja", "zh-Hans")                # written without spaces
@@ -57,6 +57,7 @@ AGAINST = {d: d[:-2] + "off" if d.endswith("-on") else d[:-3] + "on" for d in AL
 EITHER = {search.plain(w).replace(" ", "") for w in ("taip gerai", "tak dobrze", "dobrze tak", "так добре", "добре так")}
 # "Giró a la izquierda" tells what it did, and but for the accent it is the order "giro a la izquierda".
 PAST = {"es": "éóí", "it": "òìé", "fr": "é", "pt": "éó", "pt-BR": "éó"}
+ASKS = "?\uff1f\u061f"
 PART = re.compile(r"[,.!?;:，。！？、،۔।]+(?:\s+|(?=[^\s\d])|$)")           # between "no" and "stop it"
 SEVERAL = ("个", "個", "段", "分段", "つ")
 LONG = "0n"              # stands for a length
@@ -121,11 +122,13 @@ TENS = {"bg": "двадесет тридесет четиридесет петд
         "ja": "二十 三十 四十 五十", "lt": "dvidešimt trisdešimt keturiasdešimt penkiasdešimt", "lv": "divdesmit trīsdesmit četrdesmit piecdesmit", "nl": "twintig dertig veertig vijftig", "no": "tjue tretti førti femti", "pt": "vinte trinta quarenta cinquenta",
         "pt-BR": "vinte trinta quarenta cinquenta", "ro": "douăzeci treizeci patruzeci cincizeci", "ru": "двадцать тридцать сорок пятьдесят", "sk": "dvadsať tridsať štyridsať päťdesiat", "sl": "dvajset trideset štirideset petdeset",
         "sr": "dvadeset trideset četrdeset pedeset", "sv": "tjugo trettio fyrtio femtio", "ta": "இருபது முப்பது நாற்பது ஐம்பது", "tr": "yirmi otuz kırk elli", "ur": "بیس تیس چالیس پچاس", "vi": "hai_mươi ba_mươi bốn_mươi năm_mươi", "zh-Hans": "二十 三十 四十 五十"}
-ONCE = {"line-left", "line-right", "zoom-in", "zoom-out", "skip"}          # said twice, this may be meant twice
+ONCE = {"line-left", "line-right", "zoom-in", "zoom-out", "skip", "turn-left", "turn-right"}          # said twice, this may be meant twice
 
 
-# "Ja, gleich": not yet. In an order the same word is one that says nothing, and in the other languages no yes has one.
-SOON = {"gleich"}
+# "Ja, gleich": not yet. In an order the same word is one that says nothing.
+SOON = {"gleich", "zaraz", "straks"}
+# These say "at once" as well as "in a moment": with nothing but a yes beside them they start nothing either, "yes, switch it on now" does.
+MAYBE_SOON = set("сейчас зараз rögtön hned hneď tūlīt enseguida હમણાં ابھی 马上".split())
 
 
 class Deeds:
@@ -201,7 +204,28 @@ class Deeds:
         """True for a plain yes, False for a plain no, None for anything else. asked: the deed that it was asked about, and cm how far, or which one.
         A text: behind the yes or the no stands an order for something else, or with another number ("no, section four off"). That one counts."""
         got = self._answer(text, asked, cm)
-        return None if got and SOON & set(search.words(text)) else got
+        return None if got and (SOON & set(search.words(text)) or got is True and self._maybe_soon(text)) else got
+
+    def _maybe_soon(self, text):
+        """"Igen, rögtön": a yes with a word beside it that may as well put it off."""
+        if self.dense:
+            return any(w in text and self._reply(text.replace(w, "")) == "yes" for w in MAYBE_SOON)
+        words = re.findall(r"[\w\u0300-\u0dff]+", unicodedata.normalize("NFC", text).lower())
+        return bool(MAYBE_SOON & set(words)) and self._reply(" ".join(w for w in words if w not in MAYBE_SOON)) == "yes"
+
+    def _head(self, words):
+        """What the first words of a sentence say that has no comma behind them: "yes", "no", "not" ("don't", "nem kell", "auf keinen Fall": that denies what comes next), "either" where "no" and "not" are one word; or None."""
+        if (said := self._reply(" ".join(words))) not in ("yes", "no"):
+            return None
+        said_, nots = [w for w in search.words(" ".join(words)) if w not in self.drop], self.nots - self.no_
+        if said == "yes":
+            return None if self.nots.intersection(said_) else "yes"
+        while said_ and said_[0] in self.no_:
+            said_ = said_[1:]
+            if not said_:
+                return "either" if self.no_ & self.nots else "no"
+        # "Nein danke" is a no, and polite; "nej låt bli" goes on with a "leave it".
+        return "not" if self.no_ & self.nots or nots.intersection(said_) or said_[:1] == search.words(" ".join(words))[:1] or self._reply(" ".join(said_)) == "no" or not self.no_.intersection(search.words(" ".join(words))) else "no"
 
     def _not(self, text):
         """"Don't switch it off": "not off". Where "no" and "not" are the same word it may also be "no, switch it off": "maybe off"."""
@@ -230,14 +254,23 @@ class Deeds:
             return self._answer(", ".join(more), asked, cm) if more else None
         if not self.dense and (len(parts) == 1 and parts[0] is None or len(parts) > 1 and None in parts):           # "yes switch it off", "ja ja": without a comma
             words = PART.sub(" ", text).split()
-            two = next(([a, b, words[i - 1]] for i in range(1, len(words)) if (a := self._reply(" ".join(words[:i]))) in ("yes", "no") and (b := self._reply(rest := " ".join(words[i:])) or self._not(rest))), None)
-            if two and two[0] == "no" and two[1] in ("on", "off", "stop") and self.nots & set(search.words(two[2])):
-                return None                 # "no apagar": is it "no, switch it off", or "do not"?
-            parts = two[:2] if two else parts
+            heads = [(head, " ".join(words[:i]), " ".join(words[i:])) for i in range(1, len(words)) if (head := self._head(words[:i]))]
+            split = [(head, self._reply(rest) or self._not(rest)) for head, _, rest in heads]
+            # "Nem kell kikapcsolni", "dont switch it off": no "no" with an order behind it.
+            denied = next((b for head, b in split if head == "not" and b in ("on", "off", "stop")), None)
+            two = ["no", f"not {denied}"] if denied else next((["no" if a == "not" else a, b] for a, b in split if b), None)
+            if two and two[0] == "either":
+                if two[1] in ("on", "off", "stop"):
+                    return None                 # "no apagar": is it "no, switch it off", or "do not"?
+                two[0] = "no"
+            parts = two or parts
             # "No section four off", without a comma.
-            if not two and len(parts) == 1 and asked and (i := next((i for i in range(1, min(4, len(words))) if self._reply(" ".join(words[:i])) in ("yes", "no") and not (self.nots - ({"no"} if self.lang == "en" else set())) & set(search.words(words[i - 1]))), 0)):
-                text = f'{" ".join(words[:i])}, {" ".join(words[i:])}'
-                parts = [self._reply(" ".join(words[:i])), None]
+            if not two and len(parts) == 1 and asked and (first := next((x for x in heads[:3] if x[0] != "either" or self.lang == "en"), None)):
+                if first[0] == "not":               # "Nicht die Lenkung einschalten!"
+                    deed = self._heard(first[2], False, None, True)
+                    return False if deed and deed["id"] == asked else None
+                text = f"{first[1]}, {first[2]}"
+                parts = ["yes" if first[0] == "yes" else "no", None]
         if not parts:
             return None
         # "No, no lo apagues": behind a "no" the second one is a "not".
@@ -396,7 +429,7 @@ class Deeds:
             return found
         less, twice = less
         if again := self._found(less, inches, sim, doubt, view):
-            again["sure"] = again["sure"] and again["id"] not in MOVES and not (twice and again["id"] in ONCE)
+            again["sure"] = again["sure"] and again["id"] not in MOVES and not (twice and again["id"] in ONCE) and (again["id"] in OFF or not any(c in text for c in ASKS))          # "sections off right now?"
         return again if again and again["sure"] else found or again
 
     def _less(self, text):
@@ -470,7 +503,7 @@ class Deeds:
         if len(found) == 1 and 0 < found[0] <= MOST:
             tried.append((self._kept(with_length.split()), round(found[0], 2)))
         # Without spaces a word that is left out may have a number in it: 一下, "a little", is no one.
-        asks, joined = any(c in text for c in "?\uff1f\u061f"), "".join(self._kept(words)) if self.dense else " ".join(words)
+        asks, joined = any(c in text for c in ASKS), "".join(self._kept(words)) if self.dense else " ".join(words)
         # Each number for itself: in Urdu "two" is a part of "switch on", too.
         numbers = [(int(m[1]) if m[1] else self.counts[m[2]], m[2] in ARTICLES, self._which(text, joined, m), self._kept(f"{joined[:m.start()]} {LONG} {joined[m.end():]}".split())) for m in self.count.finditer(joined)]
         if not numbers and self.lang == "en":               # "skip a row": elsewhere "a" and "one" are the same word

@@ -14,7 +14,7 @@
      bounded: () => true,          // the field has a boundary; without it nothing is said about that
      said: () => ({text, at}),     // the last thing that the program told its driver, in the driver's language, and when (performance.now())
    });
-   await deeds.act('steer-on', { cm, until })   // until: Date.now() after which it is not wanted any more
+   await deeds.act('steer-on', { cm, until })   // until: performance.now() after which it is not wanted any more
       -> { done: true, was: false }             // was: it was so already, nothing was sent
        | { done: false, why: 'control' | 'link' | 'late' | 'failed', said: 'AutoSteer not available - no active track' }
       with, where it is so: name (the line that is chosen now), cm (how far the line was shifted), stopped: true (the steering went off because of it),
@@ -135,12 +135,12 @@ const AgronikaDeeds = (() => {
        word of the program: it may have let go of the steering meanwhile, and of the control, which it then gives back. */
     async function reach(until) {
       const old = tick(), here = () => linked() && tick() && tick() !== old;
-      while (Date.now() < until && !(here() && mine())) await look();
+      while (performance.now() < until && !(here() && mine())) await look();
       return here();
     }
     async function leave(until) {
       if (!linked() || !tick()) { if (!await reach(until)) return { done: false, why: 'link' }; }
-      else if (mine() && Date.now() > until) return { done: false, why: 'late' };
+      else if (mine() && performance.now() > until) return { done: false, why: 'late' };
       const steered = !!op().autoSteer, since = performance.now();
       while (performance.now() - since < WAIT && (busy === 'steer-on' ? !op().autoSteer : (busy || ends) && op().autoSteer && performance.now() - sent < SETTLE)) await look();
       if (!linked() || !tick()) return { done: false, why: 'link' };
@@ -152,7 +152,7 @@ const AgronikaDeeds = (() => {
       return refused(from);
     }
     const refused = (since, more) => { const s = said(); return { done: false, why: linked() ? 'failed' : 'link', ...(s && s.at >= since && s.text ? { said: String(s.text).slice(0, 300) } : {}), ...more }; };
-    async function act(id, { cm = null, until = Date.now() + WAIT } = {}) {
+    async function act(id, { cm = null, until = performance.now() + WAIT } = {}) {
       const no = (why, more) => ({ done: false, why, ...more });
       const asked = performance.now(), sees = sight(id);
       if (sees) { if (!sees.is) view.set(sees.to); return { done: true, was: sees.is }; }
@@ -162,13 +162,13 @@ const AgronikaDeeds = (() => {
         if (id === 'steer-on' && offAt >= asked) return no('failed');              // "off" was said after it
       }
       if (!mine()) return no('control');
-      if (Date.now() > until) return no('late');
+      if (performance.now() > until) return no('late');
       // One after the other: what comes while the program still takes on the one before waits for that.
       if (busy === id || leaving && id === 'steer-on') return no('failed');        // the same once more at the same moment: a finger that shook; and it is going off
-      const from = Date.now();
+      const from = performance.now();
       while ((busy || leaving) && performance.now() - asked < NEXT) await look();
       if (busy || leaving) return no('late');
-      until += Date.now() - from;
+      until += performance.now() - from;
       if (id === 'steer-on' && offAt >= asked) return no('failed');
       if (!linked() || !tick()) return no('link');
       const back = id === 'line-back';

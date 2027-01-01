@@ -212,6 +212,74 @@ class AsItIs(unittest.TestCase):
         for lang, text, want in (("vi", "máy lái", None), ("ja", "自動操舵に戻して", "steer-on"), ("pl", "utrzymaj prowadzenie", "steer-on"), ("ru", "продолжи руление", "steer-on"), ("es", "mete el autoguiado", "steer-on"), ("zh-Hans", "别动", None)):
             self.assertEqual((DEEDS[lang].heard(text) or {}).get("id"), want, (lang, text))
 
+    def test_other_words_for_letting_go(self):
+        """"Koble fra autostyringen" was asked back as switching it on, and "kill the autosteer" got a list of questions."""
+        for lang, all_ in {"en": "kill the autosteer|disconnect the autopilot|disengage the steering|cancel the autosteer", "de": "trenne die Lenkung|kuppel die Lenkung aus|Lenkung trennen", "hu": "iktasd ki a kormányzást|szakítsd meg a kormányzást|oldd le a robotkormányt", "no": "koble fra autostyringen|koble ut styringen|avbryt autostyringen",
+                           "da": "frakobl autostyringen|kobl fra autostyringen|afbryd styringen", "sv": "koppla från autostyrningen|koppla ur styrningen|koppla bort autopiloten", "fr": "désengage l'autoguidage|débraye l'autoguidage|déconnecte le guidage", "es": "desengancha el piloto automático|corta el autoguiado|suelta el piloto automático", "it": "stacca l'autopilota|sgancia la guida automatica|disinnesta la guida",
+                           "pt": "desengata o piloto automático|corta o piloto automático", "pt-BR": "desengata o piloto automático|solta o piloto", "ro": "decuplează pilotul automat|întrerupe ghidarea automată", "nl": "ontkoppel de autopilot|koppel de besturing los", "pl": "rozłącz autopilota|odłącz prowadzenie|przerwij prowadzenie", "cs": "zruš autopilota|odpoj autopilota|přeruš řízení", "sk": "zruš autopilota|odpoj autopilota",
+                           "sl": "prekini avtopilota|odklopi krmiljenje", "hr": "prekini autopilota|odspoji autopilota", "sr": "prekini autopilota|iskopčaj autopilota", "bg": "прекъсни автопилота|откачи автопилота", "ru": "отсоедини автопилот|прерви автопилот|отмени руление", "uk": "від'єднай автопілот|припини кермування", "lt": "atjunk autopilotą|nutrauk vairavimą", "lv": "atvieno autopilotu|pārtrauc stūrēšanu",
+                           "et": "katkesta autopiloot|ühenda autopiloot lahti", "fi": "irrota automaattiohjaus|kytke irti automaattiohjaus|katkaise ohjaus", "tr": "otopilotu kes|otopilotu devreden çıkart", "vi": "ngắt kết nối lái tự động|hủy lái tự động", "ja": "自動操舵を切断して|自動操舵をキャンセル", "zh-Hans": "解除自动驾驶|脱离自动驾驶", "gu": "ઓટોસ્ટીયરિંગ રદ કરો", "ta": "ஆட்டோஸ்டீயரை துண்டி", "ur": "آٹو پائلٹ منقطع کرو"}.items():
+            for text in all_.split("|"):
+                with self.subTest(lang=lang, text=text):
+                    got = DEEDS[lang].heard(text)
+                    self.assertEqual((got or {}).get("id"), "steer-off"); self.assertTrue(got["sure"])
+        for lang, on, off in (("it", "attiva l'autopilota", "disattiva l'autopilota"), ("fr", "active l'autopilote", "désactive l'autopilote"), ("es", "activa el autopiloto", "apaga el autopiloto"), ("pt", "liga o autopiloto", "desliga o autopiloto"), ("ro", "pornește autopilotul", "oprește autopilotul"), ("hu", "kapcsold be az autopilótát", "kapcsold ki az autopilotot")):
+            self.assertEqual([DEEDS[lang].heard(x) for x in (on, off)], [{"id": "steer-on", "cm": None, "sure": True}, {"id": "steer-off", "cm": None, "sure": True}], lang)
+
+    def test_a_not_without_a_comma_switches_nothing(self):
+        """"Nicht die Lenkung einschalten!" is no "no" with an order behind it, whatever was asked, and "dont turn it off" no yes."""
+        for row in ("de Nicht die Lenkung einschalten!|de Auf keinen Fall die Lenkung einschalten!|de Bitte nicht die Lenkung einschalten|en Dont switch the steering on|en Don't just switch the steering on|en Do not switch the steering on|hu Ne a kormányzást kapcsold be!|"
+                    "de Nicht jetzt nach links wenden|en Dont turn left").split("|"):
+            lang, text = row.split(" ", 1)
+            for asked in ("sections-on", "sections-off", "turn-right", "steer-off", "turns-on", None):
+                self.assertNotIsInstance(DEEDS[lang].answer(text, asked), str, (row, asked))
+                self.assertIsNot(DEEDS[lang].answer(text, asked), True, (row, asked))
+            self.assertFalse((DEEDS[lang].heard(text) or {}).get("sure"), row)
+        for row in ("en dont turn the steering off|en dont switch it off|en Please dont switch it off|de Bitte nicht die Lenkung ausschalten|de Auf keinen Fall ausschalten!|hu Nem kell kikapcsolni.|pt-BR Não precisa desligar.|lt Nereikia išjungti.|lv Nevajag izslēgt.").split("|"):
+            lang, text = row.split(" ", 1)
+            self.assertIs(DEEDS[lang].answer(text, "steer-off"), False, row)
+        for row in ("ru Не надо отключать автопилот.|pl Nie trzeba wyłączać prowadzenia.|cs Nechci vypnout řízení.|pt Não precisa de desligar.|sv Låt bli stänga av|sv Nej låt bli stänga av").split("|"):
+            lang, text = row.split(" ", 1)
+            self.assertIsNot(DEEDS[lang].answer(text, "steer-off"), True, row)
+        # A real "no" before an order stays one, and so does a polite one.
+        for row in ("de Nein mach aus|de Nein danke ausschalten|sv Nej stäng av").split("|"):
+            lang, text = row.split(" ", 1)
+            self.assertIs(DEEDS[lang].answer(text, "steer-off"), True, row)
+        self.assertEqual(DEEDS["en"].answer("No section four off", "section-off", 3), "section four off")
+
+    def test_no_not_of_any_language_is_an_order(self):
+        """Every way to say no that is more than the word itself, before every order that starts something or ends it."""
+        wrong = []
+        for lang, d in DEEDS.items():
+            if d.dense:
+                continue
+            bare = search.words(ORDERS[lang]["no"][0])
+            heads = [n for n in ORDERS[lang]["no"] if d.nots & set(search.words(n)) and search.words(n) != bare] + [n for n in deeds.NOT[lang].split() if [n] != bare and search.words(n)]
+            for deed in ("steer-on", "steer-off", "sections-on", "turn-left"):
+                for way in [w for text in ORDERS[lang]["deeds"][deed]["say"][:12] for w in deeds.ways(text)][:12]:
+                    for head in heads:
+                        for asked in ("steer-off", "sections-on", "turn-right"):
+                            got = d.answer(f"{head} {way}", asked)
+                            if isinstance(got, str) or got is True:
+                                wrong.append((lang, f"{head} {way}", asked, got))
+        self.assertEqual(wrong[:12], [], len(wrong))
+
+    def test_in_a_moment_is_no_yes_in_other_languages(self):
+        for row in ("pl Tak, zaraz|ru Да, сейчас|uk Так, зараз|no Ja, straks|da Ja, straks|hu Igen, rögtön|cs Ano, hned|sk Áno, hneď|lv Jā, tūlīt|es Sí, enseguida|zh-Hans 好，马上|gu હા, હમણાં|ur ہاں، ابھی").split("|"):
+            lang, text = row.split(" ", 1)
+            self.assertIsNone(DEEDS[lang].answer(text, "steer-on"), row)
+        for row in ("en Yes, right now|de Ja, sofort|hu Igen, azonnal|hu Igen, rögtön kapcsold be|ru Да, включи сейчас|cs Ano, zapni hned").split("|"):
+            lang, text = row.split(" ", 1)
+            self.assertIs(DEEDS[lang].answer(text, "steer-on"), True, row)
+
+    def test_a_question_in_a_hurry_is_a_question(self):
+        for row in ("en Sections off right now?|en Turn left right now?|de Teilbreiten sofort aus?|hu Szakaszok ki azonnal?|en Turn left! Turn left!|hu Fordulj balra! Fordulj balra!").split("|"):
+            lang, text = row.split(" ", 1)
+            self.assertIs(DEEDS[lang].heard(text, sim=True)["sure"], False, row)
+        for row in ("en Steering off right now?|en Sections off right now|en Turn left right now").split("|"):
+            lang, text = row.split(" ", 1)
+            self.assertIs(DEEDS[lang].heard(text, sim=True)["sure"], True, row)
+
     def test_what_was_done_is_no_order(self):
         for lang, text in (("es", "giró a la izquierda"), ("es", "ya giré a la izquierda"), ("es", "ya activé el autoguiado"), ("es", "activé la sección 3"), ("es", "pasé a la siguiente línea")):
             got = DEEDS[lang].heard(text, sim=True)

@@ -63,6 +63,16 @@ class Pieces(unittest.TestCase):
         self.assertEqual(aloud.sentences("约10%。", None, units={"%": ["%", "百分之"]}), ["约百分之10。"])
         self.assertEqual(aloud.sentences("About 8 km/h, or 10°C.", None, units={"km/h": "kilometres per hour", "°C": ["degrees Celsius"]}), ["About 8 kilometres per hour, or 10 degrees Celsius."])
 
+    def test_no_sign_of_a_unit_is_left_in_any_answer(self):
+        """"5 км/ч" was said as "5 km ch", "5 km/t" as "5 km t", and the % of Chinese and Japanese, where no space follows, not at all."""
+        left = re.compile(r"(?<=\d)\s?(?:(?:[cmk]?m|k?g|ha|см|мм|км|м|кг|г|т|л)[²³]?(?:[ /](?:h|t|u|ha|m²|ч|год|га|м²))?|%|°\w?|℃)(?![^\W\u0900-\u0dff\u2e80-\u9fff]|['’])")
+        spelling = texts.read(KNOW / "spoken.json")
+        for file in sorted((KNOW / "lang").glob("*.json")):
+            units = texts.read(KNOW / "sums" / file.name)["units"]
+            for i, e in texts.read(file).items():
+                said = " ".join(aloud.sentences(e["answer"], spelling.get(file.stem), units=units))
+                self.assertIsNone(m := left.search(said), (file.stem, i, m and said[max(0, m.start() - 20):m.end() + 9]))
+
     def test_a_quick_voice_says_the_first_sentence_whole(self):
         text = "Look whether the antenna sees the sky, and whether its cable is plugged in, and whether the light is on."
         self.assertEqual((len(aloud.sentences(text)), aloud.sentences(text, first=aloud.PIECE)), (2, [text]))
@@ -112,7 +122,23 @@ class Voices(unittest.TestCase):
             for word, said in all_.items():
                 self.assertEqual((word, said), (word.strip(), said.strip()), lang)
                 self.assertTrue(word and said and word != said, (lang, word))
-                self.assertIn(said, aloud.sentences(f"12 {word[1:]}" if word[0] == "#" else word, all_)[0], (lang, word))
+                self.assertIn(said, aloud.sentences("-12" if word == "#-" else f"12 {word[1:]}" if word[0] == "#" else word, all_)[0], (lang, word))
+
+    def test_a_minus_is_said_and_a_range_has_none(self):
+        """"-2 °C" was read as "2 degrees": of the frost nothing was heard."""
+        words, units = texts.read(KNOW / "spoken.json"), {"°C": ["degrees"], "cm": ["centimetres"], "°": ["degrees"]}
+        for lang, text, want in (("en", "Below -2 °C.", "Below minus 2 degrees."), ("en", "-1.2° now.", "minus 1.2 degrees now."), ("hu", "A dőlés \u22123 cm.", "A dőlés mínusz 3 centimetres."), ("en", "(-28, bare skin)", "minus 28, bare skin."),
+                                 ("en", "5-6 cm deep, 10 -12 too.", "5-6 centimetres deep, 10 -12 too."), ("en", "Tyre 12.4-28.", "Tyre 12.4-28.")):
+            self.assertEqual(" ".join(aloud.sentences(text, words[lang], units=units)).strip(" ,"), want, text)
+
+    def test_a_dot_in_the_middle_is_no_end(self):
+        """"Hver 21. dag" was cut behind the dot, and so was "pr. hektar"."""
+        words = texts.read(KNOW / "spoken.json")
+        for lang, text in (("no", "Hver 21. dag er passe."), ("de", "Am 21. Juni ist er am längsten."), ("fi", "Noin 21. kesäkuuta."), ("hu", "Ha a 33. napig nem jön."), ("da", "3 liter pr. hektar."), ("sk", "Okolo 21. júna.")):
+            self.assertEqual(len(aloud.sentences(text, words[lang], first=160)), 1, text)
+        self.assertEqual(aloud.sentences("3 liter pr. hektar.", words["da"]), ["3 liter per hektar."])
+        for lang, text in (("de", "Alle 10 bis 14. Danach warten."), ("en", "It is 21. Turn it."), ("gu", "5 થી 35. માઉન્ટેડ છે."), ("da", "Det er nr. 5. Vend den.")):
+            self.assertEqual(len(aloud.sentences(text, words[lang], first=160)), 2, text)
 
     def test_every_voice_can_be_fetched_and_checked(self):
         for name, v in self.ALL["voices"].items():

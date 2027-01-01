@@ -1118,6 +1118,58 @@ const CASES = {
     });
     await Promise.all([after('said', '.aoa-x'), after('typed', '.aoa-x'), after('typed', '.aoa-tile:nth-child(2)')]);
   },
+  // An order to let go of the steering, given while it asks about something else, is no answer to that: "No" takes nothing of it back. Nor does a link that is quiet just when it was understood.
+  async '"switch the steering off" is none the less for a question, a quiet link or another call'() {
+    const type = (p, t) => p.js(`t => { document.querySelector('.aoa-ask input').value = t; document.querySelector('.aoa-ask button').click(); }`, t), off = (p, what, most = 6000) => until(what, () => p.js('() => !m.steer'), most);
+    const page = act => stage({ sound: NOTHING, model: async () => assert.fail('it went out') }, async ({ open }) => { const p = await open('en'); await p.js(HANDS); await p.js('() => { m.steer = true; }'); await p.click('#st-ask'); await p.at('.aoa-tile'); await sleep(1500); await act(p); });
+    await Promise.all([
+      page(async p => { await type(p, 'start sections'); await p.at('.aoa-shall'); await sleep(900); await p.js(`() => slow('find', 1200)`); await type(p, 'switch the steering off'); await sleep(400); await p.js(`() => touch(...mid('.aoa-shall .aoa-no'))`); await off(p, 'it lets go all the same'); }),
+      page(async p => { await p.js(`() => slow('find', 1000)`); await type(p, 'switch the steering off'); await sleep(250); await p.js(`() => touch(...mid('.aoa-x'))`); await p.js(`() => { setTimeout(() => { m.app = false; }, 300); setTimeout(() => { m.app = true; }, 1500); }`); await off(p, 'it lets go when the link is back'); }),
+      page(async p => { await p.js(`() => { const real = window.fetch; let n = 0; window.fetch = async (u, o) => { if (typeof o?.body === 'string' && JSON.parse(o.body).do === 'find' && !n++) { await wait(700); throw Error('gone'); } return real(u, o); }; }`); await type(p, 'switch the steering off'); await sleep(250); await p.js(`() => touch(...mid('.aoa-x'))`); await off(p, 'it lets go though the service failed once'); }),
+      // Two calls, one right after the other, on a machine that needs three seconds for each.
+      stage({ sound: wav([...still(7), ...both, ...still(1.3), ...both, ...still(30)]), model: async () => assert.fail('it went out'), here: hears([3, 'Agronika, switch the sections off.'], [3, 'Agronika, switch the steering off.'], '') }, async ({ open, got }) => {
+        const p = await open('en', { 'aoa-name': 'yes' }); await p.js('() => { m.steer = true; op.sectionAuto = true; all(); }'); await until('the first', () => got(0), 40000); await until('the first is done', () => p.js(`() => sent.includes('section.master')`), 20000); await off(p, 'and the second', 15000);
+      }),
+    ]);
+  },
+  // A call came in, or the machine slept: the sound stood still while it was listening. What was said before that is old when it goes on, and a line is not shifted for it unasked.
+  async 'the sound stands still in the middle of an order, and goes on later'() {
+    await stage({ sound: wav([...still(2), ...ASKED, ...still(60)]), model: async () => assert.fail('it went out'), here: hears('Told a nyomot jobbra 10 centivel.') }, async ({ open }) => {
+      const p = await open('hu'); await p.js(`() => { const C = AudioContext; window.ctxs = []; window.AudioContext = class extends C { constructor(...a) { super(...a); ctxs.push(this); } }; }`);
+      await p.js(WATCH); await p.click('#st-ask'); await p.click(MIC); await until('listening', () => listens(p)); await until('speech', () => p.js(`() => heard.filter(h => +h.split('/')[1] > 0).length > 25`));
+      await p.js(`() => ctxs.forEach(c => c.suspend())`); await sleep(10000); await p.js(`() => ctxs.forEach(c => c.resume())`);
+      await until('something', () => p.js(`() => !!document.querySelector('.aoa-shall, .aoa-did')`), 20000); assert.deepEqual([await p.js(`() => !!document.querySelector('.aoa-shall')`), await p.js('() => sent')], [true, []]);
+    });
+  },
+  // Typed with Caps Lock on: the network has never seen a word in capitals.
+  async 'a question in capitals is a question'() {
+    await stage({ sound: NOTHING, model: async () => assert.fail('it went out') }, async ({ open }) => {
+      for (const lang of ['hu', 'de', 'tr']) {
+        const p = await open(lang), all = JSON.parse(readFileSync(join(TOP, `knowledge/lang/${lang}.json`), 'utf-8')); await p.click('#st-ask'); await p.at('.aoa-tile'); await sleep(2500);
+        for (const id of ['tool-offset', 'sum-area', 'no-rtk'].filter(x => all[x])) {
+          const ask = all[id].ask[0]; await p.js(`t => { document.querySelector('.aoa-ask input').value = t; document.querySelector('.aoa-ask button').click(); }`, ask.toLocaleUpperCase(lang));
+          await until(`${lang} ${id}`, () => p.js(`t => document.querySelector('.aoa-a b, .aoa-a h2, .aoa-a h3')?.innerText === t || document.querySelector('.aoa-body').innerText.includes(t)`, ask), 8000); await p.js(`() => document.querySelector('.aoa-back')?.click()`); await p.at('.aoa-tile'); await sleep(300);
+        }
+      }
+    });
+  },
+  // "No" tapped twice, as on a slow tablet: what lies there afterwards is not meant. And "I said something else" ends the question as "No" does.
+  async '"No" stays a no: tapped twice, or "I said something else"'() {
+    const twice = (at, gap, n) => stage({ sound: NOTHING, model: async () => assert.fail('it went out') }, async ({ open }) => {
+      const p = await open('en'); await p.js(HANDS); await p.js('() => { m.steer = true; }'); await p.click('#st-ask'); await p.at('.aoa-tile'); await sleep(1500);
+      await p.js(`t => { document.querySelector('.aoa-ask input').value = t; document.querySelector('.aoa-ask button').click(); }`, 'start steering'); await p.at('.aoa-shall'); await sleep(1500);
+      await p.js(`async (at, gap, n) => { const r = document.querySelector('.aoa-shall .aoa-no').getBoundingClientRect(), x = r.x + r.width * at, y = r.y + r.height / 2; for (let i = 0; i < n; i++) { touch(x, y); await wait(gap); } }`, at, gap, n); await sleep(1200);
+      assert.deepEqual([await p.js('() => m.steer'), await p.js('() => sent')], [true, []], `${n} taps, ${gap} ms`);
+      // Somewhat later the same place is the tile again.
+      const tile = await p.at('.aoa-tile[data-is="steer"]'); await p.js(`(x, y) => touch(x, y)`, ...tile); await until('the tile', () => p.js('() => !m.steer'), 3000);
+    });
+    await Promise.all([twice(0.15, 450, 2), twice(0.5, 450, 2), twice(0.15, 250, 3), twice(0.15, 700, 2)]);
+    await stage({ sound: AGAIN, model: async () => assert.fail('it went out'), here: hears('Start steering.', [3, 'Yes.'], ''), voices: true }, async ({ open, got }) => {
+      const p = await open('en'); await p.js(HANDS); await p.js('() => { m.steer = true; }'); await p.click('#st-ask'); await p.at('.aoa-tile'); await sleep(700); await p.click(MIC);
+      await until('asks', () => p.js(`() => !!document.querySelector('.aoa-shall')`), 30000); // Right when the silence has ended the "yes": that touch was lost, for the button of the microphone takes none just then, and the "yes" was done.
+      await p.js(`() => when(() => asked.filter(a => a === 'hear').length > 1, () => touch(...mid([...document.querySelectorAll('.aoa-shall button')].at(-1))))`); await until('the yes', () => got(1), 30000); await sleep(4500); assert.deepEqual([await p.js('() => m.steer'), await p.js('() => sent')], [true, []]);
+    });
+  },
   // With real fingers: a field that is touched moves up when the keys come, and the finger is lifted from something else.
   async 'the fields of the cards: a finger opens the keys, and they stay'() {
     await stage({ sound: NOTHING, model: async () => assert.fail('it went out') }, async ({ open }) => {

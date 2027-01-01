@@ -170,12 +170,21 @@ test('the link is quiet for a moment: the order waits for it', async () => {
   const off = quiet(program({ op: { sectionAuto: true } }), 400), steers = quiet(program({ op: { autoSteer: true } }), 400), gone = quiet(program(), 5000), both = quiet(program(), 300);
   // What stands there when the link is back is old until the next one comes: the program ended the steering meanwhile, and a touch would make "on" of it.
   const old = quiet(program({ op: { autoSteer: true } }), 300); old.old = { op: { ...old.op }, tools: {}, activeTrackName: 'AB 1', pose: { heading: 0 } }; old.op.autoSteer = false; setTimeout(() => { old.old = null; }, 420);
-  const soon = () => ({ until: Date.now() + 1500 }), on = both.act('steer-on', soon()), from = performance.now();
+  const soon = () => ({ until: performance.now() + 1500 }), on = both.act('steer-on', soon()), from = performance.now();
   const all = await Promise.all([off.act('sections-off', soon()), steers.act('steer-off', soon()), gone.act('flag', soon()), old.act('steer-off', soon()), new Promise(r => setTimeout(r, 100)).then(() => both.act('steer-off', soon()))]);
   assert.deepEqual(all.slice(0, 4), [{ done: true, was: false }, { done: true, was: false }, { done: false, why: 'link' }, { done: true, was: true }]);
   assert.deepEqual([off.sent, steers.op.autoSteer, gone.sent, old.sent, old.op.autoSteer], [['section.master'], false, [], [], false]);
   await on; assert.deepEqual([both.op.autoSteer, both.sent, all[4].done], [false, [], true]);              // "off" said after "on" counts
   assert.ok(performance.now() - from < 2500);
+});
+// The computer's clock is set by the GPS or the network at any moment. Set back by a minute, "steering on" waited for the link all that time, and switched it on when nobody thought of it any more.
+test('the clock of the computer may be set meanwhile', async () => {
+  const m = program(), real = Date.now; m.link = false;
+  try {
+    const on = m.act('steer-on', { until: performance.now() + 600 }); setTimeout(() => { Date.now = () => real() - 60000; }, 100); setTimeout(() => { m.link = true; }, 1200);
+    assert.deepEqual(await on, { done: false, why: 'link' });
+  } finally { Date.now = real; }
+  assert.deepEqual([m.op.autoSteer, m.sent], [false, []]);
 });
 // The steering, and a moment later the sections, as fingers do it: whether the steering stays on is looked at beside it.
 test('the next deed does not wait until the steering has proved to stay on', async () => {
@@ -259,7 +268,7 @@ test('nothing that is not in the list, too late, too far, or twice at once', asy
   const m = program();
   for (const id of ['field.close', 'constructor', '__proto__', 'steer', 'steer-toggle', 'line-up', 'toString-on', '', null, 7, 'autosteer.toggle']) assert.equal((await m.act(id)).done, false, String(id));
   for (const cm of [0, -5, 201, NaN, '20', Infinity]) assert.equal((await m.act('line-left', { cm })).done, false, String(cm));
-  assert.deepEqual(await m.act('steer-on', { until: Date.now() - 1 }), { done: false, why: 'late' });
+  assert.deepEqual(await m.act('steer-on', { until: performance.now() - 1 }), { done: false, why: 'late' });
   assert.deepEqual(m.sent, []);
   const both = await Promise.all([m.act('steer-on'), m.act('steer-on')]);
   assert.deepEqual([both.map(r => r.done), m.sent, m.op.autoSteer], [[true, false], ['autosteer.toggle'], true]);
@@ -324,7 +333,7 @@ test('the steering goes off whatever else is under way, and stays off', async ()
 test('two at nearly the same moment: one after the other', async () => {
   const m = program({ line: false }), first = m.act('steer-on');
   await new Promise(r => setTimeout(r, 300));
-  const second = m.act('sections-on', { until: Date.now() + 1500 });
+  const second = m.act('sections-on', { until: performance.now() + 1500 });
   assert.deepEqual([(await first).done, (await second).done, m.sent], [false, true, ['autosteer.toggle', 'section.master']]);
   const shifts = program();
   const both = await Promise.all([shifts.act('line-left'), shifts.act('line-right')]);

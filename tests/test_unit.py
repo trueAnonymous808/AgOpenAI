@@ -502,6 +502,15 @@ class SpokenHere(unittest.TestCase):
     def ask(self, **req):
         return serve.answer(self.h, json.dumps({"lang": "hu", "do": "hear", "sound": base64.b64encode(self.SOUND).decode()} | req).encode())
 
+    def test_a_voice_that_can_not_start_takes_no_order_with_it(self):
+        """There was no memory left for the voice, and "switch the steering off" ended in "internal"."""
+        def full(_):
+            raise OSError(12, "Cannot allocate memory")
+        self.h._voice, self.h.reader.wake = lambda lang: {"voice": "x"}, full
+        self.does("print('Kapcsold ki a kormányzást.')")
+        self.settings()
+        self.assertEqual(self.ask(act=True).get("deed"), {"id": "steer-off", "cm": None, "sure": True})
+
     def test_the_memory_of_the_one_that_runs_counts_as_free_for_the_next(self):
         """With 700 to 1180 MB free the second recording was refused while the first was still being written down, and a panel opened just then could not listen at all."""
         free = [900, 0]                         # MB, and how many run

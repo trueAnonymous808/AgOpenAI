@@ -46,13 +46,16 @@ START = rf"(?:(?<![\w.])|(?<=[{SIGNS}]))"
 # One and a half, in letters, where else numbers are written in digits; and in the south of Asia a word before the number: "ساڑھے 3" is 3.5.
 ONE_HALF = {"bg": "един и половина|една и половина|едно и половина", "cs": "jeden a pul|pul ?druheho|jednu a pul|jedna a pul", "da": "halvanden|halvandet|en og en halv|et og et halvt", "de": "eineinhalb|anderthalb|ein und ein halb|einundeinhalb", "en": "one and a half|one and one half", "es": "uno y medio|una y media|un[oa]? y medi[oa]", "et": "poolteist|pooleteise",
             "fi": "puolitoista|puolentoista", "fr": "une? et demie?", "gu": "દોઢ", "hr": "jed(?:an|na|no) i pol?|jedan i pola", "hu": "masfel|egy es fel", "it": "un[oa]? e mezz[oa]", "ja": "一つ半", "lt": "pusantr\\w+", "lv": "pusotr\\w+", "nl": "anderhalf|anderhalve?", "no": "halvannen|halvannet|en og en halv", "pl": "poltor(?:a|ej)|jeden i pol",
-            "pt": "uma? e mei[oa]", "pt-BR": "uma? e mei[oa]", "ro": "un[ua] si jumatate|un[ua] jumate", "ru": "полтор\\w+", "sk": "jeden a pol|jedna a pol|pol ?druha", "sl": "en[ao]? in pol", "sr": "jed(?:an|na|no) i po(?:la?)?", "sv": "en och en halv|ett och ett halvt|halvannan", "ta": "ஒன்றரை", "tr": "bir bucuk", "uk": "півтор\\w+", "ur": "ڈیڑھ", "vi": "mot ruoi", "zh-Hans": "一个半"}
+            "pt": "uma? e mei[oa]", "pt-BR": "uma? e mei[oa]", "ro": "un[ua] si jumatate|un[ua] jumate", "ru": "полтор\\w+", "sk": "jeden a pol|jedna a pol|pol ?druha", "sl": "en[ao]? in pol|poldrug\\w{0,3}", "sr": "jed(?:an|na|no) i po(?:la?)?", "sv": "en och en halv|ett och ett halvt|halvannan", "ta": "ஒன்றரை", "tr": "bir bucuk", "uk": "півтор\\w+", "ur": "ڈیڑھ", "vi": "mot ruoi", "zh-Hans": "一个半"}
 TWO_HALF = {"gu": "અઢી", "ur": "ڈھائی|اڑھائی", "ta": "இரண்டரை"}
+# Tamil puts the half into the word of the number, for every one of them.
+FUSED = {"ta": {"மூன்றரை": 3.5, "நான்கரை|நாலரை": 4.5, "ஐந்தரை|அஞ்சரை": 5.5, "ஆறரை": 6.5, "ஏழரை": 7.5, "எட்டரை": 8.5, "ஒன்பதரை": 9.5, "பத்தரை": 10.5}}
 # "Полтораста" is a hundred and a half, and no one and a half.
 ONE_HALF["ru"], ONE_HALF["uk"] = r"полтор(?!аст)\w+", r"півтор(?!аст)\w+"
 WORDS = {"ru": {r"полтораст\w+": 150, r"пол\s?(?:тысячи|тыщи)": 500}, "uk": {r"півтораст\w+": 150, r"пів\s?тисячі": 500}}
 WORDS = {lang: {fold(w): n for w, n in all_.items()} for lang, all_ in WORDS.items()}
 ONE_HALF, TWO_HALF = ({lang: fold(words) for lang, words in all_.items()} for all_ in (ONE_HALF, TWO_HALF))
+FUSED = {lang: {fold(words): n for words, n in all_.items()} for lang, all_ in FUSED.items()}
 BEFORE = {"gu": {"સાડા": 0.5, "સવા": 0.25, "પોણા": -0.25}, "ur": {"ساڑھے": 0.5, "سوا": 0.25, "پونے": -0.25}}
 BEFORE = {lang: {fold(w): n for w, n in all_.items()} for lang, all_ in BEFORE.items()}
 # "Two and a quarter", "2 and three quarters".
@@ -62,12 +65,14 @@ QUARTER = {"hu": ("es (?:egy )?negyed", "es haromnegyed"), "en": ("and (?:a|one|
            "lt": ("su ketvirciu", "ir trys ketvirciai"), "lv": ("ar ceturtdalu", "un tris ceturtdalas"), "tr": ("ceyrek",)}
 QUARTER = {lang: tuple(map(fold, all_)) for lang, all_ in QUARTER.items()}
 # Measures whose size nobody can know: a number of them is none for the card, and least of all the same number of tonnes.
-STRANGE = {"": "bushel bu. hundredweight cwt quintal", "en": "sack bag bale barrel trailer load roll truck", "de": "sack säck ballen rundballen quaderballen großballen scheffel anhänger hänger fuhre ladung rolle wagen fass fässer", "hu": "zsák bála körbála nagybála pótkocsi kocsi utánfutó szekér hordó láda", "fr": "sac boisseau botte balle ballot remorque benne rouleau journau journal",
-           "es": "saco costal fanega bala paca alpaca fardo remolque rollo arroba fanegada marjal tahulla aranzada", "it": "sacc ball rotoball rimorchi carr rotol pertich biolc giornat tornatur", "pt": "saco fardo bala rolo reboque carrada geira alqueire", "pt-BR": "fardo bala rolo reboque carreta carga caminhão caminhões bag alqueire tarefa", "ro": "sac balot remorc rulou rulo pogon pogoane", "nl": "zak baal balen kar wagen aanhanger rol gemet gemeten morgen roede", "da": "sæk balle rundballe vogn læs anhænger rulle tønde tønder",
+STRANGE = {"": "bushel bu. hundredweight cwt quintal millilit mililit milliliit decilit centilit", "en": "ounce pint quart sack bag bale barrel trailer load roll truck", "de": "unze sack säck ballen rundballen quaderballen großballen scheffel anhänger hänger fuhre ladung rolle wagen fass fässer", "hu": "deci zsák bála körbála nagybála pótkocsi kocsi utánfutó szekér hordó láda", "fr": "once sac boisseau botte balle ballot remorque benne rouleau journau journal",
+           "es": "onza saco costal fanega bala paca alpaca fardo remolque rollo arroba fanegada marjal tahulla aranzada", "it": "sacc ball rotoball rimorchi carr rotol pertich biolc giornat tornatur", "pt": "saco fardo bala rolo reboque carrada geira alqueire", "pt-BR": "fardo bala rolo reboque carreta carga caminhão caminhões bag alqueire tarefa", "ro": "sac balot remorc rulou rulo pogon pogoane", "nl": "zak baal balen kar wagen aanhanger rol gemet gemeten morgen roede", "da": "sæk balle rundballe vogn læs anhænger rulle tønde tønder",
            "no": "sekk ball rundball henger lass vogn rull", "sv": "säck bal rundbal vagn lass släp rulle", "fi": "säkki säkk säke paali paal pyöröpaal kärry peräkärry kuorma", "et": "kott koti kotti pall haagis haagist käru koorem koorma rull", "lt": "maiš bal ryšul rulon priekab", "lv": "mais ķīp rull piekab pūrviet", "pl": "worek work bel bal balot przyczep kostk mórg morg morgi", "cs": "pytel pytl balík vlek přívěs valník fůr fur korc korec",
-           "sk": "vrece vriec vreci balík príves vlečk fúr", "sl": "vreč bal prikolic", "hr": "vreć bal prikolic", "sr": "vreć džak bal prikolic", "bg": "чувал бал ремарке рул", "ru": "мешк мешок тюк рулон прицеп телег десятин", "uk": "мішк мішок тюк рулон причіп причеп морг десятин", "tr": "çuval torba balya römork rulo kasa evlek", "gu": "ગુણી થેલ ગાંસડી ટ્રોલી ટ્રેલર વીઘ", "ta": "மூட்டை கட்டு டிரெய்லர் டிராலி மா", "ur": "بوری بورے گٹھ گانٹھ ٹرالی ٹریلر بیگھ بیگہ مربع",
-           "vi": "xe bao kiện cuộn rơmoóc rơ-moóc sào công mẫu", "ja": "袋 ロール 梱包 トレーラー 台", "zh-Hans": "袋 包 捆 卷 车 拖车 筐"}
-STRANGE = {lang: re.compile(r"\s*-?\s*(?:" + "|".join(sorted({w.replace(".", r"\.") for w in map(fold, f"{STRANGE['']} {all_}".split())}, key=len, reverse=True)) + (")" if lang in ("ja", "zh-Hans") else r")(?! nhieu)[\w\u0900-\u0dff]{0,5}(?![\w\u0900-\u0dff])")) for lang, all_ in STRANGE.items()}
+           "sk": "vrece vriec vreci balík príves vlečk fúr", "sl": "vreč bal prikolic", "hr": "vreć bal prikolic", "sr": "vreć džak bal prikolic", "bg": "милилит чувал бал ремарке рул", "ru": "миллилит децилит мешк мешок тюк рулон прицеп телег десятин", "uk": "мілілітр децилітр мішк мішок тюк рулон причіп причеп морг десятин", "tr": "çuval torba balya römork rulo kasa evlek", "gu": "મિલી મિલિ ગુણી થેલ ગાંસડી ટ્રોલી ટ્રેલર વીઘ", "ta": "மில்லி மிலி மூட்டை கட்டு டிரெய்லர் டிராலி மா", "ur": "ملی بوری بورے گٹھ گانٹھ ٹرالی ٹریلر بیگھ بیگہ مربع",
+           "vi": "xe bao kiện cuộn rơmoóc rơ-moóc sào công mẫu", "ja": "ミリリットル 袋 ロール 梱包 トレーラー 台", "zh-Hans": "毫升 袋 包 捆 卷 车 拖车 筐"}
+STRANGE = {lang: re.compile(r"\s*-?\s*(?:(?:ml|dl|cl|cc|oz|мл|mi li lit)(?![a-zа-я])|(?:" + "|".join(sorted({w.replace(".", r"\.") for w in map(fold, f"{STRANGE['']} {all_}".split())}, key=len, reverse=True)) + ("))" if lang in ("ja", "zh-Hans") else r")(?! nhieu)[\w\u0900-\u0dff]{0,5}(?![\w\u0900-\u0dff]))")) for lang, all_ in STRANGE.items()}
+# Percent is said before its number there.
+AHEAD = {"tr": re.compile(r"(?:yuzde\s*|(?<!\d)%)$"), "zh-Hans": re.compile(r"百分之\s*$")}
 # Those of them that are so much land: "50 kg a bigha" is not said of a hectare.
 LAND = {"fr": "journau journal", "it": "pertich biolc giornat tornatur", "es": "fanega fanegada marjal tahulla aranzada", "pt": "geira alqueire", "pt-BR": "alqueire tarefa", "nl": "gemet gemeten morgen", "pl": "mórg morg", "ro": "pogon pogoane", "lv": "pūrviet", "vi": "sào công mẫu", "gu": "વીઘ", "ur": "بیگھ بیگہ مربعے", "ru": "десятин", "uk": "морг десятин", "cs": "korc korec", "tr": "evlek"}
 LAND = {lang: re.compile(r"(?<!\w)(?:" + "|".join(sorted(map(fold, words.split()), key=len, reverse=True)) + r")[\w\u0900-\u0dff]{0,5}(?![\w\u0900-\u0dff])") for lang, words in LAND.items()}
@@ -169,7 +174,7 @@ def _digits(text, lang):
     if lang == "en":            # "one eighty pounds per acre", "two fifty an acre": only where something goes on a measure, for "two fifty pound bags" are two
         text = re.sub(r"(?<!\w)(one|two|three|four|five|six|seven|eight|nine) ((?:ten|eleven|twelve|(?:thir|four|fif|six|seven|eigh|nine)teen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?: (?:one|two|three|four|five|six|seven|eight|nine))?)(?= (?:\w+ )?(?:per|an|a|to the) | (?:metres|meters|litres|liters|kilos|kilograms|tonnes|tons|pounds|gallons|feet|yards|hectares|acres|seeds|grains|plants)(?!\w))", r"\1 hundred \2", text)
     edge = ("", "") if lang in DENSE else (r"(?<!\w)", r"(?!\w)")
-    for words, n in ((ONE_HALF.get(lang), "1.5"), (TWO_HALF.get(lang), "2.5")):
+    for words, n in ((ONE_HALF.get(lang), "1.5"), (TWO_HALF.get(lang), "2.5"), *((w, str(n)) for w, n in FUSED.get(lang, {}).items())):
         text = re.sub(f"{edge[0]}(?:{words}){edge[1]}", n, text) if words else text
     for w, n in BEFORE.get(lang, {}).items():
         text = re.sub(rf"(?<!\w){w}\s+(\d+)(?![\d.,])", lambda m: f"{int(m[1]) + n * _step(int(m[1])):g}", text)
@@ -256,7 +261,7 @@ class Units:
             one, end = rf"(?<!\w)(?P<n>\d{{1,3}}|{few})", r"(?![\w\u0900-\u0dff])"
             self.halves = [(re.compile(p), n) for p, n in (
                 (rf"{one}(?:{half})\s*(?:{k}){end}", 1000), (rf"{one}[\s-]*(?:{k})(?:{half}){end}", 1000),                     # "две с половиной тысячи", "две тысячи с половиной"
-                *((rf"(?<!\w)(?:{w})\s*(?:{k}){end}", n) for w, n in ((ONE_HALF.get(lang), 1500), (TWO_HALF.get(lang), 2500)) if w),
+                *((rf"(?<!\w)(?:{w})\s*(?:{k}){end}", n) for w, n in ((ONE_HALF.get(lang), 1500), (TWO_HALF.get(lang), 2500), *((w, 1000 * n) for w, n in FUSED.get(lang, {}).items())) if w),
                 *((rf"(?<!\w)(?:{w})\s*(?:{'|'.join(map(re.escape, self.tally.bare))}){end}", n) for w, n in ((ONE_HALF.get(lang), 150), (TWO_HALF.get(lang), 250)) if w and lang in BEFORE),           # "ڈیڑھ سو"
                 *((rf"(?<!\w)(?:{w})\s*(?:{k}){end}", 500) for w, n in PIECES.get(lang, {}).items() if n == 0.5),
                 (rf"(?<![\w.,])(?:{k})(?:{half}){end}", 1500))]                     # "tisuću i pol"
@@ -382,6 +387,8 @@ class Units:
                 if named and named[1] >= (out[-1][3] if out else 0) and (named[0], unit or BARE[named[0]][0]) not in apart and (part := JOINED[named[0], unit or BARE[named[0]][0]]) * n < 1:
                     out.append((round(1 + n * part, 6), named[0], named[1], end if unit else m.end()))
                     continue
+            if unit is None and lang in AHEAD and AHEAD[lang].search(text[:m.start()]):
+                unit = "%"
             if out and unit in self.sizes and out[-1][1] in self.sizes and n * self.sizes[unit] < self.sizes[out[-1][1]] * 0.9999 and re.fullmatch(r"\s*(?:[^\W\d]{1,3}\s+)?", text[out[-1][3]:m.start()]):          # "2 acres 4 kanal"
                 out[-1] = (round(out[-1][0] + n * self.sizes[unit] / self.sizes[out[-1][1]], 6), out[-1][1], out[-1][2], end)
                 continue

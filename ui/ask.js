@@ -152,18 +152,19 @@ const AgOpenAI = (() => {
       silent();
       let answer = null;
       try { answer = await call({ ...request, ...(['find', 'answer', 'tape'].includes(request.do) ? sums() : {}), ...(act && request.do === 'open' ? { act: true } : {}), ...kit(), lang: lang(), state: asItIs() }); if (!answer || answer.error) throw answer; }
-      catch { if (mine === turn && !keep) body.replaceChildren(h('p', null, text.failed || 'The helper does not answer now.'), first ? back() : ''); arrange(); return; } finally { clearTimeout(slow); }
+      catch { if (mine === turn && !keep) body.replaceChildren(h('p', null, text.failed || 'The helper does not answer now.'), first ? back() : ''); if (mine !== turn && ['hear', 'find'].includes(request.do)) still(request, given, asked); arrange(); return; } finally { clearTimeout(slow); }
       if (mine === turn) { if (['hear', 'find'].includes(request.do)) hand = false; show(answer); body.scrollTop = 0; } else owed(answer, given, asked);
     }
     /* The driver touched something else before it was understood. But an order to let go of the steering is never thrown away, however it was given and however long it took: unless the steering was off since then and somebody
-       switched it on again, or it was the answer to a question whose "Yes" or "No" was touched. What was done last is what is meant. */
+       switched it on again, or it was the answer to "Shall I switch the steering off?" and "Yes" or "No" was touched there. What was done last is what is meant. A link that is quiet just then is waited for. */
     let helm = null;                             // whether it steers, and since when without a break
     function steered() { const is = act && now(); if (is && helm?.on !== !!is.steer) helm = { on: !!is.steer, since: helm ? performance.now() : -1e9 }; }
     if (act) { steered(); setInterval(steered, AWAKE); }
     // Since the order was given it had been the way that was wanted, and is not any more.
     const undone = (id, given) => { steered(); return /^steer-o/.test(id) && !!helm && helm.on !== (id === 'steer-on') && helm.since - 1.2 * AWAKE > given; };
-    const owed = (a, given, asked) => void (act && a?.deed?.sure && a.deed.id === 'steer-off' && now()?.steer && !(asked && asked === settled) && !undone('steer-off', given) && letGo());
-    const still = (request, given, asked) => { if (act && now()?.steer) call({ ...request, act: true, ...kit(), lang: lang(), state: asItIs() }).then(a => owed(a, given, asked), () => {}); };
+    const atHelm = () => { const is = now(); return is ? !!is.steer : !!helm?.on; };            // as far as is known
+    const owed = (a, given, asked) => void (act && a?.deed?.sure && a.deed.id === 'steer-off' && atHelm() && !(asked?.id === 'steer-off' && asked === settled) && !undone('steer-off', given) && letGo());
+    const still = (request, given, asked, once = false) => { if (act && atHelm()) call({ ...request, act: true, ...kit(), lang: lang(), state: asItIs() }).then(a => owed(a, given, asked), () => { if (!once) setTimeout(still, SLOW, request, given, asked, true); }); };
     /* What the driver means is worked out in this page by mind.js, in a thread of its own. It is loaded with the panel, and let go when the panel was closed for a
        while. Without it, or when it takes too long, the service looks for the words of the question as before. */
     let mind = null, thought = 0, leave = 0;
@@ -178,12 +179,14 @@ const AgOpenAI = (() => {
       m.onmessage = ({ data }) => { if (data.ready === false) return m.onerror(); const w = m.waits.get(data.id); if (w) { m.waits.delete(data.id); w(data.sure || null); } };
     }
     function sleep() { mind?.waits.forEach(w => w(null)); mind?.terminate(); mind = null; }
+    // Typed with Caps Lock on. One word of capitals is a name, and stays: "RTK?"
+    const small = say => /\p{Lu}.*\s.*\p{Lu}/su.test(say) && !/\p{Ll}/u.test(say) ? say.toLocaleLowerCase(lang()) : say;
     const means = say => new Promise(done => {
       if (!mind) return done(null);
       const id = ++thought;
       mind.waits.set(id, done);
       setTimeout(() => { if (mind?.waits.delete(id)) done(null); }, PATIENCE);
-      mind.postMessage({ id, say: lang() === 'sr' ? latin(say) : say, before: last?.ask || '' });
+      mind.postMessage({ id, say: small(lang() === 'sr' ? latin(say) : say), before: last?.ask || '' });
     });
     // A question in the driver's own words.
     async function wants(say, show) {
@@ -351,7 +354,9 @@ const AgOpenAI = (() => {
         talk = { name: true, sure: m.heard, parts: [m.sound], count: m.sound.length, still: 0, spoke: SPOKE, plain: SPOKE, faint: !!reading, asked: waiting() };
         if (!talk.faint) called();
       } else if (talk) {
-        if (!talk.parts.length && !talk.faint) { light(true); talk.lit = performance.now(); }
+        // The sound stood still, for a call or for sleep: what was said before is as old as it is.
+        const at = performance.now(); if (at - talk.came > SOON) talk.old ||= talk.came; talk.came = at;
+        if (!talk.parts.length && !talk.faint) { light(true); talk.lit = at; }
         talk.parts.push(m.sound); talk.count += m.sound.length;
         loud = Math.max(loud, Math.min(1, 7 * Math.sqrt(m.sound.reduce((sum, x) => sum + x * x, 0) / m.sound.length))); move();
         if (talk.name && talk.parts.length <= LATER) talk.sure = Math.max(talk.sure, m.sure);
@@ -366,8 +371,8 @@ const AgOpenAI = (() => {
     function release(wanted, silence) {
       const mine = talk;
       if (!mine) return;
-      talk = null; ended = mine.ended = performance.now();
-      if (silence && !mine.name && mine.spoke >= SPOKE) over = ended;
+      talk = null; ended = mine.ended = mine.old || performance.now();
+      if (silence && !mine.name && mine.spoke >= SPOKE) over = performance.now();
       if (!mine.name && mine.asked !== waiting()) mine.asked = null;              // the question that it would have answered is gone
       light(false); button.classList.remove('aoa-hears');
       if (mine.name && wanted) return named(mine);
@@ -403,7 +408,7 @@ const AgOpenAI = (() => {
     function drop() { if (!asking) return; asking.dropped = true; asking = null; if (!talk) { record(false); rest(); } softly(false); }
     async function letGo() {
       let r = null;
-      try { r = await act('steer-off', { cm: null, until: Date.now() + SOON }); } catch { /* the program's page is gone */ }
+      try { r = await act('steer-off', { cm: null, until: performance.now() + SOON }); } catch { /* the program's page is gone */ }
       if (first) tiles();
       if (r?.done) return;
       const no = () => { if (first) below(`${first.deeds.tiles.steer}: ${first.deeds.text[r?.why] || first.deeds.text.failed}`); };
@@ -424,7 +429,14 @@ const AgOpenAI = (() => {
       if (talk) release(false);
       ended = mine.ended;                        // the order was given then, and not when the button was touched
       silent();
-      if (a.heard) { record(false); rest(); hand = false; return panel.hidden || !first ? risen(() => heard(a), () => owed(a, mine.ended, mine.asked)) : (turn++, heard(a)); }
+      if (a.heard) {
+        const next = mine.more.findIndex(m => m.rang);           // called once more, while this was looked at: that is done after it
+        if (next < 0) { record(false); rest(); }
+        hand = false;
+        const does = panel.hidden || !first ? risen(() => heard(a), () => owed(a, mine.ended, mine.asked)) : (turn++, heard(a));
+        if (next >= 0 && !talk) anew(mine.more, next);
+        return does;
+      }
       // The name alone: now the question. What stands there stays, for it may be about that. The microphone may have been pulled out meanwhile.
       if (!ear) return panel.hidden ? risen(() => { draw(); press(true); }) : press(true);
       talk = { parts: [], count: 0, still: 0, spoke: 0, plain: 0, asked: waiting(), past: true, lit: performance.now() };
@@ -516,8 +528,8 @@ const AgOpenAI = (() => {
       const mine = ++turn, say = filled(first.deeds[d.id].ask, d.id, d.cm ?? now()?.step), w = first.deeds.text;
       silent(); last = card = null; filling = false; pending = { id: d.id, cm: d.cm };
       const mine_ = pending, box = h('div.aoa-a.aoa-shall', { role: 'status' }, h('b', null, say), h('button.aoa-main', { onclick: () => { settled = mine_; if (d.id === 'steer-off') letAt = performance.now(); doing(d, heard); }, ...(d.id === 'steer-off' ? { 'data-lets': 'yes' } : {}) }, w.do),
-        h('button.aoa-main.aoa-no', { onclick: () => { settled = mine_; start(); }, 'data-lets': 'no' }, text.no),
-        ...(mic.hidden ? [] : [h('button.aoa-main.aoa-no', { onclick: () => { pending = null; press(); } }, w.wrong)]));
+        h('button.aoa-main.aoa-no', { onclick: () => { settled = mine_; refused = performance.now(); start(); }, 'data-lets': 'no' }, text.no),
+        ...(mic.hidden ? [] : [h('button.aoa-main.aoa-no', { onclick: () => { settled = mine_; pending = null; turn++; over = -1e9; press(); } }, w.wrong)]));
       body.replaceChildren(...(heard ? [said(heard)] : []), box); body.scrollTop = 0;
       if (!spoken) return;
       await read(say);                           // and the answer may be said, too
@@ -538,7 +550,7 @@ const AgOpenAI = (() => {
       move();
       let r = null;
       if (!under++) untold = [];
-      try { r = await act(d.back ? (/^sections-/.test(d.id) ? 'sections-back' : 'line-back') : d.id, { cm: d.cm ?? null, until: Date.now() + SOON }); } catch { /* the program's page is gone */ } finally { under--; }
+      try { r = await act(d.back ? (/^sections-/.test(d.id) ? 'sections-back' : 'line-back') : d.id, { cm: d.cm ?? null, until: performance.now() + SOON }); } catch { /* the program's page is gone */ } finally { under--; }
       if (!first) return;
       // What else came of it, or why it does not go.
       const w = first.deeds.text, also = [r?.stopped && w.stopped, ...(r?.ended || []).map(e => first.deeds[e].did), ...['contour', 'turning', 'bare'].map(x => r?.[x] && w[x])].filter(Boolean);
@@ -613,6 +625,9 @@ const AgOpenAI = (() => {
     const down = new Set(), TYPES = 200, TYPED = 1500, CALM = 900;
     // Who touches again and again to make the steering let go must not switch it on with one of these touches: that takes a moment without any.
     let letAt = -1e9;
+    // "No" is touched twice by many, and the tiles come up below it: for a moment they are not meant.
+    let refused = -1e9;
+    const nos = () => performance.now() - refused < CALM;
     const stops = () => performance.now() - letAt < CALM && !!(letAt = performance.now());
     document.body.append(shield);
     const keyed = () => !keys.hidden && !!finger && finger.y + NEAR > keys.getBoundingClientRect().top;
@@ -622,8 +637,8 @@ const AgOpenAI = (() => {
     function lifted() {
       clearTimeout(covers);
       covers = setTimeout(() => {
-        if (!met.again) met.end = performance.now() + 2 * TWICE;
-        covers = setTimeout(gone, Math.min(keyed() ? TYPES : wide ? 2 * TWICE : TWICE, met.end - performance.now()));
+        if (!met.again) met.end = performance.now() + (nos() ? CALM : 2 * TWICE);
+        covers = setTimeout(gone, Math.min(keyed() ? TYPES : nos() ? CALM : wide ? 2 * TWICE : TWICE, met.end - performance.now()));
       });
     }
     function guard(all = null, again = false) {
@@ -645,7 +660,7 @@ const AgOpenAI = (() => {
     function lets(e) {
       const under = beneath(e), is = letting(under);
       if (!now()?.steer && under?.closest('.aoa-tile[data-is="steer"], [data-starts]')) stops();
-      if (!is || performance.now() - met.at <= TWICE && Math.hypot(e.clientX - met.x, e.clientY - met.y) <= NEAR / 2 || is.dataset.lets === 'yes' && performance.now() - rose < CAME) return false;
+      if (!is || (performance.now() - met.at <= TWICE || nos()) && Math.hypot(e.clientX - met.x, e.clientY - met.y) <= NEAR / 2 || is.dataset.lets === 'yes' && performance.now() - rose < CAME) return false;
       shield.hidden = true; is.click();
       return true;
     }

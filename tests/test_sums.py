@@ -616,6 +616,12 @@ class Eighth(unittest.TestCase):
             with self.subTest(lang=lang, text=text):
                 self.assertEqual(self.card(lang, id_, text, have), want)
 
+    def test_a_half_inside_the_word_of_the_number(self):
+        """"மூன்றரை ஏக்கர்" (3.5 acres) was not read at all, "மூன்றரை ஆயிரம் கிலோ" as one thousand, and "poldrugi hektar" had no area."""
+        self.each(*(("ta", "sum-crop", f"{word} ஹெக்டேர் 12 டன்", None, {"area": n, "mass": 12.0}) for word, n in (("ஒன்றரை", 1.5), ("மூன்றரை", 3.5), ("நாலரை", 4.5), ("ஐந்தரை", 5.5), ("எட்டரை", 8.5), ("பத்தரை", 10.5))),
+                  ("ta", "sum-crop", "மூன்றரை ஆயிரம் கிலோ 2 ஹெக்டேர்", None, {"mass": 3.5, "area": 2.0}),
+                  ("sl", "sum-crop", "na poldrugem hektarju 12 ton", None, {"area": 1.5, "mass": 12.0}), ("sl", "sum-crop", "poldrug tisoč kilogramov na 2 hektarih", None, {"mass": 1.5, "area": 2.0}))
+
     def test_each_number_behind_its_name(self):
         """"350 Körner TKG 45 Feldaufgang 90" was 90 grams and 45 percent, for a name stood behind the first number."""
         seed = {"seeds": 350, "grain": 45, "comes": 90}
@@ -648,7 +654,47 @@ class Eighth(unittest.TestCase):
         """The moisture that there is was written over, and dried to less than what was wanted."""
         have = {"mass": [20, "t"], "wet": [22, "%"], "dry": [14, "%"]}
         self.each(*((lang, "sum-dry", text, have, {"dry": 15}) for lang, text in (("en", "and if I dry it to 15 percent"), ("de", "und wenn ich auf 15 Prozent trockne"), ("hu", "és ha 15 százalékra szárítom"), ("pl", "a jeśli wysuszę do 15 procent"), ("uk", "а якщо висушу до 15 відсотків"), ("ro", "și dacă îl usuc la 15 la sută"), ("fr", "et si je sèche à 15 pour cent"), ("tr", "peki yüzde 15'e kurutursam"))),
-                  ("en", "sum-dry", "and if it is 24 percent", have, {"wet": 24}), ("en", "sum-dry", "and if I dry 30 tonnes", have, {"mass": 30}))
+                  ("en", "sum-dry", "and if it is 24 percent", have, {"wet": 24}), ("tr", "sum-dry", "ya yüzde 24 ise", have, {"wet": 24}), ("zh-Hans", "sum-dry", "如果是百分之24呢", have, {"wet": 24}), ("en", "sum-dry", "and if I dry 30 tonnes", have, {"mass": 30}))
+
+    def test_what_it_was_before_it_was_dried(self):
+        """"And if it was 22 percent before drying" was taken for what is wanted."""
+        have = {"mass": [20, "t"], "wet": [25, "%"], "dry": [14, "%"]}
+        self.each(*((lang, "sum-dry", text, have, {"wet": 22}) for lang, text in (
+            ("en", "and if it was 22 percent before drying"), ("en", "and if I dry it from 22 percent"), ("de", "und wenn es vor dem Trocknen 22 Prozent waren"), ("de", "und wenn ich von 22 Prozent trockne"), ("hu", "és ha szárítás előtt 22 százalék volt"), ("hu", "és ha 22 százalékról szárítom"),
+            ("fr", "et si c'était 22 pour cent avant séchage"), ("fr", "et si je sèche depuis 22 pour cent"), ("es", "y si antes de secar era 22 por ciento"), ("it", "e se prima di essiccare era 22 per cento"), ("pt", "e se antes de secar era 22 por cento"), ("pt-BR", "e se era 22 por cento antes de secar"), ("ro", "și dacă înainte de uscare era 22 la sută"),
+            ("nl", "en als het voor het drogen 22 procent was"), ("da", "og hvis det var 22 procent før tørring"), ("no", "og hvis det var 22 prosent før tørking"), ("sv", "och om det var 22 procent före torkning"), ("pl", "a jeśli przed suszeniem było 22 procent"), ("cs", "a když to před sušením mělo 22 procent"), ("sk", "a ak to pred sušením malo 22 percent"),
+            ("sl", "in če je bilo pred sušenjem 22 odstotkov"), ("hr", "a ako je prije sušenja bilo 22 posto"), ("sr", "a ako je pre sušenja bilo 22 posto"), ("bg", "а ако преди сушене беше 22 процента"), ("ru", "а если до сушки было 22 процента"), ("ru", "а если сушить с 22 процентов"), ("uk", "а якщо до сушіння було 22 відсотки"),
+            ("lt", "o jei prieš džiovinimą buvo 22 procentai"), ("lv", "un ja pirms žāvēšanas bija 22 procenti"), ("et", "ja kui enne kuivatamist oli 22 protsenti"), ("fi", "ja jos ennen kuivausta oli 22 prosenttia"), ("tr", "ya kurutmadan önce yüzde 22 ise"), ("vi", "nếu trước khi sấy là 22 phần trăm"), ("ja", "乾燥前が22%なら"), ("zh-Hans", "如果烘干前是22%"),
+            ("gu", "અને સૂકવતા પહેલાં 22 ટકા હોય તો"), ("ta", "உலர்த்தும் முன் 22 சதவீதம் என்றால்"), ("ur", "اور اگر خشک کرنے سے پہلے 22 فیصد تھی"))))
+        self.each(*((lang, "sum-dry", text, have, {"dry": 15}) for lang, text in (
+            ("cs", "a když to usuším na 15 procent"), ("sk", "a ak to usuším na 15 percent"), ("pl", "a jeśli osuszę do 15 procent"), ("pl", "a jak ususzę do 15 procent"), ("ru", "а если просушить до 15 процентов"), ("uk", "а якщо просушити до 15 відсотків"), ("hr", "a ako isušim na 15 posto"), ("bg", "а ако го подсуша до 15 процента"), ("en", "and down to 15 percent"), ("hu", "és 15 százalékra"))))
+
+    def test_measures_that_nobody_knew(self):
+        """"3 tons an acre" was three kilos, and "500 ml per hectare" five hundred."""
+        self.each(("en", "sum-all", "3 tons an acre on 60 acres", None, {"each": 7413.161, "area": 24.281}), ("en", "sum-all", "20 tons of manure per hectare on 60 hectares", None, {"each": 20000, "area": 60}), ("en", "sum-all", "180 kilograms per hectare on 12 hectares", None, {"each": 180, "area": 12}))
+        for lang, text in (("en", "500 ml per hectare on 40 hectares"), ("en", "2 pints an acre on 40 hectares"), ("en", "12 ounces an acre on 40 hectares"), ("en", "500 millilitres per hectare on 40 hectares"), ("de", "500 ml pro Hektar auf 40 Hektar"), ("de", "500 Milliliter pro Hektar auf 40 Hektar"), ("hu", "500 ml hektáronként 40 hektárra"), ("hu", "5 deci hektáronként 40 hektárra"),
+                           ("hu", "500 milliliter hektáronként 40 hektárra"), ("fr", "500 ml par hectare sur 40 hectares"), ("es", "500 mililitros por hectárea en 40 hectáreas"), ("pl", "500 ml na hektar na 40 hektarów"), ("ru", "500 мл на гектар на 40 гектаров"), ("ru", "500 миллилитров на гектар на 40 гектаров"), ("uk", "500 мілілітрів на гектар на 40 гектарів"), ("fi", "500 millilitraa hehtaarille, 40 hehtaaria"),
+                           ("tr", "hektara 500 mililitre, 40 hektar"), ("zh-Hans", "每公顷500毫升，40公顷"), ("ja", "1ヘクタールあたり500ミリリットル、40ヘクタール"), ("ta", "ஹெக்டேருக்கு 500 மில்லி லிட்டர், 40 ஹெக்டேர்")):
+            with self.subTest(lang=lang, text=text):
+                self.assertNotIn("each", self.card(lang, "sum-all", text, None))
+
+    def test_what_is_no_replacing(self):
+        """Norwegian "skiftet" is the field, and "换算" to reckon in something else."""
+        have = {"length": [300, "m"], "width": [200, "m"]}
+        self.each(("no", "sum-area", "skiftet er 200 ganger 250 meter", have, {"length": 200, "width": 250}), ("zh-Hans", "sum-area", "200米乘250米换算成亩是多少", have, {"length": 200, "width": 250}), ("no", "sum-area", "skift ut 200 med 250", have, {"width": 250}),
+                  ("no", "sum-passes", "Skiftet er 300 meter og 24 meter bredde", {"field": [300, "m"], "width": [12, "m"]}, {"field": 300, "width": 24}), ("en", "sum-area", "change 200 by 250 metres to acres", have, {"length": 200, "width": 250}))
+
+    def test_one_more_number_goes_where_it_can_be(self):
+        """Another machine was put in the place of the field, and how much comes up in that of the seeds."""
+        on = {"field": [300, "m"], "width": [12, "m"]}
+        self.each(*((lang, "sum-passes", text, on, {"width": 24}) for lang, text in (("en", "and with a 24 metre sprayer"), ("de", "und mit einer 24 Meter Spritze"), ("hu", "és 24 méteres permetezővel"), ("fr", "et avec un pulvérisateur de 24 mètres"), ("es", "y con una barra de 24 metros"), ("pl", "a z opryskiwaczem 24 metry"), ("ru", "а с опрыскивателем 24 метра"))),
+                  ("en", "sum-passes", "and with 400 metres", on, {"field": 400}), ("en", "sum-plants", "and with row spacing 50", {"plants": [90000, None], "row": [75, "cm"]}, {"row": 50}), ("de", "sum-plants", "und mit 50", {"plants": [90000, None], "row": [75, "cm"]}, {"row": 50}), ("en", "sum-plants", "and with 80000", {"plants": [90000, None], "row": [75, "cm"]}, {"plants": 80000}))
+        seed = {"seeds": [350, None], "grain": [45, "g"], "comes": [90, "%"]}
+        self.each(*((lang, "sum-seed", text, seed, {"comes": 85}) for lang, text in (
+            ("en", "and with germination 85"), ("de", "und mit Keimfähigkeit 85"), ("fr", "et avec une germination de 85"), ("hu", "és csíraképesség 85"), ("es", "y con germinación 85"), ("it", "e con germinabilità 85"), ("pt", "e com germinação 85"), ("pt-BR", "e com germinação 85"), ("ro", "și cu germinația 85"), ("nl", "en met kiemkracht 85"), ("da", "og med spireevne 85"), ("no", "og med spireevne 85"),
+            ("sv", "och med grobarhet 85"), ("pl", "a przy zdolności kiełkowania 85"), ("cs", "a s klíčivostí 85"), ("sk", "a s klíčivosťou 85"), ("sl", "in s kalivostjo 85"), ("hr", "a s klijavošću 85"), ("sr", "a sa klijavošću 85"), ("bg", "а с кълняемост 85"), ("ru", "а при всхожести 85"), ("uk", "а зі схожістю 85"), ("lt", "o su daigumu 85"), ("lv", "un ar dīdzību 85"), ("et", "ja idanevusega 85"),
+            ("fi", "ja itävyys 85"), ("tr", "ya çimlenme 85 ise"), ("vi", "với tỷ lệ nảy mầm 85"), ("ja", "発芽率85なら"), ("zh-Hans", "发芽率85呢"), ("gu", "અંકુરણ 85 હોય તો"), ("ta", "முளைப்புத்திறன் 85 என்றால்"), ("ur", "اور اگاؤ 85 ہو تو"))),
+                  ("en", "sum-seed", "germination 90, weight of a thousand grains 45, 350 grains per square metre", None, {"seeds": 350, "grain": 45, "comes": 90}))
 
     def test_measures_that_were_cut(self):
         self.each(("en", "sum-tank", "one twenty litres for fifteen hectares", None, {"tank": 120, "area": 15}), ("en", "sum-area", "two fifty metres by one fifty metres", None, {"length": 250, "width": 150}), ("pl", "sum-round", "rura 2 cale średnicy", None, {"across": 0.051}), ("en", "sum-area", "10 km 6 m wide", None, {"length": 10000, "width": 6}),

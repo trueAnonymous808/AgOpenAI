@@ -22,7 +22,23 @@ HOLDS = 120 * 1024      # KB that every voice takes at least
 WAIT, IDLE = 25, 20     # seconds for one sentence; without anything to say, until the voice leaves the memory
 
 ENDS = re.compile(r"(?<=[.!?…؟۔।])\s+|(?<=[。！？])|\n+")
+# "Hver 21. dag", "am 21. Juni", "pr. hektar": a dot with a small letter behind it ends nothing, nor does that of a day with its article before it.
+DAY = re.compile(r"(?<!\w)(?:am|vom|zum|im|der|die|das|dem|den|jeder|jede|jedes|jeden) \d+\.$", re.I)
+SHORTENED = re.compile(r"(?<!\w)(?:nr|ca|cca|kb|č|br)\.$", re.I)          # "nr. 5"
+MINUS = re.compile(r"(?<![^\s(])(?<!\d )[-\u2212](?=\d)")
 BREAKS = re.compile(r"(?<=[,;:،؛])\s+|(?<=[，；：、])")
+
+
+def ended(text):
+    """The sentences of a text."""
+    out, from_ = [], 0
+    for m in ENDS.finditer(text):
+        before, next_ = text[from_:m.start()], text[m.end():m.end() + 1]
+        if before.endswith(".") and "\n" not in m[0] and (next_.islower() or DAY.search(before) or next_.isdigit() and SHORTENED.search(before)):
+            continue
+        out.append(before)
+        from_ = m.end()
+    return [*out, text[from_:]]
 
 
 def plain(text):
@@ -45,6 +61,8 @@ def spoken(text, words):
 # The units that a text writes with their signs. "in", "s" or "l" are words in one language or another, so they stay as they are.
 SIGNS = ("km/h", "kg/ha", "t/ha", "l/ha", "l/min", "ha/h", "km", "cm", "mm", "m²", "m³", "m", "kg", "g", "ha", "%", "°C", "°F", "°")
 
+# The same signs as other languages write them.
+OTHER = {"см": "cm", "мм": "mm", "км": "km", "м": "m", "м²": "m²", "м³": "m³", "кг": "kg", "г": "g", "га": "ha", "км/ч": "km/h", "км/год": "km/h", "km/t": "km/h", "km/u": "km/h", "т/га": "t/ha", "кг/га": "kg/ha", "л/га": "l/ha", "л/мин": "l/min", "л/хв": "l/min", "℃": "°C"}
 FRONT = ("yüzde", "百分之")            # percent, where it is said before its number
 
 
@@ -56,7 +74,10 @@ def front(units):
 
 def measured(text, units, words):
     """8 km/h as one says it (units: the words of knowledge/sums, the first of each), in Hungarian its ending with it; "#V" among the other words is a sign that is said so after a number only."""
-    all_ = {u: x if isinstance(x, str) else x[0] for u, x in (units or {}).items() if u in SIGNS} | {k[1:]: w for k, w in (words or {}).items() if k[0] == "#"}
+    all_ = {u: x if isinstance(x, str) else x[0] for u, x in (units or {}).items() if u in SIGNS}
+    all_ |= {sign: all_[u] for sign, u in OTHER.items() if u in all_} | {k[1:]: w for k, w in (words or {}).items() if k[0] == "#" and k != "#-"}
+    if minus := (words or {}).get("#-"):
+        text = MINUS.sub(minus + ("" if minus[0] > "\u2e80" else " "), text)
     if not all_:
         return text
     if percent := front(units):
@@ -66,7 +87,7 @@ def measured(text, units, words):
     def put(m):
         word, end = all_[m[1] or m[2]], m[3] or ""
         return (" " if m[1] else "") + (word[:-1] + {"a": "á", "e": "é"}[word[-1]] if end and word[-1] in "ae" else word) + end
-    return re.sub(rf"(?:(?<=\d)\s?({any_(all_)})|(?<![\w/])({any_(k for k in all_ if '/' in k)}))(?![\w/²³°%])(?:-([^\W\d_]{{1,4}})(?!\w))?", put, text)
+    return re.sub(rf"(?:(?<=\d)\s?({any_(all_)})|(?<![\w/])({any_(k for k in all_ if '/' in k)}))(?![^\W\u0900-\u0dff\u2e80-\u9fff]|[/²³°%])(?:-([^\W\d_]{{1,4}})(?!\w))?", put, text)
 
 
 def size(text):
@@ -87,7 +108,7 @@ def cut(part):
 def sentences(text, words=None, first=FIRST, units=None):
     """The text in pieces, each of which is said in one go. first: how long the first may be. units: what km/h and the like are called."""
     out = []
-    for s in ENDS.split(spoken(plain(measured(text, units, words)), words and {k: w for k, w in words.items() if k[0] != "#"})):
+    for s in ended(spoken(plain(measured(text, units, words)), words and {k: w for k, w in words.items() if k[0] != "#"})):
         s = s.strip()
         if not re.search(r"\w", s):
             continue

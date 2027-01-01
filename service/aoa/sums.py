@@ -41,13 +41,19 @@ LIKE = {"bg": "дълъг дълг дълж|широк шир шири|висо�
 LIKE = {lang: [set(map(fold, w.split())) for w in all_.split("|")] for lang, all_ in LIKE.items()}
 CHANGE = {lang: re.compile(("" if lang in DENSE else r"(?<!\w)") + f"(?:{fold(all_)})") for lang, all_ in CHANGE.items()}
 NOT_AFTER = {"tr", "ta", "gu", "ur", "ja"}            # "300 değil 400": the "not" stands behind what is wrong
-PUT = {"en": "replac|swap|exchang|substitut", "de": "ersetz|tausch|austausch|getauscht", "hu": "kicserel|lecserel|csere", "fr": "substitu|echang", "es": "reemplaz|remplaz|sustitu", "it": "sostitu", "pt": "substitu", "pt-BR": "substitu", "ro": "inlocu", "nl": "vervang|verwissel", "da": "erstat|udskift|skift|byt", "no": "erstatt|bytt|skift",
-       "sv": "ersatt|byt", "pl": "zamie|zastap|podmie", "cs": "nahrad|vymen|zamen", "sk": "nahrad|vymen|zamen", "sl": "zamenj|nadomest", "hr": "zamijen|zamjen", "sr": "zamen", "bg": "замен|замест", "ru": "замен", "uk": "замін", "lt": "pakeit|pakeič|sukeisk", "lv": "aizstaj|aizviet|samain", "et": "asenda|vaheta", "fi": "korvaa", "ta": "மாற்று", "ja": "置き換え|替え|取り替え", "zh-Hans": "替换|换"}          # "replace 200 by 250"
+PUT = {"en": "replac|swap|exchang|substitut", "de": "ersetz|tausch|austausch|getauscht", "hu": "kicserel|lecserel|csere", "fr": "substitu|echang", "es": "reemplaz|remplaz|sustitu", "it": "sostitu", "pt": "substitu", "pt-BR": "substitu", "ro": "inlocu", "nl": "vervang|verwissel", "da": "erstat|udskift|skift|byt", "no": "erstatt|bytt|skift(?!e)|skifte ut",
+       "sv": "ersatt|byt", "pl": "zamie|zastap|podmie", "cs": "nahrad|vymen|zamen", "sk": "nahrad|vymen|zamen", "sl": "zamenj|nadomest", "hr": "zamijen|zamjen", "sr": "zamen", "bg": "замен|замест", "ru": "замен", "uk": "замін", "lt": "pakeit|pakeič|sukeisk", "lv": "aizstaj|aizviet|samain", "et": "asenda|vaheta", "fi": "korvaa", "ta": "மாற்று", "ja": "置き換え|替え|取り替え", "zh-Hans": "替换|换(?!算)"}          # "replace 200 by 250"
 CHANGE = {lang: re.compile(r.pattern[:-1] + "|" + fold(PUT[lang]) + ")") if lang in PUT else r for lang, r in CHANGE.items()}
 # The verb of drying: on a full card "and if I dry it to 15 percent" is what is wanted, and not what there is.
-DRYING = {"en": "dry|drie", "de": "trockn|getrockn|runtertrockn", "hu": "szarit|megszarit|leszarit", "fr": "sech|descend", "es": "sec[aoó]|seque", "it": "essic|asciug|secc", "pt": "sec[aoo]|sequ", "pt-BR": "sec[aoo]|sequ", "ro": "usuc|usca", "nl": "droog|drog|gedroog", "da": "tørr|nedtørr", "no": "tørk|nedtørk", "sv": "tork|nedtork", "pl": "susz|wysusz|dosusz|podsusz", "cs": "sus|vysus|dosus",
-          "sk": "sus|vysus|dosus", "sl": "sus|posus|osus", "hr": "sus|osus|dosus|posus", "sr": "sus|osus|dosus|posus", "bg": "суш|изсуш|досуш", "ru": "суш|высуш|досуш|подсуш", "uk": "суш|висуш|досуш|підсуш", "lt": "džiov|išdžiov", "lv": "kalt|žāv|izkalt|izžāv", "et": "kuiv", "fi": "kuiva", "tr": "kurut", "gu": "સૂકવ|સુકવ", "ta": "உலர|காய", "ur": "خشک|سکھا", "vi": "sấy|phơi", "ja": "乾燥|乾か", "zh-Hans": "烘|晒|干燥|干到"}
-DRYING = {lang: re.compile(("" if lang in DENSE else r"(?<!\w)") + f"(?:{fold(w)})") for lang, w in DRYING.items()}
+DRYING = {"en": "dry|drie|down to", "de": "trockn", "hu": "szarit|szazalekra|%-?ra", "fr": "sech|descend", "es": "sec[aoó]|seque", "it": "essic|asciug|secc", "pt": "sec[aoo]|sequ", "pt-BR": "sec[aoo]|sequ", "ro": "usuc|usca", "nl": "droog|drog", "da": "tørr", "no": "tørk", "sv": "tork", "pl": "susz", "cs": "sus",
+          "sk": "sus", "sl": "sus", "hr": "sus", "sr": "sus", "bg": "суш", "ru": "суш", "uk": "суш", "lt": "džiov", "lv": "kalt|žāv", "et": "kuiv", "fi": "kuiva", "tr": "kurut", "gu": "સૂકવ|સુકવ", "ta": "உலர|காய", "ur": "خشک|سکھا", "vi": "sấy|phơi", "ja": "乾燥|乾か", "zh-Hans": "烘|晒|干燥|干到"}
+DRYING = {lang: re.compile(("" if lang in DENSE else r"(?<!\w)\w{0,6}") + f"(?:{fold(w)})") for lang, w in DRYING.items()}           # "usuším", "просушить", "heruntertrocknen"
+# ... and with these words it is what there was: anywhere in the sentence, right before the number, right behind it.
+WAS = {"en": ("before|prior to", "from", ""), "de": ("vor|bevor|vorher", "von|ab", ""), "hu": ("elott|mielott|elotte", "", "szazalekrol|%-?rol"), "fr": ("avant", "depuis|de|a partir de", ""), "es": ("antes", "de|desde|del", ""), "it": ("prima", "da|dal", ""), "pt": ("antes", "de|desde|dos", ""), "pt-BR": ("antes", "de|desde|dos", ""), "ro": ("inainte", "de la|din", ""),
+       "nl": ("voordat|voor het|voor t|vooraf", "van|vanaf", ""), "da": ("før|inden", "fra", ""), "no": ("før|innen", "fra", ""), "sv": ("före|innan", "från", ""), "pl": ("przed|zanim", "z|ze|od", ""), "cs": ("před|než", "z|ze|od", ""), "sk": ("pred|než|kým", "z|zo|od", ""), "sl": ("pred|preden", "z|s|iz|od", ""), "hr": ("prije", "s|sa|iz|od", ""), "sr": ("pre|prije", "s|sa|iz|od", ""),
+       "bg": ("преди", "от", ""), "ru": (r"до \w*суш|перед|прежде", "с|со|от", ""), "uk": (r"до \w*суш|перед|перш ніж", "з|із|від", ""), "lt": ("prieš", "nuo|iš", ""), "lv": ("pirms", "no", ""), "et": ("enne", "", "protsendilt|%-?lt"), "fi": ("ennen", "", "prosentista|%-?st"), "tr": ("önce", "", "'?(?:den|dan|ten|tan)"), "gu": ("પહેલ", "", "ટકાથી|% ?થી"), "ta": ("முன்", "", "சதவீதத்தில"),
+       "ur": ("پہلے", "", "فیصد سے|% سے"), "vi": ("trước", "từ", ""), "ja": ("前", "", "(?:%|パーセント)から"), "zh-Hans": ("前", "从", "")}
+WAS = {lang: tuple(w and re.compile((a if lang in DENSE else r"(?<!\w)" + a if i < 2 else a) + f"(?:{fold(w)})" + b) for i, (w, a, b) in enumerate(zip(all_, ("", "", r"\d\s*"), ("", r"\s*$", "")))) for lang, all_ in WAS.items()}
 INSTEAD = {"en": "instead of", "de": "statt|anstatt", "fr": "au lieu de", "es": "en vez de|en lugar de", "it": "invece di|al posto di", "pt": "em vez de", "pt-BR": "em vez de", "ro": "in loc de", "nl": "in plaats van", "da": "i stedet for", "no": "i stedet for", "sv": "i stallet for|istallet for", "pl": "zamiast", "cs": "misto", "sk": "namiesto", "sl": "namesto",
            "hr": "umjesto", "sr": "umesto", "bg": "вместо", "ru": "вместо", "uk": "замість", "vi": "thay vi"}          # before the one that goes; in the others behind it
 INSTEAD_AFTER = {"hu": "helyett", "tr": "yerine", "lt": "vietoj", "lv": "vieta", "et": "asemel", "fi": "sijaan|sijasta", "gu": "બદલે|ના બદલે", "ta": "பதிலாக", "ur": "کی بجائے|کے بجائے", "ja": "の代わり|ではなく|じゃなく|でなく"}
@@ -111,7 +117,13 @@ SEED = {"bg": "семен|зърн", "cs": "semen|semin|zrn", "da": "frø|korn|k
 WEIGHT = {"bg": "мас|тегл", "cs": "hmotn|hts|vah", "da": "vægt|tkv", "de": "gewicht|masse|tkg|tkm", "en": "weight|weigh|mass|tgw|tkw|tsw", "es": "peso|pesa|pmg|masa", "et": "mass|kaal|tkm", "fi": "paino|tjp|tsp", "fr": "poids|pmg|pese|masse", "gu": "વજન", "hr": "mas|tezin", "hu": "ezermag|ezerszem|tomeg|suly|emt", "it": "peso|pesa|pmg|massa",
           "ja": "千粒重|粒重|重", "lt": "mas|svor|tgm", "lv": "mas|svar|tgm", "nl": "gewicht|dkg|tkg", "no": "vekt|tkv", "pl": "mas|wag|mtz|mtn", "pt": "peso|pesa|pmg|massa", "pt-BR": "peso|pesa|pmg|massa", "ro": "mas|greutat|mmb", "ru": "масс|вес|мтс", "sk": "hmotn|hts|vah", "sl": "mas|tez", "sr": "mas|tezin", "sv": "vikt|tkv",
           "ta": "எடை", "tr": "ağırlı|agirli|kütle", "uk": "мас|ваг|мтз|мтн", "ur": "وزن", "vi": "trong luong|khoi luong|nang", "zh-Hans": "千粒重|粒重|重"}
-SEED, WEIGHT = ({lang: [fold(w) for w in words.split("|")] for lang, words in all_.items()} for all_ in (SEED, WEIGHT))
+# What comes up of what was sown.
+COMES = {"en": "germinat|emergen|viab|sprout", "de": "keim|aufgang", "hu": "csiraz|csirakep|kikel|keles", "fr": "germinat|levee|emergen", "es": "germina|nascen|emergen", "it": "germina|nascit|emergen", "pt": "germina|nascen|emergen", "pt-BR": "germina|nascen|emergen", "ro": "germina|rasar", "nl": "kiem|opkomst", "da": "spire|fremspir", "no": "spire|oppspir", "sv": "grobar|gronin|grodd|uppkom", "pl": "kiełk|wschod",
+         "cs": "klíč|vzejd|vzcház", "sk": "klíč|vzíd|vzchádz", "sl": "kaliv|kalj|vznik", "hr": "klij|nikn|nican", "sr": "klij|nikn|nican", "bg": "кълн|поник", "ru": "всхож|прораст", "uk": "схож|пророст", "lt": "daig|sudyg|dygim", "lv": "dīg|dīdz|uzdīg", "et": "idane|tarka|tärka", "fi": "itävyy|itää|itävi|orast", "tr": "çimlen|çıkış", "gu": "અંકુર|ઊગ|ઉગ", "ta": "முளை", "ur": "اگاؤ|اگنے|اگتے", "vi": "nảy mầm|mọc", "ja": "発芽|出芽", "zh-Hans": "发芽|出苗"}
+# From one row to the next.
+ROWS = {"en": "row|spacing", "de": "reihe", "hu": "sortav|sorkoz|sorok", "fr": "rang|ecart|interrang|interligne", "es": "linea|surco|entresurco|hilera|separacion", "it": "fila|file|interfila", "pt": "linha|entrelinha|espacament", "pt-BR": "linha|entrelinha|espacament", "ro": "rand|distanta", "nl": "rij", "da": "rækk", "no": "rad$|raden|radavst", "sv": "rad$|raden|radavst", "pl": "rzęd|rzad|miedzyrz",
+        "cs": "řád|řad|rozteč|meziřád", "sk": "riad|medziriad", "sl": "vrst|medvrst", "hr": "red$|redov|redni|međured|razmak", "sr": "red$|redov|međured|razmak", "bg": "ред$|редов|междуред", "ru": "ряд|междуряд", "uk": "ряд|міжряд", "lt": "eil|tarpueil", "lv": "rind", "et": "rea|reavah|rida", "fi": "rivi", "tr": "sıra", "gu": "ચાસ|હાર", "ta": "வரிசை", "ur": "قطار", "vi": "hàng|khoảng cách", "ja": "畝|条間", "zh-Hans": "行"}
+SEED, WEIGHT, COMES, ROWS = ({lang: [fold(w) for w in words.split("|")] for lang, words in all_.items()} for all_ in (SEED, WEIGHT, COMES, ROWS))
 METRIC = {"long": "m", "short": "cm", "area": "ha", "speed": "km/h"}
 INCHES = {"long": "ft", "short": "in", "area": "ac", "speed": "mph", "tank": "gal", "flow": "gal/min", "spray": "gal/ac", "mass": "lb", "spread": "lb/ac", "gain": "ac/h", "crop": "lb/ac", "rain": "in", "water": "gal", "burn": "gal/ac", "heavy": "lb"}
 SAME = [("ha", "ac"), ("m²", "ha"), ("km²", "ha"), ("m", "ft"), ("cm", "in"), ("mm", "in"), ("km", "mi"), ("km/h", "mph"), ("m/s", "km/h"), ("l", "gal"), ("l/ha", "gal/ac"), ("m³", "l"), ("kg", "lb"), ("g", "kg"), ("t", "kg"), ("kg/ha", "lb/ac"), ("t/ha", "kg/ha"), ("bar", "psi")]
@@ -185,6 +197,8 @@ class Sums:
             sown = tuple(w.rstrip("$") for w in SEED.get(self.lang, SEED["en"]))
             words["grain"] = {w for w in words["grain"] if not w.startswith(sown) and not any(s.startswith(w) for s in sown)} | set(WEIGHT.get(self.lang, WEIGHT["en"]))
             words["seeds"] = (words["seeds"] | set(SEED.get(self.lang, SEED["en"]))) - {w for w in words["seeds"] if w.startswith(tuple(WEIGHT.get(self.lang, WEIGHT["en"])))}
+        if "comes" in words:
+            words["comes"] |= set(COMES.get(self.lang, ()))
         measure = lambda w: any(m[0].startswith(w) for m in self.units.all)             # "Litres per hectare"
         return {f: [w for w in all_ if not measure(w) and not any(w in more for g, more in words.items() if g != f)] for f, all_ in words.items()}
 
@@ -330,6 +344,8 @@ class Sums:
             light = {a for _, u, a, _ in said if u and u != NO_UNIT and self._in("light", u)}
             in_name = lambda a, b: (m := behind.match(text, b)) and (m["next"] is None or m.start("next") in light) or before.search(text[:a])
             said = [s for s in said if s[0] != 1000 or s[1] is not None or not in_name(s[2], s[3])]
+        if id_ in ("sum-spray", "sum-nozzle") and any(s[1] for s in said):           # "one of the nozzles gives ..."
+            said = [s for s in said if s[0] != 1 or s[1] is not None]
         for name in self.texts["sums"][id_]["names"].values():
             in_name = {float(n) for n in re.findall(r"(?<![\w.])\d+(?![\w.])", self.units.figures(name))} | {1.0}
             stems = [w[:-2] if len(w) > 5 else w for w in WORD.findall(fold(name)) if len(w) > (0 if self.lang in DENSE else 3)]
@@ -347,7 +363,7 @@ class Sums:
         said = self._of_some_land(kinds, text, said)
         called = {f: i for f, at in whole.items() for i, x in enumerate(said) if x[2] == at}
         others = len("".join(WORD.findall(text))) / 3 if self.lang in DENSE else len(WORD.findall(text))
-        if have is not None and others > WORDS and not (id_ == "sum-dry" and len(said) == 1 and self.lang in DRYING and DRYING[self.lang].search(text)) and not any(self._in(kind, u) for _, u, *_ in said if u for _, kind, *_ in fields) and not (said and (whole or self.named(id_, text))):
+        if have is not None and others > WORDS and not (id_ == "sum-dry" and len(said) == 1 and self.lang in DRYING and DRYING[self.lang].search(text)) and not any(self._in(kind, u) for _, u, *_ in said if u for _, kind, *_ in fields) and not (said and (whole or self.named(id_, text) or id_ == "sum-plants" and any(re.search(self._word(w), text) for w in ROWS.get(self.lang, ())))):
             return {}
         per = self._per(id_, text, said, {i for f, i in called.items() if kinds[f] not in RATES})
         units = [u for _, u, *_ in said]
@@ -384,16 +400,22 @@ class Sums:
             put(f, i)
         empty = lambda f: have is None or not (have.get(f) or [None])[0]
         wet = [i for i, u in enumerate(units) if i not in taken and (u == "%" or u is None and len(said) == 1)] if id_ == "sum-dry" and have and not empty("wet") and not empty("dry") and "dry" not in out and self.lang in DRYING and DRYING[self.lang].search(text) else []
-        if len(wet) == 1 and said[wet[0]][0] <= have["wet"][0]:          # "and if I dry it to 15 percent?"
+        was, from_, since = WAS[self.lang]
+        if len(wet) == 1 and not (was.search(text) or from_ and from_.search(text[:said[wet[0]][2]]) or since and since.search(text)) and said[wet[0]][0] <= have["wet"][0]:          # "and if I dry it to 15 percent?"
             units[wet[0]] = "%"
             put("dry", wet[0])
         for i in range(len(said)):
             places = [f for f in kinds if f not in out and fits(f, i)] if i not in taken else []
+            if id_ == "sum-passes" and len(said) == 1 and len(places) == 2 and not any(map(empty, places)):           # "and with a 24 metre sprayer": not the field of 300 metres
+                size = lambda f, n, u: n * (self._in(kinds[f], u) or (None, 1))[1]
+                places.sort(key=lambda f: abs(math.log(max(size(f, said[i][0], units[i]), 1e-6) / size(f, *have[f]))))
             if places := [f for f in places if empty(f)] or places:
                 put(places[0], i)
         left, bare = [f for f in kinds if f not in out], [i for i in range(len(said)) if i not in taken and units[i] is None and said[i][1] is None]
         left = free if len(bare) == len(free := [f for f in left if empty(f)]) else left
         counts = [f for f in left if kinds[f] == "count"]
+        if id_ == "sum-plants" and len(bare) == 1 and not any(map(empty, kinds)):           # 50 are no plants on a hectare, but the way from row to row
+            counts = [f for f, _, least, most in fields if f in left and least <= said[bare[0]][0] <= most][:1] or counts
         if len(bare) == len(left) or counts and len(bare) == len(counts):
             for f, i in zip(left if len(bare) == len(left) else counts, bare):
                 out[f] = [counted(f, said[i][0]), None]
@@ -483,6 +505,8 @@ class Sums:
         unit = lambda f, u: u or have[f][1]
         stands = [(f, i) for i, (n, u, *_) in enumerate(said) for f in kinds if have.get(f) and have[f][0] is not None and (u is None or self._in(kinds[f], u)) and abs(size(f, n, unit(f, u)) - size(f, *have[f])) < 1e-6 * max(1, abs(n))]
         gone = self._denied(text, said)
+        if gone is None and self.units.alone(text, said, set(self.areas)):
+            return None                     # "change 200 by 250 metres to acres"
         if gone is None and not (self.lang in CHANGE and CHANGE[self.lang].search(text)):
             return None                     # "No, 300, 250": nothing is said of what goes
         if gone is not None and len(named) == 1:            # "not 300 wide but 200"
@@ -503,7 +527,9 @@ class Sums:
     def _named(self, id_, text, said, may):
         """[(field, place in said)] where a word at the number tells which it is: "2 metres in diameter"."""
         names = {f: [m.span() for w in words for m in re.finditer(self._word(w) + ("" if self.lang in DENSE else r"\w*"), text)] for f, words in self.names.get(id_, {}).items()}
-        spots = [(a, b, f) for f, all_ in names.items() for a, b in all_]
+        # "The weight of 1000 grains 45": these are none of the seeds that are sown
+        thousand = id_ == "sum-seed" and not any(n == 1000 for n, *_ in said)
+        spots = [(a, b, f) for f, all_ in names.items() for a, b in all_ if not (thousand and f == "seeds" and re.search(r"(?<!\d)1000\W*$", text[:a]))]
         if not spots or not said:
             return []
         first = min(spots)[0] < said[0][2]                         # "length 300, width 200", or "300 long and 200 wide"?

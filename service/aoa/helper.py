@@ -221,7 +221,10 @@ class Helper:
         if rest and (req.get("called") or name.place(heard)[0] <= 1):
             heard = rest[0].upper() + rest[1:]
         if not need and (how := self._voice(req.get("lang"))):
-            self.reader.wake(how)       # its voice is ready when the answer is
+            try:
+                self.reader.wake(how)       # its voice is ready when the answer is
+            except OSError:
+                pass                        # no memory for a voice: what was ordered is done all the same
         doubt = [w for w, p in words if p < local.DOUBT]
         with self.lock:
             # A yes that was hardly heard and sounds like a no is asked once more. A no is taken as it is.
