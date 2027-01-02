@@ -49,11 +49,11 @@ Made voices that it was not taught with. Of 100 orders (180 in Hungarian, 60 in 
 |---|---|---|---|---|---|---|
 | As NVIDIA made it | 84 / 82 | 58 / 45 | 97 / 84 | 77 / 67 | 92 / 90 | 87 / 65 |
 | Taught first | 99 / 98 | 99 / 93 | 98 / 93 | 85 / 85 | 96 / 97 | 93 / 90 |
-| **Taught further** | **100 / 99** | **99 / 96** | **100 / 93** | **88 / 83** | **100 / 98** | **92 / 90** |
+| **Taught further** | **100 / 99** | **99 / 95** | **100 / 93** | **88 / 83** | **100 / 98** | **92 / 90** |
 
 | Under hard conditions, taught first / **further** | near | from afar | bad microphone | afar and bad microphone | noise 5 dB below | as loud | a bus | all of it |
 |---|---|---|---|---|---|---|---|---|
-| Hungarian, as spoken | 96 / **98** | 71 / **80** | 88 / **93** | 52 / **71** | 69 / **80** | 39 / **59** | 86 / **96** | 24 / **45** |
+| Hungarian, as spoken | 96 / **98** | 71 / **80** | 87 / **93** | 52 / **71** | 69 / **80** | 39 / **59** | 86 / **96** | 24 / **45** |
 | German | | 70 / **80** | 80 / **83** | | 57 / **70** | 40 / **45** | | |
 | English | | 75 / **83** | 77 / **80** | | 67 / **85** | 65 / **72** | | |
 | Polish | | 93 / **92** | 95 / **98** | | 88 / **92** | 72 / **73** | | |
@@ -63,11 +63,11 @@ With 60 orders, two or three more or less are chance.
 
 | Yes and no, quiet / cab | Hungarian | German | English | Polish | Ukrainian |
 |---|---|---|---|---|---|
-| As NVIDIA made it | 33 / 21 | 73 / 45 | 83 / 85 | 82 / 60 | 55 / 34 |
-| Taught first | 88 / 83 | 98 / 94 | 93 / 89 | 94 / 87 | 81 / 81 |
+| As NVIDIA made it | 33 / 21 | 76 / 50 | 78 / 80 | 79 / 56 | 55 / 34 |
+| Taught first | 88 / 83 | 98 / 94 | 89 / 85 | 94 / 87 | 80 / 80 |
 | **Taught further** | **100 / 100** | **97 / 92** | **91 / 89** | **97 / 94** | **83 / 80** |
 
-The words of yes and no are the same ones in the lessons, only the voices are not.
+All three rows were judged by the same program. The words of yes and no are the same ones in the lessons, only the voices are not. Where the third round was wrong and sure of it, three times, a yes was taken for a no: then nothing is done.
 
 ### A word that was hardly heard
 
