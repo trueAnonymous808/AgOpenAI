@@ -251,12 +251,12 @@ class Helper:
                 self.reader.wake(how)       # its voice is ready when the answer is
             except OSError:
                 pass                        # no memory for a voice: what was ordered is done all the same
-        doubt = [w for w, p in words if p < local.DOUBT]
+        doubt, faint = ([w for w, p in words if p < least] for least in (local.DOUBT, local.FAINT))
         with self.lock:
             # A yes that was hardly heard and sounds like a no is asked once more. A no is taken as it is.
             if doubt and isinstance(asked := req.get("asked"), dict) and ((d := self._language(req.get("lang"))["deeds"]).nearly_no(heard) or d.nearly_off(heard, asked.get("id") if isinstance(asked.get("id"), str) else None, doubt)):
                 return {"called": True} if req.get("called") else {"sorry": "nothing"}
-            answer = self._answered(req | {"do": "find", "text": heard, "doubt": doubt})
+            answer = self._answered(req | {"do": "find", "text": heard, "doubt": doubt, "faint": faint})
         # Its name was hardly to be heard, but nobody says that to anybody else: so it asks back.
         if need and "deed" in answer:
             need, answer["deed"]["sure"] = 0, False
@@ -268,7 +268,7 @@ class Helper:
         if isinstance(req.get("text"), str):
             req = req | {"text": req["text"][:LONGEST]}
         if req.get("lang") == "sr" and isinstance(req.get("text"), str):
-            req = req | {"text": req["text"].translate(said.LATIN)} | ({"doubt": [w.translate(said.LATIN) for w in req["doubt"] if isinstance(w, str)]} if isinstance(req.get("doubt"), list) else {})
+            req = req | {"text": req["text"].translate(said.LATIN)} | {how: [w.translate(said.LATIN) for w in req[how] if isinstance(w, str)] for how in ("doubt", "faint") if isinstance(req.get(how), list)}
         if do == "open":
             if k.later:
                 threading.Thread(target=self._ready, args=(k,), daemon=True).start()
@@ -323,7 +323,8 @@ class Helper:
             elif yes is not None:
                 return {"deed": {"id": asked["id"], "cm": cm, "sure": True}, "yes": True} if yes else {"no": True}
         plain = "".join(search.words(text))
-        found = k["deeds"].heard(text, bool(state.get("inches")), bool(state.get("sim")) if "simSpeed" in state else None, [d for d in req["doubt"] if isinstance(d, str)] if isinstance(req.get("doubt"), list) else (), state.get("view") is True)
+        doubt, faint = ([w for w in req[how] if isinstance(w, str)] if isinstance(req.get(how), list) else () for how in ("doubt", "faint"))
+        found = k["deeds"].heard(text, bool(state.get("inches")), bool(state.get("sim")) if "simSpeed" in state else None, doubt, state.get("view") is True, faint)
         # What nearly sounds like an order, but is word for word one of the questions that are ready, is a question.
         return {"deed": found} if found and (found["sure"] or plain not in k["asked"]) else None
 

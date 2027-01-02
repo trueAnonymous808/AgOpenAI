@@ -512,6 +512,22 @@ class Heard(unittest.TestCase):
         # Letting go of the steering never takes a second try.
         self.assertTrue(DEEDS["hu"].heard("Kapcsold ki a kormányzást!", doubt=["ki"])["sure"])
 
+    def test_what_is_to_be_switched_was_hardly_heard_so_it_asks(self):
+        """From afar "fordulót" came out as "forgót": the thing itself was the word that was heard worst. Another word may be faint; and the steering is let go at once all the same.
+        "Move line to me" came out as "to left": what moves the line or turns the tractor has to be heard well, not only better than a guess."""
+        for lang, text, faint, sure in (("hu", "Kapcsold le a kontúrt.", ["kontúrt"], False), ("hu", "Kapcsold le a kontúrt.", ["Kapcsold", "a"], True), ("hu", "Kapcsold le a kontúrt.", [], True), ("hu", "Vedd ki a fordulót.", ["fordulót."], False),
+                ("hu", "Kapcsold ki a kormányzást!", ["kormányzást"], True), ("hu", "Kapcsold be a kormányzást!", ["kormányzást"], False), ("en", "Move the line to the right.", ["right"], False), ("en", "Switch the sections on.", ["Switch"], True),
+                ("en", "Switch the sections on.", ["sections"], False), ("de", "Schalte die Kontur aus.", ["Kontur"], False), ("pl", "Wyłącz sekcje.", ["sekcje"], False), ("uk", "Вимкни секції.", ["секції"], False)):
+            got = DEEDS[lang].heard(text, doubt=faint, faint=faint)
+            self.assertIsNotNone(got, text); self.assertIs(got["sure"], sure, (text, faint, got))
+        for lang, text, doubt, sure in (("en", "Move the line to the left.", ["left"], False), ("en", "Move the line to the left.", ["Move"], True), ("hu", "Fordulj balra.", ["balra"], False), ("hu", "Következő vonal.", ["Következő"], False),
+                ("en", "Switch the sections on.", ["sections"], True), ("hu", "Kapcsold le a kontúrt.", ["kontúrt"], True)):
+            got = DEEDS[lang].heard(text, doubt=doubt)
+            self.assertIsNotNone(got, text); self.assertIs(got["sure"], sure, (text, doubt, got))
+        for lang, d in DEEDS.items():          # in every language each deed but the plainest few has a word that says what it is about
+            about = {deed for deed, way in d.ways.values() if d.things.intersection(way)}
+            self.assertGreaterEqual(len(about), len({deed for deed, _ in d.ways.values()}) - 2, (lang, {deed for deed, _ in d.ways.values()} - about))
+
     def test_start_is_asked_back(self):
         """A driver said "stop steering", and it was written down as "Start steering."."""
         for lang, text, deed, sure in (("en", "Start steering.", "steer-on", False), ("de", "Starte Lenkung", "steer-on", False), ("en", "Start auto turn", "turns-on", False),

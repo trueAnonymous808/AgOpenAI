@@ -582,7 +582,7 @@ class SpokenHere(unittest.TestCase):
         said = lambda *pieces: self.does("print('Kapcsold be a kontúrkövetést.')\nprint('Segments (1):', file=sys.stderr)\n" + "".join(
             f"sys.stderr.buffer.write({f'  [ {i}] id=  555 frame= 13 dur_idx= 1 dur_val= 1 p={p:.4f} plog=-0.5 t0= 104 t1= 112 word_start={w} {chr(34)}{t}{chr(34)}{chr(10)}'.encode()!r})\n" for i, (t, p, w) in enumerate(pieces)))
         whole = lambda be, long=0.99: (("▁K", 0.99, "true"), ("apcsold", 0.99, "false"), ("▁be", be, "true"), ("▁a", 0.4, "true"), ("▁kont", 0.99, "true"), ("úrkövetést", long, "false"), (".", 0.2, "false"))
-        for pieces, sure in ((whole(0.98), True), (whole(0.57), False), (whole(0.98, 0.5), True), ((), True)):
+        for pieces, sure in ((whole(0.98), True), (whole(0.57), False), (whole(0.98, 0.5), True), (whole(0.98, 0.49), False), ((), True)):          # and what it is about must not be a guess
             said(*pieces)
             a = self.ask(act=True)
             self.assertEqual((a["deed"], a.get("dim")), ({"id": "contour-on", "cm": None, "sure": sure}, None), pieces)

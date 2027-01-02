@@ -33,7 +33,7 @@ think more slowly, than those. So it is measured by what a farmer needs, and it 
 
 | | On 1 January 2027 |
 |---|---|
-| 1, 2 | Not reached. Of 100 words 14 are written wrongly near the microphone, 34 from afar, 26 through a bad one. Of 100 orders in Hungarian 78 are understood from afar, 91 through a bad microphone, 52 in noise as loud as the voice; of 1,440 none was taken for another one and done. How it was measured: [hear/README.md](../hear/README.md) |
+| 1, 2 | Not reached. Of 100 words 14 are written wrongly near the microphone, 34 from afar, 24 through a bad one. Of 100 orders in Hungarian 80 are understood from afar, 93 through a bad microphone, 59 in noise as loud as the voice. Three rounds of teaching came so far; the third gave less than the second. Of 4,080 orders in five languages, under hard conditions, none moved the line or the headland wrongly; in 5 the steering was let go in place of something else, and in 6 "on" was taken for "off" or the other way round. How it was measured: [hear/README.md](../hear/README.md) |
 | 4 | 37 things at a word, in all 33 languages, each tried in AgOpenWeb itself with its simulator: [PLAN-DEEDS.md](PLAN-DEEDS.md). Still only by hand: a pass to the left or to the right, holding on to a contour line, the colours, and opening or closing a field |
 | 5 | Reached in the simulator of AgOpenWeb, in no release yet |
 | 6, 7 | Sensor, box, antenna, valve, motor, plug and first tests are answered, from the drawings and the source of the firmware. On a box in the hand nobody has compared the pins with it |

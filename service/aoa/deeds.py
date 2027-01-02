@@ -148,6 +148,12 @@ class Deeds:
                         self.alike.setdefault("".join(kept).replace(LONG, ""), (deed, kept))
         self.with_not = re.compile(NOT_WITH[lang]) if lang in NOT_WITH else None
         self.vocabulary = {w for _, kept in self.ways.values() for w in kept} - {LONG}
+        # The words that say what is to be switched, or where to: they belong to one thing, or two. "Switch", "on" and "off" belong to many.
+        about = {}
+        for deed, kept in self.ways.values():
+            for w in kept:
+                about.setdefault(w, set()).add(re.sub(r"-(on|off|left|right|next|before|go|stop|in|out)$", "", deed))
+        self.things = {w for w, of in about.items() if len(of) < 3 and not w.isdigit()} - {LONG}
         self.forms = self.vocabulary | set(search.words(AGAIN.get(lang, "")))
         self.too = set(search.words(TOO.get(lang, ""))) - self.vocabulary - set(self.drop)
         self.alike = {key: (deed, self._denied(kept)) for key, (deed, kept) in self.alike.items()}
@@ -421,14 +427,14 @@ class Deeds:
                             return True
         return False
 
-    def heard(self, text, inches=False, sim=None, doubt=(), view=False):
+    def heard(self, text, inches=False, sim=None, doubt=(), view=False, faint=()):
         """{"id": deed, "cm": how far, or how many (COUNTED), or None, "sure": do it, or ask first}; None when it is no deed. sim: the simulator is on, or off; None where the page can not say.
-        doubt: the words that the recogniser was not sure of. view: the page can bring the map nearer and tilt it."""
-        found = self._found(text, inches, sim, doubt, view)
+        doubt: the words that the recogniser was not sure of; faint: those of them that it mostly guessed. view: the page can bring the map nearer and tilt it."""
+        found = self._found(text, inches, sim, doubt, view, faint)
         if found and found["sure"] or not (less := self._less(text)):
             return found
         less, twice = less
-        if again := self._found(less, inches, sim, doubt, view):
+        if again := self._found(less, inches, sim, doubt, view, faint):
             again["sure"] = again["sure"] and again["id"] not in MOVES and not (twice and again["id"] in ONCE) and (again["id"] in OFF or not any(c in text for c in ASKS))          # "sections off right now?"
         return again if again and again["sure"] else found or again
 
@@ -458,7 +464,7 @@ class Deeds:
         less = " ".join(words)
         return (less, twice) if less and search.words(less) != search.words(text) else None
 
-    def _found(self, text, inches, sim, doubt, view):
+    def _found(self, text, inches, sim, doubt, view, faint):
         found = self._heard(text, inches, sim, view)
         if found and found["id"] in ("line-left", "line-right", "turn-left", "turn-right"):
             if self.too.intersection(search.words(text)) or any(t in text.lower() for t in TOO_IN.get(self.lang, ())):
@@ -468,6 +474,10 @@ class Deeds:
         if found and found["id"] not in OFF and self.lang in PAST and any(w[-1] in PAST[self.lang] and w not in self.written and search.plain(w) in self.vocabulary for w in re.findall(r"\w+", unicodedata.normalize("NFC", text).lower())):
             found["sure"] = False
         if found and found["sure"] and doubt and found["id"] not in OFF and self._other(self._words(text), {w for d in doubt for w in self._words(d)}, found["id"]):
+            found["sure"] = False
+        # From afar "contour" comes out as "steering", and "to me" as "to left". What moves the line or turns the tractor has to be heard well; the rest better than a guess.
+        # The steering is let go at once all the same: of the two mistakes that one does the least harm.
+        if found and found["sure"] and found["id"] not in OFF and self.things.intersection(w for f in (doubt if found["id"].startswith(("line-", "turn-")) else faint) for w in self._words(f)):
             found["sure"] = False
         return found
 

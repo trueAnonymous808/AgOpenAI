@@ -16,7 +16,7 @@ MOST = 44 + 16 * 32000      # a WAV of 16 kHz, 16 bit, mono: 16 seconds
 SPARE = 700 * 1024          # KB of memory that must be free
 TAKES = 480 * 1024          # KB that it has while it runs, and gives back at its end
 WAIT = 25
-DOUBT, DIM = 0.85, 0.7       # a word is in doubt when the recogniser gives less than this to one of its pieces; all of it was heard badly when the words have no more than this on average
+DOUBT, FAINT, DIM = 0.85, 0.5, 0.7       # a word is in doubt when the recogniser gives less than this to one of its pieces, and rather wrong than right under the second; all of it was heard badly when the words have no more than this on average
 PIECE = re.compile(r' p=([\d.]+) .* word_start=(true|false) "(.*)"\s*$')          # [ 4] id= 555 frame= 13 ... p=0.5713 plog=-0.5598 t0= 104 t1= 112 word_start=true "▁be"
 
 
