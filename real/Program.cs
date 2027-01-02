@@ -5,6 +5,7 @@
 //   real <folder>        its data goes to that folder. It says "ready" and the address, then takes one line after the other and answers each with one line:
 //   <command>|<value>    a command of the page, as another screen would send it
 //   = speed 8            the simulated tractor's speed, km/h
+//   = sim                the simulator on, and it moves the steering: as at the start
 //   = switch 1           the module's steer switch: 1 is off
 //   = module 0           the module says nothing any more
 //   = how                how it is in the program, not in the page: JSON
@@ -69,6 +70,7 @@ for (string? line; (line = Console.ReadLine()) != null;)
             status = udp.Status, told = Drain(),
         }));
         else if (line.StartsWith("= speed ")) await page.InvokeAsync(() => vm.SimulatorSpeedKph = double.Parse(line[8..], CultureInfo.InvariantCulture));
+        else if (line == "= sim") await page.InvokeAsync(() => { vm.IsSimulatorEnabled = true; vm.IsSimulatorDrivingSteering = true; });
         else if (line.StartsWith("= switch ")) udp.Switch = line[9..] == "1" ? 1 : 0;
         else if (line.StartsWith("= module ")) udp.Answers = line[9..] == "1";
         else

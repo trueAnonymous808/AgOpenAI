@@ -76,7 +76,10 @@ const done = async (id, cm, more = {}) => { const { sent, ...r } = await act(id,
 async function rest() {
   await until('the control', async () => (await now())?.mine);                    // on a busy computer the link may just have been quiet, and the control comes a moment after it
   await prog.do('= speed 0', '= switch 0', '= module 1');
-  for (const id of ['contour-off', 'steer-off', 'sections-off', 'turns-off', 'headland-on', 'day']) await until(id, async () => (await act(id)).done);       // the same here: only what a case itself orders has to go at once
+  // Who touches every button that an answer names may leave the simulator off, and with that it moves the steering no more. The program itself is asked: the page knows it up to a second later.
+  const { simulator, driving } = await prog.how();
+  if (!simulator || !driving) { await prog.do('= sim'); if (!simulator) await sleep(1200); await until('the simulator', async () => (await now())?.sim); }
+  for (const id of ['contour-off', 'steer-off', 'sections-off', 'turns-off', 'headland-on', 'day']) await until(id, async () => (await act(id)).done);       // the same here: only what a case itself orders has to go at once.
   if (Math.cos((await now()).heading) < 0) await prog.do('sim.reverseDir');
   await prog.do('sim.steerReset', 'sim.reset', 'sim.setCoords|' + at(40, 60).join(','), 'track.resetNudge');
   await until('on its line again', async () => { const n = await now(); return !n.off && Math.cos(n.heading) > .9; }); await sleep(500);
