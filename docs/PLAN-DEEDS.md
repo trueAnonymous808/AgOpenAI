@@ -51,7 +51,8 @@ exist for the program's page. "Stop" is not a deed either on a real tractor: it 
    Where the line *is* ("the line is too far left", "5 cm too far to the right") moves nothing: that is a complaint, and which way it is to go was not said.
    "Nevypni" and "kapatma" are "do not switch off" in one word, two signs away from "switch off": where a language puts the "not" into the word, it is taken out and looked at. And when the one wrong sign is the last of a word, a line is not shifted unasked: "moved the line 5 cm to the left" tells what was.
    Whatever switches the steering, the sections or the turns on with the word "start" is always asked back: "stop steering" was written down as "Start steering." When something that is hardly understood would switch on what is on already, it
-   asks whether to switch it *off*.
+   asks whether to switch it *off*. When "on" was said by voice and understood well, and it is on already, nothing is sent: it says that it is on, and then asks the same. From afar "Autopilot **ab**" is written down as "Autopilot **an**",
+   and the recogniser is sure of it. The other way round, "off" where it is off, it only says so: a yes that was not meant would start something there.
    "Stop!" is then a *yes*, and "No, stop it!" as well: of the steering, the sections and the turns it can only mean one thing. "Off" and "switch it off" are a yes, "on" is a no. "Start" alone is never a yes.
    A short answer counts only as it is written down for its language, sign by sign, with "please" and the like around it: "leave it on", "not now" and a word that only looks like "yes" switch nothing.
    An order that holds the word for the opposite ("off" in what sounds like "switch on") is not asked about at all: it is a question or nothing.

@@ -1458,6 +1458,43 @@ const CASES = {
       await new Promise(r => setTimeout(r, 3500)); assert.deepEqual([await sent(), !!got(2)], [['track.fineNudgeLeft'], false]); assert.ok(await p.js(`() => !!document.querySelector('.aoa-did')`));
     });
   },
+  // From afar "ab" is written down as "an", and the recogniser is sure of it. Who says "off" has it on: then "on" changes nothing, and that is how it shows.
+  async 'heard "on", and it is on already: it says so, and offers to switch it off'() {
+    const scene = (says, go, lang = 'en') => stage({ sound: AGAIN, model: async () => assert.fail('it went out'), here: hears(...says), voices: true }, async ({ open, said, got }) => {
+      const p = await open(lang); await p.js(PLAYS); await p.click('#st-ask'); await p.at('.aoa-tile'); await go(p, said, got);
+    });
+    const asks = p => p.js(`() => document.querySelector('.aoa-shall b')?.innerText ?? null`), told = p => until('told', () => p.js(`() => document.querySelector('.aoa-did b')?.innerText`)), sent = p => p.js('() => sent');
+    await Promise.all([
+      scene(['Kapcsold be a kormányzást.', 'Igen.'], async (p, said) => {
+        const D = DEEDS.deeds; await p.js('() => { m.steer = true; }'); await p.click(MIC);
+        await until('asks', async () => await asks(p) === D['steer-off'].ask); assert.ok((await p.text()).includes(D['steer-on'].is)); assert.deepEqual(await sent(p), []);
+        await p.picture('already-hu'); await until('listens', () => listens(p)); assert.equal(said().slice(0, 2).join(' '), `${D['steer-on'].is} ${D['steer-off'].ask}`);
+        await done(p, 'steer-off'); assert.equal(await p.js('() => m.steer'), false);
+      }, 'hu'),
+      // No answer, or a no: it stays as it is.
+      ...['', 'No.'].map(answer => scene(['Switch the steering on.', answer], async (p, said, got) => {
+        await p.js('() => { m.steer = true; }'); await p.click(MIC); await until('asks', () => asks(p)); await until('the answer', () => got(1), 30000); await sleep(1500);
+        assert.deepEqual([await sent(p), await p.js('() => m.steer')], [[], true], answer);
+      })),
+      // One section is off: "on" is to be done.
+      scene(['Switch the sections on.', ''], async p => {
+        await p.js('() => { op.sectionAuto = true; for (let i = 0; i < 6; i++) sections[i] = i === 2 ? 0 : 5; }'); await p.click(MIC); await told(p); assert.equal(await asks(p), null); assert.equal((await sent(p)).length, 1);
+      }),
+      // The other way it only says so: a yes that was not meant would start something.
+      scene(['Switch the steering off.', ''], async p => { await p.click(MIC); assert.equal(await told(p), EN.deeds['steer-off'].is); await sleep(1500); assert.equal(await asks(p), null); assert.deepEqual(await sent(p), []); }),
+      // On, but the module does not steer: then it tells why, as before.
+      scene(['Switch the steering on.', ''], async p => { await p.js('() => { m.steer = m.idle = true; }'); await p.click(MIC); await told(p); await sleep(1500); assert.equal(await asks(p), null); }),
+      // Typed, nothing was heard wrong.
+      scene([''], async p => {
+        await p.js(`() => { m.steer = true; document.querySelector('.aoa-ask input').value = 'Switch the steering on'; document.querySelector('.aoa-ask button').click(); }`); assert.equal(await told(p), EN.deeds['steer-on'].is); await sleep(800); assert.equal(await asks(p), null);
+      }),
+      // "Shall I switch it on?" The driver did it with the button, and says yes: that was no order heard wrong.
+      scene(['Start steering.', [2, 'Yes.'], ''], async (p, said, got) => {
+        await p.click(MIC); await until('asks', async () => await asks(p) === EN.deeds['steer-on'].ask); await until('the yes', () => got(1), 30000); await p.js('() => { m.steer = true; }');
+        assert.equal(await told(p), EN.deeds['steer-on'].is); await sleep(1500); assert.equal(await asks(p), null);
+      }),
+    ]);
+  },
   async '"Stop!" is no "no" when it is asked about switching off'() {
     await stage({ sound: AGAIN, model: async () => assert.fail('out'), here: hears('Start steering.', 'Stop!', 'Start steering.', 'Switch off.'), voices: true }, async ({ open }) => {
       const p = await open('en');

@@ -85,7 +85,8 @@ is of each piece of a word (`parakeet-cli -ps`), and there it mostly was not. So
 | Without asking how sure it was | 2,607 | 653 | 18 | 23 | 5 |
 | **Asked back as above** | **2,108** | **1,152** | **0** | **6** | **5** |
 
-"On" for "off" mostly changes nothing: who says "off" has it on. The bounds were chosen on 2,400 of these orders and on a first look at the other 1,680. Before that look another rule stood here, 0.6 for every such word; it
+"On" for "off" mostly changes nothing: who says "off" has it on. Of the 1,020 orders that switch something off, 32 were written down as "on"; 29 were unsure and already asked about as "off", and the other 3, all of them German
+"an" for "ab", are now asked about, too, because the thing is on already ([PLAN-DEEDS.md](../docs/PLAN-DEEDS.md)). The bounds were chosen on 2,400 of these orders and on a first look at the other 1,680. Before that look another rule stood here, 0.6 for every such word; it
 had seemed right on the 2,400 and kept nothing wrong away on the 1,680, so it went. The one order that moves the line wrongly and is caught by the second rule had 0.84: few cases to choose a bound by.
 
 A yes is what an order that was asked back waits for. Of 246 recordings of a no one came out as a yes: "don't", in the noise of the cab, as "Do it", and it was not sure of it. So a yes that sounds like

@@ -509,7 +509,7 @@ const AgOpenAI = (() => {
       if (document.activeElement !== input) input.value = a.heard;             // to put right what was heard wrong
       if (warm) ready();
       if (a.no) return start();
-      if (a.deed) return order(a.deed, a.heard, true);
+      if (a.deed) return order(a.yes ? { ...a.deed, yes: true } : a.deed, a.heard, true);
       if (a.fit) { told(a); return read(a.say); }
       // Heard badly: that comes first, and what was only half understood is not read out.
       const mine = turn, put = b => { found(b); if (b.fit) return read(b.say); body.prepend(said(a.heard), ...(a.dim ? [h('p.aoa-dim', { role: 'status' }, text.dim)] : [])); read(a.dim ? [text.dim, ...(b.answer ? [spelt(b.answer)] : [])].join('\n') : b.answer ? spelt(b.answer) : offered(b)); };
@@ -531,7 +531,7 @@ const AgOpenAI = (() => {
     const filled = (what, id, cm) => cm > 0 ? what.replace('{n}', COUNTED.test(id) ? `\u2068${cm}\u2069` : long(cm)) : what.replace(/[\s:：]*\{n\}/, '');
     const withName = (what, name) => what.replace('{name}', `\u2068${name || ''}\u2069`);
     function order(d, heard = '', spoken = false) { return d.sure && performance.now() - ended <= LATE && !undone(d.id, ended) ? doing(d, heard, spoken) : shall(d, heard, spoken); }
-    async function shall(d, heard, spoken) {
+    async function shall(d, heard, spoken, before = []) {
       // Not sure, and it is on already: what was said is more likely the opposite, "stop" and not "start".
       const what = /^(\w+)-on$/.exec(d.id)?.[1], at = now();
       if (!d.sure && what && at?.[what] && !(what === 'steer' && at.idle)) d = { id: BACK[d.id], cm: null };
@@ -540,9 +540,9 @@ const AgOpenAI = (() => {
       const mine_ = pending, box = h('div.aoa-a.aoa-shall', { role: 'status' }, h('b', null, say), h('button.aoa-main', { onclick: () => { settled = mine_; if (d.id === 'steer-off') letAt = performance.now(); doing(d, heard); }, ...(d.id === 'steer-off' ? { 'data-lets': 'yes' } : {}) }, w.do),
         h('button.aoa-main.aoa-no', { onclick: () => { settled = mine_; refused = performance.now(); start(); }, 'data-lets': 'no' }, text.no),
         ...(mic.hidden ? [] : [h('button.aoa-main.aoa-no', { onclick: () => { settled = mine_; pending = null; turn++; over = -1e9; press(); } }, w.wrong)]));
-      body.replaceChildren(...(heard ? [said(heard)] : []), box); body.scrollTop = 0;
+      body.replaceChildren(...(heard ? [said(heard)] : []), ...before.map(l => h('p.aoa-dim', { role: 'status' }, l)), box); body.scrollTop = 0;
       if (!spoken) return;
-      await read(say);                           // and the answer may be said, too
+      await read([...before, say].join('\n'));                           // and the answer may be said, too
       expect(mine, box);
     }
     // Below what stands there: nothing may move under a finger.
@@ -583,6 +583,8 @@ const AgOpenAI = (() => {
       if (own) lines.push(r.said);
       lines.push(...also);
       lines.push(...untold.splice(0));
+      // "On", and it is on already: from afar "ab" is written down as "an", and the recogniser is sure of it. So the other way is offered. Not where that starts something: a yes that was not meant would do it.
+      if (spoken && !d.yes && r?.was && !r.idle && /-(on|go)$/.test(d.id)) return shall({ id: BACK[d.id], cm: d.cm }, heard, true, lines);
       const tell = (...more) => {
         const other = r?.done ? !r.was && BACK[d.id] : d.back && r?.turning && d.id, cm = r?.cm ?? d.cm, shift = /^line-(left|right)$/.test(d.id) && r?.done;
         body.replaceChildren(...(heard ? [said(heard)] : []), h('div.aoa-a.aoa-did' + (r?.done ? '' : '.aoa-not'), { role: 'status' }, h('b', null, lines[0]), ...lines.slice(1).map(l => h('p', null, l)), ...(shift && cm ? [shifted(d.id, cm)] : []),
