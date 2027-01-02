@@ -35,7 +35,7 @@ SAID = (
     ("settings", ("overlap must be less", "min steer speed must")),
     ("antennas", ("dual antenna", "dual heading")),
     ("rtk-lost", ("rtk fix lost", "no rtk fix")),
-    ("gps-lost", ("no gps/guidance update", "sees no satellites")),
+    ("gps-lost", ("no gps/guidance update", "sees no satellites", "no position from")),
     ("too-fast", ("above maximum steering speed", "faster than 15 km/h")),
     ("too-slow", ("below minimum steering speed",)),
     ("sim-switched", ("simulator turned",)),

@@ -829,7 +829,7 @@ class Rules(unittest.TestCase):
             self.assertEqual(told("en", said=text), text)
             self.assertEqual(told("hu", said=text), texts.read(APP_UI / "hu.json")[text])
         self.assertNotIn("U-turn", told("en", said="AutoSteer off: the tractor ran too far beside the U-turn.", ago=rules.RECENT + 1))
-        for said, line, code in (("AutoSteer off: the receiver sees no satellites", True, "gps-lost"), ("Guidance stopped: 'North' is hidden", None, "no-line"), ("Guidance stopped: 'North' was deleted", True, "press"),
+        for said, line, code in (("AutoSteer off: the receiver sees no satellites", True, "gps-lost"), ("AutoSteer not available - no position from the receiver", True, "gps-lost"), ("Guidance stopped: 'North' is hidden", None, "no-line"), ("Guidance stopped: 'North' was deleted", True, "press"),
                                  ("Guidance stopped: another line was chosen", True, "press")):
             self.assertEqual(rules.steering(off | {"said": said, "line": line}), code, said)
 
