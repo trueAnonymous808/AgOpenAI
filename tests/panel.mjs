@@ -123,7 +123,7 @@ async function stage({ sound, model, here = {}, voices = false }, act) {
     const url = await new Promise((yes, no) => { let all = ''; demo.stdout.on('data', d => { all += d; const m = /http:\/\/localhost:(\d+)/.exec(all); if (m) yes(`http://127.0.0.1:${m[1]}/`); }); demo.on('exit', () => no(Error('no demo'))); demo.on('error', no); });
     chrome = await browser(join(folder, 'profile'), mic);
     // What the driver agreed to earlier (kept) is there before the page starts.
-    await act({ far, where, open: (lang, kept) => chrome.page(url + '?lang=' + lang, kept), chrome, said: () => { try { return readFileSync(join(folder, VOICE.hu.voice, 'said'), 'utf-8').trim().split('\n'); } catch { return []; } }, got: n => { try { return readFileSync(join(folder, `got${n}.wav`)); } catch { return null; } } });
+    await act({ far, where, open: (lang, kept) => chrome.page(url + '?lang=' + lang, kept), chrome, said: (lang = 'hu') => { try { return readFileSync(join(folder, VOICE[lang].voice, 'said'), 'utf-8').trim().split('\n'); } catch { return []; } }, got: n => { try { return readFileSync(join(folder, `got${n}.wav`)); } catch { return null; } } });
   } catch (e) { e.stack += `\n   after ${((Date.now() - began) / 1000).toFixed(1)} s, heard [${heard().join(', ')}]\n   ` + await chrome?.state(); throw e; } finally {
     await chrome?.end(); demo.kill(); await far.end().catch(() => {});
     // The browser may hold its files a little longer. That is no fault of the page, and must not hide one.
@@ -1375,6 +1375,19 @@ const CASES = {
       await p.js(`t => [...document.querySelectorAll('.aoa-q')].find(e => e.innerText === t).click()`, title); await until('the values', async () => (await bare()).includes(B.angle.replace('{n}', '◄ 3.4°'))); await p.picture('box-hu');
       await p.js(`() => { m.box.angle = 12.6; m.box.pwm = -51; }`); await until('it follows', async () => (await bare()).includes(B.angle.replace('{n}', '12.6° ►')) && (await bare()).includes(B.pwm.replace('{n}', '20 %')));
       await p.js(`() => { m.steerModule = false; }`); await until('silent', async () => (await p.text()).includes(B.silent)); assert.ok(!(await bare()).includes('12.6'));
+    });
+  },
+  // The numbers of the program's own card, for as long as the answer stands there. The voice says what stands there then, hours and minutes in words.
+  async 'how much of the field is done follows the work, and is read as it stands'() {
+    await stage({ sound: NOTHING, voices: true, model: async () => ({ text: '' }) }, async ({ open, said }) => {
+      for (const [lang, shown, aloud, closed] of [['hu', ['Megművelt: 15.50 ha (78 %)', 'Hátralévő: 4.50 ha (22 %)', 'Hátralévő idő: 1 h 40 min'], ['Megművelt: 15,5 hektár, 78 százalék', '1 óra 40 perc'], 'Nincs nyitott tábla'], ['fr', ['Travaillé: 15.50 ha (78 %)', 'Restant: 4.50 ha (22 %)', 'Temps restant: 1 h 40 min'], ['15,5 hectares', '1 heure 40 minutes'], 'Aucun champ ouvert']]) {
+        const p = await open(lang), title = JSON.parse(readFileSync(join(TOP, `knowledge/lang/${lang}.json`), 'utf-8'))['area-done'].ask[0], bare = async () => (await p.text()).replace(/[\u2066\u2069]/g, ''), has = (...all) => until(all.join(', '), async () => { const t = await bare(); return all.every(a => t.includes(a)); });
+        const reads_ = async (...all) => { const from = said(lang).length; await p.click('.aoa-say'); await until(all.join(', '), async () => { const t = said(lang).slice(from).join(' '); return all.every(a => t.includes(a)); }); await p.js(`() => document.querySelector('.aoa-say.on')?.click()`); await until('quiet', async () => !await reads(p)); };          // looked and touched in one: it may just have come to its end
+        await p.js(PLAYS); await p.click('#st-ask'); await until('topics', () => p.js(`() => document.querySelectorAll('.aoa-q').length > 5`));
+        await p.js(`t => [...document.querySelectorAll('.aoa-q')].find(e => e.innerText === t).click()`, title); await has(...shown); await p.picture('area-' + lang); await reads_(...aloud);
+        await p.js(`() => { m.field.worked = 200000; m.field.covered = 199000; }`); await has('20.00 ha (100 %)', '0.00 ha (0 %)'); assert.ok(!(await bare()).includes('40 min')); await reads_(': 20 ');
+        await p.js(`() => { m.field = false; }`); await has(closed);
+      }
     });
   },
   // The driver sees every number that it was worked out with, and can say, touch or type another one.

@@ -7,7 +7,7 @@ import secrets
 import threading
 import time
 
-from . import aloud, cloud, deeds, findings, fit, joints, sums, local, name, rules, said, search, steer, texts
+from . import aloud, area, cloud, deeds, findings, fit, joints, local, name, rules, said, search, steer, sums, texts
 
 PAGES = {"program", "ready", "wifi", "mobile", "wired", "screen", "region", "fields", "worklog", "usb", "together", "update", "service", "test", "power"}
 PROGRAM = ("steering", "gps", "work", "fields", "vehicle", "networks", "machine", "help")       # about this program itself
@@ -396,6 +396,8 @@ class Helper:
         read before; shown: those that were already given for this trouble."""
         try:
             sure = [(str(i), float(p)) for i, p in req["sure"]][:6]
+            if area.hours(state) and not k["sums"].heard("sum-time", req["text"][:LONGEST]):
+                sure = area.meant(sure)
             likeliest, share = sure[0]
         except (KeyError, TypeError, ValueError, IndexError):
             return None
@@ -510,6 +512,9 @@ class Helper:
                 if not out["list"]:         # an older program, or a page that tells nothing of its modules
                     return self._answer(k, "modules", state, req) if "modules" in k["shown"] else out
             return out
+        if i == "area-done" and (told := area.tell(state, k["app"])):
+            # With the numbers there is nothing to look for; with no field open it says where they will stand.
+            return out | told | {"code": i, "parts": [] if state["field"] else filled, "page": "program"} | ({"live": True} if state["field"] else {})
         if i == "no-steer":
             code = rules.steering(state)
             own = code == "unknown" and rules.told(state)

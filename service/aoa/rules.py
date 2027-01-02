@@ -12,11 +12,12 @@ state (what is not known is left out, or None):
   said      the program's last message about AutoSteer going off, in English as the program has it; none once it is on again
   ago       seconds since then
   ntrip     the correction is switched on          data      it arrives
+  field     what is done and left of the field, False with none open: area.py
 and what the program found out about the tractor: findings.py.
 """
 from . import findings, joints, steer
 
-KINDS = {"said": str, "ago": (int, float), "simSpeed": (int, float), "fix": int, "modules": dict, "box": dict} | findings.KINDS        # the others are true or false
+KINDS = {"said": str, "ago": (int, float), "simSpeed": (int, float), "fix": int, "modules": dict, "box": dict, "field": (dict, bool)} | findings.KINDS        # the others are true or false
 
 
 def clean(state):

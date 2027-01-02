@@ -13,6 +13,7 @@ Ready questions and "Why does it not steer?" are in AgOpenOS since 26.12.27.1. S
 | "No turn comes by itself: the field has no boundary" | `bounded`, the same place | It is not said |
 | One section, skipped rows, tram lines, the nearest line, the line back to its place | The new commands in the list that `publish-app.sh` checks; what `act` gives and takes goes through as it is | |
 | "What does the box say now?" | `box` in `ready()`, "What the control box says" | The state of the modules is told |
+| "How much is left?" | `field` in `ready()`, "What is done and left of the field" | It says where the numbers stand, as before |
 
 ## What speaking needed
 
@@ -222,6 +223,24 @@ let leant = false;                                                       // besi
 
 Raw counts, the supply voltage and the switches are not in the page, so the helper does not claim to know them. Without `box` the question is answered with the state of the modules, as before.
 The card asks `state()` once a second while it stands there.
+
+### What is done and left of the field (new, 2 January)
+
+"How many hectares have I done?", "How much is left?" and, while the field is being worked, "When will I be done?" are answered with the numbers of the program's own field card, under the same words, for
+as long as the card stands there. They go into what `ready()` gives back, stay in the terminal, and nothing is kept; neither the field's name nor its place is among them:
+
+```js
+...(scene && statusBar ? { field: scene.hasField ? { worked: statusBar.workedAreaSqM, total: statusBar.fieldData?.boundaryAreaSqM, covered: statusBar.fieldData?.actualAreaSqM, rate: lastTick?.speed * 3.6 > 2 ? workRateHa(lastTick.speed) : 0 } : false } : {}),
+```
+
+| Name | What it is |
+|---|---|
+| `worked` | m², every pass counted |
+| `total` | m² inside the boundary without the inner ones, 0 without a boundary: then nothing is said of what is left |
+| `covered` | m² driven at least once. Where much was driven twice, `worked` says that nothing is left while a piece still is: then what is really left is told, too |
+| `rate` | hectares an hour just now, 0 below 2 km/h as on the card: then no time is told |
+
+`field: false` means that no field is open, and is said so. With `state().inches` it tells acres. `real/deeds.mjs` takes these very lines from the page of the real program and holds them against its card.
 
 ### How the tractor steers (since 26.12.28.1)
 

@@ -149,6 +149,19 @@ const cases = {
     assert.deepEqual(await act('sim-off'), { done: true, was: true, sent: '' });
     await done('sim-on'); assert.equal((await prog.how()).simulator, true);
   },
+  // As docs/AGOPENOS.md takes them from the page, for "How much is left?": the same numbers as on the program's own card, at the same moment.
+  async 'what is done and left of the field is in the page, as on its own card'() {
+    const both = () => p.js(`() => {
+      const { field } = scene && statusBar ? { field: scene.hasField ? { worked: statusBar.workedAreaSqM, total: statusBar.fieldData?.boundaryAreaSqM, covered: statusBar.fieldData?.actualAreaSqM, rate: lastTick?.speed * 3.6 > 2 ? workRateHa(lastTick.speed) : 0 } : false } : {};
+      FC.card.style.display = 'block'; renderFieldCard(); const card = Object.fromEntries(['worked', 'remain', 'actRemain', 'time'].map(k => [k, FC[k].textContent])); FC.card.style.display = 'none'; return { field, card }; }`);
+    const same = ({ field: f, card }) => {
+      const ha = m2 => (m2 / 1e4).toFixed(2) + ' ha', left = Math.max(0, f.total - f.worked), mins = f.rate ? Math.round(left / 1e4 / f.rate * 60) : 0;
+      assert.deepEqual(card, { worked: ha(f.worked), remain: `${ha(left)}  (${(left * 100 / f.total).toFixed(1)}%)`, actRemain: ha(Math.max(0, f.total - Math.min(f.covered, f.worked))), time: f.rate ? `${Math.floor(mins / 60)}:${String(mins % 60).padStart(2, '0')}` : '∞' });
+    };
+    const was = await both(); same(was); assert.ok(Math.abs(was.field.total - 120000) < 1200, was.field.total); assert.equal(was.field.rate, 0);
+    await done('sections-on'); await done('sim-go'); await until('it paints', async () => (await both()).field.worked > was.field.worked + 100);
+    const is = await both(); same(is); assert.ok(is.field.rate > 0 && is.field.covered > was.field.covered, JSON.stringify(is)); await done('sim-stop'); await done('sections-off');
+  },
   // As docs/AGOPENOS.md takes them from the page, for "What does the box say now?".
   async 'the values of the box are in the page'() {
     const box = () => p.js(`() => statusBar && tick ? { angle: statusBar.actualSteerAngle, roll: tick.roll, pwm: tick.chartPwm, load: statusBar.sensorPercent } : null`);

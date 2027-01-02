@@ -247,7 +247,11 @@ const AgOpenAI = (() => {
     function sayer() { move(); live(); const b = body.querySelector('.aoa-say'); if (b) { b.classList.toggle('on', !!reading); b.firstChild.replaceWith(drawn(reading ? QUIET : SOUND)); } }
     // What there is to be read of an answer, a line for each piece.
     const sided = s => String(s).replace(/^◄ (.*)|^(.*) ►$/, (_, left, right) => `${left || right}, ${text[left ? 'tape-left' : 'tape-right'].toLocaleLowerCase(lang())}`);
-    const spelt = a => [...(a.sum?.say ? [a.sum.say] : a.lead?.length ? [clocked(a.lead).map(p => p[0]).join(''), ...a.list.map(l => l[1])] : []), ...(a.set ? [a.set.say, ...a.set.all.map(([, name, , is, , shown]) => `${name}: ${shown ? sided(shown) : is}`)] : []), a.parts.map(p => p[0]).join('')].filter(Boolean).join('\n');
+    // What was measured stands between two signs, "1 h 40 min" or 15.50: written for the eye. The voice gets hours and minutes in words, in the right form, and the comma of the language.
+    const number = (n, how) => new Intl.NumberFormat({ sr: 'sr-Latn' }[lang()] || lang(), { useGrouping: false, numberingSystem: 'latn', ...how }).format(n);
+    const lasting = (n, unit) => lang() === 'ta' && unit === 'hour' ? n + ' மணி நேரம்' : number(n, { style: 'unit', unit, unitDisplay: 'long' });
+    const voiced = s => s.replace(/\u2066([^\u2069]*)\u2069/g, (_, v) => v.replace(/(?<![\d.])\d+\.\d+(?![\d.])/g, n => number(n)).replace(/(\d+) (h|min)(?!\w)/g, (_, n, u) => lasting(n, u === 'h' ? 'hour' : 'minute')));
+    const spelt = a => [...(a.sum?.say ? [a.sum.say] : a.lead?.length ? [clocked(a.lead).map(p => p[0]).join(''), ...a.list.map(l => l[1])].map(voiced) : []), ...(a.set ? [a.set.say, ...a.set.all.map(([, name, , is, , shown]) => `${name}: ${shown ? sided(shown) : is}`)] : []), a.parts.map(p => p[0]).join('')].filter(Boolean).join('\n');
     // The time and the day, as they are said here.
     const clocked = parts => parts.map(([t, n]) => [t.replace('{clock}', () => new Intl.DateTimeFormat(lang(), { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date())), n]);
     const offered = a => [a.hits.length ? text.meant : text.none, ...(a.hits.length ? a.hits : []).map(q => q.ask)].join('\n');
@@ -933,13 +937,16 @@ const AgOpenAI = (() => {
       if (!typed) read(b.sum.say || adds.sum.how);
       return true;
     }
-    // What the box says now, for as long as it stands there: the driver turns the wheel and looks.
-    function lives(a, list) {
+    // What the box says now, or how much of the field is done, for as long as it stands there: the driver turns the wheel and looks.
+    function lives(a, [lead, list]) {
       clearInterval(awake);
       awake = setInterval(async () => {
-        if (!list.isConnected || panel.hidden) return clearInterval(awake);
+        if (!lead.isConnected || panel.hidden) return clearInterval(awake);
         let b = null; try { b = await call({ do: 'answer', id: a.id, lang: lang(), state: asItIs() }); } catch { /* it is asked again */ }
-        if (list.isConnected && b?.answer?.code === a.code) list.replaceChildren(...lines(b.answer.list));
+        if (!lead.isConnected || b?.answer?.code !== a.code) return;
+        if (b.answer.lead.map(p => p[0]).join('') !== a.lead.map(p => p[0]).join('')) lead.replaceChildren(...words(clocked(b.answer.lead)));
+        ({ lead: a.lead, list: a.list } = b.answer);            // what is read aloud then is what stands there
+        list?.replaceChildren(...lines(a.list));
       }, 1000);
     }
     const lines = all => all.map(([mark, line]) => h('li' + (mark ? '.aoa-' + mark : ''), { dir: 'auto' }, line));
@@ -978,7 +985,7 @@ const AgOpenAI = (() => {
       filling = false;
       last = { id: a.id, ask: a.ask, shown: more && last ? [...last.shown, a.id] : [a.id] };
       const lead = a.lead?.length ? [h('p', null, words(clocked(a.lead))), ...(a.list.length ? [h('ul', null, lines(a.list))] : [])] : [];
-      if (a.live) lives(a, lead[1]);
+      if (a.live) lives(a, lead);
       const arrow = ([, name, was, is, from = was, to = is]) => h('li', null, name + ': ', h('bdi', { dir: 'ltr' }, `${sided(from)} → ${sided(to)}`));
       const old = a.code === 'tape' ? again() : changed;
       const set = a.set ? [h('p', null, a.set.say), h('ul', null, a.set.all.map(arrow)), ...(apply ? [h('button.aoa-main', { onclick: e => put(a.set, e.currentTarget) }, text.set)] : [])] : [];

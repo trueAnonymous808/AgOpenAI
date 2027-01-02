@@ -45,7 +45,7 @@ def plain(text):
     """Without the signs that are for the eye only: the voices stumble over them, or say their names."""
     text = re.sub("[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]", "", text)
     text = re.sub("[„“”\"«»‹›「」『』《》]|(?<!\\w)['‚‘’]|['‘’](?!\\w)", "", text).replace("’", "'")
-    text = re.sub(r"\s*\)(?=\s*\w)", ", ", re.sub(r"\s*\(\s*", ", ", re.sub(r"…|\.{3}", ".", re.sub("[\u25a0-\u27bf\ufe0f]", "", text)))).replace(")", "")
+    text = re.sub(r"\s*\)(?=[^\S\n]*\w)", ", ", re.sub(r"\s*\(\s*", ", ", re.sub(r"…|\.{3}", ".", re.sub("[\u25a0-\u27bf\ufe0f]", "", text)))).replace(")", "")
     text = re.sub(r"\s+/\s+|\s*→\s*|\s+[-–—]\s+", ", ", re.sub(r"(?<=\w)[-–](?=\s)|(?<=\S)/(?=\S)", " ", text))
     return re.sub(r"[^\S\n]+", " ", re.sub(r"\s+([,.;:!?])", r"\1", text)).strip()
 
