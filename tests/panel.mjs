@@ -1737,6 +1737,79 @@ const CASES = {
       }
     });
   },
+  async 'the figure goes to the button that an answer names, points at it, and goes on to the next'() {
+    await stage({ sound: NOTHING, model: async () => ({ text: '' }) }, async ({ open }) => {
+      const p = await open('en'), pose = () => p.js(`() => document.querySelector('.aoa-pet[data-kind]')?.dataset.pose`), box = s => p.js(`s => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; }`, s);
+      await until('it sleeps beside the button', async () => await pose() === 'sleep');
+      assert.equal(await p.js(`() => document.querySelector('.aoa-pet[data-kind]').dataset.kind`), 'bird');
+      await p.click('#st-ask');
+      await p.js(`() => { window.stand = (name, x, y) => { const b = document.createElement('button'); b.textContent = name; b.className = 'stood'; b.style.cssText = 'position:fixed;width:160px;height:60px;left:' + x + 'px;top:' + y + 'px'; b.onclick = () => { window.pressed = name; }; document.querySelector('#demo').append(b); }; }`);
+      await until('the panel has its texts', () => p.js(`() => document.querySelectorAll('.aoa-body .aoa-q').length > 3`));
+      await p.js(`q => { document.querySelector('.aoa-ask input').value = q; }`, 'How do I record the field boundary?'); await look(p);
+      await p.click('.aoa-a .aoa-main');
+      const said = await until('the answer at the top', () => p.js(`() => { const all = [...document.querySelectorAll('#aoa-note:not([hidden]) em')].map(e => e.innerText); return all.length > 1 && all; }`));
+      const beside = async name => {
+        await until('it points at ' + name, async () => await pose() === 'point' && p.js(`n => { const b = [...document.querySelectorAll('.stood')].find(e => e.innerText === n).getBoundingClientRect(), r = document.querySelector('.aoa-ring').getBoundingClientRect(); return !document.querySelector('.aoa-ring').hidden && r.left < b.left && r.right > b.right && r.top < b.top && r.bottom > b.bottom && r.width < b.width + 20; }`, name));
+        const b = await p.js(`n => { const r = [...document.querySelectorAll('.stood')].find(e => e.innerText === n).getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; }`, name), it = await box('.aoa-pet[data-kind]');
+        assert.ok(it[2] <= b[0] || it[0] >= b[2] || it[3] <= b[1] || it[1] >= b[3], `it stands on ${name}: ${it} ${b}`);
+        assert.ok(it[2] - it[0] >= 72, `it is too small to be seen: ${it[2] - it[0]}`); assert.ok(Math.min(Math.abs(it[2] - b[0]), Math.abs(it[0] - b[2])) < 30, `it stands far from ${name}: ${it} ${b}`);
+        // Neither it nor the frame takes the touch away.
+        await p.js(`() => { window.pressed = null; }`); await p.to('Input.dispatchMouseEvent', { type: 'mousePressed', x: (b[0] + b[2]) / 2, y: (b[1] + b[3]) / 2, button: 'left', buttons: 1, clickCount: 1 }); await p.to('Input.dispatchMouseEvent', { type: 'mouseReleased', x: (b[0] + b[2]) / 2, y: (b[1] + b[3]) / 2, button: 'left', clickCount: 1 });
+        await until('the button got the touch', () => p.js(`n => window.pressed === n`, name));
+      };
+      // A button of the same name on AgOpenOS's own page is another one.
+      await p.js(`n => { const b = document.createElement('button'); b.textContent = n; b.id = 'trap'; b.style.cssText = 'position:fixed;width:160px;height:60px;left:620px;top:200px'; document.body.append(b); }`, said[0]); await sleep(1600);
+      assert.ok(await p.js(`() => document.querySelector('.aoa-ring').hidden`), 'it points at the button of another page'); await p.js(`() => document.querySelector('#trap').remove()`);
+      await p.js(`n => stand(n, 1000, 420)`, said[0]); await beside(said[0]); await p.picture('figure-points');
+      const second = said.find(n => n !== said[0]);
+      await p.js(`n => stand(n, 300, 600)`, second); await beside(second);
+      await p.click('#aoa-note .aoa-x');
+      await until('the frame is gone', () => p.js(`() => document.querySelector('.aoa-ring').hidden`));
+      await until('it sleeps again', async () => await pose() === 'sleep');
+      const [l, t, r, b] = await box('.aoa-pet[data-kind]'), sign = await box('#st-ask'); await p.picture('figure-sleeps');
+      assert.ok(r - l >= 48 && b - t >= 48 && Math.abs(l - sign[2]) < 20 && b <= 800, `asleep it is too small, or not beside its button: ${[l, t, r, b]} ${sign}`);
+    });
+  },
+  async 'the driver chooses the figure, or none, in every language'() {
+    await stage({ sound: NOTHING, model: async () => ({ text: '' }) }, async ({ open }) => {
+      const p = await open('en'), is = () => p.js(`() => { const e = document.querySelector('.aoa-pet:not(.aoa-ring)'); return [localStorage.getItem('aoa-figure'), e.hidden ? null : e.dataset.kind]; }`);
+      await until('it is there', async () => (await is())[1] === 'bird');
+      for (const lang of await p.js('() => Object.keys(LANGS)')) {
+        await p.js(`l => { if (!document.querySelector('#aoa-panel').hidden) document.querySelector('#st-ask').click(); lang = l; draw(); document.querySelector('#st-ask').click(); }`, lang);
+        await until('figures ' + lang, () => p.js(`() => document.querySelectorAll('.aoa-figures button').length === 4`));
+        const text = JSON.parse(readFileSync(join(TOP, `knowledge/panel/${lang}.json`), 'utf-8'));
+        assert.deepEqual(await p.js(`() => [...document.querySelectorAll('.aoa-figures button')].map(b => [b.innerText.trim(), b.scrollWidth <= b.clientWidth + 1, b.getAttribute('aria-pressed')])`),
+          ['bird', 'sign', 'ear', 'none'].map(k => [text['figure-' + k], true, String(k === 'bird')]), lang);
+      }
+      for (const which of ['sign', 'ear', 'none', 'ear']) {
+        await p.click(`.aoa-figures [data-figure=${which}]`);
+        await until('it is ' + which, async () => { const [kept, seen] = await is(); return kept === which && seen === (which === 'none' ? null : which); });
+        assert.equal(await p.js(`() => document.querySelector('.aoa-figures .on').dataset.figure`), which);
+      }
+      await p.js(`() => document.querySelector('.aoa-figures').scrollIntoView()`); await p.picture('figure-chosen');
+      await p.to('Page.reload');
+      await until('the same one after the next start', async () => (await is().catch(() => [])).join() === 'ear,ear');
+      // The button itself as the figure: asleep it is the button, and nothing stands beside it.
+      await p.js(`() => localStorage.setItem('aoa-figure', 'sign')`); await p.to('Page.reload');
+      await until('nothing beside the button', async () => (await is().catch(() => [1, 1])).join() === 'sign,' && p.js(`() => document.querySelector('.aoa-pet[data-kind=sign]') !== null`));
+    });
+  },
+  async 'the figure costs nothing while it sleeps, walks only while the tractor stands, and comes back when it drives'() {
+    await stage({ sound: NOTHING, model: async () => ({ text: '' }) }, async ({ open }) => {
+      const p = await open('en'), pose = () => p.js(`() => document.querySelector('.aoa-pet[data-kind]')?.dataset.pose`);
+      await until('it sleeps', async () => await pose() === 'sleep');
+      await p.js(`() => { const real = requestAnimationFrame; window.frames_ = 0; window.requestAnimationFrame = f => { frames_++; return real(f); }; window.speed = 2; window.steers = false; window.clock = 0; setInterval(() => ask.drive({ t: clock += 0.2, engaged: steers, line: 0, speed, pwm: 0 }), 200);
+        let n = 0; Math.random = () => n++ ? 0.5 : -0.69; }`);               // the first walk begins after a second instead of half a minute
+      await sleep(18000);
+      assert.equal(await pose(), 'sleep', 'it walked while the tractor drove'); assert.equal(await p.js('() => frames_'), 0, 'it was drawn while it slept');
+      await p.js('() => { speed = 0; }');
+      await until('it takes a walk', async () => ['walk', 'fly'].includes(await pose()));
+      await sleep(1200); await p.js('() => { steers = true; }');
+      const left = () => p.js(`() => document.querySelector('.aoa-pet[data-kind]').getBoundingClientRect().left - document.querySelector('#st-ask').getBoundingClientRect().right`);
+      await until('it is back and sleeps', async () => await pose() === 'sleep' && await left() < 12, 9000);
+      await p.js('() => { frames_ = 0; }'); await sleep(1500); assert.equal(await p.js('() => frames_'), 0);
+    });
+  },
 };
 
 /* The recordings of the trial, spoken into the browser's microphone, and heard by the model that Cloudflare has too. */

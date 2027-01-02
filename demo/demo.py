@@ -18,6 +18,7 @@ APP_I18N = TOP.parent / "AgOpenWeb/Shared/AgOpenWeb.RemoteServer/wwwroot/i18n"
 FILES = {"/": (TOP / "demo/demo.html", "text/html"), "/ask.js": (TOP / "ui/ask.js", "text/javascript"), "/ask.css": (TOP / "ui/ask.css", "text/css"),
          "/drive.js": (TOP / "ui/drive.js", "text/javascript"), "/drive.json": (TOP / "tests/drive.json", "application/json"),
          "/deeds.js": (TOP / "ui/deeds.js", "text/javascript"), "/listen.js": (TOP / "ui/listen.js", "text/javascript"), "/agronika.json": (TOP / "ui/agronika.json", "application/json"),
+         "/spot.js": (TOP / "ui/spot.js", "text/javascript"), "/pet.js": (TOP / "ui/pet.js", "text/javascript"),
          "/mind.js": (TOP / "ui/mind.js", "text/javascript"), "/mind.bin": (TOP / "ui/mind.bin", "application/octet-stream"),
          "/demo.css": (TOP / "demo/demo.css", "text/css"), "/demo.js": (TOP / "demo/demo.js", "text/javascript"), "/style.css": (OS_UI / "style.css", "text/css"), "/i18n.js": (OS_UI / "i18n.js", "text/javascript")}
 

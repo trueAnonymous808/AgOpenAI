@@ -51,6 +51,7 @@ function el(tag, props, ...kids) { const e = Object.assign(document.createElemen
 const ask = AgOpenAI.mount({
   box: document.querySelector('main'), button: $('st-ask'), lang: () => lang, rtl: () => RTL.includes(lang), state,
   call: async r => (await fetch('/api/ask', { method: 'POST', body: JSON.stringify(r) })).json(),
+  where: async names => AgronikaSpot.find(names, $('demo')),       // the made-up machine stands for the program's page
   page: name => { page = name; draw(); }, tuned, tool: () => tool, ...(params.get('act') === '0' ? {} : { act: deeds.act, now: deeds.now }),
   apply: async all => { await window.applies?.(); for (const [n, v] of Object.entries(all)) n === 'tool.offset' ? (tool.offset = v, m.steer = false) : set[n] = v; draw(); },
 });

@@ -33,13 +33,13 @@ def fill(answer, os_texts, app_texts):
 
 
 def parts(answer, os_texts, app_texts):
-    """The same as fill, in pieces: [[text, is a name on the screen], ...], so that the page can make the names stand out."""
+    """The same as fill, in pieces: [[text, of which name on the screen it is, or False], ...], so that the page can make the names stand out and find their buttons."""
     names, out, end = {"os": os_texts, "app": app_texts}, [], 0
     for m in MARK.finditer(answer):
         name = names[m[1]].get(m[2])
         if not name:
             return None
-        out += [[answer[end:m.start()], False], [name.rstrip("…:"), True]]
+        out += [[answer[end:m.start()], False], [name.rstrip("…:"), f"{m[1]}:{m[2]}"]]
         end = m.end()
     return [p for p in out + [[answer[end:], False]] if p[0]]
 

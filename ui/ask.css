@@ -124,3 +124,10 @@
 /* A low screen, or the keys over half of it: the sign gives way. */
 @media (max-height:700px) { .aoa-field { height:96px; } .aoa-unsure .aoa-foot::before { height:64px; } .aoa-head { margin-bottom:16px; } .aoa-mic,.aoa-keyed { min-height:64px; height:64px; } .aoa-keyed { width:64px; } .aoa-tile { min-height:72px; } }
 .aoa-typing .aoa-field { height:96px; } .aoa-typing .aoa-head { margin-bottom:8px; }
+/* Her figure, and the frame round the button that it shows (pet.js). Neither is ever in the way of a finger. */
+.aoa-pet { position:fixed; left:0; top:0; z-index:19; pointer-events:none; line-height:0; } .aoa-pet[hidden] { display:none; } .aoa-pet svg { overflow:visible; }
+.aoa-ring { box-sizing:border-box; border:5px solid #f6d77a; border-radius:14px; box-shadow:0 0 0 3px #141c29,inset 0 0 0 2px #141c29; }
+.aoa-button.aoa-away .aoa-sign { opacity:.25; }
+.aoa-figures { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:8px 0 14px; }
+.aoa-figures button { display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:6px; min-width:0; min-height:112px; padding:10px 4px; border:3px solid transparent; border-radius:12px; background:var(--raised,#1b2333); color:inherit; font-size:16px; line-height:1.15; overflow-wrap:anywhere; }
+.aoa-figures button.on { border-color:var(--straw); } .aoa-figures svg { width:64px; height:auto; overflow:visible; } .aoa-figures i { width:36px; height:36px; margin:auto; border:4px solid var(--muted,#9fb3cc); border-radius:50%; background:linear-gradient(45deg,transparent 44%,var(--muted,#9fb3cc) 44% 56%,transparent 56%); }

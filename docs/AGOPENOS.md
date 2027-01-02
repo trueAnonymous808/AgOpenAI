@@ -33,8 +33,8 @@ Naming a newer commit in `ASK_REF` is not enough: everything goes on as before, 
 |---|---|
 | `service/aoa/` | `/usr/lib/aow/aoa/` |
 | `knowledge/`, with the folder `deeds`, without anything else | `/usr/share/aow/aoa/` |
-| `ui/deeds.js` | into the program's page, beside `agopenweb-aow-language.js` |
-| `ui/ask.js`, `ui/ask.css`; `ui/drive.js` for how it steers; `ui/mind.js`, `ui/mind.bin` for free questions; and for speaking `ui/listen.js`, `ui/agronika.json` | `/usr/share/aow/ui/` (served as `/ui/ask.js` and so on, like the others; `mind.*` and the last two are fetched from beside `ask.js`, only when the panel or the microphone is opened) |
+| `ui/deeds.js`, `ui/spot.js` | into the program's page, beside `agopenweb-aow-language.js` |
+| `ui/ask.js`, `ui/ask.css`; `ui/spot.js`, `ui/pet.js` for the figure that points at the buttons; `ui/drive.js` for how it steers; `ui/mind.js`, `ui/mind.bin` for free questions; and for speaking `ui/listen.js`, `ui/agronika.json` | `/usr/share/aow/ui/` (served as `/ui/ask.js` and so on, like the others; `mind.*` and the last two are fetched from beside `ask.js`, only when the panel or the microphone is opened) |
 
 Python's own library is enough. AgOpenOS names one commit of this repository in its build, as it does for AgOpenWeb.
 
@@ -131,6 +131,35 @@ const helper = AgOpenAI.mount({
 button that switches AutoSteer off. Its own keyboard (`#aoa-keys`) is used in place of the page's, which has only a to z: the field must not open `osk`, too.
 
 The program goes on being drawn beside the panel: opening it must **not** count as "covered".
+
+## The figure that points at the buttons
+
+An answer names the buttons, and "Show me" opens the page they are on. There a figure goes to the button, points at it and puts a frame round it; when a window opens, it goes on to the next name.
+The driver chooses it at the end of the panel's first page: a bird, the button itself, an ear of wheat, or none (the frame stays). Each screen keeps its own choice. The figure makes no sound, takes no touch and lies
+under the panel. It walks a few steps by itself only when the tractor stands, nobody steers and nobody has touched the screen for a while.
+
+`ask.js` fetches `spot.js` and `pet.js` from beside itself. On AgOpenOS's own pages it then works without anything else. The program lies in a frame, and only its own page knows where its buttons are, so `spot.js` is
+copied into that page, too, and the two pages carry one question:
+
+```js
+// In the program's page:
+addEventListener('message', e => { if (e.origin === SYSTEM && Array.isArray(e.data?.where)) parent.postMessage({ spot: AgronikaSpot.find(e.data.where), n: e.data.n }, SYSTEM); });
+
+// In the terminal's page, in mount({...}):
+where: names => new Promise(r => {
+  if (!programShown()) return r(null);                     // the frame is not to be seen: there is nothing to point at
+  const n = ++asked; waits.set(n, r); setTimeout(() => { waits.delete(n); r(null); }, 600);
+  frame.contentWindow.postMessage({ where: names, n }, new URL(PROGRAM).origin);
+}),
+// where the program's messages come in:
+if ('spot' in e.data) { const r = waits.get(e.data.n), f = frame.getBoundingClientRect(); waits.delete(e.data.n); r?.(e.data.spot && { ...e.data.spot, x: e.data.spot.x + f.x, y: e.data.spot.y + f.y }); }
+```
+
+- `names` is a list of `[text, key]`, such as `["Mezőeszközök", "app:Field Tools"]`, to be passed on as it is. Back comes `{n, x, y, w, h}` in pixels, or `null`. Nothing is touched, and no text of the page comes back.
+- It is asked every 0.7 s, for two minutes at most, and only while the figure shows something. A look takes up to 11 ms on a desktop computer.
+- Without `where` the figure is there and points at AgOpenOS's own buttons only.
+- `helper.drive(sample)` ("How the tractor steers" below) tells it that the tractor stands. Without it the figure never walks by itself.
+- `PICTURES` and `BEHIND` in `spot.js` name some ids of the program's page, for buttons that are only a picture, or that lie in a shut menu. `real/deeds.mjs` tries every answer on the program itself: run it with each new AgOpenWeb.
 
 ## What the program's page has to tell
 

@@ -78,8 +78,11 @@ const AgOpenAI = (() => {
   // What the driver has agreed to: 'speech', the internet may hear the question; 'name', the microphone may stay open for the name.
   const kept = { may(what = 'speech') { try { return { yes: true, no: false }[localStorage.getItem('aoa-' + what)] ?? null; } catch { return null; } },
     allow(yes, what = 'speech') { try { localStorage.setItem('aoa-' + what, yes ? 'yes' : 'no'); } catch { /* asked again next time */ } } };
+  // Her figure on the screen (pet.js): which one, or 'none'. Whoever never chose has the bird.
+  const FIGURE = { which() { try { return localStorage.getItem('aoa-figure') || 'bird'; } catch { return 'bird'; } }, keep(which) { try { localStorage.setItem('aoa-figure', which); } catch { /* until the page is opened anew */ } } };
+  const script = name => new Promise((yes, no) => { const s = h('script', { src: new URL(name, HERE) }); s.onload = yes; s.onerror = no; document.head.append(s); });
 
-  function mount({ box, button, call, lang, rtl, state, page, may = kept.may, allow = kept.allow, tuned = () => ({}), apply, tool = null, act = null, now = () => null }) {
+  function mount({ box, button, call, lang, rtl, state, page, may = kept.may, allow = kept.allow, tuned = () => ({}), apply, tool = null, act = null, now = () => null, where = async () => null }) {
     let text = {}, first = null, turn = 0;       // turn: an answer that comes after the next question is dropped
     const title = h('b'), body = h('div.aoa-body'), close = h('button.aoa-x', { onclick: shut }, '✕');
     const input = h('input', { type: 'search', maxlength: 300, autocomplete: 'off', spellcheck: 'false' });
@@ -102,6 +105,13 @@ const AgOpenAI = (() => {
     const note = h('div', { id: 'aoa-note', hidden: '', role: 'status' }), keys = h('div', { id: 'aoa-keys', hidden: '', dir: 'ltr' });
     function arrange() { const can = !NO_KEYS.includes(lang()); type_.hidden = !can || mic.hidden; row.hidden = !can || !(typed || mic.hidden); type_.classList.toggle('on', typed); panel.classList.remove('aoa-unsure'); }
     box.append(panel, note); document.body.append(keys);
+    let pet = null;                              // comes a moment later; without it everything else is the same
+    Promise.all([script('spot.js'), script('pet.js')]).then(() => {
+      pet = AgronikaPet.live({ button, panel, floor: () => keys.hidden ? innerHeight : keys.getBoundingClientRect().top, where: async names => { const of = page => names.filter(([, is]) => is.startsWith(page)); return AgronikaSpot.find(of('os:')) || (of('app:').length ? await where(of('app:')) : null); }, calm: () => calm.matches });
+      pet.take(FIGURE.which());
+    }, () => {});
+    // The buttons that an answer names, in the order in which they are touched: as they are written on the screen, and which ones they are ("app:Field Tools").
+    const onScreen = a => [...(a.lead || []), ...a.parts].filter(([, name]) => name);
 
     /* Its sign: the rows of a field, seen from the cab. They lie still, and bend with the voice while somebody speaks, a little while it thinks or reads aloud.
        Drawn only while something moves: the machine has more to do. */
@@ -233,7 +243,7 @@ const AgOpenAI = (() => {
     }
     function silent() { reading?.on?.close().catch(() => {}); reading = null; sayer(); }
     const softly = yes => reading?.loud?.gain.setTargetAtTime(yes ? SOFT : 1, reading.on.currentTime, 0.03);
-    const live = () => button.classList.toggle('aoa-live', !!reading || mic.classList.contains('on'));        // the bars of its sign move
+    const live = () => { button.classList.toggle('aoa-live', !!reading || mic.classList.contains('on')); pet?.says(!!reading); };        // the bars of its sign move
     function sayer() { move(); live(); const b = body.querySelector('.aoa-say'); if (b) { b.classList.toggle('on', !!reading); b.firstChild.replaceWith(drawn(reading ? QUIET : SOUND)); } }
     // What there is to be read of an answer, a line for each piece.
     const sided = s => String(s).replace(/^◄ (.*)|^(.*) ►$/, (_, left, right) => `${left || right}, ${text[left ? 'tape-left' : 'tape-right'].toLocaleLowerCase(lang())}`);
@@ -946,8 +956,17 @@ const AgOpenAI = (() => {
         ...first.topics.map(({ topic, all }) => {
           const list = h('div', { hidden: '' }, all.map(question));
           return [h('button.aoa-q', { 'aria-expanded': 'false', onclick: e => { list.hidden = !list.hidden; e.currentTarget.classList.toggle('on', !list.hidden); e.currentTarget.setAttribute('aria-expanded', !list.hidden); } }, text[topic]), list];
-        }).flat(), ...stop(), ...(above ? [] : [calls]));
+        }).flat(), ...stop(), ...(above ? [] : [calls]), ...figures());
       tiles();
+    }
+    function figures() {
+      if (!pet) return [];
+      const choose = which => () => { FIGURE.keep(which); pet.take(which, true); for (const b of body.querySelectorAll('[data-figure]')) { const is = b.dataset.figure === which; b.classList.toggle('on', is); b.setAttribute('aria-pressed', is); } };
+      return [h('h2', null, text.figure), h('div.aoa-figures', null, [...AgronikaPet.KINDS, 'none'].map(which => {
+        const is = which === FIGURE.which(), drawing = which === 'none' ? null : AgronikaPet.figure(which, 72);
+        drawing?.pose('stand');
+        return h('button' + (is ? '.on' : ''), { 'data-figure': which, 'aria-pressed': is, onclick: choose(which) }, drawing ? drawing.el : h('i'), h('span', null, text['figure-' + which]));
+      }))];
     }
     function answer(a, others, more) {
       if (a.talk) { last = { id: a.id, ask: a.ask, shown: [a.id] }; return talks(a); }
@@ -1012,9 +1031,10 @@ const AgOpenAI = (() => {
     // The page that helps, with the answer still to be read, and its buttons not covered.
     function follow(a) {
       shut();
-      note.replaceChildren(h('p', way(a), words(a.parts)), h('button.aoa-x', { onclick: () => { note.hidden = true; }, 'aria-label': text.close }, '✕'));
+      note.replaceChildren(h('p', way(a), words(a.parts)), h('button.aoa-x', { onclick: () => { note.hidden = true; pet?.rest(); }, 'aria-label': text.close }, '✕'));
       note.hidden = false;
       page(a.page);
+      pet?.show(onScreen(a));
     }
 
     let typing = input;                          // where the keys write
@@ -1061,7 +1081,7 @@ const AgOpenAI = (() => {
     input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && !e.repeat) find(); });
 
     function open(then, lost) {
-      note.hidden = true; panel.hidden = false; button.setAttribute('aria-expanded', 'true'); dot(); wake(); last = card = null; filling = false;
+      note.hidden = true; panel.hidden = false; pet?.rest(); pet?.settle(); button.setAttribute('aria-expanded', 'true'); dot(); wake(); last = card = null; filling = false;
       panel.dir = note.dir = rtl() ? 'rtl' : 'ltr';
       input.value = ''; typed = false; mic.hidden = calls.hidden = quiet.hidden = row.hidden = type_.hidden = true; panel.classList.add('aoa-unsure'); rows(0);
       first = null; body.replaceChildren(); ready(); coming = new Promise(done => { came = done; }); load(then, lost);
@@ -1084,7 +1104,7 @@ const AgOpenAI = (() => {
       }).then(() => { came(); lost?.(); });
     }
     function knows(a) { text = a.panel; ears = a.speak || null; short = a.deaf || null; aloud = !!a.aloud; earsIn = lang(); }
-    function shut() { turn++; silent(); pending = null; clearTimeout(warm); warm = null; release(false); drop(); input.blur(); unboard(); panel.hidden = true; button.setAttribute('aria-expanded', 'false'); rest(); clearTimeout(leave); leave = setTimeout(sleep, KEEP); }
+    function shut() { turn++; silent(); pending = null; clearTimeout(warm); warm = null; release(false); drop(); input.blur(); unboard(); panel.hidden = true; pet?.settle(); button.setAttribute('aria-expanded', 'false'); rest(); clearTimeout(leave); leave = setTimeout(sleep, KEEP); }
     /* The dot on the button: the program found something on the tractor, or leaves something to be set, and the panel was not opened since.
        No sound and nothing over the map. What was measured good in between makes a dot again. */
     const seen = new Set();
@@ -1125,12 +1145,12 @@ const AgOpenAI = (() => {
     if (sign.parentNode === button) button.replaceChildren(own, sign); else button.replaceChildren(own);
     button.addEventListener('click', () => { if (!panel.hidden) return shut(); touched = Infinity; open(); });
     return { open: () => open(), drive(sample) {
-      drove?.add(sample);
+      drove?.add(sample); pet?.drive(sample);
       if (!Number.isFinite(sample.roll)) return;
       const now = performance.now();
       roll = roll === null || now - rolled > 1000 ? sample.roll : roll + (sample.roll - roll) * 0.1; rolled = now;
       if (card === lean) tilt();
-    }, close() { shut(); note.hidden = true; } };
+    }, close() { shut(); note.hidden = true; pet?.rest(); } };
   }
   return { mount };
 })();

@@ -98,6 +98,31 @@ async function inject(p) {
 }
 
 const cases = {
+  async 'the buttons that the answers name are found on the real screen, one after the other, in two languages'() {
+    await p.run(readFileSync(join(TOP, 'ui/spot.js'), 'utf-8'));
+    const read = f => JSON.parse(readFileSync(f, 'utf-8')), told = [];
+    for (const lang of ['en', 'hu']) {
+      const words = read(join(TOP, `trial/work/real/Shared/AgOpenWeb.RemoteServer/wwwroot/i18n/${lang}.json`)), all = read(join(TOP, `knowledge/lang/${lang}.json`));
+      await p.js(`l => I18n.setLanguage(l)`, lang); await sleep(300);
+      const ways = Object.entries(all.entries || all).map(([id, { answer = '' }]) => [id, [...String(answer).matchAll(/\{(app:([^}]*))\}/g)].map(m => [(words[m[2]] || m[2]).replace(/[…:]+$/, ''), m[1]])]).filter(([id, names]) => names.length && !/^close-field$/.test(id));
+      // Each answer from the map on: what is shown is touched, until nothing more of it is to be seen. Not the one that would close the field: the map has no buttons then.
+      const all_ = await p.js(`async ways => { const out = [], wait = ms => new Promise(r => setTimeout(r, ms)), shown = e => e.getBoundingClientRect().width > 0 && e.checkVisibility({ visibilityProperty: true }),
+          touch = e => { for (const [Kind, type] of [[PointerEvent, 'pointerdown'], [PointerEvent, 'pointerup'], [MouseEvent, 'click']]) e.dispatchEvent(new Kind(type, { bubbles: true, cancelable: true, pointerId: 1, isPrimary: true, button: 0 })); };
+        for (const [id, names] of ways) { let at = -1, ms = 0, was = ''; const on = [];
+          while (at < names.length - 1 && on.length < 9) { const t = performance.now(), f = AgronikaSpot.find(names); ms = Math.max(ms, performance.now() - t); if (!f || f.n < at || was === (was = [f.n, f.x, f.y].join())) break; if (f.n > at) on.push(names[f.n][1]); at = f.n; if (at === names.length - 1) break; touch(document.elementFromPoint(f.x + f.w / 2, f.y + f.h / 2)); await wait(120); }
+          closeDialog();
+          for (let i = 0; i < 4; i++) { const open = [...document.querySelectorAll('[id$="-x"],[id$="-back"],[id$="-close"]:not(#fo-close)')].filter(shown); if (!open.length) break; touch(open.at(-1)); await wait(30); }
+          const left = [...document.querySelectorAll('#leftnav .active,#leftnav .on,#leftnav .open')]; for (const b of left) touch(b);
+          const over = document.elementFromPoint(20, innerHeight / 2); if (!over.closest('#leftnav')) throw Error('after ' + id + ' this stays open: ' + (over.closest('[id]')?.id || over.className));
+          out.push([id, names.map(n => n[1]), on, ms]); } return out; }`, ways);
+      const first = all_.filter(([, , on]) => on.length).length, later = all_.filter(([, names]) => names.length > 1), on = later.filter(([, , on]) => on.length > 1).length;
+      console.log(`     ${lang}: ${first} of ${all_.length} answers begin at a button that is found; ${on} of ${later.length} go on to a second one; ${Math.max(...all_.map(a => a[3])).toFixed(0)} ms at most to look`);
+      told.push([first / all_.length, on / later.length]);
+      if (process.env.LOST) for (const [id, names, on] of all_) if (on.length < Math.min(2, names.length)) console.log('      ', id, names.join(' > '), '|', on.join(' > '));
+    }
+    // The rest explain a setting deep in a window, or a button that this field does not show now.
+    assert.ok(told.every(([first, next]) => first > 0.6 && next > 0.5) && Math.abs(told[0][0] - told[1][0]) < 0.03, 'too few are found, or not the same in both languages: ' + JSON.stringify(told));
+  },
   async 'each order, standing: done, and the program says the same'() {
     assert.equal(await done('steer-on'), 'autosteer.toggle'); await is({ steer: true, idle: false });
     assert.deepEqual(await act('steer-on'), { done: true, was: true, sent: '' });
